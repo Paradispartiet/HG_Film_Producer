@@ -414,15 +414,25 @@ const ids = [
   "scenario_noi_the_albino_2003",
   "scenario_rumble_fish_1983",
   "scenario_rush_2013",
+  "scenario_gran_torino_2008",
+  "scenario_forrest_gump_1994",
+  "scenario_leaving_las_vegas_1995",
+  "scenario_true_romance_1993",
+  "scenario_it_follows_2014",
+  "scenario_manchester_by_the_sea_2016",
+  "scenario_my_skinny_sister_2015",
+  "scenario_the_savages_2007",
+  "scenario_virgin_mountain_2015",
+  "scenario_a_monster_calls_2016",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly four hundred and five existing cases have one thousand two hundred and fifteen original, source-backed decisions", () => {
+test("Exactly four hundred and fifteen existing cases have one thousand two hundred and forty-five original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 405);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1215);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 415);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1245);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -913,6 +923,12 @@ test("Exactly four hundred and five existing cases have one thousand two hundred
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
     } else if (["scenario_before_sunrise_1995","scenario_before_sunset_2004","scenario_clerks_1994","scenario_fargo_1996","scenario_the_big_lebowski_1998"].includes(workshop.scenarioId)) {
       const configs: Record<string, string> = {"scenario_before_sunrise_1995":"src/ui/data/scenarioProductionVerificationBeforeSunrise.ts","scenario_before_sunset_2004":"src/ui/data/scenarioProductionVerificationBeforeSunset.ts","scenario_clerks_1994":"src/ui/data/scenarioProductionVerificationClerks.ts","scenario_fargo_1996":"src/ui/data/scenarioProductionVerificationFargo.ts","scenario_the_big_lebowski_1998":"src/ui/data/scenarioProductionVerificationBigLebowski.ts"};
+      assert.ok(seeds.scenarios.some((s: {id: string}) => s.id === workshop.scenarioId));
+      const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
+      assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
+      for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_gran_torino_2008","scenario_forrest_gump_1994","scenario_leaving_las_vegas_1995","scenario_true_romance_1993","scenario_it_follows_2014","scenario_manchester_by_the_sea_2016","scenario_my_skinny_sister_2015","scenario_the_savages_2007","scenario_virgin_mountain_2015","scenario_a_monster_calls_2016"].includes(workshop.scenarioId)) {
+      const configs: Record<string, string> = {"scenario_gran_torino_2008":"src/ui/data/scenarioProductionVerificationGranTorino.ts","scenario_forrest_gump_1994":"src/ui/data/scenarioProductionVerificationForrestGump.ts","scenario_leaving_las_vegas_1995":"src/ui/data/scenarioProductionVerificationLeavingLasVegas.ts","scenario_true_romance_1993":"src/ui/data/scenarioProductionVerificationTrueRomance.ts","scenario_it_follows_2014":"src/ui/data/scenarioProductionVerificationItFollows.ts","scenario_manchester_by_the_sea_2016":"src/ui/data/scenarioProductionVerificationManchesterByTheSea.ts","scenario_my_skinny_sister_2015":"src/ui/data/scenarioProductionVerificationMySkinnySister.ts","scenario_the_savages_2007":"src/ui/data/scenarioProductionVerificationTheSavages.ts","scenario_virgin_mountain_2015":"src/ui/data/scenarioProductionVerificationVirginMountain.ts","scenario_a_monster_calls_2016":"src/ui/data/scenarioProductionVerificationMonsterCalls.ts"};
       assert.ok(seeds.scenarios.some((s: {id: string}) => s.id === workshop.scenarioId));
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
@@ -1939,4 +1955,18 @@ test("Eighteenth world cinema round preserves film-specific decisions", () => {
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_noi_the_albino_2003")?.questions.map(q => q.id), ["noi-weather","noi-casting","noi-score"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_rumble_fish_1983")?.questions.map(q => q.id), ["rumble-monochrome","rumble-rehearsal","rumble-percussion"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_rush_2013")?.questions.map(q => q.id), ["rush-duality","rush-design","rush-sound"]);
+});
+
+
+test("Nineteenth world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_gran_torino_2008")?.questions.map(q => q.id), ["torino-casting","torino-location","torino-performance"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_forrest_gump_1994")?.questions.map(q => q.id), ["gump-archive","gump-edit","gump-costume"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_leaving_las_vegas_1995")?.questions.map(q => q.id), ["vegas-format","vegas-budget","vegas-jazz"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_true_romance_1993")?.questions.map(q => q.id), ["romance-dialogue","romance-wardrobe","romance-versions"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_it_follows_2014")?.questions.map(q => q.id), ["follows-frame","follows-period","follows-synthesis"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_manchester_by_the_sea_2016")?.questions.map(q => q.id), ["manchester-design","manchester-memory","manchester-ambience"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_my_skinny_sister_2015")?.questions.map(q => q.id), ["skinny-viewpoint","skinny-chemistry","skinny-schedule"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_savages_2007")?.questions.map(q => q.id), ["savages-adapt","savages-geography","savages-camera"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_virgin_mountain_2015")?.questions.map(q => q.id), ["virgin-role","virgin-routine","virgin-ending"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_a_monster_calls_2016")?.questions.map(q => q.id), ["monster-design","monster-animation","monster-sound"]);
 });
