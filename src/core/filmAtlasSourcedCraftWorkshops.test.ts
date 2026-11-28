@@ -509,15 +509,25 @@ const ids = [
   "scenario_black_rain_imamura_1989",
   "scenario_cleo_from_5_to_7_1962",
   "scenario_beau_travail_1999",
+  "scenario_the_conformist_1970",
+  "scenario_closely_watched_trains_1966",
+  "scenario_the_firemens_ball_1967",
+  "scenario_marketa_lazarova_1967",
+  "scenario_the_cremator_1969",
+  "scenario_the_marriage_of_maria_braun_1979",
+  "scenario_wings_of_desire_1987",
+  "scenario_viridiana_1961",
+  "scenario_the_gospel_according_to_st_matthew_1964",
+  "scenario_au_hasard_balthazar_1966",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly five hundred existing cases have one thousand five hundred original, source-backed decisions", () => {
+test("Exactly five hundred and ten existing cases have one thousand five hundred and thirty original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 500);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1500);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 510);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1530);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -1012,6 +1022,16 @@ test("Exactly five hundred existing cases have one thousand five hundred origina
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_the_conformist_1970","scenario_closely_watched_trains_1966","scenario_the_firemens_ball_1967","scenario_marketa_lazarova_1967","scenario_the_cremator_1969","scenario_the_marriage_of_maria_braun_1979","scenario_wings_of_desire_1987","scenario_viridiana_1961","scenario_the_gospel_according_to_st_matthew_1964","scenario_au_hasard_balthazar_1966"].includes(workshop.scenarioId)) {
+      const configs: Record<string, [string, string]> = {"scenario_the_conformist_1970":["src/ui/data/scenarioProductionVerificationEuropeanPoliticalFeministModernismBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_closely_watched_trains_1966":["src/ui/data/scenarioProductionVerificationCzechoslovakNewWaveBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_the_firemens_ball_1967":["src/ui/data/scenarioProductionVerificationCzechoslovakNewWaveBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_marketa_lazarova_1967":["src/ui/data/scenarioProductionVerificationCzechoslovakNewWaveBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_the_cremator_1969":["src/ui/data/scenarioProductionVerificationCzechoslovakNewWaveBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_the_marriage_of_maria_braun_1979":["src/ui/data/scenarioProductionVerificationNewGermanCinemaSystemsBatch.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_wings_of_desire_1987":["src/ui/data/scenarioProductionVerificationNewGermanCinemaSystemsBatch.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_viridiana_1961":["src/ui/data/scenarioProductionVerificationEuropeanReligiousMoralBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_the_gospel_according_to_st_matthew_1964":["src/ui/data/scenarioProductionVerificationEuropeanReligiousMoralBatch.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_au_hasard_balthazar_1966":["src/ui/data/scenarioProductionVerificationEuropeanReligiousMoralBatch.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"]};
+      const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
+      assert.ok(readFileSync(expansionPath, "utf8").includes('id: "' + workshop.scenarioId + '"'));
+      const verification = readFileSync(verificationPath, "utf8");
+      const start = verification.indexOf('scenarioId: "' + workshop.scenarioId + '"');
+      assert.ok(start >= 0);
+      const next = verification.indexOf('scenarioId: "', start + 15);
+      const record = verification.slice(start, next < 0 ? undefined : next);
+      for (const source of workshop.sources) assert.ok(record.includes(source.url));
     } else if (["scenario_cria_cuervos_1976","scenario_all_about_my_mother_1999","scenario_tabu_2012","scenario_horse_money_2014","scenario_kes_1969","scenario_naked_1993","scenario_hunger_2008","scenario_black_rain_imamura_1989","scenario_cleo_from_5_to_7_1962","scenario_beau_travail_1999"].includes(workshop.scenarioId)) {
       const configs: Record<string, [string, string]> = {"scenario_cria_cuervos_1976":["src/ui/data/scenarioProductionVerificationIberianPortugueseMemorySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_all_about_my_mother_1999":["src/ui/data/scenarioProductionVerificationIberianPortugueseMemorySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_tabu_2012":["src/ui/data/scenarioProductionVerificationIberianPortugueseMemorySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_horse_money_2014":["src/ui/data/scenarioProductionVerificationIberianPortugueseMemorySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_kes_1969":["src/ui/data/scenarioProductionVerificationBritishIrishPlaceBodySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_naked_1993":["src/ui/data/scenarioProductionVerificationBritishIrishPlaceBodySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_hunger_2008":["src/ui/data/scenarioProductionVerificationBritishIrishPlaceBodySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_black_rain_imamura_1989":["src/ui/data/scenarioProductionVerificationJapaneseEverydayMemoryBatch.ts","src/core/japaneseAuteurExpansion.ts"],"scenario_cleo_from_5_to_7_1962":["src/ui/data/scenarioProductionVerificationEuropeanPoliticalFeministModernismBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_beau_travail_1999":["src/ui/data/scenarioProductionVerificationEuropeanPoliticalFeministModernismBatch.ts","src/core/scandinavianEuropeanExpansion.ts"]};
       const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
@@ -2243,4 +2263,18 @@ test("Twenty-seventh world cinema round preserves film-specific decisions", () =
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_black_rain_imamura_1989")?.questions.map(q => q.id), ["black-rain-imamura-archive","black-rain-imamura-mono","black-rain-imamura-domestic"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_cleo_from_5_to_7_1962")?.questions.map(q => q.id), ["cleo-from-5-to-7-clock","cleo-from-5-to-7-gaze","cleo-from-5-to-7-prologue"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_beau_travail_1999")?.questions.map(q => q.id), ["beau-travail-body","beau-travail-rhythm","beau-travail-landscape"]);
+});
+
+
+test("Twenty-eighth world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_conformist_1970")?.questions.map(q => q.id), ["the-conformist-flashback","the-conformist-architecture","the-conformist-shadow"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_closely_watched_trains_1966")?.questions.map(q => q.id), ["closely-watched-trains-adapt","closely-watched-trains-station","closely-watched-trains-tone"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_firemens_ball_1967")?.questions.map(q => q.id), ["the-firemens-ball-casting","the-firemens-ball-hall","the-firemens-ball-failure"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_marketa_lazarova_1967")?.questions.map(q => q.id), ["marketa-lazarova-period","marketa-lazarova-mosaic","marketa-lazarova-voices"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_cremator_1969")?.questions.map(q => q.id), ["the-cremator-subjectivity","the-cremator-grotesque","the-cremator-restore"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_marriage_of_maria_braun_1979")?.questions.map(q => q.id), ["the-marriage-of-maria-braun-radio","the-marriage-of-maria-braun-shoot","the-marriage-of-maria-braun-grade"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_wings_of_desire_1987")?.questions.map(q => q.id), ["wings-of-desire-listen","wings-of-desire-palette","wings-of-desire-city"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_viridiana_1961")?.questions.map(q => q.id), ["viridiana-objects","viridiana-banquet","viridiana-censorship"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_gospel_according_to_st_matthew_1964")?.questions.map(q => q.id), ["the-gospel-according-to-st-matthew-text","the-gospel-according-to-st-matthew-faces","the-gospel-according-to-st-matthew-music"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_au_hasard_balthazar_1966")?.questions.map(q => q.id), ["au-hasard-balthazar-models","au-hasard-balthazar-ellipse","au-hasard-balthazar-offscreen"]);
 });
