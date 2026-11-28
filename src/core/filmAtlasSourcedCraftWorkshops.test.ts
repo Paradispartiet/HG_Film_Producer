@@ -459,15 +459,25 @@ const ids = [
   "scenario_paris_texas_1984",
   "scenario_the_bothersome_man_2006",
   "scenario_nebraska_2013",
+  "scenario_dogtooth_2009",
+  "scenario_the_hunt_2012",
+  "scenario_the_measure_of_a_man_2015",
+  "scenario_revanche_2008",
+  "scenario_the_man_without_a_past_2002",
+  "scenario_detachment_2011",
+  "scenario_halloween_1978",
+  "scenario_once_upon_a_time_in_hollywood_2019",
+  "scenario_lost_in_translation_2003",
+  "scenario_12_angry_men_1957",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly four hundred and fifty existing cases have one thousand three hundred and fifty original, source-backed decisions", () => {
+test("Exactly four hundred and sixty existing cases have one thousand three hundred and eighty original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 450);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1350);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 460);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1380);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -962,6 +972,15 @@ test("Exactly four hundred and fifty existing cases have one thousand three hund
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_dogtooth_2009","scenario_the_hunt_2012","scenario_the_measure_of_a_man_2015","scenario_revanche_2008","scenario_the_man_without_a_past_2002","scenario_detachment_2011","scenario_halloween_1978","scenario_once_upon_a_time_in_hollywood_2019","scenario_lost_in_translation_2003","scenario_12_angry_men_1957"].includes(workshop.scenarioId)) {
+      const configs: Record<string, string> = {"scenario_dogtooth_2009":"src/ui/data/scenarioProductionVerificationEuropeanPressureBatch.ts","scenario_the_hunt_2012":"src/ui/data/scenarioProductionVerificationEuropeanPressureBatch.ts","scenario_the_measure_of_a_man_2015":"src/ui/data/scenarioProductionVerificationEuropeanPressureBatch.ts","scenario_revanche_2008":"src/ui/data/scenarioProductionVerificationEuropeanPressureBatch.ts","scenario_the_man_without_a_past_2002":"src/ui/data/scenarioProductionVerificationNordicMinimalistSocialSystemsBatch.ts","scenario_detachment_2011":"src/ui/data/scenarioProductionVerificationNextFour2010_2011Batch.ts","scenario_halloween_1978":"src/ui/data/scenarioProductionVerificationTechnologyBatch.ts","scenario_once_upon_a_time_in_hollywood_2019":"src/ui/data/scenarioProductionVerificationOnceUponATimeInHollywood.ts","scenario_lost_in_translation_2003":"src/ui/data/scenarioProductionVerification.ts","scenario_12_angry_men_1957":"src/ui/data/scenarioProductionVerification.ts"};
+      assert.ok(seeds.scenarios.some((s: {id: string}) => s.id === workshop.scenarioId));
+      const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
+      const start = verification.indexOf('scenarioId: "' + workshop.scenarioId + '"');
+      assert.ok(start >= 0);
+      const next = verification.indexOf('scenarioId: "', start + 15);
+      const record = verification.slice(start, next < 0 ? undefined : next);
+      for (const source of workshop.sources) assert.ok(record.includes(source.url));
     } else if (["scenario_one_flew_over_the_cuckoo_s_nest_1975","scenario_into_the_wild_2007","scenario_winter_s_bone_2010","scenario_beasts_of_the_southern_wild_2012","scenario_it_s_a_wonderful_life_1946","scenario_the_road_warrior_1981","scenario_the_favourite_2018","scenario_groundhog_day_1993","scenario_the_truman_show_1998","scenario_moon_2009","scenario_midnight_in_paris_2011","scenario_stranger_than_paradise_1984","scenario_paris_texas_1984","scenario_the_bothersome_man_2006","scenario_nebraska_2013"].includes(workshop.scenarioId)) {
       const configs: Record<string, string> = {"scenario_one_flew_over_the_cuckoo_s_nest_1975":"src/ui/data/scenarioProductionVerificationMethodBatch.ts","scenario_into_the_wild_2007":"src/ui/data/scenarioProductionVerificationLandscapeBatch.ts","scenario_winter_s_bone_2010":"src/ui/data/scenarioProductionVerificationLandscapeBatch.ts","scenario_beasts_of_the_southern_wild_2012":"src/ui/data/scenarioProductionVerificationLandscapeBatch.ts","scenario_it_s_a_wonderful_life_1946":"src/ui/data/scenarioProductionVerificationCrossEraBatch.ts","scenario_the_road_warrior_1981":"src/ui/data/scenarioProductionVerificationCrossEraBatch.ts","scenario_the_favourite_2018":"src/ui/data/scenarioProductionVerificationTechnologyBatch.ts","scenario_groundhog_day_1993":"src/ui/data/scenarioProductionVerificationConstructedWorldsBatch.ts","scenario_the_truman_show_1998":"src/ui/data/scenarioProductionVerificationConstructedWorldsBatch.ts","scenario_moon_2009":"src/ui/data/scenarioProductionVerificationConstructedWorldsBatch.ts","scenario_midnight_in_paris_2011":"src/ui/data/scenarioProductionVerificationConstructedWorldsBatch.ts","scenario_stranger_than_paradise_1984":"src/ui/data/scenarioProductionVerificationMinimalistRoadBatch.ts","scenario_paris_texas_1984":"src/ui/data/scenarioProductionVerificationMinimalistRoadBatch.ts","scenario_the_bothersome_man_2006":"src/ui/data/scenarioProductionVerificationMinimalistRoadBatch.ts","scenario_nebraska_2013":"src/ui/data/scenarioProductionVerificationMinimalistRoadBatch.ts"};
       assert.ok(seeds.scenarios.some((s: {id: string}) => s.id === workshop.scenarioId));
@@ -2075,4 +2094,18 @@ test("Twenty-second world cinema round preserves film-specific decisions", () =>
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_paris_texas_1984")?.questions.map(q => q.id), ["paris-texas-scout","paris-texas-light","paris-texas-restoration"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_bothersome_man_2006")?.questions.map(q => q.id), ["the-bothersome-man-radio","the-bothersome-man-design","the-bothersome-man-tone"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_nebraska_2013")?.questions.map(q => q.id), ["nebraska-tests","nebraska-reference","nebraska-places"]);
+});
+
+
+test("Twenty-third world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_dogtooth_2009")?.questions.map(q => q.id), ["dogtooth-budget","dogtooth-language","dogtooth-space"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_hunt_2012")?.questions.map(q => q.id), ["the-hunt-camera","the-hunt-script","the-hunt-reaction"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_measure_of_a_man_2015")?.questions.map(q => q.id), ["the-measure-of-a-man-work","the-measure-of-a-man-take","the-measure-of-a-man-ethics"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_revanche_2008")?.questions.map(q => q.id), ["revanche-rehearsal","revanche-landscape","revanche-pace"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_man_without_a_past_2002")?.questions.map(q => q.id), ["the-man-without-a-past-static","the-man-without-a-past-color","the-man-without-a-past-deadpan"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_detachment_2011")?.questions.map(q => q.id), ["detachment-improv","detachment-camera","detachment-rewrite"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_halloween_1978")?.questions.map(q => q.id), ["halloween-format","halloween-economy","halloween-piano"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_once_upon_a_time_in_hollywood_2019")?.questions.map(q => q.id), ["once-upon-a-time-in-hollywood-locations","once-upon-a-time-in-hollywood-formats","once-upon-a-time-in-hollywood-radio"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_lost_in_translation_2003")?.questions.map(q => q.id), ["lost-in-translation-tokyo","lost-in-translation-scale","lost-in-translation-music"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_12_angry_men_1957")?.questions.map(q => q.id), ["12-angry-men-rehearsal","12-angry-men-lens","12-angry-men-set"]);
 });
