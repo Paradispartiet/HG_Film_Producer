@@ -4650,5 +4650,930 @@ export const worldCinemaSourceWorkshopsPartThree = [
         ]
       }
     ]
+  },
+  {
+    "scenarioId": "scenario_the_machinist_2004",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Displaced industrial settings, subjective montage and everyday sound",
+      "nb": "Forskjøvede industrimiljøer, subjektiv montasje og hverdagslyd",
+      "fr": "Milieux industriels délocalisés, montage subjectif et sons quotidiens",
+      "pt": "Ambientes industriais deslocados, montagem subjetiva e sons quotidianos"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Brad Anderson: An Interview with the Director of Session 9 and The Machinist",
+        "publisher": "ScreenAnarchy",
+        "url": "https://screenanarchy.com/2004/10/brad-anderson-an-interview-with-the-director-of-session-9-and-the-machinist.html"
+      },
+      {
+        "id": "s1",
+        "title": "The Machinist",
+        "publisher": "Danish Film Institute",
+        "url": "https://www.dfi.dk/en/viden-om-film/filmdatabasen/film/machinist"
+      },
+      {
+        "id": "s2",
+        "title": "The Machinist",
+        "publisher": "Barcelona Film Commission",
+        "url": "https://www.bcncatfilmcommission.com/es/node/7197"
+      }
+    ],
+    "questions": [
+      {
+        "id": "the-machinist-location",
+        "area": "research",
+        "prompt": {
+          "en": "Anderson describes removing recognizable cultural markers from Barcelona locations. Which approach would you test in a new production exercise?",
+          "nb": "Anderson beskriver fjerning av gjenkjennelige kulturelle markører fra opptakssteder i Barcelona. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Anderson décrit la suppression de marqueurs culturels reconnaissables dans les lieux de Barcelone. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Anderson descreve a remoção de marcadores culturais reconhecíveis em locais de Barcelona. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Create a reversible fictional location design using consistent neutral signage",
+              "nb": "Utform reversibel fiktiv stedsscenografi med konsekvent nøytral skilting",
+              "fr": "Créer un décor fictif réversible avec une signalétique neutre cohérente",
+              "pt": "Criar cenografia fictícia reversível com sinalização neutra coerente"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Leave contradictory real place names in successive frames",
+              "nb": "Behold motstridende virkelige stedsnavn i påfølgende bilder",
+              "fr": "Conserver des noms de lieux réels contradictoires dans les plans successifs",
+              "pt": "Manter nomes de locais reais contraditórios em planos sucessivos"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Finalize the approach before reviewing evidence and consulting relevant collaborators",
+              "nb": "Fastsett tilnærmingen før dokumentasjon gjennomgås og relevante samarbeidspartnere konsulteres",
+              "fr": "Finaliser l'approche avant d'examiner les sources et consulter les collaborateurs concernés",
+              "pt": "Finalizar abordagem antes de rever fontes e consultar colaboradores relevantes"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Anderson describes removing recognizable cultural markers from Barcelona locations. Test this approach in a new exercise: Create a reversible fictional location design using consistent neutral signage.",
+          "nb": "Anderson beskriver fjerning av gjenkjennelige kulturelle markører fra opptakssteder i Barcelona. Prøv denne tilnærmingen i en ny øvelse: Utform reversibel fiktiv stedsscenografi med konsekvent nøytral skilting.",
+          "fr": "Anderson décrit la suppression de marqueurs culturels reconnaissables dans les lieux de Barcelone. Tester cette approche dans un nouvel exercice : Créer un décor fictif réversible avec une signalétique neutre cohérente.",
+          "pt": "Anderson descreve a remoção de marcadores culturais reconhecíveis em locais de Barcelona. Testar esta abordagem num novo exercício: Criar cenografia fictícia reversível com sinalização neutra coerente."
+        },
+        "sourceIds": [
+          "s0",
+          "s2"
+        ]
+      },
+      {
+        "id": "the-machinist-rhythm",
+        "area": "editing",
+        "prompt": {
+          "en": "Anderson describes a deliberately languid nightmare structure. Which approach would you test in a new production exercise?",
+          "nb": "Anderson beskriver en bevisst langsom marerittstruktur. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Anderson décrit une structure cauchemardesque volontairement lente. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Anderson descreve uma estrutura de pesadelo deliberadamente lenta. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Approve the first assembly before reviewing the complete sequence",
+              "nb": "Godkjenn første sammenklipp før hele sekvensen gjennomgås",
+              "fr": "Approuver le premier montage avant de revoir toute la séquence",
+              "pt": "Aprovar primeira montagem antes de rever toda a sequência"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare two cuts of an original dreamlike scene using repeated ordinary objects",
+              "nb": "Sammenlign to klipp av en original drømmeaktig scene med gjentatte hverdagsgjenstander",
+              "fr": "Comparer deux montages d'une scène onirique originale avec objets quotidiens récurrents",
+              "pt": "Comparar duas montagens de cena onírica original com objetos quotidianos recorrentes"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Explain each visual motif in dialogue before it appears",
+              "nb": "Forklar hvert visuelt motiv i dialog før det vises",
+              "fr": "Expliquer chaque motif visuel en dialogue avant son apparition",
+              "pt": "Explicar cada motivo visual em diálogo antes de aparecer"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Anderson describes a deliberately languid nightmare structure. Test this approach in a new exercise: Compare two cuts of an original dreamlike scene using repeated ordinary objects.",
+          "nb": "Anderson beskriver en bevisst langsom marerittstruktur. Prøv denne tilnærmingen i en ny øvelse: Sammenlign to klipp av en original drømmeaktig scene med gjentatte hverdagsgjenstander.",
+          "fr": "Anderson décrit une structure cauchemardesque volontairement lente. Tester cette approche dans un nouvel exercice : Comparer deux montages d'une scène onirique originale avec objets quotidiens récurrents.",
+          "pt": "Anderson descreve uma estrutura de pesadelo deliberadamente lenta. Testar esta abordagem num novo exercício: Comparar duas montagens de cena onírica original com objetos quotidianos recorrentes."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "the-machinist-sound",
+        "area": "sound",
+        "prompt": {
+          "en": "The director discusses industrial noise as part of the film's atmosphere. Which approach would you test in a new production exercise?",
+          "nb": "Regissøren omtaler industristøy som en del av filmens atmosfære. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Le réalisateur évoque le bruit industriel comme élément de l'atmosphère. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "O realizador aborda ruído industrial como parte da atmosfera. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Replace every environmental sound with a single unrelated music track",
+              "nb": "Erstatt all miljølyd med ett urelatert musikkspor",
+              "fr": "Remplacer chaque son ambiant par une seule piste musicale sans rapport",
+              "pt": "Substituir todos os sons ambientes por uma faixa musical sem relação"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Approve the sound design without comparing how it works with the picture",
+              "nb": "Godkjenn lyddesignet uten å sammenligne hvordan det virker med bildet",
+              "fr": "Approuver la conception sonore sans comparer son interaction avec l'image",
+              "pt": "Aprovar desenho sonoro sem comparar interação com imagem"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Record safe ordinary mechanical sounds and compare transformed versions at comfortable volume",
+              "nb": "Ta opp trygge vanlige mekaniske lyder og sammenlign bearbeidede versjoner ved behagelig lydnivå",
+              "fr": "Enregistrer des sons mécaniques ordinaires sans danger et comparer des versions transformées à volume confortable",
+              "pt": "Gravar sons mecânicos comuns seguros e comparar versões transformadas a volume confortável"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The director discusses industrial noise as part of the film's atmosphere. Test this approach in a new exercise: Record safe ordinary mechanical sounds and compare transformed versions at comfortable volume.",
+          "nb": "Regissøren omtaler industristøy som en del av filmens atmosfære. Prøv denne tilnærmingen i en ny øvelse: Ta opp trygge vanlige mekaniske lyder og sammenlign bearbeidede versjoner ved behagelig lydnivå.",
+          "fr": "Le réalisateur évoque le bruit industriel comme élément de l'atmosphère. Tester cette approche dans un nouvel exercice : Enregistrer des sons mécaniques ordinaires sans danger et comparer des versions transformées à volume confortable.",
+          "pt": "O realizador aborda ruído industrial como parte da atmosfera. Testar esta abordagem num novo exercício: Gravar sons mecânicos comuns seguros e comparar versões transformadas a volume confortável."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_the_shining_1980",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Set-camera collaboration, repeatable framing and sound-image continuity",
+      "nb": "Samarbeid mellom scenografi og kamera, gjentakbare utsnitt og lyd-bilde-kontinuitet",
+      "fr": "Collaboration décor-caméra, cadrages reproductibles et continuité son-image",
+      "pt": "Colaboração entre cenografia e câmara, enquadramentos repetíveis e continuidade som-imagem"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "The Steadicam and The Shining Revisited",
+        "publisher": "American Cinematographer",
+        "url": "https://theasc.com/articles/steadicam-shining-revisited"
+      },
+      {
+        "id": "s1",
+        "title": "Photographing Stanley Kubrick's The Shining",
+        "publisher": "American Cinematographer",
+        "url": "https://theasc.com/articles/flashback-the-shining"
+      },
+      {
+        "id": "s2",
+        "title": "Come Play with The Shining",
+        "publisher": "The New Yorker",
+        "url": "https://www.newyorker.com/culture/culture-desk/come-play-with-the-shining"
+      }
+    ],
+    "questions": [
+      {
+        "id": "the-shining-design",
+        "area": "research",
+        "prompt": {
+          "en": "Alcott and Brown describe collaboration between set design and camera planning. Which approach would you test in a new production exercise?",
+          "nb": "Alcott og Brown beskriver samarbeid mellom scenografi og kameraplanlegging. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Alcott et Brown décrivent la collaboration entre décors et préparation caméra. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Alcott e Brown descrevem colaboração entre cenografia e planeamento de câmara. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Build a scale model of a neutral fictional interior and review light and framing together",
+              "nb": "Bygg en målestokksmodell av et nøytralt fiktivt interiør og gjennomgå lys og utsnitt sammen",
+              "fr": "Construire une maquette d'intérieur fictif neutre et examiner lumière et cadre ensemble",
+              "pt": "Construir maquete de interior fictício neutro e rever luz e enquadramento em conjunto"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Finish the set before consulting the camera and lighting departments",
+              "nb": "Ferdigstill settet før kamera- og lysavdelingene konsulteres",
+              "fr": "Terminer le décor avant de consulter les équipes caméra et lumière",
+              "pt": "Finalizar cenário antes de consultar equipas de câmara e luz"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Finalize the approach before reviewing evidence and consulting relevant collaborators",
+              "nb": "Fastsett tilnærmingen før dokumentasjon gjennomgås og relevante samarbeidspartnere konsulteres",
+              "fr": "Finaliser l'approche avant d'examiner les sources et consulter les collaborateurs concernés",
+              "pt": "Finalizar abordagem antes de rever fontes e consultar colaboradores relevantes"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Alcott and Brown describe collaboration between set design and camera planning. Test this approach in a new exercise: Build a scale model of a neutral fictional interior and review light and framing together.",
+          "nb": "Alcott og Brown beskriver samarbeid mellom scenografi og kameraplanlegging. Prøv denne tilnærmingen i en ny øvelse: Bygg en målestokksmodell av et nøytralt fiktivt interiør og gjennomgå lys og utsnitt sammen.",
+          "fr": "Alcott et Brown décrivent la collaboration entre décors et préparation caméra. Tester cette approche dans un nouvel exercice : Construire une maquette d'intérieur fictif neutre et examiner lumière et cadre ensemble.",
+          "pt": "Alcott e Brown descrevem colaboração entre cenografia e planeamento de câmara. Testar esta abordagem num novo exercício: Construir maquete de interior fictício neutro e rever luz e enquadramento em conjunto."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "the-shining-framing",
+        "area": "camera",
+        "prompt": {
+          "en": "Brown describes exacting repeatability and deliberate lens height. Which approach would you test in a new production exercise?",
+          "nb": "Brown beskriver presis gjentakbarhet og bevisst objektivhøyde. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Brown décrit une répétabilité précise et une hauteur d'objectif réfléchie. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Brown descreve repetibilidade precisa e altura de objetiva deliberada. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Approve the visual setup without comparing the recorded tests",
+              "nb": "Godkjenn bildeoppsettet uten å sammenligne testopptakene",
+              "fr": "Approuver le dispositif visuel sans comparer les essais enregistrés",
+              "pt": "Aprovar configuração visual sem comparar testes gravados"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare several camera heights for a static tabletop architecture study",
+              "nb": "Sammenlign flere kamerahøyder i en statisk arkitekturstudie med bordmodell",
+              "fr": "Comparer plusieurs hauteurs de caméra dans une étude statique de maquette architecturale",
+              "pt": "Comparar várias alturas de câmara em estudo estático de maquete arquitetónica"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Change camera height arbitrarily between matching reference frames",
+              "nb": "Endre kamerahøyden vilkårlig mellom samsvarende referansebilder",
+              "fr": "Modifier arbitrairement la hauteur de caméra entre images de référence correspondantes",
+              "pt": "Alterar altura da câmara arbitrariamente entre imagens de referência correspondentes"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Brown describes exacting repeatability and deliberate lens height. Test this approach in a new exercise: Compare several camera heights for a static tabletop architecture study.",
+          "nb": "Brown beskriver presis gjentakbarhet og bevisst objektivhøyde. Prøv denne tilnærmingen i en ny øvelse: Sammenlign flere kamerahøyder i en statisk arkitekturstudie med bordmodell.",
+          "fr": "Brown décrit une répétabilité précise et une hauteur d'objectif réfléchie. Tester cette approche dans un nouvel exercice : Comparer plusieurs hauteurs de caméra dans une étude statique de maquette architecturale.",
+          "pt": "Brown descreve repetibilidade precisa e altura de objetiva deliberada. Testar esta abordagem num novo exercício: Comparar várias alturas de câmara em estudo estático de maquete arquitetónica."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "the-shining-continuity",
+        "area": "editing",
+        "prompt": {
+          "en": "The craft overview highlights slow pacing and cumulative sound-image construction. Which approach would you test in a new production exercise?",
+          "nb": "Fagoversikten fremhever langsom rytme og gradvis lyd-bilde-oppbygging. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "L'analyse souligne le rythme lent et la construction cumulative du son et de l'image. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "A análise destaca ritmo lento e construção cumulativa de som e imagem. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Cut every architectural image to an identical duration without checking flow",
+              "nb": "Klipp alle arkitekturbilder til identisk varighet uten å sjekke flyten",
+              "fr": "Donner à chaque image architecturale une durée identique sans vérifier la fluidité",
+              "pt": "Dar duração idêntica a cada imagem arquitetónica sem verificar fluidez"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Approve the first assembly before reviewing the complete sequence",
+              "nb": "Godkjenn første sammenklipp før hele sekvensen gjennomgås",
+              "fr": "Approuver le premier montage avant de revoir toute la séquence",
+              "pt": "Aprovar primeira montagem antes de rever toda a sequência"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare duration and room-tone continuity in an original neutral architectural montage",
+              "nb": "Sammenlign varighet og romlydkontinuitet i en original nøytral arkitekturmontasje",
+              "fr": "Comparer durée et continuité d'ambiance dans un montage architectural neutre original",
+              "pt": "Comparar duração e continuidade de ambiente em montagem arquitetónica neutra original"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The craft overview highlights slow pacing and cumulative sound-image construction. Test this approach in a new exercise: Compare duration and room-tone continuity in an original neutral architectural montage.",
+          "nb": "Fagoversikten fremhever langsom rytme og gradvis lyd-bilde-oppbygging. Prøv denne tilnærmingen i en ny øvelse: Sammenlign varighet og romlydkontinuitet i en original nøytral arkitekturmontasje.",
+          "fr": "L'analyse souligne le rythme lent et la construction cumulative du son et de l'image. Tester cette approche dans un nouvel exercice : Comparer durée et continuité d'ambiance dans un montage architectural neutre original.",
+          "pt": "A análise destaca ritmo lento e construção cumulativa de som e imagem. Testar esta abordagem num novo exercício: Comparar duração e continuidade de ambiente em montagem arquitetónica neutra original."
+        },
+        "sourceIds": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_3_iron_2004",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Nonverbal performance, object motifs and elliptical editing",
+      "nb": "Nonverbalt skuespill, gjenstandsmotiver og elliptisk klipping",
+      "fr": "Jeu non verbal, motifs d'objets et montage elliptique",
+      "pt": "Atuação não verbal, motivos de objetos e montagem elíptica"
+    },
+    "sources": [
+      {
+        "id": "s4",
+        "title": "Bin-jip",
+        "publisher": "International Film Festival Rotterdam",
+        "url": "https://iffr.com/en/iffr/2006/films/bin-jip"
+      },
+      {
+        "id": "s5",
+        "title": "3-Iron",
+        "publisher": "Museum of Modern Art",
+        "url": "https://www.moma.org/calendar/film/597"
+      },
+      {
+        "id": "s6",
+        "title": "Kim Ki-duk: About Cinema",
+        "publisher": "FIPRESCI",
+        "url": "https://fipresci.org/report/kim-ki-duk-about-cinema/"
+      },
+      {
+        "id": "s7",
+        "title": "Kim Ki-duk on 3-Iron",
+        "publisher": "UCLA International Institute",
+        "url": "https://international.ucla.edu/institute/article/26962"
+      }
+    ],
+    "questions": [
+      {
+        "id": "3-iron-gesture",
+        "area": "research",
+        "prompt": {
+          "en": "The sources discuss the filmmaker's recurring use of characters who speak very little. Which approach would you test in a new production exercise?",
+          "nb": "Kildene omtaler filmskaperens gjentatte bruk av karakterer som snakker svært lite. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources évoquent l'usage récurrent de personnages parlant très peu. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes abordam uso recorrente de personagens que falam muito pouco. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Rehearse a fictional shared household task using gesture instead of explanatory dialogue",
+              "nb": "Prøv en fiktiv felles husoppgave med bevegelser i stedet for forklarende dialog",
+              "fr": "Répéter une tâche domestique fictive commune par les gestes plutôt que le dialogue explicatif",
+              "pt": "Ensaiar tarefa doméstica fictícia partilhada com gestos em vez de diálogo explicativo"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Add spoken explanations for every small gesture",
+              "nb": "Legg til muntlige forklaringer for hver lille bevegelse",
+              "fr": "Ajouter des explications parlées pour chaque petit geste",
+              "pt": "Adicionar explicações faladas para cada pequeno gesto"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Finalize the approach before reviewing evidence and consulting relevant collaborators",
+              "nb": "Fastsett tilnærmingen før dokumentasjon gjennomgås og relevante samarbeidspartnere konsulteres",
+              "fr": "Finaliser l'approche avant d'examiner les sources et consulter les collaborateurs concernés",
+              "pt": "Finalizar abordagem antes de rever fontes e consultar colaboradores relevantes"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sources discuss the filmmaker's recurring use of characters who speak very little. Test this approach in a new exercise: Rehearse a fictional shared household task using gesture instead of explanatory dialogue.",
+          "nb": "Kildene omtaler filmskaperens gjentatte bruk av karakterer som snakker svært lite. Prøv denne tilnærmingen i en ny øvelse: Prøv en fiktiv felles husoppgave med bevegelser i stedet for forklarende dialog.",
+          "fr": "Les sources évoquent l'usage récurrent de personnages parlant très peu. Tester cette approche dans un nouvel exercice : Répéter une tâche domestique fictive commune par les gestes plutôt que le dialogue explicatif.",
+          "pt": "As fontes abordam uso recorrente de personagens que falam muito pouco. Testar esta abordagem num novo exercício: Ensaiar tarefa doméstica fictícia partilhada com gestos em vez de diálogo explicativo."
+        },
+        "sourceIds": [
+          "s5",
+          "s6"
+        ]
+      },
+      {
+        "id": "3-iron-objects",
+        "area": "camera",
+        "prompt": {
+          "en": "The sources identify recurring ordinary household objects as visual motifs. Which approach would you test in a new production exercise?",
+          "nb": "Kildene identifiserer gjentatte vanlige husholdningsgjenstander som visuelle motiver. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources identifient des objets domestiques ordinaires récurrents comme motifs visuels. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes identificam objetos domésticos comuns recorrentes como motivos visuais. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Approve the visual setup without comparing the recorded tests",
+              "nb": "Godkjenn bildeoppsettet uten å sammenligne testopptakene",
+              "fr": "Approuver le dispositif visuel sans comparer les essais enregistrés",
+              "pt": "Aprovar configuração visual sem comparar testes gravados"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Photograph an original recurring object in three neutral settings with evolving meaning",
+              "nb": "Fotografer en original gjentakende gjenstand i tre nøytrale miljøer med utviklende mening",
+              "fr": "Photographier un objet récurrent original dans trois lieux neutres avec un sens évolutif",
+              "pt": "Fotografar objeto recorrente original em três ambientes neutros com sentido evolutivo"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Replace the recurring object randomly without preserving its visual identity",
+              "nb": "Bytt den gjentakende gjenstanden tilfeldig uten å bevare dens visuelle identitet",
+              "fr": "Remplacer l'objet récurrent au hasard sans préserver son identité visuelle",
+              "pt": "Substituir objeto recorrente ao acaso sem preservar identidade visual"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sources identify recurring ordinary household objects as visual motifs. Test this approach in a new exercise: Photograph an original recurring object in three neutral settings with evolving meaning.",
+          "nb": "Kildene identifiserer gjentatte vanlige husholdningsgjenstander som visuelle motiver. Prøv denne tilnærmingen i en ny øvelse: Fotografer en original gjentakende gjenstand i tre nøytrale miljøer med utviklende mening.",
+          "fr": "Les sources identifient des objets domestiques ordinaires récurrents comme motifs visuels. Tester cette approche dans un nouvel exercice : Photographier un objet récurrent original dans trois lieux neutres avec un sens évolutif.",
+          "pt": "As fontes identificam objetos domésticos comuns recorrentes como motivos visuais. Testar esta abordagem num novo exercício: Fotografar objeto recorrente original em três ambientes neutros com sentido evolutivo."
+        },
+        "sourceIds": [
+          "s4",
+          "s7"
+        ]
+      },
+      {
+        "id": "3-iron-ellipsis",
+        "area": "editing",
+        "prompt": {
+          "en": "MoMA and the filmmaker discuss ellipsis and an intentionally uncertain reality-fantasy boundary. Which approach would you test in a new production exercise?",
+          "nb": "MoMA og filmskaperen omtaler ellipse og en bevisst uavklart grense mellom virkelighet og fantasi. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "MoMA et le cinéaste évoquent l'ellipse et une frontière volontairement incertaine entre réalité et fantaisie. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "MoMA e o cineasta abordam elipse e fronteira deliberadamente incerta entre realidade e fantasia. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Resolve every ambiguity with an explanatory title card",
+              "nb": "Avklar hver tvetydighet med et forklarende tekstkort",
+              "fr": "Résoudre chaque ambiguïté par un carton explicatif",
+              "pt": "Resolver cada ambiguidade com cartão explicativo"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Approve the first assembly before reviewing the complete sequence",
+              "nb": "Godkjenn første sammenklipp før hele sekvensen gjennomgås",
+              "fr": "Approuver le premier montage avant de revoir toute la séquence",
+              "pt": "Aprovar primeira montagem antes de rever toda a sequência"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare two edits of an original harmless daydream with different amounts of explanation",
+              "nb": "Sammenlign to klipp av en original ufarlig dagdrøm med ulik mengde forklaring",
+              "fr": "Comparer deux montages d'une rêverie originale inoffensive avec différents degrés d'explication",
+              "pt": "Comparar duas montagens de devaneio original inofensivo com graus diferentes de explicação"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "MoMA and the filmmaker discuss ellipsis and an intentionally uncertain reality-fantasy boundary. Test this approach in a new exercise: Compare two edits of an original harmless daydream with different amounts of explanation.",
+          "nb": "MoMA og filmskaperen omtaler ellipse og en bevisst uavklart grense mellom virkelighet og fantasi. Prøv denne tilnærmingen i en ny øvelse: Sammenlign to klipp av en original ufarlig dagdrøm med ulik mengde forklaring.",
+          "fr": "MoMA et le cinéaste évoquent l'ellipse et une frontière volontairement incertaine entre réalité et fantaisie. Tester cette approche dans un nouvel exercice : Comparer deux montages d'une rêverie originale inoffensive avec différents degrés d'explication.",
+          "pt": "MoMA e o cineasta abordam elipse e fronteira deliberadamente incerta entre realidade e fantasia. Testar esta abordagem num novo exercício: Comparar duas montagens de devaneio original inofensivo com graus diferentes de explicação."
+        },
+        "sourceIds": [
+          "s5",
+          "s7"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_the_lost_weekend_1945",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Adaptation, researched set design and documentary-noir contrast",
+      "nb": "Adaptasjon, kildebasert scenografi og dokumentarisk noir-kontrast",
+      "fr": "Adaptation, décors documentés et contraste documentaire-noir",
+      "pt": "Adaptação, cenografia documentada e contraste documental-noir"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "The Lost Weekend",
+        "publisher": "AFI Catalog",
+        "url": "https://catalog.afi.com/Film/24487-THE-LOST-WEEKEND"
+      },
+      {
+        "id": "s1",
+        "title": "Meet whiplash Wilder: Billy Wilder interviewed in 1967",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/sight-and-sound/interviews/meet-whiplash-wilder-billy-wilder-interviewed-1967"
+      },
+      {
+        "id": "s2",
+        "title": "2011 National Film Registry More Than a Box of Chocolates",
+        "publisher": "Library of Congress",
+        "url": "https://www.loc.gov/item/prn-11-240/2011-national-film-registry-more-than-a-box-of-chocolates/"
+      }
+    ],
+    "questions": [
+      {
+        "id": "the-lost-weekend-adaptation",
+        "area": "research",
+        "prompt": {
+          "en": "Wilder describes adapting a novel despite institutional resistance. Which approach would you test in a new production exercise?",
+          "nb": "Wilder beskriver adaptasjon av en roman til tross for institusjonell motstand. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Wilder décrit l'adaptation d'un roman malgré des résistances institutionnelles. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Wilder descreve adaptação de romance apesar de resistência institucional. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Identify the central social theme of an original adaptation and document editorial compromises",
+              "nb": "Identifiser hovedtemaet i en original adaptasjon og dokumenter redaksjonelle kompromisser",
+              "fr": "Identifier le thème social central d'une adaptation originale et documenter les compromis éditoriaux",
+              "pt": "Identificar tema social central de adaptação original e documentar compromissos editoriais"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Remove the central theme before discussing why the adaptation matters",
+              "nb": "Fjern hovedtemaet før det drøftes hvorfor adaptasjonen er viktig",
+              "fr": "Supprimer le thème central avant de discuter de l'intérêt de l'adaptation",
+              "pt": "Remover tema central antes de discutir importância da adaptação"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Finalize the approach before reviewing evidence and consulting relevant collaborators",
+              "nb": "Fastsett tilnærmingen før dokumentasjon gjennomgås og relevante samarbeidspartnere konsulteres",
+              "fr": "Finaliser l'approche avant d'examiner les sources et consulter les collaborateurs concernés",
+              "pt": "Finalizar abordagem antes de rever fontes e consultar colaboradores relevantes"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Wilder describes adapting a novel despite institutional resistance. Test this approach in a new exercise: Identify the central social theme of an original adaptation and document editorial compromises.",
+          "nb": "Wilder beskriver adaptasjon av en roman til tross for institusjonell motstand. Prøv denne tilnærmingen i en ny øvelse: Identifiser hovedtemaet i en original adaptasjon og dokumenter redaksjonelle kompromisser.",
+          "fr": "Wilder décrit l'adaptation d'un roman malgré des résistances institutionnelles. Tester cette approche dans un nouvel exercice : Identifier le thème social central d'une adaptation originale et documenter les compromis éditoriaux.",
+          "pt": "Wilder descreve adaptação de romance apesar de resistência institucional. Testar esta abordagem num novo exercício: Identificar tema social central de adaptação original e documentar compromissos editoriais."
+        },
+        "sourceIds": [
+          "s0",
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "id": "the-lost-weekend-sets",
+        "area": "research",
+        "prompt": {
+          "en": "Wilder describes researching real interiors and recreating them in the studio. Which approach would you test in a new production exercise?",
+          "nb": "Wilder beskriver research i virkelige interiører og rekonstruksjon i studio. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Wilder décrit la recherche d'intérieurs réels et leur reconstruction en studio. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Wilder descreve pesquisa de interiores reais e reconstrução em estúdio. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Finalize the approach before reviewing evidence and consulting relevant collaborators",
+              "nb": "Fastsett tilnærmingen før dokumentasjon gjennomgås og relevante samarbeidspartnere konsulteres",
+              "fr": "Finaliser l'approche avant d'examiner les sources et consulter les collaborateurs concernés",
+              "pt": "Finalizar abordagem antes de rever fontes e consultar colaboradores relevantes"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Use permitted architectural references to design an original generic interior with consistent proportions",
+              "nb": "Bruk godkjente arkitekturreferanser til å utforme et originalt generisk interiør med konsistente proporsjoner",
+              "fr": "Utiliser des références architecturales autorisées pour concevoir un intérieur original aux proportions cohérentes",
+              "pt": "Usar referências arquitetónicas autorizadas para conceber interior original com proporções coerentes"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Design an institutional set solely from stereotypes without consulting references",
+              "nb": "Utform et institusjonssett utelukkende fra stereotypier uten referanser",
+              "fr": "Concevoir un décor institutionnel uniquement à partir de stéréotypes sans références",
+              "pt": "Conceber cenário institucional apenas com estereótipos sem referências"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Wilder describes researching real interiors and recreating them in the studio. Test this approach in a new exercise: Use permitted architectural references to design an original generic interior with consistent proportions.",
+          "nb": "Wilder beskriver research i virkelige interiører og rekonstruksjon i studio. Prøv denne tilnærmingen i en ny øvelse: Bruk godkjente arkitekturreferanser til å utforme et originalt generisk interiør med konsistente proporsjoner.",
+          "fr": "Wilder décrit la recherche d'intérieurs réels et leur reconstruction en studio. Tester cette approche dans un nouvel exercice : Utiliser des références architecturales autorisées pour concevoir un intérieur original aux proportions cohérentes.",
+          "pt": "Wilder descreve pesquisa de interiores reais e reconstrução em estúdio. Testar esta abordagem num novo exercício: Usar referências arquitetónicas autorizadas para conceber interior original com proporções coerentes."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "the-lost-weekend-contrast",
+        "area": "camera",
+        "prompt": {
+          "en": "The Library of Congress describes the film's combination of expressionist noir and documentary realism. Which approach would you test in a new production exercise?",
+          "nb": "Library of Congress beskriver filmens kombinasjon av ekspresjonistisk noir og dokumentarisk realisme. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "La Bibliothèque du Congrès décrit l'association du noir expressionniste et du réalisme documentaire. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "A Biblioteca do Congresso descreve combinação de noir expressionista e realismo documental. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Use expressionist contrast throughout without assessing the change in perspective",
+              "nb": "Bruk ekspresjonistisk kontrast hele veien uten å vurdere perspektivendringen",
+              "fr": "Utiliser le contraste expressionniste partout sans évaluer le changement de perspective",
+              "pt": "Usar contraste expressionista sempre sem avaliar mudança de perspetiva"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Approve the visual setup without comparing the recorded tests",
+              "nb": "Godkjenn bildeoppsettet uten å sammenligne testopptakene",
+              "fr": "Approuver le dispositif visuel sans comparer les essais enregistrés",
+              "pt": "Aprovar configuração visual sem comparar testes gravados"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare naturalistic and expressionist lighting of the same original neutral room",
+              "nb": "Sammenlign naturalistisk og ekspresjonistisk lyssetting av samme originale nøytrale rom",
+              "fr": "Comparer éclairages naturaliste et expressionniste du même intérieur neutre original",
+              "pt": "Comparar iluminação naturalista e expressionista do mesmo interior neutro original"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The Library of Congress describes the film's combination of expressionist noir and documentary realism. Test this approach in a new exercise: Compare naturalistic and expressionist lighting of the same original neutral room.",
+          "nb": "Library of Congress beskriver filmens kombinasjon av ekspresjonistisk noir og dokumentarisk realisme. Prøv denne tilnærmingen i en ny øvelse: Sammenlign naturalistisk og ekspresjonistisk lyssetting av samme originale nøytrale rom.",
+          "fr": "La Bibliothèque du Congrès décrit l'association du noir expressionniste et du réalisme documentaire. Tester cette approche dans un nouvel exercice : Comparer éclairages naturaliste et expressionniste du même intérieur neutre original.",
+          "pt": "A Biblioteca do Congresso descreve combinação de noir expressionista e realismo documental. Testar esta abordagem num novo exercício: Comparar iluminação naturalista e expressionista do mesmo interior neutro original."
+        },
+        "sourceIds": [
+          "s0",
+          "s2"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_leaving_neverland_2019",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Interview ethics, parallel documentary structure and editorial accountability",
+      "nb": "Intervjuetikk, parallell dokumentarstruktur og redaksjonelt ansvar",
+      "fr": "Éthique de l'entretien, structure documentaire parallèle et responsabilité éditoriale",
+      "pt": "Ética de entrevista, estrutura documental paralela e responsabilidade editorial"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Channel 4 and HBO to air Leaving Neverland",
+        "publisher": "Channel 4",
+        "url": "https://www.channel4.com/press/news/channel-4-and-hbo-air-leaving-neverland-wt"
+      },
+      {
+        "id": "s2",
+        "title": "Leaving Neverland",
+        "publisher": "British Council UK Films Database",
+        "url": "https://filmsandfestivals.britishcouncil.org/projects/leaving-neverland"
+      },
+      {
+        "id": "s3",
+        "title": "Leaving Neverland",
+        "publisher": "Apple TV",
+        "url": "https://tv.apple.com/no/show/leaving-neverland/umc.cmc.3hzfths3b4sbp7650g5lwsnm7"
+      },
+      {
+        "id": "s5",
+        "title": "Dan Reed on the fallout from his Michael Jackson films",
+        "publisher": "The Guardian",
+        "url": "https://www.theguardian.com/tv-and-radio/2025/mar/14/dan-reed-fallout-michael-jackson-films-neverland"
+      }
+    ],
+    "questions": [
+      {
+        "id": "leaving-neverland-interview",
+        "area": "research",
+        "prompt": {
+          "en": "The commissioning and interview accounts describe a witness-centered interview method. Which approach would you test in a new production exercise?",
+          "nb": "Bestillings- og intervjukildene beskriver en vitnesentrert intervjumetode. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources de commande et d'entretien décrivent une méthode centrée sur les témoins. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes de encomenda e entrevista descrevem método centrado nas testemunhas. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Plan a voluntary interview on an ordinary topic with informed consent and open questions",
+              "nb": "Planlegg et frivillig intervju om et vanlig tema med informert samtykke og åpne spørsmål",
+              "fr": "Préparer un entretien volontaire sur un sujet ordinaire avec consentement éclairé et questions ouvertes",
+              "pt": "Planear entrevista voluntária sobre tema comum com consentimento informado e perguntas abertas"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Pressure participants to reveal private experiences for dramatic effect",
+              "nb": "Press deltakere til å røpe private erfaringer for dramatisk effekt",
+              "fr": "Faire pression sur les participants pour révéler des expériences privées",
+              "pt": "Pressionar participantes a revelar experiências privadas para efeito dramático"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Finalize the approach before reviewing evidence and consulting relevant collaborators",
+              "nb": "Fastsett tilnærmingen før dokumentasjon gjennomgås og relevante samarbeidspartnere konsulteres",
+              "fr": "Finaliser l'approche avant d'examiner les sources et consulter les collaborateurs concernés",
+              "pt": "Finalizar abordagem antes de rever fontes e consultar colaboradores relevantes"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The commissioning and interview accounts describe a witness-centered interview method. Test this approach in a new exercise: Plan a voluntary interview on an ordinary topic with informed consent and open questions.",
+          "nb": "Bestillings- og intervjukildene beskriver en vitnesentrert intervjumetode. Prøv denne tilnærmingen i en ny øvelse: Planlegg et frivillig intervju om et vanlig tema med informert samtykke og åpne spørsmål.",
+          "fr": "Les sources de commande et d'entretien décrivent une méthode centrée sur les témoins. Tester cette approche dans un nouvel exercice : Préparer un entretien volontaire sur un sujet ordinaire avec consentement éclairé et questions ouvertes.",
+          "pt": "As fontes de encomenda e entrevista descrevem método centrado nas testemunhas. Testar esta abordagem num novo exercício: Planear entrevista voluntária sobre tema comum com consentimento informado e perguntas abertas."
+        },
+        "sourceIds": [
+          "s0",
+          "s5"
+        ]
+      },
+      {
+        "id": "leaving-neverland-parallel",
+        "area": "editing",
+        "prompt": {
+          "en": "The production records document two episodes organized around parallel accounts. Which approach would you test in a new production exercise?",
+          "nb": "Produksjonskildene dokumenterer to episoder organisert rundt parallelle beretninger. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les archives documentent deux épisodes organisés autour de récits parallèles. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Os registos documentam dois episódios organizados em torno de relatos paralelos. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Approve the first assembly before reviewing the complete sequence",
+              "nb": "Godkjenn første sammenklipp før hele sekvensen gjennomgås",
+              "fr": "Approuver le premier montage avant de revoir toute la séquence",
+              "pt": "Aprovar primeira montagem antes de rever toda a sequência"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Map two consented fictional interview sequences while preserving each speaker's context",
+              "nb": "Kartlegg to avtalte fiktive intervjusekvenser og bevar hver talers kontekst",
+              "fr": "Cartographier deux séquences d'entretiens fictifs consentis en préservant le contexte de chacun",
+              "pt": "Mapear duas sequências de entrevistas fictícias consentidas preservando contexto de cada pessoa"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Combine statements to imply an agreement the speakers never expressed",
+              "nb": "Kombiner utsagn slik at de antyder en enighet talerne aldri uttrykte",
+              "fr": "Combiner des déclarations pour suggérer un accord jamais exprimé",
+              "pt": "Combinar declarações para sugerir acordo nunca expresso"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The production records document two episodes organized around parallel accounts. Test this approach in a new exercise: Map two consented fictional interview sequences while preserving each speaker's context.",
+          "nb": "Produksjonskildene dokumenterer to episoder organisert rundt parallelle beretninger. Prøv denne tilnærmingen i en ny øvelse: Kartlegg to avtalte fiktive intervjusekvenser og bevar hver talers kontekst.",
+          "fr": "Les archives documentent deux épisodes organisés autour de récits parallèles. Tester cette approche dans un nouvel exercice : Cartographier deux séquences d'entretiens fictifs consentis en préservant le contexte de chacun.",
+          "pt": "Os registos documentam dois episódios organizados em torno de relatos paralelos. Testar esta abordagem num novo exercício: Mapear duas sequências de entrevistas fictícias consentidas preservando contexto de cada pessoa."
+        },
+        "sourceIds": [
+          "s0",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "id": "leaving-neverland-accountability",
+        "area": "research",
+        "prompt": {
+          "en": "The sources document an interview-led documentary rather than independent adjudication of allegations. Which approach would you test in a new production exercise?",
+          "nb": "Kildene dokumenterer en intervjudrevet dokumentar, ikke en uavhengig avgjørelse av påstander. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources documentent un documentaire d'entretiens et non une décision indépendante sur des allégations. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes documentam um documentário de entrevistas e não uma decisão independente sobre alegações. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Treat any edited interview as conclusive independent proof of every claim",
+              "nb": "Behandle ethvert redigert intervju som endelig uavhengig bevis for alle påstander",
+              "fr": "Traiter tout entretien monté comme preuve indépendante définitive de chaque affirmation",
+              "pt": "Tratar entrevista montada como prova independente definitiva de cada afirmação"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Finalize the approach before reviewing evidence and consulting relevant collaborators",
+              "nb": "Fastsett tilnærmingen før dokumentasjon gjennomgås og relevante samarbeidspartnere konsulteres",
+              "fr": "Finaliser l'approche avant d'examiner les sources et consulter les collaborateurs concernés",
+              "pt": "Finalizar abordagem antes de rever fontes e consultar colaboradores relevantes"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Keep a claim ledger separating testimony, corroboration, responses and unresolved questions",
+              "nb": "Før en påstandslogg som skiller vitnesbyrd, bekreftelse, tilsvar og uavklarte spørsmål",
+              "fr": "Tenir un registre séparant témoignages, corroboration, réponses et questions ouvertes",
+              "pt": "Manter registo separando testemunhos, corroboração, respostas e questões abertas"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sources document an interview-led documentary rather than independent adjudication of allegations. Test this approach in a new exercise: Keep a claim ledger separating testimony, corroboration, responses and unresolved questions.",
+          "nb": "Kildene dokumenterer en intervjudrevet dokumentar, ikke en uavhengig avgjørelse av påstander. Prøv denne tilnærmingen i en ny øvelse: Før en påstandslogg som skiller vitnesbyrd, bekreftelse, tilsvar og uavklarte spørsmål.",
+          "fr": "Les sources documentent un documentaire d'entretiens et non une décision indépendante sur des allégations. Tester cette approche dans un nouvel exercice : Tenir un registre séparant témoignages, corroboration, réponses et questions ouvertes.",
+          "pt": "As fontes documentam um documentário de entrevistas e não uma decisão independente sobre alegações. Testar esta abordagem num novo exercício: Manter registo separando testemunhos, corroboração, respostas e questões abertas."
+        },
+        "sourceIds": [
+          "s0",
+          "s2",
+          "s5"
+        ]
+      }
+    ]
   }
 ] as const satisfies readonly SourceBackedCaseWorkshop[];

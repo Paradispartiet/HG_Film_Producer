@@ -469,15 +469,20 @@ const ids = [
   "scenario_once_upon_a_time_in_hollywood_2019",
   "scenario_lost_in_translation_2003",
   "scenario_12_angry_men_1957",
+  "scenario_the_machinist_2004",
+  "scenario_the_shining_1980",
+  "scenario_3_iron_2004",
+  "scenario_the_lost_weekend_1945",
+  "scenario_leaving_neverland_2019",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly four hundred and sixty existing cases have one thousand three hundred and eighty original, source-backed decisions", () => {
+test("Exactly four hundred and sixty-five existing cases have one thousand three hundred and ninety-five original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 460);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1380);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 465);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1395);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -972,6 +977,15 @@ test("Exactly four hundred and sixty existing cases have one thousand three hund
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_the_machinist_2004","scenario_the_shining_1980","scenario_3_iron_2004","scenario_the_lost_weekend_1945","scenario_leaving_neverland_2019"].includes(workshop.scenarioId)) {
+      const configs: Record<string, string> = {"scenario_the_machinist_2004":"src/ui/data/scenarioProductionVerification.ts","scenario_the_shining_1980":"src/ui/data/scenarioProductionVerification.ts","scenario_3_iron_2004":"src/ui/data/scenarioProductionVerificationSouthKoreanGenreSystemsBatch.ts","scenario_the_lost_weekend_1945":"src/ui/data/scenarioProductionVerificationCrimeNoirTransformationsBatch.ts","scenario_leaving_neverland_2019":"src/ui/data/scenarioProductionVerificationLeavingNeverland.ts"};
+      assert.ok(seeds.scenarios.some((s: {id: string}) => s.id === workshop.scenarioId));
+      const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
+      const start = verification.indexOf('scenarioId: "' + workshop.scenarioId + '"');
+      assert.ok(start >= 0);
+      const next = verification.indexOf('scenarioId: "', start + 15);
+      const record = verification.slice(start, next < 0 ? undefined : next);
+      for (const source of workshop.sources) assert.ok(record.includes(source.url));
     } else if (["scenario_dogtooth_2009","scenario_the_hunt_2012","scenario_the_measure_of_a_man_2015","scenario_revanche_2008","scenario_the_man_without_a_past_2002","scenario_detachment_2011","scenario_halloween_1978","scenario_once_upon_a_time_in_hollywood_2019","scenario_lost_in_translation_2003","scenario_12_angry_men_1957"].includes(workshop.scenarioId)) {
       const configs: Record<string, string> = {"scenario_dogtooth_2009":"src/ui/data/scenarioProductionVerificationEuropeanPressureBatch.ts","scenario_the_hunt_2012":"src/ui/data/scenarioProductionVerificationEuropeanPressureBatch.ts","scenario_the_measure_of_a_man_2015":"src/ui/data/scenarioProductionVerificationEuropeanPressureBatch.ts","scenario_revanche_2008":"src/ui/data/scenarioProductionVerificationEuropeanPressureBatch.ts","scenario_the_man_without_a_past_2002":"src/ui/data/scenarioProductionVerificationNordicMinimalistSocialSystemsBatch.ts","scenario_detachment_2011":"src/ui/data/scenarioProductionVerificationNextFour2010_2011Batch.ts","scenario_halloween_1978":"src/ui/data/scenarioProductionVerificationTechnologyBatch.ts","scenario_once_upon_a_time_in_hollywood_2019":"src/ui/data/scenarioProductionVerificationOnceUponATimeInHollywood.ts","scenario_lost_in_translation_2003":"src/ui/data/scenarioProductionVerification.ts","scenario_12_angry_men_1957":"src/ui/data/scenarioProductionVerification.ts"};
       assert.ok(seeds.scenarios.some((s: {id: string}) => s.id === workshop.scenarioId));
@@ -2108,4 +2122,13 @@ test("Twenty-third world cinema round preserves film-specific decisions", () => 
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_once_upon_a_time_in_hollywood_2019")?.questions.map(q => q.id), ["once-upon-a-time-in-hollywood-locations","once-upon-a-time-in-hollywood-formats","once-upon-a-time-in-hollywood-radio"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_lost_in_translation_2003")?.questions.map(q => q.id), ["lost-in-translation-tokyo","lost-in-translation-scale","lost-in-translation-music"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_12_angry_men_1957")?.questions.map(q => q.id), ["12-angry-men-rehearsal","12-angry-men-lens","12-angry-men-set"]);
+});
+
+
+test("Twenty-fourth world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_machinist_2004")?.questions.map(q => q.id), ["the-machinist-location","the-machinist-rhythm","the-machinist-sound"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_shining_1980")?.questions.map(q => q.id), ["the-shining-design","the-shining-framing","the-shining-continuity"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_3_iron_2004")?.questions.map(q => q.id), ["3-iron-gesture","3-iron-objects","3-iron-ellipsis"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_lost_weekend_1945")?.questions.map(q => q.id), ["the-lost-weekend-adaptation","the-lost-weekend-sets","the-lost-weekend-contrast"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_leaving_neverland_2019")?.questions.map(q => q.id), ["leaving-neverland-interview","leaving-neverland-parallel","leaving-neverland-accountability"]);
 });
