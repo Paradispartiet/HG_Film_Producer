@@ -11804,5 +11804,1985 @@ export const worldCinemaSourceWorkshopsPartTwo = [
         ]
       }
     ]
+  },
+  {
+    "scenarioId": "scenario_mesrine_public_enemy_no_1_2008",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Two-part storytelling, public image and editorial tempo",
+      "nb": "Todelt fortelling, offentlig image og klipperytme",
+      "fr": "Récit en deux parties, image publique et rythme du montage",
+      "pt": "Narrativa em duas partes, imagem pública e ritmo de montagem"
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "title": "Mesrine: L'ennemi public n°1 — dossier de presse",
+        "publisher": "Pathé Distribution",
+        "url": "https://medias.unifrance.org/medias/65/140/35905/presse/mesrine-l-ennemi-public-n-1-dossier-de-presse-francais.pdf"
+      },
+      {
+        "id": "s6",
+        "title": "10 great French gangster films",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/lists/10-great-french-gangster-films"
+      },
+      {
+        "id": "s7",
+        "title": "Mesrine: Public Enemy Number One",
+        "publisher": "The Guardian",
+        "url": "https://www.theguardian.com/film/2009/aug/28/mesrine-public-enemy-review"
+      },
+      {
+        "id": "s8",
+        "title": "Tough Guys",
+        "publisher": "The New Yorker",
+        "url": "https://www.newyorker.com/magazine/2010/08/16/tough-guys"
+      },
+      {
+        "id": "s9",
+        "title": "Interview: Vincent Cassel",
+        "publisher": "KPBS Public Media",
+        "url": "https://www.kpbs.org/news/arts-culture/2010/08/26/interview-vincent-cassel"
+      }
+    ],
+    "questions": [
+      {
+        "id": "mesrine2-structure",
+        "area": "editing",
+        "prompt": {
+          "en": "The sources describe a circular structure across two films. Which approach would you test in a new production exercise?",
+          "nb": "Kildene beskriver en sirkelstruktur på tvers av to filmer. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources décrivent une structure circulaire sur deux films. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes descrevem estrutura circular em dois filmes. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Chart a fictional diptych so its opening and closing scenes change meaning",
+              "nb": "Kartlegg en fiktiv diptyk slik at åpnings- og sluttscenene endrer mening",
+              "fr": "Cartographier un diptyque fictif dont le début et la fin changent de sens",
+              "pt": "Mapear um díptico fictício cujo início e fim mudam de sentido"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Repeat the opening at the end without adding any new context",
+              "nb": "Gjenta åpningen til slutt uten å tilføre ny kontekst",
+              "fr": "Répéter le début à la fin sans ajouter de contexte",
+              "pt": "Repetir o início no final sem acrescentar contexto"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Determine every cut solely by a fixed duration template",
+              "nb": "Bestem alle klipp utelukkende etter en fast varighetsmal",
+              "fr": "Déterminer chaque coupe uniquement selon un modèle de durée fixe",
+              "pt": "Determinar cada corte apenas por modelo de duração fixa"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sources describe a circular structure across two films. Test this approach in a new exercise: Chart a fictional diptych so its opening and closing scenes change meaning.",
+          "nb": "Kildene beskriver en sirkelstruktur på tvers av to filmer. Prøv denne tilnærmingen i en ny øvelse: Kartlegg en fiktiv diptyk slik at åpnings- og sluttscenene endrer mening.",
+          "fr": "Les sources décrivent une structure circulaire sur deux films. Tester cette approche dans un nouvel exercice : Cartographier un diptyque fictif dont le début et la fin changent de sens.",
+          "pt": "As fontes descrevem estrutura circular em dois filmes. Testar esta abordagem num novo exercício: Mapear um díptico fictício cujo início e fim mudam de sentido."
+        },
+        "sourceIds": [
+          "s1",
+          "s8"
+        ]
+      },
+      {
+        "id": "mesrine2-image",
+        "area": "research",
+        "prompt": {
+          "en": "Cassel discusses the difficulty of portraying contradiction without endorsing the subject. Which approach would you test in a new production exercise?",
+          "nb": "Cassel beskriver utfordringen med å vise motsetninger uten å forsvare personen. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Cassel évoque la difficulté de montrer les contradictions sans approuver le personnage. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Cassel descreve a dificuldade de mostrar contradições sem defender a pessoa. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Make all decisions before consulting relevant collaborators",
+              "nb": "Ta alle avgjørelser før relevante samarbeidspartnere konsulteres",
+              "fr": "Prendre toutes les décisions avant de consulter les collaborateurs concernés",
+              "pt": "Tomar todas as decisões antes de consultar colaboradores relevantes"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Separate a fictional character's self-presentation from independent evidence",
+              "nb": "Skill en fiktiv karakters selvpresentasjon fra uavhengig dokumentasjon",
+              "fr": "Distinguer l'image publique d'un personnage fictif des preuves indépendantes",
+              "pt": "Distinguir a autoimagem de uma personagem fictícia de evidência independente"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Treat a character's self-promotion as objective historical truth",
+              "nb": "Behandle karakterens selvpromotering som objektiv historisk sannhet",
+              "fr": "Traiter l'autopromotion du personnage comme vérité historique objective",
+              "pt": "Tratar autopromoção da personagem como verdade histórica objetiva"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Cassel discusses the difficulty of portraying contradiction without endorsing the subject. Test this approach in a new exercise: Separate a fictional character's self-presentation from independent evidence.",
+          "nb": "Cassel beskriver utfordringen med å vise motsetninger uten å forsvare personen. Prøv denne tilnærmingen i en ny øvelse: Skill en fiktiv karakters selvpresentasjon fra uavhengig dokumentasjon.",
+          "fr": "Cassel évoque la difficulté de montrer les contradictions sans approuver le personnage. Tester cette approche dans un nouvel exercice : Distinguer l'image publique d'un personnage fictif des preuves indépendantes.",
+          "pt": "Cassel descreve a dificuldade de mostrar contradições sem defender a pessoa. Testar esta abordagem num novo exercício: Distinguir a autoimagem de uma personagem fictícia de evidência independente."
+        },
+        "sourceIds": [
+          "s8",
+          "s9"
+        ]
+      },
+      {
+        "id": "mesrine2-tempo",
+        "area": "editing",
+        "prompt": {
+          "en": "The sequel's press material and criticism describe a more rapid narrative form. Which approach would you test in a new production exercise?",
+          "nb": "Oppfølgerens pressemateriale og kritikk beskriver en raskere fortellerform. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Le dossier de presse et la critique décrivent une narration plus rapide. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "O material de imprensa e a crítica descrevem uma narrativa mais rápida. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Shorten every shot by the same amount irrespective of meaning",
+              "nb": "Forkort alle bilder like mye uavhengig av mening",
+              "fr": "Raccourcir chaque plan autant indépendamment du sens",
+              "pt": "Encurtar cada plano igualmente independentemente do sentido"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Determine every cut solely by a fixed duration template",
+              "nb": "Bestem alle klipp utelukkende etter en fast varighetsmal",
+              "fr": "Déterminer chaque coupe uniquement selon un modèle de durée fixe",
+              "pt": "Determinar cada corte apenas por modelo de duração fixa"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare two montages of fictional public appearances for clarity and rhythm",
+              "nb": "Sammenlign to montasjer av fiktive offentlige opptredener for tydelighet og rytme",
+              "fr": "Comparer deux montages d'apparitions publiques fictives pour la clarté et le rythme",
+              "pt": "Comparar duas montagens de aparições públicas fictícias pela clareza e ritmo"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sequel's press material and criticism describe a more rapid narrative form. Test this approach in a new exercise: Compare two montages of fictional public appearances for clarity and rhythm.",
+          "nb": "Oppfølgerens pressemateriale og kritikk beskriver en raskere fortellerform. Prøv denne tilnærmingen i en ny øvelse: Sammenlign to montasjer av fiktive offentlige opptredener for tydelighet og rytme.",
+          "fr": "Le dossier de presse et la critique décrivent une narration plus rapide. Tester cette approche dans un nouvel exercice : Comparer deux montages d'apparitions publiques fictives pour la clarté et le rythme.",
+          "pt": "O material de imprensa e a crítica descrevem uma narrativa mais rápida. Testar esta abordagem num novo exercício: Comparar duas montagens de aparições públicas fictícias pela clareza e ritmo."
+        },
+        "sourceIds": [
+          "s1",
+          "s6",
+          "s7"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_mesrine_killer_instinct_2008",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Memoir adaptation, international scheduling and continuity",
+      "nb": "Memoaradaptasjon, internasjonal opptaksplan og kontinuitet",
+      "fr": "Adaptation de mémoires, calendrier international et continuité",
+      "pt": "Adaptação de memórias, calendário internacional e continuidade"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Mesrine: L'instinct de mort",
+        "publisher": "UniFrance",
+        "url": "https://www.unifrance.org/film/28926/mesrine-l-instinct-de-mort"
+      },
+      {
+        "id": "s1",
+        "title": "Mesrine: Part 1 - Killer Instinct",
+        "publisher": "Cineuropa",
+        "url": "https://cineuropa.org/en/film/86431/"
+      },
+      {
+        "id": "s5",
+        "title": "Interview: Vincent Cassel",
+        "publisher": "KPBS Public Media",
+        "url": "https://www.kpbs.org/news/arts-culture/2010/08/26/interview-vincent-cassel"
+      },
+      {
+        "id": "s6",
+        "title": "Anecdotes du film Mesrine: L'Instinct de mort",
+        "publisher": "AlloCiné",
+        "url": "https://www.allocine.fr/film/fichefilm-111809/secrets-tournage/"
+      },
+      {
+        "id": "s7",
+        "title": "Mesrine: Killer Instinct",
+        "publisher": "The Guardian",
+        "url": "https://www.theguardian.com/film/2009/aug/07/mesrine-killer-instinct-film"
+      },
+      {
+        "id": "s9",
+        "title": "It's a weightier Vincent Cassel in Mesrine",
+        "publisher": "Los Angeles Times",
+        "url": "https://www.latimes.com/archives/la-xpm-2010-aug-22-la-ca-vincent-cassel-20100822-story.html"
+      }
+    ],
+    "questions": [
+      {
+        "id": "mesrine1-memoir",
+        "area": "research",
+        "prompt": {
+          "en": "The adaptation draws on a memoir whose perspective requires critical distance. Which approach would you test in a new production exercise?",
+          "nb": "Adaptasjonen bygger på en memoar som krever kritisk avstand til perspektivet. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "L'adaptation repose sur des mémoires dont le point de vue exige une distance critique. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "A adaptação baseia-se em memórias cujo ponto de vista exige distância crítica. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare a memoir claim with independent records before fictionalizing it",
+              "nb": "Sammenlign en memoarpåstand med uavhengige kilder før den fiksjonaliseres",
+              "fr": "Comparer une affirmation autobiographique aux archives indépendantes avant de la fictionnaliser",
+              "pt": "Comparar uma afirmação autobiográfica com registos independentes antes de ficcionalizá-la"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Assume autobiographical claims never require corroboration",
+              "nb": "Anta at selvbiografiske påstander aldri trenger bekreftelse",
+              "fr": "Supposer que les affirmations autobiographiques ne nécessitent jamais de corroboration",
+              "pt": "Supor que afirmações autobiográficas nunca exigem corroboração"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Make all decisions before consulting relevant collaborators",
+              "nb": "Ta alle avgjørelser før relevante samarbeidspartnere konsulteres",
+              "fr": "Prendre toutes les décisions avant de consulter les collaborateurs concernés",
+              "pt": "Tomar todas as decisões antes de consultar colaboradores relevantes"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The adaptation draws on a memoir whose perspective requires critical distance. Test this approach in a new exercise: Compare a memoir claim with independent records before fictionalizing it.",
+          "nb": "Adaptasjonen bygger på en memoar som krever kritisk avstand til perspektivet. Prøv denne tilnærmingen i en ny øvelse: Sammenlign en memoarpåstand med uavhengige kilder før den fiksjonaliseres.",
+          "fr": "L'adaptation repose sur des mémoires dont le point de vue exige une distance critique. Tester cette approche dans un nouvel exercice : Comparer une affirmation autobiographique aux archives indépendantes avant de la fictionnaliser.",
+          "pt": "A adaptação baseia-se em memórias cujo ponto de vista exige distância crítica. Testar esta abordagem num novo exercício: Comparar uma afirmação autobiográfica com registos independentes antes de ficcionalizá-la."
+        },
+        "sourceIds": [
+          "s1",
+          "s5",
+          "s7"
+        ]
+      },
+      {
+        "id": "mesrine1-schedule",
+        "area": "research",
+        "prompt": {
+          "en": "Production accounts document an extended multinational shoot. Which approach would you test in a new production exercise?",
+          "nb": "Produksjonskildene dokumenterer en lang flernasjonal opptaksperiode. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources documentent un long tournage multinational. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes documentam uma rodagem multinacional prolongada. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Make all decisions before consulting relevant collaborators",
+              "nb": "Ta alle avgjørelser før relevante samarbeidspartnere konsulteres",
+              "fr": "Prendre toutes les décisions avant de consulter les collaborateurs concernés",
+              "pt": "Tomar todas as decisões antes de consultar colaboradores relevantes"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Group locations by crew logistics and track continuity across borders",
+              "nb": "Grupper opptakssteder etter teamlogistikk og følg kontinuitet på tvers av grenser",
+              "fr": "Regrouper les lieux selon la logistique et suivre la continuité entre pays",
+              "pt": "Agrupar locais pela logística e acompanhar continuidade entre países"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Plan travel separately from costume and set continuity",
+              "nb": "Planlegg reiser uavhengig av kostyme- og scenografikontinuitet",
+              "fr": "Planifier les déplacements indépendamment de la continuité des costumes et décors",
+              "pt": "Planear viagens separadamente da continuidade de figurinos e cenários"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Production accounts document an extended multinational shoot. Test this approach in a new exercise: Group locations by crew logistics and track continuity across borders.",
+          "nb": "Produksjonskildene dokumenterer en lang flernasjonal opptaksperiode. Prøv denne tilnærmingen i en ny øvelse: Grupper opptakssteder etter teamlogistikk og følg kontinuitet på tvers av grenser.",
+          "fr": "Les sources documentent un long tournage multinational. Tester cette approche dans un nouvel exercice : Regrouper les lieux selon la logistique et suivre la continuité entre pays.",
+          "pt": "As fontes documentam uma rodagem multinacional prolongada. Testar esta abordagem num novo exercício: Agrupar locais pela logística e acompanhar continuidade entre países."
+        },
+        "sourceIds": [
+          "s0",
+          "s6"
+        ]
+      },
+      {
+        "id": "mesrine1-continuity",
+        "area": "camera",
+        "prompt": {
+          "en": "The production used reverse chronology to organize the lead performance. Which approach would you test in a new production exercise?",
+          "nb": "Produksjonen brukte omvendt kronologi for å organisere hovedrollens prestasjon. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "La production utilisait une chronologie inversée pour organiser le jeu principal. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "A produção usou cronologia inversa para organizar a atuação principal. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Choose ageing details independently for each shooting day",
+              "nb": "Velg aldringsdetaljer uavhengig for hver opptaksdag",
+              "fr": "Choisir les détails de vieillissement indépendamment chaque jour",
+              "pt": "Escolher detalhes de envelhecimento independentemente em cada dia"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Change exposure and framing arbitrarily without testing continuity",
+              "nb": "Endre eksponering og utsnitt vilkårlig uten å teste kontinuitet",
+              "fr": "Modifier arbitrairement exposition et cadre sans tester la continuité",
+              "pt": "Alterar exposição e quadro arbitrariamente sem testar continuidade"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Build a chronology chart for reversible costume and makeup changes",
+              "nb": "Bygg et kronologisk skjema for reversible kostyme- og sminkeendringer",
+              "fr": "Créer un tableau chronologique de changements réversibles de costumes et maquillage",
+              "pt": "Criar tabela cronológica de mudanças reversíveis de figurinos e maquilhagem"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The production used reverse chronology to organize the lead performance. Test this approach in a new exercise: Build a chronology chart for reversible costume and makeup changes.",
+          "nb": "Produksjonen brukte omvendt kronologi for å organisere hovedrollens prestasjon. Prøv denne tilnærmingen i en ny øvelse: Bygg et kronologisk skjema for reversible kostyme- og sminkeendringer.",
+          "fr": "La production utilisait une chronologie inversée pour organiser le jeu principal. Tester cette approche dans un nouvel exercice : Créer un tableau chronologique de changements réversibles de costumes et maquillage.",
+          "pt": "A produção usou cronologia inversa para organizar a atuação principal. Testar esta abordagem num novo exercício: Criar tabela cronológica de mudanças reversíveis de figurinos e maquilhagem."
+        },
+        "sourceIds": [
+          "s6",
+          "s9"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_drifters_2015",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Ethical casting, social research and responsive photography",
+      "nb": "Etisk casting, sosial research og responsivt filmfoto",
+      "fr": "Casting éthique, recherche sociale et photographie réactive",
+      "pt": "Elenco ético, pesquisa social e fotografia responsiva"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Drifters",
+        "publisher": "Mer Film",
+        "url": "https://www.merfilm.no/en/films/drifters"
+      },
+      {
+        "id": "s1",
+        "title": "Tjuvheder – socialrealistisk överlevnadsthriller",
+        "publisher": "Sveriges Radio",
+        "url": "https://www.sverigesradio.se/artikel/6278930"
+      },
+      {
+        "id": "s2",
+        "title": "Filmprat: Peter Grönlund og Malin Levanon om Tjuvheder",
+        "publisher": "Montages",
+        "url": "https://montages.no/nyheter/filmprat-en-samtale-med-regissor-peter-gronlund-og-skuespiller-malin-levanon-om-tjuvheder/"
+      },
+      {
+        "id": "s3",
+        "title": "Jag gick ner 25 kilo på fyra månader",
+        "publisher": "Aftonbladet",
+        "url": "https://www.aftonbladet.se/nojesbladet/film/a/6nVga8/jag-gick-ner-25-kilo-pa-4-manader"
+      },
+      {
+        "id": "s4",
+        "title": "Hon spelar hemlös knarklangare",
+        "publisher": "SVT",
+        "url": "https://www.svt.se/kultur/hon-spelar-hemlos-knarklangare"
+      },
+      {
+        "id": "s5",
+        "title": "Tjuvheder / Drifters",
+        "publisher": "San Sebastián International Film Festival",
+        "url": "https://www.sansebastianfestival.com/2015/sections_and_films/new_directors/7/631384/in"
+      }
+    ],
+    "questions": [
+      {
+        "id": "drifters-casting",
+        "area": "research",
+        "prompt": {
+          "en": "Accounts describe a mixed ensemble and a safe production environment. Which approach would you test in a new production exercise?",
+          "nb": "Kildene beskriver et blandet ensemble og et trygt produksjonsmiljø. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources décrivent un ensemble mixte et un environnement de tournage sûr. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes descrevem elenco misto e ambiente de rodagem seguro. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Set consent, support and withdrawal procedures before involving community performers",
+              "nb": "Avklar samtykke, støtte og mulighet til å trekke seg før lokale skuespillere deltar",
+              "fr": "Prévoir consentement, soutien et retrait avant la participation d'acteurs locaux",
+              "pt": "Definir consentimento, apoio e retirada antes da participação de atores locais"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Treat lived experience as permission to demand personal disclosures",
+              "nb": "Behandle levd erfaring som tillatelse til å kreve private avsløringer",
+              "fr": "Traiter l'expérience vécue comme autorisation d'exiger des confidences",
+              "pt": "Tratar experiência vivida como autorização para exigir revelações pessoais"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Make all decisions before consulting relevant collaborators",
+              "nb": "Ta alle avgjørelser før relevante samarbeidspartnere konsulteres",
+              "fr": "Prendre toutes les décisions avant de consulter les collaborateurs concernés",
+              "pt": "Tomar todas as decisões antes de consultar colaboradores relevantes"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Accounts describe a mixed ensemble and a safe production environment. Test this approach in a new exercise: Set consent, support and withdrawal procedures before involving community performers.",
+          "nb": "Kildene beskriver et blandet ensemble og et trygt produksjonsmiljø. Prøv denne tilnærmingen i en ny øvelse: Avklar samtykke, støtte og mulighet til å trekke seg før lokale skuespillere deltar.",
+          "fr": "Les sources décrivent un ensemble mixte et un environnement de tournage sûr. Tester cette approche dans un nouvel exercice : Prévoir consentement, soutien et retrait avant la participation d'acteurs locaux.",
+          "pt": "As fontes descrevem elenco misto e ambiente de rodagem seguro. Testar esta abordagem num novo exercício: Definir consentimento, apoio e retirada antes da participação de atores locais."
+        },
+        "sourceIds": [
+          "s0",
+          "s3",
+          "s4"
+        ]
+      },
+      {
+        "id": "drifters-research",
+        "area": "research",
+        "prompt": {
+          "en": "Grönlund connects the screenplay to social-work knowledge and human dignity. Which approach would you test in a new production exercise?",
+          "nb": "Grönlund knytter manuset til sosialfaglig kunnskap og menneskelig verdighet. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Grönlund relie le scénario au travail social et à la dignité humaine. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Grönlund liga o argumento ao trabalho social e à dignidade humana. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Make all decisions before consulting relevant collaborators",
+              "nb": "Ta alle avgjørelser før relevante samarbeidspartnere konsulteres",
+              "fr": "Prendre toutes les décisions avant de consulter les collaborateurs concernés",
+              "pt": "Tomar todas as decisões antes de consultar colaboradores relevantes"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Use consented consultations to develop fictional characters with distinct everyday needs",
+              "nb": "Bruk konsultasjoner med samtykke til å utvikle fiktive karakterer med egne hverdagsbehov",
+              "fr": "Utiliser des consultations consenties pour développer des personnages fictifs aux besoins distincts",
+              "pt": "Usar consultas consentidas para desenvolver personagens fictícias com necessidades distintas"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Use one stereotype to represent every character's experience",
+              "nb": "Bruk én stereotypi for alle karakterenes erfaringer",
+              "fr": "Utiliser un seul stéréotype pour toutes les expériences",
+              "pt": "Usar um estereótipo para todas as experiências"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Grönlund connects the screenplay to social-work knowledge and human dignity. Test this approach in a new exercise: Use consented consultations to develop fictional characters with distinct everyday needs.",
+          "nb": "Grönlund knytter manuset til sosialfaglig kunnskap og menneskelig verdighet. Prøv denne tilnærmingen i en ny øvelse: Bruk konsultasjoner med samtykke til å utvikle fiktive karakterer med egne hverdagsbehov.",
+          "fr": "Grönlund relie le scénario au travail social et à la dignité humaine. Tester cette approche dans un nouvel exercice : Utiliser des consultations consenties pour développer des personnages fictifs aux besoins distincts.",
+          "pt": "Grönlund liga o argumento ao trabalho social e à dignidade humana. Testar esta abordagem num novo exercício: Usar consultas consentidas para desenvolver personagens fictícias com necessidades distintas."
+        },
+        "sourceIds": [
+          "s2",
+          "s4"
+        ]
+      },
+      {
+        "id": "drifters-camera",
+        "area": "camera",
+        "prompt": {
+          "en": "The production is described as predominantly handheld and close to performers. Which approach would you test in a new production exercise?",
+          "nb": "Produksjonen beskrives som hovedsakelig håndholdt og nær skuespillerne. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "La production est décrite comme principalement à caméra portée près des acteurs. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "A produção é descrita como predominantemente à mão e próxima dos atores. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Prioritize camera proximity over agreed performer boundaries",
+              "nb": "Prioriter kameranærhet fremfor avtalte skuespillergrenser",
+              "fr": "Privilégier la proximité de la caméra aux limites convenues",
+              "pt": "Priorizar proximidade da câmara sobre limites acordados"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Change exposure and framing arbitrarily without testing continuity",
+              "nb": "Endre eksponering og utsnitt vilkårlig uten å teste kontinuitet",
+              "fr": "Modifier arbitrairement exposition et cadre sans tester la continuité",
+              "pt": "Alterar exposição e quadro arbitrariamente sem testar continuidade"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test flexible handheld framing with agreed personal space and clear eyelines",
+              "nb": "Test fleksible håndholdte utsnitt med avtalt personlig rom og tydelige blikkretninger",
+              "fr": "Tester un cadre porté souple avec espace personnel convenu et regards clairs",
+              "pt": "Testar enquadramento à mão flexível com espaço pessoal acordado e olhares claros"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The production is described as predominantly handheld and close to performers. Test this approach in a new exercise: Test flexible handheld framing with agreed personal space and clear eyelines.",
+          "nb": "Produksjonen beskrives som hovedsakelig håndholdt og nær skuespillerne. Prøv denne tilnærmingen i en ny øvelse: Test fleksible håndholdte utsnitt med avtalt personlig rom og tydelige blikkretninger.",
+          "fr": "La production est décrite comme principalement à caméra portée près des acteurs. Tester cette approche dans un nouvel exercice : Tester un cadre porté souple avec espace personnel convenu et regards clairs.",
+          "pt": "A produção é descrita como predominantemente à mão e próxima dos atores. Testar esta abordagem num novo exercício: Testar enquadramento à mão flexível com espaço pessoal acordado e olhares claros."
+        },
+        "sourceIds": [
+          "s1",
+          "s5"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_tradgardsgatan_2017",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Collective production, contrasting memories and rural photography",
+      "nb": "Kollektiv produksjon, kontrasterende minner og landlig filmfoto",
+      "fr": "Production collective, souvenirs contrastés et photographie rurale",
+      "pt": "Produção coletiva, memórias contrastantes e fotografia rural"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Kristoffer Jönsson, årets Guldbaggevinnare",
+        "publisher": "Föreningen Sveriges Filmfotografer",
+        "url": "https://fsfsweden.se/kristoffer-jonsson-arets-guldbaggevinnare/"
+      },
+      {
+        "id": "s2",
+        "title": "Filmer utan stöd",
+        "publisher": "Svenska Filminstitutet",
+        "url": "https://www.filminstitutet.se/sv/nyheter/2019/filmer-utan-stod/"
+      },
+      {
+        "id": "s3",
+        "title": "Karin Franz Körlof: ‘Gick ner fem, sex kilo på några veckor’",
+        "publisher": "Aftonbladet",
+        "url": "https://www.aftonbladet.se/nojesbladet/film/a/4dAmnE/jag-gick-ner-fem-sex-kilo-pa-nagra-veckor"
+      },
+      {
+        "id": "s5",
+        "title": "Guldbaggevinnarna 2019!",
+        "publisher": "Guldbaggegalan",
+        "url": "https://www.guldbaggen.se/guldbaggevinnarna-2019/"
+      },
+      {
+        "id": "s7",
+        "title": "Filmrecension: Trädgårdsgatan",
+        "publisher": "SVT Nyheter",
+        "url": "https://www.svt.se/kultur/filmrecension-tradgardsgatan"
+      },
+      {
+        "id": "s8",
+        "title": "Minnets opålitlighet i Trädgårdsgatan",
+        "publisher": "Sveriges Radio",
+        "url": "https://www.sverigesradio.se/artikel/7011972"
+      }
+    ],
+    "questions": [
+      {
+        "id": "garden-production",
+        "area": "research",
+        "prompt": {
+          "en": "The sources describe collective working and a difficult independent financing process. Which approach would you test in a new production exercise?",
+          "nb": "Kildene beskriver kollektivt arbeid og en krevende uavhengig finansiering. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources décrivent un travail collectif et un financement indépendant difficile. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes descrevem trabalho coletivo e financiamento independente difícil. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Create a shared schedule specifying responsibilities and working conditions",
+              "nb": "Lag en felles opptaksplan med ansvar og arbeidsvilkår",
+              "fr": "Créer un calendrier commun précisant responsabilités et conditions de travail",
+              "pt": "Criar calendário comum especificando responsabilidades e condições de trabalho"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Leave crew responsibilities undefined because the team is small",
+              "nb": "La teamets ansvar være udefinert fordi teamet er lite",
+              "fr": "Laisser les responsabilités indéfinies parce que l'équipe est petite",
+              "pt": "Deixar responsabilidades indefinidas porque a equipa é pequena"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Make all decisions before consulting relevant collaborators",
+              "nb": "Ta alle avgjørelser før relevante samarbeidspartnere konsulteres",
+              "fr": "Prendre toutes les décisions avant de consulter les collaborateurs concernés",
+              "pt": "Tomar todas as decisões antes de consultar colaboradores relevantes"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sources describe collective working and a difficult independent financing process. Test this approach in a new exercise: Create a shared schedule specifying responsibilities and working conditions.",
+          "nb": "Kildene beskriver kollektivt arbeid og en krevende uavhengig finansiering. Prøv denne tilnærmingen i en ny øvelse: Lag en felles opptaksplan med ansvar og arbeidsvilkår.",
+          "fr": "Les sources décrivent un travail collectif et un financement indépendant difficile. Tester cette approche dans un nouvel exercice : Créer un calendrier commun précisant responsabilités et conditions de travail.",
+          "pt": "As fontes descrevem trabalho coletivo e financiamento independente difícil. Testar esta abordagem num novo exercício: Criar calendário comum especificando responsabilidades e condições de trabalho."
+        },
+        "sourceIds": [
+          "s0",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "id": "garden-memory",
+        "area": "editing",
+        "prompt": {
+          "en": "Critical sources describe different adult memories of a shared childhood. Which approach would you test in a new production exercise?",
+          "nb": "Kritiske kilder beskriver ulike voksne minner om en felles barndom. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les critiques décrivent différents souvenirs adultes d'une enfance commune. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "A crítica descreve memórias adultas diferentes de uma infância partilhada. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Determine every cut solely by a fixed duration template",
+              "nb": "Bestem alle klipp utelukkende etter en fast varighetsmal",
+              "fr": "Déterminer chaque coupe uniquement selon un modèle de durée fixe",
+              "pt": "Determinar cada corte apenas por modelo de duração fixa"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Edit two fictional recollections of one neutral event and compare their differences",
+              "nb": "Klipp to fiktive erindringer om én nøytral hendelse og sammenlign forskjellene",
+              "fr": "Monter deux souvenirs fictifs d'un événement neutre et comparer leurs différences",
+              "pt": "Montar duas memórias fictícias de um evento neutro e comparar diferenças"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Resolve both recollections into one unquestioned version immediately",
+              "nb": "Slå begge erindringene sammen til én ubestridt versjon med en gang",
+              "fr": "Fusionner aussitôt les deux souvenirs en une version incontestée",
+              "pt": "Fundir imediatamente ambas as memórias numa versão incontestada"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Critical sources describe different adult memories of a shared childhood. Test this approach in a new exercise: Edit two fictional recollections of one neutral event and compare their differences.",
+          "nb": "Kritiske kilder beskriver ulike voksne minner om en felles barndom. Prøv denne tilnærmingen i en ny øvelse: Klipp to fiktive erindringer om én nøytral hendelse og sammenlign forskjellene.",
+          "fr": "Les critiques décrivent différents souvenirs adultes d'une enfance commune. Tester cette approche dans un nouvel exercice : Monter deux souvenirs fictifs d'un événement neutre et comparer leurs différences.",
+          "pt": "A crítica descreve memórias adultas diferentes de uma infância partilhada. Testar esta abordagem num novo exercício: Montar duas memórias fictícias de um evento neutro e comparar diferenças."
+        },
+        "sourceIds": [
+          "s7",
+          "s8"
+        ]
+      },
+      {
+        "id": "garden-light",
+        "area": "camera",
+        "prompt": {
+          "en": "The sources describe rural environments and photography differentiating perspectives. Which approach would you test in a new production exercise?",
+          "nb": "Kildene beskriver landlige miljøer og foto som skiller perspektiver. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources décrivent des milieux ruraux et une photographie différenciant les perspectives. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes descrevem ambientes rurais e fotografia que diferencia perspetivas. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Make each viewpoint visually unrelated to the shared location",
+              "nb": "Gjør hvert perspektiv visuelt urelatert til det felles stedet",
+              "fr": "Rendre chaque point de vue sans rapport visuel avec le lieu commun",
+              "pt": "Tornar cada perspetiva visualmente sem relação com o local comum"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Change exposure and framing arbitrarily without testing continuity",
+              "nb": "Endre eksponering og utsnitt vilkårlig uten å teste kontinuitet",
+              "fr": "Modifier arbitrairement exposition et cadre sans tester la continuité",
+              "pt": "Alterar exposição e quadro arbitrariamente sem testar continuidade"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test framing and light variations in the same rural location for different viewpoints",
+              "nb": "Test variasjoner i utsnitt og lys på samme landlige sted for ulike perspektiver",
+              "fr": "Tester des variations de cadre et lumière au même lieu rural pour différents points de vue",
+              "pt": "Testar variações de quadro e luz no mesmo local rural para diferentes pontos de vista"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sources describe rural environments and photography differentiating perspectives. Test this approach in a new exercise: Test framing and light variations in the same rural location for different viewpoints.",
+          "nb": "Kildene beskriver landlige miljøer og foto som skiller perspektiver. Prøv denne tilnærmingen i en ny øvelse: Test variasjoner i utsnitt og lys på samme landlige sted for ulike perspektiver.",
+          "fr": "Les sources décrivent des milieux ruraux et une photographie différenciant les perspectives. Tester cette approche dans un nouvel exercice : Tester des variations de cadre et lumière au même lieu rural pour différents points de vue.",
+          "pt": "As fontes descrevem ambientes rurais e fotografia que diferencia perspetivas. Testar esta abordagem num novo exercício: Testar variações de quadro e luz no mesmo local rural para diferentes pontos de vista."
+        },
+        "sourceIds": [
+          "s0",
+          "s5",
+          "s7"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_the_million_dollar_hotel_2000",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Location-responsive light, subjective montage and ensemble score",
+      "nb": "Stedstilpasset lys, subjektiv montasje og ensemblemusikk",
+      "fr": "Lumière adaptée aux lieux, montage subjectif et musique collective",
+      "pt": "Luz adaptada ao local, montagem subjetiva e música coletiva"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "The Million Dollar Hotel",
+        "publisher": "Wim Wenders Stiftung",
+        "url": "https://wimwendersstiftung.de/en/film/million-dollar-hotel/"
+      },
+      {
+        "id": "s4",
+        "title": "ASC Breakfast Club 2012 Video Collection: Phedon Papamichael, ASC",
+        "publisher": "American Society of Cinematographers",
+        "url": "https://staging.ascmag.com/articles/asc-breakfast-club-2012-video-collection"
+      },
+      {
+        "id": "s5",
+        "title": "Million Dollar Hotel Opens in USA",
+        "publisher": "U2.com",
+        "url": "https://www.u2.com/news/title/million-dollar-hotel-opens-in-usa/"
+      },
+      {
+        "id": "s6",
+        "title": "The Million Dollar Hotel",
+        "publisher": "Melbourne International Film Festival",
+        "url": "https://miff.com.au/festival-archive/films/21940/the-million-dollar-hotel"
+      },
+      {
+        "id": "s9",
+        "title": "Phedon Papamichael biography",
+        "publisher": "Phedon Papamichael",
+        "url": "https://www.phedonpapamichael.com/bio/"
+      }
+    ],
+    "questions": [
+      {
+        "id": "hotel-light",
+        "area": "camera",
+        "prompt": {
+          "en": "Papamichael describes available-light observation and location response. Which approach would you test in a new production exercise?",
+          "nb": "Papamichael beskriver observasjon av tilgjengelig lys og stedstilpasning. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Papamichael décrit l'observation de la lumière disponible et l'adaptation aux lieux. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Papamichael descreve observação da luz disponível e adaptação aos locais. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Scout available light before adding fixtures to a fictional interior",
+              "nb": "Undersøk tilgjengelig lys før lamper tilføyes et fiktivt interiør",
+              "fr": "Repérer la lumière disponible avant d'ajouter des projecteurs à un intérieur fictif",
+              "pt": "Observar luz disponível antes de acrescentar projetores a interior fictício"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Light every room identically without studying its windows",
+              "nb": "Lyssett alle rom identisk uten å undersøke vinduene",
+              "fr": "Éclairer chaque pièce pareillement sans étudier ses fenêtres",
+              "pt": "Iluminar cada divisão identicamente sem estudar janelas"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Change exposure and framing arbitrarily without testing continuity",
+              "nb": "Endre eksponering og utsnitt vilkårlig uten å teste kontinuitet",
+              "fr": "Modifier arbitrairement exposition et cadre sans tester la continuité",
+              "pt": "Alterar exposição e quadro arbitrariamente sem testar continuidade"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Papamichael describes available-light observation and location response. Test this approach in a new exercise: Scout available light before adding fixtures to a fictional interior.",
+          "nb": "Papamichael beskriver observasjon av tilgjengelig lys og stedstilpasning. Prøv denne tilnærmingen i en ny øvelse: Undersøk tilgjengelig lys før lamper tilføyes et fiktivt interiør.",
+          "fr": "Papamichael décrit l'observation de la lumière disponible et l'adaptation aux lieux. Tester cette approche dans un nouvel exercice : Repérer la lumière disponible avant d'ajouter des projecteurs à un intérieur fictif.",
+          "pt": "Papamichael descreve observação da luz disponível e adaptação aos locais. Testar esta abordagem num novo exercício: Observar luz disponível antes de acrescentar projetores a interior fictício."
+        },
+        "sourceIds": [
+          "s0",
+          "s4",
+          "s9"
+        ]
+      },
+      {
+        "id": "hotel-montage",
+        "area": "editing",
+        "prompt": {
+          "en": "The archive describes subjective black-and-white, freeze-frame and jump-cut grammar. Which approach would you test in a new production exercise?",
+          "nb": "Arkivet beskriver subjektivt svart-hvitt, frysbilder og sprangklipp. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les archives décrivent le noir et blanc subjectif, l'arrêt sur image et le saut de montage. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "O arquivo descreve preto e branco subjetivo, congelamento e corte descontínuo. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Determine every cut solely by a fixed duration template",
+              "nb": "Bestem alle klipp utelukkende etter en fast varighetsmal",
+              "fr": "Déterminer chaque coupe uniquement selon un modèle de durée fixe",
+              "pt": "Determinar cada corte apenas por modelo de duração fixa"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare a continuous cut and a fragmentary cut of an original memory",
+              "nb": "Sammenlign et kontinuerlig og et fragmentert klipp av et originalt minne",
+              "fr": "Comparer un montage continu et fragmenté d'un souvenir original",
+              "pt": "Comparar montagem contínua e fragmentada de memória original"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Apply freeze-frames to every shot at fixed intervals",
+              "nb": "Bruk frysbilder i hvert bilde med faste intervaller",
+              "fr": "Appliquer des arrêts sur image à intervalles fixes dans chaque plan",
+              "pt": "Aplicar congelamentos a intervalos fixos em cada plano"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The archive describes subjective black-and-white, freeze-frame and jump-cut grammar. Test this approach in a new exercise: Compare a continuous cut and a fragmentary cut of an original memory.",
+          "nb": "Arkivet beskriver subjektivt svart-hvitt, frysbilder og sprangklipp. Prøv denne tilnærmingen i en ny øvelse: Sammenlign et kontinuerlig og et fragmentert klipp av et originalt minne.",
+          "fr": "Les archives décrivent le noir et blanc subjectif, l'arrêt sur image et le saut de montage. Tester cette approche dans un nouvel exercice : Comparer un montage continu et fragmenté d'un souvenir original.",
+          "pt": "O arquivo descreve preto e branco subjetivo, congelamento e corte descontínuo. Testar esta abordagem num novo exercício: Comparar montagem contínua e fragmentada de memória original."
+        },
+        "sourceIds": [
+          "s5",
+          "s6"
+        ]
+      },
+      {
+        "id": "hotel-score",
+        "area": "sound",
+        "prompt": {
+          "en": "The sources identify a collaborative musical production. Which approach would you test in a new production exercise?",
+          "nb": "Kildene identifiserer en musikalsk samproduksjon. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources identifient une production musicale collaborative. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes identificam produção musical colaborativa. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Combine unrelated music stems without listening to their interactions",
+              "nb": "Kombiner urelaterte musikkspor uten å lytte til samspillet",
+              "fr": "Combiner des pistes sans écouter leurs interactions",
+              "pt": "Combinar pistas sem ouvir suas interações"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select sounds independently of the image and narrative meaning",
+              "nb": "Velg lyd uavhengig av bilde og fortellermessig mening",
+              "fr": "Choisir les sons indépendamment de l'image et du sens narratif",
+              "pt": "Escolher sons independentemente da imagem e sentido narrativo"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Give collaborators a shared motif brief and compare complementary original textures",
+              "nb": "Gi musikksamarbeidere en felles motivbeskrivelse og sammenlign komplementære originalteksturer",
+              "fr": "Donner aux collaborateurs un motif commun et comparer des textures originales complémentaires",
+              "pt": "Dar aos colaboradores um motivo comum e comparar texturas originais complementares"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sources identify a collaborative musical production. Test this approach in a new exercise: Give collaborators a shared motif brief and compare complementary original textures.",
+          "nb": "Kildene identifiserer en musikalsk samproduksjon. Prøv denne tilnærmingen i en ny øvelse: Gi musikksamarbeidere en felles motivbeskrivelse og sammenlign komplementære originalteksturer.",
+          "fr": "Les sources identifient une production musicale collaborative. Tester cette approche dans un nouvel exercice : Donner aux collaborateurs un motif commun et comparer des textures originales complémentaires.",
+          "pt": "As fontes identificam produção musical colaborativa. Testar esta abordagem num novo exercício: Dar aos colaboradores um motivo comum e comparar texturas originais complementares."
+        },
+        "sourceIds": [
+          "s5",
+          "s6"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_the_impossible_2012",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Historical responsibility, miniature integration and respectful music",
+      "nb": "Historisk ansvar, miniatyrintegrasjon og respektfull musikk",
+      "fr": "Responsabilité historique, intégration de miniatures et musique respectueuse",
+      "pt": "Responsabilidade histórica, integração de miniaturas e música respeitosa"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Lo imposible",
+        "publisher": "Danish Film Institute",
+        "url": "https://www.dfi.dk/en/viden-om-film/filmdatabasen/film/impossible"
+      },
+      {
+        "id": "s1",
+        "title": "The Impossible",
+        "publisher": "American Film Institute",
+        "url": "https://catalog.afi.com/Film/69188-THE-IMPOSSIBLE"
+      },
+      {
+        "id": "s2",
+        "title": "Making The Impossible",
+        "publisher": "fxguide",
+        "url": "https://www.fxguide.com/fxfeatured/the_impossible/"
+      },
+      {
+        "id": "s4",
+        "title": "Naomi Watts on acting The Impossible",
+        "publisher": "CBS News",
+        "url": "https://www.cbsnews.com/news/naomi-watts-on-acting-the-impossible/"
+      },
+      {
+        "id": "s9",
+        "title": "The Impossible composer Fernando Velazquez talks emotion",
+        "publisher": "Los Angeles Times",
+        "url": "https://www.latimes.com/entertainment/envelope/la-xpm-2012-dec-12-la-et-mn-the-impossible-composer-fernando-velazquez-20121212-story.html"
+      }
+    ],
+    "questions": [
+      {
+        "id": "impossible-research",
+        "area": "research",
+        "prompt": {
+          "en": "Watts and Belón discuss the responsibility of representing survivors. Which approach would you test in a new production exercise?",
+          "nb": "Watts og Belón beskriver ansvaret ved å representere overlevende. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Watts et Belón évoquent la responsabilité de représenter les survivants. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Watts e Belón abordam responsabilidade de representar sobreviventes. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Seek consent and separate documented memories from invented dramatic material",
+              "nb": "Innhent samtykke og skill dokumenterte minner fra oppdiktet dramatisk materiale",
+              "fr": "Obtenir le consentement et distinguer souvenirs documentés et invention dramatique",
+              "pt": "Obter consentimento e distinguir memórias documentadas de invenção dramática"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Treat consultation as a guarantee that every fictional detail is factual",
+              "nb": "Behandle konsultasjon som garanti for at alle fiktive detaljer er faktiske",
+              "fr": "Traiter la consultation comme garantie que chaque détail fictif est factuel",
+              "pt": "Tratar consulta como garantia de que cada detalhe fictício é factual"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Make all decisions before consulting relevant collaborators",
+              "nb": "Ta alle avgjørelser før relevante samarbeidspartnere konsulteres",
+              "fr": "Prendre toutes les décisions avant de consulter les collaborateurs concernés",
+              "pt": "Tomar todas as decisões antes de consultar colaboradores relevantes"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Watts and Belón discuss the responsibility of representing survivors. Test this approach in a new exercise: Seek consent and separate documented memories from invented dramatic material.",
+          "nb": "Watts og Belón beskriver ansvaret ved å representere overlevende. Prøv denne tilnærmingen i en ny øvelse: Innhent samtykke og skill dokumenterte minner fra oppdiktet dramatisk materiale.",
+          "fr": "Watts et Belón évoquent la responsabilité de représenter les survivants. Tester cette approche dans un nouvel exercice : Obtenir le consentement et distinguer souvenirs documentés et invention dramatique.",
+          "pt": "Watts e Belón abordam responsabilidade de representar sobreviventes. Testar esta abordagem num novo exercício: Obter consentimento e distinguir memórias documentadas de invenção dramática."
+        },
+        "sourceIds": [
+          "s1",
+          "s4"
+        ]
+      },
+      {
+        "id": "impossible-miniature",
+        "area": "camera",
+        "prompt": {
+          "en": "The effects account documents combining miniature buildings with digital imagery. Which approach would you test in a new production exercise?",
+          "nb": "Effektartikkelen dokumenterer kombinasjonen av miniatyrbygninger og digitale bilder. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "L'article documente l'association de bâtiments miniatures et d'images numériques. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "O artigo documenta combinação de edifícios em miniatura e imagens digitais. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Change exposure and framing arbitrarily without testing continuity",
+              "nb": "Endre eksponering og utsnitt vilkårlig uten å teste kontinuitet",
+              "fr": "Modifier arbitrairement exposition et cadre sans tester la continuité",
+              "pt": "Alterar exposição e quadro arbitrariamente sem testar continuidade"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test a harmless tabletop model with matched lighting and digital background plates",
+              "nb": "Test en ufarlig bordmodell med samsvarende lys og digitale bakgrunnsbilder",
+              "fr": "Tester une maquette inoffensive avec lumière assortie et fonds numériques",
+              "pt": "Testar maquete inofensiva com luz correspondente e fundos digitais"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Ignore scale and light matching between model and background",
+              "nb": "Ignorer samsvar i skala og lys mellom modell og bakgrunn",
+              "fr": "Ignorer la correspondance d'échelle et de lumière entre maquette et fond",
+              "pt": "Ignorar correspondência de escala e luz entre maquete e fundo"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The effects account documents combining miniature buildings with digital imagery. Test this approach in a new exercise: Test a harmless tabletop model with matched lighting and digital background plates.",
+          "nb": "Effektartikkelen dokumenterer kombinasjonen av miniatyrbygninger og digitale bilder. Prøv denne tilnærmingen i en ny øvelse: Test en ufarlig bordmodell med samsvarende lys og digitale bakgrunnsbilder.",
+          "fr": "L'article documente l'association de bâtiments miniatures et d'images numériques. Tester cette approche dans un nouvel exercice : Tester une maquette inoffensive avec lumière assortie et fonds numériques.",
+          "pt": "O artigo documenta combinação de edifícios em miniatura e imagens digitais. Testar esta abordagem num novo exercício: Testar maquete inofensiva com luz correspondente e fundos digitais."
+        },
+        "sourceIds": [
+          "s0",
+          "s2"
+        ]
+      },
+      {
+        "id": "impossible-score",
+        "area": "sound",
+        "prompt": {
+          "en": "Velázquez discusses balancing emotional expression with respect for the historical tragedy. Which approach would you test in a new production exercise?",
+          "nb": "Velázquez beskriver balansen mellom emosjonelt uttrykk og respekt for den historiske tragedien. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Velázquez évoque l'équilibre entre expression émotionnelle et respect de la tragédie historique. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Velázquez aborda equilíbrio entre expressão emocional e respeito pela tragédia histórica. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Use swelling music at every moment regardless of testimony",
+              "nb": "Bruk svulmende musikk i hvert øyeblikk uansett vitnesbyrd",
+              "fr": "Utiliser une musique grandissante partout indépendamment du témoignage",
+              "pt": "Usar música crescente em todos os momentos independentemente do testemunho"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select sounds independently of the image and narrative meaning",
+              "nb": "Velg lyd uavhengig av bilde og fortellermessig mening",
+              "fr": "Choisir les sons indépendamment de l'image et du sens narratif",
+              "pt": "Escolher sons independentemente da imagem e sentido narrativo"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare silence and restrained original music in a fictional remembrance scene",
+              "nb": "Sammenlign stillhet og tilbakeholden originalmusikk i en fiktiv minnescene",
+              "fr": "Comparer silence et musique originale retenue dans une scène fictive de commémoration",
+              "pt": "Comparar silêncio e música original contida numa cena fictícia de memória"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Velázquez discusses balancing emotional expression with respect for the historical tragedy. Test this approach in a new exercise: Compare silence and restrained original music in a fictional remembrance scene.",
+          "nb": "Velázquez beskriver balansen mellom emosjonelt uttrykk og respekt for den historiske tragedien. Prøv denne tilnærmingen i en ny øvelse: Sammenlign stillhet og tilbakeholden originalmusikk i en fiktiv minnescene.",
+          "fr": "Velázquez évoque l'équilibre entre expression émotionnelle et respect de la tragédie historique. Tester cette approche dans un nouvel exercice : Comparer silence et musique originale retenue dans une scène fictive de commémoration.",
+          "pt": "Velázquez aborda equilíbrio entre expressão emocional e respeito pela tragédia histórica. Testar esta abordagem num novo exercício: Comparar silêncio e música original contida numa cena fictícia de memória."
+        },
+        "sourceIds": [
+          "s4",
+          "s9"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_taxidermia_2006",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Triptych adaptation, fabrication and visual texture",
+      "nb": "Triptykadaptasjon, modellbygging og visuell tekstur",
+      "fr": "Adaptation en triptyque, fabrication et texture visuelle",
+      "pt": "Adaptação em tríptico, fabricação e textura visual"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Taxidermia",
+        "publisher": "Hungarian National Film Institute",
+        "url": "https://nfi.hu/en/films/taxidermia.html"
+      },
+      {
+        "id": "s1",
+        "title": "Taxidermia — Basic Film",
+        "publisher": "NFI Film Archive",
+        "url": "https://nfi.hu/alapfilmek-1/alapfilmek-filmek/jatekfilm/taxidermia2.html?accessibility=true"
+      },
+      {
+        "id": "s4",
+        "title": "György Pálfi — Director of Taxidermia",
+        "publisher": "Cineuropa",
+        "url": "https://cineuropa.org/en/newsdetail/64570/"
+      },
+      {
+        "id": "s5",
+        "title": "Giant Cats and Other Beasts",
+        "publisher": "Filmkultúra",
+        "url": "https://filmkultura.hu/regi/2006/articles/profiles/taxidermiaint.en.html"
+      },
+      {
+        "id": "s6",
+        "title": "György Pálfi on His Work",
+        "publisher": "East European Film Bulletin",
+        "url": "https://eefb.org/interviews/gyorgy-palfi-on-his-work/"
+      },
+      {
+        "id": "s7",
+        "title": "György Pálfi over Taxidermia",
+        "publisher": "Filmkrant",
+        "url": "https://filmkrant.nl/interview/gyorgy-palfi-taxidermia/"
+      },
+      {
+        "id": "s9",
+        "title": "Corporeal Exploration in György Pálfi's Taxidermia",
+        "publisher": "Oxford Academic",
+        "url": "https://academic.oup.com/edinburgh-scholarship-online/book/14788/chapter-abstract/169007027"
+      }
+    ],
+    "questions": [
+      {
+        "id": "taxidermia-triptych",
+        "area": "research",
+        "prompt": {
+          "en": "Pálfi describes joining separate source stories into a family genealogy. Which approach would you test in a new production exercise?",
+          "nb": "Pálfi beskriver hvordan separate kildetekster ble samlet til en familieslektshistorie. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Pálfi décrit l'unification de récits distincts en une généalogie familiale. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Pálfi descreve unir narrativas distintas numa genealogia familiar. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Link three original short stories through recurring themes and transformed objects",
+              "nb": "Koble tre originale kortfortellinger gjennom gjentakende temaer og forvandlede gjenstander",
+              "fr": "Relier trois récits originaux par thèmes récurrents et objets transformés",
+              "pt": "Ligar três contos originais por temas recorrentes e objetos transformados"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Join unrelated stories without testing thematic connections",
+              "nb": "Slå sammen urelaterte fortellinger uten å teste tematiske koblinger",
+              "fr": "Joindre des récits sans tester leurs liens thématiques",
+              "pt": "Unir narrativas sem testar ligações temáticas"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Make all decisions before consulting relevant collaborators",
+              "nb": "Ta alle avgjørelser før relevante samarbeidspartnere konsulteres",
+              "fr": "Prendre toutes les décisions avant de consulter les collaborateurs concernés",
+              "pt": "Tomar todas as decisões antes de consultar colaboradores relevantes"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Pálfi describes joining separate source stories into a family genealogy. Test this approach in a new exercise: Link three original short stories through recurring themes and transformed objects.",
+          "nb": "Pálfi beskriver hvordan separate kildetekster ble samlet til en familieslektshistorie. Prøv denne tilnærmingen i en ny øvelse: Koble tre originale kortfortellinger gjennom gjentakende temaer og forvandlede gjenstander.",
+          "fr": "Pálfi décrit l'unification de récits distincts en une généalogie familiale. Tester cette approche dans un nouvel exercice : Relier trois récits originaux par thèmes récurrents et objets transformés.",
+          "pt": "Pálfi descreve unir narrativas distintas numa genealogia familiar. Testar esta abordagem num novo exercício: Ligar três contos originais por temas recorrentes e objetos transformados."
+        },
+        "sourceIds": [
+          "s1",
+          "s4",
+          "s7"
+        ]
+      },
+      {
+        "id": "taxidermia-props",
+        "area": "research",
+        "prompt": {
+          "en": "The sources describe collaboration among prop fabrication, makeup and animation departments. Which approach would you test in a new production exercise?",
+          "nb": "Kildene beskriver samarbeid mellom rekvisittbygging, sminke og animasjon. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources décrivent la collaboration entre fabrication, maquillage et animation. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes descrevem colaboração entre fabricação, maquilhagem e animação. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Make all decisions before consulting relevant collaborators",
+              "nb": "Ta alle avgjørelser før relevante samarbeidspartnere konsulteres",
+              "fr": "Prendre toutes les décisions avant de consulter les collaborateurs concernés",
+              "pt": "Tomar todas as decisões antes de consultar colaboradores relevantes"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Prototype an original abstract object and document handoffs between craft departments",
+              "nb": "Lag prototype på et originalt abstrakt objekt og dokumenter overlevering mellom fagavdelinger",
+              "fr": "Prototyper un objet abstrait original et documenter les transferts entre métiers",
+              "pt": "Prototipar objeto abstrato original e documentar transferências entre departamentos"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Design all components independently without matching their interfaces",
+              "nb": "Design alle komponenter uavhengig uten å samordne grensesnittene",
+              "fr": "Concevoir chaque composant indépendamment sans harmoniser ses interfaces",
+              "pt": "Conceber componentes independentemente sem harmonizar interfaces"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sources describe collaboration among prop fabrication, makeup and animation departments. Test this approach in a new exercise: Prototype an original abstract object and document handoffs between craft departments.",
+          "nb": "Kildene beskriver samarbeid mellom rekvisittbygging, sminke og animasjon. Prøv denne tilnærmingen i en ny øvelse: Lag prototype på et originalt abstrakt objekt og dokumenter overlevering mellom fagavdelinger.",
+          "fr": "Les sources décrivent la collaboration entre fabrication, maquillage et animation. Tester cette approche dans un nouvel exercice : Prototyper un objet abstrait original et documenter les transferts entre métiers.",
+          "pt": "As fontes descrevem colaboração entre fabricação, maquilhagem e animação. Testar esta abordagem num novo exercício: Prototipar objeto abstrato original e documentar transferências entre departamentos."
+        },
+        "sourceIds": [
+          "s0",
+          "s1",
+          "s5"
+        ]
+      },
+      {
+        "id": "taxidermia-texture",
+        "area": "camera",
+        "prompt": {
+          "en": "The critical and craft sources discuss tactile surfaces as an organizing visual principle. Which approach would you test in a new production exercise?",
+          "nb": "Kritiske kilder og fagkilder omtaler taktile overflater som et organiserende visuelt prinsipp. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources critiques et techniques évoquent les surfaces tactiles comme principe visuel. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes críticas e técnicas abordam superfícies táteis como princípio visual. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Judge all materials solely from unlit design sketches",
+              "nb": "Vurder alle materialer utelukkende fra ubelyste designskisser",
+              "fr": "Juger tous les matériaux uniquement sur des esquisses non éclairées",
+              "pt": "Avaliar materiais apenas por esboços sem iluminação"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Change exposure and framing arbitrarily without testing continuity",
+              "nb": "Endre eksponering og utsnitt vilkårlig uten å teste kontinuitet",
+              "fr": "Modifier arbitrairement exposition et cadre sans tester la continuité",
+              "pt": "Alterar exposição e quadro arbitrariamente sem testar continuidade"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test light across harmless sculptural materials to compare their visual texture",
+              "nb": "Test lys på ufarlige skulpturmaterialer for å sammenligne visuell tekstur",
+              "fr": "Tester la lumière sur des matériaux sculpturaux inoffensifs pour comparer leurs textures",
+              "pt": "Testar luz sobre materiais escultóricos inofensivos para comparar textura visual"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The critical and craft sources discuss tactile surfaces as an organizing visual principle. Test this approach in a new exercise: Test light across harmless sculptural materials to compare their visual texture.",
+          "nb": "Kritiske kilder og fagkilder omtaler taktile overflater som et organiserende visuelt prinsipp. Prøv denne tilnærmingen i en ny øvelse: Test lys på ufarlige skulpturmaterialer for å sammenligne visuell tekstur.",
+          "fr": "Les sources critiques et techniques évoquent les surfaces tactiles comme principe visuel. Tester cette approche dans un nouvel exercice : Tester la lumière sur des matériaux sculpturaux inoffensifs pour comparer leurs textures.",
+          "pt": "As fontes críticas e técnicas abordam superfícies táteis como princípio visual. Testar esta abordagem num novo exercício: Testar luz sobre materiais escultóricos inofensivos para comparar textura visual."
+        },
+        "sourceIds": [
+          "s5",
+          "s6",
+          "s9"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_the_killing_of_a_sacred_deer_2017",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Emergent mythic parallels, sterile spaces and designed ambience",
+      "nb": "Fremvoksende mytiske paralleller, sterile rom og utformet miljølyd",
+      "fr": "Parallèles mythiques émergents, espaces stériles et ambiance sonore",
+      "pt": "Paralelos míticos emergentes, espaços estéreis e ambiente sonoro"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Yorgos Lanthimos, director of 'The Killing of a Sacred Deer', says he doesn't want to shoot digitally again",
+        "publisher": "Kodak",
+        "url": "https://www.kodak.com/en/motion/blog-post/the-killing-of-a-sacred-deer/"
+      },
+      {
+        "id": "s3",
+        "title": "Yorgos Lanthimos • Director",
+        "publisher": "Cineuropa",
+        "url": "https://cineuropa.org/en/interview/328991/"
+      },
+      {
+        "id": "s4",
+        "title": "On Sacred Deers and Ghost Stories: Talking with Production Designer Jade Healy",
+        "publisher": "Bright Lights Film Journal",
+        "url": "https://brightlightsfilm.com/sacred-deer-ghost-story-tonya-harding-interview-production-designer-jade-healy/"
+      },
+      {
+        "id": "s5",
+        "title": "Colin Farrell & Yorgos Lanthimos on their new revenge movie",
+        "publisher": "Dazed",
+        "url": "https://editors.dazeddigital.com/film-tv/article/37922/1/killing-of-a-sacred-deer-colin-farrell-interview"
+      },
+      {
+        "id": "s6",
+        "title": "Interview: Johnnie Burn on Creating the Sound for The Favourite",
+        "publisher": "Designing Sound",
+        "url": "https://designingsound.org/2018/12/19/interview-johnnie-burn-on-creating-the-sound-for-the-favourite/"
+      },
+      {
+        "id": "s10",
+        "title": "Film of the week: The Killing of a Sacred Deer replays Greek tragedy as modernist guignol",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/sight-and-sound/reviews/film-week-killing-sacred-deer-replays-greek-tragedy-modernist-guignol"
+      }
+    ],
+    "questions": [
+      {
+        "id": "deer-myth",
+        "area": "research",
+        "prompt": {
+          "en": "Lanthimos says parallels with Iphigenia emerged while writing an original story. Which approach would you test in a new production exercise?",
+          "nb": "Lanthimos sier paralleller til Ifigenia oppsto under skrivingen av en original fortelling. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Lanthimos dit que les parallèles avec Iphigénie sont apparus pendant l'écriture d'un récit original. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Lanthimos diz que paralelos com Ifigénia surgiram durante a escrita de uma narrativa original. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare an original fictional conflict with a myth without forcing literal correspondence",
+              "nb": "Sammenlign en original fiktiv konflikt med en myte uten å tvinge fram bokstavelig samsvar",
+              "fr": "Comparer un conflit fictif original à un mythe sans imposer une correspondance littérale",
+              "pt": "Comparar conflito fictício original com mito sem impor correspondência literal"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Replace all original characters with literal mythological equivalents",
+              "nb": "Erstatt alle originale karakterer med bokstavelige mytologiske motstykker",
+              "fr": "Remplacer tous les personnages originaux par des équivalents mythologiques littéraux",
+              "pt": "Substituir todas as personagens originais por equivalentes mitológicos literais"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Make all decisions before consulting relevant collaborators",
+              "nb": "Ta alle avgjørelser før relevante samarbeidspartnere konsulteres",
+              "fr": "Prendre toutes les décisions avant de consulter les collaborateurs concernés",
+              "pt": "Tomar todas as decisões antes de consultar colaboradores relevantes"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Lanthimos says parallels with Iphigenia emerged while writing an original story. Test this approach in a new exercise: Compare an original fictional conflict with a myth without forcing literal correspondence.",
+          "nb": "Lanthimos sier paralleller til Ifigenia oppsto under skrivingen av en original fortelling. Prøv denne tilnærmingen i en ny øvelse: Sammenlign en original fiktiv konflikt med en myte uten å tvinge fram bokstavelig samsvar.",
+          "fr": "Lanthimos dit que les parallèles avec Iphigénie sont apparus pendant l'écriture d'un récit original. Tester cette approche dans un nouvel exercice : Comparer un conflit fictif original à un mythe sans imposer une correspondance littérale.",
+          "pt": "Lanthimos diz que paralelos com Ifigénia surgiram durante a escrita de uma narrativa original. Testar esta abordagem num novo exercício: Comparar conflito fictício original com mito sem impor correspondência literal."
+        },
+        "sourceIds": [
+          "s3",
+          "s10"
+        ]
+      },
+      {
+        "id": "deer-space",
+        "area": "camera",
+        "prompt": {
+          "en": "Healy describes sterile environments and long architectural lines. Which approach would you test in a new production exercise?",
+          "nb": "Healy beskriver sterile miljøer og lange arkitektoniske linjer. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Healy décrit des espaces stériles et de longues lignes architecturales. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Healy descreve espaços estéreis e longas linhas arquitetónicas. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Change exposure and framing arbitrarily without testing continuity",
+              "nb": "Endre eksponering og utsnitt vilkårlig uten å teste kontinuitet",
+              "fr": "Modifier arbitrairement exposition et cadre sans tester la continuité",
+              "pt": "Alterar exposição e quadro arbitrariamente sem testar continuidade"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare symmetrical and asymmetrical framing in a neutral architectural interior",
+              "nb": "Sammenlign symmetrisk og asymmetrisk utsnitt i et nøytralt arkitektonisk interiør",
+              "fr": "Comparer cadrages symétriques et asymétriques dans un intérieur architectural neutre",
+              "pt": "Comparar enquadramentos simétricos e assimétricos num interior arquitetónico neutro"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Ignore the architecture when planning composition",
+              "nb": "Ignorer arkitekturen når komposisjonen planlegges",
+              "fr": "Ignorer l'architecture en préparant la composition",
+              "pt": "Ignorar arquitetura ao planear composição"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Healy describes sterile environments and long architectural lines. Test this approach in a new exercise: Compare symmetrical and asymmetrical framing in a neutral architectural interior.",
+          "nb": "Healy beskriver sterile miljøer og lange arkitektoniske linjer. Prøv denne tilnærmingen i en ny øvelse: Sammenlign symmetrisk og asymmetrisk utsnitt i et nøytralt arkitektonisk interiør.",
+          "fr": "Healy décrit des espaces stériles et de longues lignes architecturales. Tester cette approche dans un nouvel exercice : Comparer cadrages symétriques et asymétriques dans un intérieur architectural neutre.",
+          "pt": "Healy descreve espaços estéreis e longas linhas arquitetónicas. Testar esta abordagem num novo exercício: Comparar enquadramentos simétricos e assimétricos num interior arquitetónico neutro."
+        },
+        "sourceIds": [
+          "s0",
+          "s4"
+        ]
+      },
+      {
+        "id": "deer-sound",
+        "area": "sound",
+        "prompt": {
+          "en": "The sound team developed realistic but manipulated sound textures. Which approach would you test in a new production exercise?",
+          "nb": "Lydteamet utviklet realistiske, men bearbeidede lydteksturer. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "L'équipe son a développé des textures réalistes mais manipulées. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "A equipa de som desenvolveu texturas realistas mas manipuladas. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Replace all ambient details with continuous music",
+              "nb": "Erstatt alle miljølyddetaljer med kontinuerlig musikk",
+              "fr": "Remplacer tous les détails ambiants par de la musique continue",
+              "pt": "Substituir todos os detalhes ambientes por música contínua"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select sounds independently of the image and narrative meaning",
+              "nb": "Velg lyd uavhengig av bilde og fortellermessig mening",
+              "fr": "Choisir les sons indépendamment de l'image et du sens narratif",
+              "pt": "Escolher sons independentemente da imagem e sentido narrativo"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare untreated and subtly transformed room tone for a fictional conversation",
+              "nb": "Sammenlign ubearbeidet og subtilt bearbeidet romlyd til en fiktiv samtale",
+              "fr": "Comparer une ambiance brute et subtilement transformée pour une conversation fictive",
+              "pt": "Comparar ambiente bruto e subtilmente transformado para conversa fictícia"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sound team developed realistic but manipulated sound textures. Test this approach in a new exercise: Compare untreated and subtly transformed room tone for a fictional conversation.",
+          "nb": "Lydteamet utviklet realistiske, men bearbeidede lydteksturer. Prøv denne tilnærmingen i en ny øvelse: Sammenlign ubearbeidet og subtilt bearbeidet romlyd til en fiktiv samtale.",
+          "fr": "L'équipe son a développé des textures réalistes mais manipulées. Tester cette approche dans un nouvel exercice : Comparer une ambiance brute et subtilement transformée pour une conversation fictive.",
+          "pt": "A equipa de som desenvolveu texturas realistas mas manipuladas. Testar esta abordagem num novo exercício: Comparar ambiente bruto e subtilmente transformado para conversa fictícia."
+        },
+        "sourceIds": [
+          "s5",
+          "s6"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_the_house_that_jack_built_2018",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Mixed-media editing, location coordination and archival rights",
+      "nb": "Blandet medieklipping, stedssamordning og arkivrettigheter",
+      "fr": "Montage multimédia, coordination des lieux et droits d'archives",
+      "pt": "Montagem multimédia, coordenação de locais e direitos de arquivo"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "The House that Jack Built",
+        "publisher": "Danish Film Institute",
+        "url": "https://www.dfi.dk/en/viden-om-film/filmdatabasen/film/house-jack-built"
+      },
+      {
+        "id": "s2",
+        "title": "Inspelningsstart för Lars von Triers THE HOUSE THAT JACK BUILT",
+        "publisher": "Film i Väst",
+        "url": "https://filmivast.se/nyheter-press/nyheter/inspelningsstart-for-lars-von-triers-the-house-that-jack-built"
+      },
+      {
+        "id": "s3",
+        "title": "Lars von Triers THE HOUSE THAT JACK BUILT i Cannes",
+        "publisher": "Film i Väst",
+        "url": "https://filmivast.se/nyheter-press/nyheter/lars-von-triers-the-house-that-jack-built-i-cannes"
+      },
+      {
+        "id": "s4",
+        "title": "Interview: Manuel Alberto Claro",
+        "publisher": "Film Comment",
+        "url": "https://www.filmcomment.com/interview-manuel-alberto-claro/"
+      },
+      {
+        "id": "s6",
+        "title": "IFC Films acquires Lars von Trier’s The House that Jack Built for the USA",
+        "publisher": "Cineuropa",
+        "url": "https://cineuropa.org/en/newsdetail/329124/"
+      }
+    ],
+    "questions": [
+      {
+        "id": "house-media",
+        "area": "editing",
+        "prompt": {
+          "en": "Claro describes scripted mixed-media passages and cinematic digressions. Which approach would you test in a new production exercise?",
+          "nb": "Claro beskriver manusfestede blandede mediepassasjer og filmatiske digresjoner. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Claro décrit des passages multimédias scénarisés et des digressions filmiques. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Claro descreve passagens multimédia previstas no argumento e digressões cinematográficas. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test an original essay montage of licensed stills and fictional footage on an art topic",
+              "nb": "Test en original essaymontasje av klarerte stillbilder og fiktive opptak om kunst",
+              "fr": "Tester un montage-essai original d'images autorisées et de prises fictives sur l'art",
+              "pt": "Testar montagem-ensaio original de imagens autorizadas e planos fictícios sobre arte"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Insert unrelated images without a thematic or editorial link",
+              "nb": "Sett inn urelaterte bilder uten tematisk eller redaksjonell kobling",
+              "fr": "Insérer des images sans lien thématique ni éditorial",
+              "pt": "Inserir imagens sem ligação temática ou editorial"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Determine every cut solely by a fixed duration template",
+              "nb": "Bestem alle klipp utelukkende etter en fast varighetsmal",
+              "fr": "Déterminer chaque coupe uniquement selon un modèle de durée fixe",
+              "pt": "Determinar cada corte apenas por modelo de duração fixa"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Claro describes scripted mixed-media passages and cinematic digressions. Test this approach in a new exercise: Test an original essay montage of licensed stills and fictional footage on an art topic.",
+          "nb": "Claro beskriver manusfestede blandede mediepassasjer og filmatiske digresjoner. Prøv denne tilnærmingen i en ny øvelse: Test en original essaymontasje av klarerte stillbilder og fiktive opptak om kunst.",
+          "fr": "Claro décrit des passages multimédias scénarisés et des digressions filmiques. Tester cette approche dans un nouvel exercice : Tester un montage-essai original d'images autorisées et de prises fictives sur l'art.",
+          "pt": "Claro descreve passagens multimédia previstas no argumento e digressões cinematográficas. Testar esta abordagem num novo exercício: Testar montagem-ensaio original de imagens autorizadas e planos fictícios sobre arte."
+        },
+        "sourceIds": [
+          "s0",
+          "s4"
+        ]
+      },
+      {
+        "id": "house-locations",
+        "area": "research",
+        "prompt": {
+          "en": "The sources document studio and location work in several Nordic production environments. Which approach would you test in a new production exercise?",
+          "nb": "Kildene dokumenterer studio- og stedsopptak i flere nordiske produksjonsmiljøer. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources documentent des tournages en studio et en extérieur dans plusieurs milieux nordiques. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes documentam rodagem em estúdio e locais em vários ambientes nórdicos. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Make all decisions before consulting relevant collaborators",
+              "nb": "Ta alle avgjørelser før relevante samarbeidspartnere konsulteres",
+              "fr": "Prendre toutes les décisions avant de consulter les collaborateurs concernés",
+              "pt": "Tomar todas as decisões antes de consultar colaboradores relevantes"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Make a neutral location continuity chart for props, lighting and crew handoffs",
+              "nb": "Lag et nøytralt stedskontinuitetsskjema for rekvisitter, lys og teamoverlevering",
+              "fr": "Créer un tableau neutre de continuité des lieux pour accessoires, lumière et transferts",
+              "pt": "Criar tabela neutra de continuidade de locais para adereços, luz e transferências"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Choose a familiar approach without checking relevant evidence",
+              "nb": "Velg en kjent tilnærming uten å sjekke relevant dokumentasjon",
+              "fr": "Choisir une approche familière sans vérifier les sources pertinentes",
+              "pt": "Escolher abordagem familiar sem verificar fontes relevantes"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sources document studio and location work in several Nordic production environments. Test this approach in a new exercise: Make a neutral location continuity chart for props, lighting and crew handoffs.",
+          "nb": "Kildene dokumenterer studio- og stedsopptak i flere nordiske produksjonsmiljøer. Prøv denne tilnærmingen i en ny øvelse: Lag et nøytralt stedskontinuitetsskjema for rekvisitter, lys og teamoverlevering.",
+          "fr": "Les sources documentent des tournages en studio et en extérieur dans plusieurs milieux nordiques. Tester cette approche dans un nouvel exercice : Créer un tableau neutre de continuité des lieux pour accessoires, lumière et transferts.",
+          "pt": "As fontes documentam rodagem em estúdio e locais em vários ambientes nórdicos. Testar esta abordagem num novo exercício: Criar tabela neutra de continuidade de locais para adereços, luz e transferências."
+        },
+        "sourceIds": [
+          "s2",
+          "s3",
+          "s6"
+        ]
+      },
+      {
+        "id": "house-rights",
+        "area": "research",
+        "prompt": {
+          "en": "The cinematographer describes incorporating archival and online footage. Which approach would you test in a new production exercise?",
+          "nb": "Filmfotografen beskriver bruk av arkivopptak og nettmateriale. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Le directeur photo décrit l'intégration d'archives et de vidéos en ligne. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "O diretor de fotografia descreve integração de arquivos e vídeos online. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Assume all material publicly accessible online is free to reuse",
+              "nb": "Anta at alt offentlig nettmateriale er fritt å gjenbruke",
+              "fr": "Supposer que tout contenu accessible en ligne est libre de réutilisation",
+              "pt": "Supor que todo conteúdo acessível online é livre de reutilização"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Make all decisions before consulting relevant collaborators",
+              "nb": "Ta alle avgjørelser før relevante samarbeidspartnere konsulteres",
+              "fr": "Prendre toutes les décisions avant de consulter les collaborateurs concernés",
+              "pt": "Tomar todas as decisões antes de consultar colaboradores relevantes"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Maintain a rights ledger recording each clip's origin, permission and fictional context",
+              "nb": "Før en rettighetslogg med hvert klipps opphav, tillatelse og fiktive kontekst",
+              "fr": "Tenir un registre des droits avec origine, autorisation et contexte fictif de chaque extrait",
+              "pt": "Manter registo de direitos com origem, autorização e contexto fictício de cada excerto"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The cinematographer describes incorporating archival and online footage. Test this approach in a new exercise: Maintain a rights ledger recording each clip's origin, permission and fictional context.",
+          "nb": "Filmfotografen beskriver bruk av arkivopptak og nettmateriale. Prøv denne tilnærmingen i en ny øvelse: Før en rettighetslogg med hvert klipps opphav, tillatelse og fiktive kontekst.",
+          "fr": "Le directeur photo décrit l'intégration d'archives et de vidéos en ligne. Tester cette approche dans un nouvel exercice : Tenir un registre des droits avec origine, autorisation et contexte fictif de chaque extrait.",
+          "pt": "O diretor de fotografia descreve integração de arquivos e vídeos online. Testar esta abordagem num novo exercício: Manter registo de direitos com origem, autorização e contexto fictício de cada excerto."
+        },
+        "sourceIds": [
+          "s0",
+          "s4"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_don_t_look_up_2021",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Satirical media montage, mixed formats and tonal calibration",
+      "nb": "Satirisk mediemontasje, blandede formater og tonejustering",
+      "fr": "Montage médiatique satirique, formats mixtes et calibration du ton",
+      "pt": "Montagem mediática satírica, formatos mistos e calibração tonal"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Adam McKay Wants to Make Movies for The Now",
+        "publisher": "Netflix Tudum",
+        "url": "https://www.netflix.com/tudum/articles/adam-mckay-dont-look-up-interview"
+      },
+      {
+        "id": "s1",
+        "title": "How DP Linus Sandgren FSF ASC used Kodak 35mm to capture Adam McKay's apocalyptic satire 'Don't Look Up'",
+        "publisher": "Kodak",
+        "url": "https://www.kodak.com/en/motion/blog-post/dont-look-up/"
+      },
+      {
+        "id": "s2",
+        "title": "Art of the Cut: All-Star Comedy ‘Don't Look Up’ Pulls No Punchlines",
+        "publisher": "Frame.io Insider",
+        "url": "https://blog.frame.io/2022/01/12/art-of-the-cut-dont-look-up-dicaprio-laurence-streep/"
+      },
+      {
+        "id": "s4",
+        "title": "How ‘Don't Look Up’ Film Editor's Wedding Video Ended Up in the Movie's Final Montage",
+        "publisher": "TheWrap",
+        "url": "https://www.thewrap.com/dont-look-up-ending-wedding-video-editor-hank-corwin/"
+      }
+    ],
+    "questions": [
+      {
+        "id": "dontlook-montage",
+        "area": "editing",
+        "prompt": {
+          "en": "Corwin describes associative collage and editorial selection of reaction material. Which approach would you test in a new production exercise?",
+          "nb": "Corwin beskriver assosiativ kollasj og klipperens utvalg av reaksjonsmateriale. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Corwin décrit le collage associatif et la sélection de réactions au montage. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Corwin descreve colagem associativa e seleção de material de reação na montagem. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Edit a fictional media collage about a harmless public event and test its clarity",
+              "nb": "Klipp en fiktiv mediekollasj om en ufarlig offentlig hendelse og test tydeligheten",
+              "fr": "Monter un collage médiatique fictif sur un événement public inoffensif et tester sa clarté",
+              "pt": "Montar colagem mediática fictícia sobre evento público inofensivo e testar clareza"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Select fragments only by visual novelty regardless of context",
+              "nb": "Velg fragmenter bare etter visuell nyhet uansett kontekst",
+              "fr": "Choisir les fragments uniquement selon leur nouveauté visuelle",
+              "pt": "Escolher fragmentos apenas pela novidade visual independentemente do contexto"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Determine every cut solely by a fixed duration template",
+              "nb": "Bestem alle klipp utelukkende etter en fast varighetsmal",
+              "fr": "Déterminer chaque coupe uniquement selon un modèle de durée fixe",
+              "pt": "Determinar cada corte apenas por modelo de duração fixa"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Corwin describes associative collage and editorial selection of reaction material. Test this approach in a new exercise: Edit a fictional media collage about a harmless public event and test its clarity.",
+          "nb": "Corwin beskriver assosiativ kollasj og klipperens utvalg av reaksjonsmateriale. Prøv denne tilnærmingen i en ny øvelse: Klipp en fiktiv mediekollasj om en ufarlig offentlig hendelse og test tydeligheten.",
+          "fr": "Corwin décrit le collage associatif et la sélection de réactions au montage. Tester cette approche dans un nouvel exercice : Monter un collage médiatique fictif sur un événement public inoffensif et tester sa clarté.",
+          "pt": "Corwin descreve colagem associativa e seleção de material de reação na montagem. Testar esta abordagem num novo exercício: Montar colagem mediática fictícia sobre evento público inofensivo e testar clareza."
+        },
+        "sourceIds": [
+          "s0",
+          "s2",
+          "s4"
+        ]
+      },
+      {
+        "id": "dontlook-formats",
+        "area": "camera",
+        "prompt": {
+          "en": "Sandgren describes anamorphic photography alongside phone and television formats. Which approach would you test in a new production exercise?",
+          "nb": "Sandgren beskriver anamorfisk foto sammen med telefon- og TV-formater. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Sandgren décrit la photographie anamorphique avec des formats téléphone et télévision. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Sandgren descreve fotografia anamórfica com formatos de telemóvel e televisão. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Change exposure and framing arbitrarily without testing continuity",
+              "nb": "Endre eksponering og utsnitt vilkårlig uten å teste kontinuitet",
+              "fr": "Modifier arbitrairement exposition et cadre sans tester la continuité",
+              "pt": "Alterar exposição e quadro arbitrariamente sem testar continuidade"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Create a visual guide distinguishing fictional broadcast, phone and cinematic footage",
+              "nb": "Lag en visuell manual som skiller fiktive TV-, telefon- og filmopptak",
+              "fr": "Créer un guide visuel distinguant images fictives de télévision, téléphone et cinéma",
+              "pt": "Criar guia visual distinguindo imagens fictícias de televisão, telemóvel e cinema"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Normalize every format until its narrative origin is indistinguishable",
+              "nb": "Normaliser alle formater til deres fortellermessige opphav ikke kan skilles",
+              "fr": "Normaliser tous les formats jusqu'à rendre leur origine narrative indistincte",
+              "pt": "Normalizar formatos até tornar sua origem narrativa indistinguível"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Sandgren describes anamorphic photography alongside phone and television formats. Test this approach in a new exercise: Create a visual guide distinguishing fictional broadcast, phone and cinematic footage.",
+          "nb": "Sandgren beskriver anamorfisk foto sammen med telefon- og TV-formater. Prøv denne tilnærmingen i en ny øvelse: Lag en visuell manual som skiller fiktive TV-, telefon- og filmopptak.",
+          "fr": "Sandgren décrit la photographie anamorphique avec des formats téléphone et télévision. Tester cette approche dans un nouvel exercice : Créer un guide visuel distinguant images fictives de télévision, téléphone et cinéma.",
+          "pt": "Sandgren descreve fotografia anamórfica com formatos de telemóvel e televisão. Testar esta abordagem num novo exercício: Criar guia visual distinguindo imagens fictícias de televisão, telemóvel e cinema."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "dontlook-tone",
+        "area": "editing",
+        "prompt": {
+          "en": "The sources describe dialogue improvisation and calibration of satirical tone. Which approach would you test in a new production exercise?",
+          "nb": "Kildene beskriver dialogimprovisasjon og justering av satirisk tone. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources décrivent l'improvisation dialoguée et la calibration du ton satirique. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes descrevem improvisação de diálogo e calibração do tom satírico. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Keep every improvised line without evaluating its narrative role",
+              "nb": "Behold alle improviserte replikker uten å vurdere deres fortellermessige rolle",
+              "fr": "Garder toutes les répliques improvisées sans évaluer leur rôle narratif",
+              "pt": "Manter todas as falas improvisadas sem avaliar o papel narrativo"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Determine every cut solely by a fixed duration template",
+              "nb": "Bestem alle klipp utelukkende etter en fast varighetsmal",
+              "fr": "Déterminer chaque coupe uniquement selon un modèle de durée fixe",
+              "pt": "Determinar cada corte apenas por modelo de duração fixa"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare two original satirical dialogue cuts for comprehension and comic timing",
+              "nb": "Sammenlign to originale satiriske dialogklipp for forståelse og komisk timing",
+              "fr": "Comparer deux montages dialogués satiriques originaux pour compréhension et rythme comique",
+              "pt": "Comparar duas montagens de diálogo satírico original pela compreensão e ritmo cómico"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sources describe dialogue improvisation and calibration of satirical tone. Test this approach in a new exercise: Compare two original satirical dialogue cuts for comprehension and comic timing.",
+          "nb": "Kildene beskriver dialogimprovisasjon og justering av satirisk tone. Prøv denne tilnærmingen i en ny øvelse: Sammenlign to originale satiriske dialogklipp for forståelse og komisk timing.",
+          "fr": "Les sources décrivent l'improvisation dialoguée et la calibration du ton satirique. Tester cette approche dans un nouvel exercice : Comparer deux montages dialogués satiriques originaux pour compréhension et rythme comique.",
+          "pt": "As fontes descrevem improvisação de diálogo e calibração do tom satírico. Testar esta abordagem num novo exercício: Comparar duas montagens de diálogo satírico original pela compreensão e ritmo cómico."
+        },
+        "sourceIds": [
+          "s0",
+          "s2"
+        ]
+      }
+    ]
   }
 ] as const satisfies readonly SourceBackedCaseWorkshop[];
