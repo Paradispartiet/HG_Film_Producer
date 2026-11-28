@@ -13,3 +13,7 @@ Activate only after provider acceptance and verification of permitted URL format
 ## Acceptance
 
 Check four UI languages, six market selections, unknown/unavailable films, keyboard and mobile layout, external search URLs, and preservation of existing workshop navigation and saved progress. Test provider-specific URLs in each target market. Future work: direct verified offers, dedicated film-info route if needed, partner reporting and privacy-reviewed aggregate analytics.
+
+## FilmInfo 1.1 — first Norwegian pilot (2026-11-29)
+
+Public indexed SF Anytime Norwegian listings were checked for Back to the Future (1985), Blade Runner (1982), Pulp Fiction (1994), Titanic (1997) and The Matrix (1999). They showed rental/purchase listings. Direct links are non-affiliate; no price is stored. Blade Runner refers to the provider's ordinary 1982 listing, not its separate Final Cut listing. Confirm live availability, version and price at checkout. Other markets retain search links. No purchase or partner signup has been made.
