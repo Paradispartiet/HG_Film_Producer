@@ -18531,5 +18531,964 @@ export const worldCinemaSourceWorkshops = [
         ]
       }
     ]
+  },
+  {
+    "scenarioId": "scenario_the_return_2003",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Restricted mystery, landscape composition and ambiguous performance",
+      "nb": "Avgrenset mysterium, landskapskomposisjon og tvetydig skuespill",
+      "fr": "Mystère restreint, composition paysagère et jeu ambigu",
+      "pt": "Mistério restrito, composição paisagística e atuação ambígua"
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "title": "Vozvraschenie",
+        "publisher": "Danish Film Institute",
+        "url": "https://www.dfi.dk/en/viden-om-film/filmdatabasen/film/return-0"
+      },
+      {
+        "id": "s3",
+        "title": "The Return. 2003. Directed by Andrey Zvyagintsev",
+        "publisher": "Museum of Modern Art",
+        "url": "https://www.moma.org/calendar/events/3828"
+      },
+      {
+        "id": "s5",
+        "title": "The Return",
+        "publisher": "Nederlands Film Festival",
+        "url": "https://www.filmfestival.nl/en/film/the-return"
+      },
+      {
+        "id": "s8",
+        "title": "Men's Secrets",
+        "publisher": "The New Yorker",
+        "url": "https://www.newyorker.com/magazine/2004/03/15/mens-secrets"
+      }
+    ],
+    "questions": [
+      {
+        "id": "return-information",
+        "area": "research",
+        "prompt": {
+          "en": "Critical accounts emphasize restricted information and unresolved mystery. Which approach would you test in a new production exercise?",
+          "nb": "Kritiske kilder fremhever begrenset informasjon og uavklart mysterium. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les analyses soulignent l'information restreinte et le mystère non résolu. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As análises destacam informação restrita e mistério não resolvido. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Map what each character and viewer knows at each fictional scene",
+              "nb": "Kartlegg hva hver karakter og tilskueren vet i hver fiktive scene",
+              "fr": "Cartographier ce que chacun sait dans chaque scène fictive",
+              "pt": "Mapear o que cada personagem e espectador sabe em cada cena fictícia"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Explain every mystery through an opening monologue",
+              "nb": "Forklar alle mysterier gjennom en innledende monolog",
+              "fr": "Expliquer chaque mystère dans un monologue initial",
+              "pt": "Explicar cada mistério num monólogo inicial"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Treat distinct settings and characters as interchangeable",
+              "nb": "Behandle ulike miljøer og karakterer som utskiftbare",
+              "fr": "Traiter les lieux et personnages distincts comme interchangeables",
+              "pt": "Tratar ambientes e personagens distintos como intercambiáveis"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Critical accounts emphasize restricted information and unresolved mystery. Test this approach in a new exercise: Map what each character and viewer knows at each fictional scene.",
+          "nb": "Kritiske kilder fremhever begrenset informasjon og uavklart mysterium. Prøv denne tilnærmingen i en ny øvelse: Kartlegg hva hver karakter og tilskueren vet i hver fiktive scene.",
+          "fr": "Les analyses soulignent l'information restreinte et le mystère non résolu. Tester cette approche dans un nouvel exercice : Cartographier ce que chacun sait dans chaque scène fictive.",
+          "pt": "As análises destacam informação restrita e mistério não resolvido. Testar esta abordagem num novo exercício: Mapear o que cada personagem e espectador sabe em cada cena fictícia."
+        },
+        "sourceIds": [
+          "s3",
+          "s8"
+        ]
+      },
+      {
+        "id": "return-landscape",
+        "area": "camera",
+        "prompt": {
+          "en": "The journey and island landscape are central to the film's visual tension. Which approach would you test in a new production exercise?",
+          "nb": "Reisen og øylandskapet er sentrale for filmens visuelle spenning. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Le voyage et le paysage insulaire sont essentiels à la tension visuelle. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "A viagem e a paisagem insular são centrais para a tensão visual. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Change visual parameters arbitrarily without checking continuity",
+              "nb": "Endre visuelle parametere vilkårlig uten å kontrollere kontinuitet",
+              "fr": "Modifier arbitrairement les paramètres visuels sans vérifier la continuité",
+              "pt": "Alterar parâmetros visuais arbitrariamente sem verificar continuidade"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test horizon placement and character scale in contrasting landscape frames",
+              "nb": "Test horisontplassering og karakterskala i ulike landskapsbilder",
+              "fr": "Tester la position de l'horizon et l'échelle des personnages dans différents paysages",
+              "pt": "Testar posição do horizonte e escala das personagens em paisagens distintas"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Use identical close-ups regardless of the surrounding landscape",
+              "nb": "Bruk identiske nærbilder uavhengig av landskapet rundt",
+              "fr": "Utiliser les mêmes gros plans quel que soit le paysage",
+              "pt": "Usar os mesmos grandes planos independentemente da paisagem"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The journey and island landscape are central to the film's visual tension. Test this approach in a new exercise: Test horizon placement and character scale in contrasting landscape frames.",
+          "nb": "Reisen og øylandskapet er sentrale for filmens visuelle spenning. Prøv denne tilnærmingen i en ny øvelse: Test horisontplassering og karakterskala i ulike landskapsbilder.",
+          "fr": "Le voyage et le paysage insulaire sont essentiels à la tension visuelle. Tester cette approche dans un nouvel exercice : Tester la position de l'horizon et l'échelle des personnages dans différents paysages.",
+          "pt": "A viagem e a paisagem insular são centrais para a tensão visual. Testar esta abordagem num novo exercício: Testar posição do horizonte e escala das personagens em paisagens distintas."
+        },
+        "sourceIds": [
+          "s1",
+          "s5",
+          "s8"
+        ]
+      },
+      {
+        "id": "return-performance",
+        "area": "editing",
+        "prompt": {
+          "en": "The sources describe shifting emotions and an ambiguous father figure. Which approach would you test in a new production exercise?",
+          "nb": "Kildene beskriver skiftende følelser og en tvetydig farsfigur. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources décrivent des émotions changeantes et une figure paternelle ambiguë. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes descrevem emoções variáveis e uma figura paterna ambígua. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Insert explanatory dialogue after every ambiguous reaction",
+              "nb": "Sett inn forklarende dialog etter hver tvetydige reaksjon",
+              "fr": "Insérer un dialogue explicatif après chaque réaction ambiguë",
+              "pt": "Inserir diálogo explicativo após cada reação ambígua"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Choose timing solely by a fixed technical template",
+              "nb": "Velg timing utelukkende etter en fast teknisk mal",
+              "fr": "Choisir les durées uniquement selon un modèle technique fixe",
+              "pt": "Escolher durações apenas segundo um modelo técnico fixo"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare reaction-shot timing without resolving an original character's motives",
+              "nb": "Sammenlign tidspunkt for reaksjonsbilder uten å avklare en original karakters motiver",
+              "fr": "Comparer le moment des réactions sans résoudre les motivations d'un personnage original",
+              "pt": "Comparar o momento das reações sem resolver motivações de uma personagem original"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sources describe shifting emotions and an ambiguous father figure. Test this approach in a new exercise: Compare reaction-shot timing without resolving an original character's motives.",
+          "nb": "Kildene beskriver skiftende følelser og en tvetydig farsfigur. Prøv denne tilnærmingen i en ny øvelse: Sammenlign tidspunkt for reaksjonsbilder uten å avklare en original karakters motiver.",
+          "fr": "Les sources décrivent des émotions changeantes et une figure paternelle ambiguë. Tester cette approche dans un nouvel exercice : Comparer le moment des réactions sans résoudre les motivations d'un personnage original.",
+          "pt": "As fontes descrevem emoções variáveis e uma figura paterna ambígua. Testar esta abordagem num novo exercício: Comparar o momento das reações sem resolver motivações de uma personagem original."
+        },
+        "sourceIds": [
+          "s3",
+          "s8"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_the_straight_story_1999",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Chronological location work, encounter structure and expressive silence",
+      "nb": "Kronologiske stedsopptak, møtedramaturgi og uttrykksfull stillhet",
+      "fr": "Tournage chronologique, structure des rencontres et silence expressif",
+      "pt": "Rodagem cronológica, estrutura de encontros e silêncio expressivo"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "The Straight Story",
+        "publisher": "Festival de Cannes",
+        "url": "https://www.festival-cannes.com/en/f/the-straight-story/"
+      },
+      {
+        "id": "s2",
+        "title": "David Lean Lecture: David Lynch",
+        "publisher": "BAFTA",
+        "url": "https://www.bafta.org/media-centre/press-releases/david-lean-lecture-david-lynch/"
+      },
+      {
+        "id": "s4",
+        "title": "Paesaggi sonori: The Straight Story – Una storia vera",
+        "publisher": "Cineteca di Bologna",
+        "url": "https://cinetecadibologna.it/distribuzione/approfondimento/paesaggi-sonori-the-straight-story-una-storia-vera/"
+      },
+      {
+        "id": "s5",
+        "title": "The Straight Story press kit",
+        "publisher": "LynchNet",
+        "url": "https://www.lynchnet.com/sstory/press.html"
+      },
+      {
+        "id": "s6",
+        "title": "The story behind The Straight Story",
+        "publisher": "Texas Public Radio",
+        "url": "https://www.tpr.org/arts-culture/2020-08-26/the-story-behind-the-straight-story"
+      }
+    ],
+    "questions": [
+      {
+        "id": "straight-route",
+        "area": "research",
+        "prompt": {
+          "en": "Production notes describe chronological filming along the real route during harvest. Which approach would you test in a new production exercise?",
+          "nb": "Produksjonsnotatene beskriver kronologiske opptak langs den virkelige ruten under innhøstingen. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les notes décrivent un tournage chronologique sur le trajet réel pendant les récoltes. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As notas descrevem rodagem cronológica no percurso real durante a colheita. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Plan a route-based schedule with weather and continuity contingencies",
+              "nb": "Planlegg en rutebasert opptaksplan med reserver for vær og kontinuitet",
+              "fr": "Prévoir un calendrier par trajet avec solutions météo et continuité",
+              "pt": "Planear calendário por percurso com contingências de clima e continuidade"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Schedule locations without considering seasonal changes",
+              "nb": "Planlegg opptakssteder uten å vurdere sesongendringer",
+              "fr": "Planifier les lieux sans considérer les changements saisonniers",
+              "pt": "Planear locais sem considerar mudanças sazonais"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Treat distinct settings and characters as interchangeable",
+              "nb": "Behandle ulike miljøer og karakterer som utskiftbare",
+              "fr": "Traiter les lieux et personnages distincts comme interchangeables",
+              "pt": "Tratar ambientes e personagens distintos como intercambiáveis"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Production notes describe chronological filming along the real route during harvest. Test this approach in a new exercise: Plan a route-based schedule with weather and continuity contingencies.",
+          "nb": "Produksjonsnotatene beskriver kronologiske opptak langs den virkelige ruten under innhøstingen. Prøv denne tilnærmingen i en ny øvelse: Planlegg en rutebasert opptaksplan med reserver for vær og kontinuitet.",
+          "fr": "Les notes décrivent un tournage chronologique sur le trajet réel pendant les récoltes. Tester cette approche dans un nouvel exercice : Prévoir un calendrier par trajet avec solutions météo et continuité.",
+          "pt": "As notas descrevem rodagem cronológica no percurso real durante a colheita. Testar esta abordagem num novo exercício: Planear calendário por percurso com contingências de clima e continuidade."
+        },
+        "sourceIds": [
+          "s0",
+          "s5"
+        ]
+      },
+      {
+        "id": "straight-encounters",
+        "area": "editing",
+        "prompt": {
+          "en": "Roach describes roadside encounters organized around connection and reconciliation. Which approach would you test in a new production exercise?",
+          "nb": "Roach beskriver møter langs veien organisert rundt kontakt og forsoning. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Roach décrit des rencontres routières autour du lien et de la réconciliation. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Roach descreve encontros na estrada organizados em torno de ligação e reconciliação. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Choose timing solely by a fixed technical template",
+              "nb": "Velg timing utelukkende etter en fast teknisk mal",
+              "fr": "Choisir les durées uniquement selon un modèle technique fixe",
+              "pt": "Escolher durações apenas segundo um modelo técnico fixo"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Arrange original encounters so each changes the emotional meaning of the journey",
+              "nb": "Ordne originale møter slik at hvert endrer reisens emosjonelle betydning",
+              "fr": "Organiser des rencontres originales qui modifient le sens émotionnel du voyage",
+              "pt": "Organizar encontros originais que mudem o sentido emocional da viagem"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Treat all roadside encounters as interchangeable filler",
+              "nb": "Behandle alle møter langs veien som utskiftbart fyllstoff",
+              "fr": "Traiter toutes les rencontres comme remplissage interchangeable",
+              "pt": "Tratar todos os encontros como preenchimento intercambiável"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Roach describes roadside encounters organized around connection and reconciliation. Test this approach in a new exercise: Arrange original encounters so each changes the emotional meaning of the journey.",
+          "nb": "Roach beskriver møter langs veien organisert rundt kontakt og forsoning. Prøv denne tilnærmingen i en ny øvelse: Ordne originale møter slik at hvert endrer reisens emosjonelle betydning.",
+          "fr": "Roach décrit des rencontres routières autour du lien et de la réconciliation. Tester cette approche dans un nouvel exercice : Organiser des rencontres originales qui modifient le sens émotionnel du voyage.",
+          "pt": "Roach descreve encontros na estrada organizados em torno de ligação e reconciliação. Testar esta abordagem num novo exercício: Organizar encontros originais que mudem o sentido emocional da viagem."
+        },
+        "sourceIds": [
+          "s2",
+          "s6"
+        ]
+      },
+      {
+        "id": "straight-silence",
+        "area": "sound",
+        "prompt": {
+          "en": "Lynch and Sweeney balanced silence, practical sound, music and image duration. Which approach would you test in a new production exercise?",
+          "nb": "Lynch og Sweeney balanserte stillhet, praktisk lyd, musikk og bildenes varighet. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Lynch et Sweeney équilibraient silence, sons pratiques, musique et durée des images. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Lynch e Sweeney equilibravam silêncio, sons práticos, música e duração das imagens. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Fill every pause with continuous background music",
+              "nb": "Fyll alle pauser med kontinuerlig bakgrunnsmusikk",
+              "fr": "Remplir chaque pause de musique continue",
+              "pt": "Preencher cada pausa com música contínua"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Choose sound textures without considering narrative meaning",
+              "nb": "Velg lydteksturer uten å vurdere fortellermessig betydning",
+              "fr": "Choisir les textures sonores sans considérer le sens narratif",
+              "pt": "Escolher texturas sonoras sem considerar sentido narrativo"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare a quiet cut with one using a sparse original score and allow space for sound",
+              "nb": "Sammenlign et stille klipp med et sparsomt originalt lydspor og gi lyden plass",
+              "fr": "Comparer un montage silencieux à une musique originale discrète et laisser de la place au son",
+              "pt": "Comparar montagem silenciosa com música original discreta e dar espaço ao som"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Lynch and Sweeney balanced silence, practical sound, music and image duration. Test this approach in a new exercise: Compare a quiet cut with one using a sparse original score and allow space for sound.",
+          "nb": "Lynch og Sweeney balanserte stillhet, praktisk lyd, musikk og bildenes varighet. Prøv denne tilnærmingen i en ny øvelse: Sammenlign et stille klipp med et sparsomt originalt lydspor og gi lyden plass.",
+          "fr": "Lynch et Sweeney équilibraient silence, sons pratiques, musique et durée des images. Tester cette approche dans un nouvel exercice : Comparer un montage silencieux à une musique originale discrète et laisser de la place au son.",
+          "pt": "Lynch e Sweeney equilibravam silêncio, sons práticos, música e duração das imagens. Testar esta abordagem num novo exercício: Comparar montagem silenciosa com música original discreta e dar espaço ao som."
+        },
+        "sourceIds": [
+          "s2",
+          "s4"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_noi_the_albino_2003",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Snow-dependent production, local casting and minimalist music",
+      "nb": "Snøavhengig produksjon, lokal casting og minimalistisk musikk",
+      "fr": "Production dépendante de la neige, casting local et musique minimaliste",
+      "pt": "Produção dependente de neve, elenco local e música minimalista"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Nói Albínói",
+        "publisher": "European Film Academy",
+        "url": "https://www.europeanfilmawards.eu/efa-movie/noi-albinoi/"
+      },
+      {
+        "id": "s2",
+        "title": "Fjord fiesta",
+        "publisher": "The Guardian",
+        "url": "https://www.theguardian.com/film/2003/nov/11/features.steverose"
+      },
+      {
+        "id": "s4",
+        "title": "Interviews: Noi the Albino",
+        "publisher": "AboutFilm.com",
+        "url": "https://www.aboutfilm.com/features/noialbinoi/interviews.htm"
+      },
+      {
+        "id": "s7",
+        "title": "Noi Albinoi",
+        "publisher": "AFI FEST",
+        "url": "https://fest.afi.com/2003/european-showcase-2003/noi-albinoi/"
+      }
+    ],
+    "questions": [
+      {
+        "id": "noi-weather",
+        "area": "research",
+        "prompt": {
+          "en": "The director describes the production's dependence on snow and challenging weather. Which approach would you test in a new production exercise?",
+          "nb": "Regissøren beskriver produksjonens avhengighet av snø og krevende vær. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Le réalisateur décrit la dépendance à la neige et les conditions météo difficiles. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "O realizador descreve dependência de neve e condições meteorológicas difíceis. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Prepare weather cover scenes and safe alternatives before remote exterior work",
+              "nb": "Forbered reservescener og trygge alternativer før utendørsopptak på avsides steder",
+              "fr": "Préparer des scènes de repli et des alternatives sûres avant les extérieurs isolés",
+              "pt": "Preparar cenas de reserva e alternativas seguras antes de exteriores remotos"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Commit every scene to a single inflexible weather window",
+              "nb": "Bind alle scener til ett ufleksibelt værvindu",
+              "fr": "Engager toutes les scènes dans une seule fenêtre météo rigide",
+              "pt": "Comprometer todas as cenas com uma única janela meteorológica rígida"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Treat distinct settings and characters as interchangeable",
+              "nb": "Behandle ulike miljøer og karakterer som utskiftbare",
+              "fr": "Traiter les lieux et personnages distincts comme interchangeables",
+              "pt": "Tratar ambientes e personagens distintos como intercambiáveis"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The director describes the production's dependence on snow and challenging weather. Test this approach in a new exercise: Prepare weather cover scenes and safe alternatives before remote exterior work.",
+          "nb": "Regissøren beskriver produksjonens avhengighet av snø og krevende vær. Prøv denne tilnærmingen i en ny øvelse: Forbered reservescener og trygge alternativer før utendørsopptak på avsides steder.",
+          "fr": "Le réalisateur décrit la dépendance à la neige et les conditions météo difficiles. Tester cette approche dans un nouvel exercice : Préparer des scènes de repli et des alternatives sûres avant les extérieurs isolés.",
+          "pt": "O realizador descreve dependência de neve e condições meteorológicas difíceis. Testar esta abordagem num novo exercício: Preparar cenas de reserva e alternativas seguras antes de exteriores remotos."
+        },
+        "sourceIds": [
+          "s0",
+          "s2"
+        ]
+      },
+      {
+        "id": "noi-casting",
+        "area": "research",
+        "prompt": {
+          "en": "The interviews distinguish the trained lead from a locally recruited ensemble. Which approach would you test in a new production exercise?",
+          "nb": "Intervjuene skiller mellom den utdannede hovedrolleinnehaveren og et lokalt rekruttert ensemble. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les entretiens distinguent le premier rôle formé et un ensemble recruté localement. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As entrevistas distinguem o protagonista formado de um elenco recrutado localmente. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Treat distinct settings and characters as interchangeable",
+              "nb": "Behandle ulike miljøer og karakterer som utskiftbare",
+              "fr": "Traiter les lieux et personnages distincts comme interchangeables",
+              "pt": "Tratar ambientes e personagens distintos como intercambiáveis"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Use accessible workshops to find compatible performers and agree on rehearsal needs",
+              "nb": "Bruk tilgjengelige verksteder for å finne passende skuespillere og avklare prøvebehov",
+              "fr": "Utiliser des ateliers accessibles pour trouver des acteurs compatibles et convenir des répétitions",
+              "pt": "Usar oficinas acessíveis para encontrar atores compatíveis e combinar ensaios"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Assume local casting eliminates the need for consent and preparation",
+              "nb": "Anta at lokal casting fjerner behovet for samtykke og forberedelse",
+              "fr": "Supposer que le casting local dispense de consentement et de préparation",
+              "pt": "Supor que elenco local dispensa consentimento e preparação"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The interviews distinguish the trained lead from a locally recruited ensemble. Test this approach in a new exercise: Use accessible workshops to find compatible performers and agree on rehearsal needs.",
+          "nb": "Intervjuene skiller mellom den utdannede hovedrolleinnehaveren og et lokalt rekruttert ensemble. Prøv denne tilnærmingen i en ny øvelse: Bruk tilgjengelige verksteder for å finne passende skuespillere og avklare prøvebehov.",
+          "fr": "Les entretiens distinguent le premier rôle formé et un ensemble recruté localement. Tester cette approche dans un nouvel exercice : Utiliser des ateliers accessibles pour trouver des acteurs compatibles et convenir des répétitions.",
+          "pt": "As entrevistas distinguem o protagonista formado de um elenco recrutado localmente. Testar esta abordagem num novo exercício: Usar oficinas acessíveis para encontrar atores compatíveis e combinar ensaios."
+        },
+        "sourceIds": [
+          "s2",
+          "s4"
+        ]
+      },
+      {
+        "id": "noi-score",
+        "area": "sound",
+        "prompt": {
+          "en": "The sources link the minimalist Slowblow score with the icy visual palette. Which approach would you test in a new production exercise?",
+          "nb": "Kildene kobler Slowblows minimalistiske musikk til den iskalde visuelle paletten. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources associent la musique minimaliste de Slowblow à la palette glacée. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes ligam música minimalista de Slowblow à paleta visual gelada. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Use dense orchestration to cover every quiet landscape",
+              "nb": "Bruk tett orkestrering til å dekke hvert stille landskap",
+              "fr": "Utiliser une orchestration dense sur chaque paysage silencieux",
+              "pt": "Usar orquestração densa sobre cada paisagem silenciosa"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Choose sound textures without considering narrative meaning",
+              "nb": "Velg lydteksturer uten å vurdere fortellermessig betydning",
+              "fr": "Choisir les textures sonores sans considérer le sens narratif",
+              "pt": "Escolher texturas sonoras sem considerar sentido narrativo"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test an original sparse motif against cold imagery and natural ambience",
+              "nb": "Test et originalt sparsomt motiv mot kalde bilder og naturlig miljølyd",
+              "fr": "Tester un motif original discret avec des images froides et une ambiance naturelle",
+              "pt": "Testar motivo original discreto com imagens frias e ambiente natural"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sources link the minimalist Slowblow score with the icy visual palette. Test this approach in a new exercise: Test an original sparse motif against cold imagery and natural ambience.",
+          "nb": "Kildene kobler Slowblows minimalistiske musikk til den iskalde visuelle paletten. Prøv denne tilnærmingen i en ny øvelse: Test et originalt sparsomt motiv mot kalde bilder og naturlig miljølyd.",
+          "fr": "Les sources associent la musique minimaliste de Slowblow à la palette glacée. Tester cette approche dans un nouvel exercice : Tester un motif original discret avec des images froides et une ambiance naturelle.",
+          "pt": "As fontes ligam música minimalista de Slowblow à paleta visual gelada. Testar esta abordagem num novo exercício: Testar motivo original discreto com imagens frias e ambiente natural."
+        },
+        "sourceIds": [
+          "s4",
+          "s7"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_rumble_fish_1983",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Expressionist monochrome, video rehearsal and percussive score",
+      "nb": "Ekspresjonistisk svart-hvitt, videoprøver og perkussiv filmmusikk",
+      "fr": "Noir et blanc expressionniste, répétition vidéo et musique percussive",
+      "pt": "Preto e branco expressionista, ensaio em vídeo e música percussiva"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Rumble Fish",
+        "publisher": "AFI Catalog",
+        "url": "https://catalog.afi.com/Film/58073-RUMBLE-FISH"
+      },
+      {
+        "id": "s1",
+        "title": "Stephen H. Burum, ASC and Rumble Fish",
+        "publisher": "American Cinematographer",
+        "url": "https://theasc.com/article/flashback-rumble-fish/"
+      },
+      {
+        "id": "s2",
+        "title": "Rumble Fish",
+        "publisher": "The Criterion Collection",
+        "url": "https://www.criterion.com/films/28993-rumble-fish"
+      }
+    ],
+    "questions": [
+      {
+        "id": "rumble-monochrome",
+        "area": "camera",
+        "prompt": {
+          "en": "The cinematographer describes black-and-white processing and painted shadows. Which approach would you test in a new production exercise?",
+          "nb": "Filmfotografen beskriver svart-hvitt-fremkalling og malte skygger. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Le directeur photo décrit le traitement noir et blanc et les ombres peintes. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "O diretor de fotografia descreve processamento a preto e branco e sombras pintadas. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare practical shadow designs and tonal separation in monochrome tests",
+              "nb": "Sammenlign praktiske skyggedesign og toneseparasjon i svart-hvitt-tester",
+              "fr": "Comparer des ombres pratiques et la séparation tonale dans des essais monochromes",
+              "pt": "Comparar sombras práticas e separação tonal em testes monocromáticos"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Judge contrast only using full-color reference footage",
+              "nb": "Vurder kontrast bare ved hjelp av referanseopptak i farger",
+              "fr": "Juger le contraste uniquement sur des images de référence en couleur",
+              "pt": "Avaliar contraste apenas por imagens de referência a cores"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Change visual parameters arbitrarily without checking continuity",
+              "nb": "Endre visuelle parametere vilkårlig uten å kontrollere kontinuitet",
+              "fr": "Modifier arbitrairement les paramètres visuels sans vérifier la continuité",
+              "pt": "Alterar parâmetros visuais arbitrariamente sem verificar continuidade"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The cinematographer describes black-and-white processing and painted shadows. Test this approach in a new exercise: Compare practical shadow designs and tonal separation in monochrome tests.",
+          "nb": "Filmfotografen beskriver svart-hvitt-fremkalling og malte skygger. Prøv denne tilnærmingen i en ny øvelse: Sammenlign praktiske skyggedesign og toneseparasjon i svart-hvitt-tester.",
+          "fr": "Le directeur photo décrit le traitement noir et blanc et les ombres peintes. Tester cette approche dans un nouvel exercice : Comparer des ombres pratiques et la séparation tonale dans des essais monochromes.",
+          "pt": "O diretor de fotografia descreve processamento a preto e branco e sombras pintadas. Testar esta abordagem num novo exercício: Comparar sombras práticas e separação tonal em testes monocromáticos."
+        },
+        "sourceIds": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "id": "rumble-rehearsal",
+        "area": "research",
+        "prompt": {
+          "en": "AFI documents video rehearsals using a portable electronic cinema studio. Which approach would you test in a new production exercise?",
+          "nb": "AFI dokumenterer videoprøver med et portabelt elektronisk filmstudio. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "L'AFI documente des répétitions vidéo avec un studio électronique portable. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "O AFI documenta ensaios em vídeo com um estúdio eletrónico portátil. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Treat distinct settings and characters as interchangeable",
+              "nb": "Behandle ulike miljøer og karakterer som utskiftbare",
+              "fr": "Traiter les lieux et personnages distincts comme interchangeables",
+              "pt": "Tratar ambientes e personagens distintos como intercambiáveis"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Record rehearsal blocking and review gestures with performers before filming",
+              "nb": "Ta opp prøveplassering og gjennomgå bevegelser med skuespillerne før opptak",
+              "fr": "Enregistrer les placements de répétition et revoir les gestes avec les acteurs avant tournage",
+              "pt": "Gravar posicionamento de ensaio e rever gestos com atores antes da rodagem"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Use rehearsal recordings as final footage without artistic review",
+              "nb": "Bruk prøveopptak som sluttmateriale uten kunstnerisk gjennomgang",
+              "fr": "Utiliser les répétitions comme images finales sans examen artistique",
+              "pt": "Usar gravações de ensaio como material final sem revisão artística"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "AFI documents video rehearsals using a portable electronic cinema studio. Test this approach in a new exercise: Record rehearsal blocking and review gestures with performers before filming.",
+          "nb": "AFI dokumenterer videoprøver med et portabelt elektronisk filmstudio. Prøv denne tilnærmingen i en ny øvelse: Ta opp prøveplassering og gjennomgå bevegelser med skuespillerne før opptak.",
+          "fr": "L'AFI documente des répétitions vidéo avec un studio électronique portable. Tester cette approche dans un nouvel exercice : Enregistrer les placements de répétition et revoir les gestes avec les acteurs avant tournage.",
+          "pt": "O AFI documenta ensaios em vídeo com um estúdio eletrónico portátil. Testar esta abordagem num novo exercício: Gravar posicionamento de ensaio e rever gestos com atores antes da rodagem."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "rumble-percussion",
+        "area": "sound",
+        "prompt": {
+          "en": "Criterion identifies Stewart Copeland's percussive score. Which approach would you test in a new production exercise?",
+          "nb": "Criterion identifiserer Stewart Copelands perkussive filmmusikk. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Criterion identifie la musique percussive de Stewart Copeland. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "A Criterion identifica a música percussiva de Stewart Copeland. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Set every cut to an identical drum beat regardless of dramatic rhythm",
+              "nb": "Legg hvert klipp på samme trommeslag uansett dramatisk rytme",
+              "fr": "Placer chaque coupe sur le même battement sans tenir compte du rythme dramatique",
+              "pt": "Colocar cada corte na mesma batida sem considerar ritmo dramático"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Choose sound textures without considering narrative meaning",
+              "nb": "Velg lydteksturer uten å vurdere fortellermessig betydning",
+              "fr": "Choisir les textures sonores sans considérer le sens narratif",
+              "pt": "Escolher texturas sonoras sem considerar sentido narrativo"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Create an original rhythmic texture from ordinary recorded objects and test it against montage",
+              "nb": "Lag en original rytmisk tekstur av opptak av hverdagsgjenstander og test den mot montasjen",
+              "fr": "Créer une texture rythmique originale à partir d'objets enregistrés et la tester au montage",
+              "pt": "Criar textura rítmica original com objetos gravados e testá-la na montagem"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Criterion identifies Stewart Copeland's percussive score. Test this approach in a new exercise: Create an original rhythmic texture from ordinary recorded objects and test it against montage.",
+          "nb": "Criterion identifiserer Stewart Copelands perkussive filmmusikk. Prøv denne tilnærmingen i en ny øvelse: Lag en original rytmisk tekstur av opptak av hverdagsgjenstander og test den mot montasjen.",
+          "fr": "Criterion identifie la musique percussive de Stewart Copeland. Tester cette approche dans un nouvel exercice : Créer une texture rythmique originale à partir d'objets enregistrés et la tester au montage.",
+          "pt": "A Criterion identifica a música percussiva de Stewart Copeland. Testar esta abordagem num novo exercício: Criar textura rítmica original com objetos gravados e testá-la na montagem."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_rush_2013",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Dual-character adaptation, historical track design and motor sound",
+      "nb": "Tokarakterdramaturgi, historisk banedesign og motorlyd",
+      "fr": "Adaptation à deux personnages, décors de circuits historiques et sons moteurs",
+      "pt": "Adaptação de duas personagens, cenografia de circuitos históricos e sons de motores"
+    },
+    "sources": [
+      {
+        "id": "s2",
+        "title": "Film Awards 2014",
+        "publisher": "BAFTA",
+        "url": "https://www.bafta.org/awards/film/?award-year=2014"
+      },
+      {
+        "id": "s3",
+        "title": "On this day 50 years ago: The iconic 1976 Formula 1 season that inspired Rush begins",
+        "publisher": "Formula 1",
+        "url": "https://www.formula1.com/en/latest/article/on-this-day-50-years-ago-the-iconic-1976-formula-1-season-that-inspired-rush.Otn39lw7ILaJlV0jR0KOo.Otn39lw7ILaJlV0jR0KOo"
+      },
+      {
+        "id": "s4",
+        "title": "Peter Morgan on the drive to write Rush",
+        "publisher": "Los Angeles Times",
+        "url": "https://www.latimes.com/entertainment/movies/moviesnow/la-et-mn-writing-rush-ron-howard-20131212-story.html"
+      },
+      {
+        "id": "s5",
+        "title": "Anthony Dod Mantle, Rush",
+        "publisher": "Screen International",
+        "url": "https://www.screendaily.com/interviews/anthony-dod-mantle-rush/5059633.article"
+      },
+      {
+        "id": "s6",
+        "title": "Director's Chair: Ron Howard — Rush",
+        "publisher": "Post Magazine",
+        "url": "https://www.postmagazine.com/Publications/Post-Magazine/2013/October-1-2013/Directors-Chair-Ron-Howard-Rush.aspx"
+      },
+      {
+        "id": "s7",
+        "title": "Building the Perfect Engine: The Filmmakers Behind Universal's Rush",
+        "publisher": "Motion Picture Association",
+        "url": "https://www.motionpictures.org/2013/09/building-the-perfect-engine-the-filmmakers-behind-universals-rush/"
+      },
+      {
+        "id": "s8",
+        "title": "Thrills and spills: behind the VFX of Rush",
+        "publisher": "fxguide",
+        "url": "https://www.fxguide.com/fxfeatured/thrills-and-spills-behind-the-vfx-of-rush/"
+      }
+    ],
+    "questions": [
+      {
+        "id": "rush-duality",
+        "area": "research",
+        "prompt": {
+          "en": "Morgan describes structuring the story around two opposed but interdependent characters. Which approach would you test in a new production exercise?",
+          "nb": "Morgan beskriver fortellingen rundt to motstående, men gjensidig avhengige karakterer. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Morgan décrit un récit autour de deux personnages opposés mais interdépendants. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Morgan descreve narrativa em torno de duas personagens opostas mas interdependentes. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Create paired scene outlines showing how each fictional rival changes the other",
+              "nb": "Lag parvise sceneskisser som viser hvordan hver fiktive rival endrer den andre",
+              "fr": "Créer des plans de scènes par paires montrant comment chaque rival fictif change l'autre",
+              "pt": "Criar esboços de cenas em pares mostrando como cada rival fictício muda o outro"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Decide all narrative or production choices before consulting relevant evidence",
+              "nb": "Bestem alle fortellings- eller produksjonsvalg før relevant dokumentasjon undersøkes",
+              "fr": "Décider de tous les choix avant de consulter les sources pertinentes",
+              "pt": "Decidir todas as escolhas antes de consultar documentação relevante"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Treat distinct settings and characters as interchangeable",
+              "nb": "Behandle ulike miljøer og karakterer som utskiftbare",
+              "fr": "Traiter les lieux et personnages distincts comme interchangeables",
+              "pt": "Tratar ambientes e personagens distintos como intercambiáveis"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Morgan describes structuring the story around two opposed but interdependent characters. Test this approach in a new exercise: Create paired scene outlines showing how each fictional rival changes the other.",
+          "nb": "Morgan beskriver fortellingen rundt to motstående, men gjensidig avhengige karakterer. Prøv denne tilnærmingen i en ny øvelse: Lag parvise sceneskisser som viser hvordan hver fiktive rival endrer den andre.",
+          "fr": "Morgan décrit un récit autour de deux personnages opposés mais interdépendants. Tester cette approche dans un nouvel exercice : Créer des plans de scènes par paires montrant comment chaque rival fictif change l'autre.",
+          "pt": "Morgan descreve narrativa em torno de duas personagens opostas mas interdependentes. Testar esta abordagem num novo exercício: Criar esboços de cenas em pares mostrando como cada rival fictício muda o outro."
+        },
+        "sourceIds": [
+          "s3",
+          "s4"
+        ]
+      },
+      {
+        "id": "rush-design",
+        "area": "camera",
+        "prompt": {
+          "en": "The sources describe transforming a limited number of tracks into many historical settings. Which approach would you test in a new production exercise?",
+          "nb": "Kildene beskriver hvordan få baner ble omformet til mange historiske miljøer. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Les sources décrivent la transformation de quelques circuits en de nombreux décors historiques. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "As fontes descrevem transformar poucos circuitos em muitos ambientes históricos. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Change visual parameters arbitrarily without checking continuity",
+              "nb": "Endre visuelle parametere vilkårlig uten å kontrollere kontinuitet",
+              "fr": "Modifier arbitrairement les paramètres visuels sans vérifier la continuité",
+              "pt": "Alterar parâmetros visuais arbitrariamente sem verificar continuidade"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Build a visual continuity atlas of signage, scenery and archival references",
+              "nb": "Bygg et visuelt kontinuitetsatlas med skilt, scenografi og arkivreferanser",
+              "fr": "Créer un atlas visuel de continuité avec signalétique, décors et archives",
+              "pt": "Criar atlas visual de continuidade com sinalização, cenários e referências de arquivo"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Choose the first visual setup without comparing test frames",
+              "nb": "Velg første bildeoppsett uten å sammenligne testbilder",
+              "fr": "Choisir le premier dispositif visuel sans comparer les images d'essai",
+              "pt": "Escolher a primeira configuração visual sem comparar imagens de teste"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "The sources describe transforming a limited number of tracks into many historical settings. Test this approach in a new exercise: Build a visual continuity atlas of signage, scenery and archival references.",
+          "nb": "Kildene beskriver hvordan få baner ble omformet til mange historiske miljøer. Prøv denne tilnærmingen i en ny øvelse: Bygg et visuelt kontinuitetsatlas med skilt, scenografi og arkivreferanser.",
+          "fr": "Les sources décrivent la transformation de quelques circuits en de nombreux décors historiques. Tester cette approche dans un nouvel exercice : Créer un atlas visuel de continuité avec signalétique, décors et archives.",
+          "pt": "As fontes descrevem transformar poucos circuitos em muitos ambientes históricos. Testar esta abordagem num novo exercício: Criar atlas visual de continuidade com sinalização, cenários e referências de arquivo."
+        },
+        "sourceIds": [
+          "s5",
+          "s7",
+          "s8"
+        ]
+      },
+      {
+        "id": "rush-sound",
+        "area": "sound",
+        "prompt": {
+          "en": "Howard describes recordings of historic vehicles used alongside the score. Which approach would you test in a new production exercise?",
+          "nb": "Howard beskriver opptak av historiske kjøretøy brukt sammen med filmmusikken. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Howard décrit des enregistrements de véhicules historiques utilisés avec la musique. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Howard descreve gravações de veículos históricos usadas com a música. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Approve the sound design without comparing alternative mixes",
+              "nb": "Godkjenn lydutformingen uten å sammenligne alternative mikser",
+              "fr": "Approuver la conception sonore sans comparer les mixages alternatifs",
+              "pt": "Aprovar desenho sonoro sem comparar misturas alternativas"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Choose sound textures without considering narrative meaning",
+              "nb": "Velg lydteksturer uten å vurdere fortellermessig betydning",
+              "fr": "Choisir les textures sonores sans considérer le sens narratif",
+              "pt": "Escolher texturas sonoras sem considerar sentido narrativo"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Catalog licensed or safely recorded stationary vehicle sounds and compare layered mixes",
+              "nb": "Katalogiser klarerte eller trygt innspilte lyder av stillestående kjøretøy og sammenlign lagdelte mikser",
+              "fr": "Cataloguer des sons autorisés ou enregistrés en sécurité de véhicules immobiles et comparer les mixages",
+              "pt": "Catalogar sons autorizados ou gravados em segurança de veículos parados e comparar misturas"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Howard describes recordings of historic vehicles used alongside the score. Test this approach in a new exercise: Catalog licensed or safely recorded stationary vehicle sounds and compare layered mixes.",
+          "nb": "Howard beskriver opptak av historiske kjøretøy brukt sammen med filmmusikken. Prøv denne tilnærmingen i en ny øvelse: Katalogiser klarerte eller trygt innspilte lyder av stillestående kjøretøy og sammenlign lagdelte mikser.",
+          "fr": "Howard décrit des enregistrements de véhicules historiques utilisés avec la musique. Tester cette approche dans un nouvel exercice : Cataloguer des sons autorisés ou enregistrés en sécurité de véhicules immobiles et comparer les mixages.",
+          "pt": "Howard descreve gravações de veículos históricos usadas com a música. Testar esta abordagem num novo exercício: Catalogar sons autorizados ou gravados em segurança de veículos parados e comparar misturas."
+        },
+        "sourceIds": [
+          "s2",
+          "s6"
+        ]
+      }
+    ]
   }
 ] as const satisfies readonly SourceBackedCaseWorkshop[];

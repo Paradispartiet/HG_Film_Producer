@@ -409,15 +409,20 @@ const ids = [
   "scenario_the_big_sick_2017",
   "scenario_the_game_1997",
   "scenario_the_square_2017",
+  "scenario_the_return_2003",
+  "scenario_the_straight_story_1999",
+  "scenario_noi_the_albino_2003",
+  "scenario_rumble_fish_1983",
+  "scenario_rush_2013",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly four hundred existing cases have one thousand two hundred original, source-backed decisions", () => {
+test("Exactly four hundred and five existing cases have one thousand two hundred and fifteen original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 400);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1200);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 405);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1215);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -908,6 +913,12 @@ test("Exactly four hundred existing cases have one thousand two hundred original
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
     } else if (["scenario_before_sunrise_1995","scenario_before_sunset_2004","scenario_clerks_1994","scenario_fargo_1996","scenario_the_big_lebowski_1998"].includes(workshop.scenarioId)) {
       const configs: Record<string, string> = {"scenario_before_sunrise_1995":"src/ui/data/scenarioProductionVerificationBeforeSunrise.ts","scenario_before_sunset_2004":"src/ui/data/scenarioProductionVerificationBeforeSunset.ts","scenario_clerks_1994":"src/ui/data/scenarioProductionVerificationClerks.ts","scenario_fargo_1996":"src/ui/data/scenarioProductionVerificationFargo.ts","scenario_the_big_lebowski_1998":"src/ui/data/scenarioProductionVerificationBigLebowski.ts"};
+      assert.ok(seeds.scenarios.some((s: {id: string}) => s.id === workshop.scenarioId));
+      const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
+      assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
+      for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_the_return_2003","scenario_the_straight_story_1999","scenario_noi_the_albino_2003","scenario_rumble_fish_1983","scenario_rush_2013"].includes(workshop.scenarioId)) {
+      const configs: Record<string, string> = {"scenario_the_return_2003":"src/ui/data/scenarioProductionVerificationTheReturn.ts","scenario_the_straight_story_1999":"src/ui/data/scenarioProductionVerificationStraightStory.ts","scenario_noi_the_albino_2003":"src/ui/data/scenarioProductionVerificationNoiAlbino.ts","scenario_rumble_fish_1983":"src/ui/data/scenarioProductionVerificationRumbleFish.ts","scenario_rush_2013":"src/ui/data/scenarioProductionVerificationRush.ts"};
       assert.ok(seeds.scenarios.some((s: {id: string}) => s.id === workshop.scenarioId));
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
@@ -1919,4 +1930,13 @@ test("Seventeenth world cinema round preserves film-specific decisions", () => {
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_big_sick_2017")?.questions.map(q => q.id), ["bigsick-writing","bigsick-location","bigsick-score"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_game_1997")?.questions.map(q => q.id), ["game-location","game-viewpoint","game-mix"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_square_2017")?.questions.map(q => q.id), ["square-installation","square-lens","square-edit"]);
+});
+
+
+test("Eighteenth world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_return_2003")?.questions.map(q => q.id), ["return-information","return-landscape","return-performance"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_straight_story_1999")?.questions.map(q => q.id), ["straight-route","straight-encounters","straight-silence"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_noi_the_albino_2003")?.questions.map(q => q.id), ["noi-weather","noi-casting","noi-score"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_rumble_fish_1983")?.questions.map(q => q.id), ["rumble-monochrome","rumble-rehearsal","rumble-percussion"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_rush_2013")?.questions.map(q => q.id), ["rush-duality","rush-design","rush-sound"]);
 });
