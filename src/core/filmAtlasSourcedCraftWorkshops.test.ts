@@ -474,15 +474,25 @@ const ids = [
   "scenario_3_iron_2004",
   "scenario_the_lost_weekend_1945",
   "scenario_leaving_neverland_2019",
+  "scenario_close_2022",
+  "scenario_sex_lies_and_videotape_1989",
+  "scenario_slacker_1990",
+  "scenario_daughters_of_the_dust_1991",
+  "scenario_metropolitan_1990",
+  "scenario_mississippi_masala_1991",
+  "scenario_the_match_factory_girl_1990",
+  "scenario_songs_from_the_second_floor_2000",
+  "scenario_oslo_august_31st_2011",
+  "scenario_force_majeure_2014",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly four hundred and sixty-five existing cases have one thousand three hundred and ninety-five original, source-backed decisions", () => {
+test("Exactly four hundred and seventy-five existing cases have one thousand four hundred and twenty-five original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 465);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1395);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 475);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1425);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -977,6 +987,16 @@ test("Exactly four hundred and sixty-five existing cases have one thousand three
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_close_2022","scenario_sex_lies_and_videotape_1989","scenario_slacker_1990","scenario_daughters_of_the_dust_1991","scenario_metropolitan_1990","scenario_mississippi_masala_1991","scenario_the_match_factory_girl_1990","scenario_songs_from_the_second_floor_2000","scenario_oslo_august_31st_2011","scenario_force_majeure_2014"].includes(workshop.scenarioId)) {
+      const configs: Record<string, [string, string]> = {"scenario_close_2022":["src/ui/data/scenarioProductionVerificationClose.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_sex_lies_and_videotape_1989":["src/ui/data/scenarioProductionVerificationAmericanIndependentBreakthroughsBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_slacker_1990":["src/ui/data/scenarioProductionVerificationAmericanIndependentBreakthroughsBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_daughters_of_the_dust_1991":["src/ui/data/scenarioProductionVerificationAmericanIndependentBreakthroughsBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_metropolitan_1990":["src/ui/data/scenarioProductionVerificationAmericanIndependentGenreResourcefulnessBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_mississippi_masala_1991":["src/ui/data/scenarioProductionVerificationAmericanRegionalIdentityPlaceBelongingBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_the_match_factory_girl_1990":["src/ui/data/scenarioProductionVerificationNordicMinimalistSocialSystemsBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_songs_from_the_second_floor_2000":["src/ui/data/scenarioProductionVerificationNordicMinimalistSocialSystemsBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_oslo_august_31st_2011":["src/ui/data/scenarioProductionVerificationNordicMinimalistSocialSystemsBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_force_majeure_2014":["src/ui/data/scenarioProductionVerificationModernNordicBehaviorSystemsBatch.ts","src/core/scandinavianEuropeanExpansion.ts"]};
+      const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
+      assert.ok(readFileSync(expansionPath, "utf8").includes('id: "' + workshop.scenarioId + '"'));
+      const verification = readFileSync(verificationPath, "utf8");
+      const start = verification.indexOf('scenarioId: "' + workshop.scenarioId + '"');
+      assert.ok(start >= 0);
+      const next = verification.indexOf('scenarioId: "', start + 15);
+      const record = verification.slice(start, next < 0 ? undefined : next);
+      for (const source of workshop.sources) assert.ok(record.includes(source.url));
     } else if (["scenario_the_machinist_2004","scenario_the_shining_1980","scenario_3_iron_2004","scenario_the_lost_weekend_1945","scenario_leaving_neverland_2019"].includes(workshop.scenarioId)) {
       const configs: Record<string, string> = {"scenario_the_machinist_2004":"src/ui/data/scenarioProductionVerification.ts","scenario_the_shining_1980":"src/ui/data/scenarioProductionVerification.ts","scenario_3_iron_2004":"src/ui/data/scenarioProductionVerificationSouthKoreanGenreSystemsBatch.ts","scenario_the_lost_weekend_1945":"src/ui/data/scenarioProductionVerificationCrimeNoirTransformationsBatch.ts","scenario_leaving_neverland_2019":"src/ui/data/scenarioProductionVerificationLeavingNeverland.ts"};
       assert.ok(seeds.scenarios.some((s: {id: string}) => s.id === workshop.scenarioId));
@@ -2131,4 +2151,18 @@ test("Twenty-fourth world cinema round preserves film-specific decisions", () =>
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_3_iron_2004")?.questions.map(q => q.id), ["3-iron-gesture","3-iron-objects","3-iron-ellipsis"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_lost_weekend_1945")?.questions.map(q => q.id), ["the-lost-weekend-adaptation","the-lost-weekend-sets","the-lost-weekend-contrast"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_leaving_neverland_2019")?.questions.map(q => q.id), ["leaving-neverland-interview","leaving-neverland-parallel","leaving-neverland-accountability"]);
+});
+
+
+test("Twenty-fifth world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_close_2022")?.questions.map(q => q.id), ["close-gesture","close-casting","close-duration"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_sex_lies_and_videotape_1989")?.questions.map(q => q.id), ["sex-lies-and-videotape-budget","sex-lies-and-videotape-video","sex-lies-and-videotape-daylight"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_slacker_1990")?.questions.map(q => q.id), ["slacker-resources","slacker-handoff","slacker-circulation"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_daughters_of_the_dust_1991")?.questions.map(q => q.id), ["daughters-of-the-dust-community","daughters-of-the-dust-time","daughters-of-the-dust-grade"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_metropolitan_1990")?.questions.map(q => q.id), ["metropolitan-dialogue","metropolitan-schedule","metropolitan-wardrobe"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_mississippi_masala_1991")?.questions.map(q => q.id), ["mississippi-masala-writing","mississippi-masala-location","mississippi-masala-restoration"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_match_factory_girl_1990")?.questions.map(q => q.id), ["the-match-factory-girl-work","the-match-factory-girl-staging","the-match-factory-girl-economy"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_songs_from_the_second_floor_2000")?.questions.map(q => q.id), ["songs-from-the-second-floor-tableau","songs-from-the-second-floor-planning","songs-from-the-second-floor-sequence"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_oslo_august_31st_2011")?.questions.map(q => q.id), ["oslo-august-31st-adaptation","oslo-august-31st-voices","oslo-august-31st-day"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_force_majeure_2014")?.questions.map(q => q.id), ["force-majeure-partners","force-majeure-space","force-majeure-comedy"]);
 });
