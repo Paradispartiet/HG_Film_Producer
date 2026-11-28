@@ -1,0 +1,69 @@
+import { useState } from "react";
+import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
+import "./filmInfoPanel.css";
+
+const markets = [
+  { id: "no", label: "Norge", amazon: "www.amazon.de" },
+  { id: "uk", label: "United Kingdom", amazon: "www.amazon.co.uk" },
+  { id: "us", label: "United States", amazon: "www.amazon.com" },
+  { id: "fr", label: "France", amazon: "www.amazon.fr" },
+  { id: "pt", label: "Portugal", amazon: "www.amazon.es" },
+  { id: "br", label: "Brasil", amazon: "www.amazon.com.br" },
+] as const;
+type Market = typeof markets[number]["id"];
+const copy = {
+  en: { heading: "Where to watch or buy", market: "Country / market", watch: "Search JustWatch", disc: "Search DVD / Blu-ray on Amazon", note: "Search links only. Check availability, edition, language, shipping and price with the provider.", offers: "Verified film offers", ad: "Advertisement · affiliate link. FilmWork may earn a commission." },
+  nb: { heading: "Se, lei eller kjøp filmen", market: "Land / marked", watch: "Søk på JustWatch", disc: "Søk etter DVD / Blu-ray på Amazon", note: "Kun søkelenker. Sjekk tilgjengelighet, utgave, språk, frakt og pris hos leverandøren.", offers: "Verifiserte filmtilbud", ad: "Annonse · annonselenke. FilmWork kan motta provisjon." },
+  fr: { heading: "Voir, louer ou acheter le film", market: "Pays / marché", watch: "Rechercher sur JustWatch", disc: "Rechercher un DVD / Blu-ray sur Amazon", note: "Liens de recherche uniquement. Vérifiez la disponibilité, l’édition, la langue, la livraison et le prix auprès du fournisseur.", offers: "Offres vérifiées", ad: "Publicité · lien affilié. FilmWork peut percevoir une commission." },
+  pt: { heading: "Ver, alugar ou comprar o filme", market: "País / mercado", watch: "Pesquisar no JustWatch", disc: "Pesquisar DVD / Blu-ray na Amazon", note: "Apenas ligações de pesquisa. Confirme a disponibilidade, edição, idioma, envio e preço junto do fornecedor.", offers: "Ofertas verificadas", ad: "Publicidade · ligação de afiliado. FilmWork pode receber uma comissão." },
+} satisfies Record<FilmWorkLanguage, Record<string, string>>;
+
+type VerifiedFilmOffer = {
+  readonly filmId: string;
+  readonly market: Market;
+  readonly provider: string;
+  readonly url: string;
+  readonly verifiedOn: string;
+  readonly affiliate: boolean;
+};
+// Only add verified film-specific URLs after approval. No affiliate tags are active.
+const verifiedOffers: readonly VerifiedFilmOffer[] = [];
+
+function initialMarket(language: FilmWorkLanguage): Market {
+  return language === "nb" ? "no" : language === "fr" ? "fr" : language === "pt" ? "pt" : "uk";
+}
+
+export function FilmInfoPanel({ filmId, title, year, language }: {
+  readonly filmId: string;
+  readonly title: string;
+  readonly year: number;
+  readonly language: FilmWorkLanguage;
+}) {
+  const [selectedMarket, setSelectedMarket] = useState<Market | undefined>();
+  const market = markets.find(item => item.id === (selectedMarket ?? initialMarket(language))) ?? markets[0];
+  const ui = copy[language];
+  const watchUrl = "https://www.justwatch.com/" + market.id + "/search?q=" + encodeURIComponent(title);
+  const discUrl = "https://" + market.amazon + "/s?k=" + encodeURIComponent(title + " " + year + " DVD Blu-ray");
+  const offers = verifiedOffers.filter(offer => offer.filmId === filmId && offer.market === market.id && offer.url.startsWith("https://"));
+  return (
+    <section className="film-info-panel" aria-label={ui.heading}>
+      <h3>{ui.heading}</h3>
+      <p className="film-info-title">{title} ({year})</p>
+      <label><span>{ui.market}</span><select value={market.id} onChange={event => {
+        const next = markets.find(item => item.id === event.target.value);
+        if (next) setSelectedMarket(next.id);
+      }}>{markets.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+      {offers.length > 0 && <div className="film-info-offers"><h4>{ui.offers}</h4>
+        {offers.map(offer => <div key={offer.url}>
+          <a href={offer.url} target="_blank" rel={offer.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}>{offer.provider}</a>
+          <small>{offer.verifiedOn}{offer.affiliate ? " · " + ui.ad : ""}</small>
+        </div>)}
+      </div>}
+      <div className="film-info-links">
+        <a href={watchUrl} target="_blank" rel="noopener noreferrer">{ui.watch} ↗</a>
+        <a href={discUrl} target="_blank" rel="noopener noreferrer">{ui.disc} ↗</a>
+      </div>
+      <p className="film-info-note">{ui.note}</p>
+    </section>
+  );
+}
