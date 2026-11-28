@@ -7442,5 +7442,2780 @@ export const worldCinemaSourceWorkshopsPartThree = [
         ]
       }
     ]
+  },
+  {
+    "scenarioId": "scenario_the_vanishing_1988",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Road geography and nonlinear suspense",
+      "nb": "Veigeografi og ikke-lineær spenning",
+      "fr": "Géographie routière et suspense non linéaire",
+      "pt": "Geografia rodoviária e suspense não linear"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "The Vanishing",
+        "publisher": "The Criterion Collection",
+        "url": "https://www.criterion.com/films/677-the-vanishing"
+      },
+      {
+        "id": "s1",
+        "title": "The Vanishing: The End of the Road",
+        "publisher": "The Criterion Collection",
+        "url": "https://www.criterion.com/current/posts/3340-the-vanishing-the-end-of-the-road"
+      },
+      {
+        "id": "s2",
+        "title": "George Sluizer on The Vanishing",
+        "publisher": "The Criterion Collection",
+        "url": "https://www.criterion.com/current/posts/3348-george-sluizer-on-the-vanishing"
+      },
+      {
+        "id": "s3",
+        "title": "10 great missing-person films",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/lists/10-great-missing-person-films"
+      }
+    ],
+    "questions": [
+      {
+        "id": "the-vanishing-route",
+        "area": "camera",
+        "prompt": {
+          "en": "Service-station geography. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Bensinstasjonens geografi. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Géographie de la station-service. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Geografia da estação de serviço. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Map entrances and sightlines in a mundane location",
+              "nb": "Kartlegg innganger og siktlinjer på et hverdagslig sted",
+              "fr": "Cartographier les entrées et lignes de vue d'un lieu banal",
+              "pt": "Mapear entradas e linhas de visão num local banal"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Choose only dramatic scenery",
+              "nb": "Velg bare dramatisk natur",
+              "fr": "Choisir uniquement des paysages spectaculaires",
+              "pt": "Escolher apenas paisagens dramáticas"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Use unrelated inserts to conceal the layout",
+              "nb": "Skjul planløsningen med løsrevne innklipp",
+              "fr": "Masquer les lieux par des inserts sans rapport",
+              "pt": "Ocultar o espaço com insertos desconexos"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Service-station geography. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Map entrances and sightlines in a mundane location.",
+          "nb": "Bensinstasjonens geografi. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Kartlegg innganger og siktlinjer på et hverdagslig sted.",
+          "fr": "Géographie de la station-service. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Cartographier les entrées et lignes de vue d'un lieu banal.",
+          "pt": "Geografia da estação de serviço. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Mapear entradas e linhas de visão num local banal."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "the-vanishing-reveal",
+        "area": "editing",
+        "prompt": {
+          "en": "Shifting chronology and audience knowledge. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Skiftende kronologi og publikums kunnskap. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Chronologie mobile et savoir du public. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Cronologia móvel e conhecimento do público. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Keep every flashback equally long",
+              "nb": "Gi alle tilbakeblikk samme lengde",
+              "fr": "Donner la même durée à chaque flashback",
+              "pt": "Dar a mesma duração a cada flashback"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Explain every transition in narration",
+              "nb": "Forklar alle overganger med fortellerstemme",
+              "fr": "Expliquer chaque transition en voix off",
+              "pt": "Explicar cada transição em narração"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare two cuts with different revelation points",
+              "nb": "Sammenlign to klipp med ulike avsløringstidspunkt",
+              "fr": "Comparer deux montages aux révélations décalées",
+              "pt": "Comparar duas montagens com revelações em momentos distintos"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Shifting chronology and audience knowledge. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Compare two cuts with different revelation points.",
+          "nb": "Skiftende kronologi og publikums kunnskap. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Sammenlign to klipp med ulike avsløringstidspunkt.",
+          "fr": "Chronologie mobile et savoir du public. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Comparer deux montages aux révélations décalées.",
+          "pt": "Cronologia móvel e conhecimento do público. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Comparar duas montagens com revelações em momentos distintos."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "the-vanishing-mono",
+        "area": "sound",
+        "prompt": {
+          "en": "Monaural soundtrack. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Monofonisk lydspor. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Bande sonore monophonique. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Banda sonora monofónica. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Raise all background sounds to dialogue level",
+              "nb": "Hev all bakgrunnslyd til dialognivå",
+              "fr": "Monter tous les fonds au niveau du dialogue",
+              "pt": "Elevar todos os fundos ao nível do diálogo"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test intelligibility and depth in a mono mix",
+              "nb": "Test tydelighet og dybde i en monomiks",
+              "fr": "Tester intelligibilité et profondeur en mono",
+              "pt": "Testar inteligibilidade e profundidade em mono"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Spread all effects across surround channels",
+              "nb": "Spre alle effekter i surroundkanaler",
+              "fr": "Répartir tous les effets en surround",
+              "pt": "Espalhar todos os efeitos por canais surround"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Monaural soundtrack. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Test intelligibility and depth in a mono mix.",
+          "nb": "Monofonisk lydspor. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Test tydelighet og dybde i en monomiks.",
+          "fr": "Bande sonore monophonique. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Tester intelligibilité et profondeur en mono.",
+          "pt": "Banda sonora monofónica. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Testar inteligibilidade e profundidade em mono."
+        },
+        "sourceIds": [
+          "s0"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_run_lola_run_1998",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Recursive storytelling and mixed media",
+      "nb": "Gjentakende fortelling og blandede medier",
+      "fr": "Récit récursif et médias mixtes",
+      "pt": "Narrativa recursiva e meios mistos"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Lola rennt",
+        "publisher": "filmportal.de",
+        "url": "https://www.filmportal.de/en/movie/lola-rennt_ea43d4a697095006e03053d50b37753d"
+      },
+      {
+        "id": "s1",
+        "title": "Run, Lola, Run - The Career of a Film",
+        "publisher": "filmportal.de",
+        "url": "https://www.filmportal.de/en/topic/run-lola-run-the-career-of-a-film"
+      },
+      {
+        "id": "s2",
+        "title": "Run Lola Run",
+        "publisher": "British Film Institute",
+        "url": "https://old.bfi.org.uk/sightandsound/review/245"
+      },
+      {
+        "id": "s3",
+        "title": "Lola rennt",
+        "publisher": "Danish Film Institute",
+        "url": "https://www.dfi.dk/en/viden-om-film/filmdatabasen/film/lola"
+      }
+    ],
+    "questions": [
+      {
+        "id": "run-lola-run-loops",
+        "area": "research",
+        "prompt": {
+          "en": "Three alternative timelines. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Tre alternative tidslinjer. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Trois chronologies alternatives. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Três cronologias alternativas. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Change all events in every version",
+              "nb": "Endre alle hendelser i hver versjon",
+              "fr": "Changer tous les événements à chaque version",
+              "pt": "Mudar todos os eventos em cada versão"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Repeat the same outcome without variation",
+              "nb": "Gjenta samme utfall uten variasjon",
+              "fr": "Répéter la même issue sans variation",
+              "pt": "Repetir o mesmo desfecho sem variação"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Chart a repeated event with changing consequences",
+              "nb": "Kartlegg en gjentatt hendelse med ulike konsekvenser",
+              "fr": "Tracer un événement répété aux conséquences variables",
+              "pt": "Mapear um evento repetido com consequências variáveis"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Three alternative timelines. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Chart a repeated event with changing consequences.",
+          "nb": "Tre alternative tidslinjer. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Kartlegg en gjentatt hendelse med ulike konsekvenser.",
+          "fr": "Trois chronologies alternatives. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Tracer un événement répété aux conséquences variables.",
+          "pt": "Três cronologias alternativas. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Mapear um evento repetido com consequências variáveis."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "run-lola-run-formats",
+        "area": "camera",
+        "prompt": {
+          "en": "Film, video and animation. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Film, video og animasjon. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Film, vidéo et animation. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Película, vídeo e animação. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Match all textures until differences disappear",
+              "nb": "Utjevn alle teksturer til forskjellene forsvinner",
+              "fr": "Uniformiser les textures jusqu'à effacer les différences",
+              "pt": "Uniformizar texturas até apagar as diferenças"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Assign each medium a narrative function",
+              "nb": "Gi hvert medium en fortellerfunksjon",
+              "fr": "Attribuer une fonction narrative à chaque média",
+              "pt": "Atribuir uma função narrativa a cada meio"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Switch formats at random intervals",
+              "nb": "Bytt format med tilfeldige intervaller",
+              "fr": "Changer de format à intervalles aléatoires",
+              "pt": "Mudar de formato em intervalos aleatórios"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Film, video and animation. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Assign each medium a narrative function.",
+          "nb": "Film, video og animasjon. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Gi hvert medium en fortellerfunksjon.",
+          "fr": "Film, vidéo et animation. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Attribuer une fonction narrative à chaque média.",
+          "pt": "Película, vídeo e animação. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Atribuir uma função narrativa a cada meio."
+        },
+        "sourceIds": [
+          "s0"
+        ]
+      },
+      {
+        "id": "run-lola-run-pulse",
+        "area": "sound",
+        "prompt": {
+          "en": "Techno score and montage. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Technomusikk og montasje. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Musique techno et montage. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Música techno e montagem. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare cuts against different rhythmic accents",
+              "nb": "Sammenlign klipp mot ulike rytmiske aksenter",
+              "fr": "Comparer des coupes sur différents accents rythmiques",
+              "pt": "Comparar cortes com diferentes acentos rítmicos"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Cut exclusively at every downbeat",
+              "nb": "Klipp utelukkende på hvert hovedslag",
+              "fr": "Couper exclusivement sur chaque temps fort",
+              "pt": "Cortar exclusivamente em cada tempo forte"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Ignore the beat during chase rehearsal",
+              "nb": "Ignorer pulsen under øving av jakten",
+              "fr": "Ignorer le rythme pendant la répétition de la course",
+              "pt": "Ignorar a pulsação durante o ensaio da corrida"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Techno score and montage. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Compare cuts against different rhythmic accents.",
+          "nb": "Technomusikk og montasje. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Sammenlign klipp mot ulike rytmiske aksenter.",
+          "fr": "Musique techno et montage. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Comparer des coupes sur différents accents rythmiques.",
+          "pt": "Música techno e montagem. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Comparar cortes com diferentes acentos rítmicos."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_phoenix_2014",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Identity, postwar design and musical recognition",
+      "nb": "Identitet, etterkrigsdesign og musikalsk gjenkjennelse",
+      "fr": "Identité, décors d'après-guerre et reconnaissance musicale",
+      "pt": "Identidade, cenografia do pós-guerra e reconhecimento musical"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Phoenix",
+        "publisher": "The Criterion Collection",
+        "url": "https://www.criterion.com/films/28851-phoenix"
+      },
+      {
+        "id": "s1",
+        "title": "Interview: Christian Petzold",
+        "publisher": "Film Comment",
+        "url": "https://www.filmcomment.com/blog/interview-christian-petzold/"
+      },
+      {
+        "id": "s2",
+        "title": "Where to begin with Christian Petzold",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/features/where-begin-with-christian-petzold"
+      },
+      {
+        "id": "s3",
+        "title": "Phoenix",
+        "publisher": "filmportal.de",
+        "url": "https://www.filmportal.de/en/movie/phoenix_"
+      }
+    ],
+    "questions": [
+      {
+        "id": "phoenix-identity",
+        "area": "research",
+        "prompt": {
+          "en": "False recognition and identity rehearsal. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Falsk gjenkjennelse og identitetsøving. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Fausse reconnaissance et répétition identitaire. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Falso reconhecimento e ensaio de identidade. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Resolve recognition through a written caption",
+              "nb": "Løs gjenkjennelsen med en tekstplakat",
+              "fr": "Résoudre la reconnaissance par un carton",
+              "pt": "Resolver o reconhecimento por um letreiro"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Write a scene with unequal knowledge between characters",
+              "nb": "Skriv en scene der figurene vet ulike ting",
+              "fr": "Écrire une scène où les personnages savent des choses différentes",
+              "pt": "Escrever uma cena com conhecimentos desiguais entre personagens"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Tell both characters every secret immediately",
+              "nb": "Fortell begge figurer alle hemmeligheter straks",
+              "fr": "Révéler immédiatement tous les secrets aux deux personnages",
+              "pt": "Revelar imediatamente todos os segredos às duas personagens"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "False recognition and identity rehearsal. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Write a scene with unequal knowledge between characters.",
+          "nb": "Falsk gjenkjennelse og identitetsøving. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Skriv en scene der figurene vet ulike ting.",
+          "fr": "Fausse reconnaissance et répétition identitaire. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Écrire une scène où les personnages savent des choses différentes.",
+          "pt": "Falso reconhecimento e ensaio de identidade. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Escrever uma cena com conhecimentos desiguais entre personagens."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "phoenix-ruins",
+        "area": "camera",
+        "prompt": {
+          "en": "Ruined Berlin and historical design. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Berlins ruiner og historisk scenografi. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Berlin en ruines et décor historique. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Berlim em ruínas e cenografia histórica. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Build a reference board for lived-in damaged spaces",
+              "nb": "Lag en referansetavle for bebodde skadede rom",
+              "fr": "Créer une planche de références d'espaces endommagés mais habités",
+              "pt": "Criar um painel de referências de espaços danificados e habitados"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Decorate every room as pristine luxury",
+              "nb": "Dekorer alle rom som plettfri luksus",
+              "fr": "Décorer chaque pièce comme un luxe intact",
+              "pt": "Decorar cada divisão como luxo intacto"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Use identical wear on every object",
+              "nb": "Bruk identisk slitasje på alle gjenstander",
+              "fr": "Appliquer la même usure à chaque objet",
+              "pt": "Aplicar desgaste idêntico a cada objeto"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Ruined Berlin and historical design. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Build a reference board for lived-in damaged spaces.",
+          "nb": "Berlins ruiner og historisk scenografi. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Lag en referansetavle for bebodde skadede rom.",
+          "fr": "Berlin en ruines et décor historique. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Créer une planche de références d'espaces endommagés mais habités.",
+          "pt": "Berlim em ruínas e cenografia histórica. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Criar um painel de referências de espaços danificados e habitados."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "phoenix-song",
+        "area": "sound",
+        "prompt": {
+          "en": "Song as dramatic recognition. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Sang som dramatisk gjenkjennelse. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Chanson comme reconnaissance dramatique. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Canção como reconhecimento dramático. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Introduce unrelated music at the climax",
+              "nb": "Introduser uvedkommende musikk ved klimakset",
+              "fr": "Introduire une musique sans rapport au climax",
+              "pt": "Introduzir música desconexa no clímax"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Explain the melody in extra dialogue",
+              "nb": "Forklar melodien i ekstra dialog",
+              "fr": "Expliquer la mélodie par un dialogue ajouté",
+              "pt": "Explicar a melodia em diálogo adicional"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test a recurring melody whose meaning changes",
+              "nb": "Test en gjentatt melodi som skifter betydning",
+              "fr": "Tester une mélodie récurrente dont le sens change",
+              "pt": "Testar uma melodia recorrente cujo sentido muda"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Song as dramatic recognition. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Test a recurring melody whose meaning changes.",
+          "nb": "Sang som dramatisk gjenkjennelse. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Test en gjentatt melodi som skifter betydning.",
+          "fr": "Chanson comme reconnaissance dramatique. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Tester une mélodie récurrente dont le sens change.",
+          "pt": "Canção como reconhecimento dramático. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Testar uma melodia recorrente cujo sentido muda."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_l_atalante_1934",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Barge life, poetic imagery and preservation",
+      "nb": "Livet på lekteren, poetiske bilder og bevaring",
+      "fr": "Vie sur la péniche, images poétiques et préservation",
+      "pt": "Vida na barcaça, imagens poéticas e preservação"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "L'Atalante",
+        "publisher": "The Criterion Collection",
+        "url": "https://www.criterion.com/films/27758-latalante"
+      },
+      {
+        "id": "s1",
+        "title": "What makes Jean Vigo's L'Atalante great",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/sight-and-sound/features/l-atalante-jean-vigo-1934-greatest-films-poll"
+      },
+      {
+        "id": "s2",
+        "title": "L'Atalante: Canal Music",
+        "publisher": "The Criterion Collection",
+        "url": "https://www.criterion.com/current/posts/1973-l-atalante-canal-music"
+      },
+      {
+        "id": "s3",
+        "title": "Jean Vigo",
+        "publisher": "The Criterion Collection",
+        "url": "https://www.criterion.com/current/posts/1976-jean-vigo"
+      }
+    ],
+    "questions": [
+      {
+        "id": "l-atalante-barge",
+        "area": "camera",
+        "prompt": {
+          "en": "Barge routine and canal space. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Lekterens rutiner og kanalrom. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Routine de la péniche et espace du canal. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Rotina da barcaça e espaço do canal. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Block a scene around actual confined working space",
+              "nb": "Planlegg skuespillerbevegelse i et virkelig trangt arbeidsrom",
+              "fr": "Régler les déplacements dans un espace de travail exigu",
+              "pt": "Planear movimentos num espaço de trabalho realmente apertado"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Remove all traces of everyday work",
+              "nb": "Fjern alle spor av hverdagsarbeid",
+              "fr": "Supprimer toutes les traces du travail quotidien",
+              "pt": "Eliminar todos os vestígios do trabalho quotidiano"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Frame only wide landscape views",
+              "nb": "Bruk bare vide landskapsutsnitt",
+              "fr": "Cadrer uniquement de vastes paysages",
+              "pt": "Enquadrar apenas paisagens amplas"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Barge routine and canal space. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Block a scene around actual confined working space.",
+          "nb": "Lekterens rutiner og kanalrom. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Planlegg skuespillerbevegelse i et virkelig trangt arbeidsrom.",
+          "fr": "Routine de la péniche et espace du canal. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Régler les déplacements dans un espace de travail exigu.",
+          "pt": "Rotina da barcaça e espaço do canal. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Planear movimentos num espaço de trabalho realmente apertado."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "l-atalante-lyric",
+        "area": "editing",
+        "prompt": {
+          "en": "Material routine and lyrical departures. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Materielle rutiner og lyriske avstikkere. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Routine matérielle et échappées lyriques. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Rotina material e desvios líricos. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Use fantasy inserts at fixed intervals",
+              "nb": "Bruk fantasibilder med faste intervaller",
+              "fr": "Insérer la fantaisie à intervalles fixes",
+              "pt": "Inserir fantasia em intervalos fixos"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Remove the everyday actions between dream images",
+              "nb": "Fjern hverdagsaktivitetene mellom drømmebildene",
+              "fr": "Supprimer les actions quotidiennes entre les rêves",
+              "pt": "Retirar ações quotidianas entre imagens oníricas"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Connect an imaginative insert to a concrete gesture",
+              "nb": "Knytt et fantasifullt innklipp til en konkret gest",
+              "fr": "Relier un insert imaginaire à un geste concret",
+              "pt": "Ligar um inserto imaginativo a um gesto concreto"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Material routine and lyrical departures. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Connect an imaginative insert to a concrete gesture.",
+          "nb": "Materielle rutiner og lyriske avstikkere. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Knytt et fantasifullt innklipp til en konkret gest.",
+          "fr": "Routine matérielle et échappées lyriques. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Relier un insert imaginaire à un geste concret.",
+          "pt": "Rotina material e desvios líricos. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Ligar um inserto imaginativo a um gesto concreto."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "l-atalante-version",
+        "area": "research",
+        "prompt": {
+          "en": "Restoration of altered versions. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Restaurering av endrede versjoner. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Restauration de versions modifiées. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Restauro de versões alteradas. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Hide differences between surviving materials",
+              "nb": "Skjul forskjeller mellom bevarte materialer",
+              "fr": "Masquer les différences entre matériaux conservés",
+              "pt": "Ocultar diferenças entre materiais preservados"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Record provenance and uncertainty for each recovered shot",
+              "nb": "Registrer opphav og usikkerhet for hvert gjenfunnet opptak",
+              "fr": "Consigner provenance et incertitude de chaque plan retrouvé",
+              "pt": "Registar proveniência e incerteza de cada plano recuperado"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Treat the longest version as automatically definitive",
+              "nb": "Anta at lengste versjon alltid er definitiv",
+              "fr": "Tenir la version la plus longue pour définitive",
+              "pt": "Tratar a versão mais longa como definitiva"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Restoration of altered versions. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Record provenance and uncertainty for each recovered shot.",
+          "nb": "Restaurering av endrede versjoner. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Registrer opphav og usikkerhet for hvert gjenfunnet opptak.",
+          "fr": "Restauration de versions modifiées. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Consigner provenance et incertitude de chaque plan retrouvé.",
+          "pt": "Restauro de versões alteradas. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Registar proveniência e incerteza de cada plano recuperado."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_landscape_in_the_mist_1988",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Choreographed duration and child-centred landscape",
+      "nb": "Koreografert varighet og barnas landskap",
+      "fr": "Durée chorégraphiée et paysage centré sur l'enfance",
+      "pt": "Duração coreografada e paisagem centrada na infância"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Landscape in the Mist",
+        "publisher": "European Film Academy",
+        "url": "https://www.europeanfilmawards.eu/efa-movie/landscape-in-the-mist/"
+      },
+      {
+        "id": "s1",
+        "title": "Where to begin with Theo Angelopoulos",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/features/where-begin-with-theo-angelopoulos"
+      },
+      {
+        "id": "s2",
+        "title": "Landscape in the Mist production and credits",
+        "publisher": "Costas Lambropoulos Film Producer",
+        "url": "https://www.clproductions.gr/feature-films/landscape-in-the-mist"
+      },
+      {
+        "id": "s3",
+        "title": "Landscape in the Mist",
+        "publisher": "Theo Angelopoulos Archive",
+        "url": "https://www.theoangelopoulos.gr/onemovie.php?lng=ZW5nbGlzaA%3D%3D%3D&moviename=dG9waW8gc3RudiBvbWl4bG4%3D"
+      }
+    ],
+    "questions": [
+      {
+        "id": "landscape-in-the-mist-longtake",
+        "area": "camera",
+        "prompt": {
+          "en": "Choreography within a long take. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Koreografi i en lang tagning. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Chorégraphie dans un plan long. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Coreografia num plano longo. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Rely on editing to repair missed cues",
+              "nb": "Stol på at klipping reparerer tapte signaler",
+              "fr": "Compter sur le montage pour réparer les repères manqués",
+              "pt": "Confiar na montagem para reparar marcas falhadas"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Move the camera continuously without dramatic cues",
+              "nb": "Beveg kameraet kontinuerlig uten dramatiske signaler",
+              "fr": "Déplacer la caméra sans repères dramatiques",
+              "pt": "Mover a câmara continuamente sem marcas dramáticas"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Rehearse entrances and camera cues on a route",
+              "nb": "Øv innganger og kamerasignaler langs en rute",
+              "fr": "Répéter les entrées et repères caméra sur un trajet",
+              "pt": "Ensaiar entradas e marcas de câmara num percurso"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Choreography within a long take. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Rehearse entrances and camera cues on a route.",
+          "nb": "Koreografi i en lang tagning. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Øv innganger og kamerasignaler langs en rute.",
+          "fr": "Chorégraphie dans un plan long. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Répéter les entrées et repères caméra sur un trajet.",
+          "pt": "Coreografia num plano longo. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Ensaiar entradas e marcas de câmara num percurso."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "landscape-in-the-mist-journey",
+        "area": "research",
+        "prompt": {
+          "en": "Children's voyage through social spaces. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Barnas reise gjennom sosiale rom. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Voyage des enfants dans les espaces sociaux. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Viagem das crianças por espaços sociais. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Replace encounters with a geographical lecture",
+              "nb": "Erstatt møter med en geografiforelesning",
+              "fr": "Remplacer les rencontres par un cours de géographie",
+              "pt": "Substituir encontros por uma aula de geografia"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Map encounters from the children's limited knowledge",
+              "nb": "Kartlegg møter ut fra barnas begrensede kunnskap",
+              "fr": "Cartographier les rencontres selon le savoir limité des enfants",
+              "pt": "Mapear encontros a partir do saber limitado das crianças"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Give children exhaustive adult explanations",
+              "nb": "Gi barna uttømmende voksenforklaringer",
+              "fr": "Donner aux enfants des explications adultes exhaustives",
+              "pt": "Dar às crianças explicações adultas exaustivas"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Children's voyage through social spaces. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Map encounters from the children's limited knowledge.",
+          "nb": "Barnas reise gjennom sosiale rom. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Kartlegg møter ut fra barnas begrensede kunnskap.",
+          "fr": "Voyage des enfants dans les espaces sociaux. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Cartographier les rencontres selon le savoir limité des enfants.",
+          "pt": "Viagem das crianças por espaços sociais. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Mapear encontros a partir do saber limitado das crianças."
+        },
+        "sourceIds": [
+          "s3"
+        ]
+      },
+      {
+        "id": "landscape-in-the-mist-partners",
+        "area": "research",
+        "prompt": {
+          "en": "International 35mm production. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Internasjonal 35 mm-produksjon. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Production internationale en 35 mm. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Produção internacional em 35 mm. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Plan travel days and shared equipment responsibilities",
+              "nb": "Planlegg reisedager og delt utstyrsansvar",
+              "fr": "Planifier les déplacements et le partage du matériel",
+              "pt": "Planear deslocações e responsabilidades pelo equipamento"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Budget only the camera rental",
+              "nb": "Budsjetter bare kameraleien",
+              "fr": "Budgéter uniquement la location caméra",
+              "pt": "Orçamentar apenas o aluguer da câmara"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Leave cross-border transport until shooting starts",
+              "nb": "Utsett grensekryssende transport til opptaksstart",
+              "fr": "Reporter le transport transfrontalier au tournage",
+              "pt": "Adiar transporte transfronteiriço até às filmagens"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "International 35mm production. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Plan travel days and shared equipment responsibilities.",
+          "nb": "Internasjonal 35 mm-produksjon. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Planlegg reisedager og delt utstyrsansvar.",
+          "fr": "Production internationale en 35 mm. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Planifier les déplacements et le partage du matériel.",
+          "pt": "Produção internacional em 35 mm. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Planear deslocações e responsabilidades pelo equipamento."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_the_double_life_of_veronique_1991",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Double performance, optical filters and ambiguity",
+      "nb": "Dobbeltrolle, optiske filtre og tvetydighet",
+      "fr": "Double interprétation, filtres optiques et ambiguïté",
+      "pt": "Dupla interpretação, filtros óticos e ambiguidade"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "The Double Life of Véronique",
+        "publisher": "The Criterion Collection",
+        "url": "https://www.criterion.com/films/214-the-double-life-of-veronique"
+      },
+      {
+        "id": "s1",
+        "title": "The Double Life of Véronique: Through the Looking Glass",
+        "publisher": "The Criterion Collection",
+        "url": "https://www.criterion.com/current/posts/457-the-double-life-of-veronique-through-the-looking-glass"
+      },
+      {
+        "id": "s2",
+        "title": "The Double Life of Véronique interview",
+        "publisher": "Festival de Cannes",
+        "url": "https://www.festival-cannes.com/en/2021/the-double-life-of-veronique-la-double-vie-de-veronique-interview/"
+      },
+      {
+        "id": "s3",
+        "title": "10 great films about doubles",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/lists/10-great-films-about-doubles"
+      }
+    ],
+    "questions": [
+      {
+        "id": "the-double-life-of-veronique-double",
+        "area": "research",
+        "prompt": {
+          "en": "Restrained double performance. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Tilbakeholden dobbeltrolle. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Double interprétation retenue. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Dupla interpretação contida. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Copy every movement exactly",
+              "nb": "Kopier hver bevegelse nøyaktig",
+              "fr": "Copier exactement chaque mouvement",
+              "pt": "Copiar exatamente cada movimento"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Rehearse two characters with subtly distinct gestures",
+              "nb": "Øv to figurer med subtilt ulike gester",
+              "fr": "Répéter deux personnages aux gestes subtilement distincts",
+              "pt": "Ensaiar duas personagens com gestos subtilmente distintos"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Distinguish doubles only with loud accents",
+              "nb": "Skill dobbeltrollene bare med høylytte aksenter",
+              "fr": "Distinguer les doubles uniquement par des accents appuyés",
+              "pt": "Distinguir os duplos apenas por sotaques exagerados"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Restrained double performance. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Rehearse two characters with subtly distinct gestures.",
+          "nb": "Tilbakeholden dobbeltrolle. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Øv to figurer med subtilt ulike gester.",
+          "fr": "Double interprétation retenue. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Répéter deux personnages aux gestes subtilement distincts.",
+          "pt": "Dupla interpretação contida. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Ensaiar duas personagens com gestos subtilmente distintos."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "the-double-life-of-veronique-filters",
+        "area": "camera",
+        "prompt": {
+          "en": "Filtering, reflections and distorted glass. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Filtrering, refleksjoner og forvrengt glass. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Filtres, reflets et verre déformant. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Filtros, reflexos e vidro deformante. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test filter and reflection combinations on faces",
+              "nb": "Test filter- og refleksjonskombinasjoner på ansikter",
+              "fr": "Tester filtres et reflets sur les visages",
+              "pt": "Testar combinações de filtros e reflexos nos rostos"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Apply a uniform tint without lighting tests",
+              "nb": "Legg på et ensartet fargestikk uten lystester",
+              "fr": "Appliquer une teinte uniforme sans essais lumière",
+              "pt": "Aplicar uma tonalidade uniforme sem testes de luz"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Place reflections without checking eyelines",
+              "nb": "Plasser refleksjoner uten å sjekke blikkretning",
+              "fr": "Placer les reflets sans vérifier les regards",
+              "pt": "Colocar reflexos sem verificar linhas de olhar"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Filtering, reflections and distorted glass. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Test filter and reflection combinations on faces.",
+          "nb": "Filtrering, refleksjoner og forvrengt glass. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Test filter- og refleksjonskombinasjoner på ansikter.",
+          "fr": "Filtres, reflets et verre déformant. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Tester filtres et reflets sur les visages.",
+          "pt": "Filtros, reflexos e vidro deformante. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Testar combinações de filtros e reflexos nos rostos."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "the-double-life-of-veronique-opacity",
+        "area": "editing",
+        "prompt": {
+          "en": "Different levels of narrative opacity. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Ulike grader av narrativ uklarhet. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Différents degrés d'opacité narrative. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Diferentes graus de opacidade narrativa. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Explain every coincidence with titles",
+              "nb": "Forklar alle sammentreff med tekstplakater",
+              "fr": "Expliquer chaque coïncidence par des cartons",
+              "pt": "Explicar cada coincidência por letreiros"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Remove all parallel motifs from one version",
+              "nb": "Fjern alle parallelle motiver fra én versjon",
+              "fr": "Supprimer tous les motifs parallèles d'une version",
+              "pt": "Retirar todos os motivos paralelos de uma versão"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Screen alternate cuts and ask what viewers infer",
+              "nb": "Vis alternative klipp og spør hva seerne utleder",
+              "fr": "Projeter des montages alternatifs et interroger les inférences",
+              "pt": "Exibir montagens alternativas e perguntar o que o público infere"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Different levels of narrative opacity. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Screen alternate cuts and ask what viewers infer.",
+          "nb": "Ulike grader av narrativ uklarhet. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Vis alternative klipp og spør hva seerne utleder.",
+          "fr": "Différents degrés d'opacité narrative. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Projeter des montages alternatifs et interroger les inférences.",
+          "pt": "Diferentes graus de opacidade narrativa. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Exibir montagens alternativas e perguntar o que o público infere."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_tampopo_1985",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Food styling, episodic comedy and sensory sound",
+      "nb": "Matstyling, episodekomedie og sanselig lyd",
+      "fr": "Stylisme culinaire, comédie épisodique et son sensoriel",
+      "pt": "Estilismo culinário, comédia episódica e som sensorial"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Tampopo",
+        "publisher": "Criterion Collection",
+        "url": "https://www.criterion.com/films/28880-tampopo"
+      },
+      {
+        "id": "s1",
+        "title": "Making Ramen ‘Itami Style’",
+        "publisher": "Criterion Collection",
+        "url": "https://www.criterion.com/current/posts/4520-making-ramen-itami-style"
+      },
+      {
+        "id": "s2",
+        "title": "Tampopo: Ramen for the People",
+        "publisher": "Criterion Collection",
+        "url": "https://www.criterion.com/current/posts/4523-tampopo-ramen-for-the-people"
+      },
+      {
+        "id": "s3",
+        "title": "10 great films about cooking",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/lists/10-great-films-about-cooking"
+      }
+    ],
+    "questions": [
+      {
+        "id": "tampopo-food",
+        "area": "camera",
+        "prompt": {
+          "en": "Historically specific ramen presentation. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Historisk presis ramenpresentasjon. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Présentation historiquement précise des ramen. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Apresentação historicamente precisa do ramen. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test broth, bowl and steam with a food stylist",
+              "nb": "Test kraft, skål og damp med en matstylist",
+              "fr": "Tester bouillon, bol et vapeur avec un styliste culinaire",
+              "pt": "Testar caldo, tigela e vapor com um estilista culinário"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Use the same garnish for every period",
+              "nb": "Bruk samme garnityr i alle tidsperioder",
+              "fr": "Employer la même garniture pour toutes les époques",
+              "pt": "Usar a mesma guarnição em todas as épocas"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Choose bowls only by their color",
+              "nb": "Velg skåler bare etter fargen",
+              "fr": "Choisir les bols uniquement selon leur couleur",
+              "pt": "Escolher tigelas apenas pela cor"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Historically specific ramen presentation. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Test broth, bowl and steam with a food stylist.",
+          "nb": "Historisk presis ramenpresentasjon. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Test kraft, skål og damp med en matstylist.",
+          "fr": "Présentation historiquement précise des ramen. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Tester bouillon, bol et vapeur avec un styliste culinaire.",
+          "pt": "Apresentação historicamente precisa do ramen. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Testar caldo, tigela e vapor com um estilista culinário."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "tampopo-vignettes",
+        "area": "research",
+        "prompt": {
+          "en": "Autonomous food vignettes. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Selvstendige matvignetter. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Vignettes culinaires autonomes. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Vinhetas culinárias autónomas. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Give every episode the same plot",
+              "nb": "Gi hver episode samme handlingsforløp",
+              "fr": "Donner la même intrigue à chaque épisode",
+              "pt": "Dar a mesma intriga a cada episódio"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Remove all food motifs between episodes",
+              "nb": "Fjern alle matmotiver mellom episodene",
+              "fr": "Supprimer les motifs culinaires entre épisodes",
+              "pt": "Eliminar motivos culinários entre episódios"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Link contrasting episodes through eating rituals",
+              "nb": "Knytt ulike episoder sammen gjennom måltidsritualer",
+              "fr": "Relier des épisodes contrastés par les rites du repas",
+              "pt": "Ligar episódios contrastantes por rituais de refeição"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Autonomous food vignettes. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Link contrasting episodes through eating rituals.",
+          "nb": "Selvstendige matvignetter. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Knytt ulike episoder sammen gjennom måltidsritualer.",
+          "fr": "Vignettes culinaires autonomes. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Relier des épisodes contrastés par les rites du repas.",
+          "pt": "Vinhetas culinárias autónomas. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Ligar episódios contrastantes por rituais de refeição."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "tampopo-slurp",
+        "area": "sound",
+        "prompt": {
+          "en": "Amplified eating and restaurant sounds. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Forsterkede spise- og restaurantlyder. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Bruits de repas et de restaurant amplifiés. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Sons amplificados de refeições e restaurantes. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Mix kitchen noise at constant maximum volume",
+              "nb": "Miks kjøkkenstøy på konstant maksimalstyrke",
+              "fr": "Mixer les bruits de cuisine au volume maximal constant",
+              "pt": "Misturar ruído de cozinha em volume máximo constante"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Record close eating sounds and compare their comic timing",
+              "nb": "Ta opp nærlyd av spising og sammenlign komisk timing",
+              "fr": "Enregistrer les bruits de repas de près et comparer leur rythme comique",
+              "pt": "Gravar sons próximos da refeição e comparar o ritmo cómico"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Replace slurps with generic music",
+              "nb": "Erstatt slurpelyder med generell musikk",
+              "fr": "Remplacer les bruits de bouche par une musique générique",
+              "pt": "Substituir sorvos por música genérica"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Amplified eating and restaurant sounds. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Record close eating sounds and compare their comic timing.",
+          "nb": "Forsterkede spise- og restaurantlyder. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Ta opp nærlyd av spising og sammenlign komisk timing.",
+          "fr": "Bruits de repas et de restaurant amplifiés. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Enregistrer les bruits de repas de près et comparer leur rythme comique.",
+          "pt": "Sons amplificados de refeições e restaurantes. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Gravar sons próximos da refeição e comparar o ritmo cómico."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_after_life_1998",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Testimony, memory reconstruction and handmade cinema",
+      "nb": "Vitnesbyrd, minnerekonstruksjon og håndlaget film",
+      "fr": "Témoignage, reconstruction mémorielle et cinéma artisanal",
+      "pt": "Testemunho, reconstrução da memória e cinema artesanal"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "After Life",
+        "publisher": "Criterion Collection",
+        "url": "https://www.criterion.com/films/29081-after-life"
+      },
+      {
+        "id": "s1",
+        "title": "10 great films about the afterlife",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/lists/10-great-films-about-afterlife"
+      },
+      {
+        "id": "s2",
+        "title": "On the Novelistic Afterlife of After Life",
+        "publisher": "Criterion Collection",
+        "url": "https://www.criterion.com/current/posts/7515-on-the-novelistic-afterlife-of-after-life"
+      },
+      {
+        "id": "s3",
+        "title": "After Life: In Memoriam",
+        "publisher": "Criterion Collection",
+        "url": "https://www.criterion.com/current/posts/7492-after-life-in-memoriam"
+      }
+    ],
+    "questions": [
+      {
+        "id": "after-life-interview",
+        "area": "research",
+        "prompt": {
+          "en": "Interview-shaped writing. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Intervjubasert manusarbeid. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Écriture nourrie d'entretiens. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Escrita baseada em entrevistas. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Supply identical memories for everyone to repeat",
+              "nb": "Gi alle identiske minner å gjenta",
+              "fr": "Fournir à tous les mêmes souvenirs à répéter",
+              "pt": "Fornecer a todos as mesmas memórias para repetir"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Record private testimony without consent",
+              "nb": "Ta opp private vitnesbyrd uten samtykke",
+              "fr": "Enregistrer des témoignages privés sans consentement",
+              "pt": "Gravar testemunhos privados sem consentimento"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Ask consenting participants open questions about memories",
+              "nb": "Still samtykkende deltakere åpne spørsmål om minner",
+              "fr": "Poser des questions ouvertes sur les souvenirs aux participants consentants",
+              "pt": "Fazer perguntas abertas sobre memórias a participantes consentidos"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Interview-shaped writing. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Ask consenting participants open questions about memories.",
+          "nb": "Intervjubasert manusarbeid. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Still samtykkende deltakere åpne spørsmål om minner.",
+          "fr": "Écriture nourrie d'entretiens. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Poser des questions ouvertes sur les souvenirs aux participants consentants.",
+          "pt": "Escrita baseada em entrevistas. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Fazer perguntas abertas sobre memórias a participantes consentidos."
+        },
+        "sourceIds": [
+          "s0"
+        ]
+      },
+      {
+        "id": "after-life-props",
+        "area": "camera",
+        "prompt": {
+          "en": "Handmade memory reconstruction. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Håndlaget minnerekonstruksjon. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Reconstruction artisanale du souvenir. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Reconstrução artesanal da memória. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Hide all evidence of the reconstruction process",
+              "nb": "Skjul alle spor av rekonstruksjonsarbeidet",
+              "fr": "Cacher toute trace du processus de reconstruction",
+              "pt": "Ocultar todos os vestígios da reconstrução"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Build a modest practical effect for a remembered sensation",
+              "nb": "Bygg en enkel praktisk effekt for en husket sansning",
+              "fr": "Construire un effet pratique modeste pour une sensation remémorée",
+              "pt": "Construir um efeito prático simples para uma sensação recordada"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Require photorealistic effects for every memory",
+              "nb": "Krev fotorealistiske effekter for hvert minne",
+              "fr": "Exiger des effets photoréalistes pour chaque souvenir",
+              "pt": "Exigir efeitos fotorrealistas para cada memória"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Handmade memory reconstruction. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Build a modest practical effect for a remembered sensation.",
+          "nb": "Håndlaget minnerekonstruksjon. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Bygg en enkel praktisk effekt for en husket sansning.",
+          "fr": "Reconstruction artisanale du souvenir. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Construire un effet pratique modeste pour une sensation remémorée.",
+          "pt": "Reconstrução artesanal da memória. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Construir um efeito prático simples para uma sensação recordada."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "after-life-blend",
+        "area": "editing",
+        "prompt": {
+          "en": "Scripted scenes beside real testimony. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Manusscener ved siden av ekte vitnesbyrd. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Scènes écrites et témoignages réels. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Cenas escritas junto de testemunhos reais. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Mark the distinction between fictional and testimonial material",
+              "nb": "Marker skillet mellom fiksjon og vitnesbyrd",
+              "fr": "Marquer la distinction entre fiction et témoignage",
+              "pt": "Assinalar a distinção entre ficção e testemunho"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Present invented testimony as documentary fact",
+              "nb": "Presenter oppdiktede vitnesbyrd som dokumentarfakta",
+              "fr": "Présenter un témoignage inventé comme un fait documentaire",
+              "pt": "Apresentar testemunho inventado como facto documental"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Cut testimony solely by sentence length",
+              "nb": "Klipp vitnesbyrd bare etter setningslengde",
+              "fr": "Monter les témoignages selon la seule longueur des phrases",
+              "pt": "Montar testemunhos apenas pelo comprimento das frases"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Scripted scenes beside real testimony. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Mark the distinction between fictional and testimonial material.",
+          "nb": "Manusscener ved siden av ekte vitnesbyrd. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Marker skillet mellom fiksjon og vitnesbyrd.",
+          "fr": "Scènes écrites et témoignages réels. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Marquer la distinction entre fiction et témoignage.",
+          "pt": "Cenas escritas junto de testemunhos reais. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Assinalar a distinção entre ficção e testemunho."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_still_walking_2008",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Domestic ritual, grief and ensemble performance",
+      "nb": "Hjemlige ritualer, sorg og ensemblearbeid",
+      "fr": "Rituels domestiques, deuil et jeu collectif",
+      "pt": "Rituais domésticos, luto e atuação coletiva"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Still Walking",
+        "publisher": "Criterion Collection",
+        "url": "https://www.criterion.com/films/27540-still-walking"
+      },
+      {
+        "id": "s1",
+        "title": "Still Walking: A Death in the Family",
+        "publisher": "Criterion Collection",
+        "url": "https://www.criterion.com/current/posts/1743-still-walking-a-death-in-the-family"
+      },
+      {
+        "id": "s2",
+        "title": "Pain and Nourishment: Kirin Kiki in Still Walking",
+        "publisher": "Criterion Collection",
+        "url": "https://www.criterion.com/current/posts/2610-pain-and"
+      },
+      {
+        "id": "s3",
+        "title": "Still Walking",
+        "publisher": "Busan International Film Festival",
+        "url": "https://www.biff.kr/eng/html/archive/arc_history_view.asp?kind=history&m_idx=13039&pyear=2008"
+      }
+    ],
+    "questions": [
+      {
+        "id": "still-walking-day",
+        "area": "research",
+        "prompt": {
+          "en": "One-day memorial structure. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Minnesamvær gjennom én dag. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Structure commémorative sur une journée. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Estrutura comemorativa de um dia. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Resolve every conflict before lunch",
+              "nb": "Løs alle konflikter før lunsj",
+              "fr": "Résoudre tous les conflits avant le déjeuner",
+              "pt": "Resolver todos os conflitos antes do almoço"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Map family rituals that reveal an absent person",
+              "nb": "Kartlegg familieritualer som synliggjør en fraværende person",
+              "fr": "Cartographier les rites familiaux révélant une personne absente",
+              "pt": "Mapear rituais familiares que revelam uma pessoa ausente"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Insert a long speech explaining every grievance",
+              "nb": "Sett inn en lang tale som forklarer alle konflikter",
+              "fr": "Insérer un long discours expliquant tous les griefs",
+              "pt": "Inserir um discurso longo explicando todas as mágoas"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "One-day memorial structure. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Map family rituals that reveal an absent person.",
+          "nb": "Minnesamvær gjennom én dag. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Kartlegg familieritualer som synliggjør en fraværende person.",
+          "fr": "Structure commémorative sur une journée. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Cartographier les rites familiaux révélant une personne absente.",
+          "pt": "Estrutura comemorativa de um dia. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Mapear rituais familiares que revelam uma pessoa ausente."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "still-walking-table",
+        "area": "camera",
+        "prompt": {
+          "en": "Low viewpoints and table compositions. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Lave synsvinkler og bordkomposisjoner. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Points de vue bas et compositions à table. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Pontos de vista baixos e composições à mesa. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Block overlapping family actions in a shared frame",
+              "nb": "Plasser overlappende familiehandlinger i et felles utsnitt",
+              "fr": "Régler les actions familiales simultanées dans un cadre partagé",
+              "pt": "Organizar ações familiares simultâneas num enquadramento comum"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Isolate each speaker in a tight close-up",
+              "nb": "Isoler hver taler i et tett nærbilde",
+              "fr": "Isoler chaque interlocuteur en gros plan serré",
+              "pt": "Isolar cada interlocutor em grande plano fechado"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Raise the camera without considering seated eyelines",
+              "nb": "Hev kameraet uten å vurdere sittende blikkretninger",
+              "fr": "Monter la caméra sans considérer les regards assis",
+              "pt": "Elevar a câmara sem considerar os olhares sentados"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Low viewpoints and table compositions. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Block overlapping family actions in a shared frame.",
+          "nb": "Lave synsvinkler og bordkomposisjoner. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Plasser overlappende familiehandlinger i et felles utsnitt.",
+          "fr": "Points de vue bas et compositions à table. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Régler les actions familiales simultanées dans un cadre partagé.",
+          "pt": "Pontos de vista baixos e composições à mesa. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Organizar ações familiares simultâneas num enquadramento comum."
+        },
+        "sourceIds": [
+          "s3"
+        ]
+      },
+      {
+        "id": "still-walking-song",
+        "area": "sound",
+        "prompt": {
+          "en": "Remembered song in domestic space. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "En husket sang i hjemmet. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Chanson remémorée dans l'espace domestique. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Canção recordada no espaço doméstico. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Play a dramatic score over every domestic action",
+              "nb": "Spill dramatisk musikk over hver hjemlige aktivitet",
+              "fr": "Jouer une musique dramatique sur chaque action domestique",
+              "pt": "Tocar música dramática sobre cada ação doméstica"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Remove the characters' reactions to music",
+              "nb": "Fjern figurenes reaksjoner på musikken",
+              "fr": "Supprimer les réactions des personnages à la musique",
+              "pt": "Retirar as reações das personagens à música"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test how a familiar song changes a shared room's mood",
+              "nb": "Test hvordan en kjent sang endrer stemningen i et fellesrom",
+              "fr": "Tester comment une chanson familière modifie l'ambiance d'une pièce",
+              "pt": "Testar como uma canção familiar muda o ambiente de uma divisão"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Remembered song in domestic space. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Test how a familiar song changes a shared room's mood.",
+          "nb": "En husket sang i hjemmet. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Test hvordan en kjent sang endrer stemningen i et fellesrom.",
+          "fr": "Chanson remémorée dans l'espace domestique. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Tester comment une chanson familière modifie l'ambiance d'une pièce.",
+          "pt": "Canção recordada no espaço doméstico. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Testar como uma canção familiar muda o ambiente de uma divisão."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_wheel_of_fortune_and_fantasy_2021",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Triptych, coincidence and conversational performance",
+      "nb": "Triptyk, sammentreff og samtalespill",
+      "fr": "Triptyque, coïncidence et jeu conversationnel",
+      "pt": "Tríptico, coincidência e atuação conversacional"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Wheel of Fortune and Fantasy",
+        "publisher": "BFI Player",
+        "url": "https://player.bfi.org.uk/rentals/film/watch-wheel-of-fortune-and-fantasy-2021-online"
+      },
+      {
+        "id": "s1",
+        "title": "Wheel of Fortune and Fantasy",
+        "publisher": "Film at Lincoln Center",
+        "url": "https://www.filmlinc.org/films/wheel-of-fortune-and-fantasy/"
+      },
+      {
+        "id": "s2",
+        "title": "Ryûsuke Hamaguchi on His Cinematic Influences and the Theme of Coincidence in Wheel of Fortune and Fantasy",
+        "publisher": "Film at Lincoln Center",
+        "url": "https://www.filmlinc.org/daily/ryusuke-hamaguchi-on-his-cinematic-influences-and-the-theme-of-coincidence-in-wheel-of-fortune-and-fantasy/"
+      },
+      {
+        "id": "s3",
+        "title": "The Award Winners of the Competition",
+        "publisher": "Berlin International Film Festival",
+        "url": "https://b2b.berlinale.de/en/partner/postings/1307-the-award-winners-of-the-competition"
+      }
+    ],
+    "questions": [
+      {
+        "id": "wheel-of-fortune-and-fantasy-triptych",
+        "area": "research",
+        "prompt": {
+          "en": "Three autonomous stories and role reversals. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Tre selvstendige historier og rollebytter. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Trois récits autonomes et inversions de rôles. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Três histórias autónomas e inversões de papéis. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Write three encounters linked by a shared dramatic principle",
+              "nb": "Skriv tre møter knyttet sammen av et felles dramatisk prinsipp",
+              "fr": "Écrire trois rencontres liées par un principe dramatique commun",
+              "pt": "Escrever três encontros ligados por um princípio dramático comum"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Force the same protagonist into all stories",
+              "nb": "Tving samme hovedfigur inn i alle historiene",
+              "fr": "Imposer le même protagoniste à tous les récits",
+              "pt": "Forçar o mesmo protagonista em todas as histórias"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Give every reversal the same resolution",
+              "nb": "Gi alle vendinger samme løsning",
+              "fr": "Donner la même résolution à chaque retournement",
+              "pt": "Dar a mesma resolução a cada reviravolta"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Three autonomous stories and role reversals. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Write three encounters linked by a shared dramatic principle.",
+          "nb": "Tre selvstendige historier og rollebytter. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Skriv tre møter knyttet sammen av et felles dramatisk prinsipp.",
+          "fr": "Trois récits autonomes et inversions de rôles. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Écrire trois rencontres liées par un principe dramatique commun.",
+          "pt": "Três histórias autónomas e inversões de papéis. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Escrever três encontros ligados por um princípio dramático comum."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "wheel-of-fortune-and-fantasy-reading",
+        "area": "research",
+        "prompt": {
+          "en": "Flat table-reading rehearsals. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Nøytrale leseprøver ved bordet. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Lectures à table sans intention appuyée. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Leituras de mesa sem intenção marcada. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Demand a fixed emotional delivery at first reading",
+              "nb": "Krev fast følelsesuttrykk ved første lesning",
+              "fr": "Exiger une interprétation émotionnelle fixe dès la première lecture",
+              "pt": "Exigir uma interpretação emocional fixa na primeira leitura"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Skip reading and improvise the entire script",
+              "nb": "Hopp over lesning og improviser hele manuset",
+              "fr": "Sauter la lecture et improviser tout le scénario",
+              "pt": "Saltar a leitura e improvisar todo o guião"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Repeat dialogue neutrally before exploring subtext",
+              "nb": "Gjenta dialog nøytralt før underteksten utforskes",
+              "fr": "Répéter le dialogue sobrement avant d'explorer le sous-texte",
+              "pt": "Repetir o diálogo de forma neutra antes de explorar o subtexto"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Flat table-reading rehearsals. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Repeat dialogue neutrally before exploring subtext.",
+          "nb": "Nøytrale leseprøver ved bordet. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Gjenta dialog nøytralt før underteksten utforskes.",
+          "fr": "Lectures à table sans intention appuyée. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Répéter le dialogue sobrement avant d'explorer le sous-texte.",
+          "pt": "Leituras de mesa sem intenção marcada. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Repetir o diálogo de forma neutra antes de explorar o subtexto."
+        },
+        "sourceIds": [
+          "s0"
+        ]
+      },
+      {
+        "id": "wheel-of-fortune-and-fantasy-speech",
+        "area": "camera",
+        "prompt": {
+          "en": "Extended speech in medium or long shots. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Lengre replikker i halvtotal og total. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Paroles prolongées en plans moyens ou larges. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Falas prolongadas em planos médios ou gerais. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Zoom in at every dramatic word",
+              "nb": "Zoom inn på hvert dramatisk ord",
+              "fr": "Zoomer sur chaque mot dramatique",
+              "pt": "Fazer zoom em cada palavra dramática"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Hold a two-person frame through a shift in power",
+              "nb": "Hold et tobilde gjennom et maktskifte",
+              "fr": "Tenir un cadre à deux durant un changement de pouvoir",
+              "pt": "Manter um plano de duas pessoas durante uma mudança de poder"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Cut after every spoken sentence",
+              "nb": "Klipp etter hver uttalte setning",
+              "fr": "Couper après chaque phrase prononcée",
+              "pt": "Cortar depois de cada frase falada"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Extended speech in medium or long shots. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Hold a two-person frame through a shift in power.",
+          "nb": "Lengre replikker i halvtotal og total. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Hold et tobilde gjennom et maktskifte.",
+          "fr": "Paroles prolongées en plans moyens ou larges. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Tenir un cadre à deux durant un changement de pouvoir.",
+          "pt": "Falas prolongadas em planos médios ou gerais. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Manter um plano de duas pessoas durante uma mudança de poder."
+        },
+        "sourceIds": [
+          "s0"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_monster_kore_eda_2023",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Perspective, childhood and contextual editing",
+      "nb": "Perspektiv, barndom og kontekstuell klipping",
+      "fr": "Perspective, enfance et montage contextuel",
+      "pt": "Perspetiva, infância e montagem contextual"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Kaibutsu (Monster)",
+        "publisher": "Festival de Cannes",
+        "url": "https://www.festival-cannes.com/en/f/kaibutsu/"
+      },
+      {
+        "id": "s1",
+        "title": "Monster: Kore-eda returns",
+        "publisher": "Festival de Cannes",
+        "url": "https://www.festival-cannes.com/en/2023/monster-kore-eda-returns/"
+      },
+      {
+        "id": "s2",
+        "title": "Monster: Koreeda Hirokazu's elegant and imaginative expression of childhood",
+        "publisher": "BFI Sight and Sound",
+        "url": "https://www.bfi.org.uk/sight-and-sound/reviews/monster-koreeda-hirokazus-elegant-imaginative-expression-childhood"
+      },
+      {
+        "id": "s3",
+        "title": "Classroom politics and the new grade of teacher movies",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/features/classroom-politics-new-grade-teacher-movies"
+      }
+    ],
+    "questions": [
+      {
+        "id": "monster-kore-eda-viewpoints",
+        "area": "research",
+        "prompt": {
+          "en": "Mother, teacher and child viewpoints. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Morens, lærerens og barnets perspektiv. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Points de vue de la mère, du professeur et de l'enfant. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Perspetivas da mãe, do professor e da criança. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Make one viewpoint omniscient from the start",
+              "nb": "Gjør ett perspektiv allvitende fra starten",
+              "fr": "Rendre un point de vue omniscient dès le début",
+              "pt": "Tornar uma perspetiva omnisciente desde o início"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Change objective facts arbitrarily between accounts",
+              "nb": "Endre objektive fakta vilkårlig mellom beretninger",
+              "fr": "Modifier arbitrairement les faits entre les récits",
+              "pt": "Alterar arbitrariamente factos entre relatos"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Write an incident with three credible partial viewpoints",
+              "nb": "Skriv en hendelse med tre troverdige delperspektiver",
+              "fr": "Écrire un incident selon trois perspectives partielles crédibles",
+              "pt": "Escrever um incidente com três perspetivas parciais credíveis"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Mother, teacher and child viewpoints. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Write an incident with three credible partial viewpoints.",
+          "nb": "Morens, lærerens og barnets perspektiv. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Skriv en hendelse med tre troverdige delperspektiver.",
+          "fr": "Points de vue de la mère, du professeur et de l'enfant. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Écrire un incident selon trois perspectives partielles crédibles.",
+          "pt": "Perspetivas da mãe, do professor e da criança. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Escrever um incidente com três perspetivas parciais credíveis."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "monster-kore-eda-context",
+        "area": "editing",
+        "prompt": {
+          "en": "New adjacent scenes that revise blame. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Nye tilstøtende scener som endrer skyldbildet. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Scènes adjacentes révisant l'attribution de la faute. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Cenas adjacentes que alteram a atribuição de culpa. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Use captions to assign blame before each scene",
+              "nb": "Bruk tekstplakater til å plassere skyld før hver scene",
+              "fr": "Attribuer la faute par des cartons avant chaque scène",
+              "pt": "Atribuir culpa por letreiros antes de cada cena"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Reveal missing context without contradicting earlier images",
+              "nb": "Avslør manglende kontekst uten å motsi tidligere bilder",
+              "fr": "Révéler le contexte manquant sans contredire les images précédentes",
+              "pt": "Revelar contexto em falta sem contradizer imagens anteriores"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Repeat scenes without adding information",
+              "nb": "Gjenta scener uten å tilføre informasjon",
+              "fr": "Répéter les scènes sans ajouter d'information",
+              "pt": "Repetir cenas sem acrescentar informação"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "New adjacent scenes that revise blame. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Reveal missing context without contradicting earlier images.",
+          "nb": "Nye tilstøtende scener som endrer skyldbildet. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Avslør manglende kontekst uten å motsi tidligere bilder.",
+          "fr": "Scènes adjacentes révisant l'attribution de la faute. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Révéler le contexte manquant sans contredire les images précédentes.",
+          "pt": "Cenas adjacentes que alteram a atribuição de culpa. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Revelar contexto em falta sem contradizer imagens anteriores."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "monster-kore-eda-school",
+        "area": "research",
+        "prompt": {
+          "en": "School institutions and childhood assumptions. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Skoleinstitusjoner og antakelser om barn. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Institution scolaire et suppositions sur l'enfance. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Instituição escolar e pressupostos sobre a infância. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Research school procedures and protect children's privacy",
+              "nb": "Undersøk skolerutiner og beskytt barns privatliv",
+              "fr": "Étudier les procédures scolaires et protéger la vie privée des enfants",
+              "pt": "Investigar procedimentos escolares e proteger a privacidade das crianças"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Publish real pupils' confidential records",
+              "nb": "Publiser ekte elevers konfidensielle opplysninger",
+              "fr": "Publier les dossiers confidentiels de vrais élèves",
+              "pt": "Publicar registos confidenciais de alunos reais"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Treat every adult account as unquestionable",
+              "nb": "Behandle alle voksnes beretninger som uangripelige",
+              "fr": "Tenir chaque récit adulte pour incontestable",
+              "pt": "Tratar todo relato adulto como incontestável"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "School institutions and childhood assumptions. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Research school procedures and protect children's privacy.",
+          "nb": "Skoleinstitusjoner og antakelser om barn. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Undersøk skolerutiner og beskytt barns privatliv.",
+          "fr": "Institution scolaire et suppositions sur l'enfance. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Étudier les procédures scolaires et protéger la vie privée des enfants.",
+          "pt": "Instituição escolar e pressupostos sobre a infância. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Investigar procedimentos escolares e proteger a privacidade das crianças."
+        },
+        "sourceIds": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_evil_does_not_exist_2023",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Ecological procedure, rural work and music",
+      "nb": "Økologiske prosesser, bygdearbeid og musikk",
+      "fr": "Processus écologiques, travail rural et musique",
+      "pt": "Processos ecológicos, trabalho rural e música"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Aku wa sonzai shinai (Evil Does Not Exist)",
+        "publisher": "La Biennale di Venezia",
+        "url": "https://www.labiennale.org/en/cinema/2023/program-cinema-2023-pass-holders/aku-wa-sonzai-shinai-evil-does-not-exist-2023-09-04-17-00"
+      },
+      {
+        "id": "s1",
+        "title": "Official awards of the 80th Venice Film Festival",
+        "publisher": "La Biennale di Venezia",
+        "url": "https://www.labiennale.org/en/news/official-awards-80th-venice-film-festival"
+      },
+      {
+        "id": "s2",
+        "title": "Evil Does Not Exist",
+        "publisher": "Film at Lincoln Center",
+        "url": "https://www.filmlinc.org/films/evil-does-not-exist/"
+      },
+      {
+        "id": "s3",
+        "title": "Ryûsuke Hamaguchi on Evil Does Not Exist, Confronting Nature, and Eiko Ishibashi's Music",
+        "publisher": "Film at Lincoln Center",
+        "url": "https://www.filmlinc.org/nyff2023/daily/ryusuke-hamaguchi-on-evil-does-not-exist-confronting-nature-and-eiko-ishibashis-music/"
+      }
+    ],
+    "questions": [
+      {
+        "id": "evil-does-not-exist-water",
+        "area": "research",
+        "prompt": {
+          "en": "Forest work and water systems. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Skogsarbeid og vannsystemer. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Travail forestier et systèmes hydriques. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Trabalho florestal e sistemas hídricos. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Reduce every resident to one identical opinion",
+              "nb": "Gi alle innbyggere én identisk mening",
+              "fr": "Réduire tous les habitants à une opinion identique",
+              "pt": "Reduzir todos os habitantes a uma opinião idêntica"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Map water flow with local expertise before writing a dispute",
+              "nb": "Kartlegg vannføring med lokal ekspertise før konflikten skrives",
+              "fr": "Cartographier l'eau avec des experts locaux avant d'écrire le conflit",
+              "pt": "Mapear o fluxo da água com especialistas locais antes de escrever o conflito"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Invent the watershed without checking geography",
+              "nb": "Finn opp nedbørsfeltet uten å sjekke geografien",
+              "fr": "Inventer le bassin versant sans vérifier la géographie",
+              "pt": "Inventar a bacia hidrográfica sem verificar a geografia"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Forest work and water systems. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Map water flow with local expertise before writing a dispute.",
+          "nb": "Skogsarbeid og vannsystemer. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Kartlegg vannføring med lokal ekspertise før konflikten skrives.",
+          "fr": "Travail forestier et systèmes hydriques. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Cartographier l'eau avec des experts locaux avant d'écrire le conflit.",
+          "pt": "Trabalho florestal e sistemas hídricos. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Mapear o fluxo da água com especialistas locais antes de escrever o conflito."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "evil-does-not-exist-labor",
+        "area": "camera",
+        "prompt": {
+          "en": "Observable forest tasks. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Observerbare arbeidsoppgaver i skogen. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Tâches forestières observables. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Tarefas florestais observáveis. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Film a safe routine with readable action and duration",
+              "nb": "Film en trygg rutine med lesbar handling og varighet",
+              "fr": "Filmer une routine sûre avec action lisible et durée",
+              "pt": "Filmar uma rotina segura com ação legível e duração"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Replace the entire task with scenery inserts",
+              "nb": "Erstatt hele arbeidsoppgaven med naturinnklipp",
+              "fr": "Remplacer toute la tâche par des inserts paysagers",
+              "pt": "Substituir toda a tarefa por insertos de paisagem"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Accelerate every gesture in postproduction",
+              "nb": "Hastighetsøk alle gester i etterarbeidet",
+              "fr": "Accélérer chaque geste en postproduction",
+              "pt": "Acelerar cada gesto na pós-produção"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Observable forest tasks. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Film a safe routine with readable action and duration.",
+          "nb": "Observerbare arbeidsoppgaver i skogen. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Film en trygg rutine med lesbar handling og varighet.",
+          "fr": "Tâches forestières observables. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Filmer une routine sûre avec action lisible et durée.",
+          "pt": "Tarefas florestais observáveis. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Filmar uma rotina segura com ação legível e duração."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "evil-does-not-exist-music",
+        "area": "sound",
+        "prompt": {
+          "en": "Foundational collaboration with a composer. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Grunnleggende samarbeid med komponist. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Collaboration fondatrice avec une compositrice. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Colaboração fundamental com uma compositora. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Commission music only after all choices are locked",
+              "nb": "Bestill musikk først etter at alle valg er låst",
+              "fr": "Commander la musique après verrouillage de tous les choix",
+              "pt": "Encomendar música só depois de todas as decisões fechadas"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Use one continuous cue regardless of natural sound",
+              "nb": "Bruk ett sammenhengende musikkspor uansett naturlyd",
+              "fr": "Utiliser un morceau continu sans égard aux sons naturels",
+              "pt": "Usar uma faixa contínua sem considerar sons naturais"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Exchange original music sketches and image tests early",
+              "nb": "Utveksle originale musikkskisser og bildetester tidlig",
+              "fr": "Échanger tôt esquisses musicales originales et essais d'image",
+              "pt": "Trocar cedo esboços musicais originais e testes de imagem"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Foundational collaboration with a composer. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Exchange original music sketches and image tests early.",
+          "nb": "Grunnleggende samarbeid med komponist. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Utveksle originale musikkskisser og bildetester tidlig.",
+          "fr": "Collaboration fondatrice avec une compositrice. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Échanger tôt esquisses musicales originales et essais d'image.",
+          "pt": "Colaboração fundamental com uma compositora. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Trocar cedo esboços musicais originais e testes de imagem."
+        },
+        "sourceIds": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_days_of_being_wild_1990",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Fragmented ensemble, muted texture and music memory",
+      "nb": "Fragmentert ensemble, dempet tekstur og musikkminne",
+      "fr": "Ensemble fragmenté, texture atténuée et mémoire musicale",
+      "pt": "Elenco fragmentado, textura atenuada e memória musical"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Days of Being Wild (1990)",
+        "publisher": "Criterion Collection",
+        "url": "https://www.criterion.com/films/29477-days-of-being-wild"
+      },
+      {
+        "id": "s1",
+        "title": "Where to begin with Wong Kar Wai",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/features/where-begin-with-wong-kar-wai"
+      },
+      {
+        "id": "s2",
+        "title": "Wong Kar Wai's needle-drops: a journey through his melancholic soundscapes",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/features/wong-kar-wai-music-soundtracks"
+      },
+      {
+        "id": "s3",
+        "title": "Poet of time: Wong Kar-Wai on Chungking Express",
+        "publisher": "BFI Sight and Sound",
+        "url": "https://www.bfi.org.uk/sight-and-sound/features/poet-time-wong-kar-wai-chungking-express"
+      }
+    ],
+    "questions": [
+      {
+        "id": "days-of-being-wild-ensemble",
+        "area": "editing",
+        "prompt": {
+          "en": "Fragmented character chronology. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Fragmentert karakterkronologi. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Chronologie fragmentée des personnages. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Cronologia fragmentada das personagens. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test overlapping fragments through recurring objects and places",
+              "nb": "Test overlappende fragmenter gjennom gjentatte ting og steder",
+              "fr": "Tester des fragments croisés par objets et lieux récurrents",
+              "pt": "Testar fragmentos sobrepostos com objetos e lugares recorrentes"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Sort every fragment into strict chronological order",
+              "nb": "Sorter hvert fragment i streng kronologisk rekkefølge",
+              "fr": "Classer tous les fragments en ordre strictement chronologique",
+              "pt": "Ordenar todos os fragmentos em ordem estritamente cronológica"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Introduce unrelated characters between fragments",
+              "nb": "Introduser uvedkommende figurer mellom fragmentene",
+              "fr": "Introduire des personnages sans rapport entre fragments",
+              "pt": "Introduzir personagens sem relação entre fragmentos"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Fragmented character chronology. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Test overlapping fragments through recurring objects and places.",
+          "nb": "Fragmentert karakterkronologi. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Test overlappende fragmenter gjennom gjentatte ting og steder.",
+          "fr": "Chronologie fragmentée des personnages. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Tester des fragments croisés par objets et lieux récurrents.",
+          "pt": "Cronologia fragmentada das personagens. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Testar fragmentos sobrepostos com objetos e lugares recorrentes."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "days-of-being-wild-texture",
+        "area": "camera",
+        "prompt": {
+          "en": "Muted filtered image and focus control. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Dempet filtrert bilde og fokuskontroll. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Image filtrée atténuée et contrôle du point. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Imagem filtrada atenuada e controlo do foco. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Increase saturation on every costume and light",
+              "nb": "Øk metningen på alle kostymer og lys",
+              "fr": "Augmenter la saturation de tous les costumes et éclairages",
+              "pt": "Aumentar a saturação de todos os figurinos e luzes"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select filters without checking visibility",
+              "nb": "Velg filtre uten å sjekke synlighet",
+              "fr": "Choisir les filtres sans vérifier la visibilité",
+              "pt": "Escolher filtros sem verificar visibilidade"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test low-light filters with focus and exposure charts",
+              "nb": "Test filtre i svakt lys med fokus- og eksponeringskart",
+              "fr": "Tester les filtres en basse lumière avec mires de point et exposition",
+              "pt": "Testar filtros com pouca luz usando cartas de foco e exposição"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Muted filtered image and focus control. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Test low-light filters with focus and exposure charts.",
+          "nb": "Dempet filtrert bilde og fokuskontroll. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Test filtre i svakt lys med fokus- og eksponeringskart.",
+          "fr": "Image filtrée atténuée et contrôle du point. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Tester les filtres en basse lumière avec mires de point et exposition.",
+          "pt": "Imagem filtrada atenuada e controlo do foco. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Testar filtros com pouca luz usando cartas de foco e exposição."
+        },
+        "sourceIds": [
+          "s3"
+        ]
+      },
+      {
+        "id": "days-of-being-wild-latin",
+        "area": "sound",
+        "prompt": {
+          "en": "Recurring Latin music and emotional distance. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Gjentatt latinamerikansk musikk og emosjonell avstand. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Musique latine récurrente et distance émotionnelle. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Música latina recorrente e distância emocional. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Synchronize every gesture to the melody",
+              "nb": "Synkroniser hver gest med melodien",
+              "fr": "Synchroniser chaque geste avec la mélodie",
+              "pt": "Sincronizar cada gesto com a melodia"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test a licensed recurring cue against contrasting moods",
+              "nb": "Test et lisensiert gjentatt musikkinnslag mot ulike stemninger",
+              "fr": "Tester un morceau récurrent autorisé sur des humeurs contrastées",
+              "pt": "Testar uma faixa recorrente licenciada com estados de espírito contrastantes"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Select a new unrelated track for every shot",
+              "nb": "Velg et nytt uvedkommende spor for hvert opptak",
+              "fr": "Choisir un morceau sans rapport à chaque plan",
+              "pt": "Escolher uma faixa sem relação para cada plano"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Recurring Latin music and emotional distance. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Test a licensed recurring cue against contrasting moods.",
+          "nb": "Gjentatt latinamerikansk musikk og emosjonell avstand. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Test et lisensiert gjentatt musikkinnslag mot ulike stemninger.",
+          "fr": "Musique latine récurrente et distance émotionnelle. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Tester un morceau récurrent autorisé sur des humeurs contrastées.",
+          "pt": "Música latina recorrente e distância emocional. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Testar uma faixa recorrente licenciada com estados de espírito contrastantes."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_millennium_mambo_2001",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Retrospective narration, neon and electronic sound",
+      "nb": "Tilbakeskuende fortellerstemme, neon og elektronisk lyd",
+      "fr": "Narration rétrospective, néon et son électronique",
+      "pt": "Narração retrospetiva, néon e som eletrónico"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Millennium Mambo",
+        "publisher": "Festival de Cannes",
+        "url": "https://www.festival-cannes.com/en/f/millennium-mambo/"
+      },
+      {
+        "id": "s1",
+        "title": "Millennium Mambo",
+        "publisher": "International Film Festival Rotterdam",
+        "url": "https://iffr.com/en/iffr/2002/films/millennium-mambo"
+      },
+      {
+        "id": "s2",
+        "title": "Millennium Mambo",
+        "publisher": "Film at Lincoln Center",
+        "url": "https://www.filmlinc.org/films/millennium-mambo/"
+      },
+      {
+        "id": "s3",
+        "title": "10 great films set in Taipei",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/lists/10-great-films-set-taipei"
+      }
+    ],
+    "questions": [
+      {
+        "id": "millennium-mambo-voice",
+        "area": "research",
+        "prompt": {
+          "en": "Narration from ten years in the future. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Fortellerstemme fra ti år frem i tid. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Narration dix ans dans le futur. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Narração dez anos no futuro. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Describe every visible action literally",
+              "nb": "Beskriv hver synlige handling bokstavelig",
+              "fr": "Décrire littéralement chaque action visible",
+              "pt": "Descrever literalmente cada ação visível"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Use identical narration over all time periods",
+              "nb": "Bruk identisk fortellerstemme over alle tidsperioder",
+              "fr": "Employer la même narration pour toutes les époques",
+              "pt": "Usar narração idêntica em todos os períodos"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Write a voice-over that contrasts memory with the present image",
+              "nb": "Skriv en fortellerstemme som kontrasterer minne og nåtidsbilde",
+              "fr": "Écrire une voix off opposant souvenir et image présente",
+              "pt": "Escrever uma voz off que contraste memória e imagem presente"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Narration from ten years in the future. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Write a voice-over that contrasts memory with the present image.",
+          "nb": "Fortellerstemme fra ti år frem i tid. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Skriv en fortellerstemme som kontrasterer minne og nåtidsbilde.",
+          "fr": "Narration dix ans dans le futur. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Écrire une voix off opposant souvenir et image présente.",
+          "pt": "Narração dez anos no futuro. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Escrever uma voz off que contraste memória e imagem presente."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "millennium-mambo-light",
+        "area": "camera",
+        "prompt": {
+          "en": "Moving camera and fluorescent practical lights. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Bevegelig kamera og fluorescerende praktiske lyskilder. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Caméra mobile et éclairages fluorescents pratiques. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Câmara móvel e luzes fluorescentes práticas. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Move the camera without planning performer speed",
+              "nb": "Beveg kameraet uten å planlegge skuespillerens tempo",
+              "fr": "Déplacer la caméra sans prévoir la vitesse de l'interprète",
+              "pt": "Mover a câmara sem planear a velocidade do intérprete"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Rehearse a moving shot through different light temperatures",
+              "nb": "Øv en bevegelig tagning gjennom ulike fargetemperaturer",
+              "fr": "Répéter un plan mobile à travers différentes températures de couleur",
+              "pt": "Ensaiar um plano móvel por diferentes temperaturas de cor"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Replace every practical lamp with identical white light",
+              "nb": "Erstatt hver praktiske lampe med identisk hvitt lys",
+              "fr": "Remplacer chaque lampe pratique par une lumière blanche identique",
+              "pt": "Substituir cada lâmpada prática por luz branca idêntica"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Moving camera and fluorescent practical lights. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Rehearse a moving shot through different light temperatures.",
+          "nb": "Bevegelig kamera og fluorescerende praktiske lyskilder. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Øv en bevegelig tagning gjennom ulike fargetemperaturer.",
+          "fr": "Caméra mobile et éclairages fluorescents pratiques. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Répéter un plan mobile à travers différentes températures de couleur.",
+          "pt": "Câmara móvel e luzes fluorescentes práticas. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Ensaiar um plano móvel por diferentes temperaturas de cor."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "millennium-mambo-club",
+        "area": "sound",
+        "prompt": {
+          "en": "Intimacy contrasted with overwhelming techno. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Intimitet i kontrast til overveldende techno. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Intimité opposée à une techno envahissante. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Intimidade em contraste com techno avassaladora. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare muffled exterior sound with full club immersion",
+              "nb": "Sammenlign dempet utelyd med full klubbinnlevelse",
+              "fr": "Comparer le son extérieur étouffé et l'immersion en club",
+              "pt": "Comparar som exterior abafado com imersão total no clube"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Keep club music at the same level everywhere",
+              "nb": "Hold klubbmusikken på samme nivå overalt",
+              "fr": "Maintenir la musique du club au même niveau partout",
+              "pt": "Manter a música do clube ao mesmo nível em todo o lado"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Remove all room transitions from the mix",
+              "nb": "Fjern alle romoverganger fra miksen",
+              "fr": "Supprimer toutes les transitions spatiales du mixage",
+              "pt": "Eliminar todas as transições espaciais da mistura"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Intimacy contrasted with overwhelming techno. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Compare muffled exterior sound with full club immersion.",
+          "nb": "Intimitet i kontrast til overveldende techno. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Sammenlign dempet utelyd med full klubbinnlevelse.",
+          "fr": "Intimité opposée à une techno envahissante. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Comparer le son extérieur étouffé et l'immersion en club.",
+          "pt": "Intimidade em contraste com techno avassaladora. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Comparar som exterior abafado com imersão total no clube."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_goodbye_dragon_inn_2003",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Closing cinema, static duration and exhibition sound",
+      "nb": "Nedlagt kino, statisk varighet og kinolyd",
+      "fr": "Cinéma en fermeture, durée statique et son de projection",
+      "pt": "Cinema em encerramento, duração estática e som de projeção"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Bu San (Goodbye, Dragon Inn)",
+        "publisher": "La Biennale di Venezia",
+        "url": "https://www.labiennale.org/en/cinema/2019/special-event/bu-san-goodbye-dragon-inn"
+      },
+      {
+        "id": "s1",
+        "title": "Tsai Ming-liang: 90 minutes with the slow cinema master",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/interviews/tsai-ming-liang-deserted"
+      },
+      {
+        "id": "s2",
+        "title": "Goodbye, Dragon Inn (2003)",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/film/56a9d1f3-0e03-53e8-8b6f-bde3310bd63f/goodbye-dragon-inn"
+      },
+      {
+        "id": "s3",
+        "title": "10 great films about cinemagoing",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/lists/10-great-films-about-cinemagoing"
+      }
+    ],
+    "questions": [
+      {
+        "id": "goodbye-dragon-inn-location",
+        "area": "research",
+        "prompt": {
+          "en": "Real cinema and limited shooting days. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Virkelig kino og begrensede opptaksdager. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Vrai cinéma et jours de tournage limités. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Cinema real e dias de filmagem limitados. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Schedule every shot without checking screening times",
+              "nb": "Planlegg alle opptak uten å sjekke visningstider",
+              "fr": "Planifier tous les plans sans vérifier les séances",
+              "pt": "Planear todos os planos sem verificar horários de sessões"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Survey accessible rooms and schedule shots around venue access",
+              "nb": "Undersøk tilgjengelige rom og planlegg opptak etter kinotilgangen",
+              "fr": "Repérer les salles accessibles et planifier selon l'accès au lieu",
+              "pt": "Inspecionar espaços acessíveis e planear planos conforme acesso ao local"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Assume the venue remains available indefinitely",
+              "nb": "Anta at kinoen er tilgjengelig på ubestemt tid",
+              "fr": "Supposer que le cinéma reste disponible indéfiniment",
+              "pt": "Supor que o cinema fica disponível indefinidamente"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Real cinema and limited shooting days. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Survey accessible rooms and schedule shots around venue access.",
+          "nb": "Virkelig kino og begrensede opptaksdager. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Undersøk tilgjengelige rom og planlegg opptak etter kinotilgangen.",
+          "fr": "Vrai cinéma et jours de tournage limités. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Repérer les salles accessibles et planifier selon l'accès au lieu.",
+          "pt": "Cinema real e dias de filmagem limitados. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Inspecionar espaços acessíveis e planear planos conforme acesso ao local."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "goodbye-dragon-inn-duration",
+        "area": "camera",
+        "prompt": {
+          "en": "Long static compositions with sparse dialogue. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Lange statiske komposisjoner med lite dialog. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Longues compositions fixes et rares dialogues. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Longas composições fixas com pouco diálogo. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare sustained frames with subtle changes in attendance",
+              "nb": "Sammenlign vedvarende utsnitt med små endringer i publikum",
+              "fr": "Comparer des cadres prolongés aux variations subtiles de présence",
+              "pt": "Comparar planos prolongados com mudanças subtis de presença"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Pan immediately whenever someone moves",
+              "nb": "Panorer straks noen beveger seg",
+              "fr": "Panoramiquer immédiatement au moindre mouvement",
+              "pt": "Fazer panorâmica imediatamente quando alguém se move"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Fill every pause with explanatory speech",
+              "nb": "Fyll hver pause med forklarende tale",
+              "fr": "Remplir chaque pause de paroles explicatives",
+              "pt": "Preencher cada pausa com fala explicativa"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Long static compositions with sparse dialogue. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Compare sustained frames with subtle changes in attendance.",
+          "nb": "Lange statiske komposisjoner med lite dialog. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Sammenlign vedvarende utsnitt med små endringer i publikum.",
+          "fr": "Longues compositions fixes et rares dialogues. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Comparer des cadres prolongés aux variations subtiles de présence.",
+          "pt": "Longas composições fixas com pouco diálogo. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Comparar planos prolongados com mudanças subtis de presença."
+        },
+        "sourceIds": [
+          "s3"
+        ]
+      },
+      {
+        "id": "goodbye-dragon-inn-auditorium",
+        "area": "sound",
+        "prompt": {
+          "en": "Rain, chewing and theatre sound. In an original production exercise inspired by this documented aspect, which approach would you test?",
+          "nb": "Regn, tygging og kinolyder. Hvilken tilnærming ville du testet i en original produksjonsøvelse inspirert av dette dokumenterte aspektet?",
+          "fr": "Pluie, mastication et sons de salle. Dans un exercice de production original inspiré de cet aspect documenté, quelle approche testeriez-vous ?",
+          "pt": "Chuva, mastigação e sons de sala. Num exercício de produção original inspirado neste aspeto documentado, que abordagem testaria?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Replace the auditorium with generic orchestral music",
+              "nb": "Erstatt kinolyden med generell orkestermusikk",
+              "fr": "Remplacer les sons de salle par une musique orchestrale générique",
+              "pt": "Substituir sons da sala por música orquestral genérica"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Make every offscreen sound equally loud",
+              "nb": "Gjør alle lyder utenfor bildet like høye",
+              "fr": "Mettre tous les sons hors champ au même volume",
+              "pt": "Dar o mesmo volume a todos os sons fora de campo"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Layer separately recorded room tone and distant projection sound",
+              "nb": "Legg lagvis separat opptatt romlyd og fjern projeksjonslyd",
+              "fr": "Superposer ambiance enregistrée séparément et son lointain de projection",
+              "pt": "Sobrepor ambiente gravado separadamente e som distante de projeção"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Rain, chewing and theatre sound. The cited dossier documents this aspect of the film. Test the proposed choice in a new scene and compare the outcome: Layer separately recorded room tone and distant projection sound.",
+          "nb": "Regn, tygging og kinolyder. Kildedokumentasjonen beskriver dette aspektet ved filmen. Prøv det foreslåtte valget i en ny scene og sammenlign resultatet: Legg lagvis separat opptatt romlyd og fjern projeksjonslyd.",
+          "fr": "Pluie, mastication et sons de salle. Le dossier cité documente cet aspect du film. Testez ce choix dans une nouvelle scène et comparez le résultat : Superposer ambiance enregistrée séparément et son lointain de projection.",
+          "pt": "Chuva, mastigação e sons de sala. O dossiê citado documenta este aspeto do filme. Teste esta escolha numa nova cena e compare o resultado: Sobrepor ambiente gravado separadamente e som distante de projeção."
+        },
+        "sourceIds": [
+          "s3"
+        ]
+      }
+    ]
   }
 ] as const satisfies readonly SourceBackedCaseWorkshop[];
