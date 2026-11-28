@@ -1,3 +1,4 @@
+import { FilmInfoPanel } from "./FilmInfoPanel";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import { createCandidateWorkshop, type FilmStudyCandidate } from "../data/filmStudyCandidates";
 import { ScenarioProductionSourceWorkshop } from "./ScenarioProductionSourceWorkshop";
@@ -35,6 +36,7 @@ export function FilmStudyCandidatePage({ candidate, language, onBack, onHistory 
       </nav>
       <article className="film-analysis">
         <header><h2>{ui.article}</h2><p>{candidate.identity.directors.join(", ")} · {candidate.identity.country} · {candidate.identity.year}</p></header>
+        <FilmInfoPanel filmId={candidate.candidateId} title={candidate.identity.title} year={candidate.identity.year} language={language} />
         <section lang="en">
           <h3>{candidate.article.title}</h3>
           {candidate.article.paragraphs.map((p, i) => (
