@@ -559,15 +559,27 @@ const ids = [
   "scenario_the_room_next_door_2024",
   "scenario_the_milk_of_sorrow_2009",
   "scenario_somewhere_2010",
+  "scenario_vera_drake_2004",
+  "scenario_the_wrestler_2008",
+  "scenario_there_is_no_evil_2020",
+  "scenario_woman_at_war_2018",
+  "scenario_insomnia_1997",
+  "scenario_wendy_and_lucy_2008",
+  "scenario_the_rider_2017",
+  "scenario_sound_of_metal_2019",
+  "scenario_desert_hearts_1985",
+  "scenario_paris_is_burning_1990",
+  "scenario_safe_1995",
+  "scenario_the_watermelon_woman_1996",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly five hundred and fifty existing cases have one thousand six hundred and fifty original, source-backed decisions", () => {
+test("Exactly five hundred and sixty-two existing cases have one thousand six hundred and eighty-six original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 550);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1650);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 562);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1686);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -1062,6 +1074,16 @@ test("Exactly five hundred and fifty existing cases have one thousand six hundre
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_vera_drake_2004","scenario_the_wrestler_2008","scenario_there_is_no_evil_2020","scenario_woman_at_war_2018","scenario_insomnia_1997","scenario_wendy_and_lucy_2008","scenario_the_rider_2017","scenario_sound_of_metal_2019","scenario_desert_hearts_1985","scenario_paris_is_burning_1990","scenario_safe_1995","scenario_the_watermelon_woman_1996"].includes(workshop.scenarioId)) {
+      const configs: Record<string, [string, string]> = {"scenario_vera_drake_2004":["src/ui/data/scenarioProductionVerificationIntimateFestivalBodyCareSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_the_wrestler_2008":["src/ui/data/scenarioProductionVerificationIntimateFestivalBodyCareSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_there_is_no_evil_2020":["src/ui/data/scenarioProductionVerificationContemporaryDissentRuralSystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_woman_at_war_2018":["src/ui/data/scenarioProductionVerificationModernNordicBehaviorSystemsBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_insomnia_1997":["src/ui/data/scenarioProductionVerificationNorwegianPostwarGenreSystemsBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_wendy_and_lucy_2008":["src/ui/data/scenarioProductionVerificationAmericanPrecarityBodyCareBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_the_rider_2017":["src/ui/data/scenarioProductionVerificationAmericanPrecarityBodyCareBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_sound_of_metal_2019":["src/ui/data/scenarioProductionVerificationAmericanPrecarityBodyCareBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_desert_hearts_1985":["src/ui/data/scenarioProductionVerificationQueerIndependentBodyCommunityArchiveBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_paris_is_burning_1990":["src/ui/data/scenarioProductionVerificationQueerIndependentBodyCommunityArchiveBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_safe_1995":["src/ui/data/scenarioProductionVerificationQueerIndependentBodyCommunityArchiveBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_the_watermelon_woman_1996":["src/ui/data/scenarioProductionVerificationQueerIndependentBodyCommunityArchiveBatch.ts","src/core/priorityIndieExpansion.ts"]};
+      const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
+      assert.ok(readFileSync(expansionPath, "utf8").includes('id: "' + workshop.scenarioId + '"'));
+      const verification = readFileSync(verificationPath, "utf8");
+      const start = verification.indexOf('scenarioId: "' + workshop.scenarioId + '"');
+      assert.ok(start >= 0);
+      const next = verification.indexOf('scenarioId: "', start + 15);
+      const record = verification.slice(start, next < 0 ? undefined : next);
+      for (const source of workshop.sources) assert.ok(record.includes(source.url));
     } else if (["scenario_pelle_the_conqueror_1987","scenario_central_station_1998","scenario_eternity_and_a_day_1998","scenario_head_on_2004","scenario_pieta_2012","scenario_black_coal_thin_ice_2014","scenario_from_afar_2015","scenario_the_room_next_door_2024","scenario_the_milk_of_sorrow_2009","scenario_somewhere_2010"].includes(workshop.scenarioId)) {
       const configs: Record<string, [string, string]> = {"scenario_pelle_the_conqueror_1987":["src/ui/data/scenarioProductionVerificationFestivalJourneyDisplacementSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_central_station_1998":["src/ui/data/scenarioProductionVerificationFestivalJourneyDisplacementSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_eternity_and_a_day_1998":["src/ui/data/scenarioProductionVerificationFestivalJourneyDisplacementSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_head_on_2004":["src/ui/data/scenarioProductionVerificationFestivalJourneyDisplacementSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_pieta_2012":["src/ui/data/scenarioProductionVerificationFestivalUrbanIntimacySystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_black_coal_thin_ice_2014":["src/ui/data/scenarioProductionVerificationFestivalUrbanIntimacySystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_from_afar_2015":["src/ui/data/scenarioProductionVerificationFestivalUrbanIntimacySystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_the_room_next_door_2024":["src/ui/data/scenarioProductionVerificationContemporaryEuropeanSocialCareSystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_the_milk_of_sorrow_2009":["src/ui/data/scenarioProductionVerificationIntimateFestivalBodyCareSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_somewhere_2010":["src/ui/data/scenarioProductionVerificationIntimateFestivalBodyCareSystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"]};
       const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
@@ -2399,4 +2421,20 @@ test("Thirty-first world cinema round preserves film-specific decisions", () => 
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_room_next_door_2024")?.questions.map(q => q.id), ["the-room-next-door-city","the-room-next-door-color","the-room-next-door-read"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_milk_of_sorrow_2009")?.questions.map(q => q.id), ["the-milk-of-sorrow-memory","the-milk-of-sorrow-image","the-milk-of-sorrow-fund"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_somewhere_2010")?.questions.map(q => q.id), ["somewhere-hotel","somewhere-duration","somewhere-solitude"]);
+});
+
+
+test("Thirty-second world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_vera_drake_2004")?.questions.map(q => q.id), ["vera-drake-biography","vera-drake-period","vera-drake-improv"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_wrestler_2008")?.questions.map(q => q.id), ["the-wrestler-format","the-wrestler-performance","the-wrestler-ending"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_there_is_no_evil_2020")?.questions.map(q => q.id), ["there-is-no-evil-anthology","there-is-no-evil-choice","there-is-no-evil-production"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_woman_at_war_2018")?.questions.map(q => q.id), ["woman-at-war-chorus","woman-at-war-parallel","woman-at-war-genre"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_insomnia_1997")?.questions.map(q => q.id), ["insomnia-light","insomnia-place","insomnia-sound"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_wendy_and_lucy_2008")?.questions.map(q => q.id), ["wendy-and-lucy-losses","wendy-and-lucy-place","wendy-and-lucy-restraint"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_rider_2017")?.questions.map(q => q.id), ["the-rider-light","the-rider-animals","the-rider-wind"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_sound_of_metal_2019")?.questions.map(q => q.id), ["sound-of-metal-perspective","sound-of-metal-prepare","sound-of-metal-silence"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_desert_hearts_1985")?.questions.map(q => q.id), ["desert-hearts-adapt","desert-hearts-landscape","desert-hearts-songs"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_paris_is_burning_1990")?.questions.map(q => q.id), ["paris-is-burning-consent","paris-is-burning-interviews","paris-is-burning-archive"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_safe_1995")?.questions.map(q => q.id), ["safe-distance","safe-closure","safe-space"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_watermelon_woman_1996")?.questions.map(q => q.id), ["the-watermelon-woman-archive","the-watermelon-woman-formats","the-watermelon-woman-hybrid"]);
 });
