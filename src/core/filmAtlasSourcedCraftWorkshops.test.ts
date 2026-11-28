@@ -589,15 +589,35 @@ const ids = [
   "scenario_man_of_iron_1981",
   "scenario_yol_1982",
   "scenario_when_father_was_away_on_business_1985",
+  "scenario_an_elephant_sitting_still_2018",
+  "scenario_kagemusha_1980",
+  "scenario_barton_fink_1991",
+  "scenario_the_ballad_of_narayama_1983",
+  "scenario_ghost_world_2001",
+  "scenario_columbus_2017",
+  "scenario_red_rocket_2021",
+  "scenario_gategutter_1949",
+  "scenario_fjols_til_fjells_1957",
+  "scenario_de_dodes_tjern_1958",
+  "scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975",
+  "scenario_killer_of_sheep_1977",
+  "scenario_psycho_1960",
+  "scenario_the_great_beauty_2013",
+  "scenario_la_haine_1995",
+  "scenario_character_1997",
+  "scenario_rosetta_1999",
+  "scenario_the_child_2005",
+  "scenario_the_brand_new_testament_2015",
+  "scenario_in_the_name_of_the_father_1993",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly five hundred and eighty existing cases have one thousand seven hundred and forty original, source-backed decisions", () => {
+test("Exactly six hundred existing cases have one thousand eight hundred original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 580);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1740);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 600);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1800);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -1092,6 +1112,16 @@ test("Exactly five hundred and eighty existing cases have one thousand seven hun
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_an_elephant_sitting_still_2018","scenario_kagemusha_1980","scenario_barton_fink_1991","scenario_the_ballad_of_narayama_1983","scenario_ghost_world_2001","scenario_columbus_2017","scenario_red_rocket_2021","scenario_gategutter_1949","scenario_fjols_til_fjells_1957","scenario_de_dodes_tjern_1958","scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975","scenario_killer_of_sheep_1977","scenario_psycho_1960","scenario_the_great_beauty_2013","scenario_la_haine_1995","scenario_character_1997","scenario_rosetta_1999","scenario_the_child_2005","scenario_the_brand_new_testament_2015","scenario_in_the_name_of_the_father_1993"].includes(workshop.scenarioId)) {
+      const configs: Record<string, [string, string]> = {"scenario_an_elephant_sitting_still_2018":["src/ui/data/scenarioProductionVerificationSubjectiveEnclosurePerformanceBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_kagemusha_1980":["src/ui/data/scenarioProductionVerificationSubjectiveEnclosurePerformanceBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_barton_fink_1991":["src/ui/data/scenarioProductionVerificationSubjectiveEnclosurePerformanceBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_the_ballad_of_narayama_1983":["src/ui/data/scenarioProductionVerification1980sPoliticalPalmeSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_ghost_world_2001":["src/ui/data/scenarioProductionVerificationPriorityIndieFinalBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_columbus_2017":["src/ui/data/scenarioProductionVerificationPriorityIndieFinalBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_red_rocket_2021":["src/ui/data/scenarioProductionVerificationPriorityIndieFinalBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_gategutter_1949":["src/ui/data/scenarioProductionVerificationNorwegianPostwarGenreSystemsBatch.ts","src/core/earlyCinemaExpansion.ts"],"scenario_fjols_til_fjells_1957":["src/ui/data/scenarioProductionVerificationNorwegianPostwarGenreSystemsBatch.ts","src/core/earlyCinemaExpansion.ts"],"scenario_de_dodes_tjern_1958":["src/ui/data/scenarioProductionVerificationNorwegianPostwarGenreSystemsBatch.ts","src/core/earlyCinemaExpansion.ts"],"scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975":["src/ui/data/scenarioProductionVerificationEuropeanPoliticalFeministModernismBatch.ts","src/core/earlyCinemaExpansion.ts"],"scenario_killer_of_sheep_1977":["src/ui/data/scenarioProductionVerificationAmericanIndependentBreakthroughsBatch.ts","src/core/earlyCinemaExpansion.ts"],"scenario_psycho_1960":["src/ui/data/scenarioProductionVerification1960sScaleIndependentBatch.ts","src/core/earlyCinemaExpansion.ts"],"scenario_the_great_beauty_2013":["src/ui/data/scenarioProductionVerificationGreatBeauty.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_la_haine_1995":["src/ui/data/scenarioProductionVerificationLaHaine.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_character_1997":["src/ui/data/scenarioProductionVerificationCharacter.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_rosetta_1999":["src/ui/data/scenarioProductionVerificationRosetta.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_the_child_2005":["src/ui/data/scenarioProductionVerificationTheChild.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_the_brand_new_testament_2015":["src/ui/data/scenarioProductionVerificationBrandNewTestament.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_in_the_name_of_the_father_1993":["src/ui/data/scenarioProductionVerificationInTheNameFather.ts","src/core/easternIberianBritishExpansion.ts"]};
+      const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
+      assert.ok(readFileSync(expansionPath, "utf8").includes('id: "' + workshop.scenarioId + '"'));
+      const verification = readFileSync(verificationPath, "utf8");
+      const start = verification.indexOf('scenarioId: "' + workshop.scenarioId + '"');
+      assert.ok(start >= 0);
+      const next = verification.indexOf('scenarioId: "', start + 15);
+      const record = verification.slice(start, next < 0 ? undefined : next);
+      for (const source of workshop.sources) assert.ok(record.includes(source.url));
     } else if (["scenario_blood_simple_1984","scenario_reservoir_dogs_1992","scenario_el_mariachi_1992","scenario_chameleon_street_1990","scenario_gas_food_lodging_1992","scenario_george_washington_2000","scenario_poison_1991","scenario_fish_tank_2009","scenario_pariah_2011","scenario_the_souvenir_2019","scenario_never_rarely_sometimes_always_2020","scenario_blue_is_the_warmest_colour_2013","scenario_bad_luck_banging_or_loony_porn_2021","scenario_oasis_2002","scenario_the_wailing_2016","scenario_man_of_iron_1981","scenario_yol_1982","scenario_when_father_was_away_on_business_1985"].includes(workshop.scenarioId)) {
       const configs: Record<string, [string, string]> = {"scenario_blood_simple_1984":["src/ui/data/scenarioProductionVerificationAmericanIndependentGenreResourcefulnessBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_reservoir_dogs_1992":["src/ui/data/scenarioProductionVerificationAmericanIndependentGenreResourcefulnessBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_el_mariachi_1992":["src/ui/data/scenarioProductionVerificationAmericanIndependentGenreResourcefulnessBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_chameleon_street_1990":["src/ui/data/scenarioProductionVerificationAmericanRegionalIdentityPlaceBelongingBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_gas_food_lodging_1992":["src/ui/data/scenarioProductionVerificationAmericanRegionalIdentityPlaceBelongingBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_george_washington_2000":["src/ui/data/scenarioProductionVerificationAmericanRegionalIdentityPlaceBelongingBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_poison_1991":["src/ui/data/scenarioProductionVerificationIndependentDesireIdentityAuthorshipBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_fish_tank_2009":["src/ui/data/scenarioProductionVerificationIndependentDesireIdentityAuthorshipBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_pariah_2011":["src/ui/data/scenarioProductionVerificationIndependentDesireIdentityAuthorshipBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_the_souvenir_2019":["src/ui/data/scenarioProductionVerificationIndependentDesireIdentityAuthorshipBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_never_rarely_sometimes_always_2020":["src/ui/data/scenarioProductionVerificationAmericanPrecarityBodyCareBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_blue_is_the_warmest_colour_2013":["src/ui/data/scenarioProductionVerificationFestivalUrbanIntimacySystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_bad_luck_banging_or_loony_porn_2021":["src/ui/data/scenarioProductionVerificationContemporaryDissentRuralSystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_oasis_2002":["src/ui/data/scenarioProductionVerificationSouthKoreanGenreSystemsBatch.ts","src/core/southKoreanCinemaExpansion.ts"],"scenario_the_wailing_2016":["src/ui/data/scenarioProductionVerificationSouthKoreanGenreSystemsBatch.ts","src/core/southKoreanCinemaExpansion.ts"],"scenario_man_of_iron_1981":["src/ui/data/scenarioProductionVerification1980sPoliticalPalmeSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_yol_1982":["src/ui/data/scenarioProductionVerification1980sPoliticalPalmeSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_when_father_was_away_on_business_1985":["src/ui/data/scenarioProductionVerification1980sPoliticalPalmeSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"]};
       const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
@@ -2487,4 +2517,28 @@ test("Thirty-third world cinema round preserves film-specific decisions", () => 
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_man_of_iron_1981")?.questions.map(q => q.id), ["man-of-iron-archive","man-of-iron-reporter","man-of-iron-restore"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_yol_1982")?.questions.map(q => q.id), ["yol-handoff","yol-journeys","yol-landscape"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_when_father_was_away_on_business_1985")?.questions.map(q => q.id), ["when-father-was-away-on-business-view","when-father-was-away-on-business-period","when-father-was-away-on-business-absence"]);
+});
+
+
+test("Thirty-fourth world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_an_elephant_sitting_still_2018")?.questions.map(q => q.id), ["an-elephant-sitting-still-duration","an-elephant-sitting-still-follow","an-elephant-sitting-still-threads"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_kagemusha_1980")?.questions.map(q => q.id), ["kagemusha-paint","kagemusha-double","kagemusha-scale"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_barton_fink_1991")?.questions.map(q => q.id), ["barton-fink-hotel","barton-fink-boards","barton-fink-coverage"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_ballad_of_narayama_1983")?.questions.map(q => q.id), ["the-ballad-of-narayama-adapt","the-ballad-of-narayama-village","the-ballad-of-narayama-continuity"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_ghost_world_2001")?.questions.map(q => q.id), ["ghost-world-adapt","ghost-world-rooms","ghost-world-music"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_columbus_2017")?.questions.map(q => q.id), ["columbus-space","columbus-obligation","columbus-gesture"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_red_rocket_2021")?.questions.map(q => q.id), ["red-rocket-format","red-rocket-cast","red-rocket-crew"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_gategutter_1949")?.questions.map(q => q.id), ["gategutter-place","gategutter-dialect","gategutter-street"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_fjols_til_fjells_1957")?.questions.map(q => q.id), ["fjols-til-fjells-farce","fjols-til-fjells-hotel","fjols-til-fjells-timing"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_de_dodes_tjern_1958")?.questions.map(q => q.id), ["de-dodes-tjern-forest","de-dodes-tjern-ambiguity","de-dodes-tjern-nature"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975")?.questions.map(q => q.id), ["jeanne-dielman-23-quai-du-commerce-1080-bruxelles-routine","jeanne-dielman-23-quai-du-commerce-1080-bruxelles-fixed","jeanne-dielman-23-quai-du-commerce-1080-bruxelles-domestic"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_killer_of_sheep_1977")?.questions.map(q => q.id), ["killer-of-sheep-weekends","killer-of-sheep-realism","killer-of-sheep-music"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_psycho_1960")?.questions.map(q => q.id), ["psycho-crew","psycho-montage","psycho-score"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_great_beauty_2013")?.questions.map(q => q.id), ["the-great-beauty-episodes","the-great-beauty-light","the-great-beauty-assembly"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_la_haine_1995")?.questions.map(q => q.id), ["la-haine-geography","la-haine-sound","la-haine-community"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_character_1997")?.questions.map(q => q.id), ["character-locations","character-adapt","character-frame"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_rosetta_1999")?.questions.map(q => q.id), ["rosetta-body","rosetta-labour","rosetta-positions"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_child_2005")?.questions.map(q => q.id), ["the-child-observe","the-child-rehearse","the-child-camera"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_brand_new_testament_2015")?.questions.map(q => q.id), ["the-brand-new-testament-symmetry","the-brand-new-testament-palette","the-brand-new-testament-nested"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_in_the_name_of_the_father_1993")?.questions.map(q => q.id), ["in-the-name-of-the-father-history","in-the-name-of-the-father-pair","in-the-name-of-the-father-legal"]);
 });
