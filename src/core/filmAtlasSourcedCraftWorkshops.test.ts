@@ -519,15 +519,30 @@ const ids = [
   "scenario_viridiana_1961",
   "scenario_the_gospel_according_to_st_matthew_1964",
   "scenario_au_hasard_balthazar_1966",
+  "scenario_before_the_rain_1994",
+  "scenario_underground_1995",
+  "scenario_no_mans_land_2001",
+  "scenario_quo_vadis_aida_2020",
+  "scenario_cyclo_1995",
+  "scenario_happy_together_1997",
+  "scenario_infernal_affairs_2002",
+  "scenario_return_to_seoul_2022",
+  "scenario_syndromes_and_a_century_2006",
+  "scenario_court_2014",
+  "scenario_marlina_the_murderer_in_four_acts_2017",
+  "scenario_the_disciple_2020",
+  "scenario_a_touch_of_sin_2013",
+  "scenario_the_assassin_2015",
+  "scenario_long_days_journey_into_night_2018",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly five hundred and ten existing cases have one thousand five hundred and thirty original, source-backed decisions", () => {
+test("Exactly five hundred and twenty-five existing cases have one thousand five hundred and seventy-five original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 510);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1530);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 525);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1575);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -1022,6 +1037,16 @@ test("Exactly five hundred and ten existing cases have one thousand five hundred
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_before_the_rain_1994","scenario_underground_1995","scenario_no_mans_land_2001","scenario_quo_vadis_aida_2020","scenario_cyclo_1995","scenario_happy_together_1997","scenario_infernal_affairs_2002","scenario_return_to_seoul_2022","scenario_syndromes_and_a_century_2006","scenario_court_2014","scenario_marlina_the_murderer_in_four_acts_2017","scenario_the_disciple_2020","scenario_a_touch_of_sin_2013","scenario_the_assassin_2015","scenario_long_days_journey_into_night_2018"].includes(workshop.scenarioId)) {
+      const configs: Record<string, [string, string]> = {"scenario_before_the_rain_1994":["src/ui/data/scenarioProductionVerificationBalkanWarInstitutionSystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_underground_1995":["src/ui/data/scenarioProductionVerificationBalkanWarInstitutionSystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_no_mans_land_2001":["src/ui/data/scenarioProductionVerificationBalkanWarInstitutionSystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_quo_vadis_aida_2020":["src/ui/data/scenarioProductionVerificationBalkanWarInstitutionSystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_cyclo_1995":["src/ui/data/scenarioProductionVerificationAsianTransnationalUrbanIdentityBatch.ts","src/core/eastAsianAuteurExpansion.ts"],"scenario_happy_together_1997":["src/ui/data/scenarioProductionVerificationAsianTransnationalUrbanIdentityBatch.ts","src/core/eastAsianAuteurExpansion.ts"],"scenario_infernal_affairs_2002":["src/ui/data/scenarioProductionVerificationAsianTransnationalUrbanIdentityBatch.ts","src/core/eastAsianAuteurExpansion.ts"],"scenario_return_to_seoul_2022":["src/ui/data/scenarioProductionVerificationAsianTransnationalUrbanIdentityBatch.ts","src/core/southSoutheastAsianExpansion.ts"],"scenario_syndromes_and_a_century_2006":["src/ui/data/scenarioProductionVerificationSouthSoutheastAsianSystemsBatch.ts","src/core/southSoutheastAsianExpansion.ts"],"scenario_court_2014":["src/ui/data/scenarioProductionVerificationSouthSoutheastAsianSystemsBatch.ts","src/core/southSoutheastAsianExpansion.ts"],"scenario_marlina_the_murderer_in_four_acts_2017":["src/ui/data/scenarioProductionVerificationSouthSoutheastAsianSystemsBatch.ts","src/core/southSoutheastAsianExpansion.ts"],"scenario_the_disciple_2020":["src/ui/data/scenarioProductionVerificationSouthSoutheastAsianSystemsBatch.ts","src/core/southSoutheastAsianExpansion.ts"],"scenario_a_touch_of_sin_2013":["src/ui/data/scenarioProductionVerificationChineseLanguageSpaceGenreBatch.ts","src/core/eastAsianAuteurExpansion.ts"],"scenario_the_assassin_2015":["src/ui/data/scenarioProductionVerificationChineseLanguageSpaceGenreBatch.ts","src/core/eastAsianAuteurExpansion.ts"],"scenario_long_days_journey_into_night_2018":["src/ui/data/scenarioProductionVerificationChineseLanguageSpaceGenreBatch.ts","src/core/eastAsianAuteurExpansion.ts"]};
+      const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
+      assert.ok(readFileSync(expansionPath, "utf8").includes('id: "' + workshop.scenarioId + '"'));
+      const verification = readFileSync(verificationPath, "utf8");
+      const start = verification.indexOf('scenarioId: "' + workshop.scenarioId + '"');
+      assert.ok(start >= 0);
+      const next = verification.indexOf('scenarioId: "', start + 15);
+      const record = verification.slice(start, next < 0 ? undefined : next);
+      for (const source of workshop.sources) assert.ok(record.includes(source.url));
     } else if (["scenario_the_conformist_1970","scenario_closely_watched_trains_1966","scenario_the_firemens_ball_1967","scenario_marketa_lazarova_1967","scenario_the_cremator_1969","scenario_the_marriage_of_maria_braun_1979","scenario_wings_of_desire_1987","scenario_viridiana_1961","scenario_the_gospel_according_to_st_matthew_1964","scenario_au_hasard_balthazar_1966"].includes(workshop.scenarioId)) {
       const configs: Record<string, [string, string]> = {"scenario_the_conformist_1970":["src/ui/data/scenarioProductionVerificationEuropeanPoliticalFeministModernismBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_closely_watched_trains_1966":["src/ui/data/scenarioProductionVerificationCzechoslovakNewWaveBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_the_firemens_ball_1967":["src/ui/data/scenarioProductionVerificationCzechoslovakNewWaveBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_marketa_lazarova_1967":["src/ui/data/scenarioProductionVerificationCzechoslovakNewWaveBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_the_cremator_1969":["src/ui/data/scenarioProductionVerificationCzechoslovakNewWaveBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_the_marriage_of_maria_braun_1979":["src/ui/data/scenarioProductionVerificationNewGermanCinemaSystemsBatch.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_wings_of_desire_1987":["src/ui/data/scenarioProductionVerificationNewGermanCinemaSystemsBatch.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_viridiana_1961":["src/ui/data/scenarioProductionVerificationEuropeanReligiousMoralBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_the_gospel_according_to_st_matthew_1964":["src/ui/data/scenarioProductionVerificationEuropeanReligiousMoralBatch.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_au_hasard_balthazar_1966":["src/ui/data/scenarioProductionVerificationEuropeanReligiousMoralBatch.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"]};
       const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
@@ -2277,4 +2302,23 @@ test("Twenty-eighth world cinema round preserves film-specific decisions", () =>
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_viridiana_1961")?.questions.map(q => q.id), ["viridiana-objects","viridiana-banquet","viridiana-censorship"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_gospel_according_to_st_matthew_1964")?.questions.map(q => q.id), ["the-gospel-according-to-st-matthew-text","the-gospel-according-to-st-matthew-faces","the-gospel-according-to-st-matthew-music"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_au_hasard_balthazar_1966")?.questions.map(q => q.id), ["au-hasard-balthazar-models","au-hasard-balthazar-ellipse","au-hasard-balthazar-offscreen"]);
+});
+
+
+test("Twenty-ninth world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_before_the_rain_1994")?.questions.map(q => q.id), ["before-the-rain-circle","before-the-rain-landscape","before-the-rain-media"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_underground_1995")?.questions.map(q => q.id), ["underground-versions","underground-brass","underground-partners"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_no_mans_land_2001")?.questions.map(q => q.id), ["no-mans-land-tone","no-mans-land-heat","no-mans-land-institutions"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_quo_vadis_aida_2020")?.questions.map(q => q.id), ["quo-vadis-aida-records","quo-vadis-aida-rehearsals","quo-vadis-aida-financing"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_cyclo_1995")?.questions.map(q => q.id), ["cyclo-city","cyclo-neon","cyclo-pop"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_happy_together_1997")?.questions.map(q => q.id), ["happy-together-displacement","happy-together-palette","happy-together-relationship"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_infernal_affairs_2002")?.questions.map(q => q.id), ["infernal-affairs-parallel","infernal-affairs-cool","infernal-affairs-symmetry"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_return_to_seoul_2022")?.questions.map(q => q.id), ["return-to-seoul-consult","return-to-seoul-time","return-to-seoul-presence"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_syndromes_and_a_century_2006")?.questions.map(q => q.id), ["syndromes-and-a-century-diptych","syndromes-and-a-century-memory","syndromes-and-a-century-space"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_court_2014")?.questions.map(q => q.id), ["court-research","court-frame","court-sync"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_marlina_the_murderer_in_four_acts_2017")?.questions.map(q => q.id), ["marlina-the-murderer-in-four-acts-place","marlina-the-murderer-in-four-acts-frame","marlina-the-murderer-in-four-acts-acts"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_disciple_2020")?.questions.map(q => q.id), ["the-disciple-music","the-disciple-cast","the-disciple-years"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_a_touch_of_sin_2013")?.questions.map(q => q.id), ["a-touch-of-sin-sources","a-touch-of-sin-regions","a-touch-of-sin-links"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_assassin_2015")?.questions.map(q => q.id), ["the-assassin-ratio","the-assassin-restraint","the-assassin-memory"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_long_days_journey_into_night_2018")?.questions.map(q => q.id), ["long-days-journey-into-night-halves","long-days-journey-into-night-route","long-days-journey-into-night-depth"]);
 });
