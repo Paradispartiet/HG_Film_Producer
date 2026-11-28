@@ -434,15 +434,25 @@ const ids = [
   "scenario_the_killing_of_a_sacred_deer_2017",
   "scenario_the_house_that_jack_built_2018",
   "scenario_don_t_look_up_2021",
+  "scenario_mystery_train_1989",
+  "scenario_smoke_1995",
+  "scenario_the_man_who_wasn_t_there_2001",
+  "scenario_american_splendor_2003",
+  "scenario_a_somewhat_gentle_man_2010",
+  "scenario_troll_hunter_2010",
+  "scenario_hugo_2011",
+  "scenario_in_the_house_2012",
+  "scenario_moonrise_kingdom_2012",
+  "scenario_searching_for_sugar_man_2012",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly four hundred and twenty-five existing cases have one thousand two hundred and seventy-five original, source-backed decisions", () => {
+test("Exactly four hundred and thirty-five existing cases have one thousand three hundred and five original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 425);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1275);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 435);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1305);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -937,6 +947,15 @@ test("Exactly four hundred and twenty-five existing cases have one thousand two 
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_mystery_train_1989","scenario_smoke_1995","scenario_the_man_who_wasn_t_there_2001","scenario_american_splendor_2003","scenario_a_somewhat_gentle_man_2010","scenario_troll_hunter_2010","scenario_hugo_2011","scenario_in_the_house_2012","scenario_moonrise_kingdom_2012","scenario_searching_for_sugar_man_2012"].includes(workshop.scenarioId)) {
+      const configs: Record<string, string> = {"scenario_mystery_train_1989":"src/ui/data/scenarioProductionVerificationIndependentStorytellingBatch.ts","scenario_smoke_1995":"src/ui/data/scenarioProductionVerificationIndependentStorytellingBatch.ts","scenario_the_man_who_wasn_t_there_2001":"src/ui/data/scenarioProductionVerificationIndependentStorytellingBatch.ts","scenario_american_splendor_2003":"src/ui/data/scenarioProductionVerificationIndependentStorytellingBatch.ts","scenario_a_somewhat_gentle_man_2010":"src/ui/data/scenarioProductionVerificationNextFour2010_2011Batch.ts","scenario_troll_hunter_2010":"src/ui/data/scenarioProductionVerificationNextFour2010_2011Batch.ts","scenario_hugo_2011":"src/ui/data/scenarioProductionVerificationNextFour2010_2011Batch.ts","scenario_in_the_house_2012":"src/ui/data/scenarioProductionVerificationNextFour2012Batch.ts","scenario_moonrise_kingdom_2012":"src/ui/data/scenarioProductionVerificationNextFour2012Batch.ts","scenario_searching_for_sugar_man_2012":"src/ui/data/scenarioProductionVerificationNextFour2012Batch.ts"};
+      assert.ok(seeds.scenarios.some((s: {id: string}) => s.id === workshop.scenarioId));
+      const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
+      const start = verification.indexOf('scenarioId: "' + workshop.scenarioId + '"');
+      assert.ok(start >= 0);
+      const next = verification.indexOf('scenarioId: "', start + 15);
+      const record = verification.slice(start, next < 0 ? undefined : next);
+      for (const source of workshop.sources) assert.ok(record.includes(source.url));
     } else if (["scenario_mesrine_public_enemy_no_1_2008","scenario_mesrine_killer_instinct_2008","scenario_drifters_2015","scenario_tradgardsgatan_2017","scenario_the_million_dollar_hotel_2000","scenario_the_impossible_2012","scenario_taxidermia_2006","scenario_the_killing_of_a_sacred_deer_2017","scenario_the_house_that_jack_built_2018","scenario_don_t_look_up_2021"].includes(workshop.scenarioId)) {
       const configs: Record<string, string> = {"scenario_mesrine_public_enemy_no_1_2008":"src/ui/data/scenarioProductionVerificationMesrinePublicEnemy.ts","scenario_mesrine_killer_instinct_2008":"src/ui/data/scenarioProductionVerificationMesrineKillerInstinct.ts","scenario_drifters_2015":"src/ui/data/scenarioProductionVerificationDrifters.ts","scenario_tradgardsgatan_2017":"src/ui/data/scenarioProductionVerificationTradgardsgatan.ts","scenario_the_million_dollar_hotel_2000":"src/ui/data/scenarioProductionVerificationMillionDollarHotel.ts","scenario_the_impossible_2012":"src/ui/data/scenarioProductionVerificationTheImpossible.ts","scenario_taxidermia_2006":"src/ui/data/scenarioProductionVerificationTaxidermia.ts","scenario_the_killing_of_a_sacred_deer_2017":"src/ui/data/scenarioProductionVerificationSacredDeer.ts","scenario_the_house_that_jack_built_2018":"src/ui/data/scenarioProductionVerificationTheHouseThatJackBuilt.ts","scenario_don_t_look_up_2021":"src/ui/data/scenarioProductionVerificationDontLookUp.ts"};
       assert.ok(seeds.scenarios.some((s: {id: string}) => s.id === workshop.scenarioId));
@@ -1999,4 +2018,18 @@ test("Twentieth world cinema round preserves film-specific decisions", () => {
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_killing_of_a_sacred_deer_2017")?.questions.map(q => q.id), ["deer-myth","deer-space","deer-sound"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_house_that_jack_built_2018")?.questions.map(q => q.id), ["house-media","house-locations","house-rights"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_don_t_look_up_2021")?.questions.map(q => q.id), ["dontlook-montage","dontlook-formats","dontlook-tone"]);
+});
+
+
+test("Twenty-first world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_mystery_train_1989")?.questions.map(q => q.id), ["mysterytrain-time","mysterytrain-place","mysterytrain-color"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_smoke_1995")?.questions.map(q => q.id), ["smoke-adapt","smoke-set","smoke-improv"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_man_who_wasn_t_there_2001")?.questions.map(q => q.id), ["manthere-process","manthere-reference","manthere-tone"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_american_splendor_2003")?.questions.map(q => q.id), ["splendor-identity","splendor-media","splendor-source"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_a_somewhat_gentle_man_2010")?.questions.map(q => q.id), ["gentleman-writing","gentleman-budget","gentleman-tone"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_troll_hunter_2010")?.questions.map(q => q.id), ["troll-folklore","troll-location","troll-integration"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_hugo_2011")?.questions.map(q => q.id), ["hugo-depth","hugo-design","hugo-history"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_in_the_house_2012")?.questions.map(q => q.id), ["house2012-adaptation","house2012-levels","house2012-geography"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_moonrise_kingdom_2012")?.questions.map(q => q.id), ["moonrise-props","moonrise-film","moonrise-composition"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_searching_for_sugar_man_2012")?.questions.map(q => q.id), ["sugarman-evidence","sugarman-reveal","sugarman-rights"]);
 });
