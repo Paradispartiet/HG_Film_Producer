@@ -499,15 +499,25 @@ const ids = [
   "scenario_days_of_being_wild_1990",
   "scenario_millennium_mambo_2001",
   "scenario_goodbye_dragon_inn_2003",
+  "scenario_cria_cuervos_1976",
+  "scenario_all_about_my_mother_1999",
+  "scenario_tabu_2012",
+  "scenario_horse_money_2014",
+  "scenario_kes_1969",
+  "scenario_naked_1993",
+  "scenario_hunger_2008",
+  "scenario_black_rain_imamura_1989",
+  "scenario_cleo_from_5_to_7_1962",
+  "scenario_beau_travail_1999",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly four hundred and ninety existing cases have one thousand four hundred and seventy original, source-backed decisions", () => {
+test("Exactly five hundred existing cases have one thousand five hundred original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 490);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1470);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 500);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1500);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -1002,6 +1012,16 @@ test("Exactly four hundred and ninety existing cases have one thousand four hund
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_cria_cuervos_1976","scenario_all_about_my_mother_1999","scenario_tabu_2012","scenario_horse_money_2014","scenario_kes_1969","scenario_naked_1993","scenario_hunger_2008","scenario_black_rain_imamura_1989","scenario_cleo_from_5_to_7_1962","scenario_beau_travail_1999"].includes(workshop.scenarioId)) {
+      const configs: Record<string, [string, string]> = {"scenario_cria_cuervos_1976":["src/ui/data/scenarioProductionVerificationIberianPortugueseMemorySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_all_about_my_mother_1999":["src/ui/data/scenarioProductionVerificationIberianPortugueseMemorySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_tabu_2012":["src/ui/data/scenarioProductionVerificationIberianPortugueseMemorySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_horse_money_2014":["src/ui/data/scenarioProductionVerificationIberianPortugueseMemorySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_kes_1969":["src/ui/data/scenarioProductionVerificationBritishIrishPlaceBodySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_naked_1993":["src/ui/data/scenarioProductionVerificationBritishIrishPlaceBodySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_hunger_2008":["src/ui/data/scenarioProductionVerificationBritishIrishPlaceBodySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_black_rain_imamura_1989":["src/ui/data/scenarioProductionVerificationJapaneseEverydayMemoryBatch.ts","src/core/japaneseAuteurExpansion.ts"],"scenario_cleo_from_5_to_7_1962":["src/ui/data/scenarioProductionVerificationEuropeanPoliticalFeministModernismBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_beau_travail_1999":["src/ui/data/scenarioProductionVerificationEuropeanPoliticalFeministModernismBatch.ts","src/core/scandinavianEuropeanExpansion.ts"]};
+      const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
+      assert.ok(readFileSync(expansionPath, "utf8").includes('id: "' + workshop.scenarioId + '"'));
+      const verification = readFileSync(verificationPath, "utf8");
+      const start = verification.indexOf('scenarioId: "' + workshop.scenarioId + '"');
+      assert.ok(start >= 0);
+      const next = verification.indexOf('scenarioId: "', start + 15);
+      const record = verification.slice(start, next < 0 ? undefined : next);
+      for (const source of workshop.sources) assert.ok(record.includes(source.url));
     } else if (["scenario_the_vanishing_1988","scenario_run_lola_run_1998","scenario_phoenix_2014","scenario_l_atalante_1934","scenario_landscape_in_the_mist_1988","scenario_the_double_life_of_veronique_1991","scenario_tampopo_1985","scenario_after_life_1998","scenario_still_walking_2008","scenario_wheel_of_fortune_and_fantasy_2021","scenario_monster_kore_eda_2023","scenario_evil_does_not_exist_2023","scenario_days_of_being_wild_1990","scenario_millennium_mambo_2001","scenario_goodbye_dragon_inn_2003"].includes(workshop.scenarioId)) {
       const configs: Record<string, [string, string]> = {"scenario_the_vanishing_1988":["src/ui/data/scenarioProductionVerificationEuropeanTimeIdentitySystemsBatch.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_run_lola_run_1998":["src/ui/data/scenarioProductionVerificationEuropeanTimeIdentitySystemsBatch.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_phoenix_2014":["src/ui/data/scenarioProductionVerificationEuropeanTimeIdentitySystemsBatch.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"],"scenario_l_atalante_1934":["src/ui/data/scenarioProductionVerificationEuropeanPoeticMemorySystemsBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_landscape_in_the_mist_1988":["src/ui/data/scenarioProductionVerificationEuropeanPoeticMemorySystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_the_double_life_of_veronique_1991":["src/ui/data/scenarioProductionVerificationEuropeanPoeticMemorySystemsBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_tampopo_1985":["src/ui/data/scenarioProductionVerificationJapaneseEverydayMemoryBatch.ts","src/core/japaneseAuteurExpansion.ts"],"scenario_after_life_1998":["src/ui/data/scenarioProductionVerificationJapaneseEverydayMemoryBatch.ts","src/core/japaneseAuteurExpansion.ts"],"scenario_still_walking_2008":["src/ui/data/scenarioProductionVerificationJapaneseEverydayMemoryBatch.ts","src/core/japaneseAuteurExpansion.ts"],"scenario_wheel_of_fortune_and_fantasy_2021":["src/ui/data/scenarioProductionVerificationJapaneseAmbiguityDialogueBatch.ts","src/core/japaneseAuteurExpansion.ts"],"scenario_monster_kore_eda_2023":["src/ui/data/scenarioProductionVerificationJapaneseAmbiguityDialogueBatch.ts","src/core/japaneseAuteurExpansion.ts"],"scenario_evil_does_not_exist_2023":["src/ui/data/scenarioProductionVerificationJapaneseAmbiguityDialogueBatch.ts","src/core/japaneseAuteurExpansion.ts"],"scenario_days_of_being_wild_1990":["src/ui/data/scenarioProductionVerificationHongKongTaiwanUrbanTimeBatch.ts","src/core/eastAsianAuteurExpansion.ts"],"scenario_millennium_mambo_2001":["src/ui/data/scenarioProductionVerificationHongKongTaiwanUrbanTimeBatch.ts","src/core/eastAsianAuteurExpansion.ts"],"scenario_goodbye_dragon_inn_2003":["src/ui/data/scenarioProductionVerificationHongKongTaiwanUrbanTimeBatch.ts","src/core/eastAsianAuteurExpansion.ts"]};
       const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
@@ -2209,4 +2229,18 @@ test("Twenty-sixth world cinema round preserves film-specific decisions", () => 
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_days_of_being_wild_1990")?.questions.map(q => q.id), ["days-of-being-wild-ensemble","days-of-being-wild-texture","days-of-being-wild-latin"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_millennium_mambo_2001")?.questions.map(q => q.id), ["millennium-mambo-voice","millennium-mambo-light","millennium-mambo-club"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_goodbye_dragon_inn_2003")?.questions.map(q => q.id), ["goodbye-dragon-inn-location","goodbye-dragon-inn-duration","goodbye-dragon-inn-auditorium"]);
+});
+
+
+test("Twenty-seventh world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_cria_cuervos_1976")?.questions.map(q => q.id), ["cria-cuervos-view","cria-cuervos-house","cria-cuervos-traffic"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_all_about_my_mother_1999")?.questions.map(q => q.id), ["all-about-my-mother-solidarity","all-about-my-mother-palette","all-about-my-mother-handoff"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_tabu_2012")?.questions.map(q => q.id), ["tabu-gauges","tabu-voices","tabu-rewrite"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_horse_money_2014")?.questions.map(q => q.id), ["horse-money-dialogue","horse-money-crew","horse-money-tempo"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_kes_1969")?.questions.map(q => q.id), ["kes-training","kes-region","kes-dialect"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_naked_1993")?.questions.map(q => q.id), ["naked-rehearsal","naked-bypass","naked-night"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_hunger_2008")?.questions.map(q => q.id), ["hunger-context","hunger-stasis","hunger-atmosphere"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_black_rain_imamura_1989")?.questions.map(q => q.id), ["black-rain-imamura-archive","black-rain-imamura-mono","black-rain-imamura-domestic"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_cleo_from_5_to_7_1962")?.questions.map(q => q.id), ["cleo-from-5-to-7-clock","cleo-from-5-to-7-gaze","cleo-from-5-to-7-prologue"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_beau_travail_1999")?.questions.map(q => q.id), ["beau-travail-body","beau-travail-rhythm","beau-travail-landscape"]);
 });
