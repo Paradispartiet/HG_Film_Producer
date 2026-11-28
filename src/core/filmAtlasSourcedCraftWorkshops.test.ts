@@ -534,15 +534,30 @@ const ids = [
   "scenario_a_touch_of_sin_2013",
   "scenario_the_assassin_2015",
   "scenario_long_days_journey_into_night_2018",
+  "scenario_tropical_malady_2004",
+  "scenario_secret_sunshine_2007",
+  "scenario_poetry_2010",
+  "scenario_happening_2021",
+  "scenario_dahomey_2024",
+  "scenario_nickel_boys_2024",
+  "scenario_taipei_story_1985",
+  "scenario_farewell_my_concubine_1993",
+  "scenario_synonyms_2019",
+  "scenario_alcarras_2022",
+  "scenario_toni_erdmann_2016",
+  "scenario_secrets_and_lies_1996",
+  "scenario_dancer_in_the_dark_2000",
+  "scenario_the_sons_room_2001",
+  "scenario_winter_sleep_2014",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly five hundred and twenty-five existing cases have one thousand five hundred and seventy-five original, source-backed decisions", () => {
+test("Exactly five hundred and forty existing cases have one thousand six hundred and twenty original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 525);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1575);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 540);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1620);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -1037,6 +1052,16 @@ test("Exactly five hundred and twenty-five existing cases have one thousand five
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_tropical_malady_2004","scenario_secret_sunshine_2007","scenario_poetry_2010","scenario_happening_2021","scenario_dahomey_2024","scenario_nickel_boys_2024","scenario_taipei_story_1985","scenario_farewell_my_concubine_1993","scenario_synonyms_2019","scenario_alcarras_2022","scenario_toni_erdmann_2016","scenario_secrets_and_lies_1996","scenario_dancer_in_the_dark_2000","scenario_the_sons_room_2001","scenario_winter_sleep_2014"].includes(workshop.scenarioId)) {
+      const configs: Record<string, [string, string]> = {"scenario_tropical_malady_2004":["src/ui/data/scenarioProductionVerificationAsianLandscapeGriefAttentionBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_secret_sunshine_2007":["src/ui/data/scenarioProductionVerificationAsianLandscapeGriefAttentionBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_poetry_2010":["src/ui/data/scenarioProductionVerificationAsianLandscapeGriefAttentionBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_happening_2021":["src/ui/data/scenarioProductionVerificationBodyArchiveRestitutionPerspectiveBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_dahomey_2024":["src/ui/data/scenarioProductionVerificationBodyArchiveRestitutionPerspectiveBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_nickel_boys_2024":["src/ui/data/scenarioProductionVerificationBodyArchiveRestitutionPerspectiveBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_taipei_story_1985":["src/ui/data/scenarioProductionVerificationChineseLanguageModernityMemoryBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_farewell_my_concubine_1993":["src/ui/data/scenarioProductionVerificationChineseLanguageModernityMemoryBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_synonyms_2019":["src/ui/data/scenarioProductionVerificationContemporaryDissentRuralSystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_alcarras_2022":["src/ui/data/scenarioProductionVerificationContemporaryDissentRuralSystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_toni_erdmann_2016":["src/ui/data/scenarioProductionVerificationContemporaryEuropeanSocialCareSystemsBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_secrets_and_lies_1996":["src/ui/data/scenarioProductionVerificationFamilyPerformanceGriefPowerBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_dancer_in_the_dark_2000":["src/ui/data/scenarioProductionVerificationFamilyPerformanceGriefPowerBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_the_sons_room_2001":["src/ui/data/scenarioProductionVerificationFamilyPerformanceGriefPowerBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_winter_sleep_2014":["src/ui/data/scenarioProductionVerificationFamilyPerformanceGriefPowerBatch.ts","src/core/modernCanonExpansion.ts"]};
+      const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
+      assert.ok(readFileSync(expansionPath, "utf8").includes('id: "' + workshop.scenarioId + '"'));
+      const verification = readFileSync(verificationPath, "utf8");
+      const start = verification.indexOf('scenarioId: "' + workshop.scenarioId + '"');
+      assert.ok(start >= 0);
+      const next = verification.indexOf('scenarioId: "', start + 15);
+      const record = verification.slice(start, next < 0 ? undefined : next);
+      for (const source of workshop.sources) assert.ok(record.includes(source.url));
     } else if (["scenario_before_the_rain_1994","scenario_underground_1995","scenario_no_mans_land_2001","scenario_quo_vadis_aida_2020","scenario_cyclo_1995","scenario_happy_together_1997","scenario_infernal_affairs_2002","scenario_return_to_seoul_2022","scenario_syndromes_and_a_century_2006","scenario_court_2014","scenario_marlina_the_murderer_in_four_acts_2017","scenario_the_disciple_2020","scenario_a_touch_of_sin_2013","scenario_the_assassin_2015","scenario_long_days_journey_into_night_2018"].includes(workshop.scenarioId)) {
       const configs: Record<string, [string, string]> = {"scenario_before_the_rain_1994":["src/ui/data/scenarioProductionVerificationBalkanWarInstitutionSystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_underground_1995":["src/ui/data/scenarioProductionVerificationBalkanWarInstitutionSystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_no_mans_land_2001":["src/ui/data/scenarioProductionVerificationBalkanWarInstitutionSystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_quo_vadis_aida_2020":["src/ui/data/scenarioProductionVerificationBalkanWarInstitutionSystemsBatch.ts","src/core/easternIberianBritishExpansion.ts"],"scenario_cyclo_1995":["src/ui/data/scenarioProductionVerificationAsianTransnationalUrbanIdentityBatch.ts","src/core/eastAsianAuteurExpansion.ts"],"scenario_happy_together_1997":["src/ui/data/scenarioProductionVerificationAsianTransnationalUrbanIdentityBatch.ts","src/core/eastAsianAuteurExpansion.ts"],"scenario_infernal_affairs_2002":["src/ui/data/scenarioProductionVerificationAsianTransnationalUrbanIdentityBatch.ts","src/core/eastAsianAuteurExpansion.ts"],"scenario_return_to_seoul_2022":["src/ui/data/scenarioProductionVerificationAsianTransnationalUrbanIdentityBatch.ts","src/core/southSoutheastAsianExpansion.ts"],"scenario_syndromes_and_a_century_2006":["src/ui/data/scenarioProductionVerificationSouthSoutheastAsianSystemsBatch.ts","src/core/southSoutheastAsianExpansion.ts"],"scenario_court_2014":["src/ui/data/scenarioProductionVerificationSouthSoutheastAsianSystemsBatch.ts","src/core/southSoutheastAsianExpansion.ts"],"scenario_marlina_the_murderer_in_four_acts_2017":["src/ui/data/scenarioProductionVerificationSouthSoutheastAsianSystemsBatch.ts","src/core/southSoutheastAsianExpansion.ts"],"scenario_the_disciple_2020":["src/ui/data/scenarioProductionVerificationSouthSoutheastAsianSystemsBatch.ts","src/core/southSoutheastAsianExpansion.ts"],"scenario_a_touch_of_sin_2013":["src/ui/data/scenarioProductionVerificationChineseLanguageSpaceGenreBatch.ts","src/core/eastAsianAuteurExpansion.ts"],"scenario_the_assassin_2015":["src/ui/data/scenarioProductionVerificationChineseLanguageSpaceGenreBatch.ts","src/core/eastAsianAuteurExpansion.ts"],"scenario_long_days_journey_into_night_2018":["src/ui/data/scenarioProductionVerificationChineseLanguageSpaceGenreBatch.ts","src/core/eastAsianAuteurExpansion.ts"]};
       const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
@@ -2321,4 +2346,23 @@ test("Twenty-ninth world cinema round preserves film-specific decisions", () => 
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_a_touch_of_sin_2013")?.questions.map(q => q.id), ["a-touch-of-sin-sources","a-touch-of-sin-regions","a-touch-of-sin-links"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_assassin_2015")?.questions.map(q => q.id), ["the-assassin-ratio","the-assassin-restraint","the-assassin-memory"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_long_days_journey_into_night_2018")?.questions.map(q => q.id), ["long-days-journey-into-night-halves","long-days-journey-into-night-route","long-days-journey-into-night-depth"]);
+});
+
+
+test("Thirtieth world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_tropical_malady_2004")?.questions.map(q => q.id), ["tropical-malady-diptych","tropical-malady-night","tropical-malady-forest"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_secret_sunshine_2007")?.questions.map(q => q.id), ["secret-sunshine-grief","secret-sunshine-province","secret-sunshine-mix"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_poetry_2010")?.questions.map(q => q.id), ["poetry-observe","poetry-places","poetry-restraint"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_happening_2021")?.questions.map(q => q.id), ["happening-adapt","happening-frame","happening-duration"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_dahomey_2024")?.questions.map(q => q.id), ["dahomey-objects","dahomey-voice","dahomey-debate"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_nickel_boys_2024")?.questions.map(q => q.id), ["nickel-boys-gaze","nickel-boys-sets","nickel-boys-rig"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_taipei_story_1985")?.questions.map(q => q.id), ["taipei-story-urban","taipei-story-space","taipei-story-acting"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_farewell_my_concubine_1993")?.questions.map(q => q.id), ["farewell-my-concubine-training","farewell-my-concubine-period","farewell-my-concubine-roles"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_synonyms_2019")?.questions.map(q => q.id), ["synonyms-language","synonyms-body","synonyms-contradiction"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_alcarras_2022")?.questions.map(q => q.id), ["alcarras-casting","alcarras-orchard","alcarras-ensemble"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_toni_erdmann_2016")?.questions.map(q => q.id), ["toni-erdmann-biography","toni-erdmann-look","toni-erdmann-rewrite"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_secrets_and_lies_1996")?.questions.map(q => q.id), ["secrets-and-lies-research","secrets-and-lies-group","secrets-and-lies-reveal"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_dancer_in_the_dark_2000")?.questions.map(q => q.id), ["dancer-in-the-dark-coverage","dancer-in-the-dark-rhythm","dancer-in-the-dark-music"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_sons_room_2001")?.questions.map(q => q.id), ["the-sons-room-routine","the-sons-room-absence","the-sons-room-score"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_winter_sleep_2014")?.questions.map(q => q.id), ["winter-sleep-duration","winter-sleep-interior","winter-sleep-partners"]);
 });
