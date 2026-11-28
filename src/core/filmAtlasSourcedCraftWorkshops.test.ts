@@ -549,15 +549,25 @@ const ids = [
   "scenario_dancer_in_the_dark_2000",
   "scenario_the_sons_room_2001",
   "scenario_winter_sleep_2014",
+  "scenario_pelle_the_conqueror_1987",
+  "scenario_central_station_1998",
+  "scenario_eternity_and_a_day_1998",
+  "scenario_head_on_2004",
+  "scenario_pieta_2012",
+  "scenario_black_coal_thin_ice_2014",
+  "scenario_from_afar_2015",
+  "scenario_the_room_next_door_2024",
+  "scenario_the_milk_of_sorrow_2009",
+  "scenario_somewhere_2010",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly five hundred and forty existing cases have one thousand six hundred and twenty original, source-backed decisions", () => {
+test("Exactly five hundred and fifty existing cases have one thousand six hundred and fifty original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 540);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1620);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 550);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1650);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -1052,6 +1062,16 @@ test("Exactly five hundred and forty existing cases have one thousand six hundre
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_pelle_the_conqueror_1987","scenario_central_station_1998","scenario_eternity_and_a_day_1998","scenario_head_on_2004","scenario_pieta_2012","scenario_black_coal_thin_ice_2014","scenario_from_afar_2015","scenario_the_room_next_door_2024","scenario_the_milk_of_sorrow_2009","scenario_somewhere_2010"].includes(workshop.scenarioId)) {
+      const configs: Record<string, [string, string]> = {"scenario_pelle_the_conqueror_1987":["src/ui/data/scenarioProductionVerificationFestivalJourneyDisplacementSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_central_station_1998":["src/ui/data/scenarioProductionVerificationFestivalJourneyDisplacementSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_eternity_and_a_day_1998":["src/ui/data/scenarioProductionVerificationFestivalJourneyDisplacementSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_head_on_2004":["src/ui/data/scenarioProductionVerificationFestivalJourneyDisplacementSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_pieta_2012":["src/ui/data/scenarioProductionVerificationFestivalUrbanIntimacySystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_black_coal_thin_ice_2014":["src/ui/data/scenarioProductionVerificationFestivalUrbanIntimacySystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_from_afar_2015":["src/ui/data/scenarioProductionVerificationFestivalUrbanIntimacySystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_the_room_next_door_2024":["src/ui/data/scenarioProductionVerificationContemporaryEuropeanSocialCareSystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_the_milk_of_sorrow_2009":["src/ui/data/scenarioProductionVerificationIntimateFestivalBodyCareSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_somewhere_2010":["src/ui/data/scenarioProductionVerificationIntimateFestivalBodyCareSystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"]};
+      const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
+      assert.ok(readFileSync(expansionPath, "utf8").includes('id: "' + workshop.scenarioId + '"'));
+      const verification = readFileSync(verificationPath, "utf8");
+      const start = verification.indexOf('scenarioId: "' + workshop.scenarioId + '"');
+      assert.ok(start >= 0);
+      const next = verification.indexOf('scenarioId: "', start + 15);
+      const record = verification.slice(start, next < 0 ? undefined : next);
+      for (const source of workshop.sources) assert.ok(record.includes(source.url));
     } else if (["scenario_tropical_malady_2004","scenario_secret_sunshine_2007","scenario_poetry_2010","scenario_happening_2021","scenario_dahomey_2024","scenario_nickel_boys_2024","scenario_taipei_story_1985","scenario_farewell_my_concubine_1993","scenario_synonyms_2019","scenario_alcarras_2022","scenario_toni_erdmann_2016","scenario_secrets_and_lies_1996","scenario_dancer_in_the_dark_2000","scenario_the_sons_room_2001","scenario_winter_sleep_2014"].includes(workshop.scenarioId)) {
       const configs: Record<string, [string, string]> = {"scenario_tropical_malady_2004":["src/ui/data/scenarioProductionVerificationAsianLandscapeGriefAttentionBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_secret_sunshine_2007":["src/ui/data/scenarioProductionVerificationAsianLandscapeGriefAttentionBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_poetry_2010":["src/ui/data/scenarioProductionVerificationAsianLandscapeGriefAttentionBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_happening_2021":["src/ui/data/scenarioProductionVerificationBodyArchiveRestitutionPerspectiveBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_dahomey_2024":["src/ui/data/scenarioProductionVerificationBodyArchiveRestitutionPerspectiveBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_nickel_boys_2024":["src/ui/data/scenarioProductionVerificationBodyArchiveRestitutionPerspectiveBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_taipei_story_1985":["src/ui/data/scenarioProductionVerificationChineseLanguageModernityMemoryBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_farewell_my_concubine_1993":["src/ui/data/scenarioProductionVerificationChineseLanguageModernityMemoryBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_synonyms_2019":["src/ui/data/scenarioProductionVerificationContemporaryDissentRuralSystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_alcarras_2022":["src/ui/data/scenarioProductionVerificationContemporaryDissentRuralSystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_toni_erdmann_2016":["src/ui/data/scenarioProductionVerificationContemporaryEuropeanSocialCareSystemsBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_secrets_and_lies_1996":["src/ui/data/scenarioProductionVerificationFamilyPerformanceGriefPowerBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_dancer_in_the_dark_2000":["src/ui/data/scenarioProductionVerificationFamilyPerformanceGriefPowerBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_the_sons_room_2001":["src/ui/data/scenarioProductionVerificationFamilyPerformanceGriefPowerBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_winter_sleep_2014":["src/ui/data/scenarioProductionVerificationFamilyPerformanceGriefPowerBatch.ts","src/core/modernCanonExpansion.ts"]};
       const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
@@ -2365,4 +2385,18 @@ test("Thirtieth world cinema round preserves film-specific decisions", () => {
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_dancer_in_the_dark_2000")?.questions.map(q => q.id), ["dancer-in-the-dark-coverage","dancer-in-the-dark-rhythm","dancer-in-the-dark-music"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_sons_room_2001")?.questions.map(q => q.id), ["the-sons-room-routine","the-sons-room-absence","the-sons-room-score"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_winter_sleep_2014")?.questions.map(q => q.id), ["winter-sleep-duration","winter-sleep-interior","winter-sleep-partners"]);
+});
+
+
+test("Thirty-first world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_pelle_the_conqueror_1987")?.questions.map(q => q.id), ["pelle-the-conqueror-adapt","pelle-the-conqueror-farm","pelle-the-conqueror-pair"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_central_station_1998")?.questions.map(q => q.id), ["central-station-cast","central-station-journey","central-station-soundscape"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_eternity_and_a_day_1998")?.questions.map(q => q.id), ["eternity-and-a-day-time","eternity-and-a-day-border","eternity-and-a-day-landscape"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_head_on_2004")?.questions.map(q => q.id), ["head-on-units","head-on-culture","head-on-music"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_pieta_2012")?.questions.map(q => q.id), ["pieta-industry","pieta-schedule","pieta-theme"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_black_coal_thin_ice_2014")?.questions.map(q => q.id), ["black-coal-thin-ice-neon","black-coal-thin-ice-time","black-coal-thin-ice-budget"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_from_afar_2015")?.questions.map(q => q.id), ["from-afar-depth","from-afar-locations","from-afar-ambiguity"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_room_next_door_2024")?.questions.map(q => q.id), ["the-room-next-door-city","the-room-next-door-color","the-room-next-door-read"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_milk_of_sorrow_2009")?.questions.map(q => q.id), ["the-milk-of-sorrow-memory","the-milk-of-sorrow-image","the-milk-of-sorrow-fund"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_somewhere_2010")?.questions.map(q => q.id), ["somewhere-hotel","somewhere-duration","somewhere-solitude"]);
 });
