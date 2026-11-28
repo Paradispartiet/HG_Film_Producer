@@ -571,15 +571,33 @@ const ids = [
   "scenario_paris_is_burning_1990",
   "scenario_safe_1995",
   "scenario_the_watermelon_woman_1996",
+  "scenario_blood_simple_1984",
+  "scenario_reservoir_dogs_1992",
+  "scenario_el_mariachi_1992",
+  "scenario_chameleon_street_1990",
+  "scenario_gas_food_lodging_1992",
+  "scenario_george_washington_2000",
+  "scenario_poison_1991",
+  "scenario_fish_tank_2009",
+  "scenario_pariah_2011",
+  "scenario_the_souvenir_2019",
+  "scenario_never_rarely_sometimes_always_2020",
+  "scenario_blue_is_the_warmest_colour_2013",
+  "scenario_bad_luck_banging_or_loony_porn_2021",
+  "scenario_oasis_2002",
+  "scenario_the_wailing_2016",
+  "scenario_man_of_iron_1981",
+  "scenario_yol_1982",
+  "scenario_when_father_was_away_on_business_1985",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly five hundred and sixty-two existing cases have one thousand six hundred and eighty-six original, source-backed decisions", () => {
+test("Exactly five hundred and eighty existing cases have one thousand seven hundred and forty original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 562);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1686);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 580);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1740);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -1074,6 +1092,16 @@ test("Exactly five hundred and sixty-two existing cases have one thousand six hu
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_blood_simple_1984","scenario_reservoir_dogs_1992","scenario_el_mariachi_1992","scenario_chameleon_street_1990","scenario_gas_food_lodging_1992","scenario_george_washington_2000","scenario_poison_1991","scenario_fish_tank_2009","scenario_pariah_2011","scenario_the_souvenir_2019","scenario_never_rarely_sometimes_always_2020","scenario_blue_is_the_warmest_colour_2013","scenario_bad_luck_banging_or_loony_porn_2021","scenario_oasis_2002","scenario_the_wailing_2016","scenario_man_of_iron_1981","scenario_yol_1982","scenario_when_father_was_away_on_business_1985"].includes(workshop.scenarioId)) {
+      const configs: Record<string, [string, string]> = {"scenario_blood_simple_1984":["src/ui/data/scenarioProductionVerificationAmericanIndependentGenreResourcefulnessBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_reservoir_dogs_1992":["src/ui/data/scenarioProductionVerificationAmericanIndependentGenreResourcefulnessBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_el_mariachi_1992":["src/ui/data/scenarioProductionVerificationAmericanIndependentGenreResourcefulnessBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_chameleon_street_1990":["src/ui/data/scenarioProductionVerificationAmericanRegionalIdentityPlaceBelongingBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_gas_food_lodging_1992":["src/ui/data/scenarioProductionVerificationAmericanRegionalIdentityPlaceBelongingBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_george_washington_2000":["src/ui/data/scenarioProductionVerificationAmericanRegionalIdentityPlaceBelongingBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_poison_1991":["src/ui/data/scenarioProductionVerificationIndependentDesireIdentityAuthorshipBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_fish_tank_2009":["src/ui/data/scenarioProductionVerificationIndependentDesireIdentityAuthorshipBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_pariah_2011":["src/ui/data/scenarioProductionVerificationIndependentDesireIdentityAuthorshipBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_the_souvenir_2019":["src/ui/data/scenarioProductionVerificationIndependentDesireIdentityAuthorshipBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_never_rarely_sometimes_always_2020":["src/ui/data/scenarioProductionVerificationAmericanPrecarityBodyCareBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_blue_is_the_warmest_colour_2013":["src/ui/data/scenarioProductionVerificationFestivalUrbanIntimacySystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_bad_luck_banging_or_loony_porn_2021":["src/ui/data/scenarioProductionVerificationContemporaryDissentRuralSystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_oasis_2002":["src/ui/data/scenarioProductionVerificationSouthKoreanGenreSystemsBatch.ts","src/core/southKoreanCinemaExpansion.ts"],"scenario_the_wailing_2016":["src/ui/data/scenarioProductionVerificationSouthKoreanGenreSystemsBatch.ts","src/core/southKoreanCinemaExpansion.ts"],"scenario_man_of_iron_1981":["src/ui/data/scenarioProductionVerification1980sPoliticalPalmeSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_yol_1982":["src/ui/data/scenarioProductionVerification1980sPoliticalPalmeSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_when_father_was_away_on_business_1985":["src/ui/data/scenarioProductionVerification1980sPoliticalPalmeSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"]};
+      const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
+      assert.ok(readFileSync(expansionPath, "utf8").includes('id: "' + workshop.scenarioId + '"'));
+      const verification = readFileSync(verificationPath, "utf8");
+      const start = verification.indexOf('scenarioId: "' + workshop.scenarioId + '"');
+      assert.ok(start >= 0);
+      const next = verification.indexOf('scenarioId: "', start + 15);
+      const record = verification.slice(start, next < 0 ? undefined : next);
+      for (const source of workshop.sources) assert.ok(record.includes(source.url));
     } else if (["scenario_vera_drake_2004","scenario_the_wrestler_2008","scenario_there_is_no_evil_2020","scenario_woman_at_war_2018","scenario_insomnia_1997","scenario_wendy_and_lucy_2008","scenario_the_rider_2017","scenario_sound_of_metal_2019","scenario_desert_hearts_1985","scenario_paris_is_burning_1990","scenario_safe_1995","scenario_the_watermelon_woman_1996"].includes(workshop.scenarioId)) {
       const configs: Record<string, [string, string]> = {"scenario_vera_drake_2004":["src/ui/data/scenarioProductionVerificationIntimateFestivalBodyCareSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_the_wrestler_2008":["src/ui/data/scenarioProductionVerificationIntimateFestivalBodyCareSystemsBatch.ts","src/core/festivalWinners1981To2009Expansion.ts"],"scenario_there_is_no_evil_2020":["src/ui/data/scenarioProductionVerificationContemporaryDissentRuralSystemsBatch.ts","src/core/festivalWinners2010To2024Expansion.ts"],"scenario_woman_at_war_2018":["src/ui/data/scenarioProductionVerificationModernNordicBehaviorSystemsBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_insomnia_1997":["src/ui/data/scenarioProductionVerificationNorwegianPostwarGenreSystemsBatch.ts","src/core/scandinavianEuropeanExpansion.ts"],"scenario_wendy_and_lucy_2008":["src/ui/data/scenarioProductionVerificationAmericanPrecarityBodyCareBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_the_rider_2017":["src/ui/data/scenarioProductionVerificationAmericanPrecarityBodyCareBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_sound_of_metal_2019":["src/ui/data/scenarioProductionVerificationAmericanPrecarityBodyCareBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_desert_hearts_1985":["src/ui/data/scenarioProductionVerificationQueerIndependentBodyCommunityArchiveBatch.ts","src/core/priorityIndieExpansion.ts"],"scenario_paris_is_burning_1990":["src/ui/data/scenarioProductionVerificationQueerIndependentBodyCommunityArchiveBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_safe_1995":["src/ui/data/scenarioProductionVerificationQueerIndependentBodyCommunityArchiveBatch.ts","src/core/modernCanonExpansion.ts"],"scenario_the_watermelon_woman_1996":["src/ui/data/scenarioProductionVerificationQueerIndependentBodyCommunityArchiveBatch.ts","src/core/priorityIndieExpansion.ts"]};
       const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
@@ -2437,4 +2465,26 @@ test("Thirty-second world cinema round preserves film-specific decisions", () =>
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_paris_is_burning_1990")?.questions.map(q => q.id), ["paris-is-burning-consent","paris-is-burning-interviews","paris-is-burning-archive"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_safe_1995")?.questions.map(q => q.id), ["safe-distance","safe-closure","safe-space"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_watermelon_woman_1996")?.questions.map(q => q.id), ["the-watermelon-woman-archive","the-watermelon-woman-formats","the-watermelon-woman-hybrid"]);
+});
+
+
+test("Thirty-third world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_blood_simple_1984")?.questions.map(q => q.id), ["blood-simple-misread","blood-simple-texas","blood-simple-sound"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_reservoir_dogs_1992")?.questions.map(q => q.id), ["reservoir-dogs-structure","reservoir-dogs-palette","reservoir-dogs-radio"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_el_mariachi_1992")?.questions.map(q => q.id), ["el-mariachi-assets","el-mariachi-schedule","el-mariachi-coverage"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_chameleon_street_1990")?.questions.map(q => q.id), ["chameleon-street-voice","chameleon-street-regional","chameleon-street-episodes"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_gas_food_lodging_1992")?.questions.map(q => q.id), ["gas-food-lodging-perspectives","gas-food-lodging-park","gas-food-lodging-voice"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_george_washington_2000")?.questions.map(q => q.id), ["george-washington-ensemble","george-washington-wide","george-washington-atmosphere"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_poison_1991")?.questions.map(q => q.id), ["poison-genres","poison-formats","poison-intercut"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_fish_tank_2009")?.questions.map(q => q.id), ["fish-tank-cast","fish-tank-frame","fish-tank-routine"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_pariah_2011")?.questions.map(q => q.id), ["pariah-expand","pariah-wardrobe","pariah-club"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_souvenir_2019")?.questions.map(q => q.id), ["the-souvenir-memory","the-souvenir-artist","the-souvenir-rooms"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_never_rarely_sometimes_always_2020")?.questions.map(q => q.id), ["never-rarely-sometimes-always-barriers","never-rarely-sometimes-always-gesture","never-rarely-sometimes-always-support"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_blue_is_the_warmest_colour_2013")?.questions.map(q => q.id), ["blue-is-the-warmest-colour-adapt","blue-is-the-warmest-colour-faces","blue-is-the-warmest-colour-duration"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_bad_luck_banging_or_loony_porn_2021")?.questions.map(q => q.id), ["bad-luck-banging-or-loony-porn-street","bad-luck-banging-or-loony-porn-glossary","bad-luck-banging-or-loony-porn-discourse"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_oasis_2002")?.questions.map(q => q.id), ["oasis-performance","oasis-space","oasis-fantasy"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_wailing_2016")?.questions.map(q => q.id), ["the-wailing-weather","the-wailing-ambiguity","the-wailing-design"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_man_of_iron_1981")?.questions.map(q => q.id), ["man-of-iron-archive","man-of-iron-reporter","man-of-iron-restore"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_yol_1982")?.questions.map(q => q.id), ["yol-handoff","yol-journeys","yol-landscape"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_when_father_was_away_on_business_1985")?.questions.map(q => q.id), ["when-father-was-away-on-business-view","when-father-was-away-on-business-period","when-father-was-away-on-business-absence"]);
 });
