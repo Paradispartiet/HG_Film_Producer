@@ -12,10 +12,10 @@ const markets = [
 ] as const;
 type Market = typeof markets[number]["id"];
 const copy = {
-  en: { heading: "Where to watch or buy", market: "Country / market", watch: "Search JustWatch", disc: "Search DVD / Blu-ray on Amazon", note: "Search links only. Check availability, edition, language, shipping and price with the provider.", offers: "Verified film offers", ad: "Advertisement · affiliate link. FilmWork may earn a commission." },
-  nb: { heading: "Se, lei eller kjøp filmen", market: "Land / marked", watch: "Søk på JustWatch", disc: "Søk etter DVD / Blu-ray på Amazon", note: "Kun søkelenker. Sjekk tilgjengelighet, utgave, språk, frakt og pris hos leverandøren.", offers: "Verifiserte filmtilbud", ad: "Annonse · annonselenke. FilmWork kan motta provisjon." },
-  fr: { heading: "Voir, louer ou acheter le film", market: "Pays / marché", watch: "Rechercher sur JustWatch", disc: "Rechercher un DVD / Blu-ray sur Amazon", note: "Liens de recherche uniquement. Vérifiez la disponibilité, l’édition, la langue, la livraison et le prix auprès du fournisseur.", offers: "Offres vérifiées", ad: "Publicité · lien affilié. FilmWork peut percevoir une commission." },
-  pt: { heading: "Ver, alugar ou comprar o filme", market: "País / mercado", watch: "Pesquisar no JustWatch", disc: "Pesquisar DVD / Blu-ray na Amazon", note: "Apenas ligações de pesquisa. Confirme a disponibilidade, edição, idioma, envio e preço junto do fornecedor.", offers: "Ofertas verificadas", ad: "Publicidade · ligação de afiliado. FilmWork pode receber uma comissão." },
+  en: { heading: "Where to watch or buy", market: "Country / market", watch: "Search JustWatch", disc: "Search DVD / Blu-ray on Amazon", note: "Check availability, edition, language, shipping and price with the provider.", offers: "Direct film links", ad: "Advertisement · affiliate link. FilmWork may earn a commission." },
+  nb: { heading: "Se, lei eller kjøp filmen", market: "Land / marked", watch: "Søk på JustWatch", disc: "Søk etter DVD / Blu-ray på Amazon", note: "Sjekk tilgjengelighet, utgave, språk, frakt og pris hos leverandøren.", offers: "Direkte filmlenker", ad: "Annonse · annonselenke. FilmWork kan motta provisjon." },
+  fr: { heading: "Voir, louer ou acheter le film", market: "Pays / marché", watch: "Rechercher sur JustWatch", disc: "Rechercher un DVD / Blu-ray sur Amazon", note: "Vérifiez la disponibilité, l’édition, la langue, la livraison et le prix auprès du fournisseur.", offers: "Liens directs vers le film", ad: "Publicité · lien affilié. FilmWork peut percevoir une commission." },
+  pt: { heading: "Ver, alugar ou comprar o filme", market: "País / mercado", watch: "Pesquisar no JustWatch", disc: "Pesquisar DVD / Blu-ray na Amazon", note: "Confirme a disponibilidade, edição, idioma, envio e preço junto do fornecedor.", offers: "Ligações diretas para o filme", ad: "Publicidade · ligação de afiliado. FilmWork pode receber uma comissão." },
 } satisfies Record<FilmWorkLanguage, Record<string, string>>;
 
 type VerifiedFilmOffer = {
@@ -26,8 +26,49 @@ type VerifiedFilmOffer = {
   readonly verifiedOn: string;
   readonly affiliate: boolean;
 };
-// Only add verified film-specific URLs after approval. No affiliate tags are active.
-const verifiedOffers: readonly VerifiedFilmOffer[] = [];
+// Provider pages checked via indexed Norwegian listings on 2026-11-29. No affiliate tags are active.
+const verifiedOffers: readonly VerifiedFilmOffer[] = [
+  {
+    "filmId": "scenario_back_to_the_future_1985",
+    "market": "no",
+    "provider": "SF Anytime",
+    "url": "https://www.sfanytime.com/no/movie/back-to-the-future",
+    "verifiedOn": "2026-11-29",
+    "affiliate": false
+  },
+  {
+    "filmId": "scenario_blade_runner_1982",
+    "market": "no",
+    "provider": "SF Anytime",
+    "url": "https://www.sfanytime.com/no/movie/blade-runner",
+    "verifiedOn": "2026-11-29",
+    "affiliate": false
+  },
+  {
+    "filmId": "scenario_pulp_fiction_1994",
+    "market": "no",
+    "provider": "SF Anytime",
+    "url": "https://www.sfanytime.com/no/movie/pulp-fiction",
+    "verifiedOn": "2026-11-29",
+    "affiliate": false
+  },
+  {
+    "filmId": "scenario_titanic_1997",
+    "market": "no",
+    "provider": "SF Anytime",
+    "url": "https://www.sfanytime.com/no/movie/titanic",
+    "verifiedOn": "2026-11-29",
+    "affiliate": false
+  },
+  {
+    "filmId": "scenario_the_matrix_1999",
+    "market": "no",
+    "provider": "SF Anytime",
+    "url": "https://www.sfanytime.com/no/movie/the-matrix",
+    "verifiedOn": "2026-11-29",
+    "affiliate": false
+  }
+];
 
 function initialMarket(language: FilmWorkLanguage): Market {
   return language === "nb" ? "no" : language === "fr" ? "fr" : language === "pt" ? "pt" : "uk";
