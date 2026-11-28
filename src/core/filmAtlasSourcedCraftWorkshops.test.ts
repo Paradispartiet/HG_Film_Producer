@@ -399,15 +399,25 @@ const ids = [
   "scenario_room_2015",
   "scenario_mommy_2014",
   "scenario_inside_out_2015",
+  "scenario_elephant_2003",
+  "scenario_eyes_wide_shut_1999",
+  "scenario_good_time_2017",
+  "scenario_the_hateful_eight_2015",
+  "scenario_nerve_2016",
+  "scenario_nightcrawler_2014",
+  "scenario_the_pianist_2002",
+  "scenario_the_big_sick_2017",
+  "scenario_the_game_1997",
+  "scenario_the_square_2017",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly three hundred and ninety existing cases have one thousand one hundred and seventy original, source-backed decisions", () => {
+test("Exactly four hundred existing cases have one thousand two hundred original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 390);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1170);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 400);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1200);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -898,6 +908,12 @@ test("Exactly three hundred and ninety existing cases have one thousand one hund
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
     } else if (["scenario_before_sunrise_1995","scenario_before_sunset_2004","scenario_clerks_1994","scenario_fargo_1996","scenario_the_big_lebowski_1998"].includes(workshop.scenarioId)) {
       const configs: Record<string, string> = {"scenario_before_sunrise_1995":"src/ui/data/scenarioProductionVerificationBeforeSunrise.ts","scenario_before_sunset_2004":"src/ui/data/scenarioProductionVerificationBeforeSunset.ts","scenario_clerks_1994":"src/ui/data/scenarioProductionVerificationClerks.ts","scenario_fargo_1996":"src/ui/data/scenarioProductionVerificationFargo.ts","scenario_the_big_lebowski_1998":"src/ui/data/scenarioProductionVerificationBigLebowski.ts"};
+      assert.ok(seeds.scenarios.some((s: {id: string}) => s.id === workshop.scenarioId));
+      const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
+      assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
+      for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_elephant_2003","scenario_eyes_wide_shut_1999","scenario_good_time_2017","scenario_the_hateful_eight_2015","scenario_nerve_2016","scenario_nightcrawler_2014","scenario_the_pianist_2002","scenario_the_big_sick_2017","scenario_the_game_1997","scenario_the_square_2017"].includes(workshop.scenarioId)) {
+      const configs: Record<string, string> = {"scenario_elephant_2003":"src/ui/data/scenarioProductionVerificationElephant.ts","scenario_eyes_wide_shut_1999":"src/ui/data/scenarioProductionVerificationEyesWideShut.ts","scenario_good_time_2017":"src/ui/data/scenarioProductionVerificationGoodTime.ts","scenario_the_hateful_eight_2015":"src/ui/data/scenarioProductionVerificationHatefulEight.ts","scenario_nerve_2016":"src/ui/data/scenarioProductionVerificationNerve.ts","scenario_nightcrawler_2014":"src/ui/data/scenarioProductionVerificationNightcrawler.ts","scenario_the_pianist_2002":"src/ui/data/scenarioProductionVerificationPianist.ts","scenario_the_big_sick_2017":"src/ui/data/scenarioProductionVerificationTheBigSick.ts","scenario_the_game_1997":"src/ui/data/scenarioProductionVerificationTheGame.ts","scenario_the_square_2017":"src/ui/data/scenarioProductionVerificationTheSquare.ts"};
       assert.ok(seeds.scenarios.some((s: {id: string}) => s.id === workshop.scenarioId));
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
@@ -1889,4 +1905,18 @@ test("Sixteenth world cinema round preserves film-specific decisions", () => {
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_room_2015")?.questions.map(q => q.id), ["room-viewpoint","room-set","room-sound"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_mommy_2014")?.questions.map(q => q.id), ["mommy-square","mommy-script","mommy-song"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_inside_out_2015")?.questions.map(q => q.id), ["insideout-emotions","insideout-camera","insideout-sound"]);
+});
+
+
+test("Seventeenth world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_elephant_2003")?.questions.map(q => q.id), ["elephant-frame","elephant-dialogue","elephant-ambience"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_eyes_wide_shut_1999")?.questions.map(q => q.id), ["eyes-light","eyes-continuity","eyes-score"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_good_time_2017")?.questions.map(q => q.id), ["goodtime-light","goodtime-rhythm","goodtime-counterpoint"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_hateful_eight_2015")?.questions.map(q => q.id), ["hateful-format","hateful-costume","hateful-exhibition"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_nerve_2016")?.questions.map(q => q.id), ["nerve-interface","nerve-post","nerve-score"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_nightcrawler_2014")?.questions.map(q => q.id), ["nightcrawler-format","nightcrawler-rhythm","nightcrawler-score"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_pianist_2002")?.questions.map(q => q.id), ["pianist-archive","pianist-location","pianist-music"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_big_sick_2017")?.questions.map(q => q.id), ["bigsick-writing","bigsick-location","bigsick-score"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_game_1997")?.questions.map(q => q.id), ["game-location","game-viewpoint","game-mix"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_square_2017")?.questions.map(q => q.id), ["square-installation","square-lens","square-edit"]);
 });
