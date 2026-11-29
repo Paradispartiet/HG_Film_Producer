@@ -45,3 +45,19 @@ Five title/year records link to institutional or festival-operated viewing pages
 ## FilmInfo 1.6 — international film guide
 
 Film Atlas has a Film guide tab with a responsive catalogue of canonical films and eligible editorial candidates (deduplicated by route slug without admitting candidates into the playable catalogue). Search title, original title, director and year; select one of six markets; filter by registered archive links, direct commercial links, official media or source-backed workshop. The catalogue uses the same lookup functions as film pages, with no invented availability and no new external data requests. Counts are calculated from runtime data; only 48 results are initially rendered. Clicking a card opens its existing Atlas route. Market selection filters the guide only; the individual film panel retains its own market control. No poster assets, commercial accounts or live inventory have been added. Validate build, mobile navigation, locale switches, all filters, market changes, pagination and candidate routing before release.
+
+## FilmInfo 2.1 — Norwegian direct-link expansion, batch 1
+
+18 additional SF Anytime Norwegian title pages were checked against indexed provider listings and matching FilmWork seed/expansion IDs on 2026-11-29. Total: 23 registered direct offer records. Aliens is explicitly labeled Special Edition; Dune (2021) uses /dune- rather than the 1984 listing. No price, live availability guarantee or tracking code added. Actual checkout and full runtime matching still require validation. This branch is based on FilmInfo 1.x to avoid interrupting its existing CI run.
+
+### Batch 2 — 50 direct links
+
+27 additional Norwegian SF Anytime title pages were checked against retrieved provider pages/search snapshots and matching FilmWork expansion IDs. Registry contains 50 distinct film IDs. Drive My Car is catalogued as 2021 in FilmWork but listed as 2022 by the provider; the director and runtime identify the same film. Rejected the Oldboy 2013 remake URL for the 2003 film. Excluded unconfirmed, unavailable or region-ambiguous pages. Provider snapshots are not live checkout verification. Runtime coverage must still be tested, since some expansion IDs may be replaced by existing seed IDs. No new tracking or price claims.
+
+### Batch 3 — 83 direct links
+
+Added 33 unique IDs from the existing seed catalogue and corresponding Norwegian SF Anytime pages with visible purchase/rental pricing in retrieved snapshots. Ex Machina is listed as 2015 by the provider and 2014 by FilmWork; the director and film identity match. Excluded pages without a price, inaccessible pages and pages returned in other locales. Snapshots vary in age and do not guarantee current checkout availability. Existing 50 links were not re-audited in this batch. No commission tracking activated. The branch is stacked on #911 to preserve its ongoing browser checks.
+
+### Batch 4 — 102 direct links
+
+19 additional Norwegian SF Anytime pages with explicit price display were reviewed on 2026-11-29. All 19 film IDs were checked against the existing seed catalogue. The registry now contains 102 distinct film IDs, including original Halloween (1978), Troll Hunter (2010), The Guilty (2018), and WALL·E (2008). Excluded unavailable titles and wrong editions, including the 2020 film The Hunt, and snapshots with ambiguous market language. Prices are not persisted; current checkout availability and complete runtime coverage remain unverified. No affiliate activation.
