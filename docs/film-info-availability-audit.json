@@ -1,0 +1,1740 @@
+{
+  "schemaVersion": 1,
+  "description": "Audit of registered links. Cached provider observations never establish current transaction availability. null means unknown. Prices from snapshots are not live prices. Do not mark available without current Norwegian market evidence.",
+  "records": [
+    {
+      "filmId": "scenario_back_to_the_future_1985",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/back-to-the-future",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "6 months",
+        "pageLanguage": "mixed Swedish/Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Från 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_blade_runner_1982",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/blade-runner",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_pulp_fiction_1994",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/pulp-fiction",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "3 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_titanic_1997",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/titanic",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "last month",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "failed; indexed search result found",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_the_matrix_1999",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-matrix",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_forrest_gump_1994",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/forrest-gump",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_the_truman_show_1998",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/truman-show",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "last month",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "failed; indexed search result found",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_the_terminator_1984",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-terminator",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "5 months",
+        "pageLanguage": "mixed Swedish/Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Från 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_aliens_1986",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/aliens-special-edition",
+      "edition": "Special Edition",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "3 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_et_the_extra_terrestrial_1982",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/et-extra-terrestrial",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "5 months",
+        "pageLanguage": "mixed Swedish/Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Från 49 kr",
+        "observedNorwegianSubtitles": true,
+        "observedPurchaseBanner": "Köp 59 kr (previously 89 kr); market/currency not confirmed",
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_toy_story_1995",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/toy-story",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_piano_1993",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-piano",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_moonlight_2016",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/moonlight",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_social_network_2010",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-social-network",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_dunkirk_2017",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/dunkirk",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_brokeback_mountain_2005",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/brokeback-mountain",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_oppenheimer_2023",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/oppenheimer",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_collateral_2004",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/collateral",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_zodiac_2007",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/zodiac",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_avatar_2009",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/avatar",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_barbie_2023",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/barbie",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_dune_2021",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/dune-",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_dune_part_two_2024",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/dune-part-2",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_get_out_2017",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/get-out",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_there_will_be_blood_2007",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/there-will-be-blood",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_nope_2022",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/nope",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_revenant_2015",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-revenant-2015",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_1917_2019",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/1917-",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_substance_2024",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-substance",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_anora_2024",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/anora",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_poor_things_2023",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/poor-things",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_perfect_days_2023",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/perfect-days",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_goodfellas_1990",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/goodfellas",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_parasite_2019",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/parasite",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_decision_to_leave_2022",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/decision-to-leave",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_brutalist_2024",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-brutalist",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_drive_my_car_2021",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/drive-my-car",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_flow_2024",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/flow",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_zone_of_interest_2023",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-zone-of-interest",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_gravity_2013",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/gravity",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_fallen_leaves_2023",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/fallen-leaves",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_flee_2021",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/flee",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_tenet_2020",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/tenet",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_top_gun_maverick_2022",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/top-gun-maverick",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_nomadland_2020",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/nomadland",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_sinners_2025",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/sinners",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_children_of_men_2006",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/children-of-men",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_slumdog_millionaire_2008",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/slumdog-millionaire",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_robocop_1987",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/robocop",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_raging_bull_1980",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/raging-bull",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_ex_machina_2014",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/ex-machina",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_eyes_wide_shut_1999",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/eyes-wide-shut",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_shining_1980",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-shining",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_gran_torino_2008",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/gran-torino",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_fargo_1996",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/fargo",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_big_lebowski_1998",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-big-lebowski",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_no_country_for_old_men_2007",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/no-country-for-old-men",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_her_2013",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/her",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_lost_in_translation_2003",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/lost-in-translation-",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_taxi_driver_1976",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/taxi-driver",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_district_9_2009",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/district-9",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_into_the_wild_2007",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/into-the-wild",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_midnight_in_paris_2011",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/midnight-in-paris",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_groundhog_day_1993",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/groundhog-day",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_pianist_2002",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-pianist",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_mad_max_fury_road_2015",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/mad-max-fury-road",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_nightcrawler_2014",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/nightcrawler",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_boyhood_2014",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/boyhood",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_hateful_eight_2015",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-hateful-eight",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_room_2015",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/room",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_before_sunrise_1995",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/before-sunrise",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_before_sunset_2004",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/before-sunset",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_vertigo_1958",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/vertigo",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_blue_jasmine_2013",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/blue-jasmine",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_favourite_2018",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-favourite",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_lighthouse_2019",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-lighthouse",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_once_upon_a_time_in_hollywood_2019",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/once-upon-a-time-in-hollywood",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_requiem_for_a_dream_2000",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/requiem-for-a-dream",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_game_1997",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-game",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_anomalisa_2015",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/anomalisa",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_big_sick_2017",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-big-sick",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_good_time_2017",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/good-time",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_capernaum_2018",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/capernaum",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_trainspotting_1996",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/trainspotting",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_rush_2013",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/rush",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_impossible_2012",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-impossible",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_square_2017",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-square",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_moonrise_kingdom_2012",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/moonrise-kingdom",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_a_clockwork_orange_1971",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/a-clockwork-orange",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_florida_project_2017",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-florida-project",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_halloween_1978",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/halloween",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_hugo_2011",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/hugo-cabret",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_manchester_by_the_sea_2016",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/manchester-by-the-sea",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_shoplifters_2018",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/shoplifters",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_guilty_2018",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/den-skyldige",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_it_follows_2014",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/it-follows",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_searching_for_sugar_man_2012",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/searching-for-sugar-man",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_troll_hunter_2010",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/trolljegeren",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_call_me_by_your_name_2017",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/call-me-by-your-name",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_inside_out_2015",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/inside-out",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_walle_2008",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/wall-e___-2008",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_amelie_2001",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/amelie-fran-montmartre",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_birdman_or_the_unexpected_virtue_of_ignorance_2014",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/birdman",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_nebraska_2013",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/nebraska",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_killing_of_a_sacred_deer_2017",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-killing-of-a-sacred-deer",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_amy_2015",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/amy",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_a_monster_calls_2016",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/a-monster-calls",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_one_flew_over_the_cuckoo_s_nest_1975",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/one-flew-over-the-cuckoos-nest",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_detachment_2011",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/detachment",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_mommy_2014",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/mommy",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_tangerine_2015",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/tangerine",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_loveless_2017",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/loveless",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_45_years_2015",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/45-years",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_sunset_boulevard_1950",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/sunset-boulevard",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_raiders_of_the_lost_ark_1981",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/raiders-of-the-lost-ark",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_tree_of_life_2011",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-tree-of-life",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_amour_2012",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/amour",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_crouching_tiger_hidden_dragon_2000",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/crouching-tiger-hidden-dragon",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_kinds_of_kindness_2024",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/kinds-of-kindness",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_28_days_later_2002",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/28-days-later",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_paris_texas_1984",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/paris-texas",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_a_prophet_2009",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/a-prophet",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_clockers_1995",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/clockers",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_leaving_las_vegas_1995",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/leaving-las-vegas",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_happy_as_lazzaro_2018",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/happy-as-lazzaro",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_eo_2022",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/eo",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_annette_2021",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/annette",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_a_hero_2021",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/a-hero",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_cold_war_2018",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/cold-war",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_son_of_saul_2015",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/son-of-saul",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_pina_2011",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/pina",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_cafe_society_2016",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/cafe-society",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_lobster_2015",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-lobster",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_anatomy_of_a_fall_2023",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/anatomie-dun-chute",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_eight_mountains_2022",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/le-otto-montagne",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_dogtooth_2009",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/dogtooth-",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_paterson_2016",
+      "market": "no",
+      "provider": "Viaplay Store",
+      "url": "https://viaplay.no/store/paterson-2016",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_being_john_malkovich_1999",
+      "market": "no",
+      "provider": "Viaplay Store",
+      "url": "https://viaplay.no/store/being-john-malkovich-1999",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_land_of_mine_2015",
+      "market": "no",
+      "provider": "Viaplay Store",
+      "url": "https://viaplay.no/store/under-sanden-2015",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_house_that_jack_built_2018",
+      "market": "no",
+      "provider": "Viaplay Store",
+      "url": "https://viaplay.no/store/the-house-that-jack-built-2018",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_crash_2004",
+      "market": "no",
+      "provider": "Viaplay Store",
+      "url": "https://viaplay.no/store/crash-2004",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_road_warrior_1981",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/mad-max-2-the-road-warrior",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_gone_with_the_wind_1939",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/gone-with-the-wind",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_princess_mononoke_1997",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/princess-mononoke",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_spider_man_across_the_spider_verse_2023",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/spider-man-across-the-spider-verse",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_furiosa_a_mad_max_saga_2024",
+      "market": "no",
+      "provider": "Viaplay Store",
+      "url": "https://viaplay.no/store/furiosa-a-mad-max-saga-2024",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_killers_of_the_flower_moon_2023",
+      "market": "no",
+      "provider": "Viaplay Store",
+      "url": "https://viaplay.no/store/killers-of-the-flower-moon-2023",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_boyz_n_the_hood_1991",
+      "market": "no",
+      "provider": "Viaplay Store",
+      "url": "https://viaplay.no/store/boyz-n-the-hood-1991",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_scarface_1932",
+      "market": "no",
+      "provider": "Viaplay Store",
+      "url": "https://viaplay.no/store/scarface-1932",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_boys_dont_cry_1999",
+      "market": "no",
+      "provider": "Viaplay Store",
+      "url": "https://viaplay.no/store/boys-dont-cry-1999",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_adam_s_apples_2005",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/adams-abler",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_leviathan_2014",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/leviatan",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_winter_s_bone_2010",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/winters-bone",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_hunt_2012",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/jagten",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_celebration_1998",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/festen",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_rams_2015",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/rams",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_a_somewhat_gentle_man_2010",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/en-ganske-snill-mann",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_bothersome_man_2006",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/den-brysomme-mannen",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_i_daniel_blake_2016",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/i-daniel-blake",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_motorcycle_diaries_2004",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-motorcycle-diaries",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_taxi_2015",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/taxi-teheran",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_psychobitch_2019",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/psychobitch",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_it_s_a_wonderful_life_1946",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/its-a-wonderful-life",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_dheepan_2015",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/dheepan",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_in_the_mood_for_love_2000",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/in-the-mood-for-love",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_avatar_the_way_of_water_2022",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/avatar-the-way-of-water",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_new_world_2005",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-new-world",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_one_battle_after_another_2025",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/one-battle-after-another",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_seed_of_the_sacred_fig_2024",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-seed-of-the-sacred-fig",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_city_of_god_2002",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/city-of-god",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_spirited_away_2001",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/spirited-away",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_sentimental_value_2025",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/affeksjonsverdi",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_secret_agent_2025",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/o-agente-secreto",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_sirat_2025",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/sirat",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_sound_of_falling_2025",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/in-die-sonne-schauen",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_all_we_imagine_as_light_2024",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/all-we-imagine-as-light",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_another_round_2020",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/druk",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_f1_2025",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/f1-the-movie",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_titane_2021",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/titane",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 weeks",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "not attempted; indexed search result found",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_boy_from_heaven_2022",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/boy-from-heaven",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_it_was_just_an_accident_2025",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/it-was-just-an-accident",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_manhattan_1979",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/manhattan",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_emilia_perez_2024",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/emilia-perez",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_clerks_1994",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/clerks",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_dog_day_afternoon_1975",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/dog-day-afternoon",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_the_blair_witch_project_1999",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/the-blair-witch-project",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_chungking_express_1994",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/chungking-express",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_close_2022",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/close",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "3 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_aftersun_2022",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/aftersun",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "note": "Provider displays 2023; catalogue ID 2022. Director and cast match.",
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_toni_erdmann_2016",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/toni-erdmann",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_woman_at_war_2018",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/woman-at-war",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "1.8 years",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    },
+    {
+      "filmId": "scenario_triangle_of_sadness_2022",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/triangle-of-sadness",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "filmId": "scenario_cinema_paradiso_1988",
+      "market": "no",
+      "provider": "SF Anytime",
+      "url": "https://www.sfanytime.com/no/movie/cinema-paradiso",
+      "status": "unverified",
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
+    }
+  ]
+}
