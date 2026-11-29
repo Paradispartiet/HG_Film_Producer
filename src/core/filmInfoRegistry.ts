@@ -251,6 +251,13 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_the_truman_show_1998","url":"https://tv.apple.com/no/movie/the-truman-show/umc.cmc.3thpf98o5diknnctdycef69fu?l=nb","market":"no","provider":"Apple TV","verifiedOn":"2026-11-29","partner":"apple"},
   {"filmId":"scenario_the_terminator_1984","url":"https://tv.apple.com/no/movie/the-terminator/umc.cmc.14nmbhqhdyj6b4dfol85fpoou","market":"no","provider":"Apple TV","verifiedOn":"2026-11-29","partner":"apple"},
   {"filmId":"scenario_the_piano_1993","url":"https://tv.apple.com/no/movie/the-piano/umc.cmc.7g5rk9u4tjrkaovu6tbgg2tx","market":"no","provider":"Apple TV","verifiedOn":"2026-11-29","partner":"apple"},
-  {"filmId":"scenario_brokeback_mountain_2005","url":"https://tv.apple.com/no/movie/brokeback-mountain/umc.cmc.rgagpqyoonuqiddm96d66tu2","market":"no","provider":"Apple TV","verifiedOn":"2026-11-29","partner":"apple"}
+  {"filmId":"scenario_brokeback_mountain_2005","url":"https://tv.apple.com/no/movie/brokeback-mountain/umc.cmc.rgagpqyoonuqiddm96d66tu2","market":"no","provider":"Apple TV","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_collateral_2004","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/collateral/umc.cmc.78jh6hepzapdc5t0zq0ozujpl","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_et_the_extra_terrestrial_1982","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/et-the-extra-terrestrial/umc.cmc.y7sdg83ku22c7qmfh4v16q2e","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_toy_story_1995","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/toy-story/umc.cmc.qrdx9s4xrk47f4taowt4tx82","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_another_round_2020","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/another-round/umc.cmc.3mcqgmi9vb3ifxj9r8knajtzr","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_the_hunt_2012","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-hunt/umc.cmc.46ha0yistrl29rowoi94t26qq","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_close_2022","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/close/umc.cmc.1ldgkydezahpjwnb60btcr6hl","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_aftersun_2022","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/aftersun/umc.cmc.5y4yb2dmuaubbfamqzja4pjry","verifiedOn":"2026-11-29","partner":"apple"}
 ];
 
