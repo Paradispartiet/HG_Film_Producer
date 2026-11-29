@@ -25,6 +25,10 @@ type FilmAvailability = {
   readonly status: "available" | "unavailable" | "unverified";
   readonly checkedOn: string;
   readonly evidenceUrl: string;
+  readonly evidenceSource: "licensed-feed" | "live-provider";
+  readonly evidenceMarket: Market;
+  readonly rentAvailable?: boolean;
+  readonly buyAvailable?: boolean;
   readonly rentPriceNok?: number;
   readonly buyPriceNok?: number;
   readonly norwegianSubtitles?: boolean;
@@ -277,11 +281,27 @@ export function initialMarket(language: FilmWorkLanguage): Market {
   return language === "nb" ? "no" : language === "fr" ? "fr" : language === "pt" ? "pt" : "uk";
 }
 
+// Daily partner feeds may be delayed. Never promote old or undated observations.
+export function isCurrentFilmAvailability(availability: FilmAvailability | undefined, market: Market, now = Date.now()): boolean {
+  if (!availability || availability.status !== "available" || availability.evidenceMarket !== market) return false;
+  if (availability.evidenceSource !== "licensed-feed" && availability.evidenceSource !== "live-provider") return false;
+  if (availability.rentAvailable !== true && availability.buyAvailable !== true) return false;
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(availability.checkedOn)) return false;
+  const checked = Date.parse(availability.checkedOn);
+  if (!Number.isFinite(checked) || checked > now || now - checked > 48 * 60 * 60 * 1000) return false;
+  try {
+    const source = new URL(availability.evidenceUrl);
+    return source.protocol === "https:" && !source.username && !source.password;
+  } catch {
+    return false;
+  }
+}
+
 export function getFilmInfoOffers(filmId: string, market: Market) {
   return registeredOffers
     .filter(offer => offer.filmId === filmId && offer.market === market && offer.url.startsWith("https://") && offer.availability?.status !== "unavailable")
     .map(offer => {
-      const confirmed = offer.availability?.status === "available";
+      const confirmed = isCurrentFilmAvailability(offer.availability, market);
       return {
         ...offer,
         confirmed,
@@ -317,8 +337,8 @@ export function FilmInfoPanel({ filmId, title, year, language }: {
           <a href={offer.url} target="_blank" rel={offer.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}>{offer.affiliate ? ui.ad.split(" · ")[0] + " · " : ""}{offer.provider}{offer.edition ? " · " + offer.edition : ""}</a>
           <small>{offer.confirmed && offer.availability ? ui.confirmed + " · " + offer.availability.checkedOn : ui.unverified}{offer.affiliate ? " · " + ui.ad : ""}</small>
           {offer.confirmed && offer.availability && <>
-            {offer.availability.rentPriceNok !== undefined && <small>{ui.rent}: {offer.availability.rentPriceNok} NOK</small>}
-            {offer.availability.buyPriceNok !== undefined && <small>{ui.buy}: {offer.availability.buyPriceNok} NOK</small>}
+            {offer.availability.rentAvailable === true && typeof offer.availability.rentPriceNok === "number" && Number.isFinite(offer.availability.rentPriceNok) && offer.availability.rentPriceNok >= 0 && market.id === "no" && <small>{ui.rent}: {offer.availability.rentPriceNok} NOK</small>}
+            {offer.availability.buyAvailable === true && typeof offer.availability.buyPriceNok === "number" && Number.isFinite(offer.availability.buyPriceNok) && offer.availability.buyPriceNok >= 0 && market.id === "no" && <small>{ui.buy}: {offer.availability.buyPriceNok} NOK</small>}
             {offer.availability.norwegianSubtitles !== undefined && <small>{ui.subtitles}: {offer.availability.norwegianSubtitles ? ui.yes : ui.no}</small>}
           </>}
         </div>)}
