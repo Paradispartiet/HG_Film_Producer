@@ -186,7 +186,18 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
   {"filmId":"scenario_amour_2012","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/amour","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_crouching_tiger_hidden_dragon_2000","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/crouching-tiger-hidden-dragon","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_kinds_of_kindness_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/kinds-of-kindness","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_28_days_later_2002","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/28-days-later","verifiedOn":"2026-11-29","partner":"sf-anytime"}
+  {"filmId":"scenario_28_days_later_2002","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/28-days-later","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_paris_texas_1984","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/paris-texas","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_a_prophet_2009","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/a-prophet","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_clockers_1995","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/clockers","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_leaving_las_vegas_1995","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/leaving-las-vegas","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_happy_as_lazzaro_2018","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/happy-as-lazzaro","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_eo_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/eo","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_annette_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/annette","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_a_hero_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/a-hero","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_cold_war_2018","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/cold-war","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_son_of_saul_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/son-of-saul","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_pina_2011","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/pina","verifiedOn":"2026-11-29","partner":"sf-anytime"}
 ];
 
 export function initialMarket(language: FilmWorkLanguage): Market {
