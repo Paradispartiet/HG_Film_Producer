@@ -21,7 +21,7 @@ export type WorkshopOption = {
 };
 export type WorkshopQuestion = {
   readonly id: string;
-  readonly area: "camera" | "sound" | "animation" | "research";
+  readonly area: "camera" | "sound" | "animation" | "research" | "editing";
   readonly prompt: WorkshopText;
   readonly options: readonly [WorkshopOption, WorkshopOption, WorkshopOption];
   readonly bestSupportedOptionId: string;
