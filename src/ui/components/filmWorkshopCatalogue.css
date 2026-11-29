@@ -1,0 +1,5 @@
+.film-workshop-total { color: #e0d0ad; }
+.film-workshop-results { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.film-workshop-catalogue .film-guide-card { min-height: 10rem; }
+.film-workshop-catalogue > .filmverket-secondary-action { justify-self: start; }
+.film-workshop-notice { color: #bec4cf; font-size: .85rem; }

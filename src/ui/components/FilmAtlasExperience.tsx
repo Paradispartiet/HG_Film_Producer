@@ -1,3 +1,4 @@
+import { FilmWorkshopCatalogue, WORKSHOP_TITLE } from "./FilmWorkshopCatalogue";
 import { FilmInfoPanel } from "./FilmInfoPanel";
 import { FilmInfoCatalogue, FILM_GUIDE_TITLE } from "./FilmInfoCatalogue";
 import { presentFilmCaseContent } from "../../core/productionCaseFilmStatementCopy";
@@ -26,7 +27,7 @@ import { FilmverketKnowledgeShell } from "./FilmverketKnowledgeShell";
 import { FilmStudyCandidatePage, candidateLinkLabel } from "./FilmStudyCandidatePage";
 import { getFilmStudyCandidateBySlug, getFilmStudyCandidates } from "../data/filmStudyCandidates";
 
-type AtlasTab = FilmAtlasTabId | "guide";
+type AtlasTab = FilmAtlasTabId | "guide" | "workshops";
 type AtlasRoute = Extract<FilmverketRoute, { readonly section: "atlas" }>;
 type CraftCollectionKey = "screenplayTargets" | "cinematographyTargets" | "editingTargets" | "soundTargets";
 
@@ -82,7 +83,7 @@ export function FilmAtlasExperience({
       document.title = `${copy.productTitle} · FilmWork`;
       return;
     }
-    document.title = activeTab === "guide" ? `${FILM_GUIDE_TITLE[language]} · FilmWork` : activeTab === "timeline"
+    document.title = activeTab === "workshops" ? `${WORKSHOP_TITLE[language]} · FilmWork` : activeTab === "guide" ? `${FILM_GUIDE_TITLE[language]} · FilmWork` : activeTab === "timeline"
       ? `${copy.documentTimeline} · ${copy.productTitle} · FilmWork`
       : `${selectedScenario.film.title} · ${copy.productTitle} · FilmWork`;
   }, [activeTab, candidateRoute, copy, language, missingFilm, selectedScenario]);
@@ -186,9 +187,12 @@ function FilmAtlas({
       <nav className="film-atlas-tabs" aria-label={copy.viewsAria}>
         <button className={activeTab === "analysis" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("analysis")} type="button">{copy.tabs.analysis}</button>
         <button className={activeTab === "guide" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("guide")} type="button">{FILM_GUIDE_TITLE[language]}</button>
+        <button aria-pressed={activeTab === "workshops"} className={activeTab === "workshops" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("workshops")} type="button">{WORKSHOP_TITLE[language]}</button>
         <button className={activeTab === "timeline" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("timeline")} type="button">{copy.tabs.timeline}</button>
       </nav>
-      {activeTab === "guide" ? (
+      {activeTab === "workshops" ? (
+        <FilmWorkshopCatalogue scenarios={scenarios} language={language} onOpenFilm={onSelectFilm} />
+      ) : activeTab === "guide" ? (
         <FilmInfoCatalogue scenarios={scenarios} language={language} onOpen={onOpenCandidate} />
       ) : activeTab === "timeline" ? (
         <FilmAtlasTimeline language={language} onSelectFilm={onSelectFilm} scenarios={scenarios} />
