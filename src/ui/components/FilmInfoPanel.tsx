@@ -28,6 +28,7 @@ type VerifiedFilmOffer = {
   readonly url: string;
   readonly verifiedOn: string;
   readonly partner: FilmAffiliatePartner;
+  readonly edition?: string;
 };
 // Provider pages checked via indexed Norwegian listings on 2026-11-29. No affiliate tags are active.
 const verifiedOffers: readonly VerifiedFilmOffer[] = [
@@ -70,7 +71,25 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
     "url": "https://www.sfanytime.com/no/movie/the-matrix",
     "verifiedOn": "2026-11-29",
     "partner": "sf-anytime"
-  }
+  },
+  {"filmId":"scenario_forrest_gump_1994","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/forrest-gump","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_truman_show_1998","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/truman-show","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_terminator_1984","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-terminator","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_aliens_1986","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/aliens-special-edition","verifiedOn":"2026-11-29","partner":"sf-anytime","edition":"Special Edition"},
+  {"filmId":"scenario_et_the_extra_terrestrial_1982","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/et-extra-terrestrial","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_toy_story_1995","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/toy-story","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_piano_1993","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-piano","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_moonlight_2016","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/moonlight","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_social_network_2010","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-social-network","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_dunkirk_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dunkirk","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_brokeback_mountain_2005","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/brokeback-mountain","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_oppenheimer_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/oppenheimer","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_collateral_2004","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/collateral","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_zodiac_2007","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/zodiac","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_avatar_2009","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/avatar","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_barbie_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/barbie","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_dune_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dune-","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_dune_part_two_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dune-part-2","verifiedOn":"2026-11-29","partner":"sf-anytime"}
 ];
 
 export function initialMarket(language: FilmWorkLanguage): Market {
@@ -105,7 +124,7 @@ export function FilmInfoPanel({ filmId, title, year, language }: {
       {offers.length > 0 && <div className="film-info-offers"><h4>{ui.offers}</h4>
         {offers.some(offer => offer.affiliate) && <p className="film-info-ad">{ui.ad}</p>}
         {offers.map(offer => <div key={offer.url}>
-          <a href={offer.url} target="_blank" rel={offer.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}>{offer.affiliate ? ui.ad.split(" · ")[0] + " · " : ""}{offer.provider}</a>
+          <a href={offer.url} target="_blank" rel={offer.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}>{offer.affiliate ? ui.ad.split(" · ")[0] + " · " : ""}{offer.provider}{offer.edition ? " · " + offer.edition : ""}</a>
           <small>{offer.verifiedOn}{offer.affiliate ? " · " + ui.ad : ""}</small>
         </div>)}
       </div>}
