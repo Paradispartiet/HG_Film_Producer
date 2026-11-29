@@ -60,13 +60,18 @@ export function ScenarioProductionSourceWorkshop({
   scenarioId,
   language,
   workshopOverride,
+  savedSelections,
+  onSelectOption,
 }: {
   readonly scenarioId: string;
   readonly language: FilmWorkLanguage;
   readonly workshopOverride?: SourceBackedCaseWorkshop;
+  readonly savedSelections?: Readonly<Record<string, string>>;
+  readonly onSelectOption?: (questionId: string, optionId: string) => void;
 }) {
   const workshop = workshopOverride ?? getSourceBackedCaseWorkshop(scenarioId);
-  const [selections, setSelections] = useState<Record<string, string>>({});
+  const [localSelections, setSelections] = useState<Record<string, string>>({});
+  const selections = savedSelections ?? localSelections;
   if (!workshop) return null;
   const ui = copy[language];
   const feedback = workshopOverride ? candidateFeedback[language] : ui;
@@ -97,7 +102,7 @@ export function ScenarioProductionSourceWorkshop({
                     type="button"
                     aria-pressed={selected === option.id}
                     key={option.id}
-                    onClick={() => setSelections((old) => ({ ...old, [question.id]: option.id }))}
+                    onClick={() => onSelectOption ? onSelectOption(question.id, option.id) : setSelections((old) => ({ ...old, [question.id]: option.id }))}
                   >
                     {option.label[language]}
                   </button>

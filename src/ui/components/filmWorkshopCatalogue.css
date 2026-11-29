@@ -3,3 +3,6 @@
 .film-workshop-catalogue .film-guide-card { min-height: 10rem; }
 .film-workshop-catalogue > .filmverket-secondary-action { justify-self: start; }
 .film-workshop-notice { color: #bec4cf; font-size: .85rem; }
+.film-workshop-progress { display: grid; gap: .6rem; padding: 1rem; background: #15191f; border: 1px solid #454b55; border-radius: .5rem; }
+.film-workshop-progress h3 { margin: 0; }
+.film-workshop-catalogue progress { width: 100%; accent-color: #f0cf82; }
