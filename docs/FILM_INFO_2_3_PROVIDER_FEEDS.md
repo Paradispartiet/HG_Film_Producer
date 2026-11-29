@@ -43,3 +43,7 @@ If not eligible, keep provider links non-commercial and unconfirmed; investigate
 ## FilmInfo 2.4 — activation checklist
 
 Account creation is not channel approval. Do not activate tracking until the owner confirms the approved FilmWork channel and approved Viaplay NO program. Confirm the permitted deep-link method, actual commission conditions, tracking domain and whether a separate availability feed is licensed. Record approval date, market and matching film destination; use a single approved agreement and a single matching tracking record. Paused or conflicting agreements and duplicate links fall back to ordinary provider links. Never commit credentials. No fabricated prices or tracking IDs. Revenue reporting remains manual until authorized report access is established.
+
+## FilmInfo 2.5 — offline batch preparation
+
+The registered catalog now lives in a shared core module, with the same 193 provider records. After compiling with `npm run build`, run `node scripts/prepare-film-availability.mjs <normalized-authorized-input.json>` to produce a sanitized candidate snapshot on stdout and aggregate counts on stderr. No automatic publication, network fetch or credentials. Unknown, duplicate and stale observations are omitted; omission does not prove unavailability. Inspect the candidate and licensing before publishing. The production snapshot remains empty pending authorized provider access. The CLI is not a provider-specific adapter or a scheduled sync.

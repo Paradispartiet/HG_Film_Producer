@@ -1,0 +1,13 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { prepareFilmAvailabilitySnapshot } from "./filmAvailabilityImport.js";
+import { readFilmAvailability, type FilmOfferIdentity } from "./filmAvailability.js";
+import { registeredOffers } from "./filmInfoRegistry.js";
+const now = Date.parse("2026-11-29T08:00:00Z");
+const offer: FilmOfferIdentity = { filmId:"fixture",market:"no",partner:"viaplay",url:"https://example.com/film" };
+const row = { ...offer, evidenceMarket:"no", evidenceSource:"licensed-feed", evidenceUrl:offer.url, checkedOn:"2026-11-29T07:00:00Z", status:"available", rentAvailable:true, rentPriceNok:49, currency:"NOK", secret:"not public" };
+test("registered catalog is usable without React", () => { assert.ok(registeredOffers.length >= 193); assert.equal(prepareFilmAvailabilitySnapshot([],now).accepted,0); });
+test("sanitized snapshot round-trips through the UI reader", () => { const report=prepareFilmAvailabilitySnapshot([row],now,[offer]); assert.equal(report.accepted,1); assert.equal(readFilmAvailability(report.snapshot,offer,now)?.rentPriceNok,49); assert.equal("secret" in report.snapshot[0]!,false); });
+test("unknown, stale and ambiguous observations never activate offers", () => { for(const input of [[{...row,filmId:"unknown"}],[{...row,checkedOn:"2026-11-01T07:00:00Z"}],[row,row]]) assert.equal(prepareFilmAvailabilitySnapshot(input,now,[offer]).accepted,0); });
+test("explicit unavailability survives, missing offers are not invented", () => { const r=prepareFilmAvailabilitySnapshot([{...row,status:"unavailable",rentAvailable:false,buyAvailable:false}],now,[offer,{...offer,filmId:"second"}]); assert.equal(r.accepted,1); assert.equal(r.omittedOffers,1); assert.equal(r.snapshot[0]?.status,"unavailable"); assert.equal(r.snapshot[0]?.rentPriceNok,undefined); });
+test("invalid input is rejected", () => assert.throws(()=>prepareFilmAvailabilitySnapshot({},now,[offer]),TypeError));
