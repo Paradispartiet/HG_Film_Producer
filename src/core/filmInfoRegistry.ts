@@ -239,6 +239,13 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_toni_erdmann_2016","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/toni-erdmann","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_woman_at_war_2018","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/woman-at-war","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_triangle_of_sadness_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/triangle-of-sadness","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_cinema_paradiso_1988","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/cinema-paradiso","verifiedOn":"2026-11-29","partner":"sf-anytime"}
+  {"filmId":"scenario_cinema_paradiso_1988","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/cinema-paradiso","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_pulp_fiction_1994","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/pulp-fiction/umc.cmc.1hfvw2p79f9qdeydow8nmrn7t","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_titanic_1997","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/titanic/umc.cmc.2xfg89gkgo2469x0985e0eqq7","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_oppenheimer_2023","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/oppenheimer/umc.cmc.5gylew9icuhfiifdv3oxwxen8","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_dunkirk_2017","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/dunkirk/umc.cmc.92rtp3fxthxcj84etmv1ymj5","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_the_social_network_2010","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-social-network/umc.cmc.36jj4rzu3eh9jk7uhicvr4vhb?l=nb","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_moonlight_2016","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/moonlight/umc.cmc.p9d5zx37x34vvepbrgtjtfm4","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_blade_runner_1982","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/blade-runner-the-final-cut/umc.cmc.2f7fxf8y3u7yidd1b24vm65hv","verifiedOn":"2026-11-29","partner":"apple","edition":"Final Cut"}
 ];
 
