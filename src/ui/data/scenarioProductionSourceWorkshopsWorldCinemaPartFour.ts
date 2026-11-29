@@ -11334,5 +11334,745 @@ export const worldCinemaSourceWorkshopsPartFour = [
         ]
       }
     ]
+  },
+  {
+    "scenarioId": "scenario_out_of_the_past_1947",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Noir shadows, retrospective narrative and understated performance",
+      "nb": "Noirskygger, retrospektiv fortelling og nøkternt spill",
+      "fr": "Ombres du film noir, récit rétrospectif et jeu retenu",
+      "pt": "Sombras noir, narrativa retrospetiva e atuação contida"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Out of the Past",
+        "publisher": "AFI Catalog",
+        "url": "https://catalog.afi.com/Film/25288-OUT-OF-THE-PAST"
+      },
+      {
+        "id": "s1",
+        "title": "Far from Home: Three Noirs by Jacques Tourneur",
+        "publisher": "The Criterion Collection",
+        "url": "https://www.criterion.com/current/posts/9137-far-from-home-three-noirs-by-jacques-tourneur"
+      },
+      {
+        "id": "s2",
+        "title": "Out of the Past (1947)",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/film/e41020a5-6a3f-5d9e-b95a-22e63a358ed1/out-of-the-past"
+      },
+      {
+        "id": "s3",
+        "title": "Complete National Film Registry Listing",
+        "publisher": "Library of Congress",
+        "url": "https://www.loc.gov/programs/national-film-preservation-board/film-registry/complete-national-film-registry-listing/"
+      }
+    ],
+    "questions": [
+      {
+        "id": "out-of-the-past-shadows",
+        "area": "camera",
+        "prompt": {
+          "en": "Controlled shadows in monochrome photography. Which approach would you test in a new production exercise?",
+          "nb": "Kontrollerte skygger i svart-hvitt-foto. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Ombres contrôlées en photographie monochrome. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Sombras controladas na fotografia monocromática. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test shadow placement against the actor's changing position",
+              "nb": "Test skyggeplassering mot skuespillerens skiftende posisjon",
+              "fr": "Tester la position des ombres selon les déplacements de l'acteur",
+              "pt": "Testar posição das sombras conforme deslocações do ator"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Reduce every interior to an equally dark silhouette",
+              "nb": "Reduser alle interiører til like mørke silhuetter",
+              "fr": "Réduire tous les intérieurs à des silhouettes également sombres",
+              "pt": "Reduzir todos os interiores a silhuetas igualmente escuras"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Use flat lighting without examining the dramatic space",
+              "nb": "Bruk flatt lys uten å undersøke det dramatiske rommet",
+              "fr": "Utiliser un éclairage plat sans examiner l'espace dramatique",
+              "pt": "Usar luz plana sem examinar espaço dramático"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Controlled shadows in monochrome photography. In an original scene, compare the effect of this choice against the alternatives: Test shadow placement against the actor's changing position.",
+          "nb": "Kontrollerte skygger i svart-hvitt-foto. I en original scene, sammenlign effekten av dette valget med alternativene: Test skyggeplassering mot skuespillerens skiftende posisjon.",
+          "fr": "Ombres contrôlées en photographie monochrome. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Tester la position des ombres selon les déplacements de l'acteur.",
+          "pt": "Sombras controladas na fotografia monocromática. Numa cena original, comparar o efeito desta escolha com as alternativas: Testar posição das sombras conforme deslocações do ator."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "out-of-the-past-memory",
+        "area": "editing",
+        "prompt": {
+          "en": "Nonchronological private-eye narrative. Which approach would you test in a new production exercise?",
+          "nb": "Ikke-kronologisk detektivfortelling. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Récit policier non chronologique. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Narrativa policial não cronológica. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Reveal all past events before the first present-day scene",
+              "nb": "Avslør alle tidligere hendelser før første nåtidsscene",
+              "fr": "Révéler tout le passé avant la première scène au présent",
+              "pt": "Revelar todo o passado antes da primeira cena no presente"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Repeat the same information in every flashback",
+              "nb": "Gjenta samme informasjon i hvert tilbakeblikk",
+              "fr": "Répéter la même information dans chaque flashback",
+              "pt": "Repetir a mesma informação em cada flashback"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Place a flashback where it changes the meaning of an earlier clue",
+              "nb": "Plasser et tilbakeblikk der det endrer betydningen av et tidligere spor",
+              "fr": "Placer un retour en arrière qui modifie le sens d'un indice antérieur",
+              "pt": "Colocar um flashback que altere o sentido de um indício anterior"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Nonchronological private-eye narrative. In an original scene, compare the effect of this choice against the alternatives: Place a flashback where it changes the meaning of an earlier clue.",
+          "nb": "Ikke-kronologisk detektivfortelling. I en original scene, sammenlign effekten av dette valget med alternativene: Plasser et tilbakeblikk der det endrer betydningen av et tidligere spor.",
+          "fr": "Récit policier non chronologique. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Placer un retour en arrière qui modifie le sens d'un indice antérieur.",
+          "pt": "Narrativa policial não cronológica. Numa cena original, comparar o efeito desta escolha com as alternativas: Colocar um flashback que altere o sentido de um indício anterior."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "out-of-the-past-delivery",
+        "area": "sound",
+        "prompt": {
+          "en": "Layered dialogue and delayed delivery. Which approach would you test in a new production exercise?",
+          "nb": "Lagdelt dialog og forsinket replikkføring. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Dialogue à plusieurs niveaux et diction retardée. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Diálogo em camadas e dicção retardada. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Add narration that explains every implied motive",
+              "nb": "Legg til fortellerstemme som forklarer alle underforståtte motiver",
+              "fr": "Ajouter une narration expliquant chaque motif implicite",
+              "pt": "Adicionar narração que explique cada motivo implícito"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Record alternate pauses to test subtext without additional exposition",
+              "nb": "Ta opp alternative pauser for å teste undertekst uten ekstra forklaring",
+              "fr": "Enregistrer plusieurs pauses pour tester le sous-texte sans exposition supplémentaire",
+              "pt": "Gravar pausas alternativas para testar subtexto sem exposição adicional"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Eliminate all silence between lines",
+              "nb": "Fjern all stillhet mellom replikkene",
+              "fr": "Éliminer tout silence entre les répliques",
+              "pt": "Eliminar todo silêncio entre falas"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Layered dialogue and delayed delivery. In an original scene, compare the effect of this choice against the alternatives: Record alternate pauses to test subtext without additional exposition.",
+          "nb": "Lagdelt dialog og forsinket replikkføring. I en original scene, sammenlign effekten av dette valget med alternativene: Ta opp alternative pauser for å teste undertekst uten ekstra forklaring.",
+          "fr": "Dialogue à plusieurs niveaux et diction retardée. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Enregistrer plusieurs pauses pour tester le sous-texte sans exposition supplémentaire.",
+          "pt": "Diálogo em camadas e dicção retardada. Numa cena original, comparar o efeito desta escolha com as alternativas: Gravar pausas alternativas para testar subtexto sem exposição adicional."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_band_of_outsiders_1964",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Playful genre adaptation, performance rhythm and sound",
+      "nb": "Leken sjangeradaptasjon, spillerytme og lyd",
+      "fr": "Adaptation ludique du genre, rythme du jeu et son",
+      "pt": "Adaptação lúdica de género, ritmo da atuação e som"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Band of Outsiders",
+        "publisher": "The Criterion Collection",
+        "url": "https://www.criterion.com/films/291-band-of-outsiders"
+      },
+      {
+        "id": "s1",
+        "title": "Bande à part",
+        "publisher": "La Cinémathèque française",
+        "url": "https://www.cinematheque.fr/film/48838.html"
+      },
+      {
+        "id": "s2",
+        "title": "Bande à part (1964)",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/film/3db2a35f-aa01-5b9e-a6d8-2ab5a148a5bc/bande-a-part"
+      },
+      {
+        "id": "s3",
+        "title": "Jean-Luc Godard. Bande à part (Band of Outsiders). 1964",
+        "publisher": "Museum of Modern Art",
+        "url": "https://www.moma.org/collection/works/302538"
+      }
+    ],
+    "questions": [
+      {
+        "id": "band-of-outsiders-detour",
+        "area": "editing",
+        "prompt": {
+          "en": "Playful departures from classical plot economy. Which approach would you test in a new production exercise?",
+          "nb": "Lekne avstikkere fra klassisk fortellerøkonomi. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Digressions ludiques hors de l'économie narrative classique. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Desvios lúdicos da economia narrativa clássica. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Remove every digression regardless of character development",
+              "nb": "Fjern alle avstikkere uansett karakterutvikling",
+              "fr": "Supprimer chaque digression malgré l'évolution des personnages",
+              "pt": "Eliminar cada desvio apesar da evolução das personagens"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Insert arbitrary unrelated scenes to increase running time",
+              "nb": "Sett inn vilkårlige urelaterte scener for å øke spilletiden",
+              "fr": "Insérer des scènes arbitraires pour allonger la durée",
+              "pt": "Inserir cenas arbitrárias para aumentar duração"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test whether a digression reveals character relationships through behavior",
+              "nb": "Test om en avstikker avdekker karakterrelasjoner gjennom atferd",
+              "fr": "Tester si une digression révèle les relations par le comportement",
+              "pt": "Testar se um desvio revela relações através do comportamento"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Playful departures from classical plot economy. In an original scene, compare the effect of this choice against the alternatives: Test whether a digression reveals character relationships through behavior.",
+          "nb": "Lekne avstikkere fra klassisk fortellerøkonomi. I en original scene, sammenlign effekten av dette valget med alternativene: Test om en avstikker avdekker karakterrelasjoner gjennom atferd.",
+          "fr": "Digressions ludiques hors de l'économie narrative classique. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Tester si une digression révèle les relations par le comportement.",
+          "pt": "Desvios lúdicos da economia narrativa clássica. Numa cena original, comparar o efeito desta escolha com as alternativas: Testar se um desvio revela relações através do comportamento."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "band-of-outsiders-adapt",
+        "area": "research",
+        "prompt": {
+          "en": "Literary source reworked into a New Wave film. Which approach would you test in a new production exercise?",
+          "nb": "Litterær kilde omarbeidet til nybølgefilm. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Source littéraire retravaillée en film de la Nouvelle Vague. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Fonte literária reformulada em filme da Nouvelle Vague. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Remove genre context before writing the adaptation",
+              "nb": "Fjern sjangerkontekst før adaptasjonen skrives",
+              "fr": "Supprimer le contexte de genre avant l'adaptation",
+              "pt": "Eliminar contexto de género antes da adaptação"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Identify conventions to preserve and conventions to playfully transform",
+              "nb": "Identifiser konvensjoner som skal bevares og konvensjoner som lekent kan forvandles",
+              "fr": "Identifier les conventions à préserver et celles à transformer librement",
+              "pt": "Identificar convenções a preservar e convenções a transformar ludicamente"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Copy all source scenes without considering film rhythm",
+              "nb": "Kopier alle kildescener uten å vurdere filmrytmen",
+              "fr": "Copier toutes les scènes sources sans considérer le rythme",
+              "pt": "Copiar todas as cenas fonte sem considerar ritmo"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Literary source reworked into a New Wave film. In an original scene, compare the effect of this choice against the alternatives: Identify conventions to preserve and conventions to playfully transform.",
+          "nb": "Litterær kilde omarbeidet til nybølgefilm. I en original scene, sammenlign effekten av dette valget med alternativene: Identifiser konvensjoner som skal bevares og konvensjoner som lekent kan forvandles.",
+          "fr": "Source littéraire retravaillée en film de la Nouvelle Vague. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Identifier les conventions à préserver et celles à transformer librement.",
+          "pt": "Fonte literária reformulada em filme da Nouvelle Vague. Numa cena original, comparar o efeito desta escolha com as alternativas: Identificar convenções a preservar e convenções a transformar ludicamente."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "band-of-outsiders-narration",
+        "area": "sound",
+        "prompt": {
+          "en": "Narration and musical collaboration. Which approach would you test in a new production exercise?",
+          "nb": "Fortellerstemme og musikalsk samarbeid. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Narration et collaboration musicale. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Narração e colaboração musical. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare original narration and musical pauses that complement visible action",
+              "nb": "Sammenlign original fortellerstemme og musikkpauser som utfyller synlig handling",
+              "fr": "Comparer narration originale et pauses musicales complétant l'action visible",
+              "pt": "Comparar narração original e pausas musicais que complementem ação visível"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Describe every visible movement in the narration",
+              "nb": "Beskriv alle synlige bevegelser i fortellerstemmen",
+              "fr": "Décrire chaque mouvement visible dans la narration",
+              "pt": "Descrever cada movimento visível na narração"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Fill every silent interval with continuous music",
+              "nb": "Fyll alle stille intervaller med kontinuerlig musikk",
+              "fr": "Remplir chaque intervalle silencieux de musique continue",
+              "pt": "Preencher cada intervalo silencioso com música contínua"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Narration and musical collaboration. In an original scene, compare the effect of this choice against the alternatives: Compare original narration and musical pauses that complement visible action.",
+          "nb": "Fortellerstemme og musikalsk samarbeid. I en original scene, sammenlign effekten av dette valget med alternativene: Sammenlign original fortellerstemme og musikkpauser som utfyller synlig handling.",
+          "fr": "Narration et collaboration musicale. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Comparer narration originale et pauses musicales complétant l'action visible.",
+          "pt": "Narração e colaboração musical. Numa cena original, comparar o efeito desta escolha com as alternativas: Comparar narração original e pausas musicais que complementem ação visível."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_lawrence_of_arabia_1962",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Large-format landscapes, graphic transitions and logistics",
+      "nb": "Storformatlandskap, grafiske overganger og logistikk",
+      "fr": "Paysages grand format, transitions graphiques et logistique",
+      "pt": "Paisagens em grande formato, transições gráficas e logística"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Lawrence of Arabia",
+        "publisher": "AFI Catalog",
+        "url": "https://catalog.afi.com/Film/23993-LAWRENCE-OF-ARABIA"
+      },
+      {
+        "id": "s1",
+        "title": "Lawrence of Arabia: credits and production materials",
+        "publisher": "British Film Institute",
+        "url": "https://old.bfi.org.uk/lean/material.php?theme=1&title=lawrence&type=Credits"
+      },
+      {
+        "id": "s2",
+        "title": "10 great films shot in 70mm",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/lists/10-great-films-shot-70mm"
+      },
+      {
+        "id": "s3",
+        "title": "The 35th Academy Awards",
+        "publisher": "Academy of Motion Picture Arts and Sciences",
+        "url": "https://www.oscars.org/oscars/ceremonies/1963"
+      }
+    ],
+    "questions": [
+      {
+        "id": "lawrence-of-arabia-scale",
+        "area": "camera",
+        "prompt": {
+          "en": "Large-format desert landscape photography. Which approach would you test in a new production exercise?",
+          "nb": "Storformatfotografi av ørkenlandskap. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Photographie grand format du désert. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Fotografia de deserto em grande formato. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Ignore atmospheric conditions during landscape tests",
+              "nb": "Ignorer atmosfæriske forhold under landskapstester",
+              "fr": "Ignorer les conditions atmosphériques lors des essais",
+              "pt": "Ignorar condições atmosféricas nos testes"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test distant silhouettes against the horizon at different times of day",
+              "nb": "Test fjerne silhuetter mot horisonten på ulike tider av dagen",
+              "fr": "Tester les silhouettes lointaines sur l'horizon à diverses heures",
+              "pt": "Testar silhuetas distantes contra horizonte em diferentes horas"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Frame every location as a tight portrait",
+              "nb": "Komponer alle steder som tette portretter",
+              "fr": "Cadrer chaque lieu en portrait serré",
+              "pt": "Enquadrar cada local como retrato apertado"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Large-format desert landscape photography. In an original scene, compare the effect of this choice against the alternatives: Test distant silhouettes against the horizon at different times of day.",
+          "nb": "Storformatfotografi av ørkenlandskap. I en original scene, sammenlign effekten av dette valget med alternativene: Test fjerne silhuetter mot horisonten på ulike tider av dagen.",
+          "fr": "Photographie grand format du désert. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Tester les silhouettes lointaines sur l'horizon à diverses heures.",
+          "pt": "Fotografia de deserto em grande formato. Numa cena original, comparar o efeito desta escolha com as alternativas: Testar silhuetas distantes contra horizonte em diferentes horas."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "lawrence-of-arabia-match",
+        "area": "editing",
+        "prompt": {
+          "en": "Graphic match cut between contrasting images. Which approach would you test in a new production exercise?",
+          "nb": "Grafisk matchklipp mellom kontrasterende bilder. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Raccord graphique entre images contrastées. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Corte gráfico entre imagens contrastantes. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Design two original shots linked by shape and contrasting scale",
+              "nb": "Utform to originale opptak knyttet sammen av form og kontrasterende skala",
+              "fr": "Concevoir deux plans originaux liés par la forme et une échelle contrastée",
+              "pt": "Conceber dois planos originais ligados por forma e escala contrastante"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Match unrelated images solely by duration",
+              "nb": "Koble urelaterte bilder bare etter varighet",
+              "fr": "Raccorder des images sans rapport uniquement par durée",
+              "pt": "Ligar imagens desconexas apenas pela duração"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Add an explanatory title between each visual transition",
+              "nb": "Legg inn forklarende tekst mellom alle visuelle overganger",
+              "fr": "Ajouter un carton explicatif entre chaque transition visuelle",
+              "pt": "Adicionar letreiro explicativo entre transições visuais"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Graphic match cut between contrasting images. In an original scene, compare the effect of this choice against the alternatives: Design two original shots linked by shape and contrasting scale.",
+          "nb": "Grafisk matchklipp mellom kontrasterende bilder. I en original scene, sammenlign effekten av dette valget med alternativene: Utform to originale opptak knyttet sammen av form og kontrasterende skala.",
+          "fr": "Raccord graphique entre images contrastées. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Concevoir deux plans originaux liés par la forme et une échelle contrastée.",
+          "pt": "Corte gráfico entre imagens contrastantes. Numa cena original, comparar o efeito desta escolha com as alternativas: Conceber dois planos originais ligados por forma e escala contrastante."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "lawrence-of-arabia-logistics",
+        "area": "research",
+        "prompt": {
+          "en": "International location and studio organization. Which approach would you test in a new production exercise?",
+          "nb": "Internasjonal steds- og studioorganisering. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Organisation internationale des lieux et studios. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Organização internacional de locais e estúdios. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Assume remote sites provide the same facilities as studios",
+              "nb": "Anta at avsides steder har samme fasiliteter som studioer",
+              "fr": "Supposer que les sites isolés offrent les mêmes moyens que les studios",
+              "pt": "Supor que locais remotos oferecem os mesmos meios que estúdios"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Schedule complex outdoor scenes without weather reserves",
+              "nb": "Planlegg krevende utescener uten værreserve",
+              "fr": "Planifier des scènes extérieures complexes sans marge météo",
+              "pt": "Planear cenas exteriores complexas sem margem climática"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Coordinate transport, water, weather windows and crew welfare before scheduling",
+              "nb": "Samordne transport, vann, værvinduer og teamvelferd før opptaksplanlegging",
+              "fr": "Coordonner transport, eau, météo et bien-être des équipes avant le planning",
+              "pt": "Coordenar transporte, água, clima e bem-estar da equipa antes do calendário"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "International location and studio organization. In an original scene, compare the effect of this choice against the alternatives: Coordinate transport, water, weather windows and crew welfare before scheduling.",
+          "nb": "Internasjonal steds- og studioorganisering. I en original scene, sammenlign effekten av dette valget med alternativene: Samordne transport, vann, værvinduer og teamvelferd før opptaksplanlegging.",
+          "fr": "Organisation internationale des lieux et studios. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Coordonner transport, eau, météo et bien-être des équipes avant le planning.",
+          "pt": "Organização internacional de locais e estúdios. Numa cena original, comparar o efeito desta escolha com as alternativas: Coordenar transporte, água, clima e bem-estar da equipa antes do calendário."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_breakfast_at_tiffany_s_1961",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Literary adaptation, urban locations and musical identity",
+      "nb": "Litterær adaptasjon, bylokasjoner og musikalsk identitet",
+      "fr": "Adaptation littéraire, décors urbains et identité musicale",
+      "pt": "Adaptação literária, locais urbanos e identidade musical"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Breakfast at Tiffany's",
+        "publisher": "AFI Catalog",
+        "url": "https://catalog.afi.com/Film/22674-BREAKFAST-ATTIFFANYS"
+      },
+      {
+        "id": "s1",
+        "title": "Breakfast at Tiffany's (1961)",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/film/aecc4cb7-a9e7-5db6-9028-ac98ae07f1fd/breakfast-at-tiffanys"
+      },
+      {
+        "id": "s2",
+        "title": "Brief Descriptions and Expanded Essays of National Film Registry Titles",
+        "publisher": "Library of Congress",
+        "url": "https://www.loc.gov/programs/national-film-preservation-board/film-registry/descriptions-and-essays/"
+      },
+      {
+        "id": "s3",
+        "title": "The 34th Academy Awards",
+        "publisher": "Academy of Motion Picture Arts and Sciences",
+        "url": "https://www.oscars.org/oscars/ceremonies/1962"
+      }
+    ],
+    "questions": [
+      {
+        "id": "breakfast-at-tiffany-s-adapt",
+        "area": "research",
+        "prompt": {
+          "en": "Changes from novella to screen narrative. Which approach would you test in a new production exercise?",
+          "nb": "Endringer fra novelle til filmfortelling. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Changements de la nouvelle au récit filmique. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Mudanças da novela para narrativa cinematográfica. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Document how a changed ending affects earlier character choices",
+              "nb": "Dokumenter hvordan en endret slutt påvirker tidligere karaktervalg",
+              "fr": "Documenter comment une fin modifiée affecte les choix antérieurs",
+              "pt": "Documentar como um final alterado afeta escolhas anteriores"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Change the ending without reviewing the preceding scenes",
+              "nb": "Endre slutten uten å gjennomgå foregående scener",
+              "fr": "Modifier la fin sans revoir les scènes précédentes",
+              "pt": "Alterar o final sem rever cenas anteriores"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Treat adaptation changes as facts about the source text",
+              "nb": "Behandle adaptasjonsendringer som fakta om kildeteksten",
+              "fr": "Traiter les changements comme des faits du texte source",
+              "pt": "Tratar alterações como factos do texto fonte"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Changes from novella to screen narrative. In an original scene, compare the effect of this choice against the alternatives: Document how a changed ending affects earlier character choices.",
+          "nb": "Endringer fra novelle til filmfortelling. I en original scene, sammenlign effekten av dette valget med alternativene: Dokumenter hvordan en endret slutt påvirker tidligere karaktervalg.",
+          "fr": "Changements de la nouvelle au récit filmique. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Documenter comment une fin modifiée affecte les choix antérieurs.",
+          "pt": "Mudanças da novela para narrativa cinematográfica. Numa cena original, comparar o efeito desta escolha com as alternativas: Documentar como um final alterado afeta escolhas anteriores."
+        },
+        "sourceIds": [
+          "s2"
+        ]
+      },
+      {
+        "id": "breakfast-at-tiffany-s-city",
+        "area": "camera",
+        "prompt": {
+          "en": "New York locations and studio interiors. Which approach would you test in a new production exercise?",
+          "nb": "New York-lokasjoner og studiointeriører. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Lieux new-yorkais et intérieurs de studio. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Locais de Nova Iorque e interiores de estúdio. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Design studio interiors without checking location references",
+              "nb": "Utform studiointeriører uten å sjekke stedsreferanser",
+              "fr": "Concevoir les intérieurs sans vérifier les références des lieux",
+              "pt": "Conceber interiores sem verificar referências dos locais"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Ignore the direction of daylight across connected shots",
+              "nb": "Ignorer dagslysretningen mellom sammenhengende opptak",
+              "fr": "Ignorer la direction du jour entre plans raccordés",
+              "pt": "Ignorar direção da luz entre planos consecutivos"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Match window light, street orientation and set details across units",
+              "nb": "Samordne vinduslys, gateorientering og scenografidetaljer mellom enheter",
+              "fr": "Raccorder lumière des fenêtres, orientation des rues et détails des décors",
+              "pt": "Combinar luz de janelas, orientação das ruas e detalhes dos cenários"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "New York locations and studio interiors. In an original scene, compare the effect of this choice against the alternatives: Match window light, street orientation and set details across units.",
+          "nb": "New York-lokasjoner og studiointeriører. I en original scene, sammenlign effekten av dette valget med alternativene: Samordne vinduslys, gateorientering og scenografidetaljer mellom enheter.",
+          "fr": "Lieux new-yorkais et intérieurs de studio. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Raccorder lumière des fenêtres, orientation des rues et détails des décors.",
+          "pt": "Locais de Nova Iorque e interiores de estúdio. Numa cena original, comparar o efeito desta escolha com as alternativas: Combinar luz de janelas, orientação das ruas e detalhes dos cenários."
+        },
+        "sourceIds": [
+          "s0"
+        ]
+      },
+      {
+        "id": "breakfast-at-tiffany-s-theme",
+        "area": "sound",
+        "prompt": {
+          "en": "Original song and score as musical identity. Which approach would you test in a new production exercise?",
+          "nb": "Original sang og filmmusikk som musikalsk identitet. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Chanson originale et musique comme identité sonore. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Canção original e banda sonora como identidade musical. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Give every scene an unrelated musical theme",
+              "nb": "Gi alle scener et urelatert musikktema",
+              "fr": "Donner à chaque scène un thème musical sans rapport",
+              "pt": "Dar a cada cena tema musical desconexo"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compose a short original motif and test contrasting instrumental versions",
+              "nb": "Komponer et kort originalmotiv og test kontrasterende instrumentalversjoner",
+              "fr": "Composer un motif original bref et tester des versions instrumentales contrastées",
+              "pt": "Compor motivo original breve e testar versões instrumentais contrastantes"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Reuse the existing film song without clearing rights",
+              "nb": "Gjenbruk filmens eksisterende sang uten å klarere rettigheter",
+              "fr": "Réutiliser la chanson du film sans autorisation",
+              "pt": "Reutilizar canção do filme sem autorização"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Original song and score as musical identity. In an original scene, compare the effect of this choice against the alternatives: Compose a short original motif and test contrasting instrumental versions.",
+          "nb": "Original sang og filmmusikk som musikalsk identitet. I en original scene, sammenlign effekten av dette valget med alternativene: Komponer et kort originalmotiv og test kontrasterende instrumentalversjoner.",
+          "fr": "Chanson originale et musique comme identité sonore. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Composer un motif original bref et tester des versions instrumentales contrastées.",
+          "pt": "Canção original e banda sonora como identidade musical. Numa cena original, comparar o efeito desta escolha com as alternativas: Compor motivo original breve e testar versões instrumentais contrastantes."
+        },
+        "sourceIds": [
+          "s3"
+        ]
+      }
+    ]
   }
 ] as const satisfies readonly SourceBackedCaseWorkshop[];
