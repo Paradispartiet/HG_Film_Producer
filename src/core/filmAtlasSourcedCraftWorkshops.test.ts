@@ -613,15 +613,17 @@ const ids = [
   "scenario_band_of_outsiders_1964",
   "scenario_lawrence_of_arabia_1962",
   "scenario_breakfast_at_tiffany_s_1961",
+  "scenario_frankenstein_1931",
+  "scenario_the_broken_circle_breakdown_2012",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly six hundred and four existing cases have one thousand eight hundred and twelve original, source-backed decisions", () => {
+test("Exactly six hundred and six existing cases have one thousand eight hundred and eighteen original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 604);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1812);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 606);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1818);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -1116,6 +1118,16 @@ test("Exactly six hundred and four existing cases have one thousand eight hundre
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_frankenstein_1931","scenario_the_broken_circle_breakdown_2012"].includes(workshop.scenarioId)) {
+      const configs: Record<string, [string, string]> = {"scenario_frankenstein_1931":["src/ui/data/scenarioProductionVerificationSilentStudioSystemsBatch.ts","src/core/earlyCinemaExpansion.ts"],"scenario_the_broken_circle_breakdown_2012":["src/ui/data/scenarioProductionVerificationNextFour2012Batch.ts","src/core/italyFranceGermanyBeneluxExpansion.ts"]};
+      const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
+      assert.ok(readFileSync(expansionPath, "utf8").includes('id: "' + workshop.scenarioId + '"'));
+      const verification = readFileSync(verificationPath, "utf8");
+      const start = verification.indexOf('scenarioId: "' + workshop.scenarioId + '"');
+      assert.ok(start >= 0);
+      const next = verification.indexOf('scenarioId: "', start + 15);
+      const record = verification.slice(start, next < 0 ? undefined : next);
+      for (const source of workshop.sources) assert.ok(record.includes(source.url));
     } else if (["scenario_out_of_the_past_1947","scenario_band_of_outsiders_1964","scenario_lawrence_of_arabia_1962","scenario_breakfast_at_tiffany_s_1961"].includes(workshop.scenarioId)) {
       const configs: Record<string, [string, string]> = {"scenario_out_of_the_past_1947":["src/ui/data/scenarioProductionVerificationCrimeNoirTransformationsBatch.ts","src/core/earlyCinemaExpansion.ts"],"scenario_band_of_outsiders_1964":["src/ui/data/scenarioProductionVerificationCrimeNoirTransformationsBatch.ts","src/core/earlyCinemaExpansion.ts"],"scenario_lawrence_of_arabia_1962":["src/ui/data/scenarioProductionVerification1960sScaleIndependentBatch.ts","src/core/earlyCinemaExpansion.ts"],"scenario_breakfast_at_tiffany_s_1961":["src/ui/data/scenarioProductionVerificationEarly1960sProductionSystemsBatch.ts","src/core/earlyCinemaExpansion.ts"]};
       const [verificationPath, expansionPath] = configs[workshop.scenarioId]!;
@@ -2563,4 +2575,17 @@ test("Thirty-fifth world cinema round preserves film-specific decisions", () => 
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_band_of_outsiders_1964")?.questions.map(q => q.id), ["band-of-outsiders-detour","band-of-outsiders-adapt","band-of-outsiders-narration"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_lawrence_of_arabia_1962")?.questions.map(q => q.id), ["lawrence-of-arabia-scale","lawrence-of-arabia-match","lawrence-of-arabia-logistics"]);
   assert.deepEqual(getSourceBackedCaseWorkshop("scenario_breakfast_at_tiffany_s_1961")?.questions.map(q => q.id), ["breakfast-at-tiffany-s-adapt","breakfast-at-tiffany-s-city","breakfast-at-tiffany-s-theme"]);
+});
+
+
+test("Thirty-sixth world cinema round preserves film-specific decisions", () => {
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_frankenstein_1931")?.questions.map(q => q.id), ["frankenstein-design","frankenstein-makeup","frankenstein-sound"]);
+  assert.deepEqual(getSourceBackedCaseWorkshop("scenario_the_broken_circle_breakdown_2012")?.questions.map(q => q.id), ["the-broken-circle-breakdown-adapt","the-broken-circle-breakdown-memory","the-broken-circle-breakdown-music"]);
+});
+
+test("Jeanne Dielman catalog alias resolves the same workshop without double counting", () => {
+  const canonical = getSourceBackedCaseWorkshop("scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975");
+  assert.ok(canonical);
+  assert.equal(getSourceBackedCaseWorkshop("scenario_jeanne_dielman_1975"), canonical);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.filter(w => w.scenarioId === canonical.scenarioId).length, 1);
 });

@@ -12074,5 +12074,381 @@ export const worldCinemaSourceWorkshopsPartFour = [
         ]
       }
     ]
+  },
+  {
+    "scenarioId": "scenario_frankenstein_1931",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Expressionist studio design, makeup and sound",
+      "nb": "Ekspresjonistisk studioscenografi, sminke og lyd",
+      "fr": "Décors expressionnistes de studio, maquillage et son",
+      "pt": "Cenografia expressionista de estúdio, maquilhagem e som"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Frankenstein (1931)",
+        "publisher": "AFI Catalog",
+        "url": "https://catalog.afi.com/Catalog/moviedetails/3925"
+      },
+      {
+        "id": "s1",
+        "title": "10 great horror films of the 1930s",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/lists/10-great-horror-films-1930s"
+      },
+      {
+        "id": "s2",
+        "title": "Where to begin with the Universal horror cycle",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/features/where-begin-universal-horror-cycle"
+      },
+      {
+        "id": "s3",
+        "title": "Frankenstein (1931)",
+        "publisher": "AFI Silver Theatre and Cultural Center",
+        "url": "https://silver.afi.com/movies/detail/0100000350/"
+      },
+      {
+        "id": "s4",
+        "title": "Complete National Film Registry Listing",
+        "publisher": "Library of Congress",
+        "url": "https://www.loc.gov/programs/national-film-preservation-board/film-registry/complete-national-film-registry-listing/"
+      }
+    ],
+    "questions": [
+      {
+        "id": "frankenstein-design",
+        "area": "camera",
+        "prompt": {
+          "en": "Moving camera and expressionist design. Which approach would you test in a new production exercise?",
+          "nb": "Bevegelig kamera og ekspresjonistisk scenografi. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Caméra mobile et décors expressionnistes. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Câmara móvel e cenografia expressionista. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Rehearse camera movement through a stylized set using safe inert props",
+              "nb": "Øv kamerabevegelser gjennom et stilisert sett med trygge, inaktive rekvisitter",
+              "fr": "Répéter les mouvements de caméra dans un décor stylisé avec des accessoires inertes et sûrs",
+              "pt": "Ensaiar movimentos de câmara num cenário estilizado com adereços inertes e seguros"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Light every surface evenly regardless of dramatic geometry",
+              "nb": "Lyssett alle flater jevnt uansett dramatisk geometri",
+              "fr": "Éclairer toutes les surfaces uniformément sans considérer la géométrie dramatique",
+              "pt": "Iluminar todas as superfícies uniformemente sem considerar a geometria dramática"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Plan camera paths without checking the physical set",
+              "nb": "Planlegg kameraruter uten å kontrollere det fysiske settet",
+              "fr": "Planifier les déplacements de caméra sans examiner le décor réel",
+              "pt": "Planear percursos de câmara sem verificar o cenário físico"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Moving camera and expressionist design. In an original scene, compare the effect of this choice against the alternatives: Rehearse camera movement through a stylized set using safe inert props.",
+          "nb": "Bevegelig kamera og ekspresjonistisk scenografi. I en original scene, sammenlign effekten av dette valget med alternativene: Øv kamerabevegelser gjennom et stilisert sett med trygge, inaktive rekvisitter.",
+          "fr": "Caméra mobile et décors expressionnistes. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Répéter les mouvements de caméra dans un décor stylisé avec des accessoires inertes et sûrs.",
+          "pt": "Câmara móvel e cenografia expressionista. Numa cena original, comparar o efeito desta escolha com as alternativas: Ensaiar movimentos de câmara num cenário estilizado com adereços inertes e seguros."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "frankenstein-makeup",
+        "area": "research",
+        "prompt": {
+          "en": "Makeup and physical interpretation as a combined character system. Which approach would you test in a new production exercise?",
+          "nb": "Sminke og fysisk tolkning som et samlet karaktersystem. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Maquillage et interprétation physique comme système de personnage. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Maquilhagem e interpretação física como sistema de personagem. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Choose makeup that prevents the performer from expressing emotion",
+              "nb": "Velg sminke som hindrer utøveren i å uttrykke følelser",
+              "fr": "Choisir un maquillage empêchant l'interprète d'exprimer des émotions",
+              "pt": "Escolher maquilhagem que impeça o intérprete de expressar emoções"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Approve the design without consulting the performer",
+              "nb": "Godkjenn designet uten å rådføre deg med utøveren",
+              "fr": "Approuver le design sans consulter l'interprète",
+              "pt": "Aprovar o design sem consultar o intérprete"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test a comfortable makeup design together with gesture and facial expression",
+              "nb": "Test en komfortabel sminkedesign sammen med gester og ansiktsuttrykk",
+              "fr": "Tester un maquillage confortable avec les gestes et expressions du visage",
+              "pt": "Testar maquilhagem confortável com gestos e expressões faciais"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Makeup and physical interpretation as a combined character system. In an original scene, compare the effect of this choice against the alternatives: Test a comfortable makeup design together with gesture and facial expression.",
+          "nb": "Sminke og fysisk tolkning som et samlet karaktersystem. I en original scene, sammenlign effekten av dette valget med alternativene: Test en komfortabel sminkedesign sammen med gester og ansiktsuttrykk.",
+          "fr": "Maquillage et interprétation physique comme système de personnage. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Tester un maquillage confortable avec les gestes et expressions du visage.",
+          "pt": "Maquilhagem e interpretação física como sistema de personagem. Numa cena original, comparar o efeito desta escolha com as alternativas: Testar maquilhagem confortável com gestos e expressões faciais."
+        },
+        "sourceIds": [
+          "s3"
+        ]
+      },
+      {
+        "id": "frankenstein-sound",
+        "area": "sound",
+        "prompt": {
+          "en": "Early studio sound and laboratory apparatus. Which approach would you test in a new production exercise?",
+          "nb": "Tidlig studiolyd og laboratorierekvisitter. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Son de studio des débuts et accessoires de laboratoire. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Som de estúdio inicial e adereços de laboratório. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Add effects without checking dialogue intelligibility",
+              "nb": "Legg til effekter uten å kontrollere dialogens tydelighet",
+              "fr": "Ajouter les effets sans vérifier l'intelligibilité des dialogues",
+              "pt": "Adicionar efeitos sem verificar inteligibilidade do diálogo"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Create safe original Foley and compare its rhythm with the performer's actions",
+              "nb": "Lag trygg original Foley og sammenlign rytmen med utøverens handlinger",
+              "fr": "Créer des bruitages originaux sûrs et comparer leur rythme aux gestes de l'interprète",
+              "pt": "Criar efeitos Foley originais seguros e comparar ritmo com ações do intérprete"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Use one continuous sound effect at the same level",
+              "nb": "Bruk én kontinuerlig lydeffekt på samme lydnivå",
+              "fr": "Utiliser un seul effet sonore continu au même niveau",
+              "pt": "Usar um único efeito sonoro contínuo ao mesmo nível"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Early studio sound and laboratory apparatus. In an original scene, compare the effect of this choice against the alternatives: Create safe original Foley and compare its rhythm with the performer's actions.",
+          "nb": "Tidlig studiolyd og laboratorierekvisitter. I en original scene, sammenlign effekten av dette valget med alternativene: Lag trygg original Foley og sammenlign rytmen med utøverens handlinger.",
+          "fr": "Son de studio des débuts et accessoires de laboratoire. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Créer des bruitages originaux sûrs et comparer leur rythme aux gestes de l'interprète.",
+          "pt": "Som de estúdio inicial e adereços de laboratório. Numa cena original, comparar o efeito desta escolha com as alternativas: Criar efeitos Foley originais seguros e comparar ritmo com ações do intérprete."
+        },
+        "sourceIds": [
+          "s0"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_the_broken_circle_breakdown_2012",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Nonlinear family drama, stage adaptation and bluegrass performance",
+      "nb": "Ikke-lineært familiedrama, teateradaptasjon og bluegrassfremføring",
+      "fr": "Drame familial non linéaire, adaptation théâtrale et bluegrass",
+      "pt": "Drama familiar não linear, adaptação teatral e atuação bluegrass"
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "The Broken Circle Breakdown",
+        "publisher": "European Film Academy",
+        "url": "https://www.europeanfilmawards.eu/efa-movie/the-broken-circle-breakdown/"
+      },
+      {
+        "id": "s1",
+        "title": "The Broken Circle Breakdown",
+        "publisher": "Flanders Image",
+        "url": "https://www.flandersimage.com/titles/the-broken-circle-breakdown"
+      },
+      {
+        "id": "s2",
+        "title": "The Broken Circle Breakdown",
+        "publisher": "Belgian Society of Cinematographers",
+        "url": "https://www.sbcine.be/?p=5652"
+      },
+      {
+        "id": "s3",
+        "title": "Film of the week: The Broken Circle Breakdown",
+        "publisher": "British Film Institute",
+        "url": "https://www.bfi.org.uk/sight-and-sound/reviews/film-week-broken-circle-breakdown"
+      }
+    ],
+    "questions": [
+      {
+        "id": "the-broken-circle-breakdown-adapt",
+        "area": "research",
+        "prompt": {
+          "en": "Rewriting theatrical material for a fragmented screenplay. Which approach would you test in a new production exercise?",
+          "nb": "Omskriving av teatermateriale til et fragmentert manus. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Réécriture d'un matériau théâtral en scénario fragmenté. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Reescrita de material teatral para guião fragmentado. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Keep every theatrical monologue unchanged regardless of cinematic rhythm",
+              "nb": "Behold hver teatermonolog uendret uansett filmrytme",
+              "fr": "Conserver chaque monologue théâtral sans égard au rythme filmique",
+              "pt": "Manter cada monólogo teatral sem considerar o ritmo cinematográfico"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Remove all temporal markers to make the film difficult to follow",
+              "nb": "Fjern alle tidsmarkører for å gjøre filmen vanskelig å følge",
+              "fr": "Supprimer tous les repères temporels pour rendre le film difficile à suivre",
+              "pt": "Eliminar marcas temporais para tornar o filme difícil de seguir"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Turn selected spoken memories into original playable scenes with clear temporal anchors",
+              "nb": "Gjør utvalgte fortalte minner til originale spillbare scener med tydelige tidsmarkører",
+              "fr": "Transformer des souvenirs racontés en scènes originales jouables avec des repères temporels clairs",
+              "pt": "Transformar memórias narradas em cenas originais representáveis com marcas temporais claras"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Rewriting theatrical material for a fragmented screenplay. In an original scene, compare the effect of this choice against the alternatives: Turn selected spoken memories into original playable scenes with clear temporal anchors.",
+          "nb": "Omskriving av teatermateriale til et fragmentert manus. I en original scene, sammenlign effekten av dette valget med alternativene: Gjør utvalgte fortalte minner til originale spillbare scener med tydelige tidsmarkører.",
+          "fr": "Réécriture d'un matériau théâtral en scénario fragmenté. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Transformer des souvenirs racontés en scènes originales jouables avec des repères temporels clairs.",
+          "pt": "Reescrita de material teatral para guião fragmentado. Numa cena original, comparar o efeito desta escolha com as alternativas: Transformar memórias narradas em cenas originais representáveis com marcas temporais claras."
+        },
+        "sourceIds": [
+          "s0"
+        ]
+      },
+      {
+        "id": "the-broken-circle-breakdown-memory",
+        "area": "editing",
+        "prompt": {
+          "en": "Nonlinear grief and bluegrass structure. Which approach would you test in a new production exercise?",
+          "nb": "Ikke-lineær sorg- og bluegrassstruktur. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Structure non linéaire du deuil et du bluegrass. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Estrutura não linear de luto e bluegrass. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Use identical emotional intensity for every time period",
+              "nb": "Bruk identisk følelsesintensitet i alle tidsperioder",
+              "fr": "Employer une intensité émotionnelle identique à chaque époque",
+              "pt": "Usar intensidade emocional idêntica em todos os períodos"
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Compare chronological and emotionally associative edits of the same original scenes",
+              "nb": "Sammenlign kronologisk og følelsesassosiativ klipp av de samme originalscenene",
+              "fr": "Comparer montages chronologiques et associatifs des mêmes scènes originales",
+              "pt": "Comparar montagens cronológicas e emocionalmente associativas das mesmas cenas originais"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Shuffle the scenes randomly without tracking character development",
+              "nb": "Bland scenene tilfeldig uten å følge karakterutviklingen",
+              "fr": "Mélanger les scènes au hasard sans suivre l'évolution des personnages",
+              "pt": "Misturar cenas ao acaso sem acompanhar a evolução das personagens"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Nonlinear grief and bluegrass structure. In an original scene, compare the effect of this choice against the alternatives: Compare chronological and emotionally associative edits of the same original scenes.",
+          "nb": "Ikke-lineær sorg- og bluegrassstruktur. I en original scene, sammenlign effekten av dette valget med alternativene: Sammenlign kronologisk og følelsesassosiativ klipp av de samme originalscenene.",
+          "fr": "Structure non linéaire du deuil et du bluegrass. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Comparer montages chronologiques et associatifs des mêmes scènes originales.",
+          "pt": "Estrutura não linear de luto e bluegrass. Numa cena original, comparar o efeito desta escolha com as alternativas: Comparar montagens cronológicas e emocionalmente associativas das mesmas cenas originais."
+        },
+        "sourceIds": [
+          "s3"
+        ]
+      },
+      {
+        "id": "the-broken-circle-breakdown-music",
+        "area": "sound",
+        "prompt": {
+          "en": "Bluegrass ensemble and credited sound collaboration. Which approach would you test in a new production exercise?",
+          "nb": "Bluegrassensemble og dokumentert lydsamarbeid. Hvilken tilnærming ville du testet i en ny produksjonsøvelse?",
+          "fr": "Ensemble bluegrass et collaboration sonore créditée. Quelle approche testeriez-vous dans un nouvel exercice de production ?",
+          "pt": "Grupo bluegrass e colaboração sonora creditada. Que abordagem testaria num novo exercício de produção?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Rehearse a cleared or original song with musicians and test dialogue and instrument balance",
+              "nb": "Øv en klarert eller original låt med musikere og test balansen mellom dialog og instrumenter",
+              "fr": "Répéter une chanson autorisée ou originale avec les musiciens et tester l'équilibre des dialogues et instruments",
+              "pt": "Ensaiar uma canção autorizada ou original com músicos e testar equilíbrio entre diálogo e instrumentos"
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Use a generic soundtrack without considering the musicians on screen",
+              "nb": "Bruk et generisk lydspor uten å vurdere musikerne i bildet",
+              "fr": "Utiliser une bande sonore générique sans considérer les musiciens à l'écran",
+              "pt": "Usar banda sonora genérica sem considerar músicos no ecrã"
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Choose all songs after the final edit without checking rights",
+              "nb": "Velg alle låter etter sluttklipp uten å sjekke rettigheter",
+              "fr": "Choisir toutes les chansons après le montage final sans vérifier les droits",
+              "pt": "Escolher todas as canções após montagem final sem verificar direitos"
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Bluegrass ensemble and credited sound collaboration. In an original scene, compare the effect of this choice against the alternatives: Rehearse a cleared or original song with musicians and test dialogue and instrument balance.",
+          "nb": "Bluegrassensemble og dokumentert lydsamarbeid. I en original scene, sammenlign effekten av dette valget med alternativene: Øv en klarert eller original låt med musikere og test balansen mellom dialog og instrumenter.",
+          "fr": "Ensemble bluegrass et collaboration sonore créditée. Dans une scène originale, comparer l'effet de ce choix aux alternatives : Répéter une chanson autorisée ou originale avec les musiciens et tester l'équilibre des dialogues et instruments.",
+          "pt": "Grupo bluegrass e colaboração sonora creditada. Numa cena original, comparar o efeito desta escolha com as alternativas: Ensaiar uma canção autorizada ou original com músicos e testar equilíbrio entre diálogo e instrumentos."
+        },
+        "sourceIds": [
+          "s1"
+        ]
+      }
+    ]
   }
 ] as const satisfies readonly SourceBackedCaseWorkshop[];

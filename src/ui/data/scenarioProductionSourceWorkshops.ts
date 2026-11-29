@@ -18393,7 +18393,10 @@ export const SOURCE_BACKED_CASE_WORKSHOPS: readonly SourceBackedCaseWorkshop[] =
 export function getSourceBackedCaseWorkshop(
   scenarioId: string
 ): SourceBackedCaseWorkshop | undefined {
-  return workshops.find((workshop) => workshop.scenarioId === scenarioId);
+  const canonicalId = scenarioId === "scenario_jeanne_dielman_1975"
+    ? "scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975"
+    : scenarioId;
+  return workshops.find((workshop) => workshop.scenarioId === canonicalId);
 }
 
 export function isBestSupportedWorkshopOption(

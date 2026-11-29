@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Targeted browser interaction QA for all one thousand eight hundred and twelve sourced film-workshop decisions.
+ * Targeted browser interaction QA for all one thousand eight hundred and eighteen sourced film-workshop decisions.
  * No new workflow job; not a substitute for physical iPad or editorial review.
  */
 import assert from "node:assert/strict";
@@ -39,8 +39,8 @@ const cases = data.SOURCE_BACKED_CASE_WORKSHOPS.map(workshop => {
   assert.equal(briefs.resolveScenarioProductionBrief(scenario).briefType, "production_case", "Missing playable brief: " + workshop.scenarioId);
   return { workshop, scenario };
 });
-assert.equal(cases.length, 604);
-assert.equal(cases.reduce((n, c) => n + c.workshop.questions.length, 0), 1812);
+assert.equal(cases.length, 606);
+assert.equal(cases.reduce((n, c) => n + c.workshop.questions.length, 0), 1818);
 
 async function check(browser, language, item) {
   const context = await browser.newContext({
