@@ -235,7 +235,15 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
   {"filmId":"scenario_avatar_the_way_of_water_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/avatar-the-way-of-water","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_the_new_world_2005","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-new-world","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_one_battle_after_another_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/one-battle-after-another","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_the_seed_of_the_sacred_fig_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-seed-of-the-sacred-fig","verifiedOn":"2026-11-29","partner":"sf-anytime"}
+  {"filmId":"scenario_the_seed_of_the_sacred_fig_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-seed-of-the-sacred-fig","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_city_of_god_2002","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/city-of-god","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_spirited_away_2001","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/spirited-away","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_sentimental_value_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/affeksjonsverdi","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_secret_agent_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/o-agente-secreto","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_sirat_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/sirat","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_sound_of_falling_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/in-die-sonne-schauen","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_all_we_imagine_as_light_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/all-we-imagine-as-light","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_another_round_2020","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/druk","verifiedOn":"2026-11-29","partner":"sf-anytime"}
 ];
 
 export function initialMarket(language: FilmWorkLanguage): Market {
