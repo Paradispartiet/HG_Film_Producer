@@ -243,7 +243,16 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
   {"filmId":"scenario_sirat_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/sirat","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_sound_of_falling_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/in-die-sonne-schauen","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_all_we_imagine_as_light_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/all-we-imagine-as-light","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_another_round_2020","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/druk","verifiedOn":"2026-11-29","partner":"sf-anytime"}
+  {"filmId":"scenario_another_round_2020","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/druk","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_f1_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/f1-the-movie","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_titane_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/titane","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_boy_from_heaven_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/boy-from-heaven","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_it_was_just_an_accident_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/it-was-just-an-accident","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_manhattan_1979","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/manhattan","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_emilia_perez_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/emilia-perez","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_clerks_1994","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/clerks","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_dog_day_afternoon_1975","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dog-day-afternoon","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_blair_witch_project_1999","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-blair-witch-project","verifiedOn":"2026-11-29","partner":"sf-anytime"}
 ];
 
 export function initialMarket(language: FilmWorkLanguage): Market {
