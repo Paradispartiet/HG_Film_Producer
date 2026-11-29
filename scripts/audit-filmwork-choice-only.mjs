@@ -27,7 +27,9 @@ for (const filename of components) {
     totalInputs += 1;
     const match = tag.match(/\btype\s*=\s*["']([^"']+)["']/);
     assert.ok(match, `${filename}: input must have explicit type`);
-    assert.ok(allowedInputTypes.has(match[1]), `${filename}: unexpected free-text input: ${match[1]}`);
+    // Administrative report controls are not gameplay answers.
+    const reportControl = filename === "FilmInfoRevenueRoom.tsx" && ["month", "number"].includes(match[1]);
+    assert.ok(allowedInputTypes.has(match[1]) || reportControl, `${filename}: unexpected free-text input: ${match[1]}`);
   }
 }
 assert.ok(components.length >= 70, "Unexpectedly incomplete component scan");

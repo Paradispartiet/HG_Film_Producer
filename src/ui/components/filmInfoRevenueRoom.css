@@ -1,0 +1,8 @@
+.film-info-revenue { margin: 1rem 0; padding: 1rem; border: 1px solid #424852; border-radius: .65rem; background: #15191f; color: #f4f4f5; }
+.film-info-revenue-fields, .film-info-revenue-totals { display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.film-info-revenue-fields label { display: grid; gap: .35rem; min-width: 0; }
+.film-info-revenue-fields input, .film-info-revenue-fields select { color: #f4f4f5; background: #0b0d10; border: 1px solid #636978; padding: .65rem; border-radius: .35rem; min-width: 0; width: 100%; box-sizing: border-box; font-size: 1rem; }
+.film-info-revenue-fields [aria-invalid=true] { border-color: #f5a3a3; }
+.film-info-revenue-totals div { background: #0b0d10; padding: .8rem; border-radius: .35rem; }
+.film-info-revenue-totals dt { color: #bec4cf; font-size: .9rem; }
+.film-info-revenue-totals dd { margin: .4rem 0 0; font-size: 1.25rem; font-weight: 600; overflow-wrap: anywhere; }
