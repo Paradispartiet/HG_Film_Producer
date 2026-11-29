@@ -216,7 +216,20 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
   {"filmId":"scenario_killers_of_the_flower_moon_2023","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/killers-of-the-flower-moon-2023","verifiedOn":"2026-11-29","partner":"viaplay"},
   {"filmId":"scenario_boyz_n_the_hood_1991","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/boyz-n-the-hood-1991","verifiedOn":"2026-11-29","partner":"viaplay"},
   {"filmId":"scenario_scarface_1932","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/scarface-1932","verifiedOn":"2026-11-29","partner":"viaplay"},
-  {"filmId":"scenario_boys_dont_cry_1999","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/boys-dont-cry-1999","verifiedOn":"2026-11-29","partner":"viaplay"}
+  {"filmId":"scenario_boys_dont_cry_1999","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/boys-dont-cry-1999","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_adam_s_apples_2005","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/adams-abler","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_leviathan_2014","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/leviatan","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_winter_s_bone_2010","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/winters-bone","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_hunt_2012","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/jagten","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_celebration_1998","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/festen","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_rams_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/rams","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_a_somewhat_gentle_man_2010","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/en-ganske-snill-mann","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_bothersome_man_2006","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/den-brysomme-mannen","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_i_daniel_blake_2016","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/i-daniel-blake","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_motorcycle_diaries_2004","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-motorcycle-diaries","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_taxi_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/taxi-teheran","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_psychobitch_2019","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/psychobitch","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_it_s_a_wonderful_life_1946","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/its-a-wonderful-life","verifiedOn":"2026-11-29","partner":"sf-anytime"}
 ];
 
 export function initialMarket(language: FilmWorkLanguage): Market {
