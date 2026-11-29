@@ -13,3 +13,5 @@
 .film-info-media img { display: block; width: 100%; height: auto; border-radius: .35rem; }
 .film-info-media figcaption { font-size: .8rem; color: #bec4cf; }
 .film-info-media figcaption a { padding: 0; border: 0; }
+
+.film-info-ad { font-size: 1rem; font-weight: 600; color: #f4f4f5; margin: .4rem 0; }
