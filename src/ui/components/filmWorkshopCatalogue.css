@@ -24,3 +24,7 @@
 .film-workshop-eras summary { cursor: pointer; padding: .5rem 0; }
 .film-workshop-eras-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,145px),1fr)); gap: .5rem; }
 .film-workshop-eras-grid .film-guide-card { min-height: 0; }
+.studio-career-workshop-panel { display: grid; gap: .65rem; min-width: 0; }
+.studio-career-workshop-panel h3, .studio-career-workshop-panel p { margin: 0; }
+.studio-career-workshop-workspace { display: grid; gap: .75rem; min-width: 0; }
+.studio-career-workshop-workspace > .secondary-button { justify-self: start; }

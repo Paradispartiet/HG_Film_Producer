@@ -50,10 +50,11 @@ function loadInterests(): WorkshopArea[] {
 const PAGE_SIZE = 48;
 const initialFilters = { query: "", decade: "all", area: "all", director: "all" };
 
-export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm }: {
+export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initialArea }: {
   readonly scenarios: readonly FilmScenarioSeed[];
   readonly language: FilmWorkLanguage;
-  readonly onOpenFilm: (scenario: FilmScenarioSeed) => void;
+  readonly onOpenFilm?: (scenario: FilmScenarioSeed) => void;
+  readonly initialArea?: WorkshopArea;
 }) {
   const ui = copy[language];
   const pc = progressCopy[language];
@@ -62,7 +63,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm }: {
   const [interests, setInterests] = useState(loadInterests);
   const [saved, setSaved] = useState(loadProgress);
   const [progressFilter, setProgressFilter] = useState<WorkshopStatus | "all">("all");
-  const [filters, setFilters] = useState(initialFilters);
+  const [filters, setFilters] = useState(() => ({ ...initialFilters, area: initialArea ?? "all" }));
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const rows = useMemo(() => {
@@ -91,7 +92,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm }: {
     catch { setSaved({ data, available: false }); }
   }
   const learningRows = useMemo(() => rows.map(row => ({ ...row, questions: row.workshop.questions, answers: saved.data[row.workshop.scenarioId] })), [rows, saved.data]);
-  const recommendations = useMemo(() => recommendWorkshops(learningRows, interests), [learningRows, interests]);
+  const recommendations = useMemo(() => recommendWorkshops(initialArea ? learningRows.filter(row => row.areas.includes(initialArea)) : learningRows, initialArea ? [initialArea] : interests), [learningRows, interests, initialArea]);
   const paths = useMemo(() => buildWorkshopLearningPaths(learningRows), [learningRows]);
   const practiceMap = useMemo(() => buildWorkshopPracticeMap(learningRows), [learningRows]);
   function toggleInterest(area: WorkshopArea) {
@@ -121,7 +122,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm }: {
       savedSelections={validWorkshopAnswers(saved.data[selected.workshop.scenarioId], selected.workshop.questions)}
       onSelectOption={(questionId, optionId) => save(current => recordWorkshopAnswer(current, selected.workshop.scenarioId, selected.workshop.questions, questionId, optionId))} />
     <button type="button" className="filmverket-secondary-action" onClick={() => save(current => resetWorkshopAnswers(current, selected.workshop.scenarioId))} disabled={!statusById.get(selected.id)?.answered}>{pc.reset}</button>
-    <button type="button" className="filmverket-secondary-action" onClick={() => onOpenFilm(selected.scenario)}>{ui.film}</button>
+    {onOpenFilm && <button type="button" className="filmverket-secondary-action" onClick={() => onOpenFilm(selected.scenario)}>{ui.film}</button>}
   </section>;
 
   return <section className="film-info-catalogue film-workshop-catalogue">
