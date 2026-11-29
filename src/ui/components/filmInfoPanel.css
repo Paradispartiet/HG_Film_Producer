@@ -7,3 +7,9 @@
 .film-info-panel a { display: inline-flex; align-items: center; color: #f0cf82; padding: .65rem .7rem; border: 1px solid #61616a; border-radius: .35rem; text-decoration: none; overflow-wrap: anywhere; }
 .film-info-panel a:focus-visible, .film-info-panel select:focus-visible { outline: 2px solid #f0cf82; outline-offset: 3px; }
 .film-info-offers small { display: block; }
+
+.film-info-media { display: grid; gap: .65rem; margin-top: .4rem; border-top: 1px solid #454b55; padding-top: .75rem; }
+.film-info-media figure { margin: 0; max-width: 200px; }
+.film-info-media img { display: block; width: 100%; height: auto; border-radius: .35rem; }
+.film-info-media figcaption { font-size: .8rem; color: #bec4cf; }
+.film-info-media figcaption a { padding: 0; border: 0; }
