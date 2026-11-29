@@ -615,15 +615,23 @@ const ids = [
   "scenario_breakfast_at_tiffany_s_1961",
   "scenario_frankenstein_1931",
   "scenario_the_broken_circle_breakdown_2012",
+  "scenario_the_living_end_1992",
+  "scenario_the_gleaners_and_i_2000",
+  "scenario_star_wars_episode_ii_attack_of_the_clones_2002",
+  "scenario_28_days_later_2002",
+  "scenario_collateral_2004",
+  "scenario_inland_empire_2006",
+  "scenario_apocalypto_2006",
+  "scenario_eo_2022",
 ] as const;
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
-test("Exactly six hundred and six existing cases have one thousand eight hundred and eighteen original, source-backed decisions", () => {
+test("Exactly 614 existing cases have 1842 original, source-backed decisions", () => {
   assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 606);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1818);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 614);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1842);
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
@@ -1115,6 +1123,11 @@ test("Exactly six hundred and six existing cases have one thousand eight hundred
     } else if (["scenario_before_sunrise_1995","scenario_before_sunset_2004","scenario_clerks_1994","scenario_fargo_1996","scenario_the_big_lebowski_1998"].includes(workshop.scenarioId)) {
       const configs: Record<string, string> = {"scenario_before_sunrise_1995":"src/ui/data/scenarioProductionVerificationBeforeSunrise.ts","scenario_before_sunset_2004":"src/ui/data/scenarioProductionVerificationBeforeSunset.ts","scenario_clerks_1994":"src/ui/data/scenarioProductionVerificationClerks.ts","scenario_fargo_1996":"src/ui/data/scenarioProductionVerificationFargo.ts","scenario_the_big_lebowski_1998":"src/ui/data/scenarioProductionVerificationBigLebowski.ts"};
       assert.ok(seeds.scenarios.some((s: {id: string}) => s.id === workshop.scenarioId));
+      const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
+      assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
+      for (const source of workshop.sources) assert.ok(verification.includes(source.url));
+    } else if (["scenario_the_living_end_1992","scenario_the_gleaners_and_i_2000","scenario_star_wars_episode_ii_attack_of_the_clones_2002","scenario_28_days_later_2002","scenario_collateral_2004","scenario_inland_empire_2006","scenario_apocalypto_2006","scenario_eo_2022"].includes(workshop.scenarioId)) {
+      const configs: Record<string, string> = {"scenario_the_living_end_1992":"src/ui/data/scenarioProductionVerificationTheLivingEnd.ts","scenario_the_gleaners_and_i_2000":"src/ui/data/scenarioProductionVerificationGleaners.ts","scenario_star_wars_episode_ii_attack_of_the_clones_2002":"src/ui/data/scenarioProductionVerificationAttackOfTheClones.ts","scenario_28_days_later_2002":"src/ui/data/scenarioProductionVerificationTwentyEightDaysLater.ts","scenario_collateral_2004":"src/ui/data/scenarioProductionVerificationCollateral.ts","scenario_inland_empire_2006":"src/ui/data/scenarioProductionVerificationInlandEmpire.ts","scenario_apocalypto_2006":"src/ui/data/scenarioProductionVerificationApocalypto.ts","scenario_eo_2022":"src/ui/data/scenarioProductionVerificationEo.ts"};
       const verification = readFileSync(configs[workshop.scenarioId]!, "utf8");
       assert.ok(verification.includes('scenarioId: "' + workshop.scenarioId + '"'));
       for (const source of workshop.sources) assert.ok(verification.includes(source.url));
@@ -2588,4 +2601,17 @@ test("Jeanne Dielman catalog alias resolves the same workshop without double cou
   assert.ok(canonical);
   assert.equal(getSourceBackedCaseWorkshop("scenario_jeanne_dielman_1975"), canonical);
   assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.filter(w => w.scenarioId === canonical.scenarioId).length, 1);
+});
+
+
+test("All 614 audited representation-core cases resolve a unique workshop", () => {
+  const baseline = JSON.parse(readFileSync("data/film/film_history_representation_coverage_v1.json", "utf8")) as { scenario_reviews: { scenario_id: string }[] };
+  assert.equal(baseline.scenario_reviews.length, 614);
+  const workshops = baseline.scenario_reviews.map(row => {
+    const workshop = getSourceBackedCaseWorkshop(row.scenario_id);
+    assert.ok(workshop, "Missing core workshop: " + row.scenario_id);
+    return workshop;
+  });
+  assert.equal(new Set(workshops).size, 614);
+  assert.deepEqual(new Set(workshops), new Set(SOURCE_BACKED_CASE_WORKSHOPS));
 });

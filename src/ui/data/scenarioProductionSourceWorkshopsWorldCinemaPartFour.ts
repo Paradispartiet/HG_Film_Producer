@@ -1,4 +1,5 @@
 import type { SourceBackedCaseWorkshop } from "./scenarioProductionSourceWorkshops.js";
+import { coreCompletionSourceWorkshops } from "./scenarioProductionSourceWorkshopsCoreCompletion.js";
 
 export const worldCinemaSourceWorkshopsPartFour = [
   {
@@ -12450,5 +12451,6 @@ export const worldCinemaSourceWorkshopsPartFour = [
         ]
       }
     ]
-  }
+  },
+  ...coreCompletionSourceWorkshops
 ] as const satisfies readonly SourceBackedCaseWorkshop[];
