@@ -1,0 +1,13 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { checkFilmAvailabilityFeed } from "./film-availability-feed-check.mjs";
+import { registeredOffers } from "../dist/core/filmInfoRegistry.js";
+const now = Date.parse("2026-11-29T08:00:00Z");
+const env = { FILM_AVAILABILITY_ENABLED:"true", FILM_AVAILABILITY_ENDPOINT:"https://example.com/feed", FILM_AVAILABILITY_TOKEN:"fixture" };
+const offer = registeredOffers[0];
+const row = { ...offer, status:"available", evidenceSource:"licensed-feed", evidenceMarket:offer.market, checkedOn:"2026-11-29T07:00:00Z", evidenceUrl:offer.url, rentAvailable:true, rentPriceNok:49,currency:"NOK" };
+const json = value => new Response(JSON.stringify(value), {headers:{"content-type":"application/json"}});
+test("disabled configuration performs no network request", async () => assert.deepEqual(await checkFilmAvailabilityFeed({},()=>{throw Error("unexpected fetch")},now),{status:"disabled"}));
+test("authorized valid normalized feed returns counts only", async () => { const result = await checkFilmAvailabilityFeed(env,async (url, options)=>{ assert.equal(url.href,env.FILM_AVAILABILITY_ENDPOINT); assert.equal(options.redirect,"error"); assert.equal(options.headers.Authorization,"Bearer fixture"); return json([row]); },now); assert.equal(result.accepted,1); assert.equal("snapshot" in result,false); });
+test("invalid endpoint fails before fetching", async () => { for (const endpoint of ["http://example.com/feed","https://example.com/feed?key=secret"]) await assert.rejects(checkFilmAvailabilityFeed({...env,FILM_AVAILABILITY_ENDPOINT:endpoint},()=>{throw Error("unexpected fetch")},now),/Invalid feed configuration/); });
+test("unavailable, stale, empty and oversized feeds fail without output", async () => { for (const response of [new Response("",{status:503}),json([]),json([{...row,checkedOn:"2026-11-01T07:00:00Z"}]),new Response("{}",{headers:{"content-type":"application/json","content-length":"6000000"}})]) await assert.rejects(checkFilmAvailabilityFeed(env,async()=>response,now)); });
