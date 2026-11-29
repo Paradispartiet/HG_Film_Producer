@@ -46,7 +46,7 @@ export function FilmInfoRevenueRoom() {
         <label>{ui.provider}<select value={provider} onChange={e => { setProvider(e.target.value as keyof typeof providers); reset(); }}>{Object.entries(providers).map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
         <label>{ui.period}<input type="month" value={period} onChange={e => { setPeriod(e.target.value); setValues(empty); }} /></label>
         <label>{ui.currency}<select value={currency} onChange={e => { setCurrency(e.target.value); setValues(empty); }}>{["NOK","SEK","DKK","EUR","GBP","USD","BRL"].map(c => <option key={c}>{c}</option>)}</select></label>
-        {fields.map(field => <label key={field}>{ui[field]}<input inputMode={field === "clicks" || field === "sales" ? "numeric" : "decimal"} value={values[field]} onChange={e => setValues(previous => ({ ...previous, [field]: e.target.value }))} aria-invalid={values[field] !== "" && parse(values[field], field === "clicks" || field === "sales") === null} /></label>)}
+        {fields.map(field => <label key={field}>{ui[field]}<input type="number" min="0" step={field === "clicks" || field === "sales" ? "1" : "any"} inputMode={field === "clicks" || field === "sales" ? "numeric" : "decimal"} value={values[field]} onChange={e => setValues(previous => ({ ...previous, [field]: e.target.value }))} aria-invalid={values[field] !== "" && parse(values[field], field === "clicks" || field === "sales") === null} /></label>)}
       </div>
       <dl className="film-info-revenue-totals">
         <div><dt>{ui.commission}</dt><dd>{formatMoney(commission)}</dd></div>
