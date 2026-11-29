@@ -17,3 +17,7 @@ Check four UI languages, six market selections, unknown/unavailable films, keybo
 ## FilmInfo 1.1 — first Norwegian pilot (2026-11-29)
 
 Public indexed SF Anytime Norwegian listings were checked for Back to the Future (1985), Blade Runner (1982), Pulp Fiction (1994), Titanic (1997) and The Matrix (1999). They showed rental/purchase listings. Direct links are non-affiliate; no price is stored. Blade Runner refers to the provider's ordinary 1982 listing, not its separate Final Cut listing. Confirm live availability, version and price at checkout. Other markets retain search links. No purchase or partner signup has been made.
+
+## FilmInfo 1.2 — official media
+
+Five pilot films now have curated studio media: three anniversary trailers (Back to the Future, Blade Runner Final Cut, Titanic), one official film page with trailer (Pulp Fiction, Miramax), and one official clip (The Matrix, Warner Bros.). Back to the Future and Titanic additionally link to studio film pages. External links only; no autoplay, iframe, API key, remote image load or tracking. The poster model requires an approved asset, credit and rights URL; no unlicensed poster files have been added. The commercial display permission must be documented before uploading posters. Missing media produces no empty panel. Review sources and edition labels when expanding.
