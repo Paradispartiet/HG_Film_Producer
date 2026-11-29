@@ -57,3 +57,7 @@ Film Atlas has a Film guide tab with a responsive catalogue of canonical films a
 ### Batch 3 — 83 direct links
 
 Added 33 unique IDs from the existing seed catalogue and corresponding Norwegian SF Anytime pages with visible purchase/rental pricing in retrieved snapshots. Ex Machina is listed as 2015 by the provider and 2014 by FilmWork; the director and film identity match. Excluded pages without a price, inaccessible pages and pages returned in other locales. Snapshots vary in age and do not guarantee current checkout availability. Existing 50 links were not re-audited in this batch. No commission tracking activated. The branch is stacked on #911 to preserve its ongoing browser checks.
+
+### Batch 4 — 102 direct links
+
+19 additional Norwegian SF Anytime pages with explicit price display were reviewed on 2026-11-29. All 19 film IDs were checked against the existing seed catalogue. The registry now contains 102 distinct film IDs, including original Halloween (1978), Troll Hunter (2010), The Guilty (2018), and WALL·E (2008). Excluded unavailable titles and wrong editions, including the 2020 film The Hunt, and snapshots with ambiguous market language. Prices are not persisted; current checkout availability and complete runtime coverage remain unverified. No affiliate activation.
