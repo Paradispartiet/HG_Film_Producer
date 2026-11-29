@@ -149,7 +149,26 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
   {"filmId":"scenario_anomalisa_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/anomalisa","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_the_big_sick_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-big-sick","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_good_time_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/good-time","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_capernaum_2018","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/capernaum","verifiedOn":"2026-11-29","partner":"sf-anytime"}
+  {"filmId":"scenario_capernaum_2018","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/capernaum","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_trainspotting_1996","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/trainspotting","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_rush_2013","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/rush","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_impossible_2012","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-impossible","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_square_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-square","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_moonrise_kingdom_2012","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/moonrise-kingdom","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_a_clockwork_orange_1971","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/a-clockwork-orange","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_florida_project_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-florida-project","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_halloween_1978","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/halloween","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_hugo_2011","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/hugo-cabret","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_manchester_by_the_sea_2016","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/manchester-by-the-sea","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_shoplifters_2018","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/shoplifters","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_guilty_2018","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/den-skyldige","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_it_follows_2014","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/it-follows","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_searching_for_sugar_man_2012","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/searching-for-sugar-man","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_troll_hunter_2010","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/trolljegeren","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_call_me_by_your_name_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/call-me-by-your-name","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_inside_out_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/inside-out","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_walle_2008","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/wall-e___-2008","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_amelie_2001","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/amelie-fran-montmartre","verifiedOn":"2026-11-29","partner":"sf-anytime"}
 ];
 
 export function initialMarket(language: FilmWorkLanguage): Market {
