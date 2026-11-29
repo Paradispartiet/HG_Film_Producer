@@ -1,4 +1,5 @@
 import { FilmInfoPanel } from "./FilmInfoPanel";
+import { FilmInfoCatalogue, FILM_GUIDE_TITLE } from "./FilmInfoCatalogue";
 import { presentFilmCaseContent } from "../../core/productionCaseFilmStatementCopy";
 import { presentFilmGenreLabel } from "../../core/filmGenrePresentation";
 import { useEffect, useMemo, useState, type ChangeEvent } from "react";
@@ -25,6 +26,7 @@ import { FilmverketKnowledgeShell } from "./FilmverketKnowledgeShell";
 import { FilmStudyCandidatePage, candidateLinkLabel } from "./FilmStudyCandidatePage";
 import { getFilmStudyCandidateBySlug, getFilmStudyCandidates } from "../data/filmStudyCandidates";
 
+type AtlasTab = FilmAtlasTabId | "guide";
 type AtlasRoute = Extract<FilmverketRoute, { readonly section: "atlas" }>;
 type CraftCollectionKey = "screenplayTargets" | "cinematographyTargets" | "editingTargets" | "soundTargets";
 
@@ -52,7 +54,7 @@ export function FilmAtlasExperience({
   const [language] = useFilmWorkLanguage();
   const copy = FILM_ATLAS_COPY[language];
   const scenarios = useMemo(() => getClassicFilmScenarios(), []);
-  const [activeTab, setActiveTab] = useState<FilmAtlasTabId>("analysis");
+  const [activeTab, setActiveTab] = useState<AtlasTab>("analysis");
   const requestedScenario = route.filmSlug
     ? scenarios.find((scenario) => getScenarioSlug(scenario) === route.filmSlug)
     : undefined;
@@ -80,10 +82,10 @@ export function FilmAtlasExperience({
       document.title = `${copy.productTitle} · FilmWork`;
       return;
     }
-    document.title = activeTab === "timeline"
+    document.title = activeTab === "guide" ? `${FILM_GUIDE_TITLE[language]} · FilmWork` : activeTab === "timeline"
       ? `${copy.documentTimeline} · ${copy.productTitle} · FilmWork`
       : `${selectedScenario.film.title} · ${copy.productTitle} · FilmWork`;
-  }, [activeTab, candidateRoute, copy, missingFilm, selectedScenario]);
+  }, [activeTab, candidateRoute, copy, language, missingFilm, selectedScenario]);
 
   function navigateSection(section: FilmverketSection) {
     navigate(routeForSection(section));
@@ -121,7 +123,7 @@ export function FilmAtlasExperience({
           onChangeTab={setActiveTab}
           onOpenDirector={(scenario) => navigate({ section: "director", filmSlug: getScenarioSlug(scenario) })}
           onPlayCase={onProductionCases}
-          onOpenCandidate={(slug) => navigate({ section: "atlas", filmSlug: slug })}
+          onOpenCandidate={(slug) => { setActiveTab("analysis"); navigate({ section: "atlas", filmSlug: slug }); }}
           onSelectFilm={openFilm}
           scenarios={scenarios}
           selectedScenario={selectedScenario}
@@ -143,10 +145,10 @@ function FilmAtlas({
   scenarios,
   selectedScenario,
 }: {
-  readonly activeTab: FilmAtlasTabId;
+  readonly activeTab: AtlasTab;
   readonly filmRouteActive: boolean;
   readonly language: FilmWorkLanguage;
-  readonly onChangeTab: (tab: FilmAtlasTabId) => void;
+  readonly onChangeTab: (tab: AtlasTab) => void;
   readonly onOpenDirector: (scenario: FilmScenarioSeed) => void;
   readonly onPlayCase: () => void;
   readonly onOpenCandidate: (slug: string) => void;
@@ -183,9 +185,12 @@ function FilmAtlas({
       {getFilmStudyCandidates().map(candidate => <button className="filmverket-primary-action film-study-candidate-link" key={candidate.candidateId} data-candidate-id={candidate.candidateId} type="button" onClick={() => onOpenCandidate(candidate.routeSlug)}>{candidateLinkLabel(language, candidate)}</button>)}
       <nav className="film-atlas-tabs" aria-label={copy.viewsAria}>
         <button className={activeTab === "analysis" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("analysis")} type="button">{copy.tabs.analysis}</button>
+        <button className={activeTab === "guide" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("guide")} type="button">{FILM_GUIDE_TITLE[language]}</button>
         <button className={activeTab === "timeline" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("timeline")} type="button">{copy.tabs.timeline}</button>
       </nav>
-      {activeTab === "timeline" ? (
+      {activeTab === "guide" ? (
+        <FilmInfoCatalogue scenarios={scenarios} language={language} onOpen={onOpenCandidate} />
+      ) : activeTab === "timeline" ? (
         <FilmAtlasTimeline language={language} onSelectFilm={onSelectFilm} scenarios={scenarios} />
       ) : (
         <section className={filmRouteActive ? "atlas-workspace atlas-workspace--film-open" : "atlas-workspace"}>
