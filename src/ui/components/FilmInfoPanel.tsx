@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import "./filmInfoPanel.css";
 import { FilmMediaPanel } from "./FilmMediaPanel";
+import { resolveFilmAffiliateLink, type FilmAffiliatePartner } from "../../core/filmInfoAffiliate";
 
 const markets = [
   { id: "no", label: "Norge", amazon: "www.amazon.de" },
@@ -25,7 +26,7 @@ type VerifiedFilmOffer = {
   readonly provider: string;
   readonly url: string;
   readonly verifiedOn: string;
-  readonly affiliate: boolean;
+  readonly partner: FilmAffiliatePartner;
 };
 // Provider pages checked via indexed Norwegian listings on 2026-11-29. No affiliate tags are active.
 const verifiedOffers: readonly VerifiedFilmOffer[] = [
@@ -35,7 +36,7 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
     "provider": "SF Anytime",
     "url": "https://www.sfanytime.com/no/movie/back-to-the-future",
     "verifiedOn": "2026-11-29",
-    "affiliate": false
+    "partner": "sf-anytime"
   },
   {
     "filmId": "scenario_blade_runner_1982",
@@ -43,7 +44,7 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
     "provider": "SF Anytime",
     "url": "https://www.sfanytime.com/no/movie/blade-runner",
     "verifiedOn": "2026-11-29",
-    "affiliate": false
+    "partner": "sf-anytime"
   },
   {
     "filmId": "scenario_pulp_fiction_1994",
@@ -51,7 +52,7 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
     "provider": "SF Anytime",
     "url": "https://www.sfanytime.com/no/movie/pulp-fiction",
     "verifiedOn": "2026-11-29",
-    "affiliate": false
+    "partner": "sf-anytime"
   },
   {
     "filmId": "scenario_titanic_1997",
@@ -59,7 +60,7 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
     "provider": "SF Anytime",
     "url": "https://www.sfanytime.com/no/movie/titanic",
     "verifiedOn": "2026-11-29",
-    "affiliate": false
+    "partner": "sf-anytime"
   },
   {
     "filmId": "scenario_the_matrix_1999",
@@ -67,7 +68,7 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
     "provider": "SF Anytime",
     "url": "https://www.sfanytime.com/no/movie/the-matrix",
     "verifiedOn": "2026-11-29",
-    "affiliate": false
+    "partner": "sf-anytime"
   }
 ];
 
@@ -86,7 +87,7 @@ export function FilmInfoPanel({ filmId, title, year, language }: {
   const ui = copy[language];
   const watchUrl = "https://www.justwatch.com/" + market.id + "/search?q=" + encodeURIComponent(title);
   const discUrl = "https://" + market.amazon + "/s?k=" + encodeURIComponent(title + " " + year + " DVD Blu-ray");
-  const offers = verifiedOffers.filter(offer => offer.filmId === filmId && offer.market === market.id && offer.url.startsWith("https://"));
+  const offers = verifiedOffers.filter(offer => offer.filmId === filmId && offer.market === market.id && offer.url.startsWith("https://")).map(offer => ({ ...offer, ...resolveFilmAffiliateLink(filmId, offer.partner, market.id, offer.url) }));
   return (
     <section className="film-info-panel" aria-label={ui.heading}>
       <h3>{ui.heading}</h3>
@@ -96,8 +97,9 @@ export function FilmInfoPanel({ filmId, title, year, language }: {
         if (next) setSelectedMarket(next.id);
       }}>{markets.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
       {offers.length > 0 && <div className="film-info-offers"><h4>{ui.offers}</h4>
+        {offers.some(offer => offer.affiliate) && <p className="film-info-ad">{ui.ad}</p>}
         {offers.map(offer => <div key={offer.url}>
-          <a href={offer.url} target="_blank" rel={offer.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}>{offer.provider}</a>
+          <a href={offer.url} target="_blank" rel={offer.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}>{offer.affiliate ? ui.ad.split(" · ")[0] + " · " : ""}{offer.provider}</a>
           <small>{offer.verifiedOn}{offer.affiliate ? " · " + ui.ad : ""}</small>
         </div>)}
       </div>}
