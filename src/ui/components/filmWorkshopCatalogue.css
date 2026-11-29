@@ -10,3 +10,17 @@
 .film-workshop-path { display: grid; gap: .5rem; padding: .75rem; border: 1px solid #454b55; border-radius: .4rem; }
 .film-workshop-path span { color: #bec4cf; font-size: .85rem; }
 .film-workshop-learning h3:not(:first-child) { margin-top: .6rem; }
+.film-workshop-map { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: .65rem; }
+.film-workshop-map-row { display: grid; gap: .5rem; padding: .75rem; border: 1px solid #454b55; border-radius: .4rem; }
+.film-workshop-map-row small { color: #bec4cf; overflow-wrap: anywhere; }
+.film-workshop-map-bar { display: flex; height: .6rem; overflow: hidden; border-radius: 1rem; }
+.film-workshop-map-bar i { flex-basis: 0; min-width: 0; }
+.map-supported { background: #61b998; }
+.map-revisit { background: #e0bd79; }
+.map-remaining { background: #5b606b; }
+.film-workshop-map-legend { display: flex; flex-wrap: wrap; gap: .65rem; font-size: .8rem; }
+.film-workshop-map-legend span { display: flex; gap: .35rem; align-items: center; }
+.film-workshop-map-legend i { width: .7rem; height: .7rem; border-radius: .2rem; }
+.film-workshop-eras summary { cursor: pointer; padding: .5rem 0; }
+.film-workshop-eras-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,145px),1fr)); gap: .5rem; }
+.film-workshop-eras-grid .film-guide-card { min-height: 0; }

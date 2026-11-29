@@ -9,7 +9,7 @@ export type WorkshopLearningRow = {
   readonly title: string;
   readonly year: number;
   readonly questions: readonly (ProgressQuestion & { readonly area: string })[];
-  readonly answers?: WorkshopAnswers;
+  readonly answers?: WorkshopAnswers | undefined;
 };
 export function parseWorkshopInterests(raw: string | null): WorkshopArea[] {
   try {

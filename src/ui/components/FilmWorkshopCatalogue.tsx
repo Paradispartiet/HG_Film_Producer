@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { WORKSHOP_PROGRESS_KEY, parseWorkshopProgress, getWorkshopProgress, validWorkshopAnswers, recordWorkshopAnswer, resetWorkshopAnswers, type WorkshopProgress, type WorkshopStatus } from "../../core/filmWorkshopProgress";
 import { WORKSHOP_INTEREST_KEY, WORKSHOP_AREAS, parseWorkshopInterests, buildWorkshopLearningPaths, recommendWorkshops, type WorkshopArea } from "../../core/filmWorkshopLearning";
+import { buildWorkshopPracticeMap } from "../../core/filmWorkshopPracticeMap";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import { filterWorkshopCatalogue, workshopDecade } from "../../core/filmWorkshopCatalogue";
 import type { FilmScenarioSeed } from "../data/filmScenarios";
@@ -35,6 +36,13 @@ const learningCopy = {
   pt: { interests: "Os meus interesses", recommended: "Recomendado para si", resume: "Continuar", discover: "Explorar", paths: "Percursos por área", pathIntro: "Explore oficinas por área. O progresso mede respostas, não competências avaliadas.", recommendationIntro: "Primeiro as oficinas iniciadas, depois exercícios por responder nas áreas escolhidas. Sem seleção, explore diferentes décadas.", empty: "Não há mais oficinas por concluir nesta seleção.", browse: "Ver oficinas", storage: "As preferências são guardadas neste dispositivo." },
 } satisfies Record<FilmWorkLanguage, Record<string, string>>;
 
+const mapCopy = {
+  nb: { heading: "Mitt fagkart", intro: "Se hvilke fag og filmhistoriske perioder du har utforsket. Kartet viser siste valgte svar, ikke en kompetansetest.", supported: "Kildestøttet valg", revisit: "Til fordypning", remaining: "Ubesvart", eras: "Utforskede tiår", explored: "filmer utforsket", review: "Se fagområdet" },
+  en: { heading: "My craft map", intro: "See which crafts and film history periods you have explored. This map reflects your latest choices, not a competence assessment.", supported: "Source-supported choice", revisit: "For further study", remaining: "Unanswered", eras: "Decades explored", explored: "films explored", review: "Explore craft" },
+  fr: { heading: "Ma carte des domaines", intro: "Découvrez les domaines et périodes explorés. La carte reflète vos derniers choix, sans évaluer vos compétences.", supported: "Choix étayé", revisit: "À approfondir", remaining: "Sans réponse", eras: "Décennies explorées", explored: "films explorés", review: "Explorer le domaine" },
+  pt: { heading: "O meu mapa de áreas", intro: "Veja as áreas e épocas exploradas. O mapa reflete as últimas escolhas, não uma avaliação de competências.", supported: "Escolha fundamentada", revisit: "A aprofundar", remaining: "Por responder", eras: "Décadas exploradas", explored: "filmes explorados", review: "Explorar área" },
+} satisfies Record<FilmWorkLanguage, Record<string, string>>;
+
 function loadInterests(): WorkshopArea[] {
   try { return parseWorkshopInterests(window.localStorage.getItem(WORKSHOP_INTEREST_KEY)); }
   catch { return []; }
@@ -50,6 +58,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm }: {
   const ui = copy[language];
   const pc = progressCopy[language];
   const lc = learningCopy[language];
+  const mc = mapCopy[language];
   const [interests, setInterests] = useState(loadInterests);
   const [saved, setSaved] = useState(loadProgress);
   const [progressFilter, setProgressFilter] = useState<WorkshopStatus | "all">("all");
@@ -84,6 +93,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm }: {
   const learningRows = useMemo(() => rows.map(row => ({ ...row, questions: row.workshop.questions, answers: saved.data[row.workshop.scenarioId] })), [rows, saved.data]);
   const recommendations = useMemo(() => recommendWorkshops(learningRows, interests), [learningRows, interests]);
   const paths = useMemo(() => buildWorkshopLearningPaths(learningRows), [learningRows]);
+  const practiceMap = useMemo(() => buildWorkshopPracticeMap(learningRows), [learningRows]);
   function toggleInterest(area: WorkshopArea) {
     const next = interests.includes(area) ? interests.filter(value => value !== area) : [...interests, area];
     setInterests(next);
@@ -133,6 +143,17 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm }: {
         <span>{row.introduction}</span><span className="film-guide-labels"><span>{row.questions.length - remaining}/{row.questions.length} {pc.answered}</span>{row.areas.map(a => <span key={a}>{areaLabel(a)}</span>)}</span>
       </button>)}</div>
       {!recommendations.length && <p role="status">{lc.empty}</p>}
+      <h3>{mc.heading}</h3><p>{mc.intro}</p>
+      <div className="film-workshop-map-legend"><span><i className="map-supported" />{mc.supported}</span><span><i className="map-revisit" />{mc.revisit}</span><span><i className="map-remaining" />{mc.remaining}</span></div>
+      <div className="film-workshop-map">{practiceMap.areas.filter(area => area.total > 0).map(area => <div className="film-workshop-map-row" key={area.area}>
+        <strong>{areaLabel(area.area)}</strong><span>{area.answered}/{area.total} {pc.answered}</span>
+        <div className="film-workshop-map-bar" aria-hidden="true"><i className="map-supported" style={{ flexGrow: area.supported }} /><i className="map-revisit" style={{ flexGrow: area.revisit }} /><i className="map-remaining" style={{ flexGrow: area.remaining }} /></div>
+        <small>{area.supported} {mc.supported.toLocaleLowerCase()} · {area.revisit} {mc.revisit.toLocaleLowerCase()} · {area.remaining} {mc.remaining.toLocaleLowerCase()}</small>
+        <button type="button" className="filmverket-secondary-action" onClick={() => { setFilters({ ...initialFilters, area: area.area }); setProgressFilter("all"); setLimit(PAGE_SIZE); document.getElementById("film-workshop-filters")?.scrollIntoView({ block: "start" }); }}>{mc.review}</button>
+      </div>)}</div>
+      <details className="film-workshop-eras"><summary>{mc.eras}: {practiceMap.exploredDecades}/{practiceMap.decades.length}</summary><div className="film-workshop-eras-grid">{practiceMap.decades.map(era => <button key={era.decade} type="button" className="film-guide-card" onClick={() => { setFilters({ ...initialFilters, decade: String(era.decade) }); setProgressFilter("all"); setLimit(PAGE_SIZE); document.getElementById("film-workshop-filters")?.scrollIntoView({ block: "start" }); }}>
+        <strong>{era.decade}–{era.decade + 9}</strong><small>{era.explored}/{era.total} {mc.explored}</small><progress max={era.total} value={era.explored} aria-label={mc.explored} />
+      </button>)}</div></details>
       <h3>{lc.paths}</h3><p>{lc.pathIntro}</p>
       <div className="film-workshop-paths">{paths.filter(path => path.total > 0).map(path => <div className="film-workshop-path" key={path.area}>
         <strong>{areaLabel(path.area)}</strong><span>{path.answered}/{path.total} {pc.answered} · {path.films} {ui.count}</span>

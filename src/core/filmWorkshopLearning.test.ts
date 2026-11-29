@@ -11,9 +11,9 @@ const rows: WorkshopLearningRow[] = [
 ];
 test("recommendations resume incomplete films, prefer selected areas and exclude completed films", () => {
   assert.deepEqual(recommendWorkshops(rows, ["camera"]).map(x => x.row.id), ["resume","recent","old"]);
-  assert.equal(recommendWorkshops(rows, [], 1)[0].row.id, "resume");
+  assert.equal(recommendWorkshops(rows, [], 1)[0]?.row.id, "resume");
   assert.deepEqual(recommendWorkshops(rows, [], 0), []);
-  assert.deepEqual(recommendWorkshops([rows[1]], ["camera"]), []);
+  assert.deepEqual(recommendWorkshops(rows.filter(row => row.id === "done"), ["camera"]), []);
 });
 test("paths count answered craft questions without claiming mastery", () => {
   assert.deepEqual(buildWorkshopLearningPaths(rows).find(x => x.area === "camera"), { area: "camera", answered: 1, total: 4, completed: 1, films: 3 });
