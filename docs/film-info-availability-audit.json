@@ -581,7 +581,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/poor-things",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "3 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_perfect_days_2023",
@@ -589,7 +600,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/perfect-days",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "3 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_goodfellas_1990",
@@ -597,7 +619,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/goodfellas",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "3 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_parasite_2019",
@@ -605,7 +638,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/parasite",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_decision_to_leave_2022",
@@ -613,7 +657,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/decision-to-leave",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "mixed Swedish/Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Från 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_the_brutalist_2024",
@@ -621,7 +676,19 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/the-brutalist",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "3 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 59 kr",
+        "observedNorwegianSubtitles": true,
+        "observedPurchaseBanner": "Kjøp 59 kr (previously 109 kr); historical snapshot only",
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_drive_my_car_2021",
@@ -629,7 +696,19 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/drive-my-car",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "note": "Provider displays 2022; catalogue ID 2021. Director and cast match.",
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_flow_2024",
@@ -637,7 +716,20 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/flow",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "3 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 19 kr",
+        "observedNorwegianSubtitles": null,
+        "observedRentalBanner": "Lei 19 kr (previously 49 kr); historical snapshot only",
+        "note": "No subtitle section displayed; subtitle availability unknown.",
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_the_zone_of_interest_2023",
@@ -645,7 +737,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/the-zone-of-interest",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "last month",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "failed; indexed search result found",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_gravity_2013",
@@ -653,7 +756,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/gravity",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_fallen_leaves_2023",
@@ -661,7 +775,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/fallen-leaves",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "1.1 years",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_flee_2021",
@@ -669,7 +794,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/flee",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_tenet_2020",
@@ -677,7 +813,19 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/tenet",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "observedPurchaseBanner": "Kjøp 59 kr (previously 99 kr); historical snapshot only",
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_top_gun_maverick_2022",
@@ -685,7 +833,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/top-gun-maverick",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "3 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_nomadland_2020",
@@ -693,7 +852,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/nomadland",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_sinners_2025",
@@ -701,7 +871,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/sinners",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 59 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_children_of_men_2006",
@@ -709,7 +890,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/children-of-men",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "3 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_slumdog_millionaire_2008",
@@ -717,7 +909,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/slumdog-millionaire",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "4 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_robocop_1987",
@@ -725,7 +928,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/robocop",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "9 months",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_raging_bull_1980",
@@ -733,7 +947,18 @@
       "provider": "SF Anytime",
       "url": "https://www.sfanytime.com/no/movie/raging-bull",
       "status": "unverified",
-      "review": null
+      "review": {
+        "reviewedOn": "2026-11-29",
+        "source": "provider indexed snapshot",
+        "sourceAgeAsReported": "last year",
+        "pageLanguage": "Norwegian",
+        "directPageAccess": "indexed page retrieved",
+        "observedFromPriceText": "Fra 49 kr",
+        "observedNorwegianSubtitles": true,
+        "rentPriceNok": null,
+        "buyPriceNok": null,
+        "liveMarketVerified": false
+      }
     },
     {
       "filmId": "scenario_ex_machina_2014",
