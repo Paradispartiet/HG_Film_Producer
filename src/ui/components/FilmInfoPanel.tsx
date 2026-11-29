@@ -197,7 +197,16 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
   {"filmId":"scenario_a_hero_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/a-hero","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_cold_war_2018","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/cold-war","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_son_of_saul_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/son-of-saul","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_pina_2011","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/pina","verifiedOn":"2026-11-29","partner":"sf-anytime"}
+  {"filmId":"scenario_pina_2011","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/pina","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_cafe_society_2016","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/cafe-society","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_lobster_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-lobster","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_anatomy_of_a_fall_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/anatomie-dun-chute","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_eight_mountains_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/le-otto-montagne","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_dogtooth_2009","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dogtooth-","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_paterson_2016","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/paterson-2016","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_being_john_malkovich_1999","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/being-john-malkovich-1999","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_land_of_mine_2015","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/under-sanden-2015","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_the_house_that_jack_built_2018","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/the-house-that-jack-built-2018","verifiedOn":"2026-11-29","partner":"viaplay"}
 ];
 
 export function initialMarket(language: FilmWorkLanguage): Market {
