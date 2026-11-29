@@ -42,6 +42,18 @@ const cases = data.SOURCE_BACKED_CASE_WORKSHOPS.map(workshop => {
 assert.equal(cases.length, 614);
 assert.equal(cases.reduce((n, c) => n + c.workshop.questions.length, 0), 1842);
 
+// Each CI shard exercises a disjoint subset of the complete language/case matrix.
+// Local runs retain full coverage by default.
+const shardCount = Number(process.env.FILMWORK_QA_SHARD_COUNT ?? "1");
+const shardIndex = Number(process.env.FILMWORK_QA_SHARD_INDEX ?? "0");
+assert.ok(Number.isInteger(shardCount) && shardCount > 0);
+assert.ok(Number.isInteger(shardIndex) && shardIndex >= 0 && shardIndex < shardCount);
+const journeys = languages.flatMap(language => cases.map(item => ({ language, item })));
+assert.ok(shardCount <= journeys.length);
+const selectedJourneys = journeys.filter((_, index) => index % shardCount === shardIndex);
+assert.ok(selectedJourneys.length > 0);
+console.log(`Workshop shard ${shardIndex + 1}/${shardCount}: ${selectedJourneys.length}/${journeys.length} journeys`);
+
 async function check(browser, language, item) {
   const context = await browser.newContext({
     viewport: tablet ? { width: 768, height: 1024 } : { width: 1440, height: 900 },
@@ -136,13 +148,14 @@ await mkdir(REPORT_DIR, { recursive: true });
 let browser;
 try {
   browser = await (tablet ? webkit : chromium).launch({ headless: true });
-  for (const language of languages) for (const item of cases) await check(browser, language, item);
+  for (const { language, item } of selectedJourneys) await check(browser, language, item);
 } catch (error) {
   failures.push({ setup: String(error?.stack ?? error) });
 } finally { await browser?.close(); }
-await writeFile(resolve(REPORT_DIR, "sourced-workshop-" + (tablet ? "webkit" : "chromium") + "-summary.json"), JSON.stringify({
+await writeFile(resolve(REPORT_DIR, "sourced-workshop-" + (tablet ? "webkit" : "chromium") + `-shard-${shardIndex + 1}-of-${shardCount}-summary.json`), JSON.stringify({
   scope: "614 existing films, 1842 decisions, four languages; real UI clicks, source URLs and preserved progress, but not physical iPad or editorial approval",
-  expected: languages.length * cases.length, passed, failures,
+  shardIndex, shardCount, totalExpected: journeys.length,
+  expected: selectedJourneys.length, passed, failures,
 }, null, 2) + "\n");
-console.log("Sourced workshop " + (tablet ? "WebKit" : "Chromium") + ": " + passed.length + "/" + (languages.length * cases.length) + " passed, " + failures.length + " failures");
-if (failures.length || passed.length !== languages.length * cases.length) process.exitCode = 1;
+console.log("Sourced workshop " + (tablet ? "WebKit" : "Chromium") + ": " + passed.length + "/" + selectedJourneys.length + " passed, " + failures.length + " failures");
+if (failures.length || passed.length !== selectedJourneys.length) process.exitCode = 1;
