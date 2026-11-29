@@ -5,7 +5,7 @@ import { FilmArchivePanel } from "./FilmArchivePanel";
 import { FilmMediaPanel } from "./FilmMediaPanel";
 import { resolveFilmAffiliateLink, type FilmAffiliatePartner } from "../../core/filmInfoAffiliate";
 
-const markets = [
+export const FILM_INFO_MARKETS = [
   { id: "no", label: "Norge", amazon: "www.amazon.de" },
   { id: "uk", label: "United Kingdom", amazon: "www.amazon.co.uk" },
   { id: "us", label: "United States", amazon: "www.amazon.com" },
@@ -13,7 +13,7 @@ const markets = [
   { id: "pt", label: "Portugal", amazon: "www.amazon.es" },
   { id: "br", label: "Brasil", amazon: "www.amazon.com.br" },
 ] as const;
-type Market = typeof markets[number]["id"];
+type Market = typeof FILM_INFO_MARKETS[number]["id"];
 const copy = {
   en: { heading: "Where to watch or buy", market: "Country / market", watch: "Search JustWatch", disc: "Search DVD / Blu-ray on Amazon", note: "Check availability, edition, language, shipping and price with the provider.", offers: "Direct film links", ad: "Advertisement · affiliate link. FilmWork may earn a commission." },
   nb: { heading: "Se, lei eller kjøp filmen", market: "Land / marked", watch: "Søk på JustWatch", disc: "Søk etter DVD / Blu-ray på Amazon", note: "Sjekk tilgjengelighet, utgave, språk, frakt og pris hos leverandøren.", offers: "Direkte filmlenker", ad: "Annonse · annonselenke. FilmWork kan motta provisjon." },
@@ -73,8 +73,12 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
   }
 ];
 
-function initialMarket(language: FilmWorkLanguage): Market {
+export function initialMarket(language: FilmWorkLanguage): Market {
   return language === "nb" ? "no" : language === "fr" ? "fr" : language === "pt" ? "pt" : "uk";
+}
+
+export function getFilmInfoOffers(filmId: string, market: Market) {
+  return verifiedOffers.filter(offer => offer.filmId === filmId && offer.market === market && offer.url.startsWith("https://")).map(offer => ({ ...offer, ...resolveFilmAffiliateLink(filmId, offer.partner, market, offer.url) }));
 }
 
 export function FilmInfoPanel({ filmId, title, year, language }: {
@@ -84,19 +88,19 @@ export function FilmInfoPanel({ filmId, title, year, language }: {
   readonly language: FilmWorkLanguage;
 }) {
   const [selectedMarket, setSelectedMarket] = useState<Market | undefined>();
-  const market = markets.find(item => item.id === (selectedMarket ?? initialMarket(language))) ?? markets[0];
+  const market = FILM_INFO_MARKETS.find(item => item.id === (selectedMarket ?? initialMarket(language))) ?? FILM_INFO_MARKETS[0];
   const ui = copy[language];
   const watchUrl = "https://www.justwatch.com/" + market.id + "/search?q=" + encodeURIComponent(title);
   const discUrl = "https://" + market.amazon + "/s?k=" + encodeURIComponent(title + " " + year + " DVD Blu-ray");
-  const offers = verifiedOffers.filter(offer => offer.filmId === filmId && offer.market === market.id && offer.url.startsWith("https://")).map(offer => ({ ...offer, ...resolveFilmAffiliateLink(filmId, offer.partner, market.id, offer.url) }));
+  const offers = getFilmInfoOffers(filmId, market.id);
   return (
     <section className="film-info-panel" aria-label={ui.heading}>
       <h3>{ui.heading}</h3>
       <p className="film-info-title">{title} ({year})</p>
       <label><span>{ui.market}</span><select value={market.id} onChange={event => {
-        const next = markets.find(item => item.id === event.target.value);
+        const next = FILM_INFO_MARKETS.find(item => item.id === event.target.value);
         if (next) setSelectedMarket(next.id);
-      }}>{markets.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+      }}>{FILM_INFO_MARKETS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
       <FilmArchivePanel filmId={filmId} title={title} year={year} language={language} market={market.id} />
       {offers.length > 0 && <div className="film-info-offers"><h4>{ui.offers}</h4>
         {offers.some(offer => offer.affiliate) && <p className="film-info-ad">{ui.ad}</p>}
