@@ -1,4 +1,4 @@
-export type FilmAffiliatePartner = "sf-anytime" | "amazon" | "apple";
+export type FilmAffiliatePartner = "sf-anytime" | "amazon" | "apple" | "viaplay";
 export type FilmAffiliateMarket = "no" | "uk" | "us" | "fr" | "pt" | "br";
 
 export interface FilmAffiliateAgreement {
@@ -22,6 +22,7 @@ export const FILM_AFFILIATE_AGREEMENTS: readonly FilmAffiliateAgreement[] = [
   { partner: "sf-anytime", market: "no", status: "pending" },
   { partner: "amazon", market: "no", status: "pending" },
   { partner: "apple", market: "no", status: "pending" },
+  { partner: "viaplay", market: "no", status: "pending" },
 ];
 export const FILM_AFFILIATE_LINKS: readonly FilmAffiliateLink[] = [];
 
