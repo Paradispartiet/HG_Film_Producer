@@ -206,7 +206,17 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
   {"filmId":"scenario_paterson_2016","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/paterson-2016","verifiedOn":"2026-11-29","partner":"viaplay"},
   {"filmId":"scenario_being_john_malkovich_1999","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/being-john-malkovich-1999","verifiedOn":"2026-11-29","partner":"viaplay"},
   {"filmId":"scenario_land_of_mine_2015","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/under-sanden-2015","verifiedOn":"2026-11-29","partner":"viaplay"},
-  {"filmId":"scenario_the_house_that_jack_built_2018","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/the-house-that-jack-built-2018","verifiedOn":"2026-11-29","partner":"viaplay"}
+  {"filmId":"scenario_the_house_that_jack_built_2018","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/the-house-that-jack-built-2018","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_crash_2004","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/crash-2004","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_the_road_warrior_1981","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/mad-max-2-the-road-warrior","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_gone_with_the_wind_1939","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/gone-with-the-wind","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_princess_mononoke_1997","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/princess-mononoke","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_spider_man_across_the_spider_verse_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/spider-man-across-the-spider-verse","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_furiosa_a_mad_max_saga_2024","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/furiosa-a-mad-max-saga-2024","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_killers_of_the_flower_moon_2023","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/killers-of-the-flower-moon-2023","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_boyz_n_the_hood_1991","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/boyz-n-the-hood-1991","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_scarface_1932","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/scarface-1932","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_boys_dont_cry_1999","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/boys-dont-cry-1999","verifiedOn":"2026-11-29","partner":"viaplay"}
 ];
 
 export function initialMarket(language: FilmWorkLanguage): Market {
