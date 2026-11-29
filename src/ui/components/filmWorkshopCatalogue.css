@@ -6,3 +6,7 @@
 .film-workshop-progress { display: grid; gap: .6rem; padding: 1rem; background: #15191f; border: 1px solid #454b55; border-radius: .5rem; }
 .film-workshop-progress h3 { margin: 0; }
 .film-workshop-catalogue progress { width: 100%; accent-color: #f0cf82; }
+.film-workshop-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: .65rem; }
+.film-workshop-path { display: grid; gap: .5rem; padding: .75rem; border: 1px solid #454b55; border-radius: .4rem; }
+.film-workshop-path span { color: #bec4cf; font-size: .85rem; }
+.film-workshop-learning h3:not(:first-child) { margin-top: .6rem; }

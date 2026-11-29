@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { WORKSHOP_PROGRESS_KEY, parseWorkshopProgress, getWorkshopProgress, validWorkshopAnswers, recordWorkshopAnswer, resetWorkshopAnswers, type WorkshopProgress, type WorkshopStatus } from "../../core/filmWorkshopProgress";
+import { WORKSHOP_INTEREST_KEY, WORKSHOP_AREAS, parseWorkshopInterests, buildWorkshopLearningPaths, recommendWorkshops, type WorkshopArea } from "../../core/filmWorkshopLearning";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import { filterWorkshopCatalogue, workshopDecade } from "../../core/filmWorkshopCatalogue";
 import type { FilmScenarioSeed } from "../data/filmScenarios";
@@ -27,6 +28,17 @@ function loadProgress() {
   catch { return { data: {} as WorkshopProgress, available: false }; }
 }
 
+const learningCopy = {
+  nb: { interests: "Mine faginteresser", recommended: "Anbefalt for deg", resume: "Fortsett", discover: "Utforsk", paths: "Faglige læringsstier", pathIntro: "Utforsk verksteder i hvert fag. Fremdriften viser besvarte oppgaver, ikke en vurdering av kompetanse.", recommendationIntro: "Påbegynte verksteder først, deretter ubesvarte oppgaver innen valgte fag. Uten fagvalg vises et utvalg fra ulike tiår.", empty: "Ingen flere uferdige verksteder i dette utvalget.", browse: "Vis verksteder", storage: "Fagvalgene lagres på denne enheten." },
+  en: { interests: "My craft interests", recommended: "Recommended for you", resume: "Continue", discover: "Explore", paths: "Craft learning paths", pathIntro: "Explore workshops in each craft. Progress measures answered exercises, not assessed competence.", recommendationIntro: "Unfinished workshops first, then unanswered exercises in your chosen crafts. With no selection, explore different decades.", empty: "No further unfinished workshops in this selection.", browse: "Browse workshops", storage: "Craft preferences are saved on this device." },
+  fr: { interests: "Mes centres d’intérêt", recommended: "Recommandé pour vous", resume: "Continuer", discover: "Explorer", paths: "Parcours par domaine", pathIntro: "Explorez les ateliers par domaine. La progression mesure les réponses, pas les compétences évaluées.", recommendationIntro: "Ateliers commencés d’abord, puis exercices sans réponse dans les domaines choisis. Sans choix, découvrez différentes décennies.", empty: "Aucun autre atelier inachevé dans cette sélection.", browse: "Voir les ateliers", storage: "Les préférences sont enregistrées sur cet appareil." },
+  pt: { interests: "Os meus interesses", recommended: "Recomendado para si", resume: "Continuar", discover: "Explorar", paths: "Percursos por área", pathIntro: "Explore oficinas por área. O progresso mede respostas, não competências avaliadas.", recommendationIntro: "Primeiro as oficinas iniciadas, depois exercícios por responder nas áreas escolhidas. Sem seleção, explore diferentes décadas.", empty: "Não há mais oficinas por concluir nesta seleção.", browse: "Ver oficinas", storage: "As preferências são guardadas neste dispositivo." },
+} satisfies Record<FilmWorkLanguage, Record<string, string>>;
+
+function loadInterests(): WorkshopArea[] {
+  try { return parseWorkshopInterests(window.localStorage.getItem(WORKSHOP_INTEREST_KEY)); }
+  catch { return []; }
+}
 const PAGE_SIZE = 48;
 const initialFilters = { query: "", decade: "all", area: "all", director: "all" };
 
@@ -37,6 +49,8 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm }: {
 }) {
   const ui = copy[language];
   const pc = progressCopy[language];
+  const lc = learningCopy[language];
+  const [interests, setInterests] = useState(loadInterests);
   const [saved, setSaved] = useState(loadProgress);
   const [progressFilter, setProgressFilter] = useState<WorkshopStatus | "all">("all");
   const [filters, setFilters] = useState(initialFilters);
@@ -66,6 +80,18 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm }: {
     const data = update(current);
     try { window.localStorage.setItem(WORKSHOP_PROGRESS_KEY, JSON.stringify(data)); setSaved({ data, available: true }); }
     catch { setSaved({ data, available: false }); }
+  }
+  const learningRows = useMemo(() => rows.map(row => ({ ...row, questions: row.workshop.questions, answers: saved.data[row.workshop.scenarioId] })), [rows, saved.data]);
+  const recommendations = useMemo(() => recommendWorkshops(learningRows, interests), [learningRows, interests]);
+  const paths = useMemo(() => buildWorkshopLearningPaths(learningRows), [learningRows]);
+  function toggleInterest(area: WorkshopArea) {
+    const next = interests.includes(area) ? interests.filter(value => value !== area) : [...interests, area];
+    setInterests(next);
+    try { window.localStorage.setItem(WORKSHOP_INTEREST_KEY, JSON.stringify(next)); } catch { /* session-only preference */ }
+  }
+  function openWorkshop(id: string) {
+    setSelectedId(id);
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
   const selected = rows.find(row => row.id === selectedId);
   function change<K extends keyof typeof initialFilters>(key: K, value: string) {
@@ -98,14 +124,30 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm }: {
       <div className="film-guide-filters" role="group" aria-label={pc.heading}>{(["all", "new", "started", "completed"] as const).map(status => <button type="button" key={status} aria-pressed={status === progressFilter} onClick={() => { setProgressFilter(status); setLimit(PAGE_SIZE); }}>{pc[status]} ({status === "all" ? rows.length : [...statusById.values()].filter(s => s.status === status).length})</button>)}</div>
       <p className="film-workshop-notice">{saved.available ? pc.local : pc.unavailable}</p>
     </section>
-    <div className="film-guide-controls">
+    <section className="film-workshop-progress film-workshop-learning">
+      <h3>{lc.interests}</h3>
+      <div className="film-guide-filters" role="group" aria-label={lc.interests}>{WORKSHOP_AREAS.map(area => <button type="button" key={area} aria-pressed={interests.includes(area)} onClick={() => toggleInterest(area)}>{areaLabel(area)}</button>)}</div>
+      <h3>{lc.recommended}</h3><p>{lc.recommendationIntro}</p>
+      <div className="film-guide-grid">{recommendations.map(({ row, started, remaining }) => <button className="film-guide-card" type="button" key={row.id} onClick={() => openWorkshop(row.id)}>
+        <span className="film-guide-year">{row.year} · {started ? lc.resume : lc.discover}</span><strong>{row.title}</strong><small>{row.directors.join(", ")}</small>
+        <span>{row.introduction}</span><span className="film-guide-labels"><span>{row.questions.length - remaining}/{row.questions.length} {pc.answered}</span>{row.areas.map(a => <span key={a}>{areaLabel(a)}</span>)}</span>
+      </button>)}</div>
+      {!recommendations.length && <p role="status">{lc.empty}</p>}
+      <h3>{lc.paths}</h3><p>{lc.pathIntro}</p>
+      <div className="film-workshop-paths">{paths.filter(path => path.total > 0).map(path => <div className="film-workshop-path" key={path.area}>
+        <strong>{areaLabel(path.area)}</strong><span>{path.answered}/{path.total} {pc.answered} · {path.films} {ui.count}</span>
+        <progress max={path.total} value={path.answered} aria-label={areaLabel(path.area)} />
+        <button type="button" className="filmverket-secondary-action" onClick={() => { setFilters({ ...initialFilters, area: path.area }); setProgressFilter("all"); setLimit(PAGE_SIZE); document.getElementById("film-workshop-filters")?.scrollIntoView({ block: "start" }); }}>{lc.browse}</button>
+      </div>)}</div>
+    </section>
+    <div className="film-guide-controls" id="film-workshop-filters">
       <label>{ui.search}<input type="search" value={filters.query} onChange={e => change("query", e.target.value)} /></label>
       <label>{ui.decade}<select value={filters.decade} onChange={e => change("decade", e.target.value)}><option value="all">{ui.all}</option>{decades.map(d => <option key={d} value={d}>{d}–{Number(d)+9}</option>)}</select></label>
       <label>{ui.director}<select value={filters.director} onChange={e => change("director", e.target.value)}><option value="all">{ui.all}</option>{directors.map(d => <option key={d} value={d}>{d}</option>)}</select></label>
       <label>{ui.area}<select value={filters.area} onChange={e => change("area", e.target.value)}><option value="all">{ui.all}</option>{areas.map(a => <option key={a} value={a}>{areaLabel(a)}</option>)}</select></label>
     </div>
     <div className="film-workshop-results"><p role="status">{Math.min(limit, matches.length)} / {matches.length} {ui.count}</p><button type="button" className="filmverket-secondary-action" onClick={() => { setFilters(initialFilters); setProgressFilter("all"); setLimit(PAGE_SIZE); }}>{ui.reset}</button></div>
-    <div className="film-guide-grid">{matches.slice(0, limit).map(row => <button type="button" key={row.id} className="film-guide-card" onClick={() => { setSelectedId(row.id); window.scrollTo({ top: 0, behavior: "auto" }); }}>
+    <div className="film-guide-grid">{matches.slice(0, limit).map(row => <button type="button" key={row.id} className="film-guide-card" onClick={() => openWorkshop(row.id)}>
       <span className="film-guide-year">{row.year}</span><strong>{row.title}</strong><small>{row.directors.join(", ")}</small>
       <span>{row.introduction}</span><span className="film-guide-labels">{row.areas.map(a => <span key={a}>{areaLabel(a)}</span>)}<span>{row.workshop.questions.length} {ui.tasks}</span><span>{pc[statusById.get(row.id)?.status ?? "new"]} · {statusById.get(row.id)?.answered ?? 0}/{row.workshop.questions.length}</span></span>
     </button>)}</div>
