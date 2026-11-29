@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import "./filmInfoPanel.css";
+import { FilmArchivePanel } from "./FilmArchivePanel";
 import { FilmMediaPanel } from "./FilmMediaPanel";
 import { resolveFilmAffiliateLink, type FilmAffiliatePartner } from "../../core/filmInfoAffiliate";
 
@@ -96,6 +97,7 @@ export function FilmInfoPanel({ filmId, title, year, language }: {
         const next = markets.find(item => item.id === event.target.value);
         if (next) setSelectedMarket(next.id);
       }}>{markets.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+      <FilmArchivePanel filmId={filmId} title={title} year={year} language={language} market={market.id} />
       {offers.length > 0 && <div className="film-info-offers"><h4>{ui.offers}</h4>
         {offers.some(offer => offer.affiliate) && <p className="film-info-ad">{ui.ad}</p>}
         {offers.map(offer => <div key={offer.url}>
