@@ -61,3 +61,7 @@ Added 33 unique IDs from the existing seed catalogue and corresponding Norwegian
 ### Batch 4 — 102 direct links
 
 19 additional Norwegian SF Anytime pages with explicit price display were reviewed on 2026-11-29. All 19 film IDs were checked against the existing seed catalogue. The registry now contains 102 distinct film IDs, including original Halloween (1978), Troll Hunter (2010), The Guilty (2018), and WALL·E (2008). Excluded unavailable titles and wrong editions, including the 2020 film The Hunt, and snapshots with ambiguous market language. Prices are not persisted; current checkout availability and complete runtime coverage remain unverified. No affiliate activation.
+
+### Batch 5 — 120 direct links
+
+Added 18 distinct film IDs checked against the seed or expansion source and Norwegian-language SF Anytime title pages showing price in retrieved search/page snapshots on 2026-11-29. Examples: Birdman, Nebraska, Mommy, Sunset Boulevard, Raiders of the Lost Ark, Amour, 28 Days Later, Crouching Tiger Hidden Dragon, Kinds of Kindness. Omitted unavailable titles (e.g. 12 Angry Men, Holy Motors, The Boy and the Heron), wrong editions, ambiguous locale and inaccessible pages. Source snapshots may be old (Sunset Boulevard approx. 1.7 years); no live checkout verification. Existing links not re-audited. No affiliate activation. Registry total is 120 unique IDs; actual runtime coverage may differ. Stacked on #912 pending release of the 102-link version.
