@@ -6,6 +6,7 @@ import { STUDIO_CAREER_APP_SHELL_COPY } from "../core/studioCareerAppShellCopy";
 import { FILMWORK_PLATFORM_COPY } from "../core/filmWorkPlatformCopy";
 import { STUDIO_CAREER_SUMMARY_COPY } from "../core/studioCareerSummaryCopy";
 import { STUDIO_CAREER_WORKSPACE_COPY } from "../core/studioCareerWorkspaceCopy";
+import { FilmInfoRevenueRoom } from "./components/FilmInfoRevenueRoom";
 import { CareerApplicationPanel } from "./components/CareerApplicationPanel";
 import { CareerPanel } from "./components/CareerPanel";
 import { CompletedPhaseRow } from "./components/CompletedPhaseRow";
@@ -123,7 +124,7 @@ export function App() {
 function DemoDashboard() {
   const [language] = useFilmWorkLanguage();
   const copy = STUDIO_CAREER_APP_SHELL_COPY[language].demo;
-  return <><StudioHeader studio={demo.studio} /><main><div className="dashboard-intro"><div><span className="eyebrow">{copy.kicker}</span><h2>{copy.heading}</h2></div><p>{copy.intro}</p></div><div className="dashboard-grid"><div className="dashboard-main"><ProjectPipeline project={demo.filmProject} steps={demo.pipelineSteps} /><ReleasePanel release={demo.releaseOutcome} /></div><aside className="dashboard-side"><CareerPanel career={demo.careerState} /><FilmResultPanel result={demo.filmResult} /><SystemStatusPanel engines={demo.representedEngines} /></aside></div></main></>;
+  return <><StudioHeader studio={demo.studio} /><main><div className="dashboard-intro"><div><span className="eyebrow">{copy.kicker}</span><h2>{copy.heading}</h2></div><p>{copy.intro}</p></div><div className="dashboard-grid"><div className="dashboard-main"><ProjectPipeline project={demo.filmProject} steps={demo.pipelineSteps} /><ReleasePanel release={demo.releaseOutcome} /></div><aside className="dashboard-side"><CareerPanel career={demo.careerState} /><FilmResultPanel result={demo.filmResult} /><SystemStatusPanel engines={demo.representedEngines} /></aside></div><FilmInfoRevenueRoom /></main></>;
 }
 
 function getRunContext(run: ProjectSetupRun | import("./demo/createNextProjectStepRun").NextProjectStepResult) { return createProjectRunContext(run as ProjectSetupRun & import("./demo/createNextProjectStepRun").NextProjectStepResult); }
