@@ -246,6 +246,11 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_dunkirk_2017","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/dunkirk/umc.cmc.92rtp3fxthxcj84etmv1ymj5","verifiedOn":"2026-11-29","partner":"apple"},
   {"filmId":"scenario_the_social_network_2010","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-social-network/umc.cmc.36jj4rzu3eh9jk7uhicvr4vhb?l=nb","verifiedOn":"2026-11-29","partner":"apple"},
   {"filmId":"scenario_moonlight_2016","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/moonlight/umc.cmc.p9d5zx37x34vvepbrgtjtfm4","verifiedOn":"2026-11-29","partner":"apple"},
-  {"filmId":"scenario_blade_runner_1982","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/blade-runner-the-final-cut/umc.cmc.2f7fxf8y3u7yidd1b24vm65hv","verifiedOn":"2026-11-29","partner":"apple","edition":"Final Cut"}
+  {"filmId":"scenario_blade_runner_1982","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/blade-runner-the-final-cut/umc.cmc.2f7fxf8y3u7yidd1b24vm65hv","verifiedOn":"2026-11-29","partner":"apple","edition":"Final Cut"},
+  {"filmId":"scenario_forrest_gump_1994","url":"https://tv.apple.com/no/movie/forrest-gump/umc.cmc.5ov9f55aw8qvmd5pumhgnwu3e","market":"no","provider":"Apple TV","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_the_truman_show_1998","url":"https://tv.apple.com/no/movie/the-truman-show/umc.cmc.3thpf98o5diknnctdycef69fu?l=nb","market":"no","provider":"Apple TV","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_the_terminator_1984","url":"https://tv.apple.com/no/movie/the-terminator/umc.cmc.14nmbhqhdyj6b4dfol85fpoou","market":"no","provider":"Apple TV","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_the_piano_1993","url":"https://tv.apple.com/no/movie/the-piano/umc.cmc.7g5rk9u4tjrkaovu6tbgg2tx","market":"no","provider":"Apple TV","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_brokeback_mountain_2005","url":"https://tv.apple.com/no/movie/brokeback-mountain/umc.cmc.rgagpqyoonuqiddm96d66tu2","market":"no","provider":"Apple TV","verifiedOn":"2026-11-29","partner":"apple"}
 ];
 
