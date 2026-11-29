@@ -21,3 +21,15 @@ Public indexed SF Anytime Norwegian listings were checked for Back to the Future
 ## FilmInfo 1.2 — official media
 
 Five pilot films now have curated studio media: three anniversary trailers (Back to the Future, Blade Runner Final Cut, Titanic), one official film page with trailer (Pulp Fiction, Miramax), and one official clip (The Matrix, Warner Bros.). Back to the Future and Titanic additionally link to studio film pages. External links only; no autoplay, iframe, API key, remote image load or tracking. The poster model requires an approved asset, credit and rights URL; no unlicensed poster files have been added. The commercial display permission must be documented before uploading posters. Missing media produces no empty panel. Review sources and edition labels when expanding.
+
+## FilmInfo 1.3 — affiliate approval gate (2026-11-29)
+
+The central registry in src/core/filmInfoAffiliate.ts defaults to pending agreements and no tracking links. A dated approved agreement and exact film/market/provider/destination match are required to activate a supplied HTTPS affiliate link. Pending or paused agreements retain the ordinary link. Prominent localized advertising disclosure precedes the commercial offers and sponsored links carry a rel attribute. No user identifiers, tracking scripts or secrets are added. Currently only the direct SF Anytime pilot offers are connected to this resolver; other providers require verified film-specific destinations and approved links before activation.
+
+### Applications and evidence
+
+- SF Anytime / Tradedoubler: https://directory.tradedoubler.com/en/programs/284642-SF-Anytime (Finnish listing; Norwegian program and commission require confirmation).
+- Amazon Germany: https://partnernet.amazon.de/ and https://partnernet.amazon.de/help/node/topic/GRXPHT8U84RAYDXZ (confirm market eligibility, website approval, qualifying products, disclosure wording, and rate for direct versus search links).
+- Apple: https://performance-partners.apple.com/partners and https://performance-partners.apple.com/commissions-payments (limited admissions; published 7% sales rate for TV and movies, not a guaranteed FilmWork rate).
+
+Before activation: register the actual legal publisher and production URL, accept terms only through the authorized account holder, document market approval, generate links through partner tools, confirm destinations and disclosures, and reconcile conversions with provider reports. Do not store tax/bank data or credentials in GitHub. Review advertising and privacy requirements before tracking or analytics. No applications have been submitted or agreements accepted by this change.
