@@ -26,3 +26,16 @@ The UI now requires explicit rent or buy availability, authorized feed or live p
 - Build adapter against documented sample; check wrong film edition, wrong country, stale feed, unknown prices, unavailable offers and failed sync. Test with a small pilot before full catalogue sync.
 - Keep all 193 registered links; 77 snapshot reviews are historical evidence only.
 - Do not publish current offers or activate tracking on the basis of these reviews.
+
+## Partner eligibility gate — 2026-11-29
+Adtraction's Norwegian guidelines dated 2026-09-29 specify original Norwegian content, established real traffic, professional design, and no channels primarily consisting of clearly AI-generated content. Indicative thresholds: about 20,000 monthly website visitors or 30,000 app users/downloads. FilmWork's measured audience and eligibility have not been established. Do not claim invented traffic or conceal the role of AI. Register only the actual live FilmWork website as its own channel, not an unrelated project. Approval of the channel precedes application to Viaplay NO. The owner must review and accept partner terms. No account or application has been submitted.
+
+Sources:
+- https://adtraction.com/no/blog/krav-og-retningslinjer-for-partnere-i-adtraction/
+- https://help.adtraction.com/en/articles/12011193-how-do-i-register-a-channel
+- https://help.adtraction.com/en/articles/12052590-how-do-i-apply-to-a-brand
+
+Suggested pre-application inquiry (draft, not sent):
+"Hei! FilmWork er en flerspråklig filmfaglig plattform med filmhistorie og interaktive produksjonsverksteder. Vi ønsker å vise relevante norske leie- og kjøpslenker på filmsidene. Vi benytter KI i deler av utviklingen og innholdsarbeidet. Kan dere avklare om denne typen plattform kan vurderes for Viaplay NO, hvilke krav som gjelder for trafikk og redaksjonell kvalitet, og om programmet tilbyr en norsk produktfeed for Store med direkte filmlenker og oppdatert tilgjengelighet? Vi ønsker ikke å aktivere sporing eller publisere priser før vilkår og datatilgang er avklart."
+
+If not eligible, keep provider links non-commercial and unconfirmed; investigate direct licensing and alternative partners separately. Do not build an adapter against guessed API fields.
