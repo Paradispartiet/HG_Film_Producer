@@ -15,23 +15,34 @@ export const FILM_INFO_MARKETS = [
 ] as const;
 type Market = typeof FILM_INFO_MARKETS[number]["id"];
 const copy = {
-  en: { heading: "Where to watch or buy", market: "Country / market", watch: "Search JustWatch", disc: "Search DVD / Blu-ray on Amazon", note: "Check availability, edition, language, shipping and price with the provider.", offers: "Direct film links", ad: "Advertisement · affiliate link. FilmWork may earn a commission." },
-  nb: { heading: "Se, lei eller kjøp filmen", market: "Land / marked", watch: "Søk på JustWatch", disc: "Søk etter DVD / Blu-ray på Amazon", note: "Sjekk tilgjengelighet, utgave, språk, frakt og pris hos leverandøren.", offers: "Direkte filmlenker", ad: "Annonse · annonselenke. FilmWork kan motta provisjon." },
-  fr: { heading: "Voir, louer ou acheter le film", market: "Pays / marché", watch: "Rechercher sur JustWatch", disc: "Rechercher un DVD / Blu-ray sur Amazon", note: "Vérifiez la disponibilité, l’édition, la langue, la livraison et le prix auprès du fournisseur.", offers: "Liens directs vers le film", ad: "Publicité · lien affilié. FilmWork peut percevoir une commission." },
-  pt: { heading: "Ver, alugar ou comprar o filme", market: "País / mercado", watch: "Pesquisar no JustWatch", disc: "Pesquisar DVD / Blu-ray na Amazon", note: "Confirme a disponibilidade, edição, idioma, envio e preço junto do fornecedor.", offers: "Ligações diretas para o filme", ad: "Publicidade · ligação de afiliado. FilmWork pode receber uma comissão." },
+  en: { heading: "Where to watch or buy", market: "Country / market", watch: "Search JustWatch", disc: "Search DVD / Blu-ray on Amazon", note: "Check availability, edition, language, shipping and price with the provider.", offers: "Provider pages", unverified: "Availability not confirmed — check with provider", confirmed: "Availability checked", rent: "Rent", buy: "Buy", subtitles: "Norwegian subtitles", yes: "Yes", no: "No", ad: "Advertisement · affiliate link. FilmWork may earn a commission." },
+  nb: { heading: "Se, lei eller kjøp filmen", market: "Land / marked", watch: "Søk på JustWatch", disc: "Søk etter DVD / Blu-ray på Amazon", note: "Sjekk tilgjengelighet, utgave, språk, frakt og pris hos leverandøren.", offers: "Filmer hos leverandører", unverified: "Tilgjengelighet ikke bekreftet – sjekk hos leverandøren", confirmed: "Tilgjengelighet kontrollert", rent: "Leie", buy: "Kjøp", subtitles: "Norske undertekster", yes: "Ja", no: "Nei", ad: "Annonse · annonselenke. FilmWork kan motta provisjon." },
+  fr: { heading: "Voir, louer ou acheter le film", market: "Pays / marché", watch: "Rechercher sur JustWatch", disc: "Rechercher un DVD / Blu-ray sur Amazon", note: "Vérifiez la disponibilité, l’édition, la langue, la livraison et le prix auprès du fournisseur.", offers: "Pages des fournisseurs", unverified: "Disponibilité non confirmée — vérifier auprès du fournisseur", confirmed: "Disponibilité vérifiée", rent: "Location", buy: "Achat", subtitles: "Sous-titres norvégiens", yes: "Oui", no: "Non", ad: "Publicité · lien affilié. FilmWork peut percevoir une commission." },
+  pt: { heading: "Ver, alugar ou comprar o filme", market: "País / mercado", watch: "Pesquisar no JustWatch", disc: "Pesquisar DVD / Blu-ray na Amazon", note: "Confirme a disponibilidade, edição, idioma, envio e preço junto do fornecedor.", offers: "Páginas dos fornecedores", unverified: "Disponibilidade não confirmada — consulte o fornecedor", confirmed: "Disponibilidade verificada", rent: "Aluguer", buy: "Compra", subtitles: "Legendas em norueguês", yes: "Sim", no: "Não", ad: "Publicidade · ligação de afiliado. FilmWork pode receber uma comissão." },
 } satisfies Record<FilmWorkLanguage, Record<string, string>>;
 
-type VerifiedFilmOffer = {
+type FilmAvailability = {
+  readonly status: "available" | "unavailable" | "unverified";
+  readonly checkedOn: string;
+  readonly evidenceUrl: string;
+  readonly rentPriceNok?: number;
+  readonly buyPriceNok?: number;
+  readonly norwegianSubtitles?: boolean;
+};
+
+type RegisteredFilmOffer = {
   readonly filmId: string;
   readonly market: Market;
   readonly provider: string;
   readonly url: string;
+  // Legacy field: date the provider page was registered, not proof of current availability.
   readonly verifiedOn: string;
+  readonly availability?: FilmAvailability;
   readonly partner: FilmAffiliatePartner;
   readonly edition?: string;
 };
-// Provider pages checked via indexed Norwegian listings on 2026-11-29. No affiliate tags are active.
-const verifiedOffers: readonly VerifiedFilmOffer[] = [
+// Indexed provider pages only. Availability stays unverified until separately evidenced.
+const registeredOffers: readonly RegisteredFilmOffer[] = [
   {
     "filmId": "scenario_back_to_the_future_1985",
     "market": "no",
@@ -267,7 +278,16 @@ export function initialMarket(language: FilmWorkLanguage): Market {
 }
 
 export function getFilmInfoOffers(filmId: string, market: Market) {
-  return verifiedOffers.filter(offer => offer.filmId === filmId && offer.market === market && offer.url.startsWith("https://")).map(offer => ({ ...offer, ...resolveFilmAffiliateLink(filmId, offer.partner, market, offer.url) }));
+  return registeredOffers
+    .filter(offer => offer.filmId === filmId && offer.market === market && offer.url.startsWith("https://") && offer.availability?.status !== "unavailable")
+    .map(offer => {
+      const confirmed = offer.availability?.status === "available";
+      return {
+        ...offer,
+        confirmed,
+        ...(confirmed ? resolveFilmAffiliateLink(filmId, offer.partner, market, offer.url) : { url: offer.url, affiliate: false }),
+      };
+    });
 }
 
 export function FilmInfoPanel({ filmId, title, year, language }: {
@@ -295,7 +315,12 @@ export function FilmInfoPanel({ filmId, title, year, language }: {
         {offers.some(offer => offer.affiliate) && <p className="film-info-ad">{ui.ad}</p>}
         {offers.map(offer => <div key={offer.url}>
           <a href={offer.url} target="_blank" rel={offer.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}>{offer.affiliate ? ui.ad.split(" · ")[0] + " · " : ""}{offer.provider}{offer.edition ? " · " + offer.edition : ""}</a>
-          <small>{offer.verifiedOn}{offer.affiliate ? " · " + ui.ad : ""}</small>
+          <small>{offer.confirmed && offer.availability ? ui.confirmed + " · " + offer.availability.checkedOn : ui.unverified}{offer.affiliate ? " · " + ui.ad : ""}</small>
+          {offer.confirmed && offer.availability && <>
+            {offer.availability.rentPriceNok !== undefined && <small>{ui.rent}: {offer.availability.rentPriceNok} NOK</small>}
+            {offer.availability.buyPriceNok !== undefined && <small>{ui.buy}: {offer.availability.buyPriceNok} NOK</small>}
+            {offer.availability.norwegianSubtitles !== undefined && <small>{ui.subtitles}: {offer.availability.norwegianSubtitles ? ui.yes : ui.no}</small>}
+          </>}
         </div>)}
       </div>}
       <div className="film-info-links">
