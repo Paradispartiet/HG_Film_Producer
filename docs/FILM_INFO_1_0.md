@@ -1,0 +1,47 @@
+# FilmInfo 1.0
+
+Film Atlas already gives films shareable routes. FilmInfo adds a compact watch/buy section to canonical film pages and editorial candidate pages, using existing IDs and the four FilmWork languages (en, nb, fr, pt).
+
+## Availability and markets
+
+The initial links are provider search links, not verified availability or offers. The initial market follows UI language, not geolocation; users may select another market. Norwegian and Portuguese physical-media searches use German and Spanish Amazon stores respectively; shipping, region codes and language must be confirmed by the buyer. No partner tracking or analytics are enabled.
+
+## Affiliate rollout
+
+Activate only after provider acceptance and verification of permitted URL format, markets, eligible products, commission terms and disclosure requirements. Maintain film-specific offers by stable film ID, market, provider, exact HTTPS URL, verification date and affiliate status. Mark affiliate links visibly and use rel=sponsored. Keep noncommercial and legal free options visible. Do not infer availability, price or commission from search results. Review poster and trailer licensing separately before adding media.
+
+## Acceptance
+
+Check four UI languages, six market selections, unknown/unavailable films, keyboard and mobile layout, external search URLs, and preservation of existing workshop navigation and saved progress. Test provider-specific URLs in each target market. Future work: direct verified offers, dedicated film-info route if needed, partner reporting and privacy-reviewed aggregate analytics.
+
+## FilmInfo 1.1 — first Norwegian pilot (2026-11-29)
+
+Public indexed SF Anytime Norwegian listings were checked for Back to the Future (1985), Blade Runner (1982), Pulp Fiction (1994), Titanic (1997) and The Matrix (1999). They showed rental/purchase listings. Direct links are non-affiliate; no price is stored. Blade Runner refers to the provider's ordinary 1982 listing, not its separate Final Cut listing. Confirm live availability, version and price at checkout. Other markets retain search links. No purchase or partner signup has been made.
+
+## FilmInfo 1.2 — official media
+
+Five pilot films now have curated studio media: three anniversary trailers (Back to the Future, Blade Runner Final Cut, Titanic), one official film page with trailer (Pulp Fiction, Miramax), and one official clip (The Matrix, Warner Bros.). Back to the Future and Titanic additionally link to studio film pages. External links only; no autoplay, iframe, API key, remote image load or tracking. The poster model requires an approved asset, credit and rights URL; no unlicensed poster files have been added. The commercial display permission must be documented before uploading posters. Missing media produces no empty panel. Review sources and edition labels when expanding.
+
+## FilmInfo 1.3 — affiliate approval gate (2026-11-29)
+
+The central registry in src/core/filmInfoAffiliate.ts defaults to pending agreements and no tracking links. A dated approved agreement and exact film/market/provider/destination match are required to activate a supplied HTTPS affiliate link. Pending or paused agreements retain the ordinary link. Prominent localized advertising disclosure precedes the commercial offers and sponsored links carry a rel attribute. No user identifiers, tracking scripts or secrets are added. Currently only the direct SF Anytime pilot offers are connected to this resolver; other providers require verified film-specific destinations and approved links before activation.
+
+### Applications and evidence
+
+- SF Anytime / Tradedoubler: https://directory.tradedoubler.com/en/programs/284642-SF-Anytime (Finnish listing; Norwegian program and commission require confirmation).
+- Amazon Germany: https://partnernet.amazon.de/ and https://partnernet.amazon.de/help/node/topic/GRXPHT8U84RAYDXZ (confirm market eligibility, website approval, qualifying products, disclosure wording, and rate for direct versus search links).
+- Apple: https://performance-partners.apple.com/partners and https://performance-partners.apple.com/commissions-payments (limited admissions; published 7% sales rate for TV and movies, not a guaranteed FilmWork rate).
+
+Before activation: register the actual legal publisher and production URL, accept terms only through the authorized account holder, document market approval, generate links through partner tools, confirm destinations and disclosures, and reconcile conversions with provider reports. Do not store tax/bank data or credentials in GitHub. Review advertising and privacy requirements before tracking or analytics. No applications have been submitted or agreements accepted by this change.
+
+## FilmInfo 1.4 — local revenue room
+
+Open the existing developer dashboard with ?dev=1 before the hash. The revenue room displays public partner agreement statuses and active registered links, and allows temporary manual entry of aggregate partner reports by period and currency: clicks, approved sales, approved commission and paid commission. Conversion and commission per click are derived from entered figures, not forecasts. Unknown values are not treated as zero; zero clicks yields no ratio. Changing partner, period or currency clears entered figures. The browser holds entries only in component memory; no persistence, network request, or click tracking is added. The developer flag is NOT authentication. Never put confidential partner reports, account credentials or personal data into bundled code or this public page. A genuine private revenue dashboard with live provider APIs will require authenticated server-side access and privacy review. No partner data or accounts have been connected.
+
+## FilmInfo 1.5 — archive viewing links
+
+Five title/year records link to institutional or festival-operated viewing pages: National Film Preservation Foundation (Blacksmith Scene), Yanco / Film Fest Gent (Workers Leaving the Lumière Factory), and Library of Congress (The Kiss, The Great Train Robbery, A Corner in Wheat). Three canonical IDs confirmed; two title/year matches appear only if present in the runtime catalogue. Archive options appear before commercial offers. Links are external and not monetized; no film, soundtrack, poster or restoration is copied. Regional access and archive terms apply. Record edition differences and rights before any future embedding. Sources reviewed 2026-11-29. The previous build failed on the choice-only audit's month input rule; the audit now permits only explicit month/number fields in the administrative revenue component, preserving gameplay rules. New CI pending.
+
+## FilmInfo 1.6 — international film guide
+
+Film Atlas has a Film guide tab with a responsive catalogue of canonical films and eligible editorial candidates (deduplicated by route slug without admitting candidates into the playable catalogue). Search title, original title, director and year; select one of six markets; filter by registered archive links, direct commercial links, official media or source-backed workshop. The catalogue uses the same lookup functions as film pages, with no invented availability and no new external data requests. Counts are calculated from runtime data; only 48 results are initially rendered. Clicking a card opens its existing Atlas route. Market selection filters the guide only; the individual film panel retains its own market control. No poster assets, commercial accounts or live inventory have been added. Validate build, mobile navigation, locale switches, all filters, market changes, pagination and candidate routing before release.

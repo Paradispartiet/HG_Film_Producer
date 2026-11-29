@@ -1,0 +1,15 @@
+.film-info-catalogue { display: grid; gap: .9rem; padding: 1rem 0; }
+.film-info-catalogue h2, .film-info-catalogue p { margin: 0; }
+.film-guide-controls { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.film-guide-controls label { display: grid; gap: .35rem; }
+.film-guide-controls input, .film-guide-controls select { background: #15191f; color: #f4f4f5; border: 1px solid #636978; padding: .65rem; border-radius: .4rem; font-size: 1rem; min-width: 0; }
+.film-guide-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.film-guide-filters button { color: #f4f4f5; background: #15191f; border: 1px solid #636978; border-radius: .4rem; padding: .6rem; }
+.film-guide-filters button[aria-pressed=true] { background: #f0cf82; color: #15191f; }
+.film-guide-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,210px),1fr)); gap: .7rem; }
+.film-guide-card { text-align: left; display: flex; flex-direction: column; gap: .4rem; padding: .85rem; min-width: 0; background: #15191f; color: #f4f4f5; border: 1px solid #454b55; border-radius: .5rem; overflow-wrap: anywhere; }
+.film-guide-card:hover { border-color: #f0cf82; }
+.film-guide-card:focus-visible, .film-guide-filters button:focus-visible { outline: 2px solid #f0cf82; outline-offset: 3px; }
+.film-guide-year, .film-guide-card small { color: #bec4cf; }
+.film-guide-labels { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: auto; padding-top: .4rem; }
+.film-guide-labels span { color: #e0d0ad; background: #262931; padding: .25rem .4rem; border-radius: .25rem; font-size: .75rem; }
