@@ -31,3 +31,15 @@ Five indexed Norwegian Apple movie pages matched by title, cast and director. Br
 - scenario_the_terminator_1984: https://tv.apple.com/no/movie/the-terminator/umc.cmc.14nmbhqhdyj6b4dfol85fpoou
 - scenario_the_piano_1993: https://tv.apple.com/no/movie/the-piano/umc.cmc.7g5rk9u4tjrkaovu6tbgg2tx
 - scenario_brokeback_mountain_2005: https://tv.apple.com/no/movie/brokeback-mountain/umc.cmc.rgagpqyoonuqiddm96d66tu2
+
+## Third batch — 2026-11-29
+
+Seven indexed Norwegian Apple individual movie pages matched by film metadata. No current availability, prices, or subtitle status asserted. Bundle-only results for The Matrix and Back to the Future excluded.
+
+- scenario_collateral_2004 (Michael Mann, 2004): https://tv.apple.com/no/movie/collateral/umc.cmc.78jh6hepzapdc5t0zq0ozujpl
+- scenario_et_the_extra_terrestrial_1982 (Steven Spielberg, 1982): https://tv.apple.com/no/movie/et-the-extra-terrestrial/umc.cmc.y7sdg83ku22c7qmfh4v16q2e
+- scenario_toy_story_1995 (John Lasseter, 1995): https://tv.apple.com/no/movie/toy-story/umc.cmc.qrdx9s4xrk47f4taowt4tx82
+- scenario_another_round_2020 (Thomas Vinterberg, 2020): https://tv.apple.com/no/movie/another-round/umc.cmc.3mcqgmi9vb3ifxj9r8knajtzr
+- scenario_the_hunt_2012 (Thomas Vinterberg, Apple local release 2013, copyright 2012): https://tv.apple.com/no/movie/the-hunt/umc.cmc.46ha0yistrl29rowoi94t26qq
+- scenario_close_2022 (Lukas Dhont, 2022): https://tv.apple.com/no/movie/close/umc.cmc.1ldgkydezahpjwnb60btcr6hl
+- scenario_aftersun_2022 (Charlotte Wells, Apple local release 2023, copyright 2022): https://tv.apple.com/no/movie/aftersun/umc.cmc.5y4yb2dmuaubbfamqzja4pjry
