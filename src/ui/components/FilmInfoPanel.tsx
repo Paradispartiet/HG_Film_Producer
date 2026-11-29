@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import "./filmInfoPanel.css";
+import { FilmMediaPanel } from "./FilmMediaPanel";
 
 const markets = [
   { id: "no", label: "Norge", amazon: "www.amazon.de" },
@@ -105,6 +106,7 @@ export function FilmInfoPanel({ filmId, title, year, language }: {
         <a href={discUrl} target="_blank" rel="noopener noreferrer">{ui.disc} ↗</a>
       </div>
       <p className="film-info-note">{ui.note}</p>
+      <FilmMediaPanel filmId={filmId} title={title} language={language} />
     </section>
   );
 }
