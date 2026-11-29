@@ -11,7 +11,7 @@ const labels = {
   pt: { title: "FilmInfo · Receitas", intro: "Área de trabalho local. Nenhuma conta ligada. Os dados introduzidos não são guardados nem enviados.", agreements: "Acordos de parceria", pending: "Pendente", approved: "Aprovado", paused: "Suspenso", active: "Ligações de afiliado ativas", report: "Relatório do parceiro", period: "Período do relatório", provider: "Parceiro", currency: "Moeda", clicks: "Cliques reportados", sales: "Vendas aprovadas", commission: "Comissão aprovada", paid: "Comissão paga", rate: "Taxa de conversão", perClick: "Comissão por clique", missing: "Sem dados", reset: "Repor relatório", manual: "Introduza os totais de um único relatório. Não introduza dados pessoais, dados bancários ou palavras-passe.", caveat: "Valores introduzidos manualmente, sem verificação automática. Não misture períodos ou moedas." },
 } satisfies Record<FilmWorkLanguage, Record<string, string>>;
 
-const providers = { "sf-anytime": "SF Anytime", amazon: "Amazon", apple: "Apple TV" };
+const providers = { "sf-anytime": "SF Anytime", amazon: "Amazon", apple: "Apple TV", viaplay: "Viaplay" };
 type Field = "clicks" | "sales" | "commission" | "paid";
 const fields: readonly Field[] = ["clicks", "sales", "commission", "paid"];
 const empty = { clicks: "", sales: "", commission: "", paid: "" };

@@ -4,6 +4,8 @@ import "./filmInfoPanel.css";
 import { FilmArchivePanel } from "./FilmArchivePanel";
 import { FilmMediaPanel } from "./FilmMediaPanel";
 import { resolveFilmAffiliateLink, type FilmAffiliatePartner } from "../../core/filmInfoAffiliate";
+import { FILM_AVAILABILITY_SNAPSHOT, readFilmAvailability, isCurrentFilmAvailability, isCurrentlyUnavailable } from "../../core/filmAvailability";
+export { isCurrentFilmAvailability } from "../../core/filmAvailability";
 
 export const FILM_INFO_MARKETS = [
   { id: "no", label: "Norge", amazon: "www.amazon.de" },
@@ -15,23 +17,24 @@ export const FILM_INFO_MARKETS = [
 ] as const;
 type Market = typeof FILM_INFO_MARKETS[number]["id"];
 const copy = {
-  en: { heading: "Where to watch or buy", market: "Country / market", watch: "Search JustWatch", disc: "Search DVD / Blu-ray on Amazon", note: "Check availability, edition, language, shipping and price with the provider.", offers: "Direct film links", ad: "Advertisement · affiliate link. FilmWork may earn a commission." },
-  nb: { heading: "Se, lei eller kjøp filmen", market: "Land / marked", watch: "Søk på JustWatch", disc: "Søk etter DVD / Blu-ray på Amazon", note: "Sjekk tilgjengelighet, utgave, språk, frakt og pris hos leverandøren.", offers: "Direkte filmlenker", ad: "Annonse · annonselenke. FilmWork kan motta provisjon." },
-  fr: { heading: "Voir, louer ou acheter le film", market: "Pays / marché", watch: "Rechercher sur JustWatch", disc: "Rechercher un DVD / Blu-ray sur Amazon", note: "Vérifiez la disponibilité, l’édition, la langue, la livraison et le prix auprès du fournisseur.", offers: "Liens directs vers le film", ad: "Publicité · lien affilié. FilmWork peut percevoir une commission." },
-  pt: { heading: "Ver, alugar ou comprar o filme", market: "País / mercado", watch: "Pesquisar no JustWatch", disc: "Pesquisar DVD / Blu-ray na Amazon", note: "Confirme a disponibilidade, edição, idioma, envio e preço junto do fornecedor.", offers: "Ligações diretas para o filme", ad: "Publicidade · ligação de afiliado. FilmWork pode receber uma comissão." },
+  en: { heading: "Where to watch or buy", market: "Country / market", watch: "Search JustWatch", disc: "Search DVD / Blu-ray on Amazon", note: "Check availability, edition, language, shipping and price with the provider.", offers: "Provider pages", unverified: "Availability not confirmed — check with provider", confirmed: "Availability checked", rent: "Rent", buy: "Buy", subtitles: "Norwegian subtitles", yes: "Yes", no: "No", ad: "Advertisement · affiliate link. FilmWork may earn a commission." },
+  nb: { heading: "Se, lei eller kjøp filmen", market: "Land / marked", watch: "Søk på JustWatch", disc: "Søk etter DVD / Blu-ray på Amazon", note: "Sjekk tilgjengelighet, utgave, språk, frakt og pris hos leverandøren.", offers: "Filmer hos leverandører", unverified: "Tilgjengelighet ikke bekreftet – sjekk hos leverandøren", confirmed: "Tilgjengelighet kontrollert", rent: "Leie", buy: "Kjøp", subtitles: "Norske undertekster", yes: "Ja", no: "Nei", ad: "Annonse · annonselenke. FilmWork kan motta provisjon." },
+  fr: { heading: "Voir, louer ou acheter le film", market: "Pays / marché", watch: "Rechercher sur JustWatch", disc: "Rechercher un DVD / Blu-ray sur Amazon", note: "Vérifiez la disponibilité, l’édition, la langue, la livraison et le prix auprès du fournisseur.", offers: "Pages des fournisseurs", unverified: "Disponibilité non confirmée — vérifier auprès du fournisseur", confirmed: "Disponibilité vérifiée", rent: "Location", buy: "Achat", subtitles: "Sous-titres norvégiens", yes: "Oui", no: "Non", ad: "Publicité · lien affilié. FilmWork peut percevoir une commission." },
+  pt: { heading: "Ver, alugar ou comprar o filme", market: "País / mercado", watch: "Pesquisar no JustWatch", disc: "Pesquisar DVD / Blu-ray na Amazon", note: "Confirme a disponibilidade, edição, idioma, envio e preço junto do fornecedor.", offers: "Páginas dos fornecedores", unverified: "Disponibilidade não confirmada — consulte o fornecedor", confirmed: "Disponibilidade verificada", rent: "Aluguer", buy: "Compra", subtitles: "Legendas em norueguês", yes: "Sim", no: "Não", ad: "Publicidade · ligação de afiliado. FilmWork pode receber uma comissão." },
 } satisfies Record<FilmWorkLanguage, Record<string, string>>;
 
-type VerifiedFilmOffer = {
+type RegisteredFilmOffer = {
   readonly filmId: string;
   readonly market: Market;
   readonly provider: string;
   readonly url: string;
+  // Legacy field: date the provider page was registered, not proof of current availability.
   readonly verifiedOn: string;
   readonly partner: FilmAffiliatePartner;
   readonly edition?: string;
 };
-// Provider pages checked via indexed Norwegian listings on 2026-11-29. No affiliate tags are active.
-const verifiedOffers: readonly VerifiedFilmOffer[] = [
+// Indexed provider pages only. Availability stays unverified until separately evidenced.
+const registeredOffers: readonly RegisteredFilmOffer[] = [
   {
     "filmId": "scenario_back_to_the_future_1985",
     "market": "no",
@@ -168,15 +171,118 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
   {"filmId":"scenario_call_me_by_your_name_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/call-me-by-your-name","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_inside_out_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/inside-out","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_walle_2008","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/wall-e___-2008","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_amelie_2001","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/amelie-fran-montmartre","verifiedOn":"2026-11-29","partner":"sf-anytime"}
+  {"filmId":"scenario_amelie_2001","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/amelie-fran-montmartre","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_birdman_or_the_unexpected_virtue_of_ignorance_2014","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/birdman","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_nebraska_2013","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/nebraska","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_killing_of_a_sacred_deer_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-killing-of-a-sacred-deer","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_amy_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/amy","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_a_monster_calls_2016","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/a-monster-calls","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_one_flew_over_the_cuckoo_s_nest_1975","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/one-flew-over-the-cuckoos-nest","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_detachment_2011","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/detachment","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_mommy_2014","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/mommy","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_tangerine_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/tangerine","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_loveless_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/loveless","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_45_years_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/45-years","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_sunset_boulevard_1950","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/sunset-boulevard","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_raiders_of_the_lost_ark_1981","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/raiders-of-the-lost-ark","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_tree_of_life_2011","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-tree-of-life","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_amour_2012","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/amour","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_crouching_tiger_hidden_dragon_2000","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/crouching-tiger-hidden-dragon","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_kinds_of_kindness_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/kinds-of-kindness","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_28_days_later_2002","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/28-days-later","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_paris_texas_1984","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/paris-texas","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_a_prophet_2009","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/a-prophet","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_clockers_1995","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/clockers","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_leaving_las_vegas_1995","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/leaving-las-vegas","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_happy_as_lazzaro_2018","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/happy-as-lazzaro","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_eo_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/eo","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_annette_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/annette","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_a_hero_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/a-hero","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_cold_war_2018","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/cold-war","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_son_of_saul_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/son-of-saul","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_pina_2011","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/pina","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_cafe_society_2016","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/cafe-society","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_lobster_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-lobster","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_anatomy_of_a_fall_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/anatomie-dun-chute","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_eight_mountains_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/le-otto-montagne","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_dogtooth_2009","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dogtooth-","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_paterson_2016","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/paterson-2016","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_being_john_malkovich_1999","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/being-john-malkovich-1999","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_land_of_mine_2015","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/under-sanden-2015","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_the_house_that_jack_built_2018","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/the-house-that-jack-built-2018","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_crash_2004","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/crash-2004","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_the_road_warrior_1981","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/mad-max-2-the-road-warrior","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_gone_with_the_wind_1939","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/gone-with-the-wind","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_princess_mononoke_1997","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/princess-mononoke","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_spider_man_across_the_spider_verse_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/spider-man-across-the-spider-verse","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_furiosa_a_mad_max_saga_2024","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/furiosa-a-mad-max-saga-2024","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_killers_of_the_flower_moon_2023","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/killers-of-the-flower-moon-2023","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_boyz_n_the_hood_1991","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/boyz-n-the-hood-1991","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_scarface_1932","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/scarface-1932","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_boys_dont_cry_1999","market":"no","provider":"Viaplay Store","url":"https://viaplay.no/store/boys-dont-cry-1999","verifiedOn":"2026-11-29","partner":"viaplay"},
+  {"filmId":"scenario_adam_s_apples_2005","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/adams-abler","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_leviathan_2014","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/leviatan","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_winter_s_bone_2010","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/winters-bone","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_hunt_2012","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/jagten","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_celebration_1998","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/festen","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_rams_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/rams","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_a_somewhat_gentle_man_2010","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/en-ganske-snill-mann","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_bothersome_man_2006","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/den-brysomme-mannen","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_i_daniel_blake_2016","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/i-daniel-blake","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_motorcycle_diaries_2004","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-motorcycle-diaries","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_taxi_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/taxi-teheran","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_psychobitch_2019","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/psychobitch","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_it_s_a_wonderful_life_1946","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/its-a-wonderful-life","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_dheepan_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dheepan","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_in_the_mood_for_love_2000","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/in-the-mood-for-love","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_avatar_the_way_of_water_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/avatar-the-way-of-water","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_new_world_2005","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-new-world","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_one_battle_after_another_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/one-battle-after-another","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_seed_of_the_sacred_fig_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-seed-of-the-sacred-fig","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_city_of_god_2002","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/city-of-god","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_spirited_away_2001","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/spirited-away","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_sentimental_value_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/affeksjonsverdi","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_secret_agent_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/o-agente-secreto","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_sirat_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/sirat","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_sound_of_falling_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/in-die-sonne-schauen","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_all_we_imagine_as_light_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/all-we-imagine-as-light","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_another_round_2020","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/druk","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_f1_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/f1-the-movie","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_titane_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/titane","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_boy_from_heaven_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/boy-from-heaven","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_it_was_just_an_accident_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/it-was-just-an-accident","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_manhattan_1979","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/manhattan","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_emilia_perez_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/emilia-perez","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_clerks_1994","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/clerks","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_dog_day_afternoon_1975","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dog-day-afternoon","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_blair_witch_project_1999","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-blair-witch-project","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_chungking_express_1994","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/chungking-express","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_close_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/close","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_aftersun_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/aftersun","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_toni_erdmann_2016","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/toni-erdmann","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_woman_at_war_2018","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/woman-at-war","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_triangle_of_sadness_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/triangle-of-sadness","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_cinema_paradiso_1988","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/cinema-paradiso","verifiedOn":"2026-11-29","partner":"sf-anytime"}
 ];
 
 export function initialMarket(language: FilmWorkLanguage): Market {
   return language === "nb" ? "no" : language === "fr" ? "fr" : language === "pt" ? "pt" : "uk";
 }
 
-export function getFilmInfoOffers(filmId: string, market: Market) {
-  return verifiedOffers.filter(offer => offer.filmId === filmId && offer.market === market && offer.url.startsWith("https://")).map(offer => ({ ...offer, ...resolveFilmAffiliateLink(filmId, offer.partner, market, offer.url) }));
+export function getFilmInfoOffers(filmId: string, market: Market, now = Date.now(), snapshot = FILM_AVAILABILITY_SNAPSHOT) {
+  return registeredOffers
+    .filter(offer => offer.filmId === filmId && offer.market === market && offer.url.startsWith("https://"))
+    .flatMap(offer => {
+      const availability = readFilmAvailability(snapshot, offer, now);
+      if (isCurrentlyUnavailable(availability, market, now)) return [];
+      const confirmed = isCurrentFilmAvailability(availability, market, now);
+      return [{
+        ...offer,
+        availability,
+        confirmed,
+        ...(confirmed ? resolveFilmAffiliateLink(filmId, offer.partner, market, offer.url) : { url: offer.url, affiliate: false }),
+      }];
+    });
 }
 
 export function FilmInfoPanel({ filmId, title, year, language }: {
@@ -204,7 +310,12 @@ export function FilmInfoPanel({ filmId, title, year, language }: {
         {offers.some(offer => offer.affiliate) && <p className="film-info-ad">{ui.ad}</p>}
         {offers.map(offer => <div key={offer.url}>
           <a href={offer.url} target="_blank" rel={offer.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}>{offer.affiliate ? ui.ad.split(" · ")[0] + " · " : ""}{offer.provider}{offer.edition ? " · " + offer.edition : ""}</a>
-          <small>{offer.verifiedOn}{offer.affiliate ? " · " + ui.ad : ""}</small>
+          <small>{offer.confirmed && offer.availability ? ui.confirmed + " · " + offer.availability.checkedOn : ui.unverified}{offer.affiliate ? " · " + ui.ad : ""}</small>
+          {offer.confirmed && offer.availability && <>
+            {offer.availability.rentAvailable === true && typeof offer.availability.rentPriceNok === "number" && Number.isFinite(offer.availability.rentPriceNok) && offer.availability.rentPriceNok >= 0 && market.id === "no" && <small>{ui.rent}: {offer.availability.rentPriceNok} NOK</small>}
+            {offer.availability.buyAvailable === true && typeof offer.availability.buyPriceNok === "number" && Number.isFinite(offer.availability.buyPriceNok) && offer.availability.buyPriceNok >= 0 && market.id === "no" && <small>{ui.buy}: {offer.availability.buyPriceNok} NOK</small>}
+            {offer.availability.norwegianSubtitles !== undefined && <small>{ui.subtitles}: {offer.availability.norwegianSubtitles ? ui.yes : ui.no}</small>}
+          </>}
         </div>)}
       </div>}
       <div className="film-info-links">
