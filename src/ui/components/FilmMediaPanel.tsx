@@ -33,6 +33,10 @@ const labels = {
   pt: { heading: "Trailers e conteúdos oficiais", trailer: "Trailer oficial", officialPage: "Página oficial do filme", clip: "Excerto oficial", rights: "Direitos da imagem", poster: "Cartaz do filme" },
 } satisfies Record<FilmWorkLanguage, Record<string, string>>;
 
+export function hasFilmMedia(filmId: string): boolean {
+  return Boolean(media[filmId]?.links.length || media[filmId]?.poster);
+}
+
 export function FilmMediaPanel({ filmId, title, language }: {
   readonly filmId: string;
   readonly title: string;
