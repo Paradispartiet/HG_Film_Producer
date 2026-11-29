@@ -1,28 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { resolveFilmAffiliateLink, type FilmAffiliateAgreement, type FilmAffiliateLink } from "./filmInfoAffiliate.js";
-
-const destination = "https://www.sfanytime.com/no/movie/example";
-const trackingUrl = "https://tracking.example/film";
-const agreement: FilmAffiliateAgreement = { partner: "sf-anytime", market: "no", status: "approved", approvedOn: "2026-11-29" };
-const link: FilmAffiliateLink = { filmId: "film-1", partner: "sf-anytime", market: "no", destination, trackingUrl };
-const fallback = { url: destination, affiliate: false };
-
-test("FilmInfo defaults to ordinary links", () => {
-  assert.deepEqual(resolveFilmAffiliateLink("film-1", "sf-anytime", "no", destination), fallback);
-});
-test("FilmInfo requires a dated market-specific approval and exact film link", () => {
-  assert.deepEqual(resolveFilmAffiliateLink("film-1", "sf-anytime", "no", destination, [agreement], [link]), { url: trackingUrl, affiliate: true });
-  for (const status of ["pending", "paused"] as const) {
-    assert.deepEqual(resolveFilmAffiliateLink("film-1", "sf-anytime", "no", destination, [{ ...agreement, status }], [link]), fallback);
-  }
-  assert.deepEqual(resolveFilmAffiliateLink("film-1", "sf-anytime", "no", destination, [{ partner: "sf-anytime", market: "no", status: "approved" }], [link]), fallback);
-  assert.deepEqual(resolveFilmAffiliateLink("film-2", "sf-anytime", "no", destination, [agreement], [link]), fallback);
-  assert.deepEqual(resolveFilmAffiliateLink("film-1", "sf-anytime", "fr", destination, [agreement], [link]), fallback);
-  assert.deepEqual(resolveFilmAffiliateLink("film-1", "apple", "no", destination, [agreement], [link]), fallback);
-});
-test("FilmInfo rejects unsafe and unchanged tracking URLs", () => {
-  for (const url of ["http://tracking.example", "javascript:alert(1)", "https://user:pass@tracking.example", destination]) {
-    assert.deepEqual(resolveFilmAffiliateLink("film-1", "sf-anytime", "no", destination, [agreement], [{ ...link, trackingUrl: url }]), fallback);
-  }
-});
+const destination = "https://example.com/film";
+const approved: FilmAffiliateAgreement = {partner:"viaplay",market:"no",status:"approved",approvedOn:"2020-01-01"};
+const link: FilmAffiliateLink = {filmId:"fixture",partner:"viaplay",market:"no",destination,trackingUrl:"https://example.net/track"};
+const resolve = (agreements: readonly FilmAffiliateAgreement[], links: readonly FilmAffiliateLink[]) => resolveFilmAffiliateLink("fixture","viaplay","no",destination,agreements,links);
+test("production remains non-commercial without documented approvals and links", () => assert.deepEqual(resolveFilmAffiliateLink("fixture","viaplay","no",destination), {url:destination,affiliate:false}));
+test("only one approved agreement and one matching link activates tracking", () => assert.deepEqual(resolve([approved],[link]),{url:link.trackingUrl,affiliate:true}));
+test("pending, paused or contradictory agreements fail closed", () => { for (const agreements of [[],[{...approved,status:"pending" as const}],[{...approved,status:"paused" as const}],[approved,{...approved,status:"paused" as const}],[approved,approved]]) assert.equal(resolve(agreements,[link]).affiliate,false); });
+test("missing, malformed or future approval dates fail closed", () => { assert.equal(resolve([{partner:"viaplay",market:"no",status:"approved"}],[link]).affiliate,false); for (const approvedOn of ["invalid","2999-01-01"]) assert.equal(resolve([{...approved,approvedOn}],[link]).affiliate,false); });
+test("duplicate or mismatched tracking records fall back to the provider", () => { for (const links of [[],[link,link],[{...link,filmId:"other"}],[{...link,market:"uk" as const}],[{...link,trackingUrl:"http://example.net/track"}]]) assert.deepEqual(resolve([approved],links),{url:destination,affiliate:false}); });

@@ -28,7 +28,7 @@ The UI now requires explicit rent or buy availability, authorized feed or live p
 - Do not publish current offers or activate tracking on the basis of these reviews.
 
 ## Partner eligibility gate — 2026-11-29
-Adtraction's Norwegian guidelines dated 2026-09-29 specify original Norwegian content, established real traffic, professional design, and no channels primarily consisting of clearly AI-generated content. Indicative thresholds: about 20,000 monthly website visitors or 30,000 app users/downloads. FilmWork's measured audience and eligibility have not been established. Do not claim invented traffic or conceal the role of AI. Register only the actual live FilmWork website as its own channel, not an unrelated project. Approval of the channel precedes application to Viaplay NO. The owner must review and accept partner terms. No account or application has been submitted.
+Adtraction's Norwegian guidelines dated 2026-09-29 specify original Norwegian content, established real traffic, professional design, and no channels primarily consisting of clearly AI-generated content. Indicative thresholds: about 20,000 monthly website visitors or 30,000 app users/downloads. FilmWork's measured audience and eligibility have not been established. Do not claim invented traffic or conceal the role of AI. Register only the actual live FilmWork website as its own channel, not an unrelated project. Approval of the channel precedes application to Viaplay NO. The owner must review and accept partner terms. The owner confirmed account creation and opened the channel-registration flow. Channel submission, channel approval, Viaplay application and program approval remain unconfirmed.
 
 Sources:
 - https://adtraction.com/no/blog/krav-og-retningslinjer-for-partnere-i-adtraction/
@@ -39,3 +39,7 @@ Suggested pre-application inquiry (draft, not sent):
 "Hei! FilmWork er en flerspråklig filmfaglig plattform med filmhistorie og interaktive produksjonsverksteder. Vi ønsker å vise relevante norske leie- og kjøpslenker på filmsidene. Vi benytter KI i deler av utviklingen og innholdsarbeidet. Kan dere avklare om denne typen plattform kan vurderes for Viaplay NO, hvilke krav som gjelder for trafikk og redaksjonell kvalitet, og om programmet tilbyr en norsk produktfeed for Store med direkte filmlenker og oppdatert tilgjengelighet? Vi ønsker ikke å aktivere sporing eller publisere priser før vilkår og datatilgang er avklart."
 
 If not eligible, keep provider links non-commercial and unconfirmed; investigate direct licensing and alternative partners separately. Do not build an adapter against guessed API fields.
+
+## FilmInfo 2.4 — activation checklist
+
+Account creation is not channel approval. Do not activate tracking until the owner confirms the approved FilmWork channel and approved Viaplay NO program. Confirm the permitted deep-link method, actual commission conditions, tracking domain and whether a separate availability feed is licensed. Record approval date, market and matching film destination; use a single approved agreement and a single matching tracking record. Paused or conflicting agreements and duplicate links fall back to ordinary provider links. Never commit credentials. No fabricated prices or tracking IDs. Revenue reporting remains manual until authorized report access is established.

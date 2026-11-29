@@ -44,9 +44,11 @@ export function resolveFilmAffiliateLink(
   links: readonly FilmAffiliateLink[] = FILM_AFFILIATE_LINKS,
 ): { readonly url: string; readonly affiliate: boolean } {
   const fallback = { url: destination, affiliate: false };
-  const approved = agreements.some(item => item.partner === partner && item.market === market && item.status === "approved" && Boolean(item.approvedOn));
-  if (!approved || !isHttps(destination)) return fallback;
-  const link = links.find(item => item.filmId === filmId && item.partner === partner && item.market === market && item.destination === destination);
-  if (!link || !isHttps(link.trackingUrl) || link.trackingUrl === destination) return fallback;
+  const matches = agreements.filter(item => item.partner === partner && item.market === market);
+  const agreement = matches[0];
+  if (matches.length !== 1 || agreement?.status !== "approved" || !agreement.approvedOn || !/^\d{4}-\d{2}-\d{2}$/.test(agreement.approvedOn) || !Number.isFinite(Date.parse(agreement.approvedOn)) || agreement.approvedOn > new Date().toISOString().slice(0, 10) || !isHttps(destination)) return fallback;
+  const candidates = links.filter(item => item.filmId === filmId && item.partner === partner && item.market === market && item.destination === destination);
+  const link = candidates[0];
+  if (candidates.length !== 1 || !link || !isHttps(link.trackingUrl) || link.trackingUrl === destination) return fallback;
   return { url: link.trackingUrl, affiliate: true };
 }
