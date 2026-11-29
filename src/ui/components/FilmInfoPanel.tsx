@@ -252,7 +252,14 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
   {"filmId":"scenario_emilia_perez_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/emilia-perez","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_clerks_1994","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/clerks","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_dog_day_afternoon_1975","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dog-day-afternoon","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_the_blair_witch_project_1999","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-blair-witch-project","verifiedOn":"2026-11-29","partner":"sf-anytime"}
+  {"filmId":"scenario_the_blair_witch_project_1999","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-blair-witch-project","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_chungking_express_1994","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/chungking-express","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_close_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/close","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_aftersun_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/aftersun","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_toni_erdmann_2016","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/toni-erdmann","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_woman_at_war_2018","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/woman-at-war","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_triangle_of_sadness_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/triangle-of-sadness","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_cinema_paradiso_1988","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/cinema-paradiso","verifiedOn":"2026-11-29","partner":"sf-anytime"}
 ];
 
 export function initialMarket(language: FilmWorkLanguage): Market {
