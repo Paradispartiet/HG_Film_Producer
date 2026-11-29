@@ -229,7 +229,13 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
   {"filmId":"scenario_the_motorcycle_diaries_2004","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-motorcycle-diaries","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_taxi_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/taxi-teheran","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_psychobitch_2019","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/psychobitch","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_it_s_a_wonderful_life_1946","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/its-a-wonderful-life","verifiedOn":"2026-11-29","partner":"sf-anytime"}
+  {"filmId":"scenario_it_s_a_wonderful_life_1946","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/its-a-wonderful-life","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_dheepan_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dheepan","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_in_the_mood_for_love_2000","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/in-the-mood-for-love","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_avatar_the_way_of_water_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/avatar-the-way-of-water","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_new_world_2005","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-new-world","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_one_battle_after_another_2025","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/one-battle-after-another","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_seed_of_the_sacred_fig_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-seed-of-the-sacred-fig","verifiedOn":"2026-11-29","partner":"sf-anytime"}
 ];
 
 export function initialMarket(language: FilmWorkLanguage): Market {
