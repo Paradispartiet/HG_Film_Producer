@@ -1,0 +1,30 @@
+.film-workshop-total { color: #e0d0ad; }
+.film-workshop-results { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.film-workshop-catalogue .film-guide-card { min-height: 10rem; }
+.film-workshop-catalogue > .filmverket-secondary-action { justify-self: start; }
+.film-workshop-notice { color: #bec4cf; font-size: .85rem; }
+.film-workshop-progress { display: grid; gap: .6rem; padding: 1rem; background: #15191f; border: 1px solid #454b55; border-radius: .5rem; }
+.film-workshop-progress h3 { margin: 0; }
+.film-workshop-catalogue progress { width: 100%; accent-color: #f0cf82; }
+.film-workshop-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: .65rem; }
+.film-workshop-path { display: grid; gap: .5rem; padding: .75rem; border: 1px solid #454b55; border-radius: .4rem; }
+.film-workshop-path span { color: #bec4cf; font-size: .85rem; }
+.film-workshop-learning h3:not(:first-child) { margin-top: .6rem; }
+.film-workshop-map { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: .65rem; }
+.film-workshop-map-row { display: grid; gap: .5rem; padding: .75rem; border: 1px solid #454b55; border-radius: .4rem; }
+.film-workshop-map-row small { color: #bec4cf; overflow-wrap: anywhere; }
+.film-workshop-map-bar { display: flex; height: .6rem; overflow: hidden; border-radius: 1rem; }
+.film-workshop-map-bar i { flex-basis: 0; min-width: 0; }
+.map-supported { background: #61b998; }
+.map-revisit { background: #e0bd79; }
+.map-remaining { background: #5b606b; }
+.film-workshop-map-legend { display: flex; flex-wrap: wrap; gap: .65rem; font-size: .8rem; }
+.film-workshop-map-legend span { display: flex; gap: .35rem; align-items: center; }
+.film-workshop-map-legend i { width: .7rem; height: .7rem; border-radius: .2rem; }
+.film-workshop-eras summary { cursor: pointer; padding: .5rem 0; }
+.film-workshop-eras-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,145px),1fr)); gap: .5rem; }
+.film-workshop-eras-grid .film-guide-card { min-height: 0; }
+.studio-career-workshop-panel { display: grid; gap: .65rem; min-width: 0; }
+.studio-career-workshop-panel h3, .studio-career-workshop-panel p { margin: 0; }
+.studio-career-workshop-workspace { display: grid; gap: .75rem; min-width: 0; }
+.studio-career-workshop-workspace > .secondary-button { justify-self: start; }
