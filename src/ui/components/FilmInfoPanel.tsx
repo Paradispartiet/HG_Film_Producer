@@ -168,7 +168,25 @@ const verifiedOffers: readonly VerifiedFilmOffer[] = [
   {"filmId":"scenario_call_me_by_your_name_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/call-me-by-your-name","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_inside_out_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/inside-out","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_walle_2008","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/wall-e___-2008","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_amelie_2001","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/amelie-fran-montmartre","verifiedOn":"2026-11-29","partner":"sf-anytime"}
+  {"filmId":"scenario_amelie_2001","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/amelie-fran-montmartre","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_birdman_or_the_unexpected_virtue_of_ignorance_2014","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/birdman","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_nebraska_2013","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/nebraska","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_killing_of_a_sacred_deer_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-killing-of-a-sacred-deer","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_amy_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/amy","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_a_monster_calls_2016","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/a-monster-calls","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_one_flew_over_the_cuckoo_s_nest_1975","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/one-flew-over-the-cuckoos-nest","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_detachment_2011","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/detachment","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_mommy_2014","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/mommy","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_tangerine_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/tangerine","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_loveless_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/loveless","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_45_years_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/45-years","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_sunset_boulevard_1950","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/sunset-boulevard","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_raiders_of_the_lost_ark_1981","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/raiders-of-the-lost-ark","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_tree_of_life_2011","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-tree-of-life","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_amour_2012","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/amour","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_crouching_tiger_hidden_dragon_2000","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/crouching-tiger-hidden-dragon","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_kinds_of_kindness_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/kinds-of-kindness","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_28_days_later_2002","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/28-days-later","verifiedOn":"2026-11-29","partner":"sf-anytime"}
 ];
 
 export function initialMarket(language: FilmWorkLanguage): Market {
