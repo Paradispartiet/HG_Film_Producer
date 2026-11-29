@@ -82,12 +82,19 @@ jobs:
           path: ./dist
 
   browser-qa:
-    name: Chromium journey · 12 films × 4 languages
+    name: Chromium workshop shard ${{ matrix.shard }} · four languages
     needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      FILMWORK_QA_SHARD_COUNT: "8"
+      FILMWORK_QA_SHARD_INDEX: ${{ matrix.shard }}
     runs-on: ubuntu-24.04
     # Use the matching Playwright image rather than downloading apt packages.
     container: mcr.microsoft.com/playwright:v1.56.1-noble
-    timeout-minutes: 20
+    timeout-minutes: 60
 
     steps:
       - name: Checkout
@@ -117,16 +124,18 @@ jobs:
           npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > browser-qa-preview.log 2>&1 &
           preview_pid=$!
           trap 'kill "${preview_pid}" 2>/dev/null || true' EXIT
-          node scripts/film-producer-four-language-browser-qa.mjs
-          node scripts/studio-career-handoff-browser-qa.mjs
-          node scripts/studio-career-fresh-browser-qa.mjs
+          if [ "$FILMWORK_QA_SHARD_INDEX" = "0" ]; then
+            node scripts/film-producer-four-language-browser-qa.mjs
+            node scripts/studio-career-handoff-browser-qa.mjs
+            node scripts/studio-career-fresh-browser-qa.mjs
+          fi
           node scripts/film-producer-sourced-workshop-browser-qa.mjs
 
       - name: Preserve smoke evidence and visual-review screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: browser-qa-evidence
+          name: browser-qa-evidence-${{ matrix.shard }}
           path: |
             browser-qa-artifacts/
             browser-qa-preview.log
@@ -134,14 +143,21 @@ jobs:
           retention-days: 7
 
   ipad-webkit-qa:
-    name: WebKit tablet journey · Film Atlas × 4 languages
+    name: WebKit tablet workshop shard ${{ matrix.shard }} · four languages
     needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      FILMWORK_QA_SHARD_COUNT: "8"
+      FILMWORK_QA_SHARD_INDEX: ${{ matrix.shard }}
     runs-on: ubuntu-24.04
     # The version-matched Playwright image includes WebKit and system libraries.
     # Avoid slow apt mirrors on ephemeral runners; retain all real browser checks.
     container: mcr.microsoft.com/playwright:v1.56.1-noble
-    # The complete four-language workshop suite exceeds the old 20-minute limit.
-    timeout-minutes: 45
+    # Shard the complete workshop suite without reducing test coverage.
+    timeout-minutes: 60
 
     steps:
       - name: Checkout
@@ -169,14 +185,16 @@ jobs:
           npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > ipad-webkit-preview.log 2>&1 &
           preview_pid=$!
           trap 'kill "${preview_pid}" 2>/dev/null || true' EXIT
-          node scripts/film-atlas-ipad-webkit-qa.mjs
+          if [ "$FILMWORK_QA_SHARD_INDEX" = "0" ]; then
+            node scripts/film-atlas-ipad-webkit-qa.mjs
+          fi
           node scripts/film-producer-sourced-workshop-browser-qa.mjs --webkit
 
       - name: Preserve WebKit screenshots and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ipad-webkit-qa-evidence
+          name: ipad-webkit-qa-evidence-${{ matrix.shard }}
           path: |
             ipad-webkit-qa-artifacts/
             ipad-webkit-preview.log
