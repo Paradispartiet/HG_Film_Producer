@@ -4,6 +4,8 @@ import "./filmInfoPanel.css";
 import { FilmArchivePanel } from "./FilmArchivePanel";
 import { FilmMediaPanel } from "./FilmMediaPanel";
 import { resolveFilmAffiliateLink, type FilmAffiliatePartner } from "../../core/filmInfoAffiliate";
+import { FILM_AVAILABILITY_SNAPSHOT, readFilmAvailability, isCurrentFilmAvailability, isCurrentlyUnavailable } from "../../core/filmAvailability";
+export { isCurrentFilmAvailability } from "../../core/filmAvailability";
 
 export const FILM_INFO_MARKETS = [
   { id: "no", label: "Norge", amazon: "www.amazon.de" },
@@ -21,19 +23,6 @@ const copy = {
   pt: { heading: "Ver, alugar ou comprar o filme", market: "País / mercado", watch: "Pesquisar no JustWatch", disc: "Pesquisar DVD / Blu-ray na Amazon", note: "Confirme a disponibilidade, edição, idioma, envio e preço junto do fornecedor.", offers: "Páginas dos fornecedores", unverified: "Disponibilidade não confirmada — consulte o fornecedor", confirmed: "Disponibilidade verificada", rent: "Aluguer", buy: "Compra", subtitles: "Legendas em norueguês", yes: "Sim", no: "Não", ad: "Publicidade · ligação de afiliado. FilmWork pode receber uma comissão." },
 } satisfies Record<FilmWorkLanguage, Record<string, string>>;
 
-type FilmAvailability = {
-  readonly status: "available" | "unavailable" | "unverified";
-  readonly checkedOn: string;
-  readonly evidenceUrl: string;
-  readonly evidenceSource: "licensed-feed" | "live-provider";
-  readonly evidenceMarket: Market;
-  readonly rentAvailable?: boolean;
-  readonly buyAvailable?: boolean;
-  readonly rentPriceNok?: number;
-  readonly buyPriceNok?: number;
-  readonly norwegianSubtitles?: boolean;
-};
-
 type RegisteredFilmOffer = {
   readonly filmId: string;
   readonly market: Market;
@@ -41,7 +30,6 @@ type RegisteredFilmOffer = {
   readonly url: string;
   // Legacy field: date the provider page was registered, not proof of current availability.
   readonly verifiedOn: string;
-  readonly availability?: FilmAvailability;
   readonly partner: FilmAffiliatePartner;
   readonly edition?: string;
 };
@@ -281,32 +269,19 @@ export function initialMarket(language: FilmWorkLanguage): Market {
   return language === "nb" ? "no" : language === "fr" ? "fr" : language === "pt" ? "pt" : "uk";
 }
 
-// Daily partner feeds may be delayed. Never promote old or undated observations.
-export function isCurrentFilmAvailability(availability: FilmAvailability | undefined, market: Market, now = Date.now()): boolean {
-  if (!availability || availability.status !== "available" || availability.evidenceMarket !== market) return false;
-  if (availability.evidenceSource !== "licensed-feed" && availability.evidenceSource !== "live-provider") return false;
-  if (availability.rentAvailable !== true && availability.buyAvailable !== true) return false;
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(availability.checkedOn)) return false;
-  const checked = Date.parse(availability.checkedOn);
-  if (!Number.isFinite(checked) || checked > now || now - checked > 48 * 60 * 60 * 1000) return false;
-  try {
-    const source = new URL(availability.evidenceUrl);
-    return source.protocol === "https:" && !source.username && !source.password;
-  } catch {
-    return false;
-  }
-}
-
-export function getFilmInfoOffers(filmId: string, market: Market) {
+export function getFilmInfoOffers(filmId: string, market: Market, now = Date.now(), snapshot = FILM_AVAILABILITY_SNAPSHOT) {
   return registeredOffers
-    .filter(offer => offer.filmId === filmId && offer.market === market && offer.url.startsWith("https://") && offer.availability?.status !== "unavailable")
-    .map(offer => {
-      const confirmed = isCurrentFilmAvailability(offer.availability, market);
-      return {
+    .filter(offer => offer.filmId === filmId && offer.market === market && offer.url.startsWith("https://"))
+    .flatMap(offer => {
+      const availability = readFilmAvailability(snapshot, offer, now);
+      if (isCurrentlyUnavailable(availability, market, now)) return [];
+      const confirmed = isCurrentFilmAvailability(availability, market, now);
+      return [{
         ...offer,
+        availability,
         confirmed,
         ...(confirmed ? resolveFilmAffiliateLink(filmId, offer.partner, market, offer.url) : { url: offer.url, affiliate: false }),
-      };
+      }];
     });
 }
 
