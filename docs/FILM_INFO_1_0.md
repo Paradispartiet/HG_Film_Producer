@@ -53,3 +53,7 @@ Film Atlas has a Film guide tab with a responsive catalogue of canonical films a
 ### Batch 2 — 50 direct links
 
 27 additional Norwegian SF Anytime title pages were checked against retrieved provider pages/search snapshots and matching FilmWork expansion IDs. Registry contains 50 distinct film IDs. Drive My Car is catalogued as 2021 in FilmWork but listed as 2022 by the provider; the director and runtime identify the same film. Rejected the Oldboy 2013 remake URL for the 2003 film. Excluded unconfirmed, unavailable or region-ambiguous pages. Provider snapshots are not live checkout verification. Runtime coverage must still be tested, since some expansion IDs may be replaced by existing seed IDs. No new tracking or price claims.
+
+### Batch 3 — 83 direct links
+
+Added 33 unique IDs from the existing seed catalogue and corresponding Norwegian SF Anytime pages with visible purchase/rental pricing in retrieved snapshots. Ex Machina is listed as 2015 by the provider and 2014 by FilmWork; the director and film identity match. Excluded pages without a price, inaccessible pages and pages returned in other locales. Snapshots vary in age and do not guarantee current checkout availability. Existing 50 links were not re-audited in this batch. No commission tracking activated. The branch is stacked on #911 to preserve its ongoing browser checks.
