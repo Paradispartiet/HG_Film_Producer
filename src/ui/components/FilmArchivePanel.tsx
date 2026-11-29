@@ -20,10 +20,14 @@ function normalize(title: string) {
   return title.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
+export function getFilmArchiveEntries(filmId: string, title: string, year: number, market: FilmAffiliateMarket) {
+  return films.filter(film => film.year === year && (film.id === filmId || normalize(film.title) === normalize(title)) && (!film.market || film.market === market));
+}
+
 export function FilmArchivePanel({ filmId, title, year, language, market }: {
   readonly filmId: string; readonly title: string; readonly year: number; readonly language: FilmWorkLanguage; readonly market: FilmAffiliateMarket;
 }) {
-  const entries = films.filter(film => film.year === year && (film.id === filmId || normalize(film.title) === normalize(title)) && (!film.market || film.market === market));
+  const entries = getFilmArchiveEntries(filmId, title, year, market);
   if (!entries.length) return null;
   const ui = copy[language];
   return <div className="film-info-archive">
