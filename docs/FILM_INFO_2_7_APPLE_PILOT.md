@@ -101,3 +101,32 @@ Seven indexed Norwegian Apple individual movie pages matched by director, title 
 - top_gun_maverick_2022 (Joseph Kosinski): https://tv.apple.com/no/movie/top-gun-maverick/umc.cmc.670544bajp6s4pysx4rvctczz?l=nb
 - district_9_2009 (Neill Blomkamp): https://tv.apple.com/no/movie/district-9/umc.cmc.3usb8g6i8utbtkm4j3hy70x8c?l=nb
 - before_sunset_2004 (Ethan Hawke and Julie Delpy; copyright 2004): https://tv.apple.com/no/movie/before-sunset/umc.cmc.6ybvbqfmbxp9upda7hzyvf03z
+
+## Seventh batch — 2026-11-30
+
+24 additional individual Norwegian Apple movie pages checked against indexed Apple metadata (crawl dates today to three months ago). Matched film identity against director, cast, and local release/copyright where available. No live purchase, rental, price or subtitle status confirmed. The wrong Chris Crow Lighthouse page excluded. The Game's indexed subtitle list does not contain Norwegian; no negative transaction claim inferred. No tracking enabled.
+
+- anomalisa_2015 (Charlie Kaufman and Duke Johnson): https://tv.apple.com/no/movie/anomalisa/umc.cmc.6gxb39imyux6lxdnwuxady2zf
+- rush_2013 (Ron Howard): https://tv.apple.com/no/movie/rush/umc.cmc.2n3ko6yr05rnlyj0pybkrru24
+- the_hateful_eight_2015 (Quentin Tarantino; local release 2016): https://tv.apple.com/no/movie/the-hateful-eight/umc.cmc.1t2k0vp0w0w0ayfvezfym9s1e
+- call_me_by_your_name_2017 (Luca Guadagnino; local release 2018): https://tv.apple.com/no/movie/call-me-by-your-name/umc.cmc.4qs91ldaqauuwed1v8i1dz1c7
+- moonrise_kingdom_2012 (Wes Anderson): https://tv.apple.com/no/movie/moonrise-kingdom/umc.cmc.1vqsgnnt5f0jcvvt0g1wfi8un?l=nb
+- manchester_by_the_sea_2016 (Kenneth Lonergan; copyright 2016): https://tv.apple.com/no/movie/manchester-by-the-sea/umc.cmc.2zz8wiwkw06s5lzqbl8lqw69l?l=nb
+- a_clockwork_orange_1971 (Stanley Kubrick; local release 1973): https://tv.apple.com/no/movie/a-clockwork-orange/umc.cmc.3ldbiqqnpx3d6bd8eknxioyaf
+- the_lighthouse_2019 (Robert Eggers; local release 2020; not Chris Crow's film): https://tv.apple.com/no/movie/the-lighthouse/umc.cmc.2gh13feg8tcy7lr2fzv2q09b7
+- the_favourite_2018 (Yorgos Lanthimos): https://tv.apple.com/no/movie/the-favourite/umc.cmc.5tda5w0sbd5xedwtnmvuqgpji
+- the_big_sick_2017 (Michael Showalter): https://tv.apple.com/no/movie/the-big-sick/umc.cmc.5z80febrs9qjg5u4ig9rjs26i
+- nebraska_2013 (Alexander Payne; local release 2014): https://tv.apple.com/no/movie/nebraska/umc.cmc.720hw4m74cpapl8p8bvhb196l?l=nb
+- the_tree_of_life_2011 (Terrence Malick): https://tv.apple.com/no/movie/the-tree-of-life/umc.cmc.3e2wwm7nu0260c18eh7uh0jv1?l=nb
+- hugo_2011 (Martin Scorsese): https://tv.apple.com/no/movie/hugo/umc.cmc.56uqlfteouwj2u8vljw8wqxz5
+- midnight_in_paris_2011 (Woody Allen): https://tv.apple.com/no/movie/midnight-in-paris/umc.cmc.2y8vzdbwligazb3681mvrd76j?l=nb
+- blue_jasmine_2013 (Woody Allen): https://tv.apple.com/no/movie/blue-jasmine/umc.cmc.6kb6p2ip9t4e96fdexd0dmp91
+- crouching_tiger_hidden_dragon_2000 (Ang Lee; copyright 2000): https://tv.apple.com/no/movie/crouching-tiger-hidden-dragon/umc.cmc.1qyopok7zvm57lvbxa2oz4ibq?l=nb
+- into_the_wild_2007 (Sean Penn; local release 2008): https://tv.apple.com/no/movie/into-the-wild/umc.cmc.3nuas5m80l7dxppd8iu2n3n2p?l=nb
+- the_florida_project_2017 (Sean Baker; copyright 2017): https://tv.apple.com/no/movie/the-florida-project/umc.cmc.xji65u9og5s2mij32svpn5wy
+- trainspotting_1996 (Danny Boyle): https://tv.apple.com/no/movie/trainspotting/umc.cmc.7h6dams52clx8k350g3qhw1et?l=nb
+- the_game_1997 (David Fincher; Norwegian subtitles not listed): https://tv.apple.com/no/movie/the-game/umc.cmc.4qsoncn3e1vwwz692g01rqw5d
+- the_pianist_2002 (Roman Polanski; local release 2003): https://tv.apple.com/no/movie/the-pianist/umc.cmc.1btossg2o9wo1q2b0d0qwt913?l=nb
+- drive_my_car_2021 (Ryusuke Hamaguchi; copyright 2021): https://tv.apple.com/no/movie/drive-my-car/umc.cmc.yjsrt5pn0yjvl57dyq5t7a6l?l=nb
+- the_square_2017 (Ruben Östlund): https://tv.apple.com/no/movie/the-square/umc.cmc.5989jojf9uzt0ro26eb962sag?l=nb
+- shoplifters_2018 (Hirokazu Kore-eda): https://tv.apple.com/no/movie/shoplifters/umc.cmc.3a10g7qwaeclpe5aac406iutq
