@@ -28,3 +28,11 @@
 .studio-career-workshop-panel h3, .studio-career-workshop-panel p { margin: 0; }
 .studio-career-workshop-workspace { display: grid; gap: .75rem; min-width: 0; }
 .studio-career-workshop-workspace > .secondary-button { justify-self: start; }
+.film-workshop-portfolio-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap: .5rem; }
+.film-workshop-portfolio-list .film-guide-card { min-height: 0; }
+.film-workshop-portfolio-transfer { border-top: 1px solid #454b55; padding-top: .6rem; }
+.film-workshop-portfolio-transfer summary { cursor: pointer; }
+.film-workshop-portfolio-transfer > p, .film-workshop-portfolio-transfer > button, .film-workshop-portfolio-transfer > label, .film-workshop-portfolio-preview { margin-top: .65rem; }
+.film-workshop-portfolio-transfer label { display: grid; gap: .4rem; overflow-wrap: anywhere; }
+.film-workshop-portfolio-transfer input { max-width: 100%; }
+.film-workshop-portfolio-preview { display: grid; gap: .5rem; }
