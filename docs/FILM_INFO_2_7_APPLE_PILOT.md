@@ -342,3 +342,16 @@ Canonical workshop ID for The Tree of Life is confirmed by scenarioProductionVer
 - scenario_sirat_2025 (Oliver Laxe, 2025; crawled two months ago): https://tv.apple.com/no/movie/sirat/umc.cmc.4t3cxva0dloeyybv1vf786tzl?l=nb
 - scenario_the_conformist_1970 (Bernardo Bertolucci, 1970; Norwegian subtitles not listed; crawled last week): https://tv.apple.com/no/movie/the-conformist/umc.cmc.2n0oznnii97liggm2zr52mouj
 - scenario_king_kong_1933 (Fay Wray, Cooper and Schoedsack; Norwegian page release 2005, copyright 1933; same UMC identifier in Swedish storefront lists 1933; not Peter Jackson remake; crawled last week): https://tv.apple.com/no/movie/king-kong/umc.cmc.12lmiy110dcxushc08uidmnv9?l=nb
+
+## Twenty-first batch — 2026-11-30
+
+Eight individually indexed Norwegian provider pages (one SF Anytime, seven Apple TV). Three first-link films. Norwegian storefront identity matched; no live rent/buy, price, subtitle or affiliate claim. Trollhunter tracking parameters removed and clean URL retrieved. Amelie indexed subtitle list lacks Norwegian. Excluded foreign storefronts for Blood Simple, The Wailing, The Straight Story, Out of the Past and Top Hat, and mismatched Souvenir sequel. 432 unique URLs, 284 of 614 audited IDs covered. Appended to PR #941; CI for prior head was queued before this update.
+
+- scenario_burning_2018 (Lee Chang-dong, 2018; indexed two months ago, from 49 kr and Norwegian subtitles listed, not live verified): https://www.sfanytime.com/no/movie/burning-2018
+- scenario_the_jazz_singer_1927 (Alan Crosland and Al Jolson, original 1927 film; storefront release and copyright 2007; indexed five months ago): https://tv.apple.com/no/movie/the-jazz-singer/umc.cmc.56xf9893yfczbnubvssvgj742?l=nb
+- scenario_flee_2021 (Jonas Poher Rasmussen, 2021; indexed last month): https://tv.apple.com/no/movie/flee/umc.cmc.17lcrpl370dsmjgnjzqsdkt4q
+- scenario_troll_hunter_2010 (Andre Ovredal, 2010; clean untracked URL retrieved, Norway footer, indexed three months ago): https://tv.apple.com/no/movie/trollhunter/umc.cmc.5zz6fiyzy4srouv85jucrzlay
+- scenario_amelie_2001 (Jean-Pierre Jeunet, 2001; indexed two months ago; Norwegian subtitles not listed): https://tv.apple.com/no/movie/den-fabelaktige-amelie-fra-montmartre/umc.cmc.3bum7tsq7nui4tlour7vsn19i?l=nb
+- scenario_the_motorcycle_diaries_2004 (Walter Salles; copyright 2004, storefront release 2007; indexed two months ago): https://tv.apple.com/no/movie/the-motorcycle-diaries/umc.cmc.47805zd1xkgf8viootmuvymo8
+- scenario_the_brand_new_testament_2015 (Jaco Van Dormael, 2015; indexed two months ago): https://tv.apple.com/no/movie/the-brand-new-testament/umc.cmc.3krjs8h3on87juf5dzpp2mgp3
+- scenario_the_celebration_1998 (Thomas Vinterberg, 1998; indexed two months ago): https://tv.apple.com/no/movie/festen/umc.cmc.6rkhco9k4meqysxgtzo4z0pqz?l=nb

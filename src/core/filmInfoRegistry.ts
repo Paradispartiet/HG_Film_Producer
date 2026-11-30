@@ -470,7 +470,15 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_the_eight_mountains_2022","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-eight-mountains/umc.cmc.5kq7jyd793nv80g5cif8kn4vx","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_sirat_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/sirat/umc.cmc.4t3cxva0dloeyybv1vf786tzl?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_the_conformist_1970","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-conformist/umc.cmc.2n0oznnii97liggm2zr52mouj","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_king_kong_1933","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/king-kong/umc.cmc.12lmiy110dcxushc08uidmnv9?l=nb","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_king_kong_1933","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/king-kong/umc.cmc.12lmiy110dcxushc08uidmnv9?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_burning_2018","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/burning-2018","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_the_jazz_singer_1927","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-jazz-singer/umc.cmc.56xf9893yfczbnubvssvgj742?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_flee_2021","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/flee/umc.cmc.17lcrpl370dsmjgnjzqsdkt4q","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_troll_hunter_2010","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/trollhunter/umc.cmc.5zz6fiyzy4srouv85jucrzlay","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_amelie_2001","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/den-fabelaktige-amelie-fra-montmartre/umc.cmc.3bum7tsq7nui4tlour7vsn19i?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_motorcycle_diaries_2004","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-motorcycle-diaries/umc.cmc.47805zd1xkgf8viootmuvymo8","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_brand_new_testament_2015","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-brand-new-testament/umc.cmc.3krjs8h3on87juf5dzpp2mgp3","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_celebration_1998","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/festen/umc.cmc.6rkhco9k4meqysxgtzo4z0pqz?l=nb","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 
 
