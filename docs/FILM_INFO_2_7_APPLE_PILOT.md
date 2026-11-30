@@ -296,3 +296,17 @@ Fourteen individual Norwegian Apple TV movie pages found in provider search-inde
 - scenario_a_prophet_2009 (Jacques Audiard; copyright 2009/2010, local release 2010; Norwegian subtitles listed): https://tv.apple.com/no/movie/a-prophet/umc.cmc.jberoc7npdsgphgmihtpalkt
 - scenario_cafe_society_2016 (Woody Allen, 2016; Norwegian subtitles listed): https://tv.apple.com/no/movie/cafe-society/umc.cmc.2s8qrcm8jnb3i2l9ggl9noqnt
 - scenario_mommy_2014 (Xavier Dolan, 2014; Norwegian Bokmal subtitles listed): https://tv.apple.com/no/movie/mommy/umc.cmc.74ovwuq8bljn721votresylqv
+
+## Seventeenth batch — 2026-11-30: first links and coverage inventory
+
+Seven first-link films, matched to Norwegian provider pages from the search index. The SF Anytime pages show from 49 kr and Norwegian subtitles in indexed results, not verified current transactions. Somewhere is an Apple catalog page only. Excluded The Souvenir (retrieved Norwegian page only shows SkyShowtime subscription), foreign storefronts and inaccessible links. No price or affiliate activation. All prior entries preserved.
+
+- scenario_gategutter_1949 (Arne Skouen, 1949; indexed three weeks ago): https://www.sfanytime.com/no/movie/gategutter
+- scenario_fjols_til_fjells_1957 (Edith Carlmar, 1957; indexed last month; not 2020 film): https://www.sfanytime.com/no/movie/fjols-till-fjells-1957
+- scenario_de_dodes_tjern_1958 (Kåre Bergström, 1958; indexed last month; not 2019 remake): https://www.sfanytime.com/no/movie/de-dodes-tjern
+- scenario_insomnia_1997 (Erik Skjoldbjærg, 1997; indexed two months ago; not 2002 remake): https://www.sfanytime.com/no/movie/insomnia-1997
+- scenario_pelle_the_conqueror_1987 (Bille August, 1987; indexed two months ago): https://www.sfanytime.com/no/movie/pelle-erovraren
+- scenario_quo_vadis_aida_2020 (Jasmila Žbanić, 2020; indexed last month): https://www.sfanytime.com/no/movie/quo-vadis-aida
+- scenario_somewhere_2010 (Sofia Coppola, 2010; indexed three weeks ago): https://tv.apple.com/no/movie/somewhere/umc.cmc.5hjc9v8egzz4pye4qw600a1gf
+
+Run `node scripts/film-info-coverage-audit.mjs` to generate the missing-ID research queue from the 614-case audited representation inventory. Exact ID matching only; outside-inventory IDs reported separately. Not a full-film-catalog or live availability audit. Coverage 268 → 275 of 614; 339 missing. No provider requests.

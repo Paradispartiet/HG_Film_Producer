@@ -446,6 +446,13 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_the_new_world_2005","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-new-world/umc.cmc.6m2gcb5rryhdtk2ggitt6su1c?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_a_prophet_2009","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/a-prophet/umc.cmc.jberoc7npdsgphgmihtpalkt","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_cafe_society_2016","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/cafe-society/umc.cmc.2s8qrcm8jnb3i2l9ggl9noqnt","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_mommy_2014","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/mommy/umc.cmc.74ovwuq8bljn721votresylqv","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_mommy_2014","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/mommy/umc.cmc.74ovwuq8bljn721votresylqv","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_gategutter_1949","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/gategutter","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_fjols_til_fjells_1957","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/fjols-till-fjells-1957","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_de_dodes_tjern_1958","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/de-dodes-tjern","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_insomnia_1997","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/insomnia-1997","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_pelle_the_conqueror_1987","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/pelle-erovraren","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_quo_vadis_aida_2020","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/quo-vadis-aida","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_somewhere_2010","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/somewhere/umc.cmc.5hjc9v8egzz4pye4qw600a1gf","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 
