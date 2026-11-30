@@ -261,3 +261,19 @@ Four individual provider URLs for three previously unlinked films. Indexed page 
 - scenario_the_room_next_door_2024 (Pedro Almodóvar, 2024; indexed last month; advertised from 59 kr, Norwegian subtitles; subsequent direct fetch timed out): https://www.sfanytime.com/no/movie/the-room-next-door
 - scenario_evil_does_not_exist_2023 (Ryusuke Hamaguchi, 2023; indexed five months ago; Danish UI on Norwegian path, Norwegian synopsis and subtitles; market transaction not confirmed): https://www.sfanytime.com/no/movie/evil-does-not-exist
 - scenario_saint_omer_2022 (Alice Diop, 2022; indexed eight months ago; Finnish UI on Norwegian path, Norwegian synopsis and subtitles; market transaction not confirmed): https://www.sfanytime.com/no/movie/saint-omer
+
+## Fifteenth batch — 2026-11-30: Norwegian catalog evidence
+
+11 individual provider URLs, including three previously unlinked film IDs. Retrieved Norwegian-market provider pages or indexed provider results (crawl dates yesterday to seven months ago). Registration date is not a transaction verification date. No live rental, purchase, price or affiliate activation. Excluded bundle-only Back to the Future and Matrix results, inaccessible Norwegian Ghost World and Blood Simple pages, and Danish Red Rocket result. Compartment No. 6 appears in a third-party guide but direct provider URL could not be retrieved; excluded. The Rider indexed price is not a confirmed current NOK offer.
+
+- scenario_the_rider_2017 (Chloé Zhao, 2017; search index crawled 6 days ago lists from 49 kr and Norwegian subtitles; older direct retrieval shows Swedish interface on Norwegian path): https://www.sfanytime.com/no/movie/the-rider
+- scenario_el_mariachi_1992 (Robert Rodriguez and Carlos Gallardo, page release 1993, Norwegian storefront confirmed in page footer; indexed 7 months ago): https://tv.apple.com/no/movie/el-mariachi/umc.cmc.7izfmvsg6wc8iorn1xjm43aer
+- scenario_star_wars_episode_ii_attack_of_the_clones_2002 (George Lucas, 2002; indexed yesterday): https://tv.apple.com/no/movie/star-wars-klonene-angriper/umc.cmc.27tj6w4r4fpeziazh0cyza2bq?l=nb
+- scenario_aliens_1986 (James Cameron, 1986): https://tv.apple.com/no/movie/aliens/umc.cmc.65qmv8mospg448bevgyv8kjgf?l=nb
+- scenario_dune_2021 (Denis Villeneuve, 2021): https://tv.apple.com/no/movie/dune/umc.cmc.2l7qj9p33t3jww1roxi8cgiw5?l=nb
+- scenario_sinners_2025 (Ryan Coogler, 2025): https://tv.apple.com/no/movie/sinners/umc.cmc.tl0hc0j1vx7nrrz89gxzxsx9
+- scenario_anora_2024 (Sean Baker, 2024): https://tv.apple.com/no/movie/anora/umc.cmc.ka0xf4gk3tckil4x7x14hpcy?l=nb
+- scenario_fallen_leaves_2023 (Aki Kaurismäki, 2023): https://tv.apple.com/no/movie/fallen-leaves/umc.cmc.bcj90ocbylgr9501teozjeox
+- scenario_parasite_2019 (Bong Joon Ho, copyright 2019, storefront release 2020): https://tv.apple.com/no/movie/parasite/umc.cmc.5j8t2blurpxgpnxeqtm15n8i1
+- scenario_barbie_2023 (Greta Gerwig, 2023; standard edition, not ASL version): https://tv.apple.com/no/movie/barbie/umc.cmc.3u6lep5fj0lq4f4lvvrntr9rh
+- scenario_flow_2024 (Gints Zilbalodis, dialogue-free animated film, storefront release 2025): https://tv.apple.com/no/movie/flow/umc.cmc.22galt2spi1jlic15bdjvf1mz?l=nb
