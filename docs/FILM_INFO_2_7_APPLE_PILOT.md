@@ -202,3 +202,21 @@ Seven indexed Norwegian Apple individual movie pages matched by director, title 
 - scenario_the_seventh_seal_1957 (Ingmar Bergman, Max von Sydow; page lists release 2003): https://tv.apple.com/no/movie/the-seventh-seal/umc.cmc.1rovx26v5irut9bpkvqac83uj
 - scenario_the_400_blows_1959 (Francois Truffaut, 1959): https://tv.apple.com/no/movie/the-400-blows/umc.cmc.2a7t9kl0shxqqfyk1xcuwgwqw
 - scenario_persona_1966 (Ingmar Bergman; copyright 1966, local release 2018): https://tv.apple.com/no/movie/persona/umc.cmc.75cc4hugsyzg204nw5htn7hki
+
+## Eleventh batch — 2026-11-30: additional providers and new film coverage
+
+13 previously unlinked workshop IDs matched against Norwegian Apple TV and SF Anytime indexed pages inspected on 2026-11-30 (crawl dates today to five months ago). No live transaction or subtitle confirmation. Excluded non-Norwegian Rumble Fish and Boy and the Heron Apple results, and SF Anytime's The Lives of Others because the indexed page explicitly says unavailable. Star Wars exact cut not established. No prices or tracking activated. 349 unique URLs, 241 distinct film IDs.
+
+- scenario_nerve_2016 (Henry Joost, Ariel Schulman, 2016): https://tv.apple.com/no/movie/nerve/umc.cmc.40bble6int3pkrpbz3l2fpd6j?l=nb
+- scenario_true_romance_1993 (Tony Scott, 1993): https://tv.apple.com/no/movie/true-romance/umc.cmc.3vh47uqbjaogzof2erqy1w27r?l=nb
+- scenario_dogville_2003 (Lars von Trier, 2003): https://tv.apple.com/no/movie/dogville/umc.cmc.75dpjitjdklqnnzsi79m7p6st
+- scenario_star_wars_1977 (George Lucas, 1977; copyright 1977 and 1997; exact cut unconfirmed): https://tv.apple.com/no/movie/star-wars-stjernekrigen/umc.cmc.2o65qvudvwq1l1rqjlbyfszwn?l=nb
+- scenario_the_savages_2007 (Tamara Jenkins, Laura Linney, Philip Seymour Hoffman; catalog release 2009): https://tv.apple.com/no/movie/the-savages/umc.cmc.4zu4kjdfr99l3miwosqiq4nyl
+- scenario_snow_white_and_the_seven_dwarfs_1937 (David Hand, copyright 1937, local release 1938): https://tv.apple.com/no/movie/snow-white-and-the-seven-dwarfs/umc.cmc.5uuypkuso8d8hpir1y348k5n9
+- scenario_dr_strangelove_1964 (Peter Sellers, George C. Scott, catalog release 2000; Norwegian subtitles not listed): https://tv.apple.com/no/movie/dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb/umc.cmc.5ljuxkgsnadlgpbjkpyb39zhf
+- scenario_the_public_enemy_1931 (William Wellman, copyright 1931; Norwegian subtitles not listed): https://tv.apple.com/no/movie/the-public-enemy/umc.cmc.47ry0z3iz6w165z2diht54uad
+- scenario_42nd_street_1933 (Lloyd Bacon, Warner Baxter, Bebe Daniels; catalog release 2014): https://tv.apple.com/no/movie/42nd-street/umc.cmc.6vxefdc9rpoo3wa59k7oikubs
+- scenario_smoke_1995 (Wayne Wang and Paul Auster, copyright 1995): https://tv.apple.com/no/movie/smoke/umc.cmc.hvojsv7w2vlrnhzs0p0ix42r?l=nb
+- scenario_holy_spider_2022 (Ali Abbasi, 2022; no Norwegian subtitles listed, no current price verified): https://www.sfanytime.com/no/movie/holy-spider
+- scenario_the_boy_and_the_heron_2023 (Hayao Miyazaki, 2023): https://www.sfanytime.com/no/movie/the-boy-and-the-heron
+- scenario_the_pot_au_feu_2023 (Tran Anh Hung, 2023; indexed page advertised from NOK 49, not live verified): https://www.sfanytime.com/no/movie/la-passion-de-dodin-bouffant
