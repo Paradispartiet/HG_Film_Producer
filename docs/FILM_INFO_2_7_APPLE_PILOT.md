@@ -310,3 +310,11 @@ Seven first-link films, matched to Norwegian provider pages from the search inde
 - scenario_somewhere_2010 (Sofia Coppola, 2010; indexed three weeks ago): https://tv.apple.com/no/movie/somewhere/umc.cmc.5hjc9v8egzz4pye4qw600a1gf
 
 Run `node scripts/film-info-coverage-audit.mjs` to generate the missing-ID research queue from the 614-case audited representation inventory. Exact ID matching only; outside-inventory IDs reported separately. Not a full-film-catalog or live availability audit. Coverage 268 → 275 of 614; 339 missing. No provider requests.
+
+## Eighteenth batch — 2026-11-30: Nordic first links
+
+Three previously unlinked film IDs matched to Norwegian SF Anytime catalogue pages. Indexed copies are two to six months old; prices and availability are not confirmed today. Homesick uses the Norwegian URL and synopsis but retrieved UI language was Swedish. Excluded Kitchen Stories, Alcarras, Broker, Four Daughters, Compartment No. 6, Run Lola Run and Infernal Affairs because direct Norwegian provider pages could not be retrieved. The Tree of Life has two records under scenario_the_tree_of_life_2011 while the audited inventory uses scenario_tree_of_life_2011. Keep existing records unchanged until runtime ID compatibility is verified. Exact coverage 278 of 614. No affiliate activation.
+
+- scenario_brothers_2015 (Aslaug Holm, 2015 documentary, Norwegian catalogue result crawled two months ago): https://www.sfanytime.com/no/movie/brodre
+- scenario_homesick_2015 (Anne Sewitsky, 2015, Norwegian URL and synopsis, Swedish interface in retrieved copy crawled six months ago): https://www.sfanytime.com/no/movie/de-narmeste
+- scenario_my_skinny_sister_2015 (Sanna Lenken, 2015, Norwegian catalogue result crawled two months ago): https://www.sfanytime.com/no/movie/min-lilla-syster
