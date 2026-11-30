@@ -157,3 +157,29 @@ Seven indexed Norwegian Apple individual movie pages matched by director, title 
 - the_impossible_2012 (J.A. Bayona, copyright 2012, local release 2013): https://tv.apple.com/no/movie/the-impossible/umc.cmc.59377163m39259wbiw9vw8zdn?l=nb
 - the_killing_of_a_sacred_deer_2017 (Yorgos Lanthimos): https://tv.apple.com/no/movie/the-killing-of-a-sacred-deer/umc.cmc.1ulk45au8g7lgv32azv2xccjc
 - raiders_of_the_lost_ark_1981 (Steven Spielberg, Harrison Ford, 1981): https://tv.apple.com/no/movie/indiana-jones-and-the-raiders-of-the-lost-ark/umc.cmc.askk2uyh039pu6ik4h8kv4dn
+
+## Ninth batch — 2026-11-30: new film coverage
+
+21 previously unlinked FilmWork workshop IDs matched to individual Norwegian Apple TV pages using title, director/cast and copyright where necessary. Search results were crawled two days to three months ago. Current transactions and subtitles are not verified. King Kong 2005 was excluded because the workshop concerns the 1933 original. The Gold Rush exact cut is unconfirmed. No prices or affiliate tracking activated. 322 provider URLs, 214 distinct film IDs.
+
+- scenario_double_indemnity_1944 (Billy Wilder; copyright 1944, local release 1946): https://tv.apple.com/no/movie/double-indemnity/umc.cmc.3joointkchb96eldsm3xu0hlo
+- scenario_the_worst_person_in_the_world_2021 (Joachim Trier, 2021): https://tv.apple.com/no/movie/the-worst-person-in-the-world/umc.cmc.2hnkifuob5arwcg23hx1khztd
+- scenario_portrait_of_a_lady_on_fire_2019 (Céline Sciamma; copyright 2019, local release 2020): https://tv.apple.com/no/movie/portrait-of-a-lady-on-fire/umc.cmc.6vs2ly3786rfgnwhiymmdu8h2
+- scenario_everything_everywhere_all_at_once_2022 (Dan Kwan and Daniel Scheinert, 2022): https://tv.apple.com/no/movie/everything-everywhere-all-at-once/umc.cmc.5cxq4yswbsp3apykshwrcb890
+- scenario_citizen_kane_1941 (Orson Welles, 1941): https://tv.apple.com/no/movie/citizen-kane/umc.cmc.42bh02qjj9pwomt79n7ci0g6e?l=nb
+- scenario_the_wizard_of_oz_1939 (Victor Fleming, 1939): https://tv.apple.com/no/movie/the-wizard-of-oz/umc.cmc.3p71qm0cvb8vsh77ii5cukibs
+- scenario_the_banshees_of_inisherin_2022 (Martin McDonagh; copyright 2022, local release 2023): https://tv.apple.com/no/movie/the-banshees-of-inisherin/umc.cmc.1t34y7y40m382avdbrvj28q85
+- scenario_pans_labyrinth_2006 (Guillermo del Toro; copyright 2006, local release 2007): https://tv.apple.com/no/movie/pans-labyrinth/umc.cmc.4og9i55k8iyps0m7zadae33lt?l=nb
+- scenario_casablanca_1942 (Michael Curtiz; copyright 1942, local release 1943): https://tv.apple.com/no/movie/casablanca/umc.cmc.6i7o1550iyqet6xexqniqyp4k
+- scenario_dracula_1931 (Tod Browning, Bela Lugosi, 1931): https://tv.apple.com/no/movie/dracula/umc.cmc.2gvp54wdmqy9xqy41vv94sw87
+- scenario_modern_times_1936 (Charlie Chaplin, 1936): https://tv.apple.com/no/movie/modern-times/umc.cmc.3tcp1o8pfpodim7m9r2bjk3t3
+- scenario_jaws_1975 (Steven Spielberg; copyright 1975, local release 1977): https://tv.apple.com/no/movie/jaws/umc.cmc.2bz6csnv519zyivpg4qb9cgbn
+- scenario_the_godfather_1972 (Francis Ford Coppola; copyright 1972, page release 1981): https://tv.apple.com/no/movie/the-godfather/umc.cmc.3ew9fykdnpfaq9t2jq5da011c
+- scenario_the_third_man_1949 (Carol Reed; copyright 1949, page release 2015): https://tv.apple.com/no/movie/the-third-man/umc.cmc.33e6r9d99u94yb2l9zuorhmgr
+- scenario_2001_a_space_odyssey_1968 (Stanley Kubrick, Keir Dullea; page release 2001): https://tv.apple.com/no/movie/2001-en-romodysse/umc.cmc.1au04fbnh3q5i2p6sy0ik4rkz?l=nb
+- scenario_do_the_right_thing_1989 (Spike Lee, 1989): https://tv.apple.com/no/movie/do-the-right-thing/umc.cmc.lcpoq9lw7napkt74kemrkeha?l=nb
+- scenario_it_happened_one_night_1934 (Frank Capra, 1934): https://tv.apple.com/no/movie/it-happened-one-night/umc.cmc.19i0oe02iziz7y5qwnylq1klo
+- scenario_the_gold_rush_1925 (Charlie Chaplin, page lists 1925, 72 min; exact cut not confirmed): https://tv.apple.com/no/movie/the-gold-rush/umc.cmc.5qq4q26fkw6e5117h6pq9uc3x
+- scenario_the_maltese_falcon_1941 (Humphrey Bogart, Mary Astor, 1941): https://tv.apple.com/no/movie/the-maltese-falcon/umc.cmc.2h6et9ctdvrjoibkhkxqn3c5t
+- scenario_city_lights_1931 (Charlie Chaplin, 1931): https://tv.apple.com/no/movie/city-lights/umc.cmc.6n59ydvc5tp08sgucbaovxogi
+- scenario_bonnie_and_clyde_1967 (Arthur Penn, Warren Beatty, Faye Dunaway; local release 1968): https://tv.apple.com/no/movie/bonnie-and-clyde/umc.cmc.7kl9ddums5ph3oqt783kmja6q?l=nb
