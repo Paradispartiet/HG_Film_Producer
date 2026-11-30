@@ -277,3 +277,22 @@ Four individual provider URLs for three previously unlinked films. Indexed page 
 - scenario_parasite_2019 (Bong Joon Ho, copyright 2019, storefront release 2020): https://tv.apple.com/no/movie/parasite/umc.cmc.5j8t2blurpxgpnxeqtm15n8i1
 - scenario_barbie_2023 (Greta Gerwig, 2023; standard edition, not ASL version): https://tv.apple.com/no/movie/barbie/umc.cmc.3u6lep5fj0lq4f4lvvrntr9rh
 - scenario_flow_2024 (Gints Zilbalodis, dialogue-free animated film, storefront release 2025): https://tv.apple.com/no/movie/flow/umc.cmc.22galt2spi1jlic15bdjvf1mz?l=nb
+
+## Sixteenth batch — 2026-11-30: 400 registered URLs
+
+Fourteen individual Norwegian Apple TV movie pages found in provider search-index results crawled last week to two months ago. Each matches a film already registered with another provider; this expands provider choice, not distinct-film coverage. Date of registration is not a live transaction check. No current prices, rental, purchase or affiliate confirmation. Localized Halloween subtitle lists differ; no subtitle claim is activated. Matrix and Back to the Future bundle results omitted. All 386 prior entries preserved exactly; 400 unique URLs, 269 distinct film IDs.
+
+- scenario_manhattan_1979 (Woody Allen, 1979; Norwegian subtitles listed): https://tv.apple.com/no/movie/manhattan/umc.cmc.2rp4a797gvmo1d8mwdn7sgicj?l=nb
+- scenario_amy_2015 (Asif Kapadia, 2015; Norwegian subtitles listed): https://tv.apple.com/no/movie/amy/umc.cmc.2jhzj3f3ic3shrf0gt5450j9z?l=nb
+- scenario_requiem_for_a_dream_2000 (Darren Aronofsky; copyright 2000, local release 2001; Norwegian subtitles listed): https://tv.apple.com/no/movie/requiem-for-a-dream/umc.cmc.rt99eoiffoybrsxilnrq0s32?l=nb
+- scenario_28_days_later_2002 (Danny Boyle; copyright 2002, local release 2003; Norwegian subtitles listed): https://tv.apple.com/no/movie/28-days-later/umc.cmc.6o1742rqdwxl2dxav5trdajut
+- scenario_halloween_1978 (John Carpenter; copyright 1978, local release 1979; localized subtitle lists differ): https://tv.apple.com/no/movie/halloween/umc.cmc.3ucmuzhhu97vky5ss9shi57ba?l=nb
+- scenario_gone_with_the_wind_1939 (Vivien Leigh and Clark Gable, 1939; subtitles not checked): https://tv.apple.com/no/movie/gone-with-the-wind/umc.cmc.yrquc45v8733x85h5klgxbeh
+- scenario_good_time_2017 (Joshua and Benny Safdie, 2017; Norwegian subtitles listed): https://tv.apple.com/no/movie/good-time/umc.cmc.7950weot61ytepv84enkastys?l=nb
+- scenario_capernaum_2018 (Nadine Labaki, 2018; Norwegian subtitles listed): https://tv.apple.com/no/movie/capernaum/umc.cmc.55s3m8r2p013chcv27tgiy1y2
+- scenario_leaving_las_vegas_1995 (Mike Figgis; copyright 1995, local release 1996; subtitles not confirmed): https://tv.apple.com/no/movie/leaving-las-vegas/umc.cmc.6ra7h775b8guzeey79r5wn83n
+- scenario_45_years_2015 (Andrew Haigh, 2015; Norwegian subtitles listed): https://tv.apple.com/no/movie/45-years/umc.cmc.1gs3u3qxifl3df42b9f3evt4
+- scenario_the_new_world_2005 (Terrence Malick; copyright 2005, local release 2006; 132 minutes; Norwegian subtitles listed): https://tv.apple.com/no/movie/the-new-world/umc.cmc.6m2gcb5rryhdtk2ggitt6su1c?l=nb
+- scenario_a_prophet_2009 (Jacques Audiard; copyright 2009/2010, local release 2010; Norwegian subtitles listed): https://tv.apple.com/no/movie/a-prophet/umc.cmc.jberoc7npdsgphgmihtpalkt
+- scenario_cafe_society_2016 (Woody Allen, 2016; Norwegian subtitles listed): https://tv.apple.com/no/movie/cafe-society/umc.cmc.2s8qrcm8jnb3i2l9ggl9noqnt
+- scenario_mommy_2014 (Xavier Dolan, 2014; Norwegian Bokmal subtitles listed): https://tv.apple.com/no/movie/mommy/umc.cmc.74ovwuq8bljn721votresylqv

@@ -432,6 +432,20 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_fallen_leaves_2023","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/fallen-leaves/umc.cmc.bcj90ocbylgr9501teozjeox","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_parasite_2019","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/parasite/umc.cmc.5j8t2blurpxgpnxeqtm15n8i1","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_barbie_2023","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/barbie/umc.cmc.3u6lep5fj0lq4f4lvvrntr9rh","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_flow_2024","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/flow/umc.cmc.22galt2spi1jlic15bdjvf1mz?l=nb","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_flow_2024","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/flow/umc.cmc.22galt2spi1jlic15bdjvf1mz?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_manhattan_1979","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/manhattan/umc.cmc.2rp4a797gvmo1d8mwdn7sgicj?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_amy_2015","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/amy/umc.cmc.2jhzj3f3ic3shrf0gt5450j9z?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_requiem_for_a_dream_2000","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/requiem-for-a-dream/umc.cmc.rt99eoiffoybrsxilnrq0s32?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_28_days_later_2002","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/28-days-later/umc.cmc.6o1742rqdwxl2dxav5trdajut","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_halloween_1978","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/halloween/umc.cmc.3ucmuzhhu97vky5ss9shi57ba?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_gone_with_the_wind_1939","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/gone-with-the-wind/umc.cmc.yrquc45v8733x85h5klgxbeh","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_good_time_2017","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/good-time/umc.cmc.7950weot61ytepv84enkastys?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_capernaum_2018","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/capernaum/umc.cmc.55s3m8r2p013chcv27tgiy1y2","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_leaving_las_vegas_1995","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/leaving-las-vegas/umc.cmc.6ra7h775b8guzeey79r5wn83n","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_45_years_2015","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/45-years/umc.cmc.1gs3u3qxifl3df42b9f3evt4","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_new_world_2005","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-new-world/umc.cmc.6m2gcb5rryhdtk2ggitt6su1c?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_a_prophet_2009","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/a-prophet/umc.cmc.jberoc7npdsgphgmihtpalkt","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_cafe_society_2016","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/cafe-society/umc.cmc.2s8qrcm8jnb3i2l9ggl9noqnt","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_mommy_2014","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/mommy/umc.cmc.74ovwuq8bljn721votresylqv","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 
