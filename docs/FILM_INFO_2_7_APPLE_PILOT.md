@@ -318,3 +318,10 @@ Three previously unlinked film IDs matched to Norwegian SF Anytime catalogue pag
 - scenario_brothers_2015 (Aslaug Holm, 2015 documentary, Norwegian catalogue result crawled two months ago): https://www.sfanytime.com/no/movie/brodre
 - scenario_homesick_2015 (Anne Sewitsky, 2015, Norwegian URL and synopsis, Swedish interface in retrieved copy crawled six months ago): https://www.sfanytime.com/no/movie/de-narmeste
 - scenario_my_skinny_sister_2015 (Sanna Lenken, 2015, Norwegian catalogue result crawled two months ago): https://www.sfanytime.com/no/movie/min-lilla-syster
+
+## Nineteenth batch — 2026-11-30
+
+Canonical workshop ID for The Tree of Life is confirmed by scenarioProductionVerificationTreeOfLife.ts and the audited representation inventory. Both provider URLs preserved; legacy FilmInfo ID remains accepted by the UI lookup. Availability snapshot and tracking entries were empty before migration. Two individual Norwegian Apple TV pages directly retrieved from indexed copies: Back to the Future (1985, six months old) and The Matrix (1999, three months old). Norwegian subtitles are listed for The Matrix but not in the inspected Back to the Future individual-page copy. No current transaction or subtitle claim. Fish Tank, The Straight Story and The Wailing Norwegian pages could not be retrieved; not registered. 412 unique URLs, 279 of 614 audited IDs covered.
+
+- scenario_back_to_the_future_1985: https://tv.apple.com/no/movie/back-to-the-future/umc.cmc.1alygfljzpxrofhgpoa6mmjnb
+- scenario_the_matrix_1999: https://tv.apple.com/no/movie/the-matrix/umc.cmc.af8k9kcq9r1s1qmmdxpq4itn

@@ -162,7 +162,7 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_45_years_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/45-years","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_sunset_boulevard_1950","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/sunset-boulevard","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_raiders_of_the_lost_ark_1981","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/raiders-of-the-lost-ark","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_the_tree_of_life_2011","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-tree-of-life","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_tree_of_life_2011","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-tree-of-life","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_amour_2012","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/amour","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_crouching_tiger_hidden_dragon_2000","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/crouching-tiger-hidden-dragon","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_kinds_of_kindness_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/kinds-of-kindness","verifiedOn":"2026-11-29","partner":"sf-anytime"},
@@ -313,7 +313,7 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_the_favourite_2018","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-favourite/umc.cmc.5tda5w0sbd5xedwtnmvuqgpji","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_the_big_sick_2017","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-big-sick/umc.cmc.5z80febrs9qjg5u4ig9rjs26i","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_nebraska_2013","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/nebraska/umc.cmc.720hw4m74cpapl8p8bvhb196l?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_the_tree_of_life_2011","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-tree-of-life/umc.cmc.3e2wwm7nu0260c18eh7uh0jv1?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_tree_of_life_2011","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-tree-of-life/umc.cmc.3e2wwm7nu0260c18eh7uh0jv1?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_hugo_2011","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/hugo/umc.cmc.56uqlfteouwj2u8vljw8wqxz5","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_midnight_in_paris_2011","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/midnight-in-paris/umc.cmc.2y8vzdbwligazb3681mvrd76j?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_blue_jasmine_2013","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/blue-jasmine/umc.cmc.6kb6p2ip9t4e96fdexd0dmp91","verifiedOn":"2026-11-30","partner":"apple"},
@@ -456,6 +456,14 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_somewhere_2010","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/somewhere/umc.cmc.5hjc9v8egzz4pye4qw600a1gf","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_brothers_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/brodre","verifiedOn":"2026-11-30","partner":"sf-anytime"},
   {"filmId":"scenario_homesick_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/de-narmeste","verifiedOn":"2026-11-30","partner":"sf-anytime"},
-  {"filmId":"scenario_my_skinny_sister_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/min-lilla-syster","verifiedOn":"2026-11-30","partner":"sf-anytime"}
+  {"filmId":"scenario_my_skinny_sister_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/min-lilla-syster","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_back_to_the_future_1985","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/back-to-the-future/umc.cmc.1alygfljzpxrofhgpoa6mmjnb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_matrix_1999","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-matrix/umc.cmc.af8k9kcq9r1s1qmmdxpq4itn","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 
+
+
+// Compatibility for the earlier FilmInfo ID; provider data uses the canonical workshop ID.
+export function canonicalFilmInfoId(filmId: string): string {
+  return filmId === "scenario_the_tree_of_life_2011" ? "scenario_tree_of_life_2011" : filmId;
+}
