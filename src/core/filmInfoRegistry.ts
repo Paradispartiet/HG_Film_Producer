@@ -458,7 +458,19 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_homesick_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/de-narmeste","verifiedOn":"2026-11-30","partner":"sf-anytime"},
   {"filmId":"scenario_my_skinny_sister_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/min-lilla-syster","verifiedOn":"2026-11-30","partner":"sf-anytime"},
   {"filmId":"scenario_back_to_the_future_1985","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/back-to-the-future/umc.cmc.1alygfljzpxrofhgpoa6mmjnb","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_the_matrix_1999","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-matrix/umc.cmc.af8k9kcq9r1s1qmmdxpq4itn","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_the_matrix_1999","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-matrix/umc.cmc.af8k9kcq9r1s1qmmdxpq4itn","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_blair_witch_project_1999","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-blair-witch-project/umc.cmc.4gek5q98zy7f5kjvm1ju6919f?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_sentimental_value_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/sentimental-value/umc.cmc.qh7lq4wx36i46l4fwxycwkvz","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_one_battle_after_another_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/one-battle-after-another/umc.cmc.66y1fmjq8p3jni6jntoj53id7?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_road_warrior_1981","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/mad-max-2-the-road-warrior/umc.cmc.6eaxo321g6k6dqcgyg00jmrfn","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_clerks_1994","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/clerks/umc.cmc.3xrzh87m7i7k6p6cdtn04bhyx","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_all_we_imagine_as_light_2024","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/all-we-imagine-as-light/umc.cmc.mii4ukvzatk6lwmsej6gm38m","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_seed_of_the_sacred_fig_2024","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-seed-of-the-sacred-fig/umc.cmc.97e99kk5cta2ni7ctuxk3zm3","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_secret_agent_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-secret-agent/umc.cmc.21554rd2m8oygfzk07s8l2flh?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_eight_mountains_2022","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-eight-mountains/umc.cmc.5kq7jyd793nv80g5cif8kn4vx","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_sirat_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/sirat/umc.cmc.4t3cxva0dloeyybv1vf786tzl?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_conformist_1970","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-conformist/umc.cmc.2n0oznnii97liggm2zr52mouj","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_king_kong_1933","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/king-kong/umc.cmc.12lmiy110dcxushc08uidmnv9?l=nb","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 
 

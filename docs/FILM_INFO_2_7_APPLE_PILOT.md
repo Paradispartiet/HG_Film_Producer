@@ -325,3 +325,20 @@ Canonical workshop ID for The Tree of Life is confirmed by scenarioProductionVer
 
 - scenario_back_to_the_future_1985: https://tv.apple.com/no/movie/back-to-the-future/umc.cmc.1alygfljzpxrofhgpoa6mmjnb
 - scenario_the_matrix_1999: https://tv.apple.com/no/movie/the-matrix/umc.cmc.af8k9kcq9r1s1qmmdxpq4itn
+
+## Twentieth batch — 2026-11-30
+
+12 additional individually indexed Norwegian Apple TV pages, inspected 2026-11-30. Two films receive their first direct provider link. Other films gain a provider alternative. No live rental/purchase, price, subtitle or affiliate verification. Apple pages for The Wailing and The Straight Story returned foreign storefronts and were excluded. King Kong is the 1933 original, confirmed by cast, directors and copyright despite the local page displaying 2005. The Conformist's indexed subtitle list does not include Norwegian. 424 unique URLs, 281 of 614 audited IDs covered. Added to existing PR #941 to avoid overlapping registry changes.
+
+- scenario_the_blair_witch_project_1999 (Myrick and Sanchez, 1999; crawled last month): https://tv.apple.com/no/movie/the-blair-witch-project/umc.cmc.4gek5q98zy7f5kjvm1ju6919f?l=nb
+- scenario_sentimental_value_2025 (Joachim Trier, 2025; crawled last week): https://tv.apple.com/no/movie/sentimental-value/umc.cmc.qh7lq4wx36i46l4fwxycwkvz
+- scenario_one_battle_after_another_2025 (Paul Thomas Anderson, 2025; standard edition; crawled two months ago): https://tv.apple.com/no/movie/one-battle-after-another/umc.cmc.66y1fmjq8p3jni6jntoj53id7?l=nb
+- scenario_the_road_warrior_1981 (George Miller, Mel Gibson; local release 1982; crawled five days ago): https://tv.apple.com/no/movie/mad-max-2-the-road-warrior/umc.cmc.6eaxo321g6k6dqcgyg00jmrfn
+- scenario_clerks_1994 (Kevin Smith; page release 2012, copyright 1994; crawled five months ago): https://tv.apple.com/no/movie/clerks/umc.cmc.3xrzh87m7i7k6p6cdtn04bhyx
+- scenario_all_we_imagine_as_light_2024 (Payal Kapadia; copyright 2024, local release 2025; crawled last month): https://tv.apple.com/no/movie/all-we-imagine-as-light/umc.cmc.mii4ukvzatk6lwmsej6gm38m
+- scenario_the_seed_of_the_sacred_fig_2024 (Mohammad Rasoulof; copyright 2024, local release 2025; crawled last month): https://tv.apple.com/no/movie/the-seed-of-the-sacred-fig/umc.cmc.97e99kk5cta2ni7ctuxk3zm3
+- scenario_the_secret_agent_2025 (Kleber Mendonca Filho; copyright 2025, local release 2026; crawled two months ago): https://tv.apple.com/no/movie/the-secret-agent/umc.cmc.21554rd2m8oygfzk07s8l2flh?l=nb
+- scenario_the_eight_mountains_2022 (Felix van Groeningen and Charlotte Vandermeersch; copyright 2022, local release 2023; crawled two months ago): https://tv.apple.com/no/movie/the-eight-mountains/umc.cmc.5kq7jyd793nv80g5cif8kn4vx
+- scenario_sirat_2025 (Oliver Laxe, 2025; crawled two months ago): https://tv.apple.com/no/movie/sirat/umc.cmc.4t3cxva0dloeyybv1vf786tzl?l=nb
+- scenario_the_conformist_1970 (Bernardo Bertolucci, 1970; Norwegian subtitles not listed; crawled last week): https://tv.apple.com/no/movie/the-conformist/umc.cmc.2n0oznnii97liggm2zr52mouj
+- scenario_king_kong_1933 (Fay Wray, Cooper and Schoedsack; Norwegian page release 2005, copyright 1933; same UMC identifier in Swedish storefront lists 1933; not Peter Jackson remake; crawled last week): https://tv.apple.com/no/movie/king-kong/umc.cmc.12lmiy110dcxushc08uidmnv9?l=nb
