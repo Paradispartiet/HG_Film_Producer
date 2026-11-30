@@ -405,6 +405,18 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_wings_of_desire_1987","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/wings-of-desire/umc.cmc.5gbf979hprqpwjav1gclkmbc1","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_the_lost_weekend_1945","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-lost-weekend/umc.cmc.61xbqy50sm239dna4j2cs3ntq","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_nitram_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/nitram","verifiedOn":"2026-11-30","partner":"sf-anytime"},
-  {"filmId":"scenario_the_man_who_wasn_t_there_2001","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-man-who-wasnt-there/umc.cmc.76i5nse4v6pwkmutarnml0uis?l=nb","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_the_man_who_wasn_t_there_2001","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-man-who-wasnt-there/umc.cmc.76i5nse4v6pwkmutarnml0uis?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_frankenstein_1931","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/frankenstein/umc.cmc.2lhlymoxsjrqr9phsp74z8op2","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_psycho_1960","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/psycho/umc.cmc.4v3c9578iqv2wvizz23izdkx3","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_breakfast_at_tiffany_s_1961","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/breakfast-at-tiffanys/umc.cmc.1koujdt79icsqlz8pmpcxx1nq","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_lawrence_of_arabia_1962","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/lawrence-of-arabia/umc.cmc.2s4go74gbzljtyng2w5isg0ny?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_barton_fink_1991","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/barton-fink/umc.cmc.12rs5sdwm0ygn620x02dj425x","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_reservoir_dogs_1992","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/reservoir-dogs/umc.cmc.7iuglffk5zzbfzcki63wclmdo","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_in_the_name_of_the_father_1993","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/i-fars-navn/umc.cmc.27ahnmqrtuxqxc2l47lpnflzw?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_apocalypto_2006","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/apocalypto/umc.cmc.7knt9g5x8piqrp8u6isb8f1vb?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_wrestler_2008","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-wrestler","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_the_broken_circle_breakdown_2012","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-broken-circle-breakdown/umc.cmc.7bbg6kv1grjt8z1e6zek2cwiy?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_great_beauty_2013","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-great-beauty/umc.cmc.4iwwbrb2tskddpq9953tlgln1?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_sound_of_metal_2019","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/sound-of-metal/umc.cmc.tq9fx7eigyh5vrzx484vbtvf?l=nb","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 
