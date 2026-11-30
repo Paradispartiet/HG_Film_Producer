@@ -506,7 +506,11 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_tokyo_story_1953","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/tokyo-story/umc.cmc.2uou0pg9gyn4tc895xtxwpmxs?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_seven_samurai_1954","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/seven-samurai/umc.cmc.3j1e4hzd95tf9vtnjot79gwbp","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_happening_2021","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/happening/umc.cmc.4ux8qtrlctcr4qwu5vuyml28y","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_four_daughters_2023","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/four-daughters/umc.cmc.2w0e69fi3whlh10e4y1q80wl3","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_four_daughters_2023","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/four-daughters/umc.cmc.2w0e69fi3whlh10e4y1q80wl3","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_my_own_private_idaho_1991","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/my-own-private-idaho/umc.cmc.1l2mq35y11y7yni7dcb9jnqmp?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_sex_lies_and_videotape_1989","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/sex-lies-and-videotape/umc.cmc.69ssl29s0kt39dn7yk41h7k60?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_dancer_in_the_dark_2000","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/dancer-in-the-dark/umc.cmc.13emt0jncyo7p2ng60v0j93y","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_police_story_1985","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/police-story/umc.cmc.2da13mt8to8420h87it6yi6br","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 
 

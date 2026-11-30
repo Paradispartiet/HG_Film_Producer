@@ -403,3 +403,12 @@ Eight first-link films matched to individual Norwegian Apple TV indexed provider
 - scenario_seven_samurai_1954 (Akira Kurosawa, copyright 1954, local release 2015; crawled three weeks ago; Norwegian subtitles listed): https://tv.apple.com/no/movie/seven-samurai/umc.cmc.3j1e4hzd95tf9vtnjot79gwbp
 - scenario_happening_2021 (Audrey Diwan, local release 2022; crawled six months ago; Norwegian subtitles listed): https://tv.apple.com/no/movie/happening/umc.cmc.4ux8qtrlctcr4qwu5vuyml28y
 - scenario_four_daughters_2023 (Kaouther Ben Hania, copyright 2023, local release 2024; crawled last month; Norwegian subtitles listed): https://tv.apple.com/no/movie/four-daughters/umc.cmc.2w0e69fi3whlh10e4y1q80wl3
+
+## Twenty-sixth batch — 2026-11-30
+
+Four first-link films matched against Norwegian Apple TV catalog results retrieved on 2026-11-30. Norwegian subtitles listed in indexed copies, not verified in a current transaction. Police Story release metadata differs by storefront; original film identified using identical catalog identifier, cast and plot. No current rent/buy, price or affiliate claims. Mean Streets, Rumble Fish, Wings, The Blue Angel, Moon and Never Rarely Sometimes Always Norwegian pages could not be retrieved and were excluded; not proof of unavailability. Missing (2023) and The Return (2017/2022) were wrong films. All 460 previous records preserved; 464 unique URLs, 312 of 614 IDs covered.
+
+- scenario_my_own_private_idaho_1991 (Gus Van Sant, 1991; indexed three weeks ago): https://tv.apple.com/no/movie/my-own-private-idaho/umc.cmc.1l2mq35y11y7yni7dcb9jnqmp?l=nb
+- scenario_sex_lies_and_videotape_1989 (Steven Soderbergh, 1989; indexed five days ago): https://tv.apple.com/no/movie/sex-lies-and-videotape/umc.cmc.69ssl29s0kt39dn7yk41h7k60?l=nb
+- scenario_dancer_in_the_dark_2000 (Lars von Trier, 2000; indexed last month): https://tv.apple.com/no/movie/dancer-in-the-dark/umc.cmc.13emt0jncyo7p2ng60v0j93y
+- scenario_police_story_1985 (Jackie Chan and Chen Chi-Hwa; Norwegian page lists 2018 release, identical US catalog identifier lists 1985, matching cast and plot; indexed two weeks ago): https://tv.apple.com/no/movie/police-story/umc.cmc.2da13mt8to8420h87it6yi6br
