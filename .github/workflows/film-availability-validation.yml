@@ -1,0 +1,28 @@
+name: FilmInfo daily availability validation
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: film-info-feed-validation
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: ${{ vars.FILM_AVAILABILITY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/check-film-availability-feed.mjs
+        env:
+          FILM_AVAILABILITY_ENABLED: ${{ vars.FILM_AVAILABILITY_ENABLED }}
+          FILM_AVAILABILITY_ENDPOINT: ${{ secrets.FILM_AVAILABILITY_ENDPOINT }}
+          FILM_AVAILABILITY_TOKEN: ${{ secrets.FILM_AVAILABILITY_TOKEN }}
