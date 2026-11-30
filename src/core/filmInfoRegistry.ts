@@ -421,6 +421,17 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_the_room_next_door_2024","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-room-next-door/umc.cmc.41piqa7p033aipnykdqq35uaf?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_the_room_next_door_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-room-next-door","verifiedOn":"2026-11-30","partner":"sf-anytime"},
   {"filmId":"scenario_evil_does_not_exist_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/evil-does-not-exist","verifiedOn":"2026-11-30","partner":"sf-anytime"},
-  {"filmId":"scenario_saint_omer_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/saint-omer","verifiedOn":"2026-11-30","partner":"sf-anytime"}
+  {"filmId":"scenario_saint_omer_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/saint-omer","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_the_rider_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-rider","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_el_mariachi_1992","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/el-mariachi/umc.cmc.7izfmvsg6wc8iorn1xjm43aer","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_star_wars_episode_ii_attack_of_the_clones_2002","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/star-wars-klonene-angriper/umc.cmc.27tj6w4r4fpeziazh0cyza2bq?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_aliens_1986","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/aliens/umc.cmc.65qmv8mospg448bevgyv8kjgf?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_dune_2021","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/dune/umc.cmc.2l7qj9p33t3jww1roxi8cgiw5?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_sinners_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/sinners/umc.cmc.tl0hc0j1vx7nrrz89gxzxsx9","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_anora_2024","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/anora/umc.cmc.ka0xf4gk3tckil4x7x14hpcy?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_fallen_leaves_2023","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/fallen-leaves/umc.cmc.bcj90ocbylgr9501teozjeox","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_parasite_2019","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/parasite/umc.cmc.5j8t2blurpxgpnxeqtm15n8i1","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_barbie_2023","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/barbie/umc.cmc.3u6lep5fj0lq4f4lvvrntr9rh","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_flow_2024","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/flow/umc.cmc.22galt2spi1jlic15bdjvf1mz?l=nb","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 
