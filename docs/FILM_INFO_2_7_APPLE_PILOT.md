@@ -367,3 +367,16 @@ Seven individually retrieved Norwegian Apple TV catalog pages, six first-link fi
 - scenario_cold_war_2018 (Pawel Pawlikowski, 2018; crawled nine months ago): https://tv.apple.com/no/movie/cold-war/umc.cmc.2sbhusqi4r3zhvc80pyodzdv9
 - scenario_the_double_life_of_veronique_1991 (Krzysztof Kieslowski, Irene Jacob, 1991; crawled three months ago): https://tv.apple.com/no/movie/the-double-life-of-veronique/umc.cmc.3lfn4gcne030ugfk6vkkot382
 - scenario_three_colours_red_1994 (Krzysztof Kieslowski, Irene Jacob, 1994; crawled 1.1 years ago; catalog evidence only): https://tv.apple.com/no/movie/three-colors-red/umc.cmc.503y3cu9kbre80e9lcvvp0fg1
+
+## Twenty-third batch — 2026-11-30
+
+Eight individual Norwegian Apple TV catalog pages, verified as indexed provider results on 2026-11-30. Five first-link films; three provider alternatives. Indexed metadata lists Norwegian subtitles, not verified for a current transaction. No current price, rental, purchase or affiliate claim. Excluded The Vanishing (2019), The Souvenir Part II (2021), LA HAINE Live (2025), The Power of the Dog (no transaction evidence), foreign-only results and Norwegian URLs that could not be retrieved. 447 unique URLs, 295 of 614 audited IDs covered. Stacked branch based on PR #941 to preserve its pending CI run.
+
+- scenario_elephant_2003 (Gus Van Sant; 2003; indexed two months ago): https://tv.apple.com/no/movie/elephant/umc.cmc.39q9ehc6lpx0r70oe8iwwmt39?l=nb
+- scenario_the_rider_2017 (Chloe Zhao; copyright 2017, local release 2018; indexed six days ago): https://tv.apple.com/no/movie/the-rider/umc.cmc.38ccpc3e8z30aixdvkx7gj1mw
+- scenario_american_splendor_2003 (Shari Springer Berman and Robert Pulcini; 2003; indexed last week): https://tv.apple.com/no/movie/american-splendor/umc.cmc.32t38r974mqggq6824erryiyw?l=nb
+- scenario_blue_is_the_warmest_colour_2013 (Abdellatif Kechiche, 2013; indexed last month): https://tv.apple.com/no/movie/blue-is-the-warmest-color/umc.cmc.120heo114onnhkb4u2sbo143i?l=nb
+- scenario_the_measure_of_a_man_2015 (Stephane Brize; copyright 2015, local release 2016; indexed four weeks ago): https://tv.apple.com/no/movie/the-measure-of-a-man/umc.cmc.exkpmsno64ujzvmn5y86ctsz
+- scenario_the_man_without_a_past_2002 (Aki Kaurismaki; 2002; indexed two months ago): https://tv.apple.com/no/movie/the-man-without-a-past/umc.cmc.5vr8qaj02ae7hvwiaonm9b6ch
+- scenario_annette_2021 (Leos Carax; 2021; indexed last week): https://tv.apple.com/no/movie/annette/umc.cmc.vrikbr8h6mn7q6uwtggjp7ju
+- scenario_a_hero_2021 (Asghar Farhadi; copyright 2021, local release 2022; indexed two weeks ago): https://tv.apple.com/no/movie/a-hero/umc.cmc.45eo68vr9ommfkl7w8x0hu3fv?l=nb

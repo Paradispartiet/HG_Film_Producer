@@ -485,7 +485,15 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_ida_2013","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/ida/umc.cmc.3vkqemk9s5hgjxmftaspjj16l","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_cold_war_2018","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/cold-war/umc.cmc.2sbhusqi4r3zhvc80pyodzdv9","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_the_double_life_of_veronique_1991","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-double-life-of-veronique/umc.cmc.3lfn4gcne030ugfk6vkkot382","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_three_colours_red_1994","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/three-colors-red/umc.cmc.503y3cu9kbre80e9lcvvp0fg1","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_three_colours_red_1994","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/three-colors-red/umc.cmc.503y3cu9kbre80e9lcvvp0fg1","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_elephant_2003","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/elephant/umc.cmc.39q9ehc6lpx0r70oe8iwwmt39?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_rider_2017","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-rider/umc.cmc.38ccpc3e8z30aixdvkx7gj1mw","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_american_splendor_2003","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/american-splendor/umc.cmc.32t38r974mqggq6824erryiyw?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_blue_is_the_warmest_colour_2013","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/blue-is-the-warmest-color/umc.cmc.120heo114onnhkb4u2sbo143i?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_measure_of_a_man_2015","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-measure-of-a-man/umc.cmc.exkpmsno64ujzvmn5y86ctsz","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_man_without_a_past_2002","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-man-without-a-past/umc.cmc.5vr8qaj02ae7hvwiaonm9b6ch","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_annette_2021","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/annette/umc.cmc.vrikbr8h6mn7q6uwtggjp7ju","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_a_hero_2021","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/a-hero/umc.cmc.45eo68vr9ommfkl7w8x0hu3fv?l=nb","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 
 
