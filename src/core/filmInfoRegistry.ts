@@ -478,7 +478,14 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_amelie_2001","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/den-fabelaktige-amelie-fra-montmartre/umc.cmc.3bum7tsq7nui4tlour7vsn19i?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_the_motorcycle_diaries_2004","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-motorcycle-diaries/umc.cmc.47805zd1xkgf8viootmuvymo8","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_the_brand_new_testament_2015","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-brand-new-testament/umc.cmc.3krjs8h3on87juf5dzpp2mgp3","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_the_celebration_1998","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/festen/umc.cmc.6rkhco9k4meqysxgtzo4z0pqz?l=nb","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_the_celebration_1998","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/festen/umc.cmc.6rkhco9k4meqysxgtzo4z0pqz?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_touch_of_evil_1958","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/touch-of-evil/umc.cmc.2pys6q5pfd609zvfinh0k2yab","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_white_ribbon_2009","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-white-ribbon/umc.cmc.4cg8vt9k722l2fgeuvfb6488u","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_cache_2005","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/cache/umc.cmc.7kas2fq0x4b5851hsi4hvu3xx","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_ida_2013","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/ida/umc.cmc.3vkqemk9s5hgjxmftaspjj16l","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_cold_war_2018","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/cold-war/umc.cmc.2sbhusqi4r3zhvc80pyodzdv9","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_double_life_of_veronique_1991","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-double-life-of-veronique/umc.cmc.3lfn4gcne030ugfk6vkkot382","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_three_colours_red_1994","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/three-colors-red/umc.cmc.503y3cu9kbre80e9lcvvp0fg1","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 
 

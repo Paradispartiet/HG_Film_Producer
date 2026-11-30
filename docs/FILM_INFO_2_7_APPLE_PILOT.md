@@ -355,3 +355,15 @@ Eight individually indexed Norwegian provider pages (one SF Anytime, seven Apple
 - scenario_the_motorcycle_diaries_2004 (Walter Salles; copyright 2004, storefront release 2007; indexed two months ago): https://tv.apple.com/no/movie/the-motorcycle-diaries/umc.cmc.47805zd1xkgf8viootmuvymo8
 - scenario_the_brand_new_testament_2015 (Jaco Van Dormael, 2015; indexed two months ago): https://tv.apple.com/no/movie/the-brand-new-testament/umc.cmc.3krjs8h3on87juf5dzpp2mgp3
 - scenario_the_celebration_1998 (Thomas Vinterberg, 1998; indexed two months ago): https://tv.apple.com/no/movie/festen/umc.cmc.6rkhco9k4meqysxgtzo4z0pqz?l=nb
+
+## Twenty-second batch — 2026-11-30
+
+Seven individually retrieved Norwegian Apple TV catalog pages, six first-link films. Catalog copies retrieved on 2026-11-30 were crawled three months to 1.1 years ago. No current rental, purchase, price, subtitle or affiliate claims. Norwegian pages for Breathless, The Lives of Others, Red Rocket, Broker and Compartment No. 6 could not be retrieved; excluded. The Class (2022) is not the 2008 film. 439 unique URLs, 290 of 614 audited IDs covered. Appended to PR #941, whose prior workflow was queued.
+
+- scenario_touch_of_evil_1958 (Orson Welles, 1958; retrieved Norwegian catalog copy crawled seven months ago; English and Swedish subtitles listed, no Norwegian listed): https://tv.apple.com/no/movie/touch-of-evil/umc.cmc.2pys6q5pfd609zvfinh0k2yab
+- scenario_the_white_ribbon_2009 (Michael Haneke, Christian Friedel and Leonie Benesch; catalog release 2022, original film 2009; crawled eight months ago): https://tv.apple.com/no/movie/the-white-ribbon/umc.cmc.4cg8vt9k722l2fgeuvfb6488u
+- scenario_cache_2005 (Michael Haneke, Juliette Binoche and Daniel Auteuil; catalog release 2022, copyright 2004; original film 2005; crawled six months ago): https://tv.apple.com/no/movie/cache/umc.cmc.7kas2fq0x4b5851hsi4hvu3xx
+- scenario_ida_2013 (Pawel Pawlikowski, copyright 2013, local release 2014; crawled three months ago): https://tv.apple.com/no/movie/ida/umc.cmc.3vkqemk9s5hgjxmftaspjj16l
+- scenario_cold_war_2018 (Pawel Pawlikowski, 2018; crawled nine months ago): https://tv.apple.com/no/movie/cold-war/umc.cmc.2sbhusqi4r3zhvc80pyodzdv9
+- scenario_the_double_life_of_veronique_1991 (Krzysztof Kieslowski, Irene Jacob, 1991; crawled three months ago): https://tv.apple.com/no/movie/the-double-life-of-veronique/umc.cmc.3lfn4gcne030ugfk6vkkot382
+- scenario_three_colours_red_1994 (Krzysztof Kieslowski, Irene Jacob, 1994; crawled 1.1 years ago; catalog evidence only): https://tv.apple.com/no/movie/three-colors-red/umc.cmc.503y3cu9kbre80e9lcvvp0fg1
