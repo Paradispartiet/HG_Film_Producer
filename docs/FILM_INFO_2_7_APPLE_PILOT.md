@@ -390,3 +390,16 @@ Five first-link films matched to individual Norwegian Apple TV indexed results i
 - scenario_the_umbrellas_of_cherbourg_1964 (Jacques Demy, 1964; indexed last month; Norwegian subtitles not listed): https://tv.apple.com/no/movie/the-umbrellas-of-cherbourg/umc.cmc.y1npvc8belb4rh1kzzermmwd
 - scenario_the_general_1926 (Buster Keaton and Clyde Bruckman; copyright 1926, storefront release 2002; indexed last month; localized subtitle lists differ): https://tv.apple.com/no/movie/generalen/umc.cmc.6de1w3fmaggxhxfpen10h62th?l=nb
 - scenario_the_passion_of_joan_of_arc_1928 (Carl Theodor Dreyer, 1928; indexed last month; Norwegian subtitles listed): https://tv.apple.com/no/movie/the-passion-of-joan-of-arc/umc.cmc.6mn8qf7mz97nmlbsoa332r0hq
+
+## Twenty-fifth batch — 2026-11-30
+
+Eight first-link films matched to individual Norwegian Apple TV indexed provider results. No live rent/buy, subtitle, price or affiliate verification. Nosferatu has no Norwegian subtitles in the retrieved listing; Stagecoach and Dreams returned US storefronts and are excluded. All previous 452 entries preserved. 460 unique URLs; 308 of 614 audited IDs covered.
+
+- scenario_nosferatu_1922 (F. W. Murnau, copyright 1922, local release 2021; crawled 2 days ago; Norwegian subtitles not listed): https://tv.apple.com/no/movie/nosferatu-eine-symphonie-des-grauens/umc.cmc.3txkoj5nr5rt0bxk3pofow1by?l=nb
+- scenario_metropolis_1927 (Fritz Lang, 1927; crawled four months ago; Norwegian subtitles listed): https://tv.apple.com/no/movie/metropolis/umc.cmc.77qb1mzju1ufshb6ztfi51gbu
+- scenario_m_1931 (Fritz Lang, 1931; crawled two weeks ago): https://tv.apple.com/no/movie/m/umc.cmc.4k3awgjtmwousdfm5fv9xiig7
+- scenario_rashomon_1950 (Akira Kurosawa, copyright 1950, local release 2011; crawled last week; Norwegian subtitles listed): https://tv.apple.com/no/movie/rashomon/umc.cmc.5ol8tzkoqwrs8amaqlf57plu7
+- scenario_tokyo_story_1953 (Yasujiro Ozu, copyright 1953, local release 2018; crawled three weeks ago; Norwegian subtitles listed): https://tv.apple.com/no/movie/tokyo-story/umc.cmc.2uou0pg9gyn4tc895xtxwpmxs?l=nb
+- scenario_seven_samurai_1954 (Akira Kurosawa, copyright 1954, local release 2015; crawled three weeks ago; Norwegian subtitles listed): https://tv.apple.com/no/movie/seven-samurai/umc.cmc.3j1e4hzd95tf9vtnjot79gwbp
+- scenario_happening_2021 (Audrey Diwan, local release 2022; crawled six months ago; Norwegian subtitles listed): https://tv.apple.com/no/movie/happening/umc.cmc.4ux8qtrlctcr4qwu5vuyml28y
+- scenario_four_daughters_2023 (Kaouther Ben Hania, copyright 2023, local release 2024; crawled last month; Norwegian subtitles listed): https://tv.apple.com/no/movie/four-daughters/umc.cmc.2w0e69fi3whlh10e4y1q80wl3

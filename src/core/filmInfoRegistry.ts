@@ -498,7 +498,15 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_the_cabinet_of_dr_caligari_1920","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/das-cabinet-des-dr-caligari/umc.cmc.66a8vrjuuwgni43wzc5nsrek4?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_the_umbrellas_of_cherbourg_1964","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-umbrellas-of-cherbourg/umc.cmc.y1npvc8belb4rh1kzzermmwd","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_the_general_1926","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/generalen/umc.cmc.6de1w3fmaggxhxfpen10h62th?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_the_passion_of_joan_of_arc_1928","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-passion-of-joan-of-arc/umc.cmc.6mn8qf7mz97nmlbsoa332r0hq","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_the_passion_of_joan_of_arc_1928","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-passion-of-joan-of-arc/umc.cmc.6mn8qf7mz97nmlbsoa332r0hq","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_nosferatu_1922","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/nosferatu-eine-symphonie-des-grauens/umc.cmc.3txkoj5nr5rt0bxk3pofow1by?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_metropolis_1927","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/metropolis/umc.cmc.77qb1mzju1ufshb6ztfi51gbu","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_m_1931","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/m/umc.cmc.4k3awgjtmwousdfm5fv9xiig7","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_rashomon_1950","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/rashomon/umc.cmc.5ol8tzkoqwrs8amaqlf57plu7","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_tokyo_story_1953","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/tokyo-story/umc.cmc.2uou0pg9gyn4tc895xtxwpmxs?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_seven_samurai_1954","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/seven-samurai/umc.cmc.3j1e4hzd95tf9vtnjot79gwbp","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_happening_2021","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/happening/umc.cmc.4ux8qtrlctcr4qwu5vuyml28y","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_four_daughters_2023","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/four-daughters/umc.cmc.2w0e69fi3whlh10e4y1q80wl3","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 
 
