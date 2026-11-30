@@ -382,6 +382,19 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_victoria_2015","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/victoria/umc.cmc.15xup26lk8rl63custvlegllv","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_the_seventh_seal_1957","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-seventh-seal/umc.cmc.1rovx26v5irut9bpkvqac83uj","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_the_400_blows_1959","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-400-blows/umc.cmc.2a7t9kl0shxqqfyk1xcuwgwqw","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_persona_1966","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/persona/umc.cmc.75cc4hugsyzg204nw5htn7hki","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_persona_1966","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/persona/umc.cmc.75cc4hugsyzg204nw5htn7hki","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_nerve_2016","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/nerve/umc.cmc.40bble6int3pkrpbz3l2fpd6j?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_true_romance_1993","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/true-romance/umc.cmc.3vh47uqbjaogzof2erqy1w27r?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_dogville_2003","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/dogville/umc.cmc.75dpjitjdklqnnzsi79m7p6st","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_star_wars_1977","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/star-wars-stjernekrigen/umc.cmc.2o65qvudvwq1l1rqjlbyfszwn?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_savages_2007","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-savages/umc.cmc.4zu4kjdfr99l3miwosqiq4nyl","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_snow_white_and_the_seven_dwarfs_1937","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/snow-white-and-the-seven-dwarfs/umc.cmc.5uuypkuso8d8hpir1y348k5n9","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_dr_strangelove_1964","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb/umc.cmc.5ljuxkgsnadlgpbjkpyb39zhf","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_public_enemy_1931","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-public-enemy/umc.cmc.47ry0z3iz6w165z2diht54uad","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_42nd_street_1933","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/42nd-street/umc.cmc.6vxefdc9rpoo3wa59k7oikubs","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_smoke_1995","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/smoke/umc.cmc.hvojsv7w2vlrnhzs0p0ix42r?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_holy_spider_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/holy-spider","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_the_boy_and_the_heron_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-boy-and-the-heron","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_the_pot_au_feu_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/la-passion-de-dodin-bouffant","verifiedOn":"2026-11-30","partner":"sf-anytime"}
 ];
 
