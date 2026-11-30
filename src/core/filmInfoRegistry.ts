@@ -453,6 +453,9 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_insomnia_1997","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/insomnia-1997","verifiedOn":"2026-11-30","partner":"sf-anytime"},
   {"filmId":"scenario_pelle_the_conqueror_1987","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/pelle-erovraren","verifiedOn":"2026-11-30","partner":"sf-anytime"},
   {"filmId":"scenario_quo_vadis_aida_2020","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/quo-vadis-aida","verifiedOn":"2026-11-30","partner":"sf-anytime"},
-  {"filmId":"scenario_somewhere_2010","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/somewhere/umc.cmc.5hjc9v8egzz4pye4qw600a1gf","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_somewhere_2010","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/somewhere/umc.cmc.5hjc9v8egzz4pye4qw600a1gf","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_brothers_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/brodre","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_homesick_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/de-narmeste","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_my_skinny_sister_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/min-lilla-syster","verifiedOn":"2026-11-30","partner":"sf-anytime"}
 ];
 
