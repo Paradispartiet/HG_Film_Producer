@@ -235,3 +235,20 @@ Seven indexed Norwegian Apple individual movie pages matched by director, title 
 - scenario_the_lost_weekend_1945 (Billy Wilder, 1945): https://tv.apple.com/no/movie/the-lost-weekend/umc.cmc.61xbqy50sm239dna4j2cs3ntq
 - scenario_nitram_2021 (Justin Kurzel, 2021; indexed Norwegian market URL with Swedish interface labels): https://www.sfanytime.com/no/movie/nitram
 - scenario_the_man_who_wasn_t_there_2001 (Joel and Ethan Coen, 2001; not 1983 film): https://tv.apple.com/no/movie/the-man-who-wasnt-there/umc.cmc.76i5nse4v6pwkmutarnml0uis?l=nb
+
+## Thirteenth batch — 2026-11-30: new film coverage
+
+12 previously unlinked workshop IDs matched to Norwegian-market indexed Apple TV and SF Anytime pages (crawl dates 4 days to 3 months ago). Identity matched by title and cast/director. No live rental, purchase, price, subtitle or affiliate verification. Excluded SF Anytime La Haine and The Machinist (explicitly unavailable) and Apple La Haine Live (stage adaptation). 371 unique URLs, 263 distinct film IDs.
+
+- scenario_frankenstein_1931 (James Whale, 1931): https://tv.apple.com/no/movie/frankenstein/umc.cmc.2lhlymoxsjrqr9phsp74z8op2
+- scenario_psycho_1960 (Alfred Hitchcock, 1960): https://tv.apple.com/no/movie/psycho/umc.cmc.4v3c9578iqv2wvizz23izdkx3
+- scenario_breakfast_at_tiffany_s_1961 (Blake Edwards, Audrey Hepburn; indexed page lists 1992, original cast identifies 1961 film): https://tv.apple.com/no/movie/breakfast-at-tiffanys/umc.cmc.1koujdt79icsqlz8pmpcxx1nq
+- scenario_lawrence_of_arabia_1962 (David Lean, 1962; localized subtitle lists differ): https://tv.apple.com/no/movie/lawrence-of-arabia/umc.cmc.2s4go74gbzljtyng2w5isg0ny?l=nb
+- scenario_barton_fink_1991 (Joel and Ethan Coen, 1991; Norwegian subtitles not listed): https://tv.apple.com/no/movie/barton-fink/umc.cmc.12rs5sdwm0ygn620x02dj425x
+- scenario_reservoir_dogs_1992 (Quentin Tarantino, 1992): https://tv.apple.com/no/movie/reservoir-dogs/umc.cmc.7iuglffk5zzbfzcki63wclmdo
+- scenario_in_the_name_of_the_father_1993 (Jim Sheridan, copyright 1993, page release 1994): https://tv.apple.com/no/movie/i-fars-navn/umc.cmc.27ahnmqrtuxqxc2l47lpnflzw?l=nb
+- scenario_apocalypto_2006 (Mel Gibson, copyright 2006, page release 2007): https://tv.apple.com/no/movie/apocalypto/umc.cmc.7knt9g5x8piqrp8u6isb8f1vb?l=nb
+- scenario_the_wrestler_2008 (Darren Aronofsky, 2008; page has no explicit price or transaction button in retrieved text): https://www.sfanytime.com/no/movie/the-wrestler
+- scenario_the_broken_circle_breakdown_2012 (Felix Van Groeningen, copyright 2012; page release 2013; Norwegian subtitles not listed): https://tv.apple.com/no/movie/the-broken-circle-breakdown/umc.cmc.7bbg6kv1grjt8z1e6zek2cwiy?l=nb
+- scenario_the_great_beauty_2013 (Paolo Sorrentino, 2013): https://tv.apple.com/no/movie/the-great-beauty/umc.cmc.4iwwbrb2tskddpq9953tlgln1?l=nb
+- scenario_sound_of_metal_2019 (Darius Marder and Riz Ahmed; page release 2021, copyright 2020, matches 2019 premiere film): https://tv.apple.com/no/movie/sound-of-metal/umc.cmc.tq9fx7eigyh5vrzx484vbtvf?l=nb
