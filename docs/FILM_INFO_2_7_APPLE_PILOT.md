@@ -220,3 +220,18 @@ Seven indexed Norwegian Apple individual movie pages matched by director, title 
 - scenario_holy_spider_2022 (Ali Abbasi, 2022; no Norwegian subtitles listed, no current price verified): https://www.sfanytime.com/no/movie/holy-spider
 - scenario_the_boy_and_the_heron_2023 (Hayao Miyazaki, 2023): https://www.sfanytime.com/no/movie/the-boy-and-the-heron
 - scenario_the_pot_au_feu_2023 (Tran Anh Hung, 2023; indexed page advertised from NOK 49, not live verified): https://www.sfanytime.com/no/movie/la-passion-de-dodin-bouffant
+
+## Twelfth batch — 2026-11-30: new film coverage
+
+10 previously unlinked workshop IDs matched to indexed Norwegian-market Apple TV and SF Anytime pages, crawled last week to five months ago. Source titles, director/cast and year or copyright matched. Excluded SF Anytime Moon (explicitly unavailable), non-Norwegian Apple results and mismatched films The Class (2022), The Vanishing (2019), Monster (2003), All About My Mother (2021). No current price, rental, purchase, subtitle or affiliate confirmation. 359 unique URLs, 251 distinct film IDs.
+
+- scenario_oslo_august_31st_2011 (Joachim Trier, 2011): https://www.sfanytime.com/no/movie/oslo-31-august
+- scenario_monster_kore_eda_2023 (Hirokazu Kore-eda, 2023; not Patty Jenkins' 2003 film): https://www.sfanytime.com/no/movie/monster-
+- scenario_12_angry_men_1957 (Sidney Lumet, 1957): https://tv.apple.com/no/movie/12-angry-men/umc.cmc.2w9gsodu34xfgr9wjpa4a3llb?l=nb
+- scenario_all_about_my_mother_1999 (Pedro Almodovar, 1999; not the Chinese film from 2021): https://tv.apple.com/no/movie/all-about-my-mother/umc.cmc.ttczvysh0yttws9xapvj7rer
+- scenario_force_majeure_2014 (Ruben Ostlund, 2014): https://tv.apple.com/no/movie/force-majeure/umc.cmc.6mu0k0l7bx79ip9zeg8otoesd
+- scenario_return_to_seoul_2022 (Davy Chou, 2022; indexed Norwegian market URL with Swedish interface labels): https://www.sfanytime.com/no/movie/return-to-seoul
+- scenario_wings_of_desire_1987 (Wim Wenders, copyright 1987; local release 2009): https://tv.apple.com/no/movie/wings-of-desire/umc.cmc.5gbf979hprqpwjav1gclkmbc1
+- scenario_the_lost_weekend_1945 (Billy Wilder, 1945): https://tv.apple.com/no/movie/the-lost-weekend/umc.cmc.61xbqy50sm239dna4j2cs3ntq
+- scenario_nitram_2021 (Justin Kurzel, 2021; indexed Norwegian market URL with Swedish interface labels): https://www.sfanytime.com/no/movie/nitram
+- scenario_the_man_who_wasn_t_there_2001 (Joel and Ethan Coen, 2001; not 1983 film): https://tv.apple.com/no/movie/the-man-who-wasnt-there/umc.cmc.76i5nse4v6pwkmutarnml0uis?l=nb
