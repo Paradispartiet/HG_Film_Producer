@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { WORKSHOP_PROGRESS_KEY, parseWorkshopProgress, getWorkshopProgress, validWorkshopAnswers, recordWorkshopAnswer, resetWorkshopAnswers, type WorkshopProgress, type WorkshopStatus } from "../../core/filmWorkshopProgress";
 import { WORKSHOP_INTEREST_KEY, WORKSHOP_AREAS, parseWorkshopInterests, buildWorkshopLearningPaths, recommendWorkshops, type WorkshopArea } from "../../core/filmWorkshopLearning";
+import { FilmWorkshopPortfolio } from "./FilmWorkshopPortfolio";
+import { mergeWorkshopPortfolioBackup } from "../../core/filmWorkshopPortfolio";
 import { buildWorkshopPracticeMap } from "../../core/filmWorkshopPracticeMap";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import { filterWorkshopCatalogue, workshopDecade } from "../../core/filmWorkshopCatalogue";
@@ -95,6 +97,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const recommendations = useMemo(() => recommendWorkshops(initialArea ? learningRows.filter(row => row.areas.includes(initialArea)) : learningRows, initialArea ? [initialArea] : interests), [learningRows, interests, initialArea]);
   const paths = useMemo(() => buildWorkshopLearningPaths(learningRows), [learningRows]);
   const practiceMap = useMemo(() => buildWorkshopPracticeMap(learningRows), [learningRows]);
+  const portfolioRows = useMemo(() => rows.map(row => ({ id: row.id, workshopId: row.workshop.scenarioId, title: row.title, year: row.year, questions: row.workshop.questions })), [rows]);
   function toggleInterest(area: WorkshopArea) {
     const next = interests.includes(area) ? interests.filter(value => value !== area) : [...interests, area];
     setInterests(next);
@@ -135,6 +138,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
       <div className="film-guide-filters" role="group" aria-label={pc.heading}>{(["all", "new", "started", "completed"] as const).map(status => <button type="button" key={status} aria-pressed={status === progressFilter} onClick={() => { setProgressFilter(status); setLimit(PAGE_SIZE); }}>{pc[status]} ({status === "all" ? rows.length : [...statusById.values()].filter(s => s.status === status).length})</button>)}</div>
       <p className="film-workshop-notice">{saved.available ? pc.local : pc.unavailable}</p>
     </section>
+    <FilmWorkshopPortfolio rows={portfolioRows} progress={saved.data} language={language} onOpen={openWorkshop} onMerge={incoming => save(current => mergeWorkshopPortfolioBackup(current, incoming, portfolioRows).progress)} />
     <section className="film-workshop-progress film-workshop-learning">
       <h3>{lc.interests}</h3>
       <div className="film-guide-filters" role="group" aria-label={lc.interests}>{WORKSHOP_AREAS.map(area => <button type="button" key={area} aria-pressed={interests.includes(area)} onClick={() => toggleInterest(area)}>{areaLabel(area)}</button>)}</div>
