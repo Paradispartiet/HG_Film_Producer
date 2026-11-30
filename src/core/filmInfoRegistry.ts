@@ -368,6 +368,20 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_the_gold_rush_1925","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-gold-rush/umc.cmc.5qq4q26fkw6e5117h6pq9uc3x","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_the_maltese_falcon_1941","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-maltese-falcon/umc.cmc.2h6et9ctdvrjoibkhkxqn3c5t","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_city_lights_1931","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/city-lights/umc.cmc.6n59ydvc5tp08sgucbaovxogi","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_bonnie_and_clyde_1967","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/bonnie-and-clyde/umc.cmc.7kl9ddums5ph3oqt783kmja6q?l=nb","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_bonnie_and_clyde_1967","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/bonnie-and-clyde/umc.cmc.7kl9ddums5ph3oqt783kmja6q?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_a_separation_2011","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/a-separation/umc.cmc.6xuqpuk6y220yqqd0p6jne5ip","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_night_of_the_hunter_1955","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-night-of-the-hunter/umc.cmc.2qjprghmb4qrp4oi731s85cf2","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_red_shoes_1948","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-red-shoes/umc.cmc.tnbdzhus37tgju8xp3b2v4u9","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_lunchbox_2013","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-lunchbox/umc.cmc.4olwlr963l4i0pc3p8721an1g","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_brazil_1985","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/brazil/umc.cmc.25tn9231aa7mzrvk4y5ssijqj?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_oldboy_2003","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/oldboy/umc.cmc.2q0xcgvjxb6i1c5dpkah6s7po?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_coda_2021","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/coda/umc.cmc.3hqkbis4othcpslua41ljnjqu","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_host_2006","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-host/umc.cmc.k1e6cehkytpyaw0ksg5l5paa","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_spider_man_into_the_spider_verse_2018","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/spider-man-into-the-spider-verse/umc.cmc.4a2ypxddplsdsahwxrc5fkz4x","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_soul_2020","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/soul/umc.cmc.6wle5itf2fkzl2gvlw9r14xcx","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_victoria_2015","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/victoria/umc.cmc.15xup26lk8rl63custvlegllv","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_seventh_seal_1957","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-seventh-seal/umc.cmc.1rovx26v5irut9bpkvqac83uj","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_400_blows_1959","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-400-blows/umc.cmc.2a7t9kl0shxqqfyk1xcuwgwqw","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_persona_1966","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/persona/umc.cmc.75cc4hugsyzg204nw5htn7hki","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 

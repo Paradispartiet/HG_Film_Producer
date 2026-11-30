@@ -183,3 +183,22 @@ Seven indexed Norwegian Apple individual movie pages matched by director, title 
 - scenario_the_maltese_falcon_1941 (Humphrey Bogart, Mary Astor, 1941): https://tv.apple.com/no/movie/the-maltese-falcon/umc.cmc.2h6et9ctdvrjoibkhkxqn3c5t
 - scenario_city_lights_1931 (Charlie Chaplin, 1931): https://tv.apple.com/no/movie/city-lights/umc.cmc.6n59ydvc5tp08sgucbaovxogi
 - scenario_bonnie_and_clyde_1967 (Arthur Penn, Warren Beatty, Faye Dunaway; local release 1968): https://tv.apple.com/no/movie/bonnie-and-clyde/umc.cmc.7kl9ddums5ph3oqt783kmja6q?l=nb
+
+## Tenth batch — 2026-11-30: new film coverage
+
+14 previously unlinked workshop IDs matched against Norwegian Apple TV search-index results crawled two weeks to two months ago. No current transactions, prices or subtitle status verified. The Host subtitle metadata conflicts between language versions; The Lunchbox and Oldboy do not list Norwegian subtitles in the inspected results. Excluded King Kong 2005, Victoria 2013, non-Norwegian Mean Streets and Ida results, and Wolfwalkers because the inspected page advertises subscription access rather than rental/purchase. No affiliate tracking enabled. 336 unique URLs, 228 distinct film IDs.
+
+- scenario_a_separation_2011 (Asghar Farhadi, 2011): https://tv.apple.com/no/movie/a-separation/umc.cmc.6xuqpuk6y220yqqd0p6jne5ip
+- scenario_the_night_of_the_hunter_1955 (Charles Laughton, 1955): https://tv.apple.com/no/movie/the-night-of-the-hunter/umc.cmc.2qjprghmb4qrp4oi731s85cf2
+- scenario_the_red_shoes_1948 (Michael Powell and Emeric Pressburger, 1948): https://tv.apple.com/no/movie/the-red-shoes/umc.cmc.tnbdzhus37tgju8xp3b2v4u9
+- scenario_the_lunchbox_2013 (Ritesh Batra; copyright 2013, local release 2014; Norwegian subtitles not listed): https://tv.apple.com/no/movie/the-lunchbox/umc.cmc.4olwlr963l4i0pc3p8721an1g
+- scenario_brazil_1985 (Terry Gilliam, 1985): https://tv.apple.com/no/movie/brazil/umc.cmc.25tn9231aa7mzrvk4y5ssijqj?l=nb
+- scenario_oldboy_2003 (Park Chan-wook; copyright 2003, local release 2005; Norwegian subtitles not listed): https://tv.apple.com/no/movie/oldboy/umc.cmc.2q0xcgvjxb6i1c5dpkah6s7po?l=nb
+- scenario_coda_2021 (Sian Heder, 2021): https://tv.apple.com/no/movie/coda/umc.cmc.3hqkbis4othcpslua41ljnjqu
+- scenario_the_host_2006 (Bong Joon Ho; local release 2007; localized pages disagree on subtitle list): https://tv.apple.com/no/movie/the-host/umc.cmc.k1e6cehkytpyaw0ksg5l5paa
+- scenario_spider_man_into_the_spider_verse_2018 (2018 Sony Pictures Animation): https://tv.apple.com/no/movie/spider-man-into-the-spider-verse/umc.cmc.4a2ypxddplsdsahwxrc5fkz4x
+- scenario_soul_2020 (Pete Docter; copyright 2020, local release 2021): https://tv.apple.com/no/movie/soul/umc.cmc.6wle5itf2fkzl2gvlw9r14xcx
+- scenario_victoria_2015 (Sebastian Schipper, 2015; not Torun Lian's 2013 film): https://tv.apple.com/no/movie/victoria/umc.cmc.15xup26lk8rl63custvlegllv
+- scenario_the_seventh_seal_1957 (Ingmar Bergman, Max von Sydow; page lists release 2003): https://tv.apple.com/no/movie/the-seventh-seal/umc.cmc.1rovx26v5irut9bpkvqac83uj
+- scenario_the_400_blows_1959 (Francois Truffaut, 1959): https://tv.apple.com/no/movie/the-400-blows/umc.cmc.2a7t9kl0shxqqfyk1xcuwgwqw
+- scenario_persona_1966 (Ingmar Bergman; copyright 1966, local release 2018): https://tv.apple.com/no/movie/persona/umc.cmc.75cc4hugsyzg204nw5htn7hki
