@@ -252,3 +252,12 @@ Seven indexed Norwegian Apple individual movie pages matched by director, title 
 - scenario_the_broken_circle_breakdown_2012 (Felix Van Groeningen, copyright 2012; page release 2013; Norwegian subtitles not listed): https://tv.apple.com/no/movie/the-broken-circle-breakdown/umc.cmc.7bbg6kv1grjt8z1e6zek2cwiy?l=nb
 - scenario_the_great_beauty_2013 (Paolo Sorrentino, 2013): https://tv.apple.com/no/movie/the-great-beauty/umc.cmc.4iwwbrb2tskddpq9953tlgln1?l=nb
 - scenario_sound_of_metal_2019 (Darius Marder and Riz Ahmed; page release 2021, copyright 2020, matches 2019 premiere film): https://tv.apple.com/no/movie/sound-of-metal/umc.cmc.tq9fx7eigyh5vrzx484vbtvf?l=nb
+
+## Fourteenth batch — 2026-11-30: conservative source checks
+
+Four individual provider URLs for three previously unlinked films. Indexed page evidence only; Norwegian-path SF Anytime results may show different interface languages. No current rental, purchase, price, subtitle or affiliate status confirmed. The direct Room Next Door SF Anytime fetch timed out, but the indexed Norwegian provider result matched the film. Straight Story and Virgin Mountain were explicitly unavailable in the retrieved SF Anytime pages and excluded. Other inaccessible URLs, foreign storefronts and incorrect sequels excluded. 375 URLs, 266 distinct film IDs.
+
+- scenario_the_room_next_door_2024 (Pedro Almodóvar, 2024; indexed last month; Norwegian subtitles listed): https://tv.apple.com/no/movie/the-room-next-door/umc.cmc.41piqa7p033aipnykdqq35uaf?l=nb
+- scenario_the_room_next_door_2024 (Pedro Almodóvar, 2024; indexed last month; advertised from 59 kr, Norwegian subtitles; subsequent direct fetch timed out): https://www.sfanytime.com/no/movie/the-room-next-door
+- scenario_evil_does_not_exist_2023 (Ryusuke Hamaguchi, 2023; indexed five months ago; Danish UI on Norwegian path, Norwegian synopsis and subtitles; market transaction not confirmed): https://www.sfanytime.com/no/movie/evil-does-not-exist
+- scenario_saint_omer_2022 (Alice Diop, 2022; indexed eight months ago; Finnish UI on Norwegian path, Norwegian synopsis and subtitles; market transaction not confirmed): https://www.sfanytime.com/no/movie/saint-omer

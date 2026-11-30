@@ -417,6 +417,10 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_the_wrestler_2008","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-wrestler","verifiedOn":"2026-11-30","partner":"sf-anytime"},
   {"filmId":"scenario_the_broken_circle_breakdown_2012","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-broken-circle-breakdown/umc.cmc.7bbg6kv1grjt8z1e6zek2cwiy?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_the_great_beauty_2013","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-great-beauty/umc.cmc.4iwwbrb2tskddpq9953tlgln1?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_sound_of_metal_2019","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/sound-of-metal/umc.cmc.tq9fx7eigyh5vrzx484vbtvf?l=nb","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_sound_of_metal_2019","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/sound-of-metal/umc.cmc.tq9fx7eigyh5vrzx484vbtvf?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_room_next_door_2024","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-room-next-door/umc.cmc.41piqa7p033aipnykdqq35uaf?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_room_next_door_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-room-next-door","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_evil_does_not_exist_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/evil-does-not-exist","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_saint_omer_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/saint-omer","verifiedOn":"2026-11-30","partner":"sf-anytime"}
 ];
 
