@@ -258,6 +258,13 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_another_round_2020","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/another-round/umc.cmc.3mcqgmi9vb3ifxj9r8knajtzr","verifiedOn":"2026-11-29","partner":"apple"},
   {"filmId":"scenario_the_hunt_2012","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-hunt/umc.cmc.46ha0yistrl29rowoi94t26qq","verifiedOn":"2026-11-29","partner":"apple"},
   {"filmId":"scenario_close_2022","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/close/umc.cmc.1ldgkydezahpjwnb60btcr6hl","verifiedOn":"2026-11-29","partner":"apple"},
-  {"filmId":"scenario_aftersun_2022","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/aftersun/umc.cmc.5y4yb2dmuaubbfamqzja4pjry","verifiedOn":"2026-11-29","partner":"apple"}
+  {"filmId":"scenario_aftersun_2022","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/aftersun/umc.cmc.5y4yb2dmuaubbfamqzja4pjry","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_amour_2012","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/amour/umc.cmc.6unhxgooyohjelip1zcsstgsc","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_paris_texas_1984","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/paris-texas/umc.cmc.2whzw3m7z822nnhncasu2lxq5","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_city_of_god_2002","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/city-of-god/umc.cmc.5gm6ep1tkdtkx8nnohlu9of7f","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_triangle_of_sadness_2022","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/triangle-of-sadness/umc.cmc.6oh5rve3nyng22546ojytkc9x","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_sunset_boulevard_1950","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/sunset-boulevard/umc.cmc.qi2fx1gye3tajufjsaqqxx2t","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_dog_day_afternoon_1975","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/dog-day-afternoon/umc.cmc.3doaj7qaif83rqhfeuju94xy","verifiedOn":"2026-11-29","partner":"apple"},
+  {"filmId":"scenario_toni_erdmann_2016","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/min-pappa-toni-erdmann/umc.cmc.2evxe8lo2wgzsaoywoqcrutwf?l=nb","verifiedOn":"2026-11-29","partner":"apple"}
 ];
 

@@ -43,3 +43,15 @@ Seven indexed Norwegian Apple individual movie pages matched by film metadata. N
 - scenario_the_hunt_2012 (Thomas Vinterberg, Apple local release 2013, copyright 2012): https://tv.apple.com/no/movie/the-hunt/umc.cmc.46ha0yistrl29rowoi94t26qq
 - scenario_close_2022 (Lukas Dhont, 2022): https://tv.apple.com/no/movie/close/umc.cmc.1ldgkydezahpjwnb60btcr6hl
 - scenario_aftersun_2022 (Charlotte Wells, Apple local release 2023, copyright 2022): https://tv.apple.com/no/movie/aftersun/umc.cmc.5y4yb2dmuaubbfamqzja4pjry
+
+## Fourth batch — 2026-11-29
+
+Seven indexed Norwegian Apple individual movie pages matched by director, title and film metadata. Indexed pages list Norwegian subtitles, but neither current access nor current subtitle availability for a purchasable edition is independently confirmed. No price, availability snapshot or tracking record added. Cinema Paradiso was omitted because a matching Norwegian page was not returned in this search.
+
+- scenario_amour_2012 (Michael Haneke): https://tv.apple.com/no/movie/amour/umc.cmc.6unhxgooyohjelip1zcsstgsc
+- scenario_paris_texas_1984 (Wim Wenders, copyright 1984, page release 2009): https://tv.apple.com/no/movie/paris-texas/umc.cmc.2whzw3m7z822nnhncasu2lxq5
+- scenario_city_of_god_2002 (Fernando Meirelles): https://tv.apple.com/no/movie/city-of-god/umc.cmc.5gm6ep1tkdtkx8nnohlu9of7f
+- scenario_triangle_of_sadness_2022 (Ruben Östlund): https://tv.apple.com/no/movie/triangle-of-sadness/umc.cmc.6oh5rve3nyng22546ojytkc9x
+- scenario_sunset_boulevard_1950 (Billy Wilder, copyright 1950, page release 2003): https://tv.apple.com/no/movie/sunset-boulevard/umc.cmc.qi2fx1gye3tajufjsaqqxx2t
+- scenario_dog_day_afternoon_1975 (Sidney Lumet, page release 1976): https://tv.apple.com/no/movie/dog-day-afternoon/umc.cmc.3doaj7qaif83rqhfeuju94xy
+- scenario_toni_erdmann_2016 (Maren Ade): https://tv.apple.com/no/movie/min-pappa-toni-erdmann/umc.cmc.2evxe8lo2wgzsaoywoqcrutwf?l=nb
