@@ -287,6 +287,20 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_children_of_men_2006","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/children-of-men/umc.cmc.29nj4u6tuaexxtdi0ofkv58rp","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_ex_machina_2014","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/ex-machina/umc.cmc.3px5tjkllmjkrluv2ui9m6hbw","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_raging_bull_1980","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/raging-bull/umc.cmc.1b4fm4n7ysgazalrhn1deyhce","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_tenet_2020","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/tenet/umc.cmc.198i48vdau0mtd8gtsdxjtz9w","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_tenet_2020","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/tenet/umc.cmc.198i48vdau0mtd8gtsdxjtz9w","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_lost_in_translation_2003","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/lost-in-translation/umc.cmc.4e1hhenepzwuv36lgkmm8ns84","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_groundhog_day_1993","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/groundhog-day/umc.cmc.1w6jlmh7a3csaxq764zd0b6f0","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_boyhood_2014","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/boyhood/umc.cmc.4axgvzn6bs6yn40r5z8sn6t2e","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_mad_max_fury_road_2015","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/mad-max-fury-road/umc.cmc.6xerenwn1999cjd2y6421r2ex?ctx_brand=tvs.sbd.4000","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_taxi_driver_1976","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/taxi-driver/umc.cmc.3dnsidxjodrqqk4eqg8i5wg8r?l=nb","verifiedOn":"2026-11-30","partner":"apple","edition":"Special Collector's Edition"},
+  {"filmId":"scenario_before_sunrise_1995","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/before-sunrise/umc.cmc.65m3n3lrca1e6nljfyvhn76u0","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_no_country_for_old_men_2007","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/no-country-for-old-men/umc.cmc.1nrcu9h8nypvl4v3bxohft1j5","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_shining_1980","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-shining/umc.cmc.be3gn94hs3l9fjvg34ex9sy1","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_her_2013","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/her/umc.cmc.4ky5qbtddgx232de23d3bqr6i","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_inside_out_2015","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/inside-out/umc.cmc.e8rnwzv7klnnt9d5gq9m45nv","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_vertigo_1958","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/vertigo/umc.cmc.1iro7q91g96imy1odfx8d7ce0","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_top_gun_maverick_2022","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/top-gun-maverick/umc.cmc.670544bajp6s4pysx4rvctczz?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_district_9_2009","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/district-9/umc.cmc.3usb8g6i8utbtkm4j3hy70x8c?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_before_sunset_2004","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/before-sunset/umc.cmc.6ybvbqfmbxp9upda7hzyvf03z","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 

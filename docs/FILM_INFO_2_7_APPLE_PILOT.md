@@ -82,3 +82,22 @@ Seven indexed Norwegian Apple individual movie pages matched by director, title 
 - ex_machina_2014 (Alex Garland; local release 2015, copyright 2014): https://tv.apple.com/no/movie/ex-machina/umc.cmc.3px5tjkllmjkrluv2ui9m6hbw
 - raging_bull_1980 (Martin Scorsese): https://tv.apple.com/no/movie/raging-bull/umc.cmc.1b4fm4n7ysgazalrhn1deyhce
 - tenet_2020 (Christopher Nolan): https://tv.apple.com/no/movie/tenet/umc.cmc.198i48vdau0mtd8gtsdxjtz9w
+
+## Sixth batch — 2026-11-30
+
+14 additional Norwegian Apple TV individual movie pages, based on indexed Apple metadata crawled between two weeks and five months ago. Catalog identity matched against cast/director/year or copyright. All list Norwegian subtitles in indexed metadata, not independently verified for a current transaction. Mad Max page shows a subscription trial, not rental/purchase proof. Taxi Driver is explicitly labeled Special Collector's Edition. No current availability, prices or affiliate links activated.
+
+- lost_in_translation_2003 (Sofia Coppola): https://tv.apple.com/no/movie/lost-in-translation/umc.cmc.4e1hhenepzwuv36lgkmm8ns84
+- groundhog_day_1993 (Harold Ramis): https://tv.apple.com/no/movie/groundhog-day/umc.cmc.1w6jlmh7a3csaxq764zd0b6f0
+- boyhood_2014 (Richard Linklater): https://tv.apple.com/no/movie/boyhood/umc.cmc.4axgvzn6bs6yn40r5z8sn6t2e
+- mad_max_fury_road_2015 (George Miller; indexed page shows subscription trial, not proof of rental or purchase): https://tv.apple.com/no/movie/mad-max-fury-road/umc.cmc.6xerenwn1999cjd2y6421r2ex?ctx_brand=tvs.sbd.4000
+- taxi_driver_1976 (Martin Scorsese; page describes Special Collector's Edition; copyright 1976): https://tv.apple.com/no/movie/taxi-driver/umc.cmc.3dnsidxjodrqqk4eqg8i5wg8r?l=nb
+- before_sunrise_1995 (Richard Linklater; local release 2014, copyright 1995): https://tv.apple.com/no/movie/before-sunrise/umc.cmc.65m3n3lrca1e6nljfyvhn76u0
+- no_country_for_old_men_2007 (Joel and Ethan Coen): https://tv.apple.com/no/movie/no-country-for-old-men/umc.cmc.1nrcu9h8nypvl4v3bxohft1j5
+- the_shining_1980 (1980; Jack Nicholson and Shelley Duvall): https://tv.apple.com/no/movie/the-shining/umc.cmc.be3gn94hs3l9fjvg34ex9sy1
+- her_2013 (Spike Jonze; local release 2014, copyright 2013): https://tv.apple.com/no/movie/her/umc.cmc.4ky5qbtddgx232de23d3bqr6i
+- inside_out_2015 (Pete Docter): https://tv.apple.com/no/movie/inside-out/umc.cmc.e8rnwzv7klnnt9d5gq9m45nv
+- vertigo_1958 (Alfred Hitchcock): https://tv.apple.com/no/movie/vertigo/umc.cmc.1iro7q91g96imy1odfx8d7ce0
+- top_gun_maverick_2022 (Joseph Kosinski): https://tv.apple.com/no/movie/top-gun-maverick/umc.cmc.670544bajp6s4pysx4rvctczz?l=nb
+- district_9_2009 (Neill Blomkamp): https://tv.apple.com/no/movie/district-9/umc.cmc.3usb8g6i8utbtkm4j3hy70x8c?l=nb
+- before_sunset_2004 (Ethan Hawke and Julie Delpy; copyright 2004): https://tv.apple.com/no/movie/before-sunset/umc.cmc.6ybvbqfmbxp9upda7hzyvf03z
