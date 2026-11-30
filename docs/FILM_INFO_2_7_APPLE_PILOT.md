@@ -55,3 +55,30 @@ Seven indexed Norwegian Apple individual movie pages matched by director, title 
 - scenario_sunset_boulevard_1950 (Billy Wilder, copyright 1950, page release 2003): https://tv.apple.com/no/movie/sunset-boulevard/umc.cmc.qi2fx1gye3tajufjsaqqxx2t
 - scenario_dog_day_afternoon_1975 (Sidney Lumet, page release 1976): https://tv.apple.com/no/movie/dog-day-afternoon/umc.cmc.3doaj7qaif83rqhfeuju94xy
 - scenario_toni_erdmann_2016 (Maren Ade): https://tv.apple.com/no/movie/min-pappa-toni-erdmann/umc.cmc.2evxe8lo2wgzsaoywoqcrutwf?l=nb
+
+## Fifth batch — 2026-11-30
+
+22 additional individual Norwegian Apple TV pages from indexed Apple search results (crawled between five days and three months ago). Registered film identity matched against catalogue and page metadata. These are not live purchase, rental or subtitle checks. No current offers or tracking enabled. Barbie ASL special edition omitted pending standard-edition match; no bundle URLs added.
+
+- zodiac_2007 (David Fincher): https://tv.apple.com/no/movie/zodiac/umc.cmc.72ndda4xnbbkiggs8mk8ndpfk
+- avatar_2009 (James Cameron): https://tv.apple.com/no/movie/avatar/umc.cmc.1hmaf5hccvdvn71dc5hr7mgcj
+- dune_part_two_2024 (Denis Villeneuve): https://tv.apple.com/no/movie/dune-part-two/umc.cmc.363aycnv6vy9qgekvew6fveb9
+- get_out_2017 (Jordan Peele): https://tv.apple.com/no/movie/get-out/umc.cmc.2nh80sbq32nedy9rm09gtv8rb
+- there_will_be_blood_2007 (Paul Thomas Anderson; local release 2008, copyright 2007): https://tv.apple.com/no/movie/there-will-be-blood/umc.cmc.45s5e33zqu277lcdym5taili
+- nope_2022 (Jordan Peele): https://tv.apple.com/no/movie/nope/umc.cmc.5wgdm57j2x5ikq82v129dvx9k
+- the_revenant_2015 (Alejandro González Iñárritu): https://tv.apple.com/no/movie/the-revenant/umc.cmc.qxc9i3vdi3e4ly16rh32raak
+- 1917_2019 (Sam Mendes; local release 2020): https://tv.apple.com/no/movie/1917/umc.cmc.6obl95cblvxp3q916q1t66w66
+- goodfellas_1990 (Martin Scorsese): https://tv.apple.com/no/movie/goodfellas/umc.cmc.77gvldp7rsv3dl2s6iec16srm
+- decision_to_leave_2022 (Park Chan-wook; Norwegian subtitles not listed): https://tv.apple.com/no/movie/decision-to-leave/umc.cmc.7ikt8jklfvyxvrj5i0r0ola8c
+- the_substance_2024 (Coralie Fargeat): https://tv.apple.com/no/movie/the-substance/umc.cmc.3fc032hv09dz1k89a1fa47396
+- perfect_days_2023 (Wim Wenders; local release 2024, copyright 2023): https://tv.apple.com/no/movie/perfect-days/umc.cmc.4144icbf4p6lsxokikch0zfzq
+- the_zone_of_interest_2023 (Jonathan Glazer; local release 2024, copyright 2023): https://tv.apple.com/no/movie/the-zone-of-interest/umc.cmc.7kkyptyet8f8uon4ijegjj1di
+- poor_things_2023 (Yorgos Lanthimos; local release 2024, copyright 2023): https://tv.apple.com/no/movie/poor-things/umc.cmc.3mshuc064vnbpvdq7rl6d3lpf
+- the_brutalist_2024 (2024, 3h 21m): https://tv.apple.com/no/movie/the-brutalist/umc.cmc.2n2y70pww3ds8rcdeeu2h6u82
+- fargo_1996 (Joel Coen): https://tv.apple.com/no/movie/fargo/umc.cmc.46zwrnq6440y8iaj43gwm3v2d
+- eyes_wide_shut_1999 (Stanley Kubrick): https://tv.apple.com/no/movie/eyes-wide-shut/umc.cmc.1irw7dm1va90skxgsout422l9
+- gravity_2013 (Alfonso Cuarón): https://tv.apple.com/no/movie/gravity/umc.cmc.6drvg8zg02248k7sipdbwicgh
+- children_of_men_2006 (Alfonso Cuarón): https://tv.apple.com/no/movie/children-of-men/umc.cmc.29nj4u6tuaexxtdi0ofkv58rp
+- ex_machina_2014 (Alex Garland; local release 2015, copyright 2014): https://tv.apple.com/no/movie/ex-machina/umc.cmc.3px5tjkllmjkrluv2ui9m6hbw
+- raging_bull_1980 (Martin Scorsese): https://tv.apple.com/no/movie/raging-bull/umc.cmc.1b4fm4n7ysgazalrhn1deyhce
+- tenet_2020 (Christopher Nolan): https://tv.apple.com/no/movie/tenet/umc.cmc.198i48vdau0mtd8gtsdxjtz9w
