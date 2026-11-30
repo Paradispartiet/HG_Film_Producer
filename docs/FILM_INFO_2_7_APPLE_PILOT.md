@@ -318,3 +318,52 @@ Three previously unlinked film IDs matched to Norwegian SF Anytime catalogue pag
 - scenario_brothers_2015 (Aslaug Holm, 2015 documentary, Norwegian catalogue result crawled two months ago): https://www.sfanytime.com/no/movie/brodre
 - scenario_homesick_2015 (Anne Sewitsky, 2015, Norwegian URL and synopsis, Swedish interface in retrieved copy crawled six months ago): https://www.sfanytime.com/no/movie/de-narmeste
 - scenario_my_skinny_sister_2015 (Sanna Lenken, 2015, Norwegian catalogue result crawled two months ago): https://www.sfanytime.com/no/movie/min-lilla-syster
+
+## Nineteenth batch — 2026-11-30
+
+Canonical workshop ID for The Tree of Life is confirmed by scenarioProductionVerificationTreeOfLife.ts and the audited representation inventory. Both provider URLs preserved; legacy FilmInfo ID remains accepted by the UI lookup. Availability snapshot and tracking entries were empty before migration. Two individual Norwegian Apple TV pages directly retrieved from indexed copies: Back to the Future (1985, six months old) and The Matrix (1999, three months old). Norwegian subtitles are listed for The Matrix but not in the inspected Back to the Future individual-page copy. No current transaction or subtitle claim. Fish Tank, The Straight Story and The Wailing Norwegian pages could not be retrieved; not registered. 412 unique URLs, 279 of 614 audited IDs covered.
+
+- scenario_back_to_the_future_1985: https://tv.apple.com/no/movie/back-to-the-future/umc.cmc.1alygfljzpxrofhgpoa6mmjnb
+- scenario_the_matrix_1999: https://tv.apple.com/no/movie/the-matrix/umc.cmc.af8k9kcq9r1s1qmmdxpq4itn
+
+## Twentieth batch — 2026-11-30
+
+12 additional individually indexed Norwegian Apple TV pages, inspected 2026-11-30. Two films receive their first direct provider link. Other films gain a provider alternative. No live rental/purchase, price, subtitle or affiliate verification. Apple pages for The Wailing and The Straight Story returned foreign storefronts and were excluded. King Kong is the 1933 original, confirmed by cast, directors and copyright despite the local page displaying 2005. The Conformist's indexed subtitle list does not include Norwegian. 424 unique URLs, 281 of 614 audited IDs covered. Added to existing PR #941 to avoid overlapping registry changes.
+
+- scenario_the_blair_witch_project_1999 (Myrick and Sanchez, 1999; crawled last month): https://tv.apple.com/no/movie/the-blair-witch-project/umc.cmc.4gek5q98zy7f5kjvm1ju6919f?l=nb
+- scenario_sentimental_value_2025 (Joachim Trier, 2025; crawled last week): https://tv.apple.com/no/movie/sentimental-value/umc.cmc.qh7lq4wx36i46l4fwxycwkvz
+- scenario_one_battle_after_another_2025 (Paul Thomas Anderson, 2025; standard edition; crawled two months ago): https://tv.apple.com/no/movie/one-battle-after-another/umc.cmc.66y1fmjq8p3jni6jntoj53id7?l=nb
+- scenario_the_road_warrior_1981 (George Miller, Mel Gibson; local release 1982; crawled five days ago): https://tv.apple.com/no/movie/mad-max-2-the-road-warrior/umc.cmc.6eaxo321g6k6dqcgyg00jmrfn
+- scenario_clerks_1994 (Kevin Smith; page release 2012, copyright 1994; crawled five months ago): https://tv.apple.com/no/movie/clerks/umc.cmc.3xrzh87m7i7k6p6cdtn04bhyx
+- scenario_all_we_imagine_as_light_2024 (Payal Kapadia; copyright 2024, local release 2025; crawled last month): https://tv.apple.com/no/movie/all-we-imagine-as-light/umc.cmc.mii4ukvzatk6lwmsej6gm38m
+- scenario_the_seed_of_the_sacred_fig_2024 (Mohammad Rasoulof; copyright 2024, local release 2025; crawled last month): https://tv.apple.com/no/movie/the-seed-of-the-sacred-fig/umc.cmc.97e99kk5cta2ni7ctuxk3zm3
+- scenario_the_secret_agent_2025 (Kleber Mendonca Filho; copyright 2025, local release 2026; crawled two months ago): https://tv.apple.com/no/movie/the-secret-agent/umc.cmc.21554rd2m8oygfzk07s8l2flh?l=nb
+- scenario_the_eight_mountains_2022 (Felix van Groeningen and Charlotte Vandermeersch; copyright 2022, local release 2023; crawled two months ago): https://tv.apple.com/no/movie/the-eight-mountains/umc.cmc.5kq7jyd793nv80g5cif8kn4vx
+- scenario_sirat_2025 (Oliver Laxe, 2025; crawled two months ago): https://tv.apple.com/no/movie/sirat/umc.cmc.4t3cxva0dloeyybv1vf786tzl?l=nb
+- scenario_the_conformist_1970 (Bernardo Bertolucci, 1970; Norwegian subtitles not listed; crawled last week): https://tv.apple.com/no/movie/the-conformist/umc.cmc.2n0oznnii97liggm2zr52mouj
+- scenario_king_kong_1933 (Fay Wray, Cooper and Schoedsack; Norwegian page release 2005, copyright 1933; same UMC identifier in Swedish storefront lists 1933; not Peter Jackson remake; crawled last week): https://tv.apple.com/no/movie/king-kong/umc.cmc.12lmiy110dcxushc08uidmnv9?l=nb
+
+## Twenty-first batch — 2026-11-30
+
+Eight individually indexed Norwegian provider pages (one SF Anytime, seven Apple TV). Three first-link films. Norwegian storefront identity matched; no live rent/buy, price, subtitle or affiliate claim. Trollhunter tracking parameters removed and clean URL retrieved. Amelie indexed subtitle list lacks Norwegian. Excluded foreign storefronts for Blood Simple, The Wailing, The Straight Story, Out of the Past and Top Hat, and mismatched Souvenir sequel. 432 unique URLs, 284 of 614 audited IDs covered. Appended to PR #941; CI for prior head was queued before this update.
+
+- scenario_burning_2018 (Lee Chang-dong, 2018; indexed two months ago, from 49 kr and Norwegian subtitles listed, not live verified): https://www.sfanytime.com/no/movie/burning-2018
+- scenario_the_jazz_singer_1927 (Alan Crosland and Al Jolson, original 1927 film; storefront release and copyright 2007; indexed five months ago): https://tv.apple.com/no/movie/the-jazz-singer/umc.cmc.56xf9893yfczbnubvssvgj742?l=nb
+- scenario_flee_2021 (Jonas Poher Rasmussen, 2021; indexed last month): https://tv.apple.com/no/movie/flee/umc.cmc.17lcrpl370dsmjgnjzqsdkt4q
+- scenario_troll_hunter_2010 (Andre Ovredal, 2010; clean untracked URL retrieved, Norway footer, indexed three months ago): https://tv.apple.com/no/movie/trollhunter/umc.cmc.5zz6fiyzy4srouv85jucrzlay
+- scenario_amelie_2001 (Jean-Pierre Jeunet, 2001; indexed two months ago; Norwegian subtitles not listed): https://tv.apple.com/no/movie/den-fabelaktige-amelie-fra-montmartre/umc.cmc.3bum7tsq7nui4tlour7vsn19i?l=nb
+- scenario_the_motorcycle_diaries_2004 (Walter Salles; copyright 2004, storefront release 2007; indexed two months ago): https://tv.apple.com/no/movie/the-motorcycle-diaries/umc.cmc.47805zd1xkgf8viootmuvymo8
+- scenario_the_brand_new_testament_2015 (Jaco Van Dormael, 2015; indexed two months ago): https://tv.apple.com/no/movie/the-brand-new-testament/umc.cmc.3krjs8h3on87juf5dzpp2mgp3
+- scenario_the_celebration_1998 (Thomas Vinterberg, 1998; indexed two months ago): https://tv.apple.com/no/movie/festen/umc.cmc.6rkhco9k4meqysxgtzo4z0pqz?l=nb
+
+## Twenty-second batch — 2026-11-30
+
+Seven individually retrieved Norwegian Apple TV catalog pages, six first-link films. Catalog copies retrieved on 2026-11-30 were crawled three months to 1.1 years ago. No current rental, purchase, price, subtitle or affiliate claims. Norwegian pages for Breathless, The Lives of Others, Red Rocket, Broker and Compartment No. 6 could not be retrieved; excluded. The Class (2022) is not the 2008 film. 439 unique URLs, 290 of 614 audited IDs covered. Appended to PR #941, whose prior workflow was queued.
+
+- scenario_touch_of_evil_1958 (Orson Welles, 1958; retrieved Norwegian catalog copy crawled seven months ago; English and Swedish subtitles listed, no Norwegian listed): https://tv.apple.com/no/movie/touch-of-evil/umc.cmc.2pys6q5pfd609zvfinh0k2yab
+- scenario_the_white_ribbon_2009 (Michael Haneke, Christian Friedel and Leonie Benesch; catalog release 2022, original film 2009; crawled eight months ago): https://tv.apple.com/no/movie/the-white-ribbon/umc.cmc.4cg8vt9k722l2fgeuvfb6488u
+- scenario_cache_2005 (Michael Haneke, Juliette Binoche and Daniel Auteuil; catalog release 2022, copyright 2004; original film 2005; crawled six months ago): https://tv.apple.com/no/movie/cache/umc.cmc.7kas2fq0x4b5851hsi4hvu3xx
+- scenario_ida_2013 (Pawel Pawlikowski, copyright 2013, local release 2014; crawled three months ago): https://tv.apple.com/no/movie/ida/umc.cmc.3vkqemk9s5hgjxmftaspjj16l
+- scenario_cold_war_2018 (Pawel Pawlikowski, 2018; crawled nine months ago): https://tv.apple.com/no/movie/cold-war/umc.cmc.2sbhusqi4r3zhvc80pyodzdv9
+- scenario_the_double_life_of_veronique_1991 (Krzysztof Kieslowski, Irene Jacob, 1991; crawled three months ago): https://tv.apple.com/no/movie/the-double-life-of-veronique/umc.cmc.3lfn4gcne030ugfk6vkkot382
+- scenario_three_colours_red_1994 (Krzysztof Kieslowski, Irene Jacob, 1994; crawled 1.1 years ago; catalog evidence only): https://tv.apple.com/no/movie/three-colors-red/umc.cmc.503y3cu9kbre80e9lcvvp0fg1

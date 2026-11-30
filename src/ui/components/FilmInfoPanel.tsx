@@ -5,7 +5,7 @@ import { FilmArchivePanel } from "./FilmArchivePanel";
 import { FilmMediaPanel } from "./FilmMediaPanel";
 import { resolveFilmAffiliateLink } from "../../core/filmInfoAffiliate";
 import { FILM_AVAILABILITY_SNAPSHOT, readFilmAvailability, isCurrentFilmAvailability, isCurrentlyUnavailable } from "../../core/filmAvailability";
-import { registeredOffers } from "../../core/filmInfoRegistry";
+import { canonicalFilmInfoId, registeredOffers } from "../../core/filmInfoRegistry";
 export { isCurrentFilmAvailability } from "../../core/filmAvailability";
 
 export const FILM_INFO_MARKETS = [
@@ -31,7 +31,7 @@ export function initialMarket(language: FilmWorkLanguage): Market {
 
 export function getFilmInfoOffers(filmId: string, market: Market, now = Date.now(), snapshot = FILM_AVAILABILITY_SNAPSHOT) {
   return registeredOffers
-    .filter(offer => offer.filmId === filmId && offer.market === market && offer.url.startsWith("https://"))
+    .filter(offer => offer.filmId === canonicalFilmInfoId(filmId) && offer.market === market && offer.url.startsWith("https://"))
     .flatMap(offer => {
       const availability = readFilmAvailability(snapshot, offer, now);
       if (isCurrentlyUnavailable(availability, market, now)) return [];
@@ -40,7 +40,7 @@ export function getFilmInfoOffers(filmId: string, market: Market, now = Date.now
         ...offer,
         availability,
         confirmed,
-        ...(confirmed ? resolveFilmAffiliateLink(filmId, offer.partner, market, offer.url) : { url: offer.url, affiliate: false }),
+        ...(confirmed ? resolveFilmAffiliateLink(offer.filmId, offer.partner, market, offer.url) : { url: offer.url, affiliate: false }),
       }];
     });
 }
