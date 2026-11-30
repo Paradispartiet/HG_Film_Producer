@@ -130,3 +130,30 @@ Seven indexed Norwegian Apple individual movie pages matched by director, title 
 - drive_my_car_2021 (Ryusuke Hamaguchi; copyright 2021): https://tv.apple.com/no/movie/drive-my-car/umc.cmc.yjsrt5pn0yjvl57dyq5t7a6l?l=nb
 - the_square_2017 (Ruben Östlund): https://tv.apple.com/no/movie/the-square/umc.cmc.5989jojf9uzt0ro26eb962sag?l=nb
 - shoplifters_2018 (Hirokazu Kore-eda): https://tv.apple.com/no/movie/shoplifters/umc.cmc.3a10g7qwaeclpe5aac406iutq
+
+## Eighth batch — 2026-11-30
+
+22 additional individual Norwegian Apple movie pages, verified against indexed Apple metadata crawled from last month to two months ago. Film identity matched to existing registry. No current rental, purchase, prices, subtitle or tracking claims. Excluded Birdman bundle and Cold War non-Norwegian result; The Guilty is the Danish 2018 original, not the 2021 US remake. Total 301 registry links, not distinct films or confirmed offers.
+
+- room_2015 (Lenny Abrahamson, local release 2016, copyright 2015): https://tv.apple.com/no/movie/room/umc.cmc.4qedzhrvrx38fydedbko7xr0l?l=nb
+- searching_for_sugar_man_2012 (Malik Bendjelloul): https://tv.apple.com/no/movie/searching-for-sugar-man/umc.cmc.1lcngneqdbyigkp42hucqsg8y?l=nb
+- it_follows_2014 (David Robert Mitchell, local release 2015, copyright 2014): https://tv.apple.com/no/movie/it-follows/umc.cmc.2fbp8olg5q5g8mmdeliqjrs2t?l=nb
+- robocop_1987 (Paul Verhoeven, 1987): https://tv.apple.com/no/movie/robocop/umc.cmc.1a8d88y8168wemudh9skn3qje
+- anatomy_of_a_fall_2023 (Justine Triet, local release 2024, copyright 2023): https://tv.apple.com/no/movie/anatomy-of-a-fall/umc.cmc.axfjrmbaehi02ae6q3ell0hn
+- slumdog_millionaire_2008 (Danny Boyle, local release 2009, copyright 2008): https://tv.apple.com/no/movie/slumdog-millionaire/umc.cmc.4z31qtliob8zcfmkqbuf3aka1?l=nb
+- the_big_lebowski_1998 (Joel and Ethan Coen): https://tv.apple.com/no/movie/the-big-lebowski/umc.cmc.3ev2yyf8c4chboxiibx165ysv?l=nb
+- nomadland_2020 (Chloe Zhao and Frances McDormand): https://tv.apple.com/no/movie/nomadland/umc.cmc.6vwzl6aa6vi63zt7vhblvbeum
+- once_upon_a_time_in_hollywood_2019 (Quentin Tarantino): https://tv.apple.com/no/movie/once-upon-a-time-in-hollywood/umc.cmc.3z4cyiai3b0ui437ekpxou5yd?l=nb
+- nightcrawler_2014 (Dan Gilroy, Jake Gyllenhaal, local release 2015): https://tv.apple.com/no/movie/nightcrawler/umc.cmc.1h8fjzqshxpg22pa0bm7iho27?l=nb
+- a_monster_calls_2016 (J.A. Bayona): https://tv.apple.com/no/movie/a-monster-calls/umc.cmc.48jwix00dr2kh0w3n2vm1c7hj?l=nb
+- kinds_of_kindness_2024 (Yorgos Lanthimos): https://tv.apple.com/no/movie/kinds-of-kindness/umc.cmc.1ckornzoxtbk2kt35y8fxa7r
+- one_flew_over_the_cuckoo_s_nest_1975 (Milos Forman, Jack Nicholson, copyright 1975, local release 2002): https://tv.apple.com/no/movie/one-flew-over-the-cuckoos-nest/umc.cmc.4hu7kevesky7vaq64ldw3ebvs
+- walle_2008 (Andrew Stanton, 2008): https://tv.apple.com/no/movie/wall-e/umc.cmc.4hey5l45tegyvjbr84vuihdqf?l=nb
+- the_lobster_2015 (Yorgos Lanthimos, copyright 2015, local release 2016): https://tv.apple.com/no/movie/the-lobster/umc.cmc.53sd1btc65tto9igfxy3gorya?l=nb
+- spider_man_across_the_spider_verse_2023 (2023 Sony Pictures Animation): https://tv.apple.com/no/movie/spider-man-across-the-spider-verse/umc.cmc.2zphwshxw2ejh2znevhod0u01
+- avatar_the_way_of_water_2022 (James Cameron, 2022): https://tv.apple.com/no/movie/avatar-the-way-of-water/umc.cmc.5k5xo2espahvd6kcswi2b5oe9
+- gran_torino_2008 (Clint Eastwood, local release 2009): https://tv.apple.com/no/movie/gran-torino/umc.cmc.15qlx2wxzhn9dp55cub1lb814?l=nb
+- the_guilty_2018 (Gustav Moller, Jakob Cedergren, Danish original): https://tv.apple.com/no/movie/the-guilty/umc.cmc.2s1iohtj389dpl6fxy6xb4of1
+- the_impossible_2012 (J.A. Bayona, copyright 2012, local release 2013): https://tv.apple.com/no/movie/the-impossible/umc.cmc.59377163m39259wbiw9vw8zdn?l=nb
+- the_killing_of_a_sacred_deer_2017 (Yorgos Lanthimos): https://tv.apple.com/no/movie/the-killing-of-a-sacred-deer/umc.cmc.1ulk45au8g7lgv32azv2xccjc
+- raiders_of_the_lost_ark_1981 (Steven Spielberg, Harrison Ford, 1981): https://tv.apple.com/no/movie/indiana-jones-and-the-raiders-of-the-lost-ark/umc.cmc.askk2uyh039pu6ik4h8kv4dn
