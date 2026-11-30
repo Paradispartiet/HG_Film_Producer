@@ -493,7 +493,12 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_the_measure_of_a_man_2015","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-measure-of-a-man/umc.cmc.exkpmsno64ujzvmn5y86ctsz","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_the_man_without_a_past_2002","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-man-without-a-past/umc.cmc.5vr8qaj02ae7hvwiaonm9b6ch","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_annette_2021","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/annette/umc.cmc.vrikbr8h6mn7q6uwtggjp7ju","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_a_hero_2021","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/a-hero/umc.cmc.45eo68vr9ommfkl7w8x0hu3fv?l=nb","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_a_hero_2021","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/a-hero/umc.cmc.45eo68vr9ommfkl7w8x0hu3fv?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_secrets_and_lies_1996","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/secrets--lies/umc.cmc.56zgjxlify8ar384x3l0t4bpx?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_cabinet_of_dr_caligari_1920","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/das-cabinet-des-dr-caligari/umc.cmc.66a8vrjuuwgni43wzc5nsrek4?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_umbrellas_of_cherbourg_1964","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-umbrellas-of-cherbourg/umc.cmc.y1npvc8belb4rh1kzzermmwd","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_general_1926","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/generalen/umc.cmc.6de1w3fmaggxhxfpen10h62th?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_passion_of_joan_of_arc_1928","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-passion-of-joan-of-arc/umc.cmc.6mn8qf7mz97nmlbsoa332r0hq","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 
 
