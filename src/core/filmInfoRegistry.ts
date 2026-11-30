@@ -395,6 +395,16 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_smoke_1995","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/smoke/umc.cmc.hvojsv7w2vlrnhzs0p0ix42r?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_holy_spider_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/holy-spider","verifiedOn":"2026-11-30","partner":"sf-anytime"},
   {"filmId":"scenario_the_boy_and_the_heron_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-boy-and-the-heron","verifiedOn":"2026-11-30","partner":"sf-anytime"},
-  {"filmId":"scenario_the_pot_au_feu_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/la-passion-de-dodin-bouffant","verifiedOn":"2026-11-30","partner":"sf-anytime"}
+  {"filmId":"scenario_the_pot_au_feu_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/la-passion-de-dodin-bouffant","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_oslo_august_31st_2011","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/oslo-31-august","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_monster_kore_eda_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/monster-","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_12_angry_men_1957","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/12-angry-men/umc.cmc.2w9gsodu34xfgr9wjpa4a3llb?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_all_about_my_mother_1999","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/all-about-my-mother/umc.cmc.ttczvysh0yttws9xapvj7rer","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_force_majeure_2014","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/force-majeure/umc.cmc.6mu0k0l7bx79ip9zeg8otoesd","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_return_to_seoul_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/return-to-seoul","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_wings_of_desire_1987","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/wings-of-desire/umc.cmc.5gbf979hprqpwjav1gclkmbc1","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_the_lost_weekend_1945","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-lost-weekend/umc.cmc.61xbqy50sm239dna4j2cs3ntq","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_nitram_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/nitram","verifiedOn":"2026-11-30","partner":"sf-anytime"},
+  {"filmId":"scenario_the_man_who_wasn_t_there_2001","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-man-who-wasnt-there/umc.cmc.76i5nse4v6pwkmutarnml0uis?l=nb","verifiedOn":"2026-11-30","partner":"apple"}
 ];
 
