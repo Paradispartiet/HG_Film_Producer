@@ -48,3 +48,8 @@
 .film-study-evidence small {display:block;color:#bec4cf;}
 .film-study-note-preview {white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;}
 @media(max-width:600px){.film-study-columns{grid-template-columns:1fr;}}
+
+.film-personal-studio h4{margin:.5rem 0 .2rem;}
+.film-studio-references{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.6rem;}
+.film-studio-references article{display:grid;align-content:start;gap:.5rem;padding:.65rem;background:#20252d;border:1px solid #454b55;border-radius:.4rem;min-width:0;overflow-wrap:anywhere;}
+.film-studio-references small{color:#bec4cf;}

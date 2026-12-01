@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { WORKSHOP_PROGRESS_KEY, parseWorkshopProgress, getWorkshopProgress, validWorkshopAnswers, recordWorkshopAnswer, resetWorkshopAnswers, type WorkshopProgress, type WorkshopStatus } from "../../core/filmWorkshopProgress";
 import { WORKSHOP_INTEREST_KEY, WORKSHOP_AREAS, parseWorkshopInterests, buildWorkshopLearningPaths, recommendWorkshops, type WorkshopArea } from "../../core/filmWorkshopLearning";
+import { FilmPersonalStudio } from "./FilmPersonalStudio";
 import { FilmStudyWorkspace } from "./FilmStudyWorkspace";
 import { FilmNoteEditor } from "./FilmNoteEditor";
 import { FILM_NOTES_KEY, parseFilmNotes, updateFilmNote, type FilmNotes } from "../../core/filmWorkshopStudy";
@@ -153,6 +154,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
       <p className="film-workshop-notice">{saved.available ? pc.local : pc.unavailable}</p>
     </section>
     <FilmWorkshopPortfolio rows={portfolioRows} progress={saved.data} language={language} onOpen={openWorkshop} onMerge={incoming => save(current => mergeWorkshopPortfolioBackup(current, incoming, portfolioRows).progress)} />
+    {enableNotebook && <FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} />}
     <FilmStudyWorkspace rows={studyRows} notes={notes} language={language} onOpen={openWorkshop} enableNotebook={enableNotebook} />
     <section className="film-workshop-progress film-workshop-learning">
       <h3>{lc.interests}</h3>

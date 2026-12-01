@@ -1,0 +1,50 @@
+import { WORKSHOP_AREAS, type WorkshopArea } from "./filmWorkshopLearning.js";
+
+export const PROJECTS_KEY = "hg_filmwork_personal_projects_v1";
+export const PROJECT_FORMATS = ["short", "feature", "documentary", "animation"] as const;
+export const PROJECT_PHASES = ["idea", "research", "planning", "production", "editing", "finished"] as const;
+export const MAX_PROJECTS = 40;
+export const MAX_REFERENCES = 20;
+export type ProjectFormat = typeof PROJECT_FORMATS[number];
+export type ProjectPhase = typeof PROJECT_PHASES[number];
+export type FilmProject = { readonly id: string; readonly format: ProjectFormat; readonly phase: ProjectPhase; readonly areas: readonly WorkshopArea[]; readonly references: readonly string[] };
+const safeId = (value: unknown): value is string => typeof value === "string" && /^[a-zA-Z0-9_-]{1,160}$/.test(value) && !["__proto__","constructor","prototype"].includes(value);
+function oneOf<T extends string>(values: readonly T[], value: unknown): value is T { return typeof value === "string" && values.some(v => v === value); }
+export function parseFilmProjects(raw: string | null): FilmProject[] {
+  try {
+    const value: unknown = JSON.parse(raw ?? "[]");
+    if (!Array.isArray(value)) return [];
+    const ids = new Set<string>();
+    const projects: FilmProject[] = [];
+    for (const p of value) {
+      if (!p || typeof p !== "object" || !safeId(p.id) || ids.has(p.id) || !oneOf(PROJECT_FORMATS,p.format) || !oneOf(PROJECT_PHASES,p.phase)) continue;
+      ids.add(p.id);
+      const areas = Array.isArray(p.areas) ? WORKSHOP_AREAS.filter(a => p.areas.includes(a)) : [];
+      const references: string[] = Array.isArray(p.references) ? [...new Set<string>(p.references.filter(safeId))].slice(0,MAX_REFERENCES) : [];
+      projects.push({id:p.id,format:p.format,phase:p.phase,areas,references});
+      if (projects.length >= MAX_PROJECTS) break;
+    }
+    return projects;
+  } catch { return []; }
+}
+export function addFilmProject(projects: readonly FilmProject[], id: string, format: ProjectFormat): readonly FilmProject[] {
+  if (!safeId(id) || !oneOf(PROJECT_FORMATS,format) || projects.length >= MAX_PROJECTS || projects.some(p=>p.id===id)) return projects;
+  return [...projects,{id,format,phase:"idea",areas:[],references:[]}];
+}
+export function updateFilmProject(projects: readonly FilmProject[], id: string, change: Partial<Pick<FilmProject,"phase"|"areas"|"references">>): readonly FilmProject[] {
+  return projects.map(p => p.id !== id ? p : {
+    ...p,
+    phase: oneOf(PROJECT_PHASES,change.phase) ? change.phase : p.phase,
+    areas: change.areas ? WORKSHOP_AREAS.filter(a=>change.areas?.includes(a)) : p.areas,
+    references: change.references ? [...new Set(change.references.filter(safeId))].slice(0,MAX_REFERENCES) : p.references,
+  });
+}
+export type InspirationFilm = { readonly id:string; readonly workshopId:string; readonly title:string; readonly year:number; readonly areas:readonly string[] };
+export function recommendProjectReferences<T extends InspirationFilm>(project: FilmProject, films: readonly T[], limit = 6): T[] {
+  if (!project.areas.length) return [];
+  return films.filter(f=>!project.references.includes(f.workshopId))
+    .map(f=>({f,score:project.areas.filter(a=>f.areas.includes(a)).length}))
+    .filter(x=>x.score>0)
+    .sort((a,b)=>b.score-a.score || a.f.year-b.f.year || a.f.title.localeCompare(b.f.title) || a.f.workshopId.localeCompare(b.f.workshopId))
+    .slice(0,Math.max(0,limit)).map(x=>x.f);
+}

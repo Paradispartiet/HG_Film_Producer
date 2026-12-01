@@ -1,0 +1,5 @@
+# FilmWork 2.3–2.4: My film studio
+
+Atlas-only creative project planner. Create up to 40 independent projects using preset formats, six production phases and five craft focus areas. Attach up to 20 canonical film workshop references per project; search by title/year/director and discover suggestions matched to the chosen craft areas. Open the existing workshop for documented evidence and sources. A suggestion is a catalogue match, not a claim that a technique suits the user's project. Export the current plan as plain text. Deletion requires confirmation.
+
+Uses a separate device-local storage key; no remote sync, no new gameplay tasks, no text-entry exception, no change to score, career or existing workshop answers. Projects have automatic labels rather than editable titles. No script editor, shooting schedule, actual media production or financial simulation is introduced. Four languages. Four focused tests. This branch is based on PR #947 and should be integrated only after that release is merged; no current deployment is interrupted.
