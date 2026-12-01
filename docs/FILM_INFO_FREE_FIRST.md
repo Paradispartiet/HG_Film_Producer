@@ -17,3 +17,30 @@ Pilot: 11 Filmoteket pages, one full archive page and one archive excerpt. Sourc
 - scenario_the_seventh_seal_1957 — library — https://filmoteket.no/film/55538
 - scenario_pans_labyrinth_2006 — library — https://filmoteket.no/film/181378
 - scenario_beasts_of_the_southern_wild_2012 — library — https://filmoteket.no/film/168262
+
+## Batch 2 — 2026-12-01
+
+22 individual Filmoteket catalog pages retrieved and matched to exact audited film IDs. Source index: https://filmoteket.no/news/193 (published 2026-06-23); five additional links followed from the Citizen Kane and In the Mood for Love pages. Sherlock Jr. and Sans Soleil direct pages could not be retrieved; other index films without exact audited IDs were not added. Ali is already registered. All earlier rows preserved. Catalog snapshots, not tested loans; geographic and library quota restrictions apply. The Great Train Robbery archive record notes incomplete holdings; review the exact digital version before claiming a complete edition. No commercial registry changes. 37 audited film IDs have registered non-excerpt free/library routes (not confirmed playback).
+
+- scenario_citizen_kane_1941 — https://filmoteket.no/film/196065
+- scenario_in_the_mood_for_love_2000 — https://filmoteket.no/film/191852
+- scenario_beau_travail_1999 — https://filmoteket.no/film/194094
+- scenario_persona_1966 — https://filmoteket.no/film/60484
+- scenario_the_passion_of_joan_of_arc_1928 — https://filmoteket.no/film/185023
+- scenario_playtime_1967 — https://filmoteket.no/film/195751
+- scenario_portrait_of_a_lady_on_fire_2019 — https://filmoteket.no/film/190034
+- scenario_8_1_2_1963 — https://filmoteket.no/film/63439
+- scenario_m_1931 — https://filmoteket.no/film/194183
+- scenario_moonlight_2016 — https://filmoteket.no/film/194039
+- scenario_daughters_of_the_dust_1991 — https://filmoteket.no/film/191397
+- scenario_casablanca_1942 — https://filmoteket.no/film/196047
+- scenario_the_red_shoes_1948 — https://filmoteket.no/film/191987
+- scenario_modern_times_1936 — https://filmoteket.no/film/183174
+- scenario_chungking_express_1994 — https://filmoteket.no/film/191854
+- scenario_parasite_2019 — https://filmoteket.no/film/190029
+- scenario_the_general_1926 — https://filmoteket.no/film/189939
+- scenario_happy_together_1997 — https://filmoteket.no/film/193643
+- scenario_still_life_2006 — https://filmoteket.no/film/122219
+- scenario_days_of_being_wild_1990 — https://filmoteket.no/film/195370
+- scenario_the_umbrellas_of_cherbourg_1964 — https://filmoteket.no/film/186953
+- scenario_oslo_august_31st_2011 — https://filmoteket.no/film/195893

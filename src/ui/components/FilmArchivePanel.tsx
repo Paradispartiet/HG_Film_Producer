@@ -20,7 +20,29 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_infernal_affairs_2002","title":"Infernal Affairs","year":2002,"provider":"Filmoteket","url":"https://filmoteket.no/film/195294","market":"no","kind":"library","reviewedOn":"2026-12-01"},
   {"id":"scenario_the_seventh_seal_1957","title":"The Seventh Seal","year":1957,"provider":"Filmoteket","url":"https://filmoteket.no/film/55538","market":"no","kind":"library","reviewedOn":"2026-12-01"},
   {"id":"scenario_pans_labyrinth_2006","title":"Pan's Labyrinth","year":2006,"provider":"Filmoteket","url":"https://filmoteket.no/film/181378","market":"no","kind":"library","reviewedOn":"2026-12-01"},
-  {"id":"scenario_beasts_of_the_southern_wild_2012","title":"Beasts of the Southern Wild","year":2012,"provider":"Filmoteket","url":"https://filmoteket.no/film/168262","market":"no","kind":"library","reviewedOn":"2026-12-01"}
+  {"id":"scenario_beasts_of_the_southern_wild_2012","title":"Beasts of the Southern Wild","year":2012,"provider":"Filmoteket","url":"https://filmoteket.no/film/168262","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_citizen_kane_1941","title":"Citizen Kane","year":1941,"provider":"Filmoteket","url":"https://filmoteket.no/film/196065","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_in_the_mood_for_love_2000","title":"In the Mood for Love","year":2000,"provider":"Filmoteket","url":"https://filmoteket.no/film/191852","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_beau_travail_1999","title":"Beau Travail","year":1999,"provider":"Filmoteket","url":"https://filmoteket.no/film/194094","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_persona_1966","title":"Persona","year":1966,"provider":"Filmoteket","url":"https://filmoteket.no/film/60484","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_the_passion_of_joan_of_arc_1928","title":"The Passion of Joan of Arc","year":1928,"provider":"Filmoteket","url":"https://filmoteket.no/film/185023","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_playtime_1967","title":"Playtime","year":1967,"provider":"Filmoteket","url":"https://filmoteket.no/film/195751","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_portrait_of_a_lady_on_fire_2019","title":"Portrait of a Lady on Fire","year":2019,"provider":"Filmoteket","url":"https://filmoteket.no/film/190034","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_8_1_2_1963","title":"8½","year":1963,"provider":"Filmoteket","url":"https://filmoteket.no/film/63439","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_m_1931","title":"M","year":1931,"provider":"Filmoteket","url":"https://filmoteket.no/film/194183","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_moonlight_2016","title":"Moonlight","year":2016,"provider":"Filmoteket","url":"https://filmoteket.no/film/194039","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_daughters_of_the_dust_1991","title":"Daughters of the Dust","year":1991,"provider":"Filmoteket","url":"https://filmoteket.no/film/191397","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_casablanca_1942","title":"Casablanca","year":1942,"provider":"Filmoteket","url":"https://filmoteket.no/film/196047","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_the_red_shoes_1948","title":"The Red Shoes","year":1948,"provider":"Filmoteket","url":"https://filmoteket.no/film/191987","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_modern_times_1936","title":"Modern Times","year":1936,"provider":"Filmoteket","url":"https://filmoteket.no/film/183174","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_chungking_express_1994","title":"Chungking Express","year":1994,"provider":"Filmoteket","url":"https://filmoteket.no/film/191854","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_parasite_2019","title":"Parasite","year":2019,"provider":"Filmoteket","url":"https://filmoteket.no/film/190029","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_the_general_1926","title":"The General","year":1926,"provider":"Filmoteket","url":"https://filmoteket.no/film/189939","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_happy_together_1997","title":"Happy Together","year":1997,"provider":"Filmoteket","url":"https://filmoteket.no/film/193643","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_still_life_2006","title":"Still Life","year":2006,"provider":"Filmoteket","url":"https://filmoteket.no/film/122219","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_days_of_being_wild_1990","title":"Days of Being Wild","year":1990,"provider":"Filmoteket","url":"https://filmoteket.no/film/195370","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_the_umbrellas_of_cherbourg_1964","title":"The Umbrellas of Cherbourg","year":1964,"provider":"Filmoteket","url":"https://filmoteket.no/film/186953","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_oslo_august_31st_2011","title":"Oslo, August 31st","year":2011,"provider":"Filmoteket","url":"https://filmoteket.no/film/195893","market":"no","kind":"library","reviewedOn":"2026-12-01"}
 ];
 const copy = {
   "nb": {
