@@ -421,3 +421,12 @@ Four first-link films matched to inspected SF Anytime Norwegian-route catalog pa
 - scenario_phoenix_2014 (Christian Petzold, 2014; indexed five months ago; Norwegian URL and synopsis, Swedish UI; market transaction not confirmed): https://www.sfanytime.com/no/movie/phoenix
 - scenario_inland_empire_2006 (David Lynch, 2006; indexed four months ago; Norwegian subtitles and price indication listed): https://www.sfanytime.com/no/movie/inland-empire
 - scenario_hunger_2008 (Steve McQueen, 2008; indexed three months ago; Norwegian subtitles and price indication listed): https://www.sfanytime.com/no/movie/hunger
+
+## Twenty-eighth batch — 2026-12-01
+
+Four first-link films matched to directly retrieved Norwegian-route provider pages. Cached copies are five to eleven months old. Two SF pages have mixed locale interfaces; no Norwegian transaction verification. Excluded Blindness, Public Enemy No. 1 parts 1 and 2, The Class (cached SF pages explicitly unavailable); Nickel Boys (Apple catalog page exists but PlayPilot Norwegian listing reports no service); Virgin Mountain (unavailable Finnish-language copy); inaccessible and foreign-only pages. No current rent/buy, price, subtitle or affiliate claim. 472 unique URLs, 320 of 614 audited film IDs covered.
+
+- scenario_beasts_of_the_southern_wild_2012 (2012, Benh Zeitlin; Norway footer; Norwegian Bokmal subtitles; crawl 9 months ago): https://tv.apple.com/no/movie/beasts-of-the-southern-wild/umc.cmc.30cflb31h1szx1vpgvs6ff7m8
+- scenario_the_assassin_2015 (2015, Hou Hsiao-hsien; Norwegian route and synopsis, Danish UI, historical price indication and Norwegian subtitles; crawl 7 months ago): https://www.sfanytime.com/no/movie/the-assassin
+- scenario_columbus_2017 (2017, John Cho and Haley Lu Richardson; Norwegian page, historical price indication and Norwegian subtitles; crawl 11 months ago): https://www.sfanytime.com/no/movie/columbus
+- scenario_infernal_affairs_2002 (2002, Andy Lau and Tony Leung; Norwegian route and synopsis, Swedish UI, historical price indication and Norwegian subtitles; crawl 5 months ago): https://www.sfanytime.com/no/movie/infernal-affairs
