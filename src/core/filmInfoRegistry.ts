@@ -514,7 +514,11 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_vera_drake_2004","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/vera-drake","verifiedOn":"2026-12-01","partner":"sf-anytime"},
   {"filmId":"scenario_phoenix_2014","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/phoenix","verifiedOn":"2026-12-01","partner":"sf-anytime"},
   {"filmId":"scenario_inland_empire_2006","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/inland-empire","verifiedOn":"2026-12-01","partner":"sf-anytime"},
-  {"filmId":"scenario_hunger_2008","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/hunger","verifiedOn":"2026-12-01","partner":"sf-anytime"}
+  {"filmId":"scenario_hunger_2008","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/hunger","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_beasts_of_the_southern_wild_2012","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/beasts-of-the-southern-wild/umc.cmc.30cflb31h1szx1vpgvs6ff7m8","verifiedOn":"2026-12-01","partner":"apple"},
+  {"filmId":"scenario_the_assassin_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-assassin","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_columbus_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/columbus","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_infernal_affairs_2002","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/infernal-affairs","verifiedOn":"2026-12-01","partner":"sf-anytime"}
 ];
 
 
