@@ -518,7 +518,17 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_beasts_of_the_southern_wild_2012","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/beasts-of-the-southern-wild/umc.cmc.30cflb31h1szx1vpgvs6ff7m8","verifiedOn":"2026-12-01","partner":"apple"},
   {"filmId":"scenario_the_assassin_2015","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-assassin","verifiedOn":"2026-12-01","partner":"sf-anytime"},
   {"filmId":"scenario_columbus_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/columbus","verifiedOn":"2026-12-01","partner":"sf-anytime"},
-  {"filmId":"scenario_infernal_affairs_2002","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/infernal-affairs","verifiedOn":"2026-12-01","partner":"sf-anytime"}
+  {"filmId":"scenario_infernal_affairs_2002","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/infernal-affairs","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_alcarras_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/alcarras","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_dahomey_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dahomey","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_stars_at_noon_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/stars-at-noon","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_there_is_no_evil_2020","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/there-is-no-evil","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_all_the_beauty_and_the_bloodshed_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/all-the-beauty-and-the-bloodshed","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_bad_luck_banging_or_loony_porn_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/bad-luck-banging-or-loony-porn","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_black_coal_thin_ice_2014","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/black-coal-thin-ice","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_pieta_2012","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/pieta","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_the_million_dollar_hotel_2000","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-million-dollar-hotel","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_night_of_the_living_dead_1968","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/night-of-the-living-dead/umc.cmc.5yxg24w94798nq94xsgd2hisv","verifiedOn":"2026-12-01","partner":"apple"}
 ];
 
 
