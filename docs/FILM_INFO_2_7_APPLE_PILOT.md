@@ -456,3 +456,20 @@ Six first-link films matched to Norwegian Apple TV indexed catalog pages. These 
 - scenario_the_little_sister_2025 (Hafsia Herzi, copyright 2025, local release 2026; Norwegian subtitles listed, copy 2 weeks old): https://tv.apple.com/no/movie/the-little-sister/umc.cmc.6uuycav1djq1gssatag6emnqu
 - scenario_on_the_adamant_2023 (Nicolas Philibert, local release 2024; Norwegian subtitles listed, copy yesterday): https://tv.apple.com/no/movie/on-the-adamant/umc.cmc.4fl330u15tfbrdb9kvxaeqw16
 - scenario_father_mother_sister_brother_2025 (Jim Jarmusch, local release 2026, same US catalog ID lists 2025; Norwegian subtitles listed, copy 2 months old): https://tv.apple.com/no/movie/father-mother-sister-brother/umc.cmc.4gc839mlciax6zjcxzovu1hae?l=nb
+
+## Thirty-first batch — 2026-12-01: 500 registered URLs
+
+Twelve additional SF Anytime provider alternatives for already covered films, each matched against directly retrieved Norwegian-route pages. First-link searches did not yield sufficient retrievable Norwegian provider pages, so this batch prioritizes provider choice rather than new film coverage. Snapshots were 3–8 months old and displayed historical from-price 49 kr; mixed locale interfaces noted below. Excluded explicitly unavailable True Romance, 12 Angry Men and Pan's Labyrinth, and the 2013 Oldboy remake. No live rent/buy, subtitle, price or affiliate confirmation. All 488 previous records preserved; 500 unique URLs, 336 of 614 audited IDs covered. JSON structural, ID and duplicate checks passed.
+
+- scenario_the_godfather_1972 (4 months, Norwegian UI): https://www.sfanytime.com/no/movie/the-godfather
+- scenario_jaws_1975 (4 months, Norwegian UI): https://www.sfanytime.com/no/movie/jaws
+- scenario_casablanca_1942 (4 months, Norwegian UI): https://www.sfanytime.com/no/movie/casablanca
+- scenario_psycho_1960 (5 months, Swedish UI, Norwegian synopsis): https://www.sfanytime.com/no/movie/psycho
+- scenario_reservoir_dogs_1992 (7 months, Swedish UI, Norwegian synopsis): https://www.sfanytime.com/no/movie/reservoir-dogs
+- scenario_the_wizard_of_oz_1939 (3 months, Norwegian UI): https://www.sfanytime.com/no/movie/the-wizard-of-oz
+- scenario_the_banshees_of_inisherin_2022 (3 months, Norwegian UI): https://www.sfanytime.com/no/movie/the-banshees-of-inisherin
+- scenario_citizen_kane_1941 (8 months, Swedish UI, Norwegian synopsis): https://www.sfanytime.com/no/movie/citizen-kane
+- scenario_breakfast_at_tiffany_s_1961 (3 months, Norwegian UI): https://www.sfanytime.com/no/movie/breakfast-at-tiffanys
+- scenario_lawrence_of_arabia_1962 (4 months, Norwegian UI): https://www.sfanytime.com/no/movie/lawrence-of-arabia
+- scenario_2001_a_space_odyssey_1968 (3 months, Norwegian UI): https://www.sfanytime.com/no/movie/2001-a-space-odyssey
+- scenario_in_the_name_of_the_father_1993 (6 months, Finnish UI, Norwegian synopsis): https://www.sfanytime.com/no/movie/in-the-name-of-the-father
