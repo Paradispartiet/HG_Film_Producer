@@ -510,7 +510,11 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_my_own_private_idaho_1991","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/my-own-private-idaho/umc.cmc.1l2mq35y11y7yni7dcb9jnqmp?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_sex_lies_and_videotape_1989","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/sex-lies-and-videotape/umc.cmc.69ssl29s0kt39dn7yk41h7k60?l=nb","verifiedOn":"2026-11-30","partner":"apple"},
   {"filmId":"scenario_dancer_in_the_dark_2000","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/dancer-in-the-dark/umc.cmc.13emt0jncyo7p2ng60v0j93y","verifiedOn":"2026-11-30","partner":"apple"},
-  {"filmId":"scenario_police_story_1985","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/police-story/umc.cmc.2da13mt8to8420h87it6yi6br","verifiedOn":"2026-11-30","partner":"apple"}
+  {"filmId":"scenario_police_story_1985","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/police-story/umc.cmc.2da13mt8to8420h87it6yi6br","verifiedOn":"2026-11-30","partner":"apple"},
+  {"filmId":"scenario_vera_drake_2004","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/vera-drake","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_phoenix_2014","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/phoenix","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_inland_empire_2006","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/inland-empire","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_hunger_2008","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/hunger","verifiedOn":"2026-12-01","partner":"sf-anytime"}
 ];
 
 

@@ -412,3 +412,12 @@ Four first-link films matched against Norwegian Apple TV catalog results retriev
 - scenario_sex_lies_and_videotape_1989 (Steven Soderbergh, 1989; indexed five days ago): https://tv.apple.com/no/movie/sex-lies-and-videotape/umc.cmc.69ssl29s0kt39dn7yk41h7k60?l=nb
 - scenario_dancer_in_the_dark_2000 (Lars von Trier, 2000; indexed last month): https://tv.apple.com/no/movie/dancer-in-the-dark/umc.cmc.13emt0jncyo7p2ng60v0j93y
 - scenario_police_story_1985 (Jackie Chan and Chen Chi-Hwa; Norwegian page lists 2018 release, identical US catalog identifier lists 1985, matching cast and plot; indexed two weeks ago): https://tv.apple.com/no/movie/police-story/umc.cmc.2da13mt8to8420h87it6yi6br
+
+## Twenty-seventh batch — 2026-12-01
+
+Four first-link films matched to inspected SF Anytime Norwegian-route catalog pages. Indexed copies range from one week to five months old. Phoenix retrieved with Swedish UI but Norwegian synopsis; no transaction claim. Vera Drake has no visible current price. Holy Motors, Fish Tank, The Straight Story and The Machinist excluded because retrieved copies explicitly indicate unavailable. Norwegian Apple pages for Bicycle Thieves, La Strada, The Lives of Others, Waltz with Bashir and Holy Motors could not be retrieved; foreign pages are not proof of Norwegian availability. No live transaction, price, subtitle or affiliate confirmation. All 464 previous entries preserved; 468 unique URLs, 316 of 614 audited IDs covered.
+
+- scenario_vera_drake_2004 (Mike Leigh, 2004; indexed last week; Norwegian subtitles listed; no price visible): https://www.sfanytime.com/no/movie/vera-drake
+- scenario_phoenix_2014 (Christian Petzold, 2014; indexed five months ago; Norwegian URL and synopsis, Swedish UI; market transaction not confirmed): https://www.sfanytime.com/no/movie/phoenix
+- scenario_inland_empire_2006 (David Lynch, 2006; indexed four months ago; Norwegian subtitles and price indication listed): https://www.sfanytime.com/no/movie/inland-empire
+- scenario_hunger_2008 (Steve McQueen, 2008; indexed three months ago; Norwegian subtitles and price indication listed): https://www.sfanytime.com/no/movie/hunger
