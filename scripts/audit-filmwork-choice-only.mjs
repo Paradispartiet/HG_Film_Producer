@@ -9,6 +9,7 @@ const components = readdirSync(root).filter((name) => name.endsWith(".tsx"));
 const allowedInputTypes = new Set(["radio", "checkbox", "search", "file"]);
 let totalInputs = 0;
 let backupTextareas = 0;
+let notebookTextareas = 0;
 for (const filename of components) {
   const source = readFileSync(join(root, filename), "utf8");
   assert.ok(!/contentEditable\s*=\s*\{?true/.test(source), `${filename}: editable content not allowed`);
@@ -18,6 +19,12 @@ for (const filename of components) {
     assert.ok(textareas.some(([tag]) => tag.includes("importJson")), "Expected optional JSON backup import");
     assert.ok(textareas.some(([tag]) => tag.includes("readOnly")), "Expected readonly backup export");
     backupTextareas += textareas.length;
+  } else if (filename === "FilmNoteEditor.tsx") {
+    // Only the optional, Atlas-only personal notebook can accept authored notes.
+    assert.equal(textareas.length, 1, "Expected exactly one personal note editor");
+    assert.ok(textareas[0][0].includes("maxLength={MAX_FILM_NOTE_LENGTH}") && textareas[0][0].includes("value={draft}"), "Expected bounded personal note field");
+    assert.ok(!/onSelectOption|recordWorkshopAnswer|gameSave|onSubmit/.test(source), "Personal note editor must not submit gameplay choices");
+    notebookTextareas += textareas.length;
   } else {
     assert.equal(textareas.length, 0, `${filename}: no typed answers or textareas in the game`);
   }
@@ -32,5 +39,18 @@ for (const filename of components) {
     assert.ok(allowedInputTypes.has(match[1]) || reportControl, `${filename}: unexpected free-text input: ${match[1]}`);
   }
 }
+const catalogue = readFileSync(join(root, "FilmWorkshopCatalogue.tsx"), "utf8");
+assert.ok(catalogue.includes("enableNotebook = false"), "Notebook must default to disabled");
+assert.equal([...catalogue.matchAll(/<FilmNoteEditor\b/g)].length, 1);
+assert.ok(catalogue.includes("{enableNotebook && <FilmNoteEditor"), "Notebook editor must be gated");
+for (const filename of components) {
+  const source = readFileSync(join(root, filename), "utf8");
+  if (filename !== "FilmAtlasExperience.tsx") {
+    assert.ok(!/<FilmWorkshopCatalogue\b[^>]*\benableNotebook\b/.test(source), filename + ": only Atlas may enable notebook");
+  }
+  if (filename !== "FilmWorkshopCatalogue.tsx") {
+    assert.ok(!/<FilmNoteEditor\b/.test(source), filename + ": editor must use guarded catalogue");
+  }
+}
 assert.ok(components.length >= 70, "Unexpectedly incomplete component scan");
-console.log(`Choice-only audit passed: ${components.length} components, ${totalInputs} permitted radio/checkbox/search controls, ${backupTextareas} backup-only textareas`);
+console.log(`Choice-only audit passed: ${components.length} components, ${totalInputs} permitted radio/checkbox/search controls, ${backupTextareas} backup-only textareas, ${notebookTextareas} Atlas-only note field`);
