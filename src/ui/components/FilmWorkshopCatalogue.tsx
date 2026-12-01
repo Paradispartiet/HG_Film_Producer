@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { WORKSHOP_PROGRESS_KEY, parseWorkshopProgress, getWorkshopProgress, validWorkshopAnswers, recordWorkshopAnswer, resetWorkshopAnswers, type WorkshopProgress, type WorkshopStatus } from "../../core/filmWorkshopProgress";
 import { WORKSHOP_INTEREST_KEY, WORKSHOP_AREAS, parseWorkshopInterests, buildWorkshopLearningPaths, recommendWorkshops, type WorkshopArea } from "../../core/filmWorkshopLearning";
+import { FilmNoteEditor, FilmStudyWorkspace } from "./FilmStudyWorkspace";
+import { FILM_NOTES_KEY, parseFilmNotes, updateFilmNote, type FilmNotes } from "../../core/filmWorkshopStudy";
 import { FilmWorkshopPortfolio } from "./FilmWorkshopPortfolio";
 import { mergeWorkshopPortfolioBackup } from "../../core/filmWorkshopPortfolio";
 import { buildWorkshopPracticeMap } from "../../core/filmWorkshopPracticeMap";
@@ -64,6 +66,14 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const mc = mapCopy[language];
   const [interests, setInterests] = useState(loadInterests);
   const [saved, setSaved] = useState(loadProgress);
+  const [notes, setNotes] = useState<FilmNotes>(() => { try { return parseFilmNotes(window.localStorage.getItem(FILM_NOTES_KEY)); } catch { return {}; } });
+  function saveNote(id: string, text: string) {
+    let current = notes;
+    try { current = { ...parseFilmNotes(window.localStorage.getItem(FILM_NOTES_KEY)), ...notes }; } catch { /* retain session notes */ }
+    const next = updateFilmNote(current, id, text);
+    setNotes(next);
+    try { window.localStorage.setItem(FILM_NOTES_KEY, JSON.stringify(next)); return true; } catch { return false; }
+  }
   const [progressFilter, setProgressFilter] = useState<WorkshopStatus | "all">("all");
   const [filters, setFilters] = useState(() => ({ ...initialFilters, area: initialArea ?? "all" }));
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -97,6 +107,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const recommendations = useMemo(() => recommendWorkshops(initialArea ? learningRows.filter(row => row.areas.includes(initialArea)) : learningRows, initialArea ? [initialArea] : interests), [learningRows, interests, initialArea]);
   const paths = useMemo(() => buildWorkshopLearningPaths(learningRows), [learningRows]);
   const practiceMap = useMemo(() => buildWorkshopPracticeMap(learningRows), [learningRows]);
+  const studyRows = useMemo(() => rows.map(row => ({ ...row, workshopId: row.workshop.scenarioId })), [rows]);
   const portfolioRows = useMemo(() => rows.map(row => ({ id: row.id, workshopId: row.workshop.scenarioId, title: row.title, year: row.year, questions: row.workshop.questions })), [rows]);
   function toggleInterest(area: WorkshopArea) {
     const next = interests.includes(area) ? interests.filter(value => value !== area) : [...interests, area];
@@ -121,6 +132,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     <p role="status">{statusById.get(selected.id)?.answered ?? 0} / {selected.workshop.questions.length} {pc.answered}</p>
     <progress value={statusById.get(selected.id)?.answered ?? 0} max={selected.workshop.questions.length} aria-label={pc.heading} />
     <p className="film-workshop-notice">{saved.available ? pc.local : pc.unavailable}</p>
+    <FilmNoteEditor key={selected.workshop.scenarioId} id={selected.workshop.scenarioId} notes={notes} language={language} onSave={saveNote} />
     <ScenarioProductionSourceWorkshop key={selected.id} scenarioId={selected.id} language={language}
       savedSelections={validWorkshopAnswers(saved.data[selected.workshop.scenarioId], selected.workshop.questions)}
       onSelectOption={(questionId, optionId) => save(current => recordWorkshopAnswer(current, selected.workshop.scenarioId, selected.workshop.questions, questionId, optionId))} />
@@ -139,6 +151,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
       <p className="film-workshop-notice">{saved.available ? pc.local : pc.unavailable}</p>
     </section>
     <FilmWorkshopPortfolio rows={portfolioRows} progress={saved.data} language={language} onOpen={openWorkshop} onMerge={incoming => save(current => mergeWorkshopPortfolioBackup(current, incoming, portfolioRows).progress)} />
+    <FilmStudyWorkspace rows={studyRows} notes={notes} language={language} onOpen={openWorkshop} />
     <section className="film-workshop-progress film-workshop-learning">
       <h3>{lc.interests}</h3>
       <div className="film-guide-filters" role="group" aria-label={lc.interests}>{WORKSHOP_AREAS.map(area => <button type="button" key={area} aria-pressed={interests.includes(area)} onClick={() => toggleInterest(area)}>{areaLabel(area)}</button>)}</div>
