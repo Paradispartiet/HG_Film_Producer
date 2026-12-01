@@ -445,3 +445,14 @@ Ten first-link films matched to retrieved Norwegian-route provider pages: nine S
 - scenario_pieta_2012 (Kim Ki-duk, 2012; indexed 1.6 years ago; Norwegian subtitles listed): https://www.sfanytime.com/no/movie/pieta
 - scenario_the_million_dollar_hotel_2000 (Wim Wenders, 2000; indexed today; Norwegian subtitles listed): https://www.sfanytime.com/no/movie/the-million-dollar-hotel
 - scenario_night_of_the_living_dead_1968 (George A. Romero, original cast; local listing says 1992, same US catalog ID says 1968; Norway footer; retrieved copy six months old; Norwegian subtitles not listed; transaction not evidenced): https://tv.apple.com/no/movie/night-of-the-living-dead/umc.cmc.5yxg24w94798nq94xsgd2hisv
+
+## Thirtieth batch — 2026-12-01
+
+Six first-link films matched to Norwegian Apple TV indexed catalog pages. These are catalog records, not live offers; no current rent/buy, subtitle, price or affiliate confirmation. Foreign-only and inaccessible results excluded. Recheck of batch 29 retrieved eight of ten direct pages; Alcarras and Dahomey Norwegian direct URLs could not be retrieved on this recheck, although VG TV-guide and PlayPilot respectively list SF Anytime in Norway. Retain as unverified pending direct URL recheck, not verified live offers. New indexed copies range from yesterday to three months old. All 482 previous entries preserved; 488 unique URLs, 336 of 614 audited IDs covered. Structural JSON and exact ID checks passed; no full test suite run.
+
+- scenario_kitchen_stories_2003 (Bent Hamer, 2003, Norwegian audio, copy 3 months old): https://tv.apple.com/no/movie/kitchen-stories/umc.cmc.1k8q6vhj7ok984umq7gbcwjuw
+- scenario_come_and_see_1985 (Elem Klimov, 1985, copy last month; subtitle list not evidenced): https://tv.apple.com/no/movie/ga-og-se/umc.cmc.3eb5vzooka0je73d5ru7e6bbt?l=nb
+- scenario_ringu_1998 (Hideo Nakata, copyright 1998, local release 2001; English subtitles listed, Norwegian not listed; copy last month): https://tv.apple.com/no/movie/ringu/umc.cmc.17ik6igs9j73uzjdjkkgizgv9?l=nb
+- scenario_the_little_sister_2025 (Hafsia Herzi, copyright 2025, local release 2026; Norwegian subtitles listed, copy 2 weeks old): https://tv.apple.com/no/movie/the-little-sister/umc.cmc.6uuycav1djq1gssatag6emnqu
+- scenario_on_the_adamant_2023 (Nicolas Philibert, local release 2024; Norwegian subtitles listed, copy yesterday): https://tv.apple.com/no/movie/on-the-adamant/umc.cmc.4fl330u15tfbrdb9kvxaeqw16
+- scenario_father_mother_sister_brother_2025 (Jim Jarmusch, local release 2026, same US catalog ID lists 2025; Norwegian subtitles listed, copy 2 months old): https://tv.apple.com/no/movie/father-mother-sister-brother/umc.cmc.4gc839mlciax6zjcxzovu1hae?l=nb

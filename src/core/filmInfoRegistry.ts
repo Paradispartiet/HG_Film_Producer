@@ -528,7 +528,13 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_black_coal_thin_ice_2014","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/black-coal-thin-ice","verifiedOn":"2026-12-01","partner":"sf-anytime"},
   {"filmId":"scenario_pieta_2012","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/pieta","verifiedOn":"2026-12-01","partner":"sf-anytime"},
   {"filmId":"scenario_the_million_dollar_hotel_2000","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-million-dollar-hotel","verifiedOn":"2026-12-01","partner":"sf-anytime"},
-  {"filmId":"scenario_night_of_the_living_dead_1968","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/night-of-the-living-dead/umc.cmc.5yxg24w94798nq94xsgd2hisv","verifiedOn":"2026-12-01","partner":"apple"}
+  {"filmId":"scenario_night_of_the_living_dead_1968","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/night-of-the-living-dead/umc.cmc.5yxg24w94798nq94xsgd2hisv","verifiedOn":"2026-12-01","partner":"apple"},
+  {"filmId":"scenario_kitchen_stories_2003","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/kitchen-stories/umc.cmc.1k8q6vhj7ok984umq7gbcwjuw","verifiedOn":"2026-12-01","partner":"apple"},
+  {"filmId":"scenario_come_and_see_1985","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/ga-og-se/umc.cmc.3eb5vzooka0je73d5ru7e6bbt?l=nb","verifiedOn":"2026-12-01","partner":"apple"},
+  {"filmId":"scenario_ringu_1998","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/ringu/umc.cmc.17ik6igs9j73uzjdjkkgizgv9?l=nb","verifiedOn":"2026-12-01","partner":"apple"},
+  {"filmId":"scenario_the_little_sister_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-little-sister/umc.cmc.6uuycav1djq1gssatag6emnqu","verifiedOn":"2026-12-01","partner":"apple"},
+  {"filmId":"scenario_on_the_adamant_2023","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/on-the-adamant/umc.cmc.4fl330u15tfbrdb9kvxaeqw16","verifiedOn":"2026-12-01","partner":"apple"},
+  {"filmId":"scenario_father_mother_sister_brother_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/father-mother-sister-brother/umc.cmc.4gc839mlciax6zjcxzovu1hae?l=nb","verifiedOn":"2026-12-01","partner":"apple"}
 ];
 
 
