@@ -430,3 +430,18 @@ Four first-link films matched to directly retrieved Norwegian-route provider pag
 - scenario_the_assassin_2015 (2015, Hou Hsiao-hsien; Norwegian route and synopsis, Danish UI, historical price indication and Norwegian subtitles; crawl 7 months ago): https://www.sfanytime.com/no/movie/the-assassin
 - scenario_columbus_2017 (2017, John Cho and Haley Lu Richardson; Norwegian page, historical price indication and Norwegian subtitles; crawl 11 months ago): https://www.sfanytime.com/no/movie/columbus
 - scenario_infernal_affairs_2002 (2002, Andy Lau and Tony Leung; Norwegian route and synopsis, Swedish UI, historical price indication and Norwegian subtitles; crawl 5 months ago): https://www.sfanytime.com/no/movie/infernal-affairs
+
+## Twenty-ninth batch — 2026-12-01
+
+Ten first-link films matched to retrieved Norwegian-route provider pages: nine SF Anytime, one Apple TV. All nine SF snapshots show historical price indications and Norwegian subtitles. Copy ages range from today to 1.6 years. Apple catalog page alone does not establish a transaction; Norwegian subtitles not listed. Excluded Birds of Passage (2015 wrong film and unavailable), About Dry Grasses and Winter Sleep (explicitly unavailable), and foreign-only or inaccessible pages. No current rental, purchase, price, subtitle or affiliate confirmation. All 472 previous records preserved; 482 unique URLs, 330 of 614 audited IDs covered. Structural JSON and identity comparison passed; no full tests run.
+
+- scenario_alcarras_2022 (Carla Simon, 2022; indexed 1.1 years ago; Norwegian subtitles listed): https://www.sfanytime.com/no/movie/alcarras
+- scenario_dahomey_2024 (Mati Diop, 2024; indexed 1.1 years ago; Norwegian subtitles listed): https://www.sfanytime.com/no/movie/dahomey
+- scenario_stars_at_noon_2022 (Claire Denis, 2022; indexed today; Norwegian subtitles listed): https://www.sfanytime.com/no/movie/stars-at-noon
+- scenario_there_is_no_evil_2020 (Mohammad Rasoulof, 2020; indexed three weeks ago; Norwegian subtitles listed): https://www.sfanytime.com/no/movie/there-is-no-evil
+- scenario_all_the_beauty_and_the_bloodshed_2022 (Laura Poitras, 2022; indexed six months ago; Swedish UI, Norwegian synopsis and subtitles listed): https://www.sfanytime.com/no/movie/all-the-beauty-and-the-bloodshed
+- scenario_bad_luck_banging_or_loony_porn_2021 (Radu Jude, 2021; indexed 1.1 years ago; Norwegian subtitles listed): https://www.sfanytime.com/no/movie/bad-luck-banging-or-loony-porn
+- scenario_black_coal_thin_ice_2014 (Diao Yinan, 2014; indexed three months ago; Norwegian subtitles listed; audio metadata says English, not independently checked): https://www.sfanytime.com/no/movie/black-coal-thin-ice
+- scenario_pieta_2012 (Kim Ki-duk, 2012; indexed 1.6 years ago; Norwegian subtitles listed): https://www.sfanytime.com/no/movie/pieta
+- scenario_the_million_dollar_hotel_2000 (Wim Wenders, 2000; indexed today; Norwegian subtitles listed): https://www.sfanytime.com/no/movie/the-million-dollar-hotel
+- scenario_night_of_the_living_dead_1968 (George A. Romero, original cast; local listing says 1992, same US catalog ID says 1968; Norway footer; retrieved copy six months old; Norwegian subtitles not listed; transaction not evidenced): https://tv.apple.com/no/movie/night-of-the-living-dead/umc.cmc.5yxg24w94798nq94xsgd2hisv
