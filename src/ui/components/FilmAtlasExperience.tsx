@@ -191,7 +191,7 @@ function FilmAtlas({
         <button className={activeTab === "timeline" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("timeline")} type="button">{copy.tabs.timeline}</button>
       </nav>
       {activeTab === "workshops" ? (
-        <FilmWorkshopCatalogue scenarios={scenarios} language={language} onOpenFilm={onSelectFilm} />
+        <FilmWorkshopCatalogue scenarios={scenarios} language={language} onOpenFilm={onSelectFilm} enableNotebook />
       ) : activeTab === "guide" ? (
         <FilmInfoCatalogue scenarios={scenarios} language={language} onOpen={onOpenCandidate} />
       ) : activeTab === "timeline" ? (

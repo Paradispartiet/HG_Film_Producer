@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import type { SourceBackedCaseWorkshop } from "../data/scenarioProductionSourceWorkshops";
-import { compareFilmCrafts, searchStudyFilms, MAX_FILM_NOTE_LENGTH, type FilmNotes } from "../../core/filmWorkshopStudy";
+import { compareFilmCrafts, searchStudyFilms, type FilmNotes } from "../../core/filmWorkshopStudy";
 
 const copy = {
   nb: { notebook:"Min filmnotatbok", note:"Mine filmnotater", hint:"Hva la du merke til? Hvilke grep vil du prøve i egen film?", save:"Lagre notat", clear:"Slett notat", unsaved:"Ulagrede endringer", saved:"Lagret på denne enheten", failed:"Kunne ikke lagre permanent. Notatet beholdes i denne økten.", local:"Private, lokale notater. De er ikke med i sikkerhetskopien av verkstedsvar og synkroniseres ikke.", empty:"Ingen filmnotater ennå.", open:"Åpne verksted", compare:"Sammenlign filmer", intro:"Se kildebaserte produksjonsgrep side om side. Manglende dekning betyr ikke at filmen mangler dette fagområdet.", first:"Film A", second:"Film B", search:"Søk etter film, år eller regissør", pick:"Velg film", shared:"Felles fagområde", different:"Ulik dekning", missing:"Ingen oppgave om dette fagområdet i verkstedet.", sources:"Kilder", sourceNote:"Verkstedforklaringer under redaksjonell gjennomgang.", camera:"Foto", editing:"Klipping", sound:"Lyd", animation:"Animasjon", research:"Research og produksjon", export:"Eksporter notater (tekst)", downloadError:"Kunne ikke eksportere notatene." },
@@ -12,20 +12,6 @@ const copy = {
 
 type StudyFilm = { readonly id:string; readonly workshopId:string; readonly title:string; readonly year:number; readonly directors:readonly string[]; readonly workshop:SourceBackedCaseWorkshop };
 
-export function FilmNoteEditor({id,notes,language,onSave}:{readonly id:string;readonly notes:FilmNotes;readonly language:FilmWorkLanguage;readonly onSave:(id:string,text:string)=>boolean}) {
-  const ui=copy[language];
-  const original=notes[id]??"";
-  const [draft,setDraft]=useState(original);
-  const [status,setStatus]=useState<"saved"|"failed"|null>(null);
-  function save(text:string) { setStatus(onSave(id,text)?"saved":"failed"); setDraft(text); }
-  return <section className="film-workshop-progress film-study-note">
-    <h3>{ui.note}</h3><p>{ui.local}</p>
-    <label>{ui.hint}<textarea rows={5} maxLength={MAX_FILM_NOTE_LENGTH} value={draft} onChange={e=>{setDraft(e.target.value);setStatus(null);}} /></label>
-    <small>{draft.length}/{MAX_FILM_NOTE_LENGTH} {draft!==original?ui.unsaved:""}</small>
-    <div className="film-guide-filters"><button type="button" disabled={draft===original} onClick={()=>save(draft.trim()?draft:"")}>{ui.save}</button><button type="button" disabled={!draft&&!original} onClick={()=>save("")}>{ui.clear}</button></div>
-    {status&&<p role="status">{ui[status]}</p>}
-  </section>;
-}
 
 function FilmPicker({rows,id,onSelect,label,language,excluded}:{readonly rows:readonly StudyFilm[];readonly id:string;readonly onSelect:(id:string)=>void;readonly label:string;readonly language:FilmWorkLanguage;readonly excluded:string}) {
   const ui=copy[language];
@@ -36,7 +22,7 @@ function FilmPicker({rows,id,onSelect,label,language,excluded}:{readonly rows:re
   return <div className="film-study-picker"><strong>{label}</strong><label>{ui.search}<input type="search" value={query} onChange={e=>setQuery(e.target.value)}/></label><label>{ui.pick}<select value={id} onChange={e=>onSelect(e.target.value)}><option value="">{ui.pick}</option>{visible.map(row=><option key={row.id} value={row.id}>{row.title} ({row.year})</option>)}</select></label></div>;
 }
 
-export function FilmStudyWorkspace({rows,notes,language,onOpen}:{readonly rows:readonly StudyFilm[];readonly notes:FilmNotes;readonly language:FilmWorkLanguage;readonly onOpen:(id:string)=>void}) {
+export function FilmStudyWorkspace({rows,notes,language,onOpen,enableNotebook=false}:{readonly rows:readonly StudyFilm[];readonly notes:FilmNotes;readonly language:FilmWorkLanguage;readonly onOpen:(id:string)=>void;readonly enableNotebook?:boolean}) {
   const ui=copy[language];
   const [left,setLeft]=useState("");
   const [right,setRight]=useState("");
@@ -57,11 +43,11 @@ export function FilmStudyWorkspace({rows,notes,language,onOpen}:{readonly rows:r
     return <div className="film-study-evidence"><strong>{row.title} ({row.year})</strong>{questions.length?questions.map(q=><article key={q.id}><h4>{q.prompt[language]}</h4><p>{q.explanation[language]}</p><details><summary>{ui.sources}</summary><ul>{row.workshop.sources.filter(s=>q.sourceIds.includes(s.id)).map(s=><li key={s.id}><a href={s.url} target="_blank" rel="noreferrer">{s.title}</a><small>{s.publisher}</small></li>)}</ul></details></article>):<p>{ui.missing}</p>}<button type="button" className="filmverket-secondary-action" onClick={()=>onOpen(row.id)}>{ui.open}</button></div>;
   }
   return <>
-    <section className="film-workshop-progress"><h3>{ui.notebook}</h3><p>{ui.local}</p>
+    {enableNotebook && <section className="film-workshop-progress"><h3>{ui.notebook}</h3><p>{ui.local}</p>
       {noted.length?<div className="film-workshop-portfolio-list">{noted.slice(0,limit).map(row=><button className="film-guide-card" type="button" key={row.id} onClick={()=>onOpen(row.id)}><strong>{row.title} ({row.year})</strong><span className="film-study-note-preview">{notes[row.workshopId]}</span></button>)}</div>:<p>{ui.empty}</p>}
       {noted.length>limit&&<button type="button" className="filmverket-secondary-action" onClick={()=>setLimit(n=>n+24)}>{ui.open} +24</button>}
       <button type="button" className="filmverket-secondary-action" disabled={!noted.length} onClick={exportNotes}>{ui.export}</button>{exportFailed&&<p role="alert">{ui.downloadError}</p>}
-    </section>
+    </section>}
     <section className="film-workshop-progress"><h3>{ui.compare}</h3><p>{ui.intro}</p>
       <div className="film-study-columns"><FilmPicker rows={rows} id={left} onSelect={setLeft} excluded={right} label={ui.first} language={language}/><FilmPicker rows={rows} id={right} onSelect={setRight} excluded={left} label={ui.second} language={language}/></div>
       {a&&b&&comparison.map(item=><section key={item.area} className="film-study-comparison"><h4>{ui[item.area]} · {item.shared?ui.shared:ui.different}</h4><div className="film-study-columns">{evidence(a,item.left)}{evidence(b,item.right)}</div></section>)}
