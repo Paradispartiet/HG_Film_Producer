@@ -120,7 +120,12 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_seven_samurai_1954","title":"Seven Samurai","year":1954,"provider":"Plex","url":"https://watch.plex.tv/no/movie/seven-samurai","edition":"207 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
   {"id":"scenario_paris_texas_1984","title":"Paris, Texas","year":1984,"provider":"Plex","url":"https://watch.plex.tv/no/movie/paris-texas-1984","edition":"146 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
   {"id":"scenario_8_1_2_1963","title":"8½","year":1963,"provider":"Plex","url":"https://watch.plex.tv/no/movie/81-2","edition":"139 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
-  {"id":"scenario_down_by_law_1986","title":"Down by Law","year":1986,"provider":"Plex","url":"https://watch.plex.tv/no/movie/down-by-law","edition":"107 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"}
+  {"id":"scenario_down_by_law_1986","title":"Down by Law","year":1986,"provider":"Plex","url":"https://watch.plex.tv/no/movie/down-by-law","edition":"107 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_leaving_las_vegas_1995","title":"Leaving Las Vegas","year":1995,"provider":"Plex","url":"https://watch.plex.tv/no/movie/leaving-las-vegas-1995?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1","edition":"111 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_ex_machina_2014","title":"Ex Machina","year":2014,"provider":"Plex","url":"https://watch.plex.tv/no/movie/ex-machina?context.groupID=moreFromCredits&context.groupIndex=0&context.itemIndex=19&context.page=activityDetail&detailsSource=discover","edition":"108 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_another_round_2020","title":"Another Round","year":2020,"provider":"Plex","url":"https://watch.plex.tv/no/movie/another-round","edition":"116 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_requiem_for_a_dream_2000","title":"Requiem for a Dream","year":2000,"provider":"Plex","url":"https://watch.plex.tv/no/movie/requiem-for-a-dream","edition":"101 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_inland_empire_2006","title":"Inland Empire","year":2006,"provider":"Plex","url":"https://watch.plex.tv/no/movie/inland-empire-2006","edition":"180 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"}
 ];
 const copy = {
   "nb": {
