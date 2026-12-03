@@ -549,7 +549,9 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_in_the_name_of_the_father_1993","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/in-the-name-of-the-father","verifiedOn":"2026-12-01","partner":"sf-anytime"},
   {"filmId":"scenario_collective_2020","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/collective/umc.cmc.iwnl7n111ztb91m0flp0ocd8","verifiedOn":"2026-12-01","partner":"apple"},
   {"filmId":"scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/a-pigeon-sat-on-a-branch-reflecting-on-existence/umc.cmc.1uc6ux3mln3k2mfr4qbylh1q7","verifiedOn":"2026-12-01","partner":"apple"},
-  {"filmId":"scenario_wheel_of_fortune_and_fantasy_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/wheel-of-fortune-and-fantasy","verifiedOn":"2026-12-01","partner":"sf-anytime"}
+  {"filmId":"scenario_wheel_of_fortune_and_fantasy_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/wheel-of-fortune-and-fantasy","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_pariah_2011","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/pariah/umc.cmc.3gmlq2jx3dt54u489piehcz2y","verifiedOn":"2026-12-01","partner":"apple"},
+  {"filmId":"scenario_filmworker_2017","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/filmworker/umc.cmc.2ezc7es8zc20a2duxyqacu07n?l=nb","verifiedOn":"2026-12-01","partner":"apple"}
 ];
 
 

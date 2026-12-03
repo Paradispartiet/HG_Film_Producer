@@ -481,3 +481,10 @@ Three first-link films matched to directly retrieved Norwegian-route catalog cop
 - scenario_collective_2020 (Alexander Nanau; Norway footer; 2019 premiere versus 2020 US release; 4-month-old copy, Norwegian subtitles not shown in Norwegian copy): https://tv.apple.com/no/movie/collective/umc.cmc.iwnl7n111ztb91m0flp0ocd8
 - scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014 (Roy Andersson, 2014; Norway footer, Norwegian subtitles listed; copy 4 months old): https://tv.apple.com/no/movie/a-pigeon-sat-on-a-branch-reflecting-on-existence/umc.cmc.1uc6ux3mln3k2mfr4qbylh1q7
 - scenario_wheel_of_fortune_and_fantasy_2021 (Ryusuke Hamaguchi, 2021; title order varies on provider page; Norwegian synopsis and subtitles, Swedish UI; copy 5 months old, historical price indication): https://www.sfanytime.com/no/movie/wheel-of-fortune-and-fantasy
+
+## Thirty-third batch — 2026-12-01
+
+Two first-link films matched to indexed Norwegian Apple TV catalog pages. No current transaction, subtitle, price or affiliate verification. Down by Law Norwegian Apple page explicitly indicated MUBI subscription in a 1.3-year-old copy; excluded from transactional registry. Underground SF Anytime explicitly unavailable; foreign or inaccessible Norwegian pages for Buffalo 66, Eve's Bayou, My Beautiful Laundrette, The Phantom Carriage and others excluded. On Body and Soul has third-party Norwegian provider listings, but direct SF route inaccessible; not registered. Leaving Neverland is listed as a series, not a movie purchase; excluded. All 503 earlier entries preserved; 505 unique URLs, 341 of 614 audited IDs covered. JSON, exact-ID and duplicate checks passed.
+
+- scenario_pariah_2011 (Dee Rees, 2011; indexed 4 months ago; English and Thai subtitles only listed): https://tv.apple.com/no/movie/pariah/umc.cmc.3gmlq2jx3dt54u489piehcz2y
+- scenario_filmworker_2017 (Tony Zierra, Leon Vitali; local release 2018, original film 2017; indexed 5 months ago; Norwegian subtitles listed): https://tv.apple.com/no/movie/filmworker/umc.cmc.2ezc7es8zc20a2duxyqacu07n?l=nb
