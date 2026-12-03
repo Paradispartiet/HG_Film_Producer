@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { WORKSHOP_PROGRESS_KEY, parseWorkshopProgress, getWorkshopProgress, validWorkshopAnswers, recordWorkshopAnswer, resetWorkshopAnswers, type WorkshopProgress, type WorkshopStatus } from "../../core/filmWorkshopProgress";
 import { WORKSHOP_INTEREST_KEY, WORKSHOP_AREAS, parseWorkshopInterests, buildWorkshopLearningPaths, recommendWorkshops, type WorkshopArea } from "../../core/filmWorkshopLearning";
+import { FilmAcademySpecialization } from "./FilmAcademySpecialization";
+import { buildSpecializations,parseSpecialization,SPECIALIZATION_KEY } from "../../core/filmAcademySpecialization";
 import { FilmAcademyJourney } from "./FilmAcademyJourney";
 import { buildAcademyJourney, parseJourneyCheckins, JOURNEY_KEY, type JourneyCheckin, type JourneyStepId } from "../../core/filmAcademyJourney";
 import { PROJECTS_KEY, parseFilmProjects, type FilmProject } from "../../core/filmPersonalProjects";
@@ -89,6 +91,9 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [academyView, setAcademyView] = useState<AcademyView>("overview");
+  const [specialization,setSpecialization] = useState<WorkshopArea>(()=>{try{return enableNotebook?parseSpecialization(window.localStorage.getItem(SPECIALIZATION_KEY)):"camera";}catch{return "camera";}});
+  const [specializationFailed,setSpecializationFailed] = useState(false);
+  function chooseSpecialization(area:WorkshopArea){setSpecialization(area);try{window.localStorage.setItem(SPECIALIZATION_KEY,area);setSpecializationFailed(false);}catch{setSpecializationFailed(true);}}
   const [checkins,setCheckins] = useState<JourneyCheckin[]>(()=>{try{return enableNotebook?parseJourneyCheckins(window.localStorage.getItem(JOURNEY_KEY)):[];}catch{return [];}});
   const [journeyFailed,setJourneyFailed] = useState(false);
   const [projects,setProjects] = useState<readonly FilmProject[]>(()=>{try{return enableNotebook?parseFilmProjects(window.localStorage.getItem(PROJECTS_KEY)):[];}catch{return [];}});
@@ -126,6 +131,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const learningRows = useMemo(() => rows.map(row => ({ ...row, questions: row.workshop.questions, answers: saved.data[row.workshop.scenarioId] })), [rows, saved.data]);
   const recommendations = useMemo(() => recommendWorkshops(initialArea ? learningRows.filter(row => row.areas.includes(initialArea)) : learningRows, initialArea ? [initialArea] : interests), [learningRows, interests, initialArea]);
   const paths = useMemo(() => buildWorkshopLearningPaths(learningRows), [learningRows]);
+  const specializations = useMemo(()=>enableNotebook?buildSpecializations(learningRows):[],[learningRows,enableNotebook]);
   const practiceMap = useMemo(() => buildWorkshopPracticeMap(learningRows), [learningRows]);
   const studyRows = useMemo(() => rows.map(row => ({ ...row, workshopId: row.workshop.scenarioId })), [rows]);
   const portfolioRows = useMemo(() => rows.map(row => ({ id: row.id, workshopId: row.workshop.scenarioId, title: row.title, year: row.year, questions: row.workshop.questions })), [rows]);
@@ -193,6 +199,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     <FilmStudyWorkspace rows={studyRows} notes={notes} language={language} onOpen={openWorkshop} enableNotebook={enableNotebook} />
     </div>
     <div className="film-academy-module" hidden={!show("learning")}>
+    {enableNotebook && <FilmAcademySpecialization language={language} tracks={specializations} area={specialization} onArea={chooseSpecialization} onOpen={openWorkshop} onBrowse={area=>{setFilters({...initialFilters,area});setProgressFilter("all");setLimit(PAGE_SIZE);revealCatalogue();}} areaLabel={areaLabel} failed={specializationFailed}/>}
     <section className="film-workshop-progress film-workshop-learning">
       <h3>{lc.interests}</h3>
       <div className="film-guide-filters" role="group" aria-label={lc.interests}>{WORKSHOP_AREAS.map(area => <button type="button" key={area} aria-pressed={interests.includes(area)} onClick={() => toggleInterest(area)}>{areaLabel(area)}</button>)}</div>
