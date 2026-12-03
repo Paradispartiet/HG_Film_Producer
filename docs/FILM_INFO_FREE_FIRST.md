@@ -64,3 +64,18 @@ Pilot: 11 Filmoteket pages, one full archive page and one archive excerpt. Sourc
 - scenario_a_hero_2021 — https://filmoteket.no/film/195113
 - scenario_quo_vadis_aida_2020 — https://filmoteket.no/film/195021
 - scenario_shoplifters_2018 — https://filmoteket.no/film/194517
+
+## Batch 4 — 2026-12-03
+
+Ten individual Filmoteket catalog pages matched to existing registered film IDs; all previous archive and commercial entries preserved. Indexed pages and retrieved copies (one to ten months old), not tested loans or playback. Norwegian access and participating library requirements apply. 58 library records plus three previously counted non-excerpt archive routes. Source collection: https://filmoteket.no/Films/FilmList/42 and individual catalog pages below. Candidates lacking an exact ID match or individually retrieved page were deferred.
+
+- scenario_the_zone_of_interest_2023 — https://filmoteket.no/film/195632
+- scenario_fallen_leaves_2023 — https://filmoteket.no/film/195671
+- scenario_happy_as_lazzaro_2018 — https://filmoteket.no/film/190523
+- scenario_son_of_saul_2015 — https://filmoteket.no/film/194347
+- scenario_rams_2015 — https://filmoteket.no/film/180717
+- scenario_spirited_away_2001 — https://filmoteket.no/film/195237
+- scenario_triangle_of_sadness_2022 — https://filmoteket.no/film/195444
+- scenario_cinema_paradiso_1988 — https://filmoteket.no/film/187526
+- scenario_secrets_and_lies_1996 — https://filmoteket.no/film/184451/
+- scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014 — https://filmoteket.no/film/177544
