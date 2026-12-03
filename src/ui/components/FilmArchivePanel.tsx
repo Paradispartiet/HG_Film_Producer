@@ -125,7 +125,10 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_ex_machina_2014","title":"Ex Machina","year":2014,"provider":"Plex","url":"https://watch.plex.tv/no/movie/ex-machina?context.groupID=moreFromCredits&context.groupIndex=0&context.itemIndex=19&context.page=activityDetail&detailsSource=discover","edition":"108 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
   {"id":"scenario_another_round_2020","title":"Another Round","year":2020,"provider":"Plex","url":"https://watch.plex.tv/no/movie/another-round","edition":"116 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
   {"id":"scenario_requiem_for_a_dream_2000","title":"Requiem for a Dream","year":2000,"provider":"Plex","url":"https://watch.plex.tv/no/movie/requiem-for-a-dream","edition":"101 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
-  {"id":"scenario_inland_empire_2006","title":"Inland Empire","year":2006,"provider":"Plex","url":"https://watch.plex.tv/no/movie/inland-empire-2006","edition":"180 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"}
+  {"id":"scenario_inland_empire_2006","title":"Inland Empire","year":2006,"provider":"Plex","url":"https://watch.plex.tv/no/movie/inland-empire-2006","edition":"180 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_broken_circle_breakdown_2012","title":"The Broken Circle Breakdown","year":2012,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-broken-circle-breakdown","edition":"111 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_buffalo_66_1998","title":"Buffalo '66","year":1998,"provider":"Plex","url":"https://watch.plex.tv/no/movie/buffalo-66","edition":"109 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_tangerines_2013","title":"Tangerines","year":2013,"provider":"Plex","url":"https://watch.plex.tv/no/movie/tangerines","edition":"86 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"}
 ];
 const copy = {
   "nb": {
