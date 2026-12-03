@@ -44,3 +44,23 @@ Pilot: 11 Filmoteket pages, one full archive page and one archive excerpt. Sourc
 - scenario_days_of_being_wild_1990 — https://filmoteket.no/film/195370
 - scenario_the_umbrellas_of_cherbourg_1964 — https://filmoteket.no/film/186953
 - scenario_oslo_august_31st_2011 — https://filmoteket.no/film/195893
+
+## Batch 3 — 2026-12-03
+
+15 additional individual Filmoteket pages retrieved and matched to audited IDs; source collections https://filmoteket.no/Films/FilmList/43 and https://filmoteket.no/Films/FilmList/14 plus individual catalog searches. Pot-au-feu is listed with a 2024 local release, matched to 2023 film by director and cast. Cached pages range from 1 to 10 months old; no live borrowing or playback verified. The Quiet Girl and Past Lives do not have exact IDs in the audited inventory and are not counted. Three inaccessible individual routes omitted. The Great Train Robbery's exact digital edition could not be rechecked, so its existing link is preserved but classified as completeness unconfirmed and excluded from free full-film filter and counts. 48 Filmoteket records plus 3 other audited non-excerpt archive routes (51 total, not verified playback). All previous URLs preserved; no commercial registry changes.
+
+- scenario_ida_2013 — https://filmoteket.no/film/175105
+- scenario_aftersun_2022 — https://filmoteket.no/film/195524
+- scenario_cache_2005 — https://filmoteket.no/film/195181
+- scenario_everything_everywhere_all_at_once_2022 — https://filmoteket.no/film/195221
+- scenario_sirat_2025 — https://filmoteket.no/film/196365
+- scenario_the_pot_au_feu_2023 — https://filmoteket.no/film/195670
+- scenario_amelie_2001 — https://filmoteket.no/film/10008
+- scenario_blue_is_the_warmest_colour_2013 — https://filmoteket.no/film/173129
+- scenario_titane_2021 — https://filmoteket.no/film/194803
+- scenario_three_colours_red_1994 — https://filmoteket.no/film/183180
+- scenario_amour_2012 — https://filmoteket.no/film/169644
+- scenario_the_double_life_of_veronique_1991 — https://filmoteket.no/film/181508
+- scenario_a_hero_2021 — https://filmoteket.no/film/195113
+- scenario_quo_vadis_aida_2020 — https://filmoteket.no/film/195021
+- scenario_shoplifters_2018 — https://filmoteket.no/film/194517

@@ -1,12 +1,12 @@
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 
-type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt"; readonly reviewedOn?: string };
+type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed"; readonly reviewedOn?: string };
 const films: readonly ArchiveFilm[] = [
   { id: "scenario_blacksmith_scene_1893", title: "Blacksmith Scene", year: 1893, provider: "National Film Preservation Foundation", url: "https://www.m.filmpreservation.org/dvds-and-books/clips/blacksmithing-scene-1893", edition: "MoMA print · music by Martin Marks" },
   { id: "scenario_workers_leaving_lumiere_factory_1895", title: "Workers Leaving the Lumière Factory", year: 1895, provider: "Yanco / Film Fest Gent", url: "https://yanco.be/en/index/workers-leaving-lumiere-factory" },
   { title: "The Kiss", year: 1896, provider: "Library of Congress", url: "https://www.loc.gov/item/00694131/", edition: "May Irwin kiss" },
-  { id: "scenario_the_great_train_robbery_1903", title: "The Great Train Robbery", year: 1903, provider: "Library of Congress", url: "https://www.loc.gov/item/00694220" },
+  { id: "scenario_the_great_train_robbery_1903", title: "The Great Train Robbery", year: 1903, provider: "Library of Congress", url: "https://www.loc.gov/item/00694220", kind: "unconfirmed", reviewedOn: "2026-12-03" },
   { title: "A Corner in Wheat", year: 1909, provider: "Library of Congress", url: "https://www.loc.gov/item/2012600307/" },
   {"id":"scenario_the_lonely_villa_1909","title":"The Lonely Villa","year":1909,"provider":"Library of Congress","url":"https://www.loc.gov/item/2015600152/","kind":"archive","reviewedOn":"2026-12-01"},
   {"id":"scenario_the_corbett_fitzsimmons_fight_1897","title":"The Corbett-Fitzsimmons Fight","year":1897,"provider":"Library of Congress","url":"https://www.loc.gov/item/2023602024/","kind":"excerpt","reviewedOn":"2026-12-01"},
@@ -42,7 +42,22 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_still_life_2006","title":"Still Life","year":2006,"provider":"Filmoteket","url":"https://filmoteket.no/film/122219","market":"no","kind":"library","reviewedOn":"2026-12-01"},
   {"id":"scenario_days_of_being_wild_1990","title":"Days of Being Wild","year":1990,"provider":"Filmoteket","url":"https://filmoteket.no/film/195370","market":"no","kind":"library","reviewedOn":"2026-12-01"},
   {"id":"scenario_the_umbrellas_of_cherbourg_1964","title":"The Umbrellas of Cherbourg","year":1964,"provider":"Filmoteket","url":"https://filmoteket.no/film/186953","market":"no","kind":"library","reviewedOn":"2026-12-01"},
-  {"id":"scenario_oslo_august_31st_2011","title":"Oslo, August 31st","year":2011,"provider":"Filmoteket","url":"https://filmoteket.no/film/195893","market":"no","kind":"library","reviewedOn":"2026-12-01"}
+  {"id":"scenario_oslo_august_31st_2011","title":"Oslo, August 31st","year":2011,"provider":"Filmoteket","url":"https://filmoteket.no/film/195893","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_ida_2013","title":"Ida","year":2013,"provider":"Filmoteket","url":"https://filmoteket.no/film/175105","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_aftersun_2022","title":"Aftersun","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/195524","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_cache_2005","title":"Caché","year":2005,"provider":"Filmoteket","url":"https://filmoteket.no/film/195181","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_everything_everywhere_all_at_once_2022","title":"Everything Everywhere All at Once","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/195221","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_sirat_2025","title":"Sirat","year":2025,"provider":"Filmoteket","url":"https://filmoteket.no/film/196365","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_pot_au_feu_2023","title":"The Taste of Things","year":2023,"provider":"Filmoteket","url":"https://filmoteket.no/film/195670","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_amelie_2001","title":"Amélie","year":2001,"provider":"Filmoteket","url":"https://filmoteket.no/film/10008","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_blue_is_the_warmest_colour_2013","title":"Blue Is the Warmest Colour","year":2013,"provider":"Filmoteket","url":"https://filmoteket.no/film/173129","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_titane_2021","title":"Titane","year":2021,"provider":"Filmoteket","url":"https://filmoteket.no/film/194803","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_three_colours_red_1994","title":"Three Colours: Red","year":1994,"provider":"Filmoteket","url":"https://filmoteket.no/film/183180","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_amour_2012","title":"Amour","year":2012,"provider":"Filmoteket","url":"https://filmoteket.no/film/169644","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_double_life_of_veronique_1991","title":"The Double Life of Véronique","year":1991,"provider":"Filmoteket","url":"https://filmoteket.no/film/181508","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_a_hero_2021","title":"A Hero","year":2021,"provider":"Filmoteket","url":"https://filmoteket.no/film/195113","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_quo_vadis_aida_2020","title":"Quo Vadis, Aida?","year":2020,"provider":"Filmoteket","url":"https://filmoteket.no/film/195021","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_shoplifters_2018","title":"Shoplifters","year":2018,"provider":"Filmoteket","url":"https://filmoteket.no/film/194517","market":"no","kind":"library","reviewedOn":"2026-12-03"}
 ];
 const copy = {
   "nb": {
@@ -50,28 +65,32 @@ const copy = {
     "note": "Registrerte visningssider, ikke bekreftet avspilling. Biblioteklån krever lånekort hos et deltakende bibliotek og ledig lånekvote. Arkivets vilkår og geografiske begrensninger gjelder.",
     "library": "Gratis med lånekort",
     "archive": "Gratis arkivvisning",
-    "excerpt": "Arkivutdrag (ikke hele filmen)"
+    "excerpt": "Arkivutdrag (ikke hele filmen)",
+    "unconfirmed": "Arkivkopi (fullstendighet ikke bekreftet)"
   },
   "en": {
     "heading": "Watch free or borrow the film",
     "note": "Registered viewing pages, not confirmed playback. Library loans require a participating library card and remaining loan allowance. Archive terms and regional restrictions apply.",
     "library": "Free with library card",
     "archive": "Free archive viewing",
-    "excerpt": "Archive excerpt (not the full film)"
+    "excerpt": "Archive excerpt (not the full film)",
+    "unconfirmed": "Archive copy (completeness unconfirmed)"
   },
   "fr": {
     "heading": "Voir gratuitement ou emprunter le film",
     "note": "Pages de visionnage recensées, lecture non confirmée. Le prêt nécessite une carte de bibliothèque participante et un quota disponible. Conditions et restrictions géographiques des archives applicables.",
     "library": "Gratuit avec carte de bibliothèque",
     "archive": "Visionnage gratuit aux archives",
-    "excerpt": "Extrait d’archive (pas le film entier)"
+    "excerpt": "Extrait d’archive (pas le film entier)",
+    "unconfirmed": "Copie d’archive (intégralité non confirmée)"
   },
   "pt": {
     "heading": "Ver gratuitamente ou requisitar o filme",
     "note": "Páginas de visualização registadas, reprodução não confirmada. O empréstimo exige um cartão de biblioteca participante e quota disponível. Aplicam-se as condições e restrições geográficas do arquivo.",
     "library": "Grátis com cartão de biblioteca",
     "archive": "Visualização gratuita no arquivo",
-    "excerpt": "Excerto de arquivo (não é o filme completo)"
+    "excerpt": "Excerto de arquivo (não é o filme completo)",
+    "unconfirmed": "Cópia de arquivo (integralidade não confirmada)"
   }
 } satisfies Record<FilmWorkLanguage, Record<string, string>>;
 
@@ -87,18 +106,22 @@ export function getFilmArchiveEntries(filmId: string, title: string, year: numbe
   return getViewingEntries(filmId, title, year, market).filter(film => film.kind !== "library");
 }
 
+function isFullFilm(film: ArchiveFilm) {
+  return film.kind !== "excerpt" && film.kind !== "unconfirmed";
+}
+
 export function getFreeFilmEntries(filmId: string, title: string, year: number, market: FilmAffiliateMarket) {
-  return getViewingEntries(filmId, title, year, market).filter(film => film.kind !== "excerpt");
+  return getViewingEntries(filmId, title, year, market).filter(isFullFilm);
 }
 
 export function FilmArchivePanel({ filmId, title, year, language, market }: {
   readonly filmId: string; readonly title: string; readonly year: number; readonly language: FilmWorkLanguage; readonly market: FilmAffiliateMarket;
 }) {
-  const entries = getViewingEntries(filmId, title, year, market).sort((a, b) => Number(a.kind === "excerpt") - Number(b.kind === "excerpt"));
+  const entries = getViewingEntries(filmId, title, year, market).sort((a, b) => Number(!isFullFilm(a)) - Number(!isFullFilm(b)) || Number(a.kind === "library") - Number(b.kind === "library"));
   if (!entries.length) return null;
   const ui = copy[language];
   return <div className="film-info-archive">
-    <h4>{entries.some(film => film.kind !== "excerpt") ? ui.heading : ui.excerpt}</h4>
+    <h4>{entries.some(isFullFilm) ? ui.heading : entries.some(film => film.kind === "unconfirmed") ? ui.unconfirmed : ui.excerpt}</h4>
     <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""} ↗</a>)}</div>
     <p className="film-info-note">{ui.note}</p>
   </div>;
