@@ -152,3 +152,11 @@ Retried the three deferred individual pages from the provider's collection https
 ## Official full-film pilot — 2026-12-03
 
 Add a separately localized official full-film access type, included in the free filter but not the archive-only filter. Come and See (1985), exact existing ID scenario_come_and_see_1985, is explicitly marked a full movie on Mosfilm's official YouTube channel: https://www.youtube.com/watch?v=zjIiApN6cfg (published 2022-05-06; indexed last month). Studio identity and film metadata cross-checked against https://www.mosfilm.ru/cinema/films/idi-i-smotri/ and official channel https://www.youtube.com/@Mosfilm_eng. No Norway-specific playback or subtitle validation; region and age restrictions may apply. Link out only. NRK program pages were blocked by robots.txt during this review, so no NRK availability claim. Previously deferred Filmoteket URLs 196158, 195913 and 193035 still could not be individually retrieved. All existing records preserved. 90 library records plus one new official full-film link and three previously counted non-excerpt archive routes (94 registered no-cost routes under the existing audited count).
+
+## Batch 12 — 2026-12-03
+
+Three individually retrieved Filmoteket pages matched by title, year and director: Mati Diop (Dahomey), Ildikó Enyedi (On Body and Soul), Kogonada (Columbus). Discovered via https://filmoteket.no/news/444 and the related films on https://filmoteket.no/film/184748. Retrieved copies four to six months old, all explicitly restricted to Norway. Exact existing IDs checked against paid registry or scenario seed. No live loan or playback test. Three previously deferred direct pages still inaccessible. Saint Omer and Happening have third-party VG TV-guide leads but direct provider pages not established in this review. All previous rows retained. 93 Filmoteket records, one official full-film link and three previously counted audited archive routes: 97 registered no-cost alternatives.
+
+- scenario_dahomey_2024 — https://filmoteket.no/film/195802
+- scenario_on_body_and_soul_2017 — https://filmoteket.no/film/184748
+- scenario_columbus_2017 — https://filmoteket.no/film/195778
