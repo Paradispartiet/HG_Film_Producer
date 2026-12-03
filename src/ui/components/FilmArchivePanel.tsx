@@ -79,7 +79,11 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_capernaum_2018","title":"Capernaum","year":2018,"provider":"Filmoteket","url":"https://filmoteket.no/film/187881","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_amy_2015","title":"Amy","year":2015,"provider":"Filmoteket","url":"https://filmoteket.no/film/179603","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_city_of_god_2002","title":"City of God","year":2002,"provider":"Filmoteket","url":"https://filmoteket.no/film/195155","market":"no","kind":"library","reviewedOn":"2026-12-03"},
-  {"id":"scenario_the_million_dollar_hotel_2000","title":"The Million Dollar Hotel","year":2000,"provider":"Filmoteket","url":"https://filmoteket.no/film/195084","market":"no","kind":"library","reviewedOn":"2026-12-03"}
+  {"id":"scenario_the_million_dollar_hotel_2000","title":"The Million Dollar Hotel","year":2000,"provider":"Filmoteket","url":"https://filmoteket.no/film/195084","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_white_ribbon_2009","title":"The White Ribbon","year":2009,"provider":"Filmoteket","url":"https://filmoteket.no/film/195182","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_fjols_til_fjells_1957","title":"Fjols til fjells","year":1957,"provider":"Filmoteket","url":"https://filmoteket.no/film/195887","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_de_dodes_tjern_1958","title":"De dødes tjern","year":1958,"provider":"Filmoteket","url":"https://filmoteket.no/film/195006","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_gategutter_1949","title":"Gategutter","year":1949,"provider":"Filmoteket","url":"https://filmoteket.no/film/166838","market":"no","kind":"library","reviewedOn":"2026-12-03"}
 ];
 const copy = {
   "nb": {
