@@ -130,7 +130,9 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_buffalo_66_1998","title":"Buffalo '66","year":1998,"provider":"Plex","url":"https://watch.plex.tv/no/movie/buffalo-66","edition":"109 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
   {"id":"scenario_tangerines_2013","title":"Tangerines","year":2013,"provider":"Plex","url":"https://watch.plex.tv/no/movie/tangerines","edition":"86 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
   {"id":"scenario_hunger_2008","title":"Hunger","year":2008,"provider":"Plex","url":"https://watch.plex.tv/no/movie/hunger-2008?context.unit=HC","edition":"96 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
-  {"id":"scenario_the_florida_project_2017","title":"The Florida Project","year":2017,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-florida-project","edition":"111 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"}
+  {"id":"scenario_the_florida_project_2017","title":"The Florida Project","year":2017,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-florida-project","edition":"111 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_moonlight_2016","title":"Moonlight","year":2016,"provider":"Cineast","url":"https://www.cineast.no/no/library/388/title/2657","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_eight_mountains_2022","title":"The Eight Mountains","year":2022,"provider":"Cineast","url":"https://www.cineast.no/no/library/287/title/4865","market":"no","kind":"library","reviewedOn":"2026-12-04"}
 ];
 const copy = {
   "nb": {
