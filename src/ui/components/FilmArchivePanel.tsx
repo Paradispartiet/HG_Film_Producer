@@ -83,7 +83,15 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_the_white_ribbon_2009","title":"The White Ribbon","year":2009,"provider":"Filmoteket","url":"https://filmoteket.no/film/195182","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_fjols_til_fjells_1957","title":"Fjols til fjells","year":1957,"provider":"Filmoteket","url":"https://filmoteket.no/film/195887","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_de_dodes_tjern_1958","title":"De dødes tjern","year":1958,"provider":"Filmoteket","url":"https://filmoteket.no/film/195006","market":"no","kind":"library","reviewedOn":"2026-12-03"},
-  {"id":"scenario_gategutter_1949","title":"Gategutter","year":1949,"provider":"Filmoteket","url":"https://filmoteket.no/film/166838","market":"no","kind":"library","reviewedOn":"2026-12-03"}
+  {"id":"scenario_gategutter_1949","title":"Gategutter","year":1949,"provider":"Filmoteket","url":"https://filmoteket.no/film/166838","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_flee_2021","title":"Flee","year":2021,"provider":"Filmoteket","url":"https://filmoteket.no/film/195139","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_monster_kore_eda_2023","title":"Monster","year":2023,"provider":"Filmoteket","url":"https://filmoteket.no/film/196242","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_impossible_2012","title":"The Impossible","year":2012,"provider":"Filmoteket","url":"https://filmoteket.no/film/194928","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_big_sick_2017","title":"The Big Sick","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/184487","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_rider_2017","title":"The Rider","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/189808","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_slumdog_millionaire_2008","title":"Slumdog Millionaire","year":2008,"provider":"Filmoteket","url":"https://filmoteket.no/film/137206","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_taxi_2015","title":"Taxi","year":2015,"provider":"Filmoteket","url":"https://filmoteket.no/film/180050","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_alcarras_2022","title":"Alcarràs","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/195399","market":"no","kind":"library","reviewedOn":"2026-12-03"}
 ];
 const copy = {
   "nb": {
