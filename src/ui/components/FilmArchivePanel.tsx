@@ -1,7 +1,7 @@
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 
-type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official"; readonly reviewedOn?: string };
+type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official" | "ad-supported"; readonly reviewedOn?: string };
 const films: readonly ArchiveFilm[] = [
   { id: "scenario_blacksmith_scene_1893", title: "Blacksmith Scene", year: 1893, provider: "National Film Preservation Foundation", url: "https://www.m.filmpreservation.org/dvds-and-books/clips/blacksmithing-scene-1893", edition: "MoMA print · music by Martin Marks" },
   { id: "scenario_workers_leaving_lumiere_factory_1895", title: "Workers Leaving the Lumière Factory", year: 1895, provider: "Yanco / Film Fest Gent", url: "https://yanco.be/en/index/workers-leaving-lumiere-factory" },
@@ -104,7 +104,10 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_dahomey_2024","title":"Dahomey","year":2024,"provider":"Filmoteket","url":"https://filmoteket.no/film/195802","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_on_body_and_soul_2017","title":"On Body and Soul","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/184748","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_columbus_2017","title":"Columbus","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/195778","market":"no","kind":"library","reviewedOn":"2026-12-03"},
-  {"id":"scenario_tradgardsgatan_2017","title":"Trädgårdsgatan","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/194367","market":"no","kind":"library","reviewedOn":"2026-12-03"}
+  {"id":"scenario_tradgardsgatan_2017","title":"Trädgårdsgatan","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/194367","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_nosferatu_1922","title":"Nosferatu","year":1922,"provider":"Plex","url":"https://watch.plex.tv/no/movie/nosferatu?supportsPublicPosts=1","edition":"85 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_cabinet_of_dr_caligari_1920","title":"The Cabinet of Dr. Caligari","year":1920,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-cabinet-of-dr-caligari-1920","edition":"66 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_night_of_the_living_dead_1968","title":"Night of the Living Dead","year":1968,"provider":"Plex","url":"https://watch.plex.tv/no/movie/night-of-the-living-dead","edition":"95 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"}
 ];
 const copy = {
   "nb": {
@@ -113,6 +116,7 @@ const copy = {
     "library": "Gratis med lånekort",
     "archive": "Gratis arkivvisning",
     "official": "Gratis offisiell fullfilm",
+    "ad-supported": "Gratis med reklame",
     "excerpt": "Arkivutdrag (ikke hele filmen)",
     "unconfirmed": "Arkivkopi (fullstendighet ikke bekreftet)"
   },
@@ -122,6 +126,7 @@ const copy = {
     "library": "Free with library card",
     "archive": "Free archive viewing",
     "official": "Free official full film",
+    "ad-supported": "Free with ads",
     "excerpt": "Archive excerpt (not the full film)",
     "unconfirmed": "Archive copy (completeness unconfirmed)"
   },
@@ -131,6 +136,7 @@ const copy = {
     "library": "Gratuit avec carte de bibliothèque",
     "archive": "Visionnage gratuit aux archives",
     "official": "Film intégral officiel gratuit",
+    "ad-supported": "Gratuit avec publicité",
     "excerpt": "Extrait d’archive (pas le film entier)",
     "unconfirmed": "Copie d’archive (intégralité non confirmée)"
   },
@@ -140,6 +146,7 @@ const copy = {
     "library": "Grátis com cartão de biblioteca",
     "archive": "Visualização gratuita no arquivo",
     "official": "Filme completo oficial gratuito",
+    "ad-supported": "Grátis com publicidade",
     "excerpt": "Excerto de arquivo (não é o filme completo)",
     "unconfirmed": "Cópia de arquivo (integralidade não confirmada)"
   }
@@ -154,7 +161,7 @@ function getViewingEntries(filmId: string, title: string, year: number, market: 
 }
 
 export function getFilmArchiveEntries(filmId: string, title: string, year: number, market: FilmAffiliateMarket) {
-  return getViewingEntries(filmId, title, year, market).filter(film => film.kind !== "library" && film.kind !== "official");
+  return getViewingEntries(filmId, title, year, market).filter(film => film.kind !== "library" && film.kind !== "official" && film.kind !== "ad-supported");
 }
 
 function isFullFilm(film: ArchiveFilm) {
