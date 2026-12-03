@@ -15,7 +15,7 @@ const rows:WorkshopLearningRow[]=[
 ];
 test("five tracks and strict historical boundaries",()=>{
  assert.deepEqual(buildSpecializations(rows).map(t=>t.area),["camera","editing","sound","animation","research"]);
- assert.deepEqual([1959,1960,1989,1990].map(specializationEra),["early","middle","middle","recent","recent"]);
+ assert.deepEqual([1959,1960,1989,1990,2020].map(specializationEra),["early","middle","middle","recent","recent"]);
  assert.equal(parseSpecialization("sound"),"sound");assert.equal(parseSpecialization("bad"),"camera");
 });
 test("track selects up to two distinct films per era and stays stable with answers or input order",()=>{
