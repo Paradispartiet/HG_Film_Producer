@@ -217,3 +217,16 @@ Two indexed individual Norwegian-language pages explicitly display Se gratis. Hu
 
 - scenario_hunger_2008 — https://watch.plex.tv/no/movie/hunger-2008?context.unit=HC
 - scenario_the_florida_project_2017 — https://watch.plex.tv/no/movie/the-florida-project
+
+## Availability conflict audit — 2026-12-04
+
+Do not promote a title into the free registry on the basis of a category tile, locale or an overseas page alone. If an individual page and a category disagree, record the conflict and defer the free claim. Retrieval failure is unknown, not unavailable. Keep registered links separate from confirmed Norwegian playback; existing counts are registration counts only.
+
+| Candidate | Evidence | Decision |
+|---|---|---|
+| True Romance (1993) | https://watch.plex.tv/no/on-demand (free feature, indexed today); https://watch.plex.tv/no/movie/true-romance-1993 (individual page indexed two weeks ago, rental/purchase in USD) | Conflicting snapshots; defer free entry. |
+| Winter's Bone (2010) | https://watch.plex.tv/no/on-demand/category/drama (free category); https://watch.plex.tv/movie/winters-bone-2010 (free individual non-localized page); Norwegian individual URL could not be retrieved | Defer pending regional evidence. |
+| Boyhood (2014) | https://watch.plex.tv/no/on-demand/category/comedy?context.groupID=activityFeed&context.groupIndex=0&context.itemIndex=2&context.page=profileRatingsAndReviews (free category); https://filmsok.no/film/boyhood-2014/ (Norwegian paid-only lead); Norwegian individual page could not be retrieved | Defer. |
+| The Seed of the Sacred Fig, Four Daughters, Birds of Passage | Filmoteket individual URLs 196158, 195913 and 193035 inaccessible on recheck | Keep deferred. |
+
+The five newly registered Plex URLs in batch 4 could not be opened directly during this recheck. This does not establish that they are unavailable; their prior indexed observations remain unconfirmed and must not be described as freshly verified playback. No new viewing entries added, no old rows deleted, and no commercial registry changes. Prior count remains 124 registered no-cost routes, not 124 confirmed playable offers.
