@@ -57,7 +57,17 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_the_double_life_of_veronique_1991","title":"The Double Life of Véronique","year":1991,"provider":"Filmoteket","url":"https://filmoteket.no/film/181508","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_a_hero_2021","title":"A Hero","year":2021,"provider":"Filmoteket","url":"https://filmoteket.no/film/195113","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_quo_vadis_aida_2020","title":"Quo Vadis, Aida?","year":2020,"provider":"Filmoteket","url":"https://filmoteket.no/film/195021","market":"no","kind":"library","reviewedOn":"2026-12-03"},
-  {"id":"scenario_shoplifters_2018","title":"Shoplifters","year":2018,"provider":"Filmoteket","url":"https://filmoteket.no/film/194517","market":"no","kind":"library","reviewedOn":"2026-12-03"}
+  {"id":"scenario_shoplifters_2018","title":"Shoplifters","year":2018,"provider":"Filmoteket","url":"https://filmoteket.no/film/194517","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_zone_of_interest_2023","title":"The Zone of Interest","year":2023,"provider":"Filmoteket","url":"https://filmoteket.no/film/195632","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_fallen_leaves_2023","title":"Fallen Leaves","year":2023,"provider":"Filmoteket","url":"https://filmoteket.no/film/195671","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_happy_as_lazzaro_2018","title":"Happy as Lazzaro","year":2018,"provider":"Filmoteket","url":"https://filmoteket.no/film/190523","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_son_of_saul_2015","title":"Son of Saul","year":2015,"provider":"Filmoteket","url":"https://filmoteket.no/film/194347","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_rams_2015","title":"Rams","year":2015,"provider":"Filmoteket","url":"https://filmoteket.no/film/180717","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_spirited_away_2001","title":"Spirited Away","year":2001,"provider":"Filmoteket","url":"https://filmoteket.no/film/195237","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_triangle_of_sadness_2022","title":"Triangle of Sadness","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/195444","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_cinema_paradiso_1988","title":"Cinema Paradiso","year":1988,"provider":"Filmoteket","url":"https://filmoteket.no/film/187526","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_secrets_and_lies_1996","title":"Secrets & Lies","year":1996,"provider":"Filmoteket","url":"https://filmoteket.no/film/184451/","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014","title":"A Pigeon Sat on a Branch Reflecting on Existence","year":2014,"provider":"Filmoteket","url":"https://filmoteket.no/film/177544","market":"no","kind":"library","reviewedOn":"2026-12-03"}
 ];
 const copy = {
   "nb": {
