@@ -272,3 +272,28 @@ Norgesfilm, the operator of Filmoteket, explicitly states that all films have No
 - https://www.sfanytime.com/no/movie/the-social-network — indexed 4 months ago.
 - https://www.sfanytime.com/no/movie/oppenheimer — indexed 2 months ago.
 - https://www.sfanytime.com/no/movie/perfect-days — indexed 1 month ago.
+
+## SF Anytime historical subtitle catalogue batch 2 — 2026-12-04
+
+20 additional individual Norwegian SF Anytime catalogue pages explicitly list Norsk in the subtitle field. Each exact registered URL, market, partner and canonical year checked; Dune (2021) distinguished from the 1984 film. Indexed source observations approximately one to three months old. Retrieval date is not observation date. No current availability, prices, affiliate status or playback asserted. 40/234 SF Anytime routes now carry historical catalogue subtitle metadata, and 96 free routes retain previous subtitle information (136 total). All previous registry records preserved byte-for-byte apart from the 20 added metadata fields. Gravity, Fallen Leaves, Flee and Nomadland lacked matching individual evidence in this search and remain unmarked. Runtime tests pending.
+
+- https://www.sfanytime.com/no/movie/collateral — 2004; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/zodiac — 2007; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/avatar — 2009; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/dune- — 2021; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/dune-part-2 — 2024; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/get-out — 2017; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/there-will-be-blood — 2007; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/nope — 2022; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-revenant-2015 — 2015; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/1917- — 2019; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-substance — 2024; indexed 3 month(s) ago.
+- https://www.sfanytime.com/no/movie/anora — 2024; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/poor-things — 2023; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/goodfellas — 1990; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/decision-to-leave — 2022; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-brutalist — 2024; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-zone-of-interest — 2023; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/tenet — 2020; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/top-gun-maverick — 2022; indexed 3 month(s) ago.
+- https://www.sfanytime.com/no/movie/sinners — 2025; indexed 3 month(s) ago.
