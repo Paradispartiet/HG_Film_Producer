@@ -140,6 +140,7 @@ const copy = {
     "note": "Registrerte visningssider, ikke bekreftet avspilling. Biblioteklån krever lånekort hos et deltakende bibliotek og ledig lånekvote. Arkivets vilkår og geografiske begrensninger gjelder.",
     "library": "Gratis med lånekort",
     "norwegianSubtitlesListed": "Norske undertekster oppgitt",
+    "norwegianSubtitlesProviderPolicy": "Norsk tekst ifølge leverandøren",
     "cineastNote": "Velg hjemmebiblioteket ditt hos Cineast. Tilgang avhenger av bibliotekets avtale og lånekvote.",
     "archive": "Gratis arkivvisning",
     "official": "Gratis offisiell fullfilm",
@@ -152,6 +153,7 @@ const copy = {
     "note": "Registered viewing pages, not confirmed playback. Library loans require a participating library card and remaining loan allowance. Archive terms and regional restrictions apply.",
     "library": "Free with library card",
     "norwegianSubtitlesListed": "Norwegian subtitles listed",
+    "norwegianSubtitlesProviderPolicy": "Norwegian subtitles according to provider",
     "cineastNote": "Choose your home library in Cineast. Access depends on the library agreement and loan allowance.",
     "archive": "Free archive viewing",
     "official": "Free official full film",
@@ -164,6 +166,7 @@ const copy = {
     "note": "Pages de visionnage recensées, lecture non confirmée. Le prêt nécessite une carte de bibliothèque participante et un quota disponible. Conditions et restrictions géographiques des archives applicables.",
     "library": "Gratuit avec carte de bibliothèque",
     "norwegianSubtitlesListed": "Sous-titres norvégiens indiqués",
+    "norwegianSubtitlesProviderPolicy": "Sous-titres norvégiens selon le fournisseur",
     "cineastNote": "Sélectionnez votre bibliothèque de rattachement dans Cineast. L’accès dépend de son abonnement et du quota de prêt.",
     "archive": "Visionnage gratuit aux archives",
     "official": "Film intégral officiel gratuit",
@@ -176,6 +179,7 @@ const copy = {
     "note": "Páginas de visualização registadas, reprodução não confirmada. O empréstimo exige um cartão de biblioteca participante e quota disponível. Aplicam-se as condições e restrições geográficas do arquivo.",
     "library": "Grátis com cartão de biblioteca",
     "norwegianSubtitlesListed": "Legendas em norueguês indicadas",
+    "norwegianSubtitlesProviderPolicy": "Legendas em norueguês segundo o fornecedor",
     "cineastNote": "Selecione a sua biblioteca de origem no Cineast. O acesso depende do acordo da biblioteca e da quota de empréstimos.",
     "archive": "Visualização gratuita no arquivo",
     "official": "Filme completo oficial gratuito",
@@ -213,7 +217,7 @@ export function FilmArchivePanel({ filmId, title, year, language, market }: {
   const ui = copy[language];
   return <div className="film-info-archive">
     <h4>{entries.some(isFullFilm) ? ui.heading : entries.some(film => film.kind === "unconfirmed") ? ui.unconfirmed : ui.excerpt}</h4>
-    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : ""} ↗</a>)}</div>
+    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : film.provider === "Filmoteket" ? " · " + ui.norwegianSubtitlesProviderPolicy : ""} ↗</a>)}</div>
     <p className="film-info-note">{ui.note}{entries.some(film => film.provider === "Cineast") ? " " + ui.cineastNote : ""}</p>
   </div>;
 }
