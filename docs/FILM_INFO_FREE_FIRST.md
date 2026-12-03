@@ -142,3 +142,9 @@ Three individual Filmoteket catalogue pages retrieved by following the links fro
 - scenario_the_gold_rush_1925 — https://filmoteket.no/film/185820
 - scenario_it_s_a_wonderful_life_1946 — https://filmoteket.no/film/195745
 - scenario_night_of_the_living_dead_1968 — https://filmoteket.no/film/195028
+
+## Batch 11 — 2026-12-03
+
+- scenario_victoria_2015 — https://filmoteket.no/film/180046 — En natt i Berlin, original title Victoria, Sebastian Schipper, Laia Costa, catalogue year 2014, matched to 2015 release. Indexed copy crawled three weeks ago. Independent identity and availability lead: https://filmsok.no/film/victoria-2015/ (checked 2026-11-29); no live loan or playback verified. Not the Norwegian Victoria (2013), https://filmoteket.no/film/169370.
+
+Retried the three deferred individual pages from the provider's collection https://filmoteket.no/Films/FilmList/14: direct retrieval still failed, so not counted. Additional provider pages retrieved for Sorry We Missed You, Hope and Barn but no matching ID established in the seed/paid registry during this review; deferred. The Piano has a third-party lead for Cineasterna and Rakuten TV (https://filmsok.no/film/the-piano-1993/); direct Norwegian provider evidence still needed. 90 Filmoteket rows, previous rows preserved, no commercial changes.
