@@ -98,7 +98,8 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_phoenix_2014","title":"Phoenix","year":2014,"provider":"Filmoteket","url":"https://filmoteket.no/film/179581","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_the_gold_rush_1925","title":"The Gold Rush","year":1925,"provider":"Filmoteket","url":"https://filmoteket.no/film/185820","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_it_s_a_wonderful_life_1946","title":"It's a Wonderful Life","year":1946,"provider":"Filmoteket","url":"https://filmoteket.no/film/195745","market":"no","kind":"library","reviewedOn":"2026-12-03"},
-  {"id":"scenario_night_of_the_living_dead_1968","title":"Night of the Living Dead","year":1968,"provider":"Filmoteket","url":"https://filmoteket.no/film/195028","market":"no","kind":"library","reviewedOn":"2026-12-03"}
+  {"id":"scenario_night_of_the_living_dead_1968","title":"Night of the Living Dead","year":1968,"provider":"Filmoteket","url":"https://filmoteket.no/film/195028","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_victoria_2015","title":"Victoria","year":2015,"provider":"Filmoteket","url":"https://filmoteket.no/film/180046","market":"no","kind":"library","reviewedOn":"2026-12-03"}
 ];
 const copy = {
   "nb": {
