@@ -77,5 +77,38 @@ Ten individual Filmoteket catalog pages matched to existing registered film IDs;
 - scenario_spirited_away_2001 — https://filmoteket.no/film/195237
 - scenario_triangle_of_sadness_2022 — https://filmoteket.no/film/195444
 - scenario_cinema_paradiso_1988 — https://filmoteket.no/film/187526
-- scenario_secrets_and_lies_1996 — https://filmoteket.no/film/184451/
+- scenario_secrets_and_lies_1996 — https://filmoteket.no/film/184451
 - scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014 — https://filmoteket.no/film/177544
+
+## Batch 5 — 2026-12-03
+
+Ten additional individual Filmoteket pages retrieved from indexed catalog results (copies crawled yesterday to eight months ago), matched against existing registered film IDs. Decision to Leave is the 2022 Park Chan-wook film, locally listed as 2023. Rechecked all ten Batch 4 pages and canonicalized the Secrets & Lies URL by removing its trailing slash (the slash variant was not retrievable). No live borrowing or playback confirmation. 68 library records; existing paid registry unchanged. Sources below, plus https://filmoteket.no/Films/FilmList/4.
+
+- scenario_decision_to_leave_2022 — https://filmoteket.no/film/195466
+- scenario_the_florida_project_2017 — https://filmoteket.no/film/185680
+- scenario_the_lunchbox_2013 — https://filmoteket.no/film/195818
+- scenario_the_square_2017 — https://filmoteket.no/film/184756
+- scenario_burning_2018 — https://filmoteket.no/film/190594
+- scenario_toni_erdmann_2016 — https://filmoteket.no/film/183346
+- scenario_boy_from_heaven_2022 — https://filmoteket.no/film/195596
+- scenario_tree_of_life_2011 — https://filmoteket.no/film/162026
+- scenario_capernaum_2018 — https://filmoteket.no/film/187881
+- scenario_amy_2015 — https://filmoteket.no/film/179603
+
+## Batch 6 — 2026-12-03
+
+Two individually retrieved Filmoteket catalog pages with matching title, year and director, catalog copies three to five months old. Both already have exact IDs in the commercial registry. All 68 existing library rows preserved. The ten individual Batch 5 pages were also retrieved again, with matching titles; the Lunchbox copy is older (indexed last year). Loan and playback are untested. Source discovery via https://filmoteket.no/Films/FilmList/4 and related films on https://filmoteket.no/film/193016. 70 library records.
+
+- scenario_city_of_god_2002 — https://filmoteket.no/film/195155
+- scenario_the_million_dollar_hotel_2000 — https://filmoteket.no/film/195084
+
+Deferred: the provider's list https://filmoteket.no/Films/FilmList/14 links The Seed of the Sacred Fig (196158), Four Daughters (195913), and Birds of Passage (193035), but individual pages were not retrievable in this review. Do not count them as confirmed direct records yet. Other retrieved pages (Memories of Murder, Vagabond, Lilja 4-ever, Journey to Italy, Certified Copy and 2046) were not added without an exact existing audited ID match.
+
+## Batch 7 — 2026-12-03
+
+Four individually retrieved Filmoteket catalog pages, indexed one to four months ago. Title and release year matched to existing exact registered film IDs. Norwegian library access only; no live loans or playback tested. All 70 prior library entries preserved, no commercial registry changes. Three previously deferred pages (196158, 195913, 193035) were retried directly and through the source collection but remain inaccessible to the retrieval tool; no claim of actual unavailability. Other candidates without exact existing ID evidence were deferred. 74 library records.
+
+- scenario_the_white_ribbon_2009 — https://filmoteket.no/film/195182
+- scenario_fjols_til_fjells_1957 — https://filmoteket.no/film/195887
+- scenario_de_dodes_tjern_1958 — https://filmoteket.no/film/195006
+- scenario_gategutter_1949 — https://filmoteket.no/film/166838
