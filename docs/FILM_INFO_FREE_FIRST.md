@@ -94,3 +94,12 @@ Ten additional individual Filmoteket pages retrieved from indexed catalog result
 - scenario_tree_of_life_2011 — https://filmoteket.no/film/162026
 - scenario_capernaum_2018 — https://filmoteket.no/film/187881
 - scenario_amy_2015 — https://filmoteket.no/film/179603
+
+## Batch 6 — 2026-12-03
+
+Two individually retrieved Filmoteket catalog pages with matching title, year and director, catalog copies three to five months old. Both already have exact IDs in the commercial registry. All 68 existing library rows preserved. The ten individual Batch 5 pages were also retrieved again, with matching titles; the Lunchbox copy is older (indexed last year). Loan and playback are untested. Source discovery via https://filmoteket.no/Films/FilmList/4 and related films on https://filmoteket.no/film/193016. 70 library records.
+
+- scenario_city_of_god_2002 — https://filmoteket.no/film/195155
+- scenario_the_million_dollar_hotel_2000 — https://filmoteket.no/film/195084
+
+Deferred: the provider's list https://filmoteket.no/Films/FilmList/14 links The Seed of the Sacred Fig (196158), Four Daughters (195913), and Birds of Passage (193035), but individual pages were not retrievable in this review. Do not count them as confirmed direct records yet. Other retrieved pages (Memories of Murder, Vagabond, Lilja 4-ever, Journey to Italy, Certified Copy and 2046) were not added without an exact existing audited ID match.
