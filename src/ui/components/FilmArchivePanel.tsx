@@ -128,7 +128,9 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_inland_empire_2006","title":"Inland Empire","year":2006,"provider":"Plex","url":"https://watch.plex.tv/no/movie/inland-empire-2006","edition":"180 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
   {"id":"scenario_the_broken_circle_breakdown_2012","title":"The Broken Circle Breakdown","year":2012,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-broken-circle-breakdown","edition":"111 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
   {"id":"scenario_buffalo_66_1998","title":"Buffalo '66","year":1998,"provider":"Plex","url":"https://watch.plex.tv/no/movie/buffalo-66","edition":"109 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
-  {"id":"scenario_tangerines_2013","title":"Tangerines","year":2013,"provider":"Plex","url":"https://watch.plex.tv/no/movie/tangerines","edition":"86 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"}
+  {"id":"scenario_tangerines_2013","title":"Tangerines","year":2013,"provider":"Plex","url":"https://watch.plex.tv/no/movie/tangerines","edition":"86 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_hunger_2008","title":"Hunger","year":2008,"provider":"Plex","url":"https://watch.plex.tv/no/movie/hunger-2008?context.unit=HC","edition":"96 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_florida_project_2017","title":"The Florida Project","year":2017,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-florida-project","edition":"111 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"}
 ];
 const copy = {
   "nb": {
