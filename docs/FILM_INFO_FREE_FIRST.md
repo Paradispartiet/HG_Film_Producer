@@ -202,3 +202,11 @@ Five exact existing IDs without a prior free route. Indexed individual Norwegian
 - scenario_another_round_2020 — https://watch.plex.tv/no/movie/another-round — Thomas Vinterberg, 116 min; indexed 3 months ago.
 - scenario_requiem_for_a_dream_2000 — https://watch.plex.tv/no/movie/requiem-for-a-dream — Darren Aronofsky, 101 min; indexed 1 month ago.
 - scenario_inland_empire_2006 — https://watch.plex.tv/no/movie/inland-empire-2006 — David Lynch, 180 min; indexed 1 month ago.
+
+## Plex batch 4 — 2026-12-03
+
+Three first-free film IDs matched against the existing paid registry or scenario seed. Retrieved indexed Norwegian-language individual Plex pages explicitly show Se gratis; title, year, director and duration match. Copies two to three months old. Buffalo '66 also has a second indexed source crawled five days ago: https://watch.plex.tv/no/movie/buffalo-66-1998?context.groupID=activityDetail&context.groupIndex=0&context.itemIndex=0&context.page=activityDetail . Norwegian locale is not proof of Norwegian playback rights; no live playback or subtitle validation. Winter's Bone Norwegian individual page remained inaccessible; wrong-year The Host, The Hunt and The Return hits excluded. Other free provider titles without a matched ID deferred. 24 Plex routes, 122 no-cost routes under prior counting convention. All previous rows preserved, commercial registry unchanged.
+
+- scenario_the_broken_circle_breakdown_2012 — https://watch.plex.tv/no/movie/the-broken-circle-breakdown — Felix van Groeningen, 111 min; indexed 3 months ago.
+- scenario_buffalo_66_1998 — https://watch.plex.tv/no/movie/buffalo-66 — Vincent Gallo, 109 min; indexed 2 months ago.
+- scenario_tangerines_2013 — https://watch.plex.tv/no/movie/tangerines — Zaza Urushadze, 86 min; indexed 2 months ago.
