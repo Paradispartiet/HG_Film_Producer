@@ -103,7 +103,8 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_come_and_see_1985","title":"Come and See","year":1985,"provider":"Mosfilm / YouTube","url":"https://www.youtube.com/watch?v=zjIiApN6cfg","kind":"official","reviewedOn":"2026-12-03"},
   {"id":"scenario_dahomey_2024","title":"Dahomey","year":2024,"provider":"Filmoteket","url":"https://filmoteket.no/film/195802","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_on_body_and_soul_2017","title":"On Body and Soul","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/184748","market":"no","kind":"library","reviewedOn":"2026-12-03"},
-  {"id":"scenario_columbus_2017","title":"Columbus","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/195778","market":"no","kind":"library","reviewedOn":"2026-12-03"}
+  {"id":"scenario_columbus_2017","title":"Columbus","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/195778","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_tradgardsgatan_2017","title":"Trädgårdsgatan","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/194367","market":"no","kind":"library","reviewedOn":"2026-12-03"}
 ];
 const copy = {
   "nb": {
