@@ -125,3 +125,12 @@ Eight individually indexed Filmoteket catalog pages retrieved and matched to exa
 - scenario_slumdog_millionaire_2008 — https://filmoteket.no/film/137206
 - scenario_taxi_2015 — https://filmoteket.no/film/180050
 - scenario_alcarras_2022 — https://filmoteket.no/film/195399
+
+## Batch 9 — 2026-12-03
+
+Four individually indexed Filmoteket film pages matched by title, release year and director; source copies crawled between one week and two months ago. Woman at War (Kona fer í stríð), The Great Beauty (La grande bellezza), My Skinny Sister (Min lilla syster), Phoenix (Christian Petzold). All existing 82 library entries preserved; exact ID and duplicate checks passed. Current borrowing and playback remain untested. Three previously deferred direct URLs could not be retrieved on recheck; no availability conclusion. 86 library records.
+
+- scenario_woman_at_war_2018 — https://filmoteket.no/film/190593
+- scenario_the_great_beauty_2013 — https://filmoteket.no/film/174301
+- scenario_my_skinny_sister_2015 — https://filmoteket.no/film/180049
+- scenario_phoenix_2014 — https://filmoteket.no/film/179581
