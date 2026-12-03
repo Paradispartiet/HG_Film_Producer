@@ -134,3 +134,11 @@ Four individually indexed Filmoteket film pages matched by title, release year a
 - scenario_the_great_beauty_2013 — https://filmoteket.no/film/174301
 - scenario_my_skinny_sister_2015 — https://filmoteket.no/film/180049
 - scenario_phoenix_2014 — https://filmoteket.no/film/179581
+
+## Batch 10 — 2026-12-03
+
+Three individual Filmoteket catalogue pages retrieved by following the links from https://filmoteket.no/Films/FilmList/58 (Klassikere). The Gold Rush: 1925, 80 min, Charlie Chaplin (catalogue copy nine months old); It's a Wonderful Life: 1946, 129 min, Frank Capra (three months); Night of the Living Dead: 1968, 96 min, George A. Romero (eight months). All three match exact existing registered film IDs; no live loan or playback confirmation. Norwegian access restrictions apply. All 86 previous library records preserved. The three deferred direct URLs from batch 6 were rechecked and remain inaccessible via the retrieval tool; the provider's collection still lists them, which does not prove live availability. 89 library records.
+
+- scenario_the_gold_rush_1925 — https://filmoteket.no/film/185820
+- scenario_it_s_a_wonderful_life_1946 — https://filmoteket.no/film/195745
+- scenario_night_of_the_living_dead_1968 — https://filmoteket.no/film/195028
