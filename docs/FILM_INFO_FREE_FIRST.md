@@ -174,3 +174,21 @@ Add a distinct four-language ad-supported access type, included in free filter b
 - scenario_nosferatu_1922 — https://watch.plex.tv/no/movie/nosferatu?supportsPublicPosts=1 (85 min)
 - scenario_the_cabinet_of_dr_caligari_1920 — https://watch.plex.tv/no/movie/the-cabinet-of-dr-caligari-1920 (66 min)
 - scenario_night_of_the_living_dead_1968 — https://watch.plex.tv/no/movie/night-of-the-living-dead (95 min)
+
+## Plex batch 2 — 2026-12-03
+
+13 Norwegian-language individual Plex catalog pages retrieved via web search, each explicitly displaying “Se gratis” and matching title, year and director; indexed copies two weeks to three months old. Exact existing film IDs checked against paid registry, seed or existing free records. 7 IDs have their first registered free route; remaining additions are alternative providers for existing films. No live playback, geographic entitlement or subtitle checks; Norwegian locale is not proof of Norwegian streaming rights. Runtime describes provider catalog edition. No earlier entries removed; commercial registry unchanged. 114 registered no-cost routes under the previous counting convention, including 16 Plex routes. Charade and other incidental search hits omitted without exact ID validation.
+
+- scenario_the_general_1926 — https://watch.plex.tv/no/movie/the-general-1926 (74 min)
+- scenario_the_third_man_1949 — https://watch.plex.tv/no/movie/the-third-man (104 min)
+- scenario_the_400_blows_1959 — https://watch.plex.tv/no/movie/the-400-blows-1959 (100 min)
+- scenario_the_red_shoes_1948 — https://watch.plex.tv/no/movie/the-red-shoes (129 min)
+- scenario_m_1931 — https://watch.plex.tv/no/movie/m-1931 (109 min)
+- scenario_the_passion_of_joan_of_arc_1928 — https://watch.plex.tv/no/movie/the-passion-of-joan-of-arc (79 min)
+- scenario_tokyo_story_1953 — https://watch.plex.tv/no/movie/tokyo-story-1953 (135 min)
+- scenario_rashomon_1950 — https://watch.plex.tv/no/movie/rashomon (87 min)
+- scenario_the_seventh_seal_1957 — https://watch.plex.tv/no/movie/the-seventh-seal-1957 (97 min)
+- scenario_seven_samurai_1954 — https://watch.plex.tv/no/movie/seven-samurai (207 min)
+- scenario_paris_texas_1984 — https://watch.plex.tv/no/movie/paris-texas-1984 (146 min)
+- scenario_8_1_2_1963 — https://watch.plex.tv/no/movie/81-2 (139 min)
+- scenario_down_by_law_1986 — https://watch.plex.tv/no/movie/down-by-law (107 min)

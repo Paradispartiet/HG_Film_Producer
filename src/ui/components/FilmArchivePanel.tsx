@@ -107,7 +107,20 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_tradgardsgatan_2017","title":"Trädgårdsgatan","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/194367","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_nosferatu_1922","title":"Nosferatu","year":1922,"provider":"Plex","url":"https://watch.plex.tv/no/movie/nosferatu?supportsPublicPosts=1","edition":"85 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
   {"id":"scenario_the_cabinet_of_dr_caligari_1920","title":"The Cabinet of Dr. Caligari","year":1920,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-cabinet-of-dr-caligari-1920","edition":"66 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
-  {"id":"scenario_night_of_the_living_dead_1968","title":"Night of the Living Dead","year":1968,"provider":"Plex","url":"https://watch.plex.tv/no/movie/night-of-the-living-dead","edition":"95 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"}
+  {"id":"scenario_night_of_the_living_dead_1968","title":"Night of the Living Dead","year":1968,"provider":"Plex","url":"https://watch.plex.tv/no/movie/night-of-the-living-dead","edition":"95 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_general_1926","title":"The General","year":1926,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-general-1926","edition":"74 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_third_man_1949","title":"The Third Man","year":1949,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-third-man","edition":"104 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_400_blows_1959","title":"The 400 Blows","year":1959,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-400-blows-1959","edition":"100 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_red_shoes_1948","title":"The Red Shoes","year":1948,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-red-shoes","edition":"129 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_m_1931","title":"M","year":1931,"provider":"Plex","url":"https://watch.plex.tv/no/movie/m-1931","edition":"109 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_passion_of_joan_of_arc_1928","title":"The Passion of Joan of Arc","year":1928,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-passion-of-joan-of-arc","edition":"79 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_tokyo_story_1953","title":"Tokyo Story","year":1953,"provider":"Plex","url":"https://watch.plex.tv/no/movie/tokyo-story-1953","edition":"135 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_rashomon_1950","title":"Rashomon","year":1950,"provider":"Plex","url":"https://watch.plex.tv/no/movie/rashomon","edition":"87 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_seventh_seal_1957","title":"The Seventh Seal","year":1957,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-seventh-seal-1957","edition":"97 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_seven_samurai_1954","title":"Seven Samurai","year":1954,"provider":"Plex","url":"https://watch.plex.tv/no/movie/seven-samurai","edition":"207 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_paris_texas_1984","title":"Paris, Texas","year":1984,"provider":"Plex","url":"https://watch.plex.tv/no/movie/paris-texas-1984","edition":"146 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_8_1_2_1963","title":"8½","year":1963,"provider":"Plex","url":"https://watch.plex.tv/no/movie/81-2","edition":"139 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_down_by_law_1986","title":"Down by Law","year":1986,"provider":"Plex","url":"https://watch.plex.tv/no/movie/down-by-law","edition":"107 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"}
 ];
 const copy = {
   "nb": {
