@@ -66,8 +66,18 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_spirited_away_2001","title":"Spirited Away","year":2001,"provider":"Filmoteket","url":"https://filmoteket.no/film/195237","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_triangle_of_sadness_2022","title":"Triangle of Sadness","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/195444","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_cinema_paradiso_1988","title":"Cinema Paradiso","year":1988,"provider":"Filmoteket","url":"https://filmoteket.no/film/187526","market":"no","kind":"library","reviewedOn":"2026-12-03"},
-  {"id":"scenario_secrets_and_lies_1996","title":"Secrets & Lies","year":1996,"provider":"Filmoteket","url":"https://filmoteket.no/film/184451/","market":"no","kind":"library","reviewedOn":"2026-12-03"},
-  {"id":"scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014","title":"A Pigeon Sat on a Branch Reflecting on Existence","year":2014,"provider":"Filmoteket","url":"https://filmoteket.no/film/177544","market":"no","kind":"library","reviewedOn":"2026-12-03"}
+  {"id":"scenario_secrets_and_lies_1996","title":"Secrets & Lies","year":1996,"provider":"Filmoteket","url":"https://filmoteket.no/film/184451","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014","title":"A Pigeon Sat on a Branch Reflecting on Existence","year":2014,"provider":"Filmoteket","url":"https://filmoteket.no/film/177544","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_decision_to_leave_2022","title":"Decision to Leave","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/195466","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_florida_project_2017","title":"The Florida Project","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/185680","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_lunchbox_2013","title":"The Lunchbox","year":2013,"provider":"Filmoteket","url":"https://filmoteket.no/film/195818","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_square_2017","title":"The Square","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/184756","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_burning_2018","title":"Burning","year":2018,"provider":"Filmoteket","url":"https://filmoteket.no/film/190594","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_toni_erdmann_2016","title":"Toni Erdmann","year":2016,"provider":"Filmoteket","url":"https://filmoteket.no/film/183346","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_boy_from_heaven_2022","title":"Boy from Heaven","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/195596","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_tree_of_life_2011","title":"The Tree of Life","year":2011,"provider":"Filmoteket","url":"https://filmoteket.no/film/162026","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_capernaum_2018","title":"Capernaum","year":2018,"provider":"Filmoteket","url":"https://filmoteket.no/film/187881","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_amy_2015","title":"Amy","year":2015,"provider":"Filmoteket","url":"https://filmoteket.no/film/179603","market":"no","kind":"library","reviewedOn":"2026-12-03"}
 ];
 const copy = {
   "nb": {

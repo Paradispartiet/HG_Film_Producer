@@ -77,5 +77,20 @@ Ten individual Filmoteket catalog pages matched to existing registered film IDs;
 - scenario_spirited_away_2001 — https://filmoteket.no/film/195237
 - scenario_triangle_of_sadness_2022 — https://filmoteket.no/film/195444
 - scenario_cinema_paradiso_1988 — https://filmoteket.no/film/187526
-- scenario_secrets_and_lies_1996 — https://filmoteket.no/film/184451/
+- scenario_secrets_and_lies_1996 — https://filmoteket.no/film/184451
 - scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014 — https://filmoteket.no/film/177544
+
+## Batch 5 — 2026-12-03
+
+Ten additional individual Filmoteket pages retrieved from indexed catalog results (copies crawled yesterday to eight months ago), matched against existing registered film IDs. Decision to Leave is the 2022 Park Chan-wook film, locally listed as 2023. Rechecked all ten Batch 4 pages and canonicalized the Secrets & Lies URL by removing its trailing slash (the slash variant was not retrievable). No live borrowing or playback confirmation. 68 library records; existing paid registry unchanged. Sources below, plus https://filmoteket.no/Films/FilmList/4.
+
+- scenario_decision_to_leave_2022 — https://filmoteket.no/film/195466
+- scenario_the_florida_project_2017 — https://filmoteket.no/film/185680
+- scenario_the_lunchbox_2013 — https://filmoteket.no/film/195818
+- scenario_the_square_2017 — https://filmoteket.no/film/184756
+- scenario_burning_2018 — https://filmoteket.no/film/190594
+- scenario_toni_erdmann_2016 — https://filmoteket.no/film/183346
+- scenario_boy_from_heaven_2022 — https://filmoteket.no/film/195596
+- scenario_tree_of_life_2011 — https://filmoteket.no/film/162026
+- scenario_capernaum_2018 — https://filmoteket.no/film/187881
+- scenario_amy_2015 — https://filmoteket.no/film/179603
