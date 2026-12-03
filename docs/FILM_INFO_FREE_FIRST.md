@@ -160,3 +160,9 @@ Three individually retrieved Filmoteket pages matched by title, year and directo
 - scenario_dahomey_2024 — https://filmoteket.no/film/195802
 - scenario_on_body_and_soul_2017 — https://filmoteket.no/film/184748
 - scenario_columbus_2017 — https://filmoteket.no/film/195778
+
+## Batch 13 — 2026-12-03
+
+- scenario_tradgardsgatan_2017 — https://filmoteket.no/film/194367 — Garden Lane, original title Trädgårdsgatan, Olof Spaak, 2017, 110 minutes. Exact seed identity verified, including runtime. Provider page indexed three months ago; Norway-only, no live loan/playback test. Found through the related titles on https://filmoteket.no/film/184748.
+
+Rechecked three deferred titles in Filmoteket's own collection https://filmoteket.no/Films/FilmList/14. The collection lists Frøet fra det hellige fikentreet (2024, 160 min), Olfas døtre (2023, 107 min), and Birds of Passage (2018, 125 min). Direct pages 196158, 195913 and 193035 still inaccessible to the retrieval tool; not counted as verified individual records. After Yang (195400) has a retrieved provider page but no exact seed or paid registry ID established in this review. The official filmportal.de Nosferatu opening https://www.filmportal.de/video/nosferatu-1921-0 is explicitly an excerpt, not a full film. Wikimedia restoration uploads need additional rights/edition review; not added. 94 library rows, 98 audited no-cost routes using the prior counting convention. All previous records preserved.
