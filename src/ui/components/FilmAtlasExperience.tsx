@@ -122,6 +122,8 @@ export function FilmAtlasExperience({
           filmRouteActive={Boolean(route.filmSlug)}
           language={language}
           onChangeTab={setActiveTab}
+          onOpenHistory={() => navigate({ section: "history" })}
+          onOpenSchool={() => navigate({ section: "school" })}
           onOpenDirector={(scenario) => navigate({ section: "director", filmSlug: getScenarioSlug(scenario) })}
           onPlayCase={onProductionCases}
           onOpenCandidate={(slug) => { setActiveTab("analysis"); navigate({ section: "atlas", filmSlug: slug }); }}
@@ -139,6 +141,8 @@ function FilmAtlas({
   filmRouteActive,
   language,
   onChangeTab,
+  onOpenHistory,
+  onOpenSchool,
   onOpenDirector,
   onPlayCase,
   onOpenCandidate,
@@ -150,6 +154,8 @@ function FilmAtlas({
   readonly filmRouteActive: boolean;
   readonly language: FilmWorkLanguage;
   readonly onChangeTab: (tab: AtlasTab) => void;
+  readonly onOpenHistory: () => void;
+  readonly onOpenSchool: () => void;
   readonly onOpenDirector: (scenario: FilmScenarioSeed) => void;
   readonly onPlayCase: () => void;
   readonly onOpenCandidate: (slug: string) => void;
@@ -191,7 +197,7 @@ function FilmAtlas({
         <button className={activeTab === "timeline" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("timeline")} type="button">{copy.tabs.timeline}</button>
       </nav>
       {activeTab === "workshops" ? (
-        <FilmWorkshopCatalogue scenarios={scenarios} language={language} onOpenFilm={onSelectFilm} enableNotebook />
+        <FilmWorkshopCatalogue scenarios={scenarios} language={language} onOpenFilm={onSelectFilm} enableNotebook onOpenHistory={onOpenHistory} onOpenSchool={onOpenSchool} />
       ) : activeTab === "guide" ? (
         <FilmInfoCatalogue scenarios={scenarios} language={language} onOpen={onOpenCandidate} />
       ) : activeTab === "timeline" ? (

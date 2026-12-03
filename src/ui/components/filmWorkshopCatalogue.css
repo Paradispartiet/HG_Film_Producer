@@ -53,3 +53,14 @@
 .film-studio-references{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.6rem;}
 .film-studio-references article{display:grid;align-content:start;gap:.5rem;padding:.65rem;background:#20252d;border:1px solid #454b55;border-radius:.4rem;min-width:0;overflow-wrap:anywhere;}
 .film-studio-references small{color:#bec4cf;}
+
+.film-academy-dashboard {gap:.85rem;padding:clamp(.8rem,2vw,1.4rem);}
+.film-academy-dashboard h2 {margin:0;}
+.film-academy-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:.5rem;}
+.film-academy-metrics > div {display:grid;gap:.25rem;padding:.65rem;background:#20252d;border-radius:.4rem;min-width:0;}
+.film-academy-metrics strong {font-size:1.2rem;color:#f0cf82;}
+.film-academy-metrics small {color:#bec4cf;overflow-wrap:anywhere;}
+.film-academy-navigation {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:.5rem;}
+.film-academy-navigation button[aria-pressed="true"] {border-color:#f0cf82;color:#f0cf82;}
+.film-academy-module {display:grid;gap:.65rem;min-width:0;}
+.film-academy-module[hidden] {display:none!important;}

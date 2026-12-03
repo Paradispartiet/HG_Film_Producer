@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { WORKSHOP_PROGRESS_KEY, parseWorkshopProgress, getWorkshopProgress, validWorkshopAnswers, recordWorkshopAnswer, resetWorkshopAnswers, type WorkshopProgress, type WorkshopStatus } from "../../core/filmWorkshopProgress";
 import { WORKSHOP_INTEREST_KEY, WORKSHOP_AREAS, parseWorkshopInterests, buildWorkshopLearningPaths, recommendWorkshops, type WorkshopArea } from "../../core/filmWorkshopLearning";
+import { FilmAcademyDashboard } from "./FilmAcademyDashboard";
+import { academyShows, buildAcademySummary, type AcademyView } from "../../core/filmAcademy";
 import { FilmPersonalStudio } from "./FilmPersonalStudio";
 import { FilmStudyWorkspace } from "./FilmStudyWorkspace";
 import { FilmNoteEditor } from "./FilmNoteEditor";
@@ -56,12 +58,14 @@ function loadInterests(): WorkshopArea[] {
 const PAGE_SIZE = 48;
 const initialFilters = { query: "", decade: "all", area: "all", director: "all" };
 
-export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initialArea, enableNotebook = false }: {
+export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initialArea, enableNotebook = false, onOpenHistory, onOpenSchool }: {
   readonly scenarios: readonly FilmScenarioSeed[];
   readonly language: FilmWorkLanguage;
   readonly onOpenFilm?: (scenario: FilmScenarioSeed) => void;
   readonly initialArea?: WorkshopArea;
   readonly enableNotebook?: boolean;
+  readonly onOpenHistory?: () => void;
+  readonly onOpenSchool?: () => void;
 }) {
   const ui = copy[language];
   const pc = progressCopy[language];
@@ -81,6 +85,12 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const [filters, setFilters] = useState(() => ({ ...initialFilters, area: initialArea ?? "all" }));
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [academyView, setAcademyView] = useState<AcademyView>("overview");
+  const show = (section: Exclude<AcademyView,"overview">) => !enableNotebook || academyShows(academyView, section);
+  function revealCatalogue() {
+    if (enableNotebook && !academyShows(academyView,"workshops")) setAcademyView("workshops");
+    window.requestAnimationFrame(() => document.getElementById("film-workshop-filters")?.scrollIntoView({ block: "start" }));
+  }
   const rows = useMemo(() => {
     const seen = new Set<string>();
     return scenarios.flatMap(scenario => {
@@ -112,6 +122,8 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const practiceMap = useMemo(() => buildWorkshopPracticeMap(learningRows), [learningRows]);
   const studyRows = useMemo(() => rows.map(row => ({ ...row, workshopId: row.workshop.scenarioId })), [rows]);
   const portfolioRows = useMemo(() => rows.map(row => ({ id: row.id, workshopId: row.workshop.scenarioId, title: row.title, year: row.year, questions: row.workshop.questions })), [rows]);
+  const academySummary = useMemo(() => buildAcademySummary(portfolioRows, saved.data, notes), [portfolioRows, saved.data, notes]);
+  const nextRecommendation = recommendations[0];
   function toggleInterest(area: WorkshopArea) {
     const next = interests.includes(area) ? interests.filter(value => value !== area) : [...interests, area];
     setInterests(next);
@@ -144,18 +156,26 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   </section>;
 
   return <section className="film-info-catalogue film-workshop-catalogue">
+    {enableNotebook && <FilmAcademyDashboard language={language} view={academyView} onView={setAcademyView} summary={academySummary} next={nextRecommendation ? {id:nextRecommendation.row.id,title:nextRecommendation.row.title,started:nextRecommendation.started} : undefined} onOpen={openWorkshop} {...(onOpenHistory ? {history:onOpenHistory} : {})} {...(onOpenSchool ? {school:onOpenSchool} : {})} />}
     <h2>{WORKSHOP_TITLE[language]}</h2>
     <p>{ui.intro}</p>
     <p className="film-workshop-total"><strong>{rows.length}</strong> {ui.count} · <strong>{rows.reduce((n, row) => n + row.workshop.questions.length, 0)}</strong> {ui.tasks}</p>
+    <div className="film-academy-module" hidden={!show("workshops")}>
     <section className="film-workshop-progress">
       <h3>{pc.heading}</h3><p>{completed} / {rows.length} {pc.completed.toLocaleLowerCase()} · {answered} {pc.answered}</p>
       <progress max={Math.max(rows.length, 1)} value={completed} aria-label={pc.heading} />
       <div className="film-guide-filters" role="group" aria-label={pc.heading}>{(["all", "new", "started", "completed"] as const).map(status => <button type="button" key={status} aria-pressed={status === progressFilter} onClick={() => { setProgressFilter(status); setLimit(PAGE_SIZE); }}>{pc[status]} ({status === "all" ? rows.length : [...statusById.values()].filter(s => s.status === status).length})</button>)}</div>
       <p className="film-workshop-notice">{saved.available ? pc.local : pc.unavailable}</p>
     </section>
+    </div>
+    <div className="film-academy-module" hidden={!show("portfolio")}>
     <FilmWorkshopPortfolio rows={portfolioRows} progress={saved.data} language={language} onOpen={openWorkshop} onMerge={incoming => save(current => mergeWorkshopPortfolioBackup(current, incoming, portfolioRows).progress)} />
-    {enableNotebook && <FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} />}
+    </div>
+    {enableNotebook && <div className="film-academy-module" hidden={!show("studio")}><FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} /></div>}
+    <div className="film-academy-module" hidden={!show("study")}>
     <FilmStudyWorkspace rows={studyRows} notes={notes} language={language} onOpen={openWorkshop} enableNotebook={enableNotebook} />
+    </div>
+    <div className="film-academy-module" hidden={!show("learning")}>
     <section className="film-workshop-progress film-workshop-learning">
       <h3>{lc.interests}</h3>
       <div className="film-guide-filters" role="group" aria-label={lc.interests}>{WORKSHOP_AREAS.map(area => <button type="button" key={area} aria-pressed={interests.includes(area)} onClick={() => toggleInterest(area)}>{areaLabel(area)}</button>)}</div>
@@ -171,18 +191,20 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
         <strong>{areaLabel(area.area)}</strong><span>{area.answered}/{area.total} {pc.answered}</span>
         <div className="film-workshop-map-bar" aria-hidden="true"><i className="map-supported" style={{ flexGrow: area.supported }} /><i className="map-revisit" style={{ flexGrow: area.revisit }} /><i className="map-remaining" style={{ flexGrow: area.remaining }} /></div>
         <small>{area.supported} {mc.supported.toLocaleLowerCase()} · {area.revisit} {mc.revisit.toLocaleLowerCase()} · {area.remaining} {mc.remaining.toLocaleLowerCase()}</small>
-        <button type="button" className="filmverket-secondary-action" onClick={() => { setFilters({ ...initialFilters, area: area.area }); setProgressFilter("all"); setLimit(PAGE_SIZE); document.getElementById("film-workshop-filters")?.scrollIntoView({ block: "start" }); }}>{mc.review}</button>
+        <button type="button" className="filmverket-secondary-action" onClick={() => { setFilters({ ...initialFilters, area: area.area }); setProgressFilter("all"); setLimit(PAGE_SIZE); revealCatalogue(); }}>{mc.review}</button>
       </div>)}</div>
-      <details className="film-workshop-eras"><summary>{mc.eras}: {practiceMap.exploredDecades}/{practiceMap.decades.length}</summary><div className="film-workshop-eras-grid">{practiceMap.decades.map(era => <button key={era.decade} type="button" className="film-guide-card" onClick={() => { setFilters({ ...initialFilters, decade: String(era.decade) }); setProgressFilter("all"); setLimit(PAGE_SIZE); document.getElementById("film-workshop-filters")?.scrollIntoView({ block: "start" }); }}>
+      <details className="film-workshop-eras"><summary>{mc.eras}: {practiceMap.exploredDecades}/{practiceMap.decades.length}</summary><div className="film-workshop-eras-grid">{practiceMap.decades.map(era => <button key={era.decade} type="button" className="film-guide-card" onClick={() => { setFilters({ ...initialFilters, decade: String(era.decade) }); setProgressFilter("all"); setLimit(PAGE_SIZE); revealCatalogue(); }}>
         <strong>{era.decade}–{era.decade + 9}</strong><small>{era.explored}/{era.total} {mc.explored}</small><progress max={era.total} value={era.explored} aria-label={mc.explored} />
       </button>)}</div></details>
       <h3>{lc.paths}</h3><p>{lc.pathIntro}</p>
       <div className="film-workshop-paths">{paths.filter(path => path.total > 0).map(path => <div className="film-workshop-path" key={path.area}>
         <strong>{areaLabel(path.area)}</strong><span>{path.answered}/{path.total} {pc.answered} · {path.films} {ui.count}</span>
         <progress max={path.total} value={path.answered} aria-label={areaLabel(path.area)} />
-        <button type="button" className="filmverket-secondary-action" onClick={() => { setFilters({ ...initialFilters, area: path.area }); setProgressFilter("all"); setLimit(PAGE_SIZE); document.getElementById("film-workshop-filters")?.scrollIntoView({ block: "start" }); }}>{lc.browse}</button>
+        <button type="button" className="filmverket-secondary-action" onClick={() => { setFilters({ ...initialFilters, area: path.area }); setProgressFilter("all"); setLimit(PAGE_SIZE); revealCatalogue(); }}>{lc.browse}</button>
       </div>)}</div>
     </section>
+    </div>
+    <div className="film-academy-module" hidden={!show("workshops")}>
     <div className="film-guide-controls" id="film-workshop-filters">
       <label>{ui.search}<input type="search" value={filters.query} onChange={e => change("query", e.target.value)} /></label>
       <label>{ui.decade}<select value={filters.decade} onChange={e => change("decade", e.target.value)}><option value="all">{ui.all}</option>{decades.map(d => <option key={d} value={d}>{d}–{Number(d)+9}</option>)}</select></label>
@@ -197,5 +219,6 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     {!matches.length && <p>{ui.none}</p>}
     {matches.length > limit && <button type="button" className="filmverket-secondary-action" onClick={() => setLimit(n => n + PAGE_SIZE)}>{ui.more}</button>}
     <p className="film-workshop-notice">{ui.notice}</p>
+    </div>
   </section>;
 }
