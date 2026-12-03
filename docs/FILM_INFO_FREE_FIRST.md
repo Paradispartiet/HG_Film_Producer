@@ -103,3 +103,12 @@ Two individually retrieved Filmoteket catalog pages with matching title, year an
 - scenario_the_million_dollar_hotel_2000 — https://filmoteket.no/film/195084
 
 Deferred: the provider's list https://filmoteket.no/Films/FilmList/14 links The Seed of the Sacred Fig (196158), Four Daughters (195913), and Birds of Passage (193035), but individual pages were not retrievable in this review. Do not count them as confirmed direct records yet. Other retrieved pages (Memories of Murder, Vagabond, Lilja 4-ever, Journey to Italy, Certified Copy and 2046) were not added without an exact existing audited ID match.
+
+## Batch 7 — 2026-12-03
+
+Four individually retrieved Filmoteket catalog pages, indexed one to four months ago. Title and release year matched to existing exact registered film IDs. Norwegian library access only; no live loans or playback tested. All 70 prior library entries preserved, no commercial registry changes. Three previously deferred pages (196158, 195913, 193035) were retried directly and through the source collection but remain inaccessible to the retrieval tool; no claim of actual unavailability. Other candidates without exact existing ID evidence were deferred. 74 library records.
+
+- scenario_the_white_ribbon_2009 — https://filmoteket.no/film/195182
+- scenario_fjols_til_fjells_1957 — https://filmoteket.no/film/195887
+- scenario_de_dodes_tjern_1958 — https://filmoteket.no/film/195006
+- scenario_gategutter_1949 — https://filmoteket.no/film/166838
