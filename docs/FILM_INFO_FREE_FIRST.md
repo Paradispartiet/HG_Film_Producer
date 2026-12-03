@@ -112,3 +112,16 @@ Four individually retrieved Filmoteket catalog pages, indexed one to four months
 - scenario_fjols_til_fjells_1957 — https://filmoteket.no/film/195887
 - scenario_de_dodes_tjern_1958 — https://filmoteket.no/film/195006
 - scenario_gategutter_1949 — https://filmoteket.no/film/166838
+
+## Batch 8 — 2026-12-03
+
+Eight individually indexed Filmoteket catalog pages retrieved and matched to exact existing commercial registry IDs by title and director/cast. Catalog copies one to two months old; Norwegian access only, current loan/playback not tested. Flee is listed locally as 2020 but matched by director Jonas Poher Rasmussen and original title Flugt; The Rider is listed as 2018 but matches the 2017 Chloé Zhao film. Taxi is listed as Taxi Teheran; Alcarràs as Ferskenlunden i Catalonia. All previous 74 library rows preserved and no commercial registry change. Three previously deferred individual links still inaccessible via the retrieval tool; not a determination of availability. 82 library records.
+
+- scenario_flee_2021 — https://filmoteket.no/film/195139
+- scenario_monster_kore_eda_2023 — https://filmoteket.no/film/196242
+- scenario_the_impossible_2012 — https://filmoteket.no/film/194928
+- scenario_the_big_sick_2017 — https://filmoteket.no/film/184487
+- scenario_the_rider_2017 — https://filmoteket.no/film/189808
+- scenario_slumdog_millionaire_2008 — https://filmoteket.no/film/137206
+- scenario_taxi_2015 — https://filmoteket.no/film/180050
+- scenario_alcarras_2022 — https://filmoteket.no/film/195399
