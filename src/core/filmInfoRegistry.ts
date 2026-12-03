@@ -9,6 +9,8 @@ export type RegisteredFilmOffer = {
   readonly verifiedOn: string;
   readonly partner: FilmAffiliatePartner;
   readonly edition?: string;
+  // Historical catalogue metadata, not live availability or playback evidence.
+  readonly norwegianSubtitlesCatalogRetrievedOn?: string;
 };
 // Indexed provider pages only. Availability stays unverified until separately evidenced.
 export const registeredOffers: readonly RegisteredFilmOffer[] = [
@@ -16,7 +18,7 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
     "filmId": "scenario_back_to_the_future_1985",
     "market": "no",
     "provider": "SF Anytime",
-    "url": "https://www.sfanytime.com/no/movie/back-to-the-future",
+    "url": "https://www.sfanytime.com/no/movie/back-to-the-future","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04",
     "verifiedOn": "2026-11-29",
     "partner": "sf-anytime"
   },
@@ -24,7 +26,7 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
     "filmId": "scenario_blade_runner_1982",
     "market": "no",
     "provider": "SF Anytime",
-    "url": "https://www.sfanytime.com/no/movie/blade-runner",
+    "url": "https://www.sfanytime.com/no/movie/blade-runner","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04",
     "verifiedOn": "2026-11-29",
     "partner": "sf-anytime"
   },
@@ -32,7 +34,7 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
     "filmId": "scenario_pulp_fiction_1994",
     "market": "no",
     "provider": "SF Anytime",
-    "url": "https://www.sfanytime.com/no/movie/pulp-fiction",
+    "url": "https://www.sfanytime.com/no/movie/pulp-fiction","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04",
     "verifiedOn": "2026-11-29",
     "partner": "sf-anytime"
   },
@@ -40,7 +42,7 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
     "filmId": "scenario_titanic_1997",
     "market": "no",
     "provider": "SF Anytime",
-    "url": "https://www.sfanytime.com/no/movie/titanic",
+    "url": "https://www.sfanytime.com/no/movie/titanic","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04",
     "verifiedOn": "2026-11-29",
     "partner": "sf-anytime"
   },
@@ -48,26 +50,26 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
     "filmId": "scenario_the_matrix_1999",
     "market": "no",
     "provider": "SF Anytime",
-    "url": "https://www.sfanytime.com/no/movie/the-matrix",
+    "url": "https://www.sfanytime.com/no/movie/the-matrix","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04",
     "verifiedOn": "2026-11-29",
     "partner": "sf-anytime"
   },
-  {"filmId":"scenario_forrest_gump_1994","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/forrest-gump","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_the_truman_show_1998","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/truman-show","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_the_terminator_1984","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-terminator","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_aliens_1986","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/aliens-special-edition","verifiedOn":"2026-11-29","partner":"sf-anytime","edition":"Special Edition"},
-  {"filmId":"scenario_et_the_extra_terrestrial_1982","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/et-extra-terrestrial","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_toy_story_1995","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/toy-story","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_the_piano_1993","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-piano","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_moonlight_2016","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/moonlight","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_the_social_network_2010","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-social-network","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_dunkirk_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dunkirk","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_forrest_gump_1994","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/forrest-gump","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_truman_show_1998","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/truman-show","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_terminator_1984","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-terminator","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_aliens_1986","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/aliens-special-edition","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime","edition":"Special Edition"},
+  {"filmId":"scenario_et_the_extra_terrestrial_1982","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/et-extra-terrestrial","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_toy_story_1995","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/toy-story","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_piano_1993","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-piano","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_moonlight_2016","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/moonlight","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_the_social_network_2010","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-social-network","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_dunkirk_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dunkirk","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_brokeback_mountain_2005","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/brokeback-mountain","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_oppenheimer_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/oppenheimer","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_oppenheimer_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/oppenheimer","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_collateral_2004","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/collateral","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_zodiac_2007","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/zodiac","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_avatar_2009","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/avatar","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_barbie_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/barbie","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_barbie_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/barbie","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_dune_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dune-","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_dune_part_two_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/dune-part-2","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_get_out_2017","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/get-out","verifiedOn":"2026-11-29","partner":"sf-anytime"},
@@ -78,12 +80,12 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_the_substance_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-substance","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_anora_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/anora","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_poor_things_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/poor-things","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_perfect_days_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/perfect-days","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_perfect_days_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/perfect-days","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_goodfellas_1990","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/goodfellas","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_parasite_2019","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/parasite","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_parasite_2019","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/parasite","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_decision_to_leave_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/decision-to-leave","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_the_brutalist_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-brutalist","verifiedOn":"2026-11-29","partner":"sf-anytime"},
-  {"filmId":"scenario_drive_my_car_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/drive-my-car","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+  {"filmId":"scenario_drive_my_car_2021","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/drive-my-car","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_flow_2024","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/flow","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_the_zone_of_interest_2023","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-zone-of-interest","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_gravity_2013","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/gravity","verifiedOn":"2026-11-29","partner":"sf-anytime"},
