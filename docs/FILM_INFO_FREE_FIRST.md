@@ -192,3 +192,13 @@ Add a distinct four-language ad-supported access type, included in free filter b
 - scenario_paris_texas_1984 — https://watch.plex.tv/no/movie/paris-texas-1984 (146 min)
 - scenario_8_1_2_1963 — https://watch.plex.tv/no/movie/81-2 (139 min)
 - scenario_down_by_law_1986 — https://watch.plex.tv/no/movie/down-by-law (107 min)
+
+## Plex batch 3 — 2026-12-03
+
+Five exact existing IDs without a prior free route. Indexed individual Norwegian-language provider pages explicitly show Se gratis, matching title/year/director/runtime. Direct open of some canonical URLs failed; retain exact indexed URLs, not inferred alternatives. Indexed pages are three weeks to three months old. Norwegian playback rights, actual playback and subtitles not confirmed. Deferred Winter's Bone (Norwegian category listing and Danish individual page, but no retrieved Norwegian individual page); excluded wrong-title The Hunt (2016) and The Host (2013), and titles without a matched ID. 21 Plex routes; 119 audited no-cost routes under the previous counting convention. All previous entries and paid registry unchanged.
+
+- scenario_leaving_las_vegas_1995 — https://watch.plex.tv/no/movie/leaving-las-vegas-1995?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1 — Mike Figgis, 111 min; indexed 3 weeks ago.
+- scenario_ex_machina_2014 — https://watch.plex.tv/no/movie/ex-machina?context.groupID=moreFromCredits&context.groupIndex=0&context.itemIndex=19&context.page=activityDetail&detailsSource=discover — Alex Garland, 108 min; indexed 3 weeks ago.
+- scenario_another_round_2020 — https://watch.plex.tv/no/movie/another-round — Thomas Vinterberg, 116 min; indexed 3 months ago.
+- scenario_requiem_for_a_dream_2000 — https://watch.plex.tv/no/movie/requiem-for-a-dream — Darren Aronofsky, 101 min; indexed 1 month ago.
+- scenario_inland_empire_2006 — https://watch.plex.tv/no/movie/inland-empire-2006 — David Lynch, 180 min; indexed 1 month ago.
