@@ -1,0 +1,66 @@
+# FilmInfo — free-first policy (2026-12-01)
+
+Review every one of the 614 audited film IDs for lawful no-cost access, including films with paid links. Prioritize full official archive streams and rights-holder releases, then zero-cost library loans (Filmoteket, Filmbib, Cineast as applicable in Norway), then paid subscriptions and rental/purchase. Do not infer rights from a user upload or US public-domain status. Do not count clips as full-film access, catalog listings as playback confirmation, or library loans as no-login access. Link externally, do not copy films. Record identity, region, access type, source URL, review date and restrictions. Unknown is not unavailable. Existing paid registry and affiliate gate are unchanged.
+
+Pilot: 11 Filmoteket pages, one full archive page and one archive excerpt. Sources are retrieved catalog copies, not live playback tests. Filmoteket requires a participating library card, remaining quota and Norwegian IP (https://filmoteket.no/faq). Corbett-Fitzsimmons is a 3-minute excerpt, not the original full-length work. The Lonely Villa has an approximately 10-minute digital viewing copy. The existing five archive links remain. Audit scope remains 614; no claim that all are reviewed.
+
+- scenario_the_lonely_villa_1909 — archive — https://www.loc.gov/item/2015600152/
+- scenario_the_corbett_fitzsimmons_fight_1897 — excerpt — https://www.loc.gov/item/2023602024/
+- scenario_close_2022 — library — https://filmoteket.no/film/195291
+- scenario_the_worst_person_in_the_world_2021 — library — https://filmoteket.no/film/194471
+- scenario_perfect_days_2023 — library — https://filmoteket.no/film/195642
+- scenario_drive_my_car_2021 — library — https://filmoteket.no/film/194981
+- scenario_ali_fear_eats_the_soul_1974 — library — https://filmoteket.no/film/195099
+- scenario_there_is_no_evil_2020 — library — https://filmoteket.no/film/193479
+- scenario_the_eight_mountains_2022 — library — https://filmoteket.no/film/196026
+- scenario_infernal_affairs_2002 — library — https://filmoteket.no/film/195294
+- scenario_the_seventh_seal_1957 — library — https://filmoteket.no/film/55538
+- scenario_pans_labyrinth_2006 — library — https://filmoteket.no/film/181378
+- scenario_beasts_of_the_southern_wild_2012 — library — https://filmoteket.no/film/168262
+
+## Batch 2 — 2026-12-01
+
+22 individual Filmoteket catalog pages retrieved and matched to exact audited film IDs. Source index: https://filmoteket.no/news/193 (published 2026-06-23); five additional links followed from the Citizen Kane and In the Mood for Love pages. Sherlock Jr. and Sans Soleil direct pages could not be retrieved; other index films without exact audited IDs were not added. Ali is already registered. All earlier rows preserved. Catalog snapshots, not tested loans; geographic and library quota restrictions apply. The Great Train Robbery archive record notes incomplete holdings; review the exact digital version before claiming a complete edition. No commercial registry changes. 37 audited film IDs have registered non-excerpt free/library routes (not confirmed playback).
+
+- scenario_citizen_kane_1941 — https://filmoteket.no/film/196065
+- scenario_in_the_mood_for_love_2000 — https://filmoteket.no/film/191852
+- scenario_beau_travail_1999 — https://filmoteket.no/film/194094
+- scenario_persona_1966 — https://filmoteket.no/film/60484
+- scenario_the_passion_of_joan_of_arc_1928 — https://filmoteket.no/film/185023
+- scenario_playtime_1967 — https://filmoteket.no/film/195751
+- scenario_portrait_of_a_lady_on_fire_2019 — https://filmoteket.no/film/190034
+- scenario_8_1_2_1963 — https://filmoteket.no/film/63439
+- scenario_m_1931 — https://filmoteket.no/film/194183
+- scenario_moonlight_2016 — https://filmoteket.no/film/194039
+- scenario_daughters_of_the_dust_1991 — https://filmoteket.no/film/191397
+- scenario_casablanca_1942 — https://filmoteket.no/film/196047
+- scenario_the_red_shoes_1948 — https://filmoteket.no/film/191987
+- scenario_modern_times_1936 — https://filmoteket.no/film/183174
+- scenario_chungking_express_1994 — https://filmoteket.no/film/191854
+- scenario_parasite_2019 — https://filmoteket.no/film/190029
+- scenario_the_general_1926 — https://filmoteket.no/film/189939
+- scenario_happy_together_1997 — https://filmoteket.no/film/193643
+- scenario_still_life_2006 — https://filmoteket.no/film/122219
+- scenario_days_of_being_wild_1990 — https://filmoteket.no/film/195370
+- scenario_the_umbrellas_of_cherbourg_1964 — https://filmoteket.no/film/186953
+- scenario_oslo_august_31st_2011 — https://filmoteket.no/film/195893
+
+## Batch 3 — 2026-12-03
+
+15 additional individual Filmoteket pages retrieved and matched to audited IDs; source collections https://filmoteket.no/Films/FilmList/43 and https://filmoteket.no/Films/FilmList/14 plus individual catalog searches. Pot-au-feu is listed with a 2024 local release, matched to 2023 film by director and cast. Cached pages range from 1 to 10 months old; no live borrowing or playback verified. The Quiet Girl and Past Lives do not have exact IDs in the audited inventory and are not counted. Three inaccessible individual routes omitted. The Great Train Robbery's exact digital edition could not be rechecked, so its existing link is preserved but classified as completeness unconfirmed and excluded from free full-film filter and counts. 48 Filmoteket records plus 3 other audited non-excerpt archive routes (51 total, not verified playback). All previous URLs preserved; no commercial registry changes.
+
+- scenario_ida_2013 — https://filmoteket.no/film/175105
+- scenario_aftersun_2022 — https://filmoteket.no/film/195524
+- scenario_cache_2005 — https://filmoteket.no/film/195181
+- scenario_everything_everywhere_all_at_once_2022 — https://filmoteket.no/film/195221
+- scenario_sirat_2025 — https://filmoteket.no/film/196365
+- scenario_the_pot_au_feu_2023 — https://filmoteket.no/film/195670
+- scenario_amelie_2001 — https://filmoteket.no/film/10008
+- scenario_blue_is_the_warmest_colour_2013 — https://filmoteket.no/film/173129
+- scenario_titane_2021 — https://filmoteket.no/film/194803
+- scenario_three_colours_red_1994 — https://filmoteket.no/film/183180
+- scenario_amour_2012 — https://filmoteket.no/film/169644
+- scenario_the_double_life_of_veronique_1991 — https://filmoteket.no/film/181508
+- scenario_a_hero_2021 — https://filmoteket.no/film/195113
+- scenario_quo_vadis_aida_2020 — https://filmoteket.no/film/195021
+- scenario_shoplifters_2018 — https://filmoteket.no/film/194517
