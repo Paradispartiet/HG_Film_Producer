@@ -1,7 +1,7 @@
 import { useMemo,useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import { WORKSHOP_AREAS } from "../../core/filmWorkshopLearning";
-import { PROJECTS_KEY,PROJECT_FORMATS,PROJECT_PHASES,MAX_PROJECTS,MAX_REFERENCES,parseFilmProjects,addFilmProject,updateFilmProject,recommendProjectReferences,type FilmProject,type ProjectFormat,type ProjectPhase,type InspirationFilm } from "../../core/filmPersonalProjects";
+import { PROJECTS_KEY,PROJECT_FORMATS,PROJECT_PHASES,MAX_PROJECTS,MAX_REFERENCES,addFilmProject,updateFilmProject,recommendProjectReferences,type FilmProject,type ProjectFormat,type ProjectPhase,type InspirationFilm } from "../../core/filmPersonalProjects";
 import { searchStudyFilms } from "../../core/filmWorkshopStudy";
 
 const copy={
@@ -13,9 +13,8 @@ const copy={
 const craftCopy={nb:{editing:"Klipping",research:"Research og produksjon"},en:{editing:"Editing",research:"Research and production"},fr:{editing:"Montage",research:"Recherche et production"},pt:{editing:"Montagem",research:"Investigação e produção"}};
 type Row=InspirationFilm & {readonly directors:readonly string[]};
 
-export function FilmPersonalStudio({rows,language,onOpen}:{readonly rows:readonly Row[];readonly language:FilmWorkLanguage;readonly onOpen:(id:string)=>void}){
+export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChange}:{readonly rows:readonly Row[];readonly language:FilmWorkLanguage;readonly onOpen:(id:string)=>void;readonly projects:readonly FilmProject[];readonly onProjectsChange:(projects:readonly FilmProject[])=>void}){
  const ui=copy[language];
- const [projects,setProjects]=useState(()=>{try{return parseFilmProjects(window.localStorage.getItem(PROJECTS_KEY));}catch{return [];}});
  const [active,setActive]=useState("");
  const [format,setFormat]=useState<ProjectFormat>("short");
  const [query,setQuery]=useState("");
@@ -26,7 +25,7 @@ export function FilmPersonalStudio({rows,language,onOpen}:{readonly rows:readonl
  const selected=projects.find(p=>p.id===active)??projects[0];
  const matches=useMemo(()=>searchStudyFilms(rows,query),[rows,query]);
  const byId=useMemo(()=>new Map(rows.map(row=>[row.workshopId,row])),[rows]);
- function persist(next:readonly FilmProject[]){setProjects([...next]);try{window.localStorage.setItem(PROJECTS_KEY,JSON.stringify(next));setFailed(false);}catch{setFailed(true);}}
+ function persist(next:readonly FilmProject[]){onProjectsChange([...next]);try{window.localStorage.setItem(PROJECTS_KEY,JSON.stringify(next));setFailed(false);}catch{setFailed(true);}}
  function edit(change:Parameters<typeof updateFilmProject>[2]){if(selected)persist(updateFilmProject(projects,selected.id,change));}
  function attach(id:string){if(selected&&byId.has(id)&&selected.references.length<MAX_REFERENCES){edit({references:[...selected.references,id]});setCandidate("");}}
  function craft(area:typeof WORKSHOP_AREAS[number]){return area==="editing"||area==="research"?craftCopy[language][area]:ui[area];}
