@@ -297,3 +297,29 @@ Norgesfilm, the operator of Filmoteket, explicitly states that all films have No
 - https://www.sfanytime.com/no/movie/tenet — 2020; indexed 1 month(s) ago.
 - https://www.sfanytime.com/no/movie/top-gun-maverick — 2022; indexed 3 month(s) ago.
 - https://www.sfanytime.com/no/movie/sinners — 2025; indexed 3 month(s) ago.
+
+## SF Anytime historical subtitle catalogue batch 3 — 2026-12-04
+
+21 additional individual Norwegian SF Anytime catalogue pages explicitly list Norsk in the subtitle field, in indexed copies one to two months old. Each exact registered URL, market, partner and canonical ID checked. Ex Machina has provider year 2015 versus canonical 2014; title, director Alex Garland, lead cast and runtime 108 minutes establish identity. Excluded RoboCop (2014, not the registered 1987 film), Mad Max: Fury Road Black and Chrome Edition (different edition), and search results without exact title/URL evidence. Raging Bull, Boyhood, The Hateful Eight, Before Sunset, Vertigo and Blue Jasmine remain unmarked from this search. Retrieval date is not observation date. 61/234 SF Anytime rows tagged; 96 previous free-route subtitle labels retained (157 total). No current availability, prices, affiliate status or playback asserted. All previous registry records preserved byte-for-byte apart from 21 added metadata fields. Runtime tests pending.
+
+- https://www.sfanytime.com/no/movie/children-of-men — canonical 2006; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/slumdog-millionaire — canonical 2008; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/ex-machina — canonical 2014; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/eyes-wide-shut — canonical 1999; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-shining — canonical 1980; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/gran-torino — canonical 2008; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/fargo — canonical 1996; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-big-lebowski — canonical 1998; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/no-country-for-old-men — canonical 2007; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/her — canonical 2013; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/lost-in-translation- — canonical 2003; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/taxi-driver — canonical 1976; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/district-9 — canonical 2009; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/into-the-wild — canonical 2007; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/midnight-in-paris — canonical 2011; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/groundhog-day — canonical 1993; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-pianist — canonical 2002; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/nightcrawler — canonical 2014; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/room — canonical 2015; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/before-sunrise — canonical 1995; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-favourite — canonical 2018; indexed 1 month(s) ago.
