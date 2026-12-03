@@ -247,3 +247,28 @@ Show a localized "Norwegian subtitles listed" label only on the two existing Cin
 ## Filmoteket provider-level subtitle policy — 2026-12-04
 
 Norgesfilm, the operator of Filmoteket, explicitly states that all films have Norwegian subtitles and metadata as part of universal design: https://norgesfilm.no/filmoteket/ (retrieved 2026-12-04). Filmoteket's own FAQ explains how to activate subtitles and use screen-reader support: https://filmoteket.no/faq . Six individual film pages were retrieved in this review (Close 195291, Perfect Days 195642, Drive My Car 194981, Dahomey 195802, On Body and Soul 184748, Columbus 195778); their public metadata identifies spoken language, not individual subtitle tracks. Consequently use a separate localized provider-policy label for Filmoteket rather than setting title-level subtitle flags. All 94 Filmoteket entries now display this label; two Cineast entries retain their distinct individual catalogue label. No playback test, no claim of SDH or complete captioning. No new viewing routes, all 126 previously registered no-cost routes retained. Static checks: 94 Filmoteket rows and two individual flags, all four locale keys added. Runtime tests pending.
+
+## SF Anytime historical subtitle catalogue pilot — 2026-12-04
+
+20 exact registered Norwegian SF Anytime URLs retrieved with Norwegian (Norsk/Norska) explicitly listed in the subtitle section. Source snapshots are approximately one to six months old, as recorded below; retrieval date is NOT the provider observation date. Some /no pages have Swedish UI labels. SF Anytime's policy is not universal: older Norwegian films usually lack Norwegian subtitles and foreign films normally offer Nordic subtitles, with exceptions: https://www.sfanytime.com/no/support/article/har-alle-filmene-undertekster . Brokeback Mountain could not be retrieved and was not tagged. Drive My Car provider release year 2022 vs canonical 2021 matched by title, director and 179-minute duration; Parasite cast metadata has a director-credit anomaly but plot/title/year/cast match. The historical catalogue label is localized in four languages and independent of availability. Current confirmed subtitle data, including a negative value, takes precedence. No price, availability snapshot or affiliate status changed. Registry inspection: 505 commercial entries, of which 234 are SF Anytime (not the older 212 count); 20 have the new evidence field. Static checks: exact unique URL matching, full original registry recovered after stripping the new metadata, four locale labels. No live playback or runtime test.
+
+- https://www.sfanytime.com/no/movie/back-to-the-future — indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/blade-runner — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/pulp-fiction — indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/titanic — indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/the-matrix — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/drive-my-car — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/parasite — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/moonlight — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/dunkirk — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/barbie — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-piano — indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/forrest-gump — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/truman-show — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-terminator — indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/aliens-special-edition — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/et-extra-terrestrial — indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/toy-story — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-social-network — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/oppenheimer — indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/perfect-days — indexed 1 month ago.
