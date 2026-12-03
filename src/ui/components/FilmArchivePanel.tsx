@@ -91,7 +91,11 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_the_rider_2017","title":"The Rider","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/189808","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_slumdog_millionaire_2008","title":"Slumdog Millionaire","year":2008,"provider":"Filmoteket","url":"https://filmoteket.no/film/137206","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_taxi_2015","title":"Taxi","year":2015,"provider":"Filmoteket","url":"https://filmoteket.no/film/180050","market":"no","kind":"library","reviewedOn":"2026-12-03"},
-  {"id":"scenario_alcarras_2022","title":"Alcarràs","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/195399","market":"no","kind":"library","reviewedOn":"2026-12-03"}
+  {"id":"scenario_alcarras_2022","title":"Alcarràs","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/195399","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_woman_at_war_2018","title":"Woman at War","year":2018,"provider":"Filmoteket","url":"https://filmoteket.no/film/190593","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_great_beauty_2013","title":"The Great Beauty","year":2013,"provider":"Filmoteket","url":"https://filmoteket.no/film/174301","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_my_skinny_sister_2015","title":"My Skinny Sister","year":2015,"provider":"Filmoteket","url":"https://filmoteket.no/film/180049","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_phoenix_2014","title":"Phoenix","year":2014,"provider":"Filmoteket","url":"https://filmoteket.no/film/179581","market":"no","kind":"library","reviewedOn":"2026-12-03"}
 ];
 const copy = {
   "nb": {
