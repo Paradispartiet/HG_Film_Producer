@@ -210,3 +210,10 @@ Three first-free film IDs matched against the existing paid registry or scenario
 - scenario_the_broken_circle_breakdown_2012 — https://watch.plex.tv/no/movie/the-broken-circle-breakdown — Felix van Groeningen, 111 min; indexed 3 months ago.
 - scenario_buffalo_66_1998 — https://watch.plex.tv/no/movie/buffalo-66 — Vincent Gallo, 109 min; indexed 2 months ago.
 - scenario_tangerines_2013 — https://watch.plex.tv/no/movie/tangerines — Zaza Urushadze, 86 min; indexed 2 months ago.
+
+## Plex batch 4 extension — 2026-12-04
+
+Two indexed individual Norwegian-language pages explicitly display Se gratis. Hunger (2008), Steve McQueen, 96 min: indexed last week, first free route. The Florida Project (2017), Sean Baker, 111 min: indexed three months ago, additional free-with-ads option alongside its existing Filmoteket entry. The exact IDs and unique provider URLs were checked; no prior entries removed. Actual playback, Norway-specific entitlement, and subtitles remain unverified. Winter's Bone is listed in Plex's Norwegian drama and mystery free catalogues, but its Norwegian individual page could not be retrieved. True Romance is listed as free on the Norwegian homepage but the direct individual page could not be retrieved. These are leads only and not counted. 26 Plex routes and 124 no-cost routes under the prior audited counting convention.
+
+- scenario_hunger_2008 — https://watch.plex.tv/no/movie/hunger-2008?context.unit=HC
+- scenario_the_florida_project_2017 — https://watch.plex.tv/no/movie/the-florida-project
