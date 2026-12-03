@@ -1,7 +1,7 @@
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 
-type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed"; readonly reviewedOn?: string };
+type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official"; readonly reviewedOn?: string };
 const films: readonly ArchiveFilm[] = [
   { id: "scenario_blacksmith_scene_1893", title: "Blacksmith Scene", year: 1893, provider: "National Film Preservation Foundation", url: "https://www.m.filmpreservation.org/dvds-and-books/clips/blacksmithing-scene-1893", edition: "MoMA print · music by Martin Marks" },
   { id: "scenario_workers_leaving_lumiere_factory_1895", title: "Workers Leaving the Lumière Factory", year: 1895, provider: "Yanco / Film Fest Gent", url: "https://yanco.be/en/index/workers-leaving-lumiere-factory" },
@@ -99,7 +99,8 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_the_gold_rush_1925","title":"The Gold Rush","year":1925,"provider":"Filmoteket","url":"https://filmoteket.no/film/185820","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_it_s_a_wonderful_life_1946","title":"It's a Wonderful Life","year":1946,"provider":"Filmoteket","url":"https://filmoteket.no/film/195745","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_night_of_the_living_dead_1968","title":"Night of the Living Dead","year":1968,"provider":"Filmoteket","url":"https://filmoteket.no/film/195028","market":"no","kind":"library","reviewedOn":"2026-12-03"},
-  {"id":"scenario_victoria_2015","title":"Victoria","year":2015,"provider":"Filmoteket","url":"https://filmoteket.no/film/180046","market":"no","kind":"library","reviewedOn":"2026-12-03"}
+  {"id":"scenario_victoria_2015","title":"Victoria","year":2015,"provider":"Filmoteket","url":"https://filmoteket.no/film/180046","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_come_and_see_1985","title":"Come and See","year":1985,"provider":"Mosfilm / YouTube","url":"https://www.youtube.com/watch?v=zjIiApN6cfg","kind":"official","reviewedOn":"2026-12-03"}
 ];
 const copy = {
   "nb": {
@@ -107,6 +108,7 @@ const copy = {
     "note": "Registrerte visningssider, ikke bekreftet avspilling. Biblioteklån krever lånekort hos et deltakende bibliotek og ledig lånekvote. Arkivets vilkår og geografiske begrensninger gjelder.",
     "library": "Gratis med lånekort",
     "archive": "Gratis arkivvisning",
+    "official": "Gratis offisiell fullfilm",
     "excerpt": "Arkivutdrag (ikke hele filmen)",
     "unconfirmed": "Arkivkopi (fullstendighet ikke bekreftet)"
   },
@@ -115,6 +117,7 @@ const copy = {
     "note": "Registered viewing pages, not confirmed playback. Library loans require a participating library card and remaining loan allowance. Archive terms and regional restrictions apply.",
     "library": "Free with library card",
     "archive": "Free archive viewing",
+    "official": "Free official full film",
     "excerpt": "Archive excerpt (not the full film)",
     "unconfirmed": "Archive copy (completeness unconfirmed)"
   },
@@ -123,6 +126,7 @@ const copy = {
     "note": "Pages de visionnage recensées, lecture non confirmée. Le prêt nécessite une carte de bibliothèque participante et un quota disponible. Conditions et restrictions géographiques des archives applicables.",
     "library": "Gratuit avec carte de bibliothèque",
     "archive": "Visionnage gratuit aux archives",
+    "official": "Film intégral officiel gratuit",
     "excerpt": "Extrait d’archive (pas le film entier)",
     "unconfirmed": "Copie d’archive (intégralité non confirmée)"
   },
@@ -131,6 +135,7 @@ const copy = {
     "note": "Páginas de visualização registadas, reprodução não confirmada. O empréstimo exige um cartão de biblioteca participante e quota disponível. Aplicam-se as condições e restrições geográficas do arquivo.",
     "library": "Grátis com cartão de biblioteca",
     "archive": "Visualização gratuita no arquivo",
+    "official": "Filme completo oficial gratuito",
     "excerpt": "Excerto de arquivo (não é o filme completo)",
     "unconfirmed": "Cópia de arquivo (integralidade não confirmada)"
   }
@@ -145,7 +150,7 @@ function getViewingEntries(filmId: string, title: string, year: number, market: 
 }
 
 export function getFilmArchiveEntries(filmId: string, title: string, year: number, market: FilmAffiliateMarket) {
-  return getViewingEntries(filmId, title, year, market).filter(film => film.kind !== "library");
+  return getViewingEntries(filmId, title, year, market).filter(film => film.kind !== "library" && film.kind !== "official");
 }
 
 function isFullFilm(film: ArchiveFilm) {
