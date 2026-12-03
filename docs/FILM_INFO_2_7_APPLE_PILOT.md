@@ -473,3 +473,11 @@ Twelve additional SF Anytime provider alternatives for already covered films, ea
 - scenario_lawrence_of_arabia_1962 (4 months, Norwegian UI): https://www.sfanytime.com/no/movie/lawrence-of-arabia
 - scenario_2001_a_space_odyssey_1968 (3 months, Norwegian UI): https://www.sfanytime.com/no/movie/2001-a-space-odyssey
 - scenario_in_the_name_of_the_father_1993 (6 months, Finnish UI, Norwegian synopsis): https://www.sfanytime.com/no/movie/in-the-name-of-the-father
+
+## Thirty-second batch — 2026-12-01
+
+Three first-link films matched to directly retrieved Norwegian-route catalog copies. Apple pages are not proof of transactional offers; SF page has mixed locale. Ghost World and Run Lola Run excluded (Norwegian availability not found); The Collective (2023), Memoria (2016), and Drømmen (2006) are wrong films. Godzilla Minus One appears on Norwegian Netflix in third-party listings, not a confirmed purchase link. Other inaccessible routes not registered; not proof of unavailability. No current rent/buy, price, subtitles or affiliate confirmation. All 500 previous entries preserved; 503 unique URLs, 339 of 614 audited IDs covered. JSON, exact ID and duplicate checks passed.
+
+- scenario_collective_2020 (Alexander Nanau; Norway footer; 2019 premiere versus 2020 US release; 4-month-old copy, Norwegian subtitles not shown in Norwegian copy): https://tv.apple.com/no/movie/collective/umc.cmc.iwnl7n111ztb91m0flp0ocd8
+- scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014 (Roy Andersson, 2014; Norway footer, Norwegian subtitles listed; copy 4 months old): https://tv.apple.com/no/movie/a-pigeon-sat-on-a-branch-reflecting-on-existence/umc.cmc.1uc6ux3mln3k2mfr4qbylh1q7
+- scenario_wheel_of_fortune_and_fantasy_2021 (Ryusuke Hamaguchi, 2021; title order varies on provider page; Norwegian synopsis and subtitles, Swedish UI; copy 5 months old, historical price indication): https://www.sfanytime.com/no/movie/wheel-of-fortune-and-fantasy
