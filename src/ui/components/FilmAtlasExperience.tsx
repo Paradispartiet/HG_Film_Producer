@@ -263,7 +263,7 @@ function FilmAnalysisPage({ brief, language, onOpenDirector, onPlayCase, onSelec
         {canEmbedCover(cover) && <a href={coverSource(cover)} target="_blank" rel="noopener noreferrer">
           <img src={coverImage(cover)} alt={scenario.film.title + " — " + cover.credit} width={cover.width} height={cover.height} loading="lazy" referrerPolicy="no-referrer" style={{ display: "block", width: "100%", height: "auto", objectFit: "contain" }} />
         </a>}
-        <figcaption style={{ fontSize: "0.8rem" }}>{cover.credit} · {cover.posterYear} · <a href={coverSource(cover)} target="_blank" rel="noopener noreferrer">Wikimedia Commons · {cover.status === "public-domain-us" ? "Public domain (US)" : cover.status === "public-domain-origin-link-only" ? "Public domain (Japan) · source" : "Public domain"}</a></figcaption>
+        <figcaption style={{ fontSize: "0.8rem" }}>{cover.credit} · {cover.posterYear} · <a href={coverSource(cover)} target="_blank" rel="noopener noreferrer">Wikimedia Commons · {cover.status === "public-domain-us" ? "Public domain (US)" : cover.status === "public-domain-us-link-only" ? "Public domain (US) · source" : cover.status === "public-domain-origin-link-only" ? "Public domain (Japan) · source" : "Public domain"}</a></figcaption>
       </figure>}
       <p className="film-analysis-logline">{presentFilmCaseContent(language, brief.briefType, brief.scenarioId, brief.logline)}</p>
       <FilmInfoPanel filmId={scenario.id} title={scenario.film.title} year={scenario.film.year} language={language} />
