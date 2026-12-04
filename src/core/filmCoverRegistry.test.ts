@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
-  assert.equal(filmCovers.length, 66);
-  assert.equal(filmCovers.filter(canEmbedCover).length, 57);
+  assert.equal(filmCovers.length, 67);
+  assert.equal(filmCovers.filter(canEmbedCover).length, 58);
   assert.equal(new Set(filmCovers.map(cover => cover.filmId)).size, filmCovers.length);
   for (const cover of filmCovers) {
     assert.equal(getFilmCover(cover.filmId), cover);
@@ -105,4 +105,11 @@ test("new poster sources preserve release years and unresolved rights holds", ()
   const orochi = getFilmCover("scenario_orochi_1925");
   assert.ok(orochi);
   assert.equal(canEmbedCover(orochi), false);
+});
+
+test("Wonderful Life uses canonical original poster file, not the redirect or movie still", () => {
+  const cover = getFilmCover("scenario_it_s_a_wonderful_life_1946");
+  assert.ok(cover);
+  assert.equal(cover.file, "It\x27s_a_Wonderful_Life_(1946_poster).jpeg");
+  assert.equal(cover.height, 3000);
 });
