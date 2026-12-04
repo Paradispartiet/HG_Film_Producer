@@ -2682,3 +2682,26 @@ test("Norwegian provisional film exercises have distinct localized alternatives 
     }
   }
 });
+
+test("Every Norwegian alternative has distinct localized choice consequences without changing the recommended answer", () => {
+  const questions = norwegianCanonSourceWorkshops.flatMap(workshop => [...workshop.questions]);
+  assert.equal(questions.length, 96);
+  for (const language of FILMWORK_LANGUAGES) {
+    const consequences: string[] = [];
+    for (const question of questions) {
+      for (const option of question.options) {
+        if (option.id === question.bestSupportedOptionId) {
+          assert.ok(!("consequence" in option), question.id + ": recommended answer uses the common rationale");
+        } else {
+          assert.ok("consequence" in option, question.id + ":" + option.id + ": missing consequence");
+          const localized = option.consequence[language].trim();
+          assert.ok(localized.length >= 35, question.id + ":" + language + ": missing substantive consequence");
+          assert.notEqual(localized, option.label[language].trim(), question.id + ": consequence must explain rather than repeat the choice");
+          consequences.push(localized);
+        }
+      }
+    }
+    assert.equal(consequences.length, 192);
+    assert.equal(new Set(consequences).size, 192, language + ": repeated consequence feedback");
+  }
+});
