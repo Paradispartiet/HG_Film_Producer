@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
-  assert.equal(filmCovers.length, 60);
-  assert.equal(filmCovers.filter(canEmbedCover).length, 53);
+  assert.equal(filmCovers.length, 61);
+  assert.equal(filmCovers.filter(canEmbedCover).length, 54);
   assert.equal(new Set(filmCovers.map(cover => cover.filmId)).size, filmCovers.length);
   for (const cover of filmCovers) {
     assert.equal(getFilmCover(cover.filmId), cover);
@@ -81,4 +81,13 @@ test("archival flyer with unverified underlying rights must remain source only",
   assert.ok(flyer);
   assert.equal(flyer.assetKind, "promotional-flyer");
   assert.equal(canEmbedCover(flyer), false);
+});
+
+test("Jaws uses the specific documented JPEG rather than a different variant", () => {
+  const cover = getFilmCover("scenario_jaws_1975");
+  assert.ok(cover);
+  assert.equal(cover.file, "Jaws_movie_poster.jpg");
+  assert.equal(cover.width, 2395);
+  assert.equal(cover.height, 3600);
+  assert.ok(cover.evidence.includes("Contradictory territory tables"));
 });
