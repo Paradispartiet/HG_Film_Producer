@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
-  assert.equal(filmCovers.length, 68);
-  assert.equal(filmCovers.filter(canEmbedCover).length, 59);
+  assert.equal(filmCovers.length, 73);
+  assert.equal(filmCovers.filter(canEmbedCover).length, 61);
   assert.equal(new Set(filmCovers.map(cover => cover.filmId)).size, filmCovers.length);
   for (const cover of filmCovers) {
     assert.equal(getFilmCover(cover.filmId), cover);
@@ -123,4 +123,27 @@ test("Aguirre retains the original film identity and US release poster year", ()
   assert.equal(cover.width, 1832);
   assert.equal(cover.height, 2702);
   assert.equal(cover.status, "public-domain-us");
+});
+
+test("Soviet silent-film posters preserve historical edition and rights evidence", () => {
+  const mother = getFilmCover("scenario_mother_1926");
+  assert.ok(mother);
+  assert.equal(mother.width, 3210);
+  assert.equal(mother.height, 4000);
+  assert.equal(canEmbedCover(mother), true);
+  const october = getFilmCover("scenario_october_1928");
+  assert.ok(october);
+  assert.equal(october.posterYear, 1927);
+  assert.equal(october.assetKind, "withdrawn-poster");
+  assert.equal(canEmbedCover(october), true);
+  const enthusiasm = getFilmCover("scenario_enthusiasm_1930");
+  assert.ok(enthusiasm);
+  assert.equal(enthusiasm.posterYear, 1931);
+  assert.equal(enthusiasm.originCountry, "Ukraine");
+  assert.equal(canEmbedCover(enthusiasm), false);
+  for (const id of ["scenario_ashes_and_diamonds_1958", "scenario_viridiana_1961"]) {
+    const cover = getFilmCover(id);
+    assert.ok(cover);
+    assert.equal(canEmbedCover(cover), false);
+  }
 });

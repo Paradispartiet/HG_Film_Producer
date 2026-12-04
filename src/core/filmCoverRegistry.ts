@@ -16,7 +16,7 @@ export type FilmCover = {
   readonly status: "source-reviewed-public-domain" | "public-domain-us" | "public-domain-origin-link-only" | "public-domain-us-link-only" | "cc-by-4.0" | "rights-unverified-link-only";
   readonly licenseUrl?: string;
   readonly originCountry?: string;
-  readonly assetKind?: "promotional-flyer";
+  readonly assetKind?: "promotional-flyer" | "withdrawn-poster";
 };
 export const filmCovers: readonly FilmCover[] = [
   {
@@ -838,6 +838,68 @@ export const filmCovers: readonly FilmCover[] = [
     "evidence": "Commons revision 967262980 identifies the 1977 US theatrical release poster of the 1972 film, with US public-domain no-notice marking. Designer and illustrator credited. Other territories not independently cleared; pilot candidate only.",
     "reviewedOn": "2026-12-04",
     "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_mother_1926",
+    "file": "Плакат_к_фильму_«Мать»_(неизвестный_художник).jpg",
+    "credit": "Unidentified artist / Mezhrabpom-Rus; Russian State Library",
+    "posterYear": 1926,
+    "lastAuthorDeath": null,
+    "width": 3210,
+    "height": 4000,
+    "evidence": "Commons revision 1045612339: Russian State Library catalogue identifies a 1926 Moscow print, with no artist named or signed. US term expired; Commons also marks public domain in origin. Verify anonymous-work term and scan provenance before public deployment.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_october_1928",
+    "file": "October_(1928)_-_withdrawn_poster.jpg",
+    "credit": "Leonid Voronov and Mikhail Evstafiev / Sovkino; Heritage Auctions lot 123010",
+    "posterYear": 1927,
+    "lastAuthorDeath": 1939,
+    "width": 1668,
+    "height": 1268,
+    "evidence": "Commons revision 1139350322 identifies 1927 Soviet promotional poster withdrawn from circulation; credits artists who died 1938 and 1939, marks US term expired and origin public domain. Cropped auction scan. Special Soviet copyright extensions and provenance remain subject to territorial review.",
+    "reviewedOn": "2026-12-04",
+    "status": "source-reviewed-public-domain",
+    "assetKind": "withdrawn-poster"
+  },
+  {
+    "filmId": "scenario_enthusiasm_1930",
+    "file": "Плакат_к_фильму_«Энтузиазм_(Симфония_Донбасса)».jpg",
+    "credit": "Unidentified artist / Kyiv, DVU lithography; Russian State Library",
+    "posterYear": 1931,
+    "lastAuthorDeath": null,
+    "width": 3867,
+    "height": 2742,
+    "evidence": "Commons revision 1159128758 identifies original Ukrainian-language 1931 lithograph, printed in Kyiv. PD-Ukraine label; US status conditional on URAA history, not independently established. Source-only pending territorial review.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-origin-link-only",
+    "originCountry": "Ukraine"
+  },
+  {
+    "filmId": "scenario_ashes_and_diamonds_1958",
+    "file": "Duński_plakat_do_filmu_Popiół_i_diament_(1960).jpg",
+    "credit": "Unidentified artist / Danish release; secondary source Wirtualna Polska",
+    "posterYear": 1960,
+    "lastAuthorDeath": null,
+    "width": 544,
+    "height": 726,
+    "evidence": "Commons revision 1269690401 identifies Danish release poster with Polish still photographs. PD-Poland and URAA tags apply to photographs, not necessarily entire Danish design; source-only pending artwork rights evidence.",
+    "reviewedOn": "2026-12-04",
+    "status": "rights-unverified-link-only"
+  },
+  {
+    "filmId": "scenario_viridiana_1961",
+    "file": "Poster_movie_-_viridiana_-_di_luis_bunuel_(54472855214).jpg",
+    "credit": "Unidentified original poster artist; Flickr photographer paolo from tv, preganziol",
+    "posterYear": 1961,
+    "lastAuthorDeath": null,
+    "width": 663,
+    "height": 960,
+    "evidence": "Commons file describes movie poster; photograph dated 24 April 2025, not original publication. US no-notice tag lacks established original US publication date and underlying artwork attribution in available metadata. Film release year used provisionally, not verified poster year. Source-only.",
+    "reviewedOn": "2026-12-04",
+    "status": "rights-unverified-link-only"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {

@@ -12,6 +12,12 @@ const match = source.match(/export const filmCovers: readonly FilmCover\[\] = (\
 assert.ok(match, "Cannot locate JSON cover registry");
 const covers = JSON.parse(match[1]);
 assert.equal(new Set(covers.map(c => c.filmId)).size, covers.length, "Duplicate film IDs");
+const contract = JSON.parse(await readFile("data/film/film_history_representation_coverage_v1.json", "utf8"));
+assert.ok(Array.isArray(contract.scenario_reviews), "Missing audited Atlas catalogue");
+const catalogueIds = new Set(contract.scenario_reviews.map(row => row.scenario_id));
+assert.ok(catalogueIds.size > 0, "Empty audited Atlas catalogue");
+const orphanIds = covers.filter(cover => !catalogueIds.has(cover.filmId)).map(cover => cover.filmId);
+assert.deepEqual(orphanIds, [], "Cover records missing from audited Atlas catalogue");
 const offline = process.argv.includes("--offline");
 const normalized = text => text.replaceAll("_", " ").normalize("NFC").trim();
 const groups = new Map();
@@ -23,7 +29,8 @@ for (const cover of covers) {
   group.push(cover);
   groups.set(title, group);
 }
-console.log("Registry: " + covers.length + " films; " + groups.size + " distinct Commons files.");
+assert.equal(groups.size, covers.length, "Duplicate source files assigned to different films");
+console.log("Registry: " + covers.length + " films; " + groups.size + " distinct Commons files; all IDs match the audited Atlas catalogue (" + catalogueIds.size + " films).");
 if (!offline) {
   const titles = [...groups.keys()];
   const result = [];
