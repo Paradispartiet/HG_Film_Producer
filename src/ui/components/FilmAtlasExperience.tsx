@@ -1,6 +1,6 @@
 import { FilmWorkshopCatalogue, WORKSHOP_TITLE } from "./FilmWorkshopCatalogue";
 import { FilmInfoPanel } from "./FilmInfoPanel";
-import { coverImage, coverSource, getFilmCover } from "../../core/filmCoverRegistry";
+import { canEmbedCover, coverImage, coverSource, getFilmCover } from "../../core/filmCoverRegistry";
 import { FilmInfoCatalogue, FILM_GUIDE_TITLE } from "./FilmInfoCatalogue";
 import { presentFilmCaseContent } from "../../core/productionCaseFilmStatementCopy";
 import { presentFilmGenreLabel } from "../../core/filmGenrePresentation";
@@ -260,10 +260,10 @@ function FilmAnalysisPage({ brief, language, onOpenDirector, onPlayCase, onSelec
       <header className="film-analysis-hero"><div className="film-analysis-index" aria-hidden="true">{String(Math.max(1, historicalIndex + 1)).padStart(3, "0")}</div><div className="film-analysis-title"><span>{scenario.film.year} · {scenario.film.runtime_mins > 0 ? `${scenario.film.runtime_mins} min` : copy.runtimeNotRegistered}</span><h2>{scenario.film.title}</h2>{scenario.film.original_title && scenario.film.original_title !== scenario.film.title && <p className="film-original-title">{scenario.film.original_title}</p>}<p>{scenario.film.directors.join(", ") || copy.directorNotRegistered}</p></div><div className="film-analysis-rating"><small>{copy.catalogueRating}</small><strong>{scenario.film.imdb_rating > 0 ? scenario.film.imdb_rating.toFixed(1) : "—"}</strong><span>/ 10</span></div></header>
       <div className="film-analysis-tags">{scenario.film.genres.map((item) => <span key={item}>{presentFilmGenreLabel(language, item)}</span>)}<span>{getFilmAtlasVerificationLabel(language, brief.verificationStatus)}</span></div>
       {cover && <figure style={{ margin: "1rem 0", maxWidth: 320 }}>
-        <a href={coverSource(cover)} target="_blank" rel="noopener noreferrer">
+        {canEmbedCover(cover) && <a href={coverSource(cover)} target="_blank" rel="noopener noreferrer">
           <img src={coverImage(cover)} alt={scenario.film.title + " — " + cover.credit} width={cover.width} height={cover.height} loading="lazy" referrerPolicy="no-referrer" style={{ display: "block", width: "100%", height: "auto", objectFit: "contain" }} />
-        </a>
-        <figcaption style={{ fontSize: "0.8rem" }}>{cover.credit} · {cover.posterYear} · <a href={coverSource(cover)} target="_blank" rel="noopener noreferrer">Wikimedia Commons · Public domain</a></figcaption>
+        </a>}
+        <figcaption style={{ fontSize: "0.8rem" }}>{cover.credit} · {cover.posterYear} · <a href={coverSource(cover)} target="_blank" rel="noopener noreferrer">Wikimedia Commons · {cover.status === "public-domain-us" ? "Public domain (US)" : cover.status === "public-domain-origin-link-only" ? "Public domain (Japan) · source" : "Public domain"}</a></figcaption>
       </figure>}
       <p className="film-analysis-logline">{presentFilmCaseContent(language, brief.briefType, brief.scenarioId, brief.logline)}</p>
       <FilmInfoPanel filmId={scenario.id} title={scenario.film.title} year={scenario.film.year} language={language} />
