@@ -870,3 +870,13 @@ All ten registered Norwegian storefront pages explicitly list Norwegian under su
 - https://viaplay.no/store/boyz-n-the-hood-1991 — scenario_boyz_n_the_hood_1991; Norwegian explicitly listed under subtitles; indexed 5 months ago.
 - https://viaplay.no/store/scarface-1932 — scenario_scarface_1932; Norwegian explicitly listed under subtitles; indexed 8 months ago.
 - https://viaplay.no/store/boys-dont-cry-1999 — scenario_boys_dont_cry_1999; Norwegian explicitly listed under subtitles; indexed 10 months ago.
+
+## Filmoteket curated catalogue cross-check — 2026-12-04
+
+The official Sight and Sound list (https://filmoteket.no/Films/FilmList/53, indexed four months ago) links to Nosferatu (1922), https://filmoteket.no/film/190896. The individual page was retrievable from an indexed copy 1.3 years old; title, year, F.W. Murnau and 94-minute edition match. Added as an additional library route, not a new unique free film ID (Plex already registered). The Filmoteket provider-level subtitle policy applies, not individually verified subtitle tracks. No current playback or library entitlement verified. Prior links preserved; 127 registered no-cost routes under the previous counting convention, 95 Filmoteket routes and 543 routes with positive subtitle information under that convention.
+
+Deferred candidates from official Filmperler list (https://filmoteket.no/Films/FilmList/14, indexed four months ago):
+- scenario_the_seed_of_the_sacred_fig_2024 — https://filmoteket.no/film/196158 (2024).
+- scenario_four_daughters_2023 — https://filmoteket.no/film/195913 (2023).
+- scenario_birds_of_passage_2018 — https://filmoteket.no/film/193035 (2018).
+The list supplied exact direct links and matching titles/years, but individual pages could not be retrieved. Do not count or publish these as free routes until individual catalogue pages can be verified. Full catalogue export was not accessible; this is a curated-list cross-check, not a complete inventory.
