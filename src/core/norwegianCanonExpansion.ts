@@ -746,6 +746,30 @@ export const norwegianCanonExpansionDefinitions = [
   }
 ] as const satisfies readonly ModernCanonExpansionDefinition[];
 
+// Runtime of the edition listed in Filmoteket catalogue records, checked 2026-12-04. Unknown remains zero.
+const filmoteketRuntimeMinutes: Readonly<Record<string, number>> = {
+  "scenario_fant_1937": 95,
+  "scenario_battle_for_heavy_water_1948": 107,
+  "scenario_cold_tracks_1962": 90,
+  "scenario_an_magritt_1969": 100,
+  "scenario_wives_1975": 84,
+  "scenario_orions_belt_1985": 89,
+  "scenario_pathfinder_1987": 83,
+  "scenario_death_at_oslo_central_1990": 99,
+  "scenario_out_of_nature_2014": 80,
+  "scenario_thelma_2017": 117,
+  "scenario_what_will_people_say_2017": 106,
+  "scenario_beware_of_children_2019": 157,
+  "scenario_hope_2019": 125,
+  "scenario_the_painter_and_the_thief_2020": 102,
+  "scenario_ninjababy_2021": 103,
+  "scenario_the_innocents_2021": 117,
+  "scenario_gritt_2021": 118,
+  "scenario_let_the_river_flow_2023": 120,
+  "scenario_armand_2024": 117,
+  "scenario_the_ugly_stepsister_2025": 109
+};
+
 const IDENTITY_GUARDED_IDS: ReadonlySet<string> = new Set(
   norwegianCanonExpansionDefinitions.map((definition) => definition.id),
 );
@@ -836,7 +860,7 @@ function createNorwegianCanonScenario(
       original_title: definition.originalTitle,
       year: definition.year,
       title_type: "Movie",
-      runtime_mins: 0,
+      runtime_mins: filmoteketRuntimeMinutes[definition.id] ?? 0,
       directors: definition.directors,
       genres: definition.genres,
       genre_keys: genreKeys,
