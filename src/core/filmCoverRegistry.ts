@@ -739,6 +739,18 @@ export const filmCovers: readonly FilmCover[] = [
     "reviewedOn": "2026-12-04",
     "status": "rights-unverified-link-only",
     "assetKind": "promotional-flyer"
+  },
+  {
+    "filmId": "scenario_jaws_1975",
+    "file": "Jaws_movie_poster.jpg",
+    "credit": "Roger Kastel / Everett Collection via New York Post",
+    "posterYear": 1975,
+    "lastAuthorDeath": 2023,
+    "width": 2395,
+    "height": 3600,
+    "evidence": "Commons cites the 2014 US Copyright Office refusal to register Jaws Illustration and defective copyright notice. JPEG lists Norway as public domain; PNG variant lists Norway as protected until 2094. Contradictory territory tables require independent review; trademark noted. Preview candidate only, no worldwide clearance.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {
