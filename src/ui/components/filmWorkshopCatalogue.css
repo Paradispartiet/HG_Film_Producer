@@ -71,3 +71,53 @@
 .film-academy-journey-grid article p {margin:0;}
 .film-academy-journey-grid article small {color:#bec4cf;}
 .film-academy-journey-grid article button[aria-pressed="true"] {border-color:#f0cf82;color:#f0cf82;}
+
+.film-academy-specialization {gap:.75rem;}
+.film-specialization-eras {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:.65rem;}
+.film-specialization-eras > section {display:grid;align-content:start;gap:.6rem;min-width:0;}
+.film-specialization-eras h4 {margin:0;}
+.film-specialization-eras article {display:grid;gap:.5rem;padding:.75rem;border:1px solid #424955;border-radius:.4rem;background:#20252d;overflow-wrap:anywhere;}
+.film-specialization-eras article span {color:#bec4cf;font-size:.85rem;}
+
+.film-academy-study-plan {gap:.75rem;}
+.film-academy-study-plan .film-study-picker {grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));}
+
+.film-academy-journal textarea{box-sizing:border-box;width:100%;min-height:5rem;resize:vertical;color:#f5f2ed;background:#20252d;border:1px solid #686e78;border-radius:.4rem;padding:.65rem;font:inherit;}
+.film-academy-journal details{min-width:0;border-top:1px solid #454b55;padding:.6rem 0;}
+.film-academy-journal summary{cursor:pointer;overflow-wrap:anywhere;}
+.film-academy-journal article{overflow-wrap:anywhere;}
+.film-academy-journal .journal-reflection{white-space:pre-wrap;overflow-wrap:anywhere;}
+
+.film-academy-portfolio .film-study-picker{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));}
+.film-academy-portfolio .film-academy-journey-grid article{overflow-wrap:anywhere;}
+.film-academy-portfolio details{min-width:0;border-top:1px solid #454b55;padding:.6rem 0;}
+.film-academy-portfolio summary{cursor:pointer;}
+.film-academy-portfolio .portfolio-note{white-space:pre-wrap;overflow-wrap:anywhere;}
+
+.film-capstone{min-width:0;border-top:1px solid #454b55;padding-top:.8rem;display:grid;gap:.75rem;}
+.film-capstone details{border:1px solid #454b55;border-radius:.45rem;padding:.75rem;min-width:0;}
+.film-capstone summary{cursor:pointer;overflow-wrap:anywhere;}
+.film-capstone textarea,.film-capstone input[type=text]{box-sizing:border-box;width:100%;min-width:0;color:#f5f2ed;background:#20252d;border:1px solid #686e78;border-radius:.4rem;padding:.65rem;font:inherit;}
+.film-capstone textarea{resize:vertical;min-height:6rem;}
+.film-capstone label{display:grid;gap:.35rem;margin-top:.6rem;}
+.film-capstone .capstone-check{display:flex;align-items:center;gap:.5rem;}
+
+.film-handbook .film-study-picker{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));}
+.film-handbook article{min-width:0;overflow-wrap:anywhere;}
+.film-handbook textarea{box-sizing:border-box;width:100%;min-height:5rem;resize:vertical;color:#f5f2ed;background:#20252d;border:1px solid #686e78;border-radius:.4rem;padding:.65rem;font:inherit;}
+.film-handbook article p{white-space:pre-wrap;}
+.film-handbook details{min-width:0;}
+.film-handbook summary{cursor:pointer;}
+
+.film-academy-library .film-study-picker{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));}
+.film-academy-library .film-library-tags{display:flex;flex-wrap:wrap;gap:.45rem;}
+.film-academy-library .film-library-tags button[aria-pressed=true]{border-color:#f0cf82;color:#f0cf82;}
+.film-academy-library .film-academy-journey-grid article{overflow-wrap:anywhere;}
+.film-academy-library .film-library-tags button{white-space:normal;}
+
+.film-academy-calendar .film-study-picker{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));}
+.film-academy-calendar .calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem;}
+.film-academy-calendar .calendar-days button{min-width:0;padding:.45rem .1rem;display:grid;justify-items:center;gap:.25rem;}
+.film-academy-calendar .calendar-days button[aria-pressed=true]{color:#f0cf82;border-color:#f0cf82;}
+.film-academy-calendar article{overflow-wrap:anywhere;min-width:0;}
+.film-academy-calendar .calendar-days small{font-size:.72rem;}

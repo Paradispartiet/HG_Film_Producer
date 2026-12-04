@@ -1,0 +1,3 @@
+# FilmWork 4.0 — integrated release candidate
+
+Consolidates 3.2–3.9 on current main, retaining the separate FilmInfo changes. No new product features. Corrects Scandinavian and French ligature folding in handbook/library searches (including the existing miljø/miljo test), and makes calendar visibility consistent with academy overview. Local storage formats are unchanged. Release gates: TypeScript and core tests, existing production/content audits, targeted Chromium and iPad/WebKit academy smoke including persistence, privacy-safe exports, navigation and four locales. No production merge or deployment before required checks pass. Older workflows still active; do not start redundant CI. This is a candidate, not a verified release.
