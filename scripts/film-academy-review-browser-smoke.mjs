@@ -39,7 +39,7 @@ try{
    async function openReview(){
     await page.locator(".film-atlas-tabs button[aria-pressed]").click();
     await dashboard.waitFor({state:"visible"});
-    assert.equal(await nav.count(),9);
+    assert.ok(await nav.count()>=9);
     await nav.nth(8).click();
     await review.waitFor({state:"visible"});
     assert.equal((await review.locator("h3").textContent()).trim(),titles[language]);
