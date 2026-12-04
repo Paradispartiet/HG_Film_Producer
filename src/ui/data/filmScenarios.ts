@@ -1,3 +1,4 @@
+import { mergeNorwegianCanonExpansion } from "../../core/norwegianCanonExpansion.js";
 import seedData from "../../../data/film/scenarios/film_scenarios_seed.json";
 import { mergeNollywoodLivingInBondageExpansion } from "../../core/nollywoodLivingInBondageExpansion.js";
 import { mergeEarlyCinemaExpansion } from "../../core/earlyCinemaExpansion.js";
@@ -483,7 +484,7 @@ const recentFestivalWinnerScenarios = mergeFestivalWinners2010To2024Expansion(ea
 const scandinavianEuropeanScenarios = mergeScandinavianEuropeanExpansion(recentFestivalWinnerScenarios);
 const easternIberianBritishScenarios = mergeEasternIberianBritishExpansion(scandinavianEuropeanScenarios);
 const mergedScenarios = mergeItalyFranceGermanyBeneluxExpansion(easternIberianBritishScenarios);
-const representationClosureScenarios = mergeNollywoodLivingInBondageExpansion(mergedScenarios);
+const representationClosureScenarios = mergeNorwegianCanonExpansion(mergeNollywoodLivingInBondageExpansion(mergedScenarios));
 
 export const filmScenarioSeedData: FilmScenarioSeedFile = {
   ...importedSeedData,
