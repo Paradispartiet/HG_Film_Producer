@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { WORKSHOP_PROGRESS_KEY, parseWorkshopProgress, getWorkshopProgress, validWorkshopAnswers, recordWorkshopAnswer, resetWorkshopAnswers, type WorkshopProgress, type WorkshopStatus } from "../../core/filmWorkshopProgress";
 import { WORKSHOP_INTEREST_KEY, WORKSHOP_AREAS, parseWorkshopInterests, buildWorkshopLearningPaths, recommendWorkshops, type WorkshopArea } from "../../core/filmWorkshopLearning";
+import { FilmAcademyStudyPlan } from "./FilmAcademyStudyPlan";
+import { STUDY_PLAN_KEY,parseStudyPlan,createStudyPlan,type StudyPlan,type StudyFocus,type StudyTarget } from "../../core/filmAcademyStudyPlan";
 import { FilmAcademySpecialization } from "./FilmAcademySpecialization";
 import { buildSpecializations,parseSpecialization,SPECIALIZATION_KEY } from "../../core/filmAcademySpecialization";
 import { FilmAcademyJourney } from "./FilmAcademyJourney";
@@ -91,6 +93,8 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [academyView, setAcademyView] = useState<AcademyView>("overview");
+  const [studyPlan,setStudyPlan] = useState<StudyPlan|null>(()=>{try{return enableNotebook?parseStudyPlan(window.localStorage.getItem(STUDY_PLAN_KEY)):null;}catch{return null;}});
+  const [studyPlanFailed,setStudyPlanFailed] = useState(false);
   const [specialization,setSpecialization] = useState<WorkshopArea>(()=>{try{return enableNotebook?parseSpecialization(window.localStorage.getItem(SPECIALIZATION_KEY)):"camera";}catch{return "camera";}});
   const [specializationFailed,setSpecializationFailed] = useState(false);
   function chooseSpecialization(area:WorkshopArea){setSpecialization(area);try{window.localStorage.setItem(SPECIALIZATION_KEY,area);setSpecializationFailed(false);}catch{setSpecializationFailed(true);}}
@@ -129,6 +133,8 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     catch { setSaved({ data, available: false }); }
   }
   const learningRows = useMemo(() => rows.map(row => ({ ...row, questions: row.workshop.questions, answers: saved.data[row.workshop.scenarioId] })), [rows, saved.data]);
+  const studyPlanRows = useMemo(()=>learningRows.map(row=>({...row,workshopId:row.workshop.scenarioId})),[learningRows]);
+  function makeStudyPlan(focus:StudyFocus,target:StudyTarget){const plan=createStudyPlan(studyPlanRows,focus,target,new Date());setStudyPlan(plan);try{window.localStorage.setItem(STUDY_PLAN_KEY,JSON.stringify(plan));setStudyPlanFailed(false);}catch{setStudyPlanFailed(true);}}
   const recommendations = useMemo(() => recommendWorkshops(initialArea ? learningRows.filter(row => row.areas.includes(initialArea)) : learningRows, initialArea ? [initialArea] : interests), [learningRows, interests, initialArea]);
   const paths = useMemo(() => buildWorkshopLearningPaths(learningRows), [learningRows]);
   const specializations = useMemo(()=>enableNotebook?buildSpecializations(learningRows):[],[learningRows,enableNotebook]);
@@ -179,6 +185,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
 
   return <section className="film-info-catalogue film-workshop-catalogue">
     {enableNotebook && <FilmAcademyDashboard language={language} view={academyView} onView={setAcademyView} summary={academySummary} next={nextRecommendation ? {id:nextRecommendation.row.id,title:nextRecommendation.row.title,started:nextRecommendation.started} : undefined} onOpen={openWorkshop} {...(onOpenHistory ? {history:onOpenHistory} : {})} {...(onOpenSchool ? {school:onOpenSchool} : {})} />}
+    {enableNotebook && academyView==="overview" && <FilmAcademyStudyPlan language={language} rows={studyPlanRows} plan={studyPlan} defaultArea={specialization} onCreate={makeStudyPlan} onOpen={openWorkshop} areaLabel={areaLabel} failed={studyPlanFailed}/>}
     {enableNotebook && academyView==="overview" && <FilmAcademyJourney language={language} steps={journey} onOpen={openJourneyStep} onCheckin={toggleCheckin} failed={journeyFailed}/>}
     <h2>{WORKSHOP_TITLE[language]}</h2>
     <p>{ui.intro}</p>

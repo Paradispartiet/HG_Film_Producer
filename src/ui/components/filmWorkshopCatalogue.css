@@ -78,3 +78,6 @@
 .film-specialization-eras h4 {margin:0;}
 .film-specialization-eras article {display:grid;gap:.5rem;padding:.75rem;border:1px solid #424955;border-radius:.4rem;background:#20252d;overflow-wrap:anywhere;}
 .film-specialization-eras article span {color:#bec4cf;font-size:.85rem;}
+
+.film-academy-study-plan {gap:.75rem;}
+.film-academy-study-plan .film-study-picker {grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));}
