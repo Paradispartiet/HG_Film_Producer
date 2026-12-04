@@ -128,6 +128,7 @@ jobs:
             node scripts/film-producer-four-language-browser-qa.mjs
             node scripts/studio-career-handoff-browser-qa.mjs
             node scripts/studio-career-fresh-browser-qa.mjs
+            node scripts/film-academy-review-browser-smoke.mjs
           fi
           node scripts/film-producer-sourced-workshop-browser-qa.mjs
 
@@ -187,6 +188,7 @@ jobs:
           trap 'kill "${preview_pid}" 2>/dev/null || true' EXIT
           if [ "$FILMWORK_QA_SHARD_INDEX" = "0" ]; then
             node scripts/film-atlas-ipad-webkit-qa.mjs
+            node scripts/film-academy-review-browser-smoke.mjs --webkit
           fi
           node scripts/film-producer-sourced-workshop-browser-qa.mjs --webkit
 
