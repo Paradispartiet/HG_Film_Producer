@@ -770,6 +770,59 @@ const filmoteketRuntimeMinutes: Readonly<Record<string, number>> = {
   "scenario_the_ugly_stepsister_2025": 109
 };
 
+// Reference editions from cinema, archive, festival and classification catalogues, checked 2026-12-04.
+// Edition length can vary; these values are not universal running times.
+const otherRuntimeEvidence: Readonly<Record<string, { readonly minutes: number; readonly url: string }>> = {
+  "scenario_laila_1929": {
+    "minutes": 165,
+    "url": "https://www.bfi.org.uk/film/70fb1c64-7a68-5e41-a73b-cc6e9fe83e25/laila"
+  },
+  "scenario_death_is_a_caress_1949": {
+    "minutes": 88,
+    "url": "https://www.cinemateket.no/filmer/doden-er-et-kjaertegn"
+  },
+  "scenario_nine_lives_1957": {
+    "minutes": 99,
+    "url": "https://www.cinemateket.no/filmer/ni-liv"
+  },
+  "scenario_the_hunt_1959": {
+    "minutes": 94,
+    "url": "https://filmrommet.no/home/jakten"
+  },
+  "scenario_hunger_1966": {
+    "minutes": 110,
+    "url": "https://www.cinemateket.no/filmer/sult"
+  },
+  "scenario_remonstrance_1972": {
+    "minutes": 97,
+    "url": "https://www.cinemateket.no/filmer/motforestilling"
+  },
+  "scenario_pinchcliffe_grand_prix_1975": {
+    "minutes": 87,
+    "url": "https://www.medietilsynet.no/filmdatabasen/8571"
+  },
+  "scenario_betrayal_1981": {
+    "minutes": 110,
+    "url": "https://www.cinemateket.no/filmer/loperjenten"
+  },
+  "scenario_farewell_solidarity_1985": {
+    "minutes": 141,
+    "url": "https://www.cinemateket.no/filmer/adjo-solidaritet"
+  },
+  "scenario_x_1986": {
+    "minutes": 94,
+    "url": "https://www.cinemateket.no/filmer/x"
+  },
+  "scenario_uno_2004": {
+    "minutes": 102,
+    "url": "https://www.cinemateket.no/filmer/uno"
+  },
+  "scenario_reprise_2006": {
+    "minutes": 105,
+    "url": "https://iffr.com/en/iffr/2007/films/reprise"
+  }
+};
+
 const IDENTITY_GUARDED_IDS: ReadonlySet<string> = new Set(
   norwegianCanonExpansionDefinitions.map((definition) => definition.id),
 );
@@ -860,7 +913,7 @@ function createNorwegianCanonScenario(
       original_title: definition.originalTitle,
       year: definition.year,
       title_type: "Movie",
-      runtime_mins: filmoteketRuntimeMinutes[definition.id] ?? 0,
+      runtime_mins: filmoteketRuntimeMinutes[definition.id] ?? otherRuntimeEvidence[definition.id]?.minutes ?? 0,
       directors: definition.directors,
       genres: definition.genres,
       genre_keys: genreKeys,
