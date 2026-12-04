@@ -5075,8 +5075,8 @@ export const norwegianCanonSourceWorkshops = [
       {
         "id": "context2",
         "title": "Ellos eatnu – La elva leve",
-        "publisher": "NDLA",
-        "url": "https://ndla.no/nb/r/media-and-information-knowledge-1/ellos-eatnu---la-elva-leve/66bfc92fc4"
+        "publisher": "Mer Film",
+        "url": "https://www.merfilm.no/filmer/ellos-eatnu-la-elva-leve"
       }
     ],
     "questions": [
