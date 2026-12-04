@@ -45,7 +45,7 @@ if (!offline) {
       for (const title of batch) for (const cover of groups.get(title)) result.push({filmId: cover.filmId, file: cover.file, state: "request-failed", detail: String(error)});
       continue;
     }
-    const mapped = new Map([...data.query.normalized ?? [], ...data.query.redirects ?? []].map(x => [x.from, x.to]));
+    const mapped = new Map([...(data.query.normalized ?? []), ...(data.query.redirects ?? [])].map(x => [x.from, x.to]));
     for (const title of batch) {
       let current = title;
       for (let depth = 0; depth < 10 && mapped.has(current); depth++) current = mapped.get(current);
