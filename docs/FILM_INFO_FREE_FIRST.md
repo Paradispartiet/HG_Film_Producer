@@ -529,3 +529,25 @@ Final 27 previously untagged rows reviewed. 23 positive subtitle observations, i
 - https://www.sfanytime.com/no/movie/the-lighthouse-2019 — 2019; indexed 5 months ago.
 
 Exceptions: https://www.sfanytime.com/no/movie/flow (3 months); https://www.sfanytime.com/no/movie/holy-spider (5 months); https://www.sfanytime.com/no/movie/alcarras and https://www.sfanytime.com/no/movie/dahomey (not retrievable).
+
+## Apple TV Norwegian subtitle catalogue pilot — 2026-12-04
+
+17 Norwegian storefront pages checked, each with Norwegian explicitly in the subtitle field (not only audio or interface locale). Source copies one week to six months old. The Social Network's older nb view truncates the list; the same Norwegian storefront and Apple content ID at https://tv.apple.com/no/movie/the-social-network/umc.cmc.36jj4rzu3eh9jk7uhicvr4vhb?action=play explicitly lists Norwegian, indexed two months ago. Titanic, Moonlight, Brokeback Mountain and The Hunt have localized release years; film identity matched by title, cast, credits and canonical ID. Blade Runner is specifically Final Cut; no claim about other editions. Toy Story explicitly lists Norwegian audio and subtitles. 17/261 Apple TV, 230/234 SF Anytime, 96 library labels = 343 positive subtitle-information routes. No current availability, prices, subscription inclusion or playback claim. Exact Norwegian content IDs and registry preservation checks passed; all 505 commercial links retained. Extended PR #974 while its previous head was queued. Runtime tests pending.
+
+- https://tv.apple.com/no/movie/pulp-fiction/umc.cmc.1hfvw2p79f9qdeydow8nmrn7t — scenario_pulp_fiction_1994; indexed 4 months ago.
+- https://tv.apple.com/no/movie/titanic/umc.cmc.2xfg89gkgo2469x0985e0eqq7 — scenario_titanic_1997; indexed 4 months ago.
+- https://tv.apple.com/no/movie/oppenheimer/umc.cmc.5gylew9icuhfiifdv3oxwxen8 — scenario_oppenheimer_2023; indexed 4 months ago.
+- https://tv.apple.com/no/movie/dunkirk/umc.cmc.92rtp3fxthxcj84etmv1ymj5 — scenario_dunkirk_2017; indexed 4 months ago.
+- https://tv.apple.com/no/movie/the-social-network/umc.cmc.36jj4rzu3eh9jk7uhicvr4vhb?l=nb — scenario_the_social_network_2010; indexed 2 months ago.
+- https://tv.apple.com/no/movie/moonlight/umc.cmc.p9d5zx37x34vvepbrgtjtfm4 — scenario_moonlight_2016; indexed 4 months ago.
+- https://tv.apple.com/no/movie/blade-runner-the-final-cut/umc.cmc.2f7fxf8y3u7yidd1b24vm65hv — scenario_blade_runner_1982; indexed 3 months ago.
+- https://tv.apple.com/no/movie/forrest-gump/umc.cmc.5ov9f55aw8qvmd5pumhgnwu3e — scenario_forrest_gump_1994; indexed 5 months ago.
+- https://tv.apple.com/no/movie/the-truman-show/umc.cmc.3thpf98o5diknnctdycef69fu?l=nb — scenario_the_truman_show_1998; indexed 3 months ago.
+- https://tv.apple.com/no/movie/the-terminator/umc.cmc.14nmbhqhdyj6b4dfol85fpoou — scenario_the_terminator_1984; indexed 6 months ago.
+- https://tv.apple.com/no/movie/the-piano/umc.cmc.7g5rk9u4tjrkaovu6tbgg2tx — scenario_the_piano_1993; indexed 3 months ago.
+- https://tv.apple.com/no/movie/brokeback-mountain/umc.cmc.rgagpqyoonuqiddm96d66tu2 — scenario_brokeback_mountain_2005; indexed 1 month ago.
+- https://tv.apple.com/no/movie/collateral/umc.cmc.78jh6hepzapdc5t0zq0ozujpl — scenario_collateral_2004; indexed 2 months ago.
+- https://tv.apple.com/no/movie/et-the-extra-terrestrial/umc.cmc.y7sdg83ku22c7qmfh4v16q2e — scenario_et_the_extra_terrestrial_1982; indexed 2 months ago.
+- https://tv.apple.com/no/movie/toy-story/umc.cmc.qrdx9s4xrk47f4taowt4tx82 — scenario_toy_story_1995; indexed 1 month ago.
+- https://tv.apple.com/no/movie/another-round/umc.cmc.3mcqgmi9vb3ifxj9r8knajtzr — scenario_another_round_2020; indexed 1 week ago.
+- https://tv.apple.com/no/movie/the-hunt/umc.cmc.46ha0yistrl29rowoi94t26qq — scenario_the_hunt_2012; indexed 2 months ago.
