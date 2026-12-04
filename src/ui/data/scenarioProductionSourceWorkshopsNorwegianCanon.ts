@@ -4204,10 +4204,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_hope_2019-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual test best serves this film case?",
-          "nb": "Hvilken bildetest tjener dette filmcaset best?",
-          "fr": "Quel test visuel sert le mieux ce cas ?",
-          "pt": "Que teste visual serve melhor este caso?"
+          "en": "How can the camera team leave room for an actor's spontaneous movement during a filmed first rehearsal?",
+          "nb": "Hvordan kan fototeamet gi rom for skuespillerens spontane bevegelse under en filmet førsteprøve?",
+          "fr": "Comment l’équipe image peut-elle laisser une place aux mouvements spontanés de l’interprète lors d’une première répétition filmée ?",
+          "pt": "Como pode a equipa de imagem dar espaço aos movimentos espontâneos do intérprete durante um primeiro ensaio filmado?"
         },
         "options": [
           {
@@ -4240,10 +4240,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Sødahl describes a detailed autobiographically inspired script, actor autonomy and filming from the first on-set rehearsal. Prepare flexible framing that can respond to the actors' first filmed performance. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Sødahl beskriver et detaljert selvbiografisk inspirert manus, skuespillernes frihet og opptak fra første prøve på settet. Forbered fleksibel komposisjon som kan følge skuespillernes første filmede spill. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Sødahl décrit un scénario autobiographique détaillé, l’autonomie des acteurs et le tournage dès la première répétition sur le plateau. Préparer un cadrage souple qui réagit au premier jeu filmé des acteurs. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Sødahl descreve um guião autobiográfico detalhado, autonomia dos atores e filmagem desde o primeiro ensaio no cenário. Preparar enquadramentos flexíveis que respondam à primeira interpretação filmada. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Sødahl describes a detailed autobiographically inspired script, actor autonomy and filming from the first on-set rehearsal. Flexible coverage preserves the unexpected timing of the performance while maintaining workable framing; a rigid shot list can force the actor to reproduce predetermined gestures. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Sødahl beskriver et detaljert selvbiografisk inspirert manus, skuespillernes frihet og opptak fra første prøve på settet. Fleksible opptak bevarer spillets uventede timing samtidig som utsnittet fungerer; en rigid bildeliste kan tvinge skuespilleren til å gjenta forhåndsbestemte gester. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Sødahl décrit un scénario autobiographique détaillé, l’autonomie des acteurs et le tournage dès la première répétition sur le plateau. Une couverture souple préserve le rythme imprévu du jeu tout en maintenant un cadrage utilisable ; un découpage rigide peut imposer des gestes prédéterminés. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Sødahl descreve um guião autobiográfico detalhado, autonomia dos atores e filmagem desde o primeiro ensaio no cenário. Uma cobertura flexível preserva o ritmo imprevisto da interpretação e mantém um enquadramento utilizável; planos rígidos podem impor gestos predeterminados. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4254,10 +4254,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_hope_2019-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation or research approach fits this case?",
-          "nb": "Hvilken forberedelses- eller researchmetode passer dette caset?",
-          "fr": "Quelle approche de préparation ou recherche convient à ce cas ?",
-          "pt": "Que abordagem de preparação ou pesquisa se adequa a este caso?"
+          "en": "How can actors work with an autobiographically inspired screenplay without being required to impersonate the director's real family?",
+          "nb": "Hvordan kan skuespillere arbeide med et selvbiografisk inspirert manus uten å måtte etterligne regissørens virkelige familie?",
+          "fr": "Comment les interprètes peuvent-ils travailler un scénario d’inspiration autobiographique sans devoir imiter la famille réelle de la réalisatrice ?",
+          "pt": "Como podem os intérpretes trabalhar um argumento de inspiração autobiográfica sem ter de imitar a família real da realizadora?"
         },
         "options": [
           {
@@ -4290,10 +4290,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Sødahl describes a detailed autobiographically inspired script, actor autonomy and filming from the first on-set rehearsal. Let performers build fictional characters rather than impersonate the director's family. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Sødahl beskriver et detaljert selvbiografisk inspirert manus, skuespillernes frihet og opptak fra første prøve på settet. La skuespillerne bygge fiktive personer framfor å etterligne regissørens familie. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Sødahl décrit un scénario autobiographique détaillé, l’autonomie des acteurs et le tournage dès la première répétition sur le plateau. Laisser les acteurs construire des personnages fictifs plutôt qu’imiter la famille de la réalisatrice. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Sødahl descreve um guião autobiográfico detalhado, autonomia dos atores e filmagem desde o primeiro ensaio no cenário. Deixar os atores construir personagens ficcionais em vez de imitar a família da realizadora. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Sødahl describes a detailed autobiographically inspired script, actor autonomy and filming from the first on-set rehearsal. Developing fictional relationships allows performers to discover credible reactions within the script; biographical resemblance alone cannot establish dramatic intimacy. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Sødahl beskriver et detaljert selvbiografisk inspirert manus, skuespillernes frihet og opptak fra første prøve på settet. Å utvikle fiktive relasjoner lar skuespillerne finne troverdige reaksjoner innenfor manuset; biografisk likhet alene etablerer ikke dramatisk nærhet. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Sødahl décrit un scénario autobiographique détaillé, l’autonomie des acteurs et le tournage dès la première répétition sur le plateau. Construire des relations fictives permet de découvrir des réactions crédibles dans le scénario ; la ressemblance biographique seule ne crée pas l’intimité dramatique. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Sødahl descreve um guião autobiográfico detalhado, autonomia dos atores e filmagem desde o primeiro ensaio no cenário. Construir relações ficcionais permite descobrir reações credíveis no argumento; a semelhança biográfica não cria por si só intimidade dramática. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4304,10 +4304,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_hope_2019-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "How should an editor compare alternative performances when small emotional shifts matter more than technical perfection?",
+          "nb": "Hvordan bør klipperen sammenligne ulike tagninger når små følelsesskifter betyr mer enn teknisk perfeksjon?",
+          "fr": "Comment comparer des prises différentes lorsque de subtils changements émotionnels importent davantage que la perfection technique ?",
+          "pt": "Como deve a montagem comparar tomadas alternativas quando pequenas mudanças emocionais importam mais do que a perfeição técnica?"
         },
         "options": [
           {
@@ -4340,10 +4340,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Sødahl describes a detailed autobiographically inspired script, actor autonomy and filming from the first on-set rehearsal. Compare takes for changing emotional relations while preserving the detailed script's structure. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Sødahl beskriver et detaljert selvbiografisk inspirert manus, skuespillernes frihet og opptak fra første prøve på settet. Sammenlign tagninger for skiftende følelsesrelasjoner samtidig som manusstrukturen bevares. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Sødahl décrit un scénario autobiographique détaillé, l’autonomie des acteurs et le tournage dès la première répétition sur le plateau. Comparer les prises selon les relations émotionnelles en préservant la structure du scénario. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Sødahl descreve um guião autobiográfico detalhado, autonomia dos atores e filmagem desde o primeiro ensaio no cenário. Comparar tomadas pelas relações emocionais preservando a estrutura do guião. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Sødahl describes a detailed autobiographically inspired script, actor autonomy and filming from the first on-set rehearsal. Assessing each take within the evolving relationship reveals whether an exchange changes the next scene's emotional meaning; technical neatness is only one consideration. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Sødahl beskriver et detaljert selvbiografisk inspirert manus, skuespillernes frihet og opptak fra første prøve på settet. Å vurdere hver tagning innenfor relasjonens utvikling viser om en replikkveksling endrer neste scenes følelsesmessige mening; teknisk ryddighet er bare ett hensyn. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Sødahl décrit un scénario autobiographique détaillé, l’autonomie des acteurs et le tournage dès la première répétition sur le plateau. Évaluer chaque prise dans l’évolution de la relation révèle si un échange modifie le sens émotionnel de la scène suivante ; la propreté technique n’est qu’un critère. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Sødahl descreve um guião autobiográfico detalhado, autonomia dos atores e filmagem desde o primeiro ensaio no cenário. Avaliar cada tomada na evolução da relação revela se uma troca altera o sentido emocional da cena seguinte; a limpeza técnica é apenas um critério. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4380,10 +4380,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_painter_and_the_thief_2020-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "How can a documentary revisit a shared event to reveal the participants' different experiences without misrepresenting chronology?",
+          "nb": "Hvordan kan en dokumentar vende tilbake til en felles hendelse og vise deltakernes ulike erfaringer uten å forvrenge kronologien?",
+          "fr": "Comment un documentaire peut-il revenir sur un événement partagé pour révéler des expériences différentes sans déformer la chronologie ?",
+          "pt": "Como pode um documentário regressar a um acontecimento partilhado para revelar experiências distintas sem deturpar a cronologia?"
         },
         "options": [
           {
@@ -4416,10 +4416,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Ree says the overlapping perspectives emerged during editing after years of observation; he regards documentary structure as an ethical choice. Revisit a shared event from the second participant's perspective while keeping its chronology intelligible. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Ree forteller at de overlappende perspektivene oppsto i klippen etter flere års observasjon; han ser dokumentarens struktur som et etisk valg. Gå tilbake til en felles hendelse fra den andre deltakerens perspektiv, med forståelig kronologi. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Ree explique que les perspectives croisées sont nées au montage après des années d’observation ; il considère la structure documentaire comme un choix éthique. Revenir à un événement commun du point de vue du second participant en gardant sa chronologie lisible. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Ree explica que as perspetivas sobrepostas surgiram na montagem após anos de observação; considera a estrutura documental uma escolha ética. Revisitar um acontecimento comum pela perspetiva do segundo participante mantendo a cronologia legível. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Ree says the overlapping perspectives emerged during editing after years of observation; he regards documentary structure as an ethical choice. Returning to the event with clear temporal cues expands the viewer's understanding without inventing causal links; misleading reaction shots undermine factual integrity. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Ree forteller at de overlappende perspektivene oppsto i klippen etter flere års observasjon; han ser dokumentarens struktur som et etisk valg. Å vende tilbake til hendelsen med tydelige tidsmarkører utvider forståelsen uten å finne på årsakssammenhenger; misvisende reaksjonsbilder svekker dokumentarens integritet. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Ree explique que les perspectives croisées sont nées au montage après des années d’observation ; il considère la structure documentaire comme un choix éthique. Revenir à l’événement avec des repères temporels élargit la compréhension sans inventer de liens causaux ; des plans de réaction trompeurs compromettent l’intégrité documentaire. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Ree explica que as perspetivas sobrepostas surgiram na montagem após anos de observação; considera a estrutura documental uma escolha ética. Regressar ao acontecimento com referências temporais amplia a compreensão sem inventar nexos causais; planos de reação enganosos comprometem a integridade documental. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4430,10 +4430,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_painter_and_the_thief_2020-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation or research approach fits this case?",
-          "nb": "Hvilken forberedelses- eller researchmetode passer dette caset?",
-          "fr": "Quelle approche de préparation ou recherche convient à ce cas ?",
-          "pt": "Que abordagem de preparação ou pesquisa se adequa a este caso?"
+          "en": "What ethical review should accompany a documentary edit that changes how two real participants are perceived?",
+          "nb": "Hvilken etisk gjennomgang bør følge en dokumentarklipp som endrer hvordan to virkelige deltakere blir oppfattet?",
+          "fr": "Quel examen éthique doit accompagner un montage documentaire qui modifie la perception de deux participants réels ?",
+          "pt": "Que revisão ética deve acompanhar uma montagem documental que altera a perceção de dois participantes reais?"
         },
         "options": [
           {
@@ -4466,10 +4466,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Ree says the overlapping perspectives emerged during editing after years of observation; he regards documentary structure as an ethical choice. Maintain consent and consider how competing edits affect each real participant's dignity. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Ree forteller at de overlappende perspektivene oppsto i klippen etter flere års observasjon; han ser dokumentarens struktur som et etisk valg. Ivaretak samtykke og vurder hvordan ulike klipp påvirker hver virkelig deltakers verdighet. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Ree explique que les perspectives croisées sont nées au montage après des années d’observation ; il considère la structure documentaire comme un choix éthique. Maintenir le consentement et évaluer l’effet des montages sur la dignité de chaque participant réel. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Ree explica que as perspetivas sobrepostas surgiram na montagem após anos de observação; considera a estrutura documental uma escolha ética. Manter o consentimento e avaliar o efeito das montagens na dignidade de cada participante real. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Ree says the overlapping perspectives emerged during editing after years of observation; he regards documentary structure as an ethical choice. Reviewing consent, context and foreseeable harm alongside narrative clarity helps preserve dignity; a compelling story does not by itself justify a damaging distortion. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Ree forteller at de overlappende perspektivene oppsto i klippen etter flere års observasjon; han ser dokumentarens struktur som et etisk valg. Å vurdere samtykke, kontekst og mulig skade ved siden av fortellerklarhet bidrar til å bevare verdighet; en sterk fortelling rettferdiggjør ikke i seg selv en skadelig forvrengning. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Ree explique que les perspectives croisées sont nées au montage après des années d’observation ; il considère la structure documentaire comme un choix éthique. Examiner consentement, contexte et préjudice prévisible en plus de la clarté narrative préserve la dignité ; un récit captivant ne justifie pas à lui seul une déformation nuisible. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Ree explica que as perspetivas sobrepostas surgiram na montagem após anos de observação; considera a estrutura documental uma escolha ética. Avaliar consentimento, contexto e dano previsível juntamente com clareza narrativa preserva a dignidade; uma narrativa cativante não justifica por si só uma distorção nociva. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4480,10 +4480,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_painter_and_the_thief_2020-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual test best serves this film case?",
-          "nb": "Hvilken bildetest tjener dette filmcaset best?",
-          "fr": "Quel test visuel sert le mieux ce cas ?",
-          "pt": "Que teste visual serve melhor este caso?"
+          "en": "How can an observational documentary preserve the unpredictability of encounters between its participants?",
+          "nb": "Hvordan kan en observerende dokumentar bevare uforutsigbarheten i møtene mellom deltakerne?",
+          "fr": "Comment un documentaire d’observation peut-il préserver l’imprévisibilité des rencontres entre ses participants ?",
+          "pt": "Como pode um documentário de observação preservar a imprevisibilidade dos encontros entre os participantes?"
         },
         "options": [
           {
@@ -4516,10 +4516,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Ree says the overlapping perspectives emerged during editing after years of observation; he regards documentary structure as an ethical choice. Allow time for unplanned exchanges without staging emotional reactions. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Ree forteller at de overlappende perspektivene oppsto i klippen etter flere års observasjon; han ser dokumentarens struktur som et etisk valg. Gi tid til uplanlagte møter uten å iscenesette følelsesreaksjoner. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Ree explique que les perspectives croisées sont nées au montage après des années d’observation ; il considère la structure documentaire comme un choix éthique. Laisser du temps aux échanges imprévus sans mettre en scène les réactions émotionnelles. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Ree explica que as perspetivas sobrepostas surgiram na montagem após anos de observação; considera a estrutura documental uma escolha ética. Dar tempo a encontros imprevistos sem encenar reações emocionais. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Ree says the overlapping perspectives emerged during editing after years of observation; he regards documentary structure as an ethical choice. Allowing time for unscripted interaction can reveal changes in the relationship that interviews cannot anticipate; directing a false reaction compromises the evidence. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Ree forteller at de overlappende perspektivene oppsto i klippen etter flere års observasjon; han ser dokumentarens struktur som et etisk valg. Tid til umanusert samspill kan avdekke endringer i relasjonen som intervjuer ikke kan forutse; å instruere en falsk reaksjon svekker dokumentasjonen. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Ree explique que les perspectives croisées sont nées au montage après des années d’observation ; il considère la structure documentaire comme un choix éthique. Laisser du temps aux interactions non scénarisées peut révéler des évolutions imprévisibles dans les entretiens ; diriger une fausse réaction compromet le témoignage. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Ree explica que as perspetivas sobrepostas surgiram na montagem após anos de observação; considera a estrutura documental uma escolha ética. Dar tempo a interações não encenadas pode revelar mudanças imprevisíveis em entrevistas; dirigir uma reação falsa compromete o testemunho. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4556,10 +4556,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_ninjababy_2021-animation",
         "area": "animation",
         "prompt": {
-          "en": "Which animation workflow best fits this case?",
-          "nb": "Hvilken animasjonsarbeidsflyt passer dette caset best?",
-          "fr": "Quel processus d’animation convient le mieux à ce cas ?",
-          "pt": "Que fluxo de animação se adequa melhor a este caso?"
+          "en": "At what stage should animated interruptions be developed if they are meant to function as Rakel's inner dialogue rather than decoration?",
+          "nb": "På hvilket stadium bør de animerte avbruddene utvikles dersom de skal fungere som Rakels indre dialog fremfor dekorasjon?",
+          "fr": "À quel stade développer les interruptions animées si elles doivent servir de dialogue intérieur à Rakel plutôt que de décoration ?",
+          "pt": "Em que fase devem ser desenvolvidas as interrupções animadas se devem funcionar como diálogo interior de Rakel e não como decoração?"
         },
         "options": [
           {
@@ -4592,10 +4592,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Flikke describes integrating drawings from development, Inga H. Sætre working alongside editor Karen Gravås, and Mikrofilm assisting compositing. Develop animated interruptions as Rakel's inner dialogue before the live-action edit is locked. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Flikke beskriver tegninger integrert fra utviklingen, Inga H. Sætres samarbeid med klipper Karen Gravås og Mikrofilms hjelp med compositing. Utvikle animerte avbrudd som Rakels indre dialog før realfilmklippen låses. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Flikke décrit l’intégration des dessins dès le développement, la collaboration d’Inga H. Sætre avec Karen Gravås au montage et l’aide de Mikrofilm au compositing. Développer les interventions animées comme dialogue intérieur de Rakel avant de verrouiller le montage réel. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Flikke descreve desenhos integrados desde o desenvolvimento, colaboração de Inga H. Sætre com Karen Gravås na montagem e apoio da Mikrofilm na composição. Desenvolver intervenções animadas como diálogo interior de Rakel antes de fechar a montagem real. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Flikke describes integrating drawings from development, Inga H. Sætre working alongside editor Karen Gravås, and Mikrofilm assisting compositing. Early collaboration allows the animation to influence performance, framing and rhythm; adding decoration after picture lock restricts animation to filling existing gaps. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Flikke beskriver tegninger integrert fra utviklingen, Inga H. Sætres samarbeid med klipper Karen Gravås og Mikrofilms hjelp med compositing. Tidlig samarbeid lar animasjonen påvirke spill, utsnitt og rytme; dekorasjon etter låst bildeklipp begrenser animasjonen til å fylle eksisterende mellomrom. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Flikke décrit l’intégration des dessins dès le développement, la collaboration d’Inga H. Sætre avec Karen Gravås au montage et l’aide de Mikrofilm au compositing. Une collaboration précoce permet à l’animation d’influencer jeu, cadrage et rythme ; l’ajouter après verrouillage de l’image la limite aux espaces disponibles. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Flikke descreve desenhos integrados desde o desenvolvimento, colaboração de Inga H. Sætre com Karen Gravås na montagem e apoio da Mikrofilm na composição. A colaboração precoce permite à animação influenciar interpretação, enquadramento e ritmo; adicioná-la depois de fechar a imagem limita-a aos espaços disponíveis. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4606,10 +4606,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_ninjababy_2021-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "How can the timing of a drawing and a live-action reaction be developed as a single comic beat?",
+          "nb": "Hvordan kan timingen til en tegning og en realfilmreaksjon utvikles som ett komisk poeng?",
+          "fr": "Comment élaborer le rythme d’un dessin et d’une réaction filmée comme un seul temps comique ?",
+          "pt": "Como desenvolver o ritmo de um desenho e de uma reação filmada como um único momento cómico?"
         },
         "options": [
           {
@@ -4642,10 +4642,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Flikke describes integrating drawings from development, Inga H. Sætre working alongside editor Karen Gravås, and Mikrofilm assisting compositing. Let animator and editor iterate on the timing of drawings and live performances together. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Flikke beskriver tegninger integrert fra utviklingen, Inga H. Sætres samarbeid med klipper Karen Gravås og Mikrofilms hjelp med compositing. La animatør og klipper prøve ut timingen mellom tegningene og realfilmspillet sammen. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Flikke décrit l’intégration des dessins dès le développement, la collaboration d’Inga H. Sætre avec Karen Gravås au montage et l’aide de Mikrofilm au compositing. Faire itérer ensemble l’animatrice et la monteuse sur le rythme des dessins et du jeu réel. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Flikke descreve desenhos integrados desde o desenvolvimento, colaboração de Inga H. Sætre com Karen Gravås na montagem e apoio da Mikrofilm na composição. Deixar animadora e montadora testar juntas o ritmo dos desenhos e da interpretação real. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Flikke describes integrating drawings from development, Inga H. Sætre working alongside editor Karen Gravås, and Mikrofilm assisting compositing. Joint timing tests let animators and editors adjust both anticipation and reaction; fixing one layer first makes the other subordinate to an arbitrary duration. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Flikke beskriver tegninger integrert fra utviklingen, Inga H. Sætres samarbeid med klipper Karen Gravås og Mikrofilms hjelp med compositing. Felles timingtester lar animatør og klipper justere både forventning og reaksjon; å låse ett nivå først underordner det andre en vilkårlig varighet. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Flikke décrit l’intégration des dessins dès le développement, la collaboration d’Inga H. Sætre avec Karen Gravås au montage et l’aide de Mikrofilm au compositing. Des essais communs permettent d’ajuster anticipation et réaction ; fixer une couche d’abord subordonne l’autre à une durée arbitraire. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Flikke descreve desenhos integrados desde o desenvolvimento, colaboração de Inga H. Sætre com Karen Gravås na montagem e apoio da Mikrofilm na composição. Testes conjuntos permitem ajustar antecipação e reação; fixar primeiro uma camada subordina a outra a uma duração arbitrária. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4656,10 +4656,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_ninjababy_2021-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound decision best develops this case?",
-          "nb": "Hvilket lydvalg utvikler dette caset best?",
-          "fr": "Quelle décision sonore développe le mieux ce cas ?",
-          "pt": "Que decisão sonora desenvolve melhor este caso?"
+          "en": "Which voice rehearsal would best test whether the imaginary character's interruptions work against Rakel's live dialogue?",
+          "nb": "Hvilken stemmeprøve tester best om fantasifigurens avbrudd fungerer mot Rakels realfilmdialog?",
+          "fr": "Quel essai vocal permet de vérifier si les interruptions du personnage imaginaire fonctionnent avec le dialogue filmé de Rakel ?",
+          "pt": "Que ensaio de voz permite verificar se as interrupções da personagem imaginária funcionam com o diálogo filmado de Rakel?"
         },
         "options": [
           {
@@ -4692,10 +4692,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Flikke describes integrating drawings from development, Inga H. Sætre working alongside editor Karen Gravås, and Mikrofilm assisting compositing. Test contrasting voice performances for the imagined character against Rakel's dialogue. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Flikke beskriver tegninger integrert fra utviklingen, Inga H. Sætres samarbeid med klipper Karen Gravås og Mikrofilms hjelp med compositing. Test ulike stemmeframføringer for fantasifiguren mot Rakels dialog. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Flikke décrit l’intégration des dessins dès le développement, la collaboration d’Inga H. Sætre avec Karen Gravås au montage et l’aide de Mikrofilm au compositing. Tester des interprétations vocales contrastées du personnage imaginé face au dialogue de Rakel. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Flikke descreve desenhos integrados desde o desenvolvimento, colaboração de Inga H. Sætre com Karen Gravås na montagem e apoio da Mikrofilm na composição. Testar interpretações vocais contrastantes da personagem imaginada perante o diálogo de Rakel. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Flikke describes integrating drawings from development, Inga H. Sætre working alongside editor Karen Gravås, and Mikrofilm assisting compositing. Comparing different deliveries against Rakel's timing tests interruption, emphasis and comic tension; an isolated voice recording cannot establish that interplay. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Flikke beskriver tegninger integrert fra utviklingen, Inga H. Sætres samarbeid med klipper Karen Gravås og Mikrofilms hjelp med compositing. Sammenligning av ulike framføringer mot Rakels timing tester avbrudd, betoning og komisk spenning; et isolert stemmeopptak kan ikke etablere dette samspillet. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Flikke décrit l’intégration des dessins dès le développement, la collaboration d’Inga H. Sætre avec Karen Gravås au montage et l’aide de Mikrofilm au compositing. Comparer plusieurs interprétations avec le rythme de Rakel teste interruption, accentuation et tension comique ; un enregistrement isolé ne révèle pas cette interaction. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Flikke descreve desenhos integrados desde o desenvolvimento, colaboração de Inga H. Sætre com Karen Gravås na montagem e apoio da Mikrofilm na composição. Comparar interpretações diferentes com o ritmo de Rakel testa interrupção, ênfase e tensão cómica; uma gravação isolada não revela essa interação. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4732,10 +4732,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_innocents_2021-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual test best serves this film case?",
-          "nb": "Hvilken bildetest tjener dette filmcaset best?",
-          "fr": "Quel test visuel sert le mieux ce cas ?",
-          "pt": "Que teste visual serve melhor este caso?"
+          "en": "How can a brightly lit ordinary setting become unsettling through the contrast between a child's sensory detail and the surrounding space?",
+          "nb": "Hvordan kan et lyst, alminnelig miljø bli urovekkende gjennom kontrasten mellom barnets sansedetaljer og rommet rundt?",
+          "fr": "Comment un lieu ordinaire et lumineux peut-il devenir inquiétant par le contraste entre les détails sensoriels d’un enfant et l’espace environnant ?",
+          "pt": "Como pode um ambiente comum e luminoso tornar-se inquietante pelo contraste entre detalhes sensoriais da criança e o espaço envolvente?"
         },
         "options": [
           {
@@ -4768,10 +4768,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Vogt and Grøvlen contrast tactile close-ups with expansive exterior views and create unease in bright summer light. Alternate tactile details at child height with wide views that reveal the ordinary surroundings. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Vogt og Grøvlen kontrasterer taktile nærbilder med vide eksteriørbilder og skaper uro i lyst sommervær. Veksle mellom taktile detaljer i barnehøyde og totalbilder som viser de alminnelige omgivelsene. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Vogt et Grøvlen opposent gros plans tactiles et vues extérieures larges pour créer le malaise en pleine lumière estivale. Alterner détails tactiles à hauteur d’enfant et plans larges révélant le cadre ordinaire. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Vogt e Grøvlen contrastam grandes planos táteis com planos exteriores amplos e criam inquietação sob a luz do verão. Alternar detalhes táteis à altura da criança e planos amplos revelando o ambiente comum. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Vogt and Grøvlen contrast tactile close-ups with expansive exterior views and create unease in bright summer light. Child-height details restrict perception while wide shots restore ordinary context; the contrast generates unease without relying on darkness as a conventional horror signal. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Vogt og Grøvlen kontrasterer taktile nærbilder med vide eksteriørbilder og skaper uro i lyst sommervær. Detaljer i barnehøyde begrenser persepsjonen mens totalbilder gjenoppretter den alminnelige konteksten; kontrasten skaper uro uten å bruke mørke som konvensjonelt skrekksignal. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Vogt et Grøvlen opposent gros plans tactiles et vues extérieures larges pour créer le malaise en pleine lumière estivale. Les détails à hauteur d’enfant limitent la perception tandis que les plans larges rétablissent le contexte ordinaire ; ce contraste crée l’inquiétude sans signal horrifique conventionnel. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Vogt e Grøvlen contrastam grandes planos táteis com planos exteriores amplos e criam inquietação sob a luz do verão. Detalhes à altura da criança limitam a perceção enquanto planos amplos restabelecem o contexto comum; o contraste cria inquietação sem recorrer à escuridão convencional. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4782,10 +4782,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_innocents_2021-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation or research approach fits this case?",
-          "nb": "Hvilken forberedelses- eller researchmetode passer dette caset?",
-          "fr": "Quelle approche de préparation ou recherche convient à ce cas ?",
-          "pt": "Que abordagem de preparação ou pesquisa se adequa a este caso?"
+          "en": "How should a team prepare unsettling scenes involving child performers without exposing them to genuine fear or distress?",
+          "nb": "Hvordan bør et filmteam forberede urovekkende scener med barneskuespillere uten å utsette dem for reell frykt eller belastning?",
+          "fr": "Comment préparer des scènes inquiétantes avec des enfants interprètes sans les exposer à une peur ou une détresse réelles ?",
+          "pt": "Como deve uma equipa preparar cenas inquietantes com intérpretes infantis sem os expor a medo ou sofrimento reais?"
         },
         "options": [
           {
@@ -4818,10 +4818,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Vogt and Grøvlen contrast tactile close-ups with expansive exterior views and create unease in bright summer light. Prepare age-appropriate fictional scenes and protect child performers from distressing material. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Vogt og Grøvlen kontrasterer taktile nærbilder med vide eksteriørbilder og skaper uro i lyst sommervær. Forbered alderstilpassede fiktive scener og skjerm barneskuespillere mot belastende materiale. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Vogt et Grøvlen opposent gros plans tactiles et vues extérieures larges pour créer le malaise en pleine lumière estivale. Préparer des scènes fictives adaptées à l’âge et protéger les jeunes interprètes des éléments éprouvants. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Vogt e Grøvlen contrastam grandes planos táteis com planos exteriores amplos e criam inquietação sob a luz do verão. Preparar cenas ficcionais adequadas à idade e proteger jovens intérpretes de material perturbador. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Vogt and Grøvlen contrast tactile close-ups with expansive exterior views and create unease in bright summer light. Age-appropriate explanations, agreed boundaries and safe performance methods are prerequisites; frightening children or postponing safeguards until shooting is not a legitimate production shortcut. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Vogt og Grøvlen kontrasterer taktile nærbilder med vide eksteriørbilder og skaper uro i lyst sommervær. Alderstilpassede forklaringer, avtalte grenser og trygge spillmetoder er forutsetninger; å skremme barn eller utsette sikkerhetstiltak til opptak er ingen legitim snarvei. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Vogt et Grøvlen opposent gros plans tactiles et vues extérieures larges pour créer le malaise en pleine lumière estivale. Des explications adaptées à l’âge, des limites convenues et des méthodes sûres sont indispensables ; effrayer les enfants ou reporter les protections au tournage n’est pas acceptable. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Vogt e Grøvlen contrastam grandes planos táteis com planos exteriores amplos e criam inquietação sob a luz do verão. Explicações adequadas à idade, limites acordados e métodos seguros são indispensáveis; assustar crianças ou adiar proteções até à rodagem não é aceitável. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4832,10 +4832,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_innocents_2021-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "Which montage test can compare subtle sensory unease with a more conventional suspense sequence?",
+          "nb": "Hvilken montasjetest kan sammenligne subtil sanselig uro med en mer konvensjonell spenningssekvens?",
+          "fr": "Quel essai de montage peut comparer une inquiétude sensorielle subtile à une séquence de suspense plus conventionnelle ?",
+          "pt": "Que teste de montagem pode comparar inquietação sensorial subtil com uma sequência de suspense mais convencional?"
         },
         "options": [
           {
@@ -4868,10 +4868,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Vogt and Grøvlen contrast tactile close-ups with expansive exterior views and create unease in bright summer light. Compare a cut from a small sensory detail to an indifferent wide view with conventional suspense coverage. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Vogt og Grøvlen kontrasterer taktile nærbilder med vide eksteriørbilder og skaper uro i lyst sommervær. Sammenlign et klipp fra en liten sansedetalj til et nøytralt totalbilde med konvensjonell spenningsklipping. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Vogt et Grøvlen opposent gros plans tactiles et vues extérieures larges pour créer le malaise en pleine lumière estivale. Comparer un passage du détail sensoriel au plan large indifférent à un montage de suspense classique. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Vogt e Grøvlen contrastam grandes planos táteis com planos exteriores amplos e criam inquietação sob a luz do verão. Comparar a passagem de um detalhe sensorial a um plano amplo indiferente com montagem convencional de suspense. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Vogt and Grøvlen contrast tactile close-ups with expansive exterior views and create unease in bright summer light. Juxtaposing a sensory detail with an ordinary wide view tests whether the cut itself produces uncertainty; separating all details into one montage removes that immediate contrast. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Vogt og Grøvlen kontrasterer taktile nærbilder med vide eksteriørbilder og skaper uro i lyst sommervær. Å sammenstille en sansedetalj med et alminnelig totalbilde tester om selve klippet skaper usikkerhet; å samle alle detaljene i én montasje fjerner den umiddelbare kontrasten. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Vogt et Grøvlen opposent gros plans tactiles et vues extérieures larges pour créer le malaise en pleine lumière estivale. Juxtaposer un détail sensoriel à un plan large ordinaire teste si le raccord crée l’incertitude ; regrouper les détails supprime ce contraste immédiat. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Vogt e Grøvlen contrastam grandes planos táteis com planos exteriores amplos e criam inquietação sob a luz do verão. Justapor um detalhe sensorial a um plano amplo comum testa se o corte cria incerteza; agrupar os detalhes elimina o contraste imediato. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4908,10 +4908,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_gritt_2021-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation or research approach fits this case?",
-          "nb": "Hvilken forberedelses- eller researchmetode passer dette caset?",
-          "fr": "Quelle approche de préparation ou recherche convient à ce cas ?",
-          "pt": "Que abordagem de preparação ou pesquisa se adequa a este caso?"
+          "en": "How can a long experimental production remain responsive to artistic discoveries while protecting the team's working conditions?",
+          "nb": "Hvordan kan en lang eksperimentell produksjon forbli åpen for kunstneriske oppdagelser og samtidig ivareta teamets arbeidsvilkår?",
+          "fr": "Comment une longue production expérimentale peut-elle rester ouverte aux découvertes artistiques tout en protégeant les conditions de travail de l’équipe ?",
+          "pt": "Como pode uma produção experimental prolongada manter-se aberta a descobertas artísticas protegendo as condições de trabalho da equipa?"
         },
         "options": [
           {
@@ -4944,10 +4944,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Guttormsen describes experimenting with production form; the Frilanslivet profile describes years of shooting and editing and collaboration with Birgitte Larsen. Build a sustainable experiment schedule with feedback between performer and director. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Guttormsen beskriver eksperimentering med produksjonsform; Frilanslivet omtaler flere års opptak og klipping og samarbeidet med Birgitte Larsen. Bygg en bærekraftig forsøksplan med tilbakemeldinger mellom skuespiller og regissør. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Guttormsen décrit une expérimentation de la forme de production ; Frilanslivet évoque des années de tournage et montage et la collaboration avec Birgitte Larsen. Établir un calendrier expérimental durable avec retours entre interprète et réalisatrice. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Guttormsen descreve experiências com a forma de produção; Frilanslivet refere anos de filmagem e montagem e a colaboração com Birgitte Larsen. Construir um calendário experimental sustentável com retorno entre intérprete e realizadora. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Guttormsen describes experimenting with production form; the Frilanslivet profile describes years of shooting and editing and collaboration with Birgitte Larsen. Scheduled cycles of rehearsal, review and rest allow discoveries to inform the next experiment; removing all structure or reviewing only at the end limits both learning and sustainability. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Guttormsen beskriver eksperimentering med produksjonsform; Frilanslivet omtaler flere års opptak og klipping og samarbeidet med Birgitte Larsen. Planlagte sykluser med prøver, gjennomgang og hvile lar oppdagelser forme neste forsøk; å fjerne all struktur eller evaluere bare til slutt begrenser både læring og bærekraft. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Guttormsen décrit une expérimentation de la forme de production ; Frilanslivet évoque des années de tournage et montage et la collaboration avec Birgitte Larsen. Des cycles prévus de répétition, bilan et repos permettent aux découvertes d’informer l’essai suivant ; supprimer toute structure ou évaluer seulement à la fin limite apprentissage et durabilité. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Guttormsen descreve experiências com a forma de produção; Frilanslivet refere anos de filmagem e montagem e a colaboração com Birgitte Larsen. Ciclos planeados de ensaio, avaliação e descanso permitem que descobertas orientem a experiência seguinte; eliminar estrutura ou avaliar só no fim limita aprendizagem e sustentabilidade. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4958,10 +4958,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_gritt_2021-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual test best serves this film case?",
-          "nb": "Hvilken bildetest tjener dette filmcaset best?",
-          "fr": "Quel test visuel sert le mieux ce cas ?",
-          "pt": "Que teste visual serve melhor este caso?"
+          "en": "How can the same performance gesture acquire different meanings in a rehearsal space and a public institution?",
+          "nb": "Hvordan kan den samme performancegesten få ulik betydning i et prøverom og en offentlig institusjon?",
+          "fr": "Comment le même geste performatif peut-il prendre des sens différents dans un espace de répétition et une institution publique ?",
+          "pt": "Como pode o mesmo gesto performativo adquirir sentidos diferentes numa sala de ensaio e numa instituição pública?"
         },
         "options": [
           {
@@ -4994,10 +4994,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Guttormsen describes experimenting with production form; the Frilanslivet profile describes years of shooting and editing and collaboration with Birgitte Larsen. Explore how a performance-art gesture changes meaning between a rehearsal space and a public institution. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Guttormsen beskriver eksperimentering med produksjonsform; Frilanslivet omtaler flere års opptak og klipping og samarbeidet med Birgitte Larsen. Utforsk hvordan en performancegest endrer mening mellom prøverom og offentlig institusjon. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Guttormsen décrit une expérimentation de la forme de production ; Frilanslivet évoque des années de tournage et montage et la collaboration avec Birgitte Larsen. Explorer comment un geste performatif change de sens entre espace de répétition et institution publique. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Guttormsen descreve experiências com a forma de produção; Frilanslivet refere anos de filmagem e montagem e a colaboração com Birgitte Larsen. Explorar como um gesto performativo muda de sentido entre espaço de ensaio e instituição pública. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Guttormsen describes experimenting with production form; the Frilanslivet profile describes years of shooting and editing and collaboration with Birgitte Larsen. Showing the gesture's spatial and social context makes the audience perceive how institutional surroundings affect its meaning; identical close-ups suppress those relationships. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Guttormsen beskriver eksperimentering med produksjonsform; Frilanslivet omtaler flere års opptak og klipping og samarbeidet med Birgitte Larsen. Å vise gestens romlige og sosiale kontekst gjør det mulig å oppfatte hvordan institusjonelle omgivelser påvirker betydningen; identiske nærbilder skjuler relasjonene. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Guttormsen décrit une expérimentation de la forme de production ; Frilanslivet évoque des années de tournage et montage et la collaboration avec Birgitte Larsen. Montrer le contexte spatial et social du geste révèle comment l’institution affecte son sens ; des gros plans identiques effacent ces relations. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Guttormsen descreve experiências com a forma de produção; Frilanslivet refere anos de filmagem e montagem e a colaboração com Birgitte Larsen. Mostrar o contexto espacial e social do gesto revela como a instituição afeta o seu sentido; primeiros planos idênticos apagam essas relações. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -5008,10 +5008,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_gritt_2021-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "How can editing make creative uncertainty and failed experiments part of an artist's active journey rather than mere setbacks?",
+          "nb": "Hvordan kan klippingen gjøre kreativ usikkerhet og mislykkede forsøk til en del av kunstnerens aktive utvikling fremfor bare tilbakeslag?",
+          "fr": "Comment le montage peut-il intégrer l’incertitude créative et les essais infructueux au parcours actif de l’artiste plutôt qu’en faire de simples revers ?",
+          "pt": "Como pode a montagem integrar a incerteza criativa e experiências falhadas no percurso ativo da artista em vez de as tratar como meros reveses?"
         },
         "options": [
           {
@@ -5044,10 +5044,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Guttormsen describes experimenting with production form; the Frilanslivet profile describes years of shooting and editing and collaboration with Birgitte Larsen. Test alternate arrangements of creative setbacks and moments of discovery while retaining the artist's agency. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Guttormsen beskriver eksperimentering med produksjonsform; Frilanslivet omtaler flere års opptak og klipping og samarbeidet med Birgitte Larsen. Prøv ulike plasseringer av kreative tilbakeslag og oppdagelser, samtidig som kunstnerens handlekraft bevares. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Guttormsen décrit une expérimentation de la forme de production ; Frilanslivet évoque des années de tournage et montage et la collaboration avec Birgitte Larsen. Tester divers agencements des revers et découvertes en préservant l’autonomie de l’artiste. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Guttormsen descreve experiências com a forma de produção; Frilanslivet refere anos de filmagem e montagem e a colaboração com Birgitte Larsen. Testar diferentes arranjos de reveses e descobertas preservando a autonomia da artista. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Guttormsen describes experimenting with production form; the Frilanslivet profile describes years of shooting and editing and collaboration with Birgitte Larsen. Testing where setbacks appear in relation to new decisions can reveal their role in the creative process; showing only finished work obscures the artist's agency in development. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Guttormsen beskriver eksperimentering med produksjonsform; Frilanslivet omtaler flere års opptak og klipping og samarbeidet med Birgitte Larsen. Å prøve plasseringen av tilbakeslag i forhold til nye beslutninger kan vise deres rolle i den kreative prosessen; bare ferdige verk skjuler kunstnerens handlekraft i utviklingen. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Guttormsen décrit une expérimentation de la forme de production ; Frilanslivet évoque des années de tournage et montage et la collaboration avec Birgitte Larsen. Tester la place des revers par rapport aux décisions nouvelles révèle leur rôle créatif ; ne montrer que les œuvres achevées masque l’autonomie de l’artiste dans le processus. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Guttormsen descreve experiências com a forma de produção; Frilanslivet refere anos de filmagem e montagem e a colaboração com Birgitte Larsen. Testar a posição dos reveses face a novas decisões revela o seu papel criativo; mostrar só trabalhos concluídos oculta a autonomia da artista no processo. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -5084,10 +5084,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_let_the_river_flow_2023-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation or research approach fits this case?",
-          "nb": "Hvilken forberedelses- eller researchmetode passer dette caset?",
-          "fr": "Quelle approche de préparation ou recherche convient à ce cas ?",
-          "pt": "Que abordagem de preparação ou pesquisa se adequa a este caso?"
+          "en": "What research can distinguish documented history of the Alta conflict from fictional choices while respecting Sámi perspectives?",
+          "nb": "Hvilket forarbeid kan skille dokumentert Altahistorie fra fiktive valg og samtidig ivareta samiske perspektiver?",
+          "fr": "Quelle recherche distingue l’histoire documentée du conflit d’Alta des choix fictionnels tout en respectant les perspectives samies ?",
+          "pt": "Que pesquisa distingue a história documentada do conflito de Alta das escolhas ficcionais respeitando perspetivas sámi?"
         },
         "options": [
           {
@@ -5120,10 +5120,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Giæver discusses Sámi identity, assimilation and the use of differently colored English subtitles to distinguish Sámi and Norwegian speech. Consult Sámi expertise and separate documented Alta conflict history from fictional character decisions. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Giæver diskuterer samisk identitet, fornorskning og ulik farge på engelske undertekster for å skille samisk og norsk tale. Rådfør deg med samisk kompetanse og skill dokumentert Altahistorie fra fiktive rollevalg. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Giæver évoque l’identité sámie, l’assimilation et les sous-titres anglais de couleurs différentes pour distinguer les langues. Consulter des spécialistes sámis et distinguer l’histoire documentée d’Alta des choix fictifs. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Giæver aborda identidade sámi, assimilação e legendas inglesas de cores diferentes para distinguir as línguas. Consultar especialistas sámi e distinguir a história documentada de Alta das decisões ficcionais. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Giæver discusses Sámi identity, assimilation and the use of differently colored English subtitles to distinguish Sámi and Norwegian speech. Historical documentation and Sámi expertise provide distinct forms of knowledge; a general protest chronology or fictional protagonist alone cannot account for individual experiences of assimilation. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Giæver diskuterer samisk identitet, fornorskning og ulik farge på engelske undertekster for å skille samisk og norsk tale. Historisk dokumentasjon og samisk kompetanse gir ulike former for kunnskap; en generell protestkronologi eller fiktiv hovedfigur alene kan ikke redegjøre for individuelle erfaringer med fornorskning. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Giæver évoque l’identité sámie, l’assimilation et les sous-titres anglais de couleurs différentes pour distinguer les langues. Les documents historiques et l’expertise samie apportent des connaissances distinctes ; une chronologie générale ou une protagoniste fictive seule ne suffit pas à rendre compte des expériences d’assimilation. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Giæver aborda identidade sámi, assimilação e legendas inglesas de cores diferentes para distinguir as línguas. Documentação histórica e conhecimento sámi oferecem saberes distintos; uma cronologia geral ou uma protagonista ficcional isolada não explica experiências individuais de assimilação. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -5133,10 +5133,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_let_the_river_flow_2023-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound decision best develops this case?",
-          "nb": "Hvilket lydvalg utvikler dette caset best?",
-          "fr": "Quelle décision sonore développe le mieux ce cas ?",
-          "pt": "Que decisão sonora desenvolve melhor este caso?"
+          "en": "How can subtitles preserve the significance of language switching while remaining accessible to viewers who cannot distinguish colors?",
+          "nb": "Hvordan kan undertekster bevare betydningen av språkveksling og samtidig være tilgjengelige for seere som ikke skiller farger?",
+          "fr": "Comment les sous-titres peuvent-ils préserver le sens des changements de langue tout en restant accessibles aux personnes qui ne distinguent pas les couleurs ?",
+          "pt": "Como podem as legendas preservar o sentido das mudanças de língua e continuar acessíveis a quem não distingue cores?"
         },
         "options": [
           {
@@ -5169,10 +5169,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Giæver discusses Sámi identity, assimilation and the use of differently colored English subtitles to distinguish Sámi and Norwegian speech. Preserve the original language transitions and test accessible subtitle differentiation. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Giæver diskuterer samisk identitet, fornorskning og ulik farge på engelske undertekster for å skille samisk og norsk tale. Bevar språkvekslingene i originalen og test tilgjengelig differensiering av undertekster. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Giæver évoque l’identité sámie, l’assimilation et les sous-titres anglais de couleurs différentes pour distinguer les langues. Préserver les transitions linguistiques originales et tester une différenciation accessible des sous-titres. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Giæver aborda identidade sámi, assimilação e legendas inglesas de cores diferentes para distinguir as línguas. Preservar transições linguísticas originais e testar diferenciação acessível das legendas. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Giæver discusses Sámi identity, assimilation and the use of differently colored English subtitles to distinguish Sámi and Norwegian speech. Keeping the original languages audible and testing supplementary non-color cues preserves the distinction for more viewers; color alone does not guarantee accessibility. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Giæver diskuterer samisk identitet, fornorskning og ulik farge på engelske undertekster for å skille samisk og norsk tale. Å bevare originalspråkene hørbare og teste supplerende markører som ikke er fargeavhengige, bevarer skillet for flere seere; farge alene garanterer ikke tilgjengelighet. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Giæver évoque l’identité sámie, l’assimilation et les sous-titres anglais de couleurs différentes pour distinguer les langues. Garder les langues originales audibles et tester des repères non chromatiques préserve la distinction pour davantage de spectateurs ; la couleur seule ne garantit pas l’accessibilité. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Giæver aborda identidade sámi, assimilação e legendas inglesas de cores diferentes para distinguir as línguas. Manter audíveis as línguas originais e testar sinais não cromáticos preserva a distinção para mais espectadores; a cor por si só não garante acessibilidade. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -5182,10 +5182,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_let_the_river_flow_2023-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "How can a film connect an individual's changing sense of belonging to collective political action without treating her as representative of an entire people?",
+          "nb": "Hvordan kan en film knytte en persons endrede tilhørighet til kollektiv politisk handling uten å gjøre henne til representant for et helt folk?",
+          "fr": "Comment relier l’évolution de l’appartenance d’une personne à l’action politique collective sans en faire la représentante de tout un peuple ?",
+          "pt": "Como ligar a mudança no sentido de pertença de uma pessoa à ação política coletiva sem a tornar representante de todo um povo?"
         },
         "options": [
           {
@@ -5218,10 +5218,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Giæver discusses Sámi identity, assimilation and the use of differently colored English subtitles to distinguish Sámi and Norwegian speech. Connect the protagonist's changing sense of belonging with collective action without making her represent all Sámi people. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Giæver diskuterer samisk identitet, fornorskning og ulik farge på engelske undertekster for å skille samisk og norsk tale. Knytt hovedpersonens endrede tilhørighet til kollektiv handling uten å gjøre henne til representant for alle samer. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Giæver évoque l’identité sámie, l’assimilation et les sous-titres anglais de couleurs différentes pour distinguer les langues. Relier le sentiment d’appartenance changeant à l’action collective sans faire du personnage le représentant de tous les Sámis. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Giæver aborda identidade sámi, assimilação e legendas inglesas de cores diferentes para distinguir as línguas. Ligar a mudança de pertença à ação coletiva sem fazer da personagem representante de todos os sámi. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Giæver discusses Sámi identity, assimilation and the use of differently colored English subtitles to distinguish Sámi and Norwegian speech. Interweaving individual decisions with distinct collective perspectives makes belonging dynamic and preserves diversity; separating the two stories weakens their thematic relationship. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Giæver diskuterer samisk identitet, fornorskning og ulik farge på engelske undertekster for å skille samisk og norsk tale. Å flette individuelle beslutninger sammen med ulike kollektive perspektiver gjør tilhørigheten dynamisk og bevarer mangfold; å skille fortellingene svekker deres tematiske forbindelse. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Giæver évoque l’identité sámie, l’assimilation et les sous-titres anglais de couleurs différentes pour distinguer les langues. Entrelacer décisions individuelles et perspectives collectives distinctes rend l’appartenance dynamique et préserve la diversité ; séparer les récits affaiblit leur lien thématique. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Giæver aborda identidade sámi, assimilação e legendas inglesas de cores diferentes para distinguir as línguas. Entrelaçar decisões individuais e perspetivas coletivas distintas torna a pertença dinâmica e preserva a diversidade; separar as histórias enfraquece a ligação temática. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -5257,10 +5257,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_armand_2024-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation or research approach fits this case?",
-          "nb": "Hvilken forberedelses- eller researchmetode passer dette caset?",
-          "fr": "Quelle approche de préparation ou recherche convient à ce cas ?",
-          "pt": "Que abordagem de preparação ou pesquisa se adequa a este caso?"
+          "en": "How should a producer evaluate chronological shooting against location-based scheduling for an escalating ensemble confrontation?",
+          "nb": "Hvordan bør en produsent vurdere kronologisk opptak mot stedsbasert opptaksplanlegging i en eskalerende ensemblekonfrontasjon?",
+          "fr": "Comment évaluer un tournage chronologique par rapport à un plan de travail par lieux dans une confrontation collective qui s’intensifie ?",
+          "pt": "Como deve a produção avaliar a rodagem cronológica face ao planeamento por locais numa confrontação coletiva em escalada?"
         },
         "options": [
           {
@@ -5293,10 +5293,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Tøndel describes advance dialogue rehearsals, chronological filming and a school location selected for its unsettling architecture. Compare the scheduling trade-offs of chronological filming for an escalating ensemble confrontation. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Tøndel beskriver dialogprøver i forkant, kronologisk innspilling og et skolested valgt for sin urovekkende arkitektur. Sammenlign planleggingskostnadene og fordelene ved kronologisk opptak av en eskalerende ensemblekonflikt. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Tøndel décrit des répétitions de dialogue préalables, un tournage chronologique et une école choisie pour son architecture inquiétante. Comparer les compromis de planification d’un tournage chronologique pour une confrontation collective croissante. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Tøndel descreve ensaios prévios de diálogo, filmagem cronológica e uma escola escolhida pela arquitetura inquietante. Comparar compromissos de planeamento da filmagem cronológica para um confronto coletivo crescente. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Tøndel describes advance dialogue rehearsals, chronological filming and a school location selected for its unsettling architecture. Comparing costs, availability and emotional continuity makes the scheduling trade-off explicit; a location-only plan may save time while losing advantages for evolving performances. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Tøndel beskriver dialogprøver i forkant, kronologisk innspilling og et skolested valgt for sin urovekkende arkitektur. Sammenligning av kostnader, tilgjengelighet og følelsesmessig kontinuitet gjør avveiningen eksplisitt; en plan bare etter sted kan spare tid, men miste fordeler for spillets utvikling. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Tøndel décrit des répétitions de dialogue préalables, un tournage chronologique et une école choisie pour son architecture inquiétante. Comparer coûts, disponibilité et continuité émotionnelle explicite le compromis ; un plan par lieux peut gagner du temps tout en perdant des avantages pour l’évolution du jeu. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Tøndel descreve ensaios prévios de diálogo, filmagem cronológica e uma escola escolhida pela arquitetura inquietante. Comparar custos, disponibilidade e continuidade emocional explicita o compromisso; um plano por locais pode poupar tempo mas perder vantagens para a evolução da interpretação. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -5307,10 +5307,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_armand_2024-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual test best serves this film case?",
-          "nb": "Hvilken bildetest tjener dette filmcaset best?",
-          "fr": "Quel test visuel sert le mieux ce cas ?",
-          "pt": "Que teste visual serve melhor este caso?"
+          "en": "What location-scouting test can reveal how a school building might intensify the shifting tension of an ensemble meeting?",
+          "nb": "Hvilken befaringstest kan vise hvordan en skolebygning kan forsterke den skiftende spenningen i et ensemblemøte?",
+          "fr": "Quel repérage permet de voir comment un bâtiment scolaire pourrait intensifier la tension changeante d’une réunion collective ?",
+          "pt": "Que teste de reconhecimento permite perceber como um edifício escolar pode intensificar a tensão mutável de uma reunião coletiva?"
         },
         "options": [
           {
@@ -5343,10 +5343,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Tøndel describes advance dialogue rehearsals, chronological filming and a school location selected for its unsettling architecture. Scout corridors and classrooms for shadows, depth and changing interpersonal distance. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Tøndel beskriver dialogprøver i forkant, kronologisk innspilling og et skolested valgt for sin urovekkende arkitektur. Befar korridorer og klasserom for skygger, dybde og skiftende avstand mellom personer. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Tøndel décrit des répétitions de dialogue préalables, un tournage chronologique et une école choisie pour son architecture inquiétante. Repérer couloirs et salles pour les ombres, la profondeur et les distances interpersonnelles variables. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Tøndel descreve ensaios prévios de diálogo, filmagem cronológica e uma escola escolhida pela arquitetura inquietante. Visitar corredores e salas para sombras, profundidade e distâncias interpessoais variáveis. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Tøndel describes advance dialogue rehearsals, chronological filming and a school location selected for its unsettling architecture. Testing blocking, shadows, sightlines and distances in the actual architecture reveals opportunities for spatial conflict; selecting a neutral interior removes those opportunities before rehearsal. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Tøndel beskriver dialogprøver i forkant, kronologisk innspilling og et skolested valgt for sin urovekkende arkitektur. Å teste plassering, skygger, siktlinjer og avstander i den faktiske arkitekturen avdekker muligheter for romlig konflikt; et nøytralt interiør fjerner mulighetene før prøvene. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Tøndel décrit des répétitions de dialogue préalables, un tournage chronologique et une école choisie pour son architecture inquiétante. Tester disposition, ombres, lignes de regard et distances dans l’architecture réelle révèle les possibilités de conflit spatial ; choisir un intérieur neutre les élimine avant les répétitions. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Tøndel descreve ensaios prévios de diálogo, filmagem cronológica e uma escola escolhida pela arquitetura inquietante. Testar disposição, sombras, linhas de visão e distâncias na arquitetura real revela possibilidades de conflito espacial; escolher um interior neutro elimina-as antes dos ensaios. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -5357,10 +5357,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_armand_2024-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "How can a transition from dialogue to choreography express the breakdown of ordinary social behavior during a meeting?",
+          "nb": "Hvordan kan en overgang fra dialog til koreografi uttrykke at vanlig sosial atferd bryter sammen under et møte?",
+          "fr": "Comment une transition du dialogue vers la chorégraphie peut-elle exprimer l’effondrement des comportements sociaux ordinaires lors d’une réunion ?",
+          "pt": "Como pode uma transição do diálogo para a coreografia expressar a rutura do comportamento social habitual durante uma reunião?"
         },
         "options": [
           {
@@ -5393,10 +5393,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Tøndel describes advance dialogue rehearsals, chronological filming and a school location selected for its unsettling architecture. Test a transition from dialogue into choreography as the meeting loses its ordinary social form. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Tøndel beskriver dialogprøver i forkant, kronologisk innspilling og et skolested valgt for sin urovekkende arkitektur. Test en overgang fra dialog til koreografi når møtet mister sin vanlige sosiale form. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Tøndel décrit des répétitions de dialogue préalables, un tournage chronologique et une école choisie pour son architecture inquiétante. Tester une transition du dialogue à la chorégraphie lorsque la réunion perd sa forme sociale ordinaire. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Tøndel descreve ensaios prévios de diálogo, filmagem cronológica e uma escola escolhida pela arquitetura inquietante. Testar transição de diálogo para coreografia quando a reunião perde a forma social habitual. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Tøndel describes advance dialogue rehearsals, chronological filming and a school location selected for its unsettling architecture. Motivating the formal shift through the changing rhythm and emotional pressure of the exchange connects choreography to the conflict; an unrelated interlude separates form from dramatic consequence. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Tøndel beskriver dialogprøver i forkant, kronologisk innspilling og et skolested valgt for sin urovekkende arkitektur. Å motivere formskiftet gjennom samtalens skiftende rytme og følelsespress knytter koreografien til konflikten; et uvedkommende mellomspill skiller form fra dramatisk konsekvens. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Tøndel décrit des répétitions de dialogue préalables, un tournage chronologique et une école choisie pour son architecture inquiétante. Motiver le changement formel par le rythme et la pression émotionnelle de l’échange relie la chorégraphie au conflit ; un intermède sans lien sépare forme et conséquence dramatique. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Tøndel descreve ensaios prévios de diálogo, filmagem cronológica e uma escola escolhida pela arquitetura inquietante. Motivar a mudança formal pelo ritmo e pressão emocional da troca liga a coreografia ao conflito; um interlúdio desligado separa forma e consequência dramática. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -5433,10 +5433,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_ugly_stepsister_2025-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation or research approach fits this case?",
-          "nb": "Hvilken forberedelses- eller researchmetode passer dette caset?",
-          "fr": "Quelle approche de préparation ou recherche convient à ce cas ?",
-          "pt": "Que abordagem de preparação ou pesquisa se adequa a este caso?"
+          "en": "What preparation is essential before filming an elaborate prosthetic transformation inspired by historical beauty practices?",
+          "nb": "Hvilket forarbeid er avgjørende før en omfattende proteseforvandling inspirert av historiske skjønnhetspraksiser filmes?",
+          "fr": "Quelle préparation est indispensable avant de filmer une transformation prothétique élaborée inspirée de pratiques historiques de beauté ?",
+          "pt": "Que preparação é indispensável antes de filmar uma transformação protética elaborada inspirada em práticas históricas de beleza?"
         },
         "options": [
           {
@@ -5469,10 +5469,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Makeup artists Sauerberg and Foldberg describe character prosthetics, effects makeup and stylized designs inspired by historical beauty practices rather than literal reconstruction. Plan safe prosthetic makeup with specialist artists, consent and performer comfort checks. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Sminkekunstnerne Sauerberg og Foldberg beskriver karakterproteser, effektsminke og stilisert design inspirert av historisk skjønnhetspraksis snarere enn bokstavelig rekonstruksjon. Planlegg trygg protesesminke med spesialister, samtykke og kontroll av skuespillerens komfort. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Les maquilleurs Sauerberg et Foldberg décrivent prothèses de personnage, maquillages d’effets et créations stylisées inspirées des pratiques de beauté historiques. Planifier un maquillage prothétique sûr avec spécialistes, consentement et contrôle du confort. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Os maquilhadores Sauerberg e Foldberg descrevem próteses de personagem, maquilhagem de efeitos e designs estilizados inspirados em práticas de beleza históricas. Planear maquilhagem protética segura com especialistas, consentimento e controlo do conforto. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Makeup artists Sauerberg and Foldberg describe character prosthetics, effects makeup and stylized designs inspired by historical beauty practices rather than literal reconstruction. Specialist fitting, performer consent and comfort tests must shape the design from the beginning; historical reference does not justify harmful procedures or delaying safety checks. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Sminkekunstnerne Sauerberg og Foldberg beskriver karakterproteser, effektsminke og stilisert design inspirert av historisk skjønnhetspraksis snarere enn bokstavelig rekonstruksjon. Spesialisttilpasning, skuespillerens samtykke og komforttester må forme designet fra starten; historiske referanser rettferdiggjør verken skadelige prosedyrer eller utsatte sikkerhetskontroller. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Les maquilleurs Sauerberg et Foldberg décrivent prothèses de personnage, maquillages d’effets et créations stylisées inspirées des pratiques de beauté historiques. L’ajustement spécialisé, le consentement et les essais de confort doivent guider la conception dès le début ; la référence historique ne justifie ni procédures nuisibles ni contrôles tardifs. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Os maquilhadores Sauerberg e Foldberg descrevem próteses de personagem, maquilhagem de efeitos e designs estilizados inspirados em práticas de beleza históricas. A adaptação especializada, o consentimento e os testes de conforto devem orientar o design desde o início; referências históricas não justificam procedimentos nocivos nem controlos tardios. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -5482,10 +5482,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_ugly_stepsister_2025-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual test best serves this film case?",
-          "nb": "Hvilken bildetest tjener dette filmcaset best?",
-          "fr": "Quel test visuel sert le mieux ce cas ?",
-          "pt": "Que teste visual serve melhor este caso?"
+          "en": "Which combined camera test can reveal whether prosthetic texture, costume and stylized lighting support the same visual transformation?",
+          "nb": "Hvilken samlet kameratest kan vise om protesetekstur, kostyme og stilisert lys støtter den samme visuelle forvandlingen?",
+          "fr": "Quel essai caméra combiné peut révéler si texture des prothèses, costume et éclairage stylisé soutiennent la même transformation visuelle ?",
+          "pt": "Que teste de câmara combinado pode revelar se textura protética, figurino e luz estilizada apoiam a mesma transformação visual?"
         },
         "options": [
           {
@@ -5518,10 +5518,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Makeup artists Sauerberg and Foldberg describe character prosthetics, effects makeup and stylized designs inspired by historical beauty practices rather than literal reconstruction. Test costume, prosthetic texture and lighting together to support the fairy-tale transformation. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Sminkekunstnerne Sauerberg og Foldberg beskriver karakterproteser, effektsminke og stilisert design inspirert av historisk skjønnhetspraksis snarere enn bokstavelig rekonstruksjon. Test kostyme, protesetekstur og lys sammen for å støtte eventyrforvandlingen. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Les maquilleurs Sauerberg et Foldberg décrivent prothèses de personnage, maquillages d’effets et créations stylisées inspirées des pratiques de beauté historiques. Tester ensemble costume, texture des prothèses et lumière pour soutenir la transformation féerique. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Os maquilhadores Sauerberg e Foldberg descrevem próteses de personagem, maquilhagem de efeitos e designs estilizados inspirados em práticas de beleza históricas. Testar figurino, textura das próteses e luz em conjunto para apoiar a transformação de conto de fadas. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Makeup artists Sauerberg and Foldberg describe character prosthetics, effects makeup and stylized designs inspired by historical beauty practices rather than literal reconstruction. Testing the complete look under intended lenses and lighting exposes interactions in texture, color and silhouette; approving departments separately leaves those interactions untested. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Sminkekunstnerne Sauerberg og Foldberg beskriver karakterproteser, effektsminke og stilisert design inspirert av historisk skjønnhetspraksis snarere enn bokstavelig rekonstruksjon. Testing av det samlede uttrykket med planlagt optikk og lys avdekker samspill i tekstur, farge og silhuett; separat godkjenning av fagområdene lar samspillet stå uprøvd. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Les maquilleurs Sauerberg et Foldberg décrivent prothèses de personnage, maquillages d’effets et créations stylisées inspirées des pratiques de beauté historiques. Tester l’ensemble sous les optiques et l’éclairage prévus révèle les interactions de texture, couleur et silhouette ; valider séparément laisse ces interactions non testées. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Os maquilhadores Sauerberg e Foldberg descrevem próteses de personagem, maquilhagem de efeitos e designs estilizados inspirados em práticas de beleza históricas. Testar o conjunto com as objetivas e luz previstas revela interações de textura, cor e silhueta; aprovar departamentos separadamente deixa essas interações por testar. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -5531,10 +5531,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_ugly_stepsister_2025-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "How can the transformation montage emphasize the consequences of beauty pressure rather than present the final look as a simple reward?",
+          "nb": "Hvordan kan forvandlingsmontasjen understreke konsekvensene av skjønnhetspress fremfor å framstille sluttresultatet som en enkel belønning?",
+          "fr": "Comment le montage de transformation peut-il souligner les conséquences de la pression esthétique plutôt que présenter le résultat comme une simple récompense ?",
+          "pt": "Como pode a montagem da transformação salientar as consequências da pressão estética em vez de apresentar o resultado como simples recompensa?"
         },
         "options": [
           {
@@ -5567,10 +5567,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Makeup artists Sauerberg and Foldberg describe character prosthetics, effects makeup and stylized designs inspired by historical beauty practices rather than literal reconstruction. Build the transformation through recurring visual motifs that connect beauty pressure with its consequences. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Sminkekunstnerne Sauerberg og Foldberg beskriver karakterproteser, effektsminke og stilisert design inspirert av historisk skjønnhetspraksis snarere enn bokstavelig rekonstruksjon. Bygg forvandlingen gjennom tilbakevendende bildemotiver som knytter skjønnhetspress til konsekvensene. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Les maquilleurs Sauerberg et Foldberg décrivent prothèses de personnage, maquillages d’effets et créations stylisées inspirées des pratiques de beauté historiques. Construire la transformation par des motifs visuels récurrents reliant pression esthétique et conséquences. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Os maquilhadores Sauerberg e Foldberg descrevem próteses de personagem, maquilhagem de efeitos e designs estilizados inspirados em práticas de beleza históricas. Construir a transformação por motivos visuais recorrentes que ligam pressão estética às consequências. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Makeup artists Sauerberg and Foldberg describe character prosthetics, effects makeup and stylized designs inspired by historical beauty practices rather than literal reconstruction. Recurring visual motifs can change meaning as the character faces the consequences of each decision; a conventional makeover montage may frame the result as uncomplicated success. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Sminkekunstnerne Sauerberg og Foldberg beskriver karakterproteser, effektsminke og stilisert design inspirert av historisk skjønnhetspraksis snarere enn bokstavelig rekonstruksjon. Gjentatte bildemotiver kan endre betydning når figuren møter konsekvensene av hvert valg; en konvensjonell makeovermontasje kan framstille resultatet som ukomplisert suksess. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Les maquilleurs Sauerberg et Foldberg décrivent prothèses de personnage, maquillages d’effets et créations stylisées inspirées des pratiques de beauté historiques. Des motifs visuels récurrents changent de sens lorsque le personnage affronte les conséquences de ses choix ; un montage de relooking conventionnel peut présenter le résultat comme un succès sans nuance. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Os maquilhadores Sauerberg e Foldberg descrevem próteses de personagem, maquilhagem de efeitos e designs estilizados inspirados em práticas de beleza históricas. Motivos visuais recorrentes mudam de sentido à medida que a personagem enfrenta consequências das escolhas; uma montagem convencional de mudança de visual pode apresentar o resultado como sucesso sem nuances. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0"
