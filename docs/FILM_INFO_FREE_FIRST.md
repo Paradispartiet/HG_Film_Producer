@@ -460,3 +460,42 @@ Norgesfilm, the operator of Filmoteket, explicitly states that all films have No
 - https://www.sfanytime.com/no/movie/in-die-sonne-schauen — 2025; indexed 4 months ago.
 - https://www.sfanytime.com/no/movie/evil-does-not-exist — 2023; indexed 5 months ago.
 - https://www.sfanytime.com/no/movie/the-rider — 2017; indexed 9 months ago.
+
+## SF Anytime historical subtitle catalogue batch 9 — 2026-12-04
+
+34 exact registered Norwegian SF Anytime pages opened individually with explicit Norsk/Norska/language.no in the subtitle field. Observations are 3 months to 1.6 years old (Raging Bull indexed last year). Nine Norwegian films individually list Norwegian subtitles, not inferred from audio. RoboCop page matches Paul Verhoeven's 1987 film. Brødre matches Aslaug Holm's 2015 documentary. In the Mood for Love has mixed cast/genre metadata, but exact title, 2000 year, 98-minute runtime, plot and Wong Kar-wai credits match. Vera Drake and The Wrestler are marked unavailable in historical copies despite listed subtitles: no present availability assertion. Flow has no subtitle field in retrieved copy; do not label as a negative confirmed subtitle result. Alcarras and Dahomey direct pages remain inaccessible. 207/234 SF Anytime rows tagged, 96 earlier free-route labels retained (303 total). All 505 commercial links preserved byte-for-byte except added metadata. Exact URL, market, partner, year and count checks passed. No live playback, price, affiliate or availability changes. PR #974 extended, checks pending on new head.
+
+- https://www.sfanytime.com/no/movie/gategutter — 1949; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/fjols-till-fjells-1957 — 1957; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/de-dodes-tjern — 1958; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/insomnia-1997 — 1997; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/brodre — 2015; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/de-narmeste — 2015; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/oslo-31-august — 2011; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/den-brysomme-mannen — 2006; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/en-ganske-snill-mann — 2010; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/pelle-erovraren — 1987; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/min-lilla-syster — 2015; indexed 1.1 years ago.
+- https://www.sfanytime.com/no/movie/vera-drake — 2004; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/inland-empire — 2006; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/hunger — 2008; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/the-assassin — 2015; indexed 7 months ago.
+- https://www.sfanytime.com/no/movie/columbus — 2017; indexed 11 months ago.
+- https://www.sfanytime.com/no/movie/infernal-affairs — 2002; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/stars-at-noon — 2022; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/all-the-beauty-and-the-bloodshed — 2022; indexed 11 months ago.
+- https://www.sfanytime.com/no/movie/bad-luck-banging-or-loony-porn — 2021; indexed 7 months ago.
+- https://www.sfanytime.com/no/movie/black-coal-thin-ice — 2014; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/pieta — 2012; indexed 1.6 years ago.
+- https://www.sfanytime.com/no/movie/the-million-dollar-hotel — 2000; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-wrestler — 2008; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/chungking-express — 1994; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/in-the-mood-for-love — 2000; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/dheepan — 2015; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/rams — 2015; indexed 1.4 years ago.
+- https://www.sfanytime.com/no/movie/fallen-leaves — 2023; indexed 1.1 years ago.
+- https://www.sfanytime.com/no/movie/flee — 2021; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/gravity — 2013; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/nomadland — 2020; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/robocop — 1987; indexed 10 months ago.
+- https://www.sfanytime.com/no/movie/raging-bull — 1980; indexed last year ago.
