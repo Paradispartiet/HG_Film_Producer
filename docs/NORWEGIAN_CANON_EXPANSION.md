@@ -103,3 +103,9 @@ A separate follow-up branch from the PR #991 tested candidate replaces the repea
 A direct before/after data comparison confirmed 32 identical workshop identities, 96 identical question identities and prompts, 64 unchanged source records, unchanged explanations, unchanged correct answer identities, unchanged option ordering and unchanged first distractors. All 96 revised second alternatives are unique in each language, and correct answers retain a balanced placement (32 at each of three positions). A regression test protects localized diversity and placement. Full editorial source verification and evaluation of the competing options by a second reviewer remain open.
 
 The follow-up branch is separate from the active PR #991 verification run and has not been merged or browser-tested. Integrate only after the current candidate's checks and repeat applicable tests for these content changes.
+
+### Question and feedback depth
+
+All 96 provisional workshop questions now use individual film-specific production situations rather than repeated category prompts. Each explanation retains its original contextual statement and provisional-exercise caveat, replacing repetition of the selected answer with a concrete rationale and comparison to a less suitable approach. Four language variants are authored for each prompt and explanation (384 prompts and 384 explanations). Direct data comparison against the preceding follow-up commit confirmed that the 32 workshops, 64 source records, 96 question identities, all option labels, option ordering and answer keys remain unchanged. Every language contains 96 distinct prompts and explanations; correct answers remain distributed 32/32/32 across the three positions.
+
+These changes clarify pedagogical objectives; they do not establish new verified historical production methods. Editorial review and browser verification of the follow-up remain outstanding.
