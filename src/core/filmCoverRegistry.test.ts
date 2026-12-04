@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
-  assert.equal(filmCovers.length, 57);
-  assert.equal(filmCovers.filter(canEmbedCover).length, 52);
+  assert.equal(filmCovers.length, 59);
+  assert.equal(filmCovers.filter(canEmbedCover).length, 53);
   assert.equal(new Set(filmCovers.map(cover => cover.filmId)).size, filmCovers.length);
   for (const cover of filmCovers) {
     assert.equal(getFilmCover(cover.filmId), cover);
@@ -64,4 +64,14 @@ test("historical promotional leaflet and territorial holds", () => {
     assert.ok(cover);
     assert.equal(canEmbedCover(cover), false);
   }
+});
+
+test("CC BY 4.0 requires explicit license URL; uncertain Kelly Gang poster stays source-only", () => {
+  const atlantis = getFilmCover("scenario_atlantis_1913");
+  assert.ok(atlantis);
+  assert.equal(canEmbedCover(atlantis), true);
+  assert.equal(canEmbedCover({...atlantis, licenseUrl: undefined}), false);
+  const kelly = getFilmCover("scenario_the_story_of_the_kelly_gang_1906");
+  assert.ok(kelly);
+  assert.equal(canEmbedCover(kelly), false);
 });
