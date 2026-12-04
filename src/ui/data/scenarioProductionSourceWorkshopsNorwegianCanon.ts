@@ -1,6 +1,6 @@
 import type { SourceBackedCaseWorkshop } from "./scenarioProductionSourceWorkshops.js";
 
-// Catalogue and historical sources establish premises; craft exercises remain editorial interpretations.
+// Sources establish premises and selected documented methods; craft exercises remain editorial interpretations.
 export const norwegianCanonSourceWorkshops = [
   {
     "scenarioId": "scenario_fant_1937",
@@ -2670,6 +2670,1405 @@ export const norwegianCanonSourceWorkshops = [
         },
         "sourceIds": [
           "primary"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_farewell_solidarity_1985",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams.",
+      "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm.",
+      "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves.",
+      "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos."
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Adjø solidaritet",
+        "publisher": "Cinemateket",
+        "url": "https://www.cinemateket.no/filmer/adjo-solidaritet"
+      },
+      {
+        "id": "s1",
+        "title": "Adjø solidaritet",
+        "publisher": "Nasjonalbiblioteket",
+        "url": "https://www.nb.no/filmografi/show?id=204225"
+      }
+    ],
+    "questions": [
+      {
+        "id": "scenario_farewell_solidarity_1985-editing",
+        "area": "editing",
+        "prompt": {
+          "en": "Which editing plan best develops this narrative?",
+          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
+          "fr": "Quel plan de montage développe le mieux ce récit ?",
+          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Juxtapose youthful ideals and adult compromises through motivated temporal transitions.",
+              "nb": "Sett ungdomsidealer opp mot voksne kompromisser gjennom motiverte tidsskifter.",
+              "fr": "Juxtaposer idéaux de jeunesse et compromis adultes par des transitions temporelles motivées.",
+              "pt": "Justapor ideais juvenis e compromissos adultos através de transições temporais motivadas."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Remove the earlier political commitments from the story.",
+              "nb": "Fjern de tidligere politiske overbevisningene fra fortellingen.",
+              "fr": "Supprimer les engagements politiques antérieurs du récit.",
+              "pt": "Eliminar os compromissos políticos anteriores da narrativa."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. Juxtapose youthful ideals and adult compromises through motivated temporal transitions. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. Sett ungdomsidealer opp mot voksne kompromisser gjennom motiverte tidsskifter. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Juxtaposer idéaux de jeunesse et compromis adultes par des transitions temporelles motivées. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Justapor ideais juvenis e compromissos adultos através de transições temporais motivadas. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "scenario_farewell_solidarity_1985-camera",
+        "area": "camera",
+        "prompt": {
+          "en": "Which visual experiment best serves this case?",
+          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
+          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
+          "pt": "Que experiência visual serve melhor este caso?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Give every social setting the same spatial hierarchy.",
+              "nb": "Gi alle sosiale miljøer samme romlige hierarki.",
+              "fr": "Donner à tous les milieux la même hiérarchie spatiale.",
+              "pt": "Dar a todos os ambientes a mesma hierarquia espacial."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Contrast professional authority and private insecurity through blocking and composition.",
+              "nb": "Kontraster profesjonell autoritet og privat usikkerhet gjennom plassering og komposisjon.",
+              "fr": "Opposer autorité professionnelle et insécurité privée par le placement et la composition.",
+              "pt": "Contrastar autoridade profissional e insegurança privada através da marcação e composição."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. Contrast professional authority and private insecurity through blocking and composition. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. Kontraster profesjonell autoritet og privat usikkerhet gjennom plassering og komposisjon. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Opposer autorité professionnelle et insécurité privée par le placement et la composition. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Contrastar autoridade profissional e insegurança privada através da marcação e composição. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "scenario_farewell_solidarity_1985-research",
+        "area": "research",
+        "prompt": {
+          "en": "Which preparation decision is best supported by this case?",
+          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
+          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
+          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Plan the ensemble using a scene breakdown that tracks generations and time levels.",
+              "nb": "Planlegg ensemblet med en sceneoversikt som følger generasjoner og tidsplan.",
+              "fr": "Planifier l’ensemble par un découpage suivant générations et niveaux temporels.",
+              "pt": "Planear o elenco com uma decomposição de cenas por gerações e níveis temporais."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Schedule the ensemble without tracking characters across periods.",
+              "nb": "Planlegg ensemblet uten å følge figurene gjennom tidsperiodene.",
+              "fr": "Planifier l’ensemble sans suivre les personnages entre les époques.",
+              "pt": "Planear o elenco sem acompanhar personagens entre épocas."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. Plan the ensemble using a scene breakdown that tracks generations and time levels. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. Planlegg ensemblet med en sceneoversikt som følger generasjoner og tidsplan. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Planifier l’ensemble par un découpage suivant générations et niveaux temporels. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Planear o elenco com uma decomposição de cenas por gerações e níveis temporais. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_x_1986",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus.",
+      "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer.",
+      "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo.",
+      "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo."
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "X",
+        "publisher": "Cinemateket",
+        "url": "https://www.cinemateket.no/filmer/x"
+      },
+      {
+        "id": "s1",
+        "title": "X",
+        "publisher": "Norsk filmklubbforbund",
+        "url": "https://filmklubb.no/film/x/"
+      }
+    ],
+    "questions": [
+      {
+        "id": "scenario_x_1986-editing",
+        "area": "editing",
+        "prompt": {
+          "en": "Which editing plan best develops this narrative?",
+          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
+          "fr": "Quel plan de montage développe le mieux ce récit ?",
+          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Force every episode into a conventional detective plot.",
+              "nb": "Tving alle episodene inn i et konvensjonelt kriminalplott.",
+              "fr": "Forcer chaque épisode dans une intrigue policière classique.",
+              "pt": "Forçar cada episódio a uma intriga policial convencional."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Connect city episodes by association while preserving their distinct perspectives.",
+              "nb": "Knytt byepisoder sammen gjennom assosiasjoner uten å viske ut perspektivene.",
+              "fr": "Relier les épisodes urbains par association en préservant leurs perspectives.",
+              "pt": "Ligar episódios urbanos por associação, preservando as suas perspetivas."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Connect city episodes by association while preserving their distinct perspectives. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. Knytt byepisoder sammen gjennom assosiasjoner uten å viske ut perspektivene. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Relier les épisodes urbains par association en préservant leurs perspectives. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Ligar episódios urbanos por associação, preservando as suas perspetivas. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "scenario_x_1986-sound",
+        "area": "sound",
+        "prompt": {
+          "en": "Which sound experiment is most relevant to the film?",
+          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
+          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
+          "pt": "Que experiência sonora é mais relevante para o filme?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test how contrasting local band music changes the meaning of urban images.",
+              "nb": "Prøv hvordan kontrasterende lokal bandmusikk endrer meningen i bybildene.",
+              "fr": "Tester comment des musiques de groupes locaux modifient le sens des images urbaines.",
+              "pt": "Testar como músicas de bandas locais alteram o sentido das imagens urbanas."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Choose music independently of the film's milieu and rhythm.",
+              "nb": "Velg musikk uavhengig av miljø og rytme.",
+              "fr": "Choisir la musique indépendamment du milieu et du rythme.",
+              "pt": "Escolher música independentemente do meio e do ritmo."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Test how contrasting local band music changes the meaning of urban images. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. Prøv hvordan kontrasterende lokal bandmusikk endrer meningen i bybildene. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Tester comment des musiques de groupes locaux modifient le sens des images urbaines. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Testar como músicas de bandas locais alteram o sentido das imagens urbanas. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "scenario_x_1986-research",
+        "area": "research",
+        "prompt": {
+          "en": "Which preparation decision is best supported by this case?",
+          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
+          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
+          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Address the adult-child power imbalance critically and protect young performers.",
+              "nb": "Behandle maktubalansen mellom voksen og barn kritisk og beskytt unge skuespillere.",
+              "fr": "Examiner de façon critique le déséquilibre adulte-enfant et protéger les jeunes interprètes.",
+              "pt": "Examinar criticamente o desequilíbrio adulto-criança e proteger jovens intérpretes."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Treat the unequal relationship as an uncomplicated romance.",
+              "nb": "Behandle den ujevne relasjonen som en ukomplisert romanse.",
+              "fr": "Traiter la relation inégale comme une romance sans problème.",
+              "pt": "Tratar a relação desigual como um romance sem problemas."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Address the adult-child power imbalance critically and protect young performers. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. Behandle maktubalansen mellom voksen og barn kritisk og beskytt unge skuespillere. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Examiner de façon critique le déséquilibre adulte-enfant et protéger les jeunes interprètes. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Examinar criticamente o desequilíbrio adulto-criança e proteger jovens intérpretes. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_uno_2004",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction.",
+      "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi.",
+      "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation.",
+      "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização."
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Uno",
+        "publisher": "Nasjonalbiblioteket",
+        "url": "https://www.nb.no/filmografi/show?id=799692"
+      },
+      {
+        "id": "s1",
+        "title": "Uno",
+        "publisher": "Film Fest Gent",
+        "url": "https://www.filmfestival.be/en/film/uno"
+      }
+    ],
+    "questions": [
+      {
+        "id": "scenario_uno_2004-camera",
+        "area": "camera",
+        "prompt": {
+          "en": "Which visual experiment best serves this case?",
+          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
+          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
+          "pt": "Que experiência visual serve melhor este caso?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Contrast the gym's collective physical presence with the vulnerable domestic space.",
+              "nb": "Kontraster treningsstudioets kollektive kroppslighet med det sårbare hjemmet.",
+              "fr": "Opposer la présence physique collective du gymnase à l’espace domestique vulnérable.",
+              "pt": "Contrastar a presença física coletiva do ginásio com o espaço doméstico vulnerável."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Make both spaces equally detached from David's experience.",
+              "nb": "Gjør begge rom like frakoblet Davids opplevelse.",
+              "fr": "Rendre les deux espaces également détachés de l’expérience de David.",
+              "pt": "Tornar ambos os espaços igualmente desligados da experiência de David."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Contrast the gym's collective physical presence with the vulnerable domestic space. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Kontraster treningsstudioets kollektive kroppslighet med det sårbare hjemmet. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Opposer la présence physique collective du gymnase à l’espace domestique vulnérable. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Contrastar a presença física coletiva do ginásio com o espaço doméstico vulnerável. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "scenario_uno_2004-editing",
+        "area": "editing",
+        "prompt": {
+          "en": "Which editing plan best develops this narrative?",
+          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
+          "fr": "Quel plan de montage développe le mieux ce récit ?",
+          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Build the turning point around the incompatible deadlines of loyalty and family.",
+              "nb": "Bygg vendepunktet rundt de uforenlige tidsfristene for lojalitet og familie.",
+              "fr": "Construire le tournant autour des échéances incompatibles de loyauté et de famille.",
+              "pt": "Construir a viragem em torno dos prazos incompatíveis de lealdade e família."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Resolve the family crisis before David has to choose.",
+              "nb": "Løs familiekrisen før David må velge.",
+              "fr": "Résoudre la crise familiale avant que David ne doive choisir.",
+              "pt": "Resolver a crise familiar antes de David ter de escolher."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Build the turning point around the incompatible deadlines of loyalty and family. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Bygg vendepunktet rundt de uforenlige tidsfristene for lojalitet og familie. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Construire le tournant autour des échéances incompatibles de loyauté et de famille. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Construir a viragem em torno dos prazos incompatíveis de lealdade e família. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "scenario_uno_2004-research",
+        "area": "research",
+        "prompt": {
+          "en": "Which preparation decision is best supported by this case?",
+          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
+          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
+          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Reduce the protagonist to an action stereotype with no family obligations.",
+              "nb": "Reduser hovedpersonen til en actionstereotyp uten familieforpliktelser.",
+              "fr": "Réduire le protagoniste à un stéréotype d’action sans obligations familiales.",
+              "pt": "Reduzir o protagonista a um estereótipo de ação sem obrigações familiares."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Rehearse the moral dilemma with actors before planning coverage.",
+              "nb": "Prøv det moralske dilemmaet med skuespillerne før bildeplanlegging.",
+              "fr": "Répéter le dilemme moral avec les acteurs avant le découpage.",
+              "pt": "Ensaiar o dilema moral com os atores antes de planear a cobertura."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Rehearse the moral dilemma with actors before planning coverage. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Prøv det moralske dilemmaet med skuespillerne før bildeplanlegging. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Répéter le dilemme moral avec les acteurs avant le découpage. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Ensaiar o dilema moral com os atores antes de planear a cobertura. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_reprise_2006",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers.",
+      "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider.",
+      "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains.",
+      "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores."
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Reprise",
+        "publisher": "Film Comment",
+        "url": "https://www.filmcomment.com/interview-joachim-trier-director-of-oslo-august-31st/"
+      },
+      {
+        "id": "s1",
+        "title": "Reprise",
+        "publisher": "16:9",
+        "url": "https://16-9.dk/2018/08/ting-der-er-svaere/"
+      }
+    ],
+    "questions": [
+      {
+        "id": "scenario_reprise_2006-editing",
+        "area": "editing",
+        "prompt": {
+          "en": "Which editing plan best develops this narrative?",
+          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
+          "fr": "Quel plan de montage développe le mieux ce récit ?",
+          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Create a montage of possible futures, then return to the present decision.",
+              "nb": "Lag en montasje av mulige framtider, og vend tilbake til valget i nåtiden.",
+              "fr": "Créer un montage de futurs possibles, puis revenir à la décision présente.",
+              "pt": "Criar uma montagem de futuros possíveis e regressar à decisão presente."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Present every imagined future as confirmed chronological fact.",
+              "nb": "Vis alle forestilte framtider som bekreftede kronologiske fakta.",
+              "fr": "Présenter chaque avenir imaginé comme un fait chronologique confirmé.",
+              "pt": "Apresentar cada futuro imaginado como facto cronológico confirmado."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. Create a montage of possible futures, then return to the present decision. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. Lag en montasje av mulige framtider, og vend tilbake til valget i nåtiden. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Créer un montage de futurs possibles, puis revenir à la décision présente. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Criar uma montagem de futuros possíveis e regressar à decisão presente. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "scenario_reprise_2006-sound",
+        "area": "sound",
+        "prompt": {
+          "en": "Which sound experiment is most relevant to the film?",
+          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
+          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
+          "pt": "Que experiência sonora é mais relevante para o filme?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Use narration only to name visible objects.",
+              "nb": "Bruk fortellerstemmen bare til å navngi synlige gjenstander.",
+              "fr": "Utiliser la narration uniquement pour nommer les objets visibles.",
+              "pt": "Usar a narração apenas para nomear objetos visíveis."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Let narration open possibilities beyond what the images immediately show.",
+              "nb": "La fortellerstemmen åpne muligheter utover det bildene umiddelbart viser.",
+              "fr": "Laisser la narration ouvrir des possibilités au-delà des images visibles.",
+              "pt": "Deixar a narração abrir possibilidades além do que as imagens mostram."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. Let narration open possibilities beyond what the images immediately show. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. La fortellerstemmen åpne muligheter utover det bildene umiddelbart viser. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Laisser la narration ouvrir des possibilités au-delà des images visibles. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Deixar a narração abrir possibilidades além do que as imagens mostram. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "scenario_reprise_2006-camera",
+        "area": "camera",
+        "prompt": {
+          "en": "Which visual experiment best serves this case?",
+          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
+          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
+          "pt": "Que experiência visual serve melhor este caso?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Contrast an ordinary present-day action with visually distinct imagined episodes.",
+              "nb": "Kontraster en hverdagslig handling i nåtiden med visuelt ulike forestilte episoder.",
+              "fr": "Opposer une action quotidienne présente à des épisodes imaginés visuellement distincts.",
+              "pt": "Contrastar uma ação quotidiana presente com episódios imaginados visualmente distintos."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Remove every distinction between imagination and observation without a dramatic purpose.",
+              "nb": "Fjern alle skiller mellom fantasi og observasjon uten dramatisk formål.",
+              "fr": "Supprimer toute distinction entre imagination et observation sans intention dramatique.",
+              "pt": "Eliminar toda distinção entre imaginação e observação sem intenção dramática."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. Contrast an ordinary present-day action with visually distinct imagined episodes. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. Kontraster en hverdagslig handling i nåtiden med visuelt ulike forestilte episoder. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Opposer une action quotidienne présente à des épisodes imaginés visuellement distincts. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Contrastar uma ação quotidiana presente com episódios imaginados visualmente distintos. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_out_of_nature_2014",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing.",
+      "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp.",
+      "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage.",
+      "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem."
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Mot naturen",
+        "publisher": "Cineuropa",
+        "url": "https://cineuropa.org/en/film/262749"
+      }
+    ],
+    "questions": [
+      {
+        "id": "scenario_out_of_nature_2014-sound",
+        "area": "sound",
+        "prompt": {
+          "en": "Which sound experiment is most relevant to the film?",
+          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
+          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
+          "pt": "Que experiência sonora é mais relevante para o filme?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Have the voice merely describe each step.",
+              "nb": "La stemmen bare beskrive hvert skritt.",
+              "fr": "Faire décrire chaque pas par la voix.",
+              "pt": "Fazer a voz apenas descrever cada passo."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Allow the inner voice to contradict the outwardly uneventful walk.",
+              "nb": "La den indre stemmen motsi den tilsynelatende begivenhetsløse turen.",
+              "fr": "Laisser la voix intérieure contredire la marche apparemment sans événement.",
+              "pt": "Deixar a voz interior contradizer a caminhada aparentemente sem acontecimentos."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. Allow the inner voice to contradict the outwardly uneventful walk. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. La den indre stemmen motsi den tilsynelatende begivenhetsløse turen. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. Laisser la voix intérieure contredire la marche apparemment sans événement. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. Deixar a voz interior contradizer a caminhada aparentemente sem acontecimentos. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0"
+        ]
+      },
+      {
+        "id": "scenario_out_of_nature_2014-camera",
+        "area": "camera",
+        "prompt": {
+          "en": "Which visual experiment best serves this case?",
+          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
+          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
+          "pt": "Que experiência visual serve melhor este caso?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Frame the ordinary physical effort rather than turning the trip into a heroic spectacle.",
+              "nb": "Vis den alminnelige kroppslige anstrengelsen framfor å gjøre turen til et heroisk skue.",
+              "fr": "Cadrer l’effort physique ordinaire plutôt que transformer la randonnée en spectacle héroïque.",
+              "pt": "Enquadrar o esforço físico comum em vez de transformar a caminhada num espetáculo heroico."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Replace the walker with panoramic landscapes alone.",
+              "nb": "Erstatt vandreren med bare panoramabilder.",
+              "fr": "Remplacer le marcheur par de seuls panoramas.",
+              "pt": "Substituir o caminhante apenas por panoramas."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. Frame the ordinary physical effort rather than turning the trip into a heroic spectacle. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. Vis den alminnelige kroppslige anstrengelsen framfor å gjøre turen til et heroisk skue. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. Cadrer l’effort physique ordinaire plutôt que transformer la randonnée en spectacle héroïque. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. Enquadrar o esforço físico comum em vez de transformar a caminhada num espetáculo heroico. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0"
+        ]
+      },
+      {
+        "id": "scenario_out_of_nature_2014-editing",
+        "area": "editing",
+        "prompt": {
+          "en": "Which editing plan best develops this narrative?",
+          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
+          "fr": "Quel plan de montage développe le mieux ce récit ?",
+          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Cut between walking and thought according to changing attention, not just distance travelled.",
+              "nb": "Klipp mellom vandring og tanker etter skiftende oppmerksomhet, ikke bare tilbakelagt avstand.",
+              "fr": "Monter marche et pensée selon l’attention changeante, pas seulement la distance parcourue.",
+              "pt": "Montar caminhada e pensamento segundo a atenção variável, não apenas a distância percorrida."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Make every cut follow a fixed distance interval.",
+              "nb": "La hvert klipp følge et fast avstandsintervall.",
+              "fr": "Faire chaque coupe à une distance fixe.",
+              "pt": "Fazer cada corte a um intervalo fixo de distância."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. Cut between walking and thought according to changing attention, not just distance travelled. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. Klipp mellom vandring og tanker etter skiftende oppmerksomhet, ikke bare tilbakelagt avstand. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. Monter marche et pensée selon l’attention changeante, pas seulement la distance parcourue. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. Montar caminhada e pensamento segundo a atenção variável, não apenas a distância percorrida. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_thelma_2017",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences.",
+      "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser.",
+      "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets.",
+      "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos."
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Thelma",
+        "publisher": "Seventh Row",
+        "url": "https://seventh-row.com/2017/11/22/jakob-ihre-thelma/"
+      },
+      {
+        "id": "s1",
+        "title": "Thelma",
+        "publisher": "No Film School",
+        "url": "https://nofilmschool.com/2017/10/joachim-trier-thelma-interview"
+      }
+    ],
+    "questions": [
+      {
+        "id": "scenario_thelma_2017-camera",
+        "area": "camera",
+        "prompt": {
+          "en": "Which visual experiment best serves this case?",
+          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
+          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
+          "pt": "Que experiência visual serve melhor este caso?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test anamorphic distortion and wide framing against intimate character portraits.",
+              "nb": "Test anamorfisk forvrengning og bred komposisjon mot intime portretter.",
+              "fr": "Tester la distorsion anamorphique et le cadre large face aux portraits intimes.",
+              "pt": "Testar distorção anamórfica e enquadramento amplo perante retratos íntimos."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Assume spherical and anamorphic optics necessarily produce identical images.",
+              "nb": "Anta at sfærisk og anamorfisk optikk nødvendigvis gir identiske bilder.",
+              "fr": "Supposer que les optiques sphériques et anamorphiques produisent toujours des images identiques.",
+              "pt": "Supor que óticas esféricas e anamórficas produzem sempre imagens idênticas."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. Test anamorphic distortion and wide framing against intimate character portraits. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Test anamorfisk forvrengning og bred komposisjon mot intime portretter. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Tester la distorsion anamorphique et le cadre large face aux portraits intimes. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Testar distorção anamórfica e enquadramento amplo perante retratos íntimos. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "scenario_thelma_2017-research",
+        "area": "research",
+        "prompt": {
+          "en": "Which preparation decision is best supported by this case?",
+          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
+          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
+          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Storyboard effects and coordinate location, lighting and post-production before shooting.",
+              "nb": "Lag storyboard for effekter og samordne innspillingssted, lys og etterarbeid før opptak.",
+              "fr": "Storyboarder les effets et coordonner lieux, lumière et postproduction avant le tournage.",
+              "pt": "Criar storyboards dos efeitos e coordenar locais, luz e pós-produção antes da rodagem."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Leave all effects planning until after filming at restricted locations.",
+              "nb": "Utsett all effektplanlegging til etter opptak på steder med begrenset tilgang.",
+              "fr": "Reporter toute préparation des effets après le tournage dans des lieux à accès limité.",
+              "pt": "Adiar todo o planeamento de efeitos até depois de filmar em locais de acesso limitado."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. Storyboard effects and coordinate location, lighting and post-production before shooting. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Lag storyboard for effekter og samordne innspillingssted, lys og etterarbeid før opptak. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Storyboarder les effets et coordonner lieux, lumière et postproduction avant le tournage. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Criar storyboards dos efeitos e coordenar locais, luz e pós-produção antes da rodagem. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "scenario_thelma_2017-sound",
+        "area": "sound",
+        "prompt": {
+          "en": "Which sound experiment is most relevant to the film?",
+          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
+          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
+          "pt": "Que experiência sonora é mais relevante para o filme?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Add unrelated musical stingers to every camera movement.",
+              "nb": "Legg tilfeldige musikalske støt til alle kamerabevegelser.",
+              "fr": "Ajouter des accents musicaux sans rapport à chaque mouvement de caméra.",
+              "pt": "Adicionar acentos musicais sem relação a cada movimento de câmara."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Test a sustained low-frequency texture during a motivated zoom and compare it with silence.",
+              "nb": "Prøv en vedvarende lavfrekvent lydtekstur under en motivert zoom, og sammenlign med stillhet.",
+              "fr": "Tester une texture grave soutenue pendant un zoom motivé et la comparer au silence.",
+              "pt": "Testar uma textura grave sustentada durante um zoom motivado e compará-la com silêncio."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. Test a sustained low-frequency texture during a motivated zoom and compare it with silence. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Prøv en vedvarende lavfrekvent lydtekstur under en motivert zoom, og sammenlign med stillhet. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Tester une texture grave soutenue pendant un zoom motivé et la comparer au silence. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Testar uma textura grave sustentada durante um zoom motivado e compará-la com silêncio. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_what_will_people_say_2017",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu.",
+      "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu.",
+      "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou.",
+      "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu."
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Hva vil folk si",
+        "publisher": "Mer Film",
+        "url": "https://www.merfilm.no/en/films/what-will-people-say"
+      },
+      {
+        "id": "s1",
+        "title": "Hva vil folk si",
+        "publisher": "European Film Academy",
+        "url": "https://www.europeanfilmawards.eu/efa-movie/what-will-people-say/"
+      }
+    ],
+    "questions": [
+      {
+        "id": "scenario_what_will_people_say_2017-research",
+        "area": "research",
+        "prompt": {
+          "en": "Which preparation decision is best supported by this case?",
+          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
+          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
+          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Build casting and rehearsal around Nisha's agency and the family's complexity without excusing coercion.",
+              "nb": "Bygg casting og prøver rundt Nishas handlekraft og familiens kompleksitet uten å unnskylde tvang.",
+              "fr": "Construire casting et répétitions autour de l’autonomie de Nisha et de la complexité familiale sans excuser la coercition.",
+              "pt": "Construir seleção e ensaios em torno da autonomia de Nisha e da complexidade familiar sem desculpar a coerção."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Cast and direct the family as interchangeable cultural stereotypes.",
+              "nb": "Velg og instruer familien som utskiftbare kulturelle stereotypier.",
+              "fr": "Distribuer et diriger la famille comme des stéréotypes culturels interchangeables.",
+              "pt": "Selecionar e dirigir a família como estereótipos culturais intercambiáveis."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Build casting and rehearsal around Nisha's agency and the family's complexity without excusing coercion. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Bygg casting og prøver rundt Nishas handlekraft og familiens kompleksitet uten å unnskylde tvang. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Construire casting et répétitions autour de l’autonomie de Nisha et de la complexité familiale sans excuser la coercition. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Construir seleção e ensaios em torno da autonomia de Nisha e da complexidade familiar sem desculpar a coerção. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "scenario_what_will_people_say_2017-camera",
+        "area": "camera",
+        "prompt": {
+          "en": "Which visual experiment best serves this case?",
+          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
+          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
+          "pt": "Que experiência visual serve melhor este caso?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Show the conflict exclusively through observers who control her movements.",
+              "nb": "Vis konflikten utelukkende gjennom dem som kontrollerer bevegelsene hennes.",
+              "fr": "Montrer le conflit uniquement par ceux qui contrôlent ses déplacements.",
+              "pt": "Mostrar o conflito exclusivamente por quem controla os seus movimentos."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Maintain Nisha's perceptual access as her surroundings and freedom change.",
+              "nb": "Bevar Nishas perspektiv når omgivelser og frihet endres.",
+              "fr": "Préserver le point de vue perceptif de Nisha quand son environnement et sa liberté changent.",
+              "pt": "Preservar a perspetiva de Nisha quando o ambiente e a liberdade mudam."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Maintain Nisha's perceptual access as her surroundings and freedom change. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Bevar Nishas perspektiv når omgivelser og frihet endres. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Préserver le point de vue perceptif de Nisha quand son environnement et sa liberté changent. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Preservar a perspetiva de Nisha quando o ambiente e a liberdade mudam. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "scenario_what_will_people_say_2017-sound",
+        "area": "sound",
+        "prompt": {
+          "en": "Which sound experiment is most relevant to the film?",
+          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
+          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
+          "pt": "Que experiência sonora é mais relevante para o filme?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Preserve language changes and plan subtitles that retain relationship and register.",
+              "nb": "Bevar språkvekslinger og planlegg undertekster som ivaretar relasjoner og språklig register.",
+              "fr": "Préserver les changements de langue et prévoir des sous-titres respectant relations et registres.",
+              "pt": "Preservar mudanças de língua e planear legendas que mantenham relações e registo."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Erase the distinction between Norwegian and Urdu without considering meaning.",
+              "nb": "Fjern skillet mellom norsk og urdu uten å vurdere betydningen.",
+              "fr": "Effacer la distinction entre norvégien et ourdou sans considérer le sens.",
+              "pt": "Apagar a distinção entre norueguês e urdu sem considerar o significado."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Preserve language changes and plan subtitles that retain relationship and register. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Bevar språkvekslinger og planlegg undertekster som ivaretar relasjoner og språklig register. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Préserver les changements de langue et prévoir des sous-titres respectant relations et registres. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Preservar mudanças de língua e planear legendas que mantenham relações e registo. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioId": "scenario_beware_of_children_2019",
+    "status": "editorial_learning_exercise_not_case_verified",
+    "introduction": {
+      "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships.",
+      "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner.",
+      "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés.",
+      "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas."
+    },
+    "sources": [
+      {
+        "id": "s0",
+        "title": "Barn",
+        "publisher": "Nordisk Film & TV Fond",
+        "url": "https://nordiskfilmogtvfond.com/movie/beware-of-children-1"
+      },
+      {
+        "id": "s1",
+        "title": "Barn",
+        "publisher": "Plattform Produktion",
+        "url": "https://www.plattformproduktion.se/barn"
+      }
+    ],
+    "questions": [
+      {
+        "id": "scenario_beware_of_children_2019-editing",
+        "area": "editing",
+        "prompt": {
+          "en": "Which editing plan best develops this narrative?",
+          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
+          "fr": "Quel plan de montage développe le mieux ce récit ?",
+          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+        },
+        "options": [
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Reveal an authoritative solution before the conversations begin.",
+              "nb": "Avslør en autoritativ løsning før samtalene begynner.",
+              "fr": "Révéler une solution incontestable avant les conversations.",
+              "pt": "Revelar uma solução incontestável antes das conversas."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Distribute information among adults without prematurely declaring one account definitive.",
+              "nb": "Fordel informasjon mellom de voksne uten for tidlig å erklære én forklaring som endelig.",
+              "fr": "Distribuer l’information entre adultes sans déclarer trop tôt une version définitive.",
+              "pt": "Distribuir informação entre adultos sem declarar prematuramente uma versão definitiva."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Distribute information among adults without prematurely declaring one account definitive. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Fordel informasjon mellom de voksne uten for tidlig å erklære én forklaring som endelig. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Distribuer l’information entre adultes sans déclarer trop tôt une version définitive. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Distribuir informação entre adultos sem declarar prematuramente uma versão definitiva. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "scenario_beware_of_children_2019-camera",
+        "area": "camera",
+        "prompt": {
+          "en": "Which visual experiment best serves this case?",
+          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
+          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
+          "pt": "Que experiência visual serve melhor este caso?"
+        },
+        "options": [
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          },
+          {
+            "id": "supported",
+            "label": {
+              "en": "Stage group conversations so conflicting obligations appear in reactions and distances.",
+              "nb": "Iscenesett gruppesamtaler slik at motstridende forpliktelser vises i reaksjoner og avstand.",
+              "fr": "Mettre en scène les conversations de groupe pour montrer les obligations contradictoires dans les réactions et distances.",
+              "pt": "Encenar conversas de grupo para mostrar obrigações contraditórias nas reações e distâncias."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Frame only the most powerful speaker and exclude every listener.",
+              "nb": "Vis bare den mektigste taleren og utelat alle lyttere.",
+              "fr": "Cadrer uniquement l’orateur le plus puissant et exclure tous les auditeurs.",
+              "pt": "Enquadrar apenas o interlocutor mais poderoso e excluir todos os ouvintes."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Stage group conversations so conflicting obligations appear in reactions and distances. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Iscenesett gruppesamtaler slik at motstridende forpliktelser vises i reaksjoner og avstand. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Mettre en scène les conversations de groupe pour montrer les obligations contradictoires dans les réactions et distances. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Encenar conversas de grupo para mostrar obrigações contraditórias nas reações e distâncias. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
+        ]
+      },
+      {
+        "id": "scenario_beware_of_children_2019-sound",
+        "area": "sound",
+        "prompt": {
+          "en": "Which sound experiment is most relevant to the film?",
+          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
+          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
+          "pt": "Que experiência sonora é mais relevante para o filme?"
+        },
+        "options": [
+          {
+            "id": "supported",
+            "label": {
+              "en": "Rehearse overlapping speech and pauses so different interpretations remain audible.",
+              "nb": "Øv på overlappende tale og pauser slik at ulike tolkninger forblir hørbare.",
+              "fr": "Répéter chevauchements de paroles et pauses pour garder audibles les interprétations divergentes.",
+              "pt": "Ensaiar sobreposição de falas e pausas para manter audíveis interpretações divergentes."
+            }
+          },
+          {
+            "id": "alternative-a",
+            "label": {
+              "en": "Use a musical cue to tell viewers which adult is morally correct in every exchange.",
+              "nb": "Bruk et musikalsk signal til å fortelle hvem som har moralsk rett i hver samtale.",
+              "fr": "Employer un signal musical pour désigner l’adulte moralement juste à chaque échange.",
+              "pt": "Usar um sinal musical para indicar qual adulto está moralmente certo em cada diálogo."
+            }
+          },
+          {
+            "id": "alternative-b",
+            "label": {
+              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
+              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
+              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
+              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+            }
+          }
+        ],
+        "bestSupportedOptionId": "supported",
+        "explanation": {
+          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Rehearse overlapping speech and pauses so different interpretations remain audible. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Øv på overlappende tale og pauser slik at ulike tolkninger forblir hørbare. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Répéter chevauchements de paroles et pauses pour garder audibles les interprétations divergentes. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Ensaiar sobreposição de falas e pausas para manter audíveis interpretações divergentes. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+        },
+        "sourceIds": [
+          "s0",
+          "s1"
         ]
       }
     ]
