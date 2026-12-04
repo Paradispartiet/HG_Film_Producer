@@ -13,3 +13,7 @@ On 2026-12-04, 16 exact GitHub source/test blobs from the 4.5 branch were reprod
 ## Catalogue-scale regression
 
 Three additional automated tests use 614 synthetic canonical workshops, 1,842 questions and 13 decades. The tests exercise duplicate workshop rows, repeated valid answers, invalid choices, reset of a completed workshop, unique finished-project counts, private-text exclusion and optional goal storage round trips. Strict TypeScript compilation and the complete focused core suite passed locally: 18/18, with zero failures. The new test blob was locally hashed as `df9d7e3b9ea14d4ea4f3591ee6df0209f909f300`. This does not represent a live browser test of the real catalogue.
+
+## Shared aggregate and goal accessibility
+
+The Atlas catalogue now computes one memoized learning report for both the report view and goals, instead of running the same catalogue-wide aggregation twice. It skips the aggregate entirely outside notebook mode or while a workshop is open. Goal selectors have distinct localized accessible names. Browser regression coverage additionally checks that goal changes leave weekly-plan, project and notes storage unchanged, and verifies that the exported report agrees with goal progress after real workshop completion. Full UI typecheck and browser execution remain pending.

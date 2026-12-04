@@ -152,6 +152,12 @@ try{
    assert.equal((await goals.locator("h3").textContent()).trim(),goalTitles[language]);
    assert.equal(await timeline.isVisible(),false);
    const goalCards=goals.locator("article"),goalPickers=goalCards.locator("select");
+   const untouchedKeys=["hg_filmwork_academy_weekly_plan_v1","hg_filmwork_film_notes_v1","hg_filmwork_personal_projects_v1"];
+   const readUntouched=()=>page.evaluate(keys=>Object.fromEntries(keys.map(key=>[key,localStorage.getItem(key)])),untouchedKeys);
+   const untouched=await readUntouched();
+   const labels=await goalPickers.evaluateAll(selects=>selects.map(s=>s.getAttribute("aria-label")));
+   assert.ok(labels.every(Boolean));
+   assert.equal(new Set(labels).size,4);
    assert.equal(await goalCards.count(),4);
    assert.deepEqual(await goalPickers.evaluateAll(selects=>selects.map(s=>s.value)),["0","0","0","0"]);
    assert.equal(await goals.locator("progress").count(),0);
@@ -187,6 +193,18 @@ try{
    assert.deepEqual(await readGoals(),{workshops:5,exercises:10,decades:3});
    assert.equal(await goals.locator("progress").count(),3);
    assert.equal(await goalCards.nth(3).locator("strong").textContent(),"0");
+   assert.deepEqual(await readUntouched(),untouched,"Goal edits and workshop completion must not alter weekly plan, notes or project data");
+   await nav.nth(9).click();
+   await report.waitFor({state:"visible"});
+   assert.equal(await goals.isVisible(),false);
+   const updatedDownload=page.waitForEvent("download");
+   await report.locator("button").click();
+   const updatedFile=await updatedDownload;
+   assert.equal(await updatedFile.failure(),null);
+   const updatedReport=JSON.parse(await readFile(await updatedFile.path(),"utf8"));
+   assert.equal(updatedReport.current.completed,1);
+   assert.equal(updatedReport.current.answered,workshop.questions.length);
+   assert.equal(updatedReport.current.explored,1);
    assert.deepEqual(errors,[]);
    console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}
