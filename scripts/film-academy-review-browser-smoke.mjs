@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Focused 4.2–4.4 browser regression. Run against local Vite preview, not production.
+// Focused 4.2–4.5 browser regression. Run against local Vite preview, not production.
 // node scripts/film-academy-review-browser-smoke.mjs [--webkit]
 import assert from "node:assert/strict";
 import {build} from "esbuild";
@@ -143,8 +143,52 @@ try{
    assert.equal(await films.count(),1);
    const dimensions=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
    assert.ok(dimensions.scroll<=dimensions.client+2,"timeline horizontal overflow");
+   // Goals are optional; selecting and clearing one must not change the others.
+   assert.equal(await nav.count(),12);
+   await nav.nth(11).click();
+   const goals=page.locator(".film-academy-goals");
+   await goals.waitFor({state:"visible"});
+   const goalTitles={nb:"Mine læringsmål",en:"My learning goals",fr:"Mes objectifs d’apprentissage",pt:"Os meus objetivos de aprendizagem"};
+   assert.equal((await goals.locator("h3").textContent()).trim(),goalTitles[language]);
+   assert.equal(await timeline.isVisible(),false);
+   const goalCards=goals.locator("article"),goalPickers=goalCards.locator("select");
+   assert.equal(await goalCards.count(),4);
+   assert.deepEqual(await goalPickers.evaluateAll(selects=>selects.map(s=>s.value)),["0","0","0","0"]);
+   assert.equal(await goals.locator("progress").count(),0);
+   for(const [i,target] of ["5","10","3","1"].entries())await goalPickers.nth(i).selectOption(target);
+   const values=()=>goalCards.locator("strong").allTextContents();
+   assert.deepEqual(await values(),["0/5","1/10","1/3","0/1"]);
+   assert.equal(await goals.locator("progress").count(),4);
+   const goalKey="hg_filmwork_academy_goals_v1";
+   const readGoals=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)??"{}"),goalKey);
+   assert.deepEqual(await readGoals(),{workshops:5,exercises:10,decades:3,projects:1});
+   // Complete the same real workshop; goal totals must update without changing targets.
+   await nav.nth(10).click();
+   await timeline.waitFor({state:"visible"});
+   await films.locator("button").click();
+   await panel.waitFor({state:"visible"});
+   for(const [i,question] of workshop.questions.entries()){
+    const best=question.options.findIndex(o=>o.id===question.bestSupportedOptionId);
+    assert.ok(best>=0);
+    await panel.locator(".scenario-source-workshop__question").nth(i).locator(".scenario-source-workshop__choice").nth(best).click();
+   }
+   await page.locator(".film-workshop-catalogue > button").first().click();
+   await dashboard.waitFor({state:"visible"});
+   await nav.nth(11).click();
+   await goals.waitFor({state:"visible"});
+   assert.deepEqual(await values(),["1/5",workshop.questions.length+"/10","1/3","0/1"]);
+   await page.reload({waitUntil:"domcontentloaded"});
+   await openReview();
+   await nav.nth(11).click();
+   await goals.waitFor({state:"visible"});
+   assert.deepEqual(await goalPickers.evaluateAll(selects=>selects.map(s=>s.value)),["5","10","3","1"]);
+   assert.deepEqual(await values(),["1/5",workshop.questions.length+"/10","1/3","0/1"]);
+   await goalPickers.nth(3).selectOption("0");
+   assert.deepEqual(await readGoals(),{workshops:5,exercises:10,decades:3});
+   assert.equal(await goals.locator("progress").count(),3);
+   assert.equal(await goalCards.nth(3).locator("strong").textContent(),"0");
    assert.deepEqual(errors,[]);
-   console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export and film-history timeline");
+   console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}
  }
 }finally{await browser.close();}
