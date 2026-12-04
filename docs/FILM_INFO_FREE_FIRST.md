@@ -401,3 +401,30 @@ Norgesfilm, the operator of Filmoteket, explicitly states that all films have No
 - https://www.sfanytime.com/no/movie/the-motorcycle-diaries — 2004; source age 10 months.
 - https://www.sfanytime.com/no/movie/taxi-teheran — 2015; source age 6 months.
 - https://www.sfanytime.com/no/movie/psychobitch — 2019; source age 9 months.
+
+## SF Anytime historical subtitle catalogue batch 7 — 2026-12-04
+
+22 additional exact registered Norwegian SF Anytime URLs explicitly list Norwegian in the subtitle field. Source copies retrieved from search/open, indexed three weeks to eight months ago. Aftersun is catalogued as 2023 (Norwegian release), but Charlotte Wells, Paul Mescal, Frankie Corio and 102-minute duration match canonical 2022 film. Some Norwegian URLs return Swedish, Danish or Finnish UI; explicit Norska/Norja in subtitle field accepted. Holy Spider (https://www.sfanytime.com/no/movie/holy-spider, indexed five months ago) lists only Danish, Finnish and Swedish subtitles, and indicates unavailable in that historical copy; no positive subtitle flag or live unavailability assertion added. 146/234 SF Anytime rows tagged; 96 earlier free-route labels retained (242 total). All 505 commercial links preserved, no price, affiliate or current availability change. Exact URL, market, partner, canonical ID/year and preservation checks passed. No playback test. Extended PR #974; checks pending for new head.
+
+- https://www.sfanytime.com/no/movie/quo-vadis-aida — canonical 2020; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/close — canonical 2022; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/aftersun — canonical 2022; indexed 3 weeks ago.
+- https://www.sfanytime.com/no/movie/cinema-paradiso — canonical 1988; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/triangle-of-sadness — canonical 2022; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/the-godfather — canonical 1972; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/one-battle-after-another — canonical 2025; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/toni-erdmann — canonical 2016; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/return-to-seoul — canonical 2022; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/saint-omer — canonical 2022; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/jaws — canonical 1975; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/casablanca — canonical 1942; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/psycho — canonical 1960; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/reservoir-dogs — canonical 1992; indexed 7 months ago.
+- https://www.sfanytime.com/no/movie/the-wizard-of-oz — canonical 1939; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/the-banshees-of-inisherin — canonical 2022; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/citizen-kane — canonical 1941; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/breakfast-at-tiffanys — canonical 1961; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/lawrence-of-arabia — canonical 1962; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/2001-a-space-odyssey — canonical 1968; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/in-the-name-of-the-father — canonical 1993; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/wheel-of-fortune-and-fantasy — canonical 2021; indexed 5 months ago.
