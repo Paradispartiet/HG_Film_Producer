@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
-  assert.equal(filmCovers.length, 67);
-  assert.equal(filmCovers.filter(canEmbedCover).length, 58);
+  assert.equal(filmCovers.length, 68);
+  assert.equal(filmCovers.filter(canEmbedCover).length, 59);
   assert.equal(new Set(filmCovers.map(cover => cover.filmId)).size, filmCovers.length);
   for (const cover of filmCovers) {
     assert.equal(getFilmCover(cover.filmId), cover);
@@ -114,4 +114,13 @@ test("Wonderful Life uses canonical original poster file, not the redirect or mo
   assert.ok(cover);
   assert.equal(cover.file, "It\x27s_a_Wonderful_Life_(1946_poster).jpeg");
   assert.equal(cover.height, 3000);
+});
+
+test("Aguirre retains the original film identity and US release poster year", () => {
+  const cover = getFilmCover("scenario_aguirre_the_wrath_of_god_1972");
+  assert.ok(cover);
+  assert.equal(cover.posterYear, 1977);
+  assert.equal(cover.width, 1832);
+  assert.equal(cover.height, 2702);
+  assert.equal(cover.status, "public-domain-us");
 });
