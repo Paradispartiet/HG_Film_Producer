@@ -2799,10 +2799,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_farewell_solidarity_1985-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best develops this narrative?",
-          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
-          "fr": "Quel plan de montage développe le mieux ce récit ?",
-          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+          "en": "How can shifts in time reveal the tension between youthful political ideals and adult compromises?",
+          "nb": "Hvordan kan tidsskifter synliggjøre spenningen mellom ungdommens politiske idealer og voksenlivets kompromisser?",
+          "fr": "Comment les changements d’époque peuvent-ils révéler la tension entre idéaux politiques de jeunesse et compromis adultes ?",
+          "pt": "Como podem as mudanças temporais revelar a tensão entre ideais políticos da juventude e compromissos adultos?"
         },
         "options": [
           {
@@ -2835,10 +2835,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. Juxtapose youthful ideals and adult compromises through motivated temporal transitions. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. Sett ungdomsidealer opp mot voksne kompromisser gjennom motiverte tidsskifter. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Juxtaposer idéaux de jeunesse et compromis adultes par des transitions temporelles motivées. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Justapor ideais juvenis e compromissos adultos através de transições temporais motivadas. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. A motivated cut between a past ideal and a present decision creates a comparison the viewer can evaluate; isolated chronological blocks weaken that connection. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. Et motivert klipp mellom et tidligere ideal og en beslutning i nåtiden skaper en sammenligning seeren kan vurdere; isolerte tidsblokker svekker forbindelsen. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Un raccord motivé entre un idéal passé et une décision présente crée une comparaison ; des blocs chronologiques isolés affaiblissent ce lien. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Um corte motivado entre um ideal passado e uma decisão presente cria uma comparação; blocos cronológicos isolados enfraquecem essa ligação. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -2849,10 +2849,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_farewell_solidarity_1985-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual experiment best serves this case?",
-          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
-          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
-          "pt": "Que experiência visual serve melhor este caso?"
+          "en": "How can composition show the contrast between public authority and private uncertainty?",
+          "nb": "Hvordan kan komposisjonen vise kontrasten mellom offentlig autoritet og privat usikkerhet?",
+          "fr": "Comment la composition peut-elle montrer le contraste entre autorité publique et incertitude privée ?",
+          "pt": "Como pode a composição mostrar o contraste entre autoridade pública e incerteza privada?"
         },
         "options": [
           {
@@ -2885,10 +2885,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. Contrast professional authority and private insecurity through blocking and composition. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. Kontraster profesjonell autoritet og privat usikkerhet gjennom plassering og komposisjon. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Opposer autorité professionnelle et insécurité privée par le placement et la composition. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Contrastar autoridade profissional e insegurança privada através da marcação e composição. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. Changing placement, scale and access to space gives public status and private vulnerability distinct visual meanings; identical heroic framing erases the contradiction. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. Endringer i plassering, skala og tilgang til rom gir offentlig status og privat sårbarhet ulike visuelle betydninger; identiske heltebilder visker ut motsetningen. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Varier la disposition, l’échelle et l’accès à l’espace distingue visuellement le statut public et la vulnérabilité privée ; un cadrage héroïque identique efface le contraste. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Variar posição, escala e acesso ao espaço distingue visualmente estatuto público e vulnerabilidade privada; enquadramentos heroicos idênticos apagam o contraste. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -2899,10 +2899,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_farewell_solidarity_1985-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation decision is best supported by this case?",
-          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
-          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
-          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+          "en": "How should an ensemble rehearsal plan track the characters' relationships across several periods of their lives?",
+          "nb": "Hvordan bør ensemblets prøveplan følge relasjonene gjennom flere perioder av personenes liv?",
+          "fr": "Comment un plan de répétition collectif doit-il suivre les relations entre les personnages à différentes périodes de leur vie ?",
+          "pt": "Como deve um plano de ensaios de conjunto acompanhar as relações entre personagens em várias fases da vida?"
         },
         "options": [
           {
@@ -2935,10 +2935,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. Plan the ensemble using a scene breakdown that tracks generations and time levels. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. Planlegg ensemblet med en sceneoversikt som følger generasjoner og tidsplan. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Planifier l’ensemble par un découpage suivant générations et niveaux temporels. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Planear o elenco com uma decomposição de cenas por gerações e níveis temporais. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. A shared scene and timeline overview helps actors preserve continuities and deliberate changes across periods; rehearsing roles in isolation can conceal relational inconsistencies. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. En felles scene- og tidsoversikt hjelper skuespillerne å bevare kontinuitet og bevisste endringer; isolerte rolleprøver kan skjule uoverensstemmelser i relasjonene. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Une vue commune des scènes et de la chronologie aide à préserver continuités et évolutions voulues ; des répétitions isolées peuvent masquer des incohérences relationnelles. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Uma visão comum das cenas e da cronologia ajuda a preservar continuidades e mudanças deliberadas; ensaios isolados podem ocultar incoerências relacionais. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -2975,10 +2975,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_x_1986-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best develops this narrative?",
-          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
-          "fr": "Quel plan de montage développe le mieux ce récit ?",
-          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+          "en": "How can fragmented observations of Oslo's different social environments connect without imposing a conventional plot?",
+          "nb": "Hvordan kan fragmenterte observasjoner av Oslos ulike sosiale miljøer knyttes sammen uten å påtvinge dem et konvensjonelt plott?",
+          "fr": "Comment relier des observations fragmentaires des différents milieux sociaux d’Oslo sans leur imposer une intrigue conventionnelle ?",
+          "pt": "Como ligar observações fragmentadas dos diferentes meios sociais de Oslo sem lhes impor um enredo convencional?"
         },
         "options": [
           {
@@ -3011,10 +3011,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Connect city episodes by association while preserving their distinct perspectives. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. Knytt byepisoder sammen gjennom assosiasjoner uten å viske ut perspektivene. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Relier les épisodes urbains par association en préservant leurs perspectives. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Ligar episódios urbanos por associação, preservando as suas perspetivas. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Associative cuts can connect gestures, spaces and social contrasts while leaving each perspective distinct; grouping solely by location may flatten those relationships. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. Assosiative klipp kan knytte gester, rom og sosiale kontraster sammen samtidig som perspektivene forblir ulike; gruppering bare etter sted kan flate ut relasjonene. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Les raccords associatifs relient gestes, espaces et contrastes sociaux tout en préservant les perspectives ; un regroupement uniquement géographique peut aplatir ces relations. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Cortes associativos ligam gestos, espaços e contrastes sociais preservando perspetivas distintas; agrupar apenas por local pode reduzir essas relações. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3025,10 +3025,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_x_1986-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment is most relevant to the film?",
-          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
-          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
-          "pt": "Que experiência sonora é mais relevante para o filme?"
+          "en": "How can contrasting music from different urban environments change the viewer's interpretation of the images?",
+          "nb": "Hvordan kan kontrasterende musikk fra ulike bymiljøer endre seerens tolkning av bildene?",
+          "fr": "Comment des musiques contrastées issues de différents milieux urbains peuvent-elles modifier l’interprétation des images ?",
+          "pt": "Como pode música contrastante de diferentes meios urbanos alterar a interpretação das imagens?"
         },
         "options": [
           {
@@ -3061,10 +3061,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Test how contrasting local band music changes the meaning of urban images. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. Prøv hvordan kontrasterende lokal bandmusikk endrer meningen i bybildene. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Tester comment des musiques de groupes locaux modifient le sens des images urbaines. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Testar como músicas de bandas locais alteram o sentido das imagens urbanas. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Testing different tracks against the same image makes their social associations and rhythmic effects perceptible; a single continuous atmosphere may obscure the contrasts. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. Å prøve ulike musikkspor mot samme bilde synliggjør sosiale assosiasjoner og rytmiske virkninger; én sammenhengende atmosfære kan skjule kontrastene. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Comparer plusieurs musiques sur la même image révèle leurs associations sociales et leurs effets rythmiques ; une ambiance continue peut masquer ces contrastes. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Comparar músicas diferentes sobre a mesma imagem revela associações sociais e efeitos rítmicos; uma atmosfera contínua pode ocultar os contrastes. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3075,10 +3075,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_x_1986-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation decision is best supported by this case?",
-          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
-          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
-          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+          "en": "What preparation addresses the unequal power relationship critically while protecting younger performers?",
+          "nb": "Hvilket forarbeid behandler den skjeve maktrelasjonen kritisk samtidig som yngre skuespillere beskyttes?",
+          "fr": "Quelle préparation traite de manière critique la relation de pouvoir inégale tout en protégeant les jeunes interprètes ?",
+          "pt": "Que preparação trata criticamente a relação desigual de poder protegendo os intérpretes mais jovens?"
         },
         "options": [
           {
@@ -3111,10 +3111,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Address the adult-child power imbalance critically and protect young performers. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. Behandle maktubalansen mellom voksen og barn kritisk og beskytt unge skuespillere. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Examiner de façon critique le déséquilibre adulte-enfant et protéger les jeunes interprètes. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Examinar criticamente o desequilíbrio adulto-criança e proteger jovens intérpretes. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Explicitly examining power and establishing age-appropriate safeguards are essential to responsible portrayal; research into subcultures alone does not address these obligations. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. En eksplisitt undersøkelse av makt og alderstilpassede sikkerhetstiltak er avgjørende for ansvarlig framstilling; research på subkulturer alene dekker ikke dette ansvaret. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Examiner explicitement le pouvoir et établir des protections adaptées à l’âge est essentiel ; étudier les sous-cultures ne suffit pas à ces obligations. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Examinar explicitamente o poder e estabelecer proteções adequadas à idade é essencial; estudar subculturas não basta para cumprir estas obrigações. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3151,10 +3151,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_uno_2004-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual experiment best serves this case?",
-          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
-          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
-          "pt": "Que experiência visual serve melhor este caso?"
+          "en": "How can the gym and David's home be filmed to express the competing pressures on him?",
+          "nb": "Hvordan kan treningsstudioet og Davids hjem filmes for å uttrykke det motstridende presset han står i?",
+          "fr": "Comment filmer la salle de sport et le domicile de David pour exprimer les pressions contradictoires qu’il subit ?",
+          "pt": "Como filmar o ginásio e a casa de David para expressar as pressões contraditórias que enfrenta?"
         },
         "options": [
           {
@@ -3187,10 +3187,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Contrast the gym's collective physical presence with the vulnerable domestic space. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Kontraster treningsstudioets kollektive kroppslighet med det sårbare hjemmet. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Opposer la présence physique collective du gymnase à l’espace domestique vulnérable. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Contrastar a presença física coletiva do ginásio com o espaço doméstico vulnerável. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Different group arrangements and intimate distances can make collective expectations and family vulnerability felt; identical heroic portraits diminish the contrast. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Ulik gruppeplassering og intim avstand kan gjøre gruppeforventninger og familiens sårbarhet merkbare; identiske helteportretter svekker kontrasten. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Des dispositions collectives et distances intimes différentes rendent sensibles les attentes du groupe et la vulnérabilité familiale ; des portraits héroïques identiques réduisent ce contraste. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Disposições coletivas e distâncias íntimas diferentes tornam percetíveis expectativas do grupo e vulnerabilidade familiar; retratos heroicos idênticos reduzem o contraste. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3201,10 +3201,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_uno_2004-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best develops this narrative?",
-          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
-          "fr": "Quel plan de montage développe le mieux ce récit ?",
-          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+          "en": "How can the turning point make loyalty to the gym community collide directly with a family obligation?",
+          "nb": "Hvordan kan vendepunktet la lojaliteten til treningsmiljøet kollidere direkte med en familieforpliktelse?",
+          "fr": "Comment le tournant dramatique peut-il faire entrer directement en conflit la loyauté envers le groupe sportif et une obligation familiale ?",
+          "pt": "Como pode o ponto de viragem colocar diretamente em conflito a lealdade ao grupo do ginásio e uma obrigação familiar?"
         },
         "options": [
           {
@@ -3237,10 +3237,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Build the turning point around the incompatible deadlines of loyalty and family. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Bygg vendepunktet rundt de uforenlige tidsfristene for lojalitet og familie. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Construire le tournant autour des échéances incompatibles de loyauté et de famille. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Construir a viragem em torno dos prazos incompatíveis de lealdade e família. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Competing deadlines make every delay meaningful and force a choice; resolving or isolating one obligation removes the immediate conflict. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Konkurrerende tidsfrister gjør hver forsinkelse betydningsfull og tvinger fram et valg; å løse eller isolere én forpliktelse fjerner den umiddelbare konflikten. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Des échéances concurrentes donnent du poids à chaque retard et imposent un choix ; résoudre ou isoler une obligation supprime le conflit immédiat. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Prazos concorrentes dão peso a cada atraso e impõem uma escolha; resolver ou isolar uma obrigação elimina o conflito imediato. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3251,10 +3251,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_uno_2004-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation decision is best supported by this case?",
-          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
-          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
-          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+          "en": "What actor preparation can help the camera team understand David's divided loyalties before the shot plan is fixed?",
+          "nb": "Hvilke skuespillerprøver kan hjelpe fototeamet å forstå Davids delte lojalitet før bildeplanen låses?",
+          "fr": "Quelle préparation des acteurs aide l’équipe image à comprendre les loyautés divisées de David avant de fixer le découpage ?",
+          "pt": "Que preparação dos atores ajuda a equipa de imagem a compreender as lealdades divididas de David antes de fixar os planos?"
         },
         "options": [
           {
@@ -3287,10 +3287,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Rehearse the moral dilemma with actors before planning coverage. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Prøv det moralske dilemmaet med skuespillerne før bildeplanlegging. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Répéter le dilemme moral avec les acteurs avant le découpage. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Ensaiar o dilema moral com os atores antes de planear a cobertura. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Rehearsing both obligations reveals changes in gesture, hesitation and attention that can guide framing; training-room performance alone misses the family stakes. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Å prøve begge forpliktelsene avdekker endringer i gester, nøling og oppmerksomhet som kan styre utsnittene; spill i treningsrommet alene overser familiens betydning. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Répéter les deux obligations révèle gestes, hésitations et attention utiles au cadrage ; le jeu dans la salle de sport seul néglige les enjeux familiaux. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Ensaiar ambas as obrigações revela gestos, hesitações e atenção úteis ao enquadramento; trabalhar apenas no ginásio ignora os conflitos familiares. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3327,10 +3327,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_reprise_2006-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best develops this narrative?",
-          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
-          "fr": "Quel plan de montage développe le mieux ce récit ?",
-          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+          "en": "How can an opening montage show possible futures without presenting them as events that have already happened?",
+          "nb": "Hvordan kan en åpningsmontasje vise mulige framtider uten å framstille dem som hendelser som allerede har skjedd?",
+          "fr": "Comment un montage d’ouverture peut-il montrer des futurs possibles sans les présenter comme des événements déjà survenus ?",
+          "pt": "Como pode uma montagem inicial mostrar futuros possíveis sem os apresentar como acontecimentos já ocorridos?"
         },
         "options": [
           {
@@ -3363,10 +3363,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. Create a montage of possible futures, then return to the present decision. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. Lag en montasje av mulige framtider, og vend tilbake til valget i nåtiden. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Créer un montage de futurs possibles, puis revenir à la décision présente. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Criar uma montagem de futuros possíveis e regressar à decisão presente. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. Returning to the unresolved present makes imagined outcomes conditional and connects speculation to a decision; presenting them as fixed chronology eliminates that uncertainty. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. Tilbakevending til den uavklarte nåtiden gjør de forestilte utfallene betingede og knytter spekulasjon til et valg; fast kronologi fjerner usikkerheten. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Revenir au présent non résolu rend les futurs imaginés conditionnels et relie la spéculation à une décision ; une chronologie fixe supprime cette incertitude. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Regressar ao presente por resolver torna os futuros imaginados condicionais e liga a especulação a uma decisão; a cronologia fixa elimina a incerteza. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3377,10 +3377,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_reprise_2006-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment is most relevant to the film?",
-          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
-          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
-          "pt": "Que experiência sonora é mais relevante para o filme?"
+          "en": "How can voice-over introduce imagined possibilities that extend beyond the images of the present moment?",
+          "nb": "Hvordan kan fortellerstemmen introdusere forestilte muligheter som går utover bildene av øyeblikket i nåtiden?",
+          "fr": "Comment la voix off peut-elle introduire des possibilités imaginées au-delà des images du moment présent ?",
+          "pt": "Como pode a voz off introduzir possibilidades imaginadas para além das imagens do momento presente?"
         },
         "options": [
           {
@@ -3413,10 +3413,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. Let narration open possibilities beyond what the images immediately show. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. La fortellerstemmen åpne muligheter utover det bildene umiddelbart viser. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Laisser la narration ouvrir des possibilités au-delà des images visibles. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Deixar a narração abrir possibilidades além do que as imagens mostram. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. A speculative voice can create alternative trajectories rather than simply confirm visible events; a retrospective factual narrator narrows the field of possibility. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. En spekulativ stemme kan skape alternative utviklingsforløp fremfor bare å bekrefte synlige hendelser; en retrospektiv faktastemme innsnevrer mulighetsrommet. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Une voix spéculative peut créer des trajectoires alternatives plutôt que confirmer les faits visibles ; une narration rétrospective factuelle réduit les possibilités. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Uma voz especulativa pode criar trajetórias alternativas em vez de confirmar factos visíveis; uma narração retrospetiva factual reduz as possibilidades. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3427,10 +3427,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_reprise_2006-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual experiment best serves this case?",
-          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
-          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
-          "pt": "Que experiência visual serve melhor este caso?"
+          "en": "What visual comparison can make a present-day action and its imagined consequences recognizable as different narrative possibilities?",
+          "nb": "Hvilken visuell sammenligning kan gjøre en handling i nåtiden og dens forestilte konsekvenser gjenkjennelige som ulike fortellermuligheter?",
+          "fr": "Quelle comparaison visuelle peut distinguer une action présente et ses conséquences imaginées comme deux possibilités narratives ?",
+          "pt": "Que comparação visual permite distinguir uma ação presente e as suas consequências imaginadas como possibilidades narrativas diferentes?"
         },
         "options": [
           {
@@ -3463,10 +3463,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. Contrast an ordinary present-day action with visually distinct imagined episodes. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. Kontraster en hverdagslig handling i nåtiden med visuelt ulike forestilte episoder. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Opposer une action quotidienne présente à des épisodes imaginés visuellement distincts. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Contrastar uma ação quotidiana presente com episódios imaginados visualmente distintos. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. Testing contrasting visual treatments gives viewers a way to recognize changes in narrative mode; identical coverage without a test risks accidental confusion. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. Å prøve kontrasterende bildeuttrykk gir seeren et middel til å gjenkjenne skifter i fortellermåte; identiske opptak uten test kan skape utilsiktet forvirring. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Tester des traitements visuels contrastés aide le public à reconnaître les changements de mode narratif ; des prises identiques non testées risquent de créer une confusion involontaire. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Testar tratamentos visuais contrastantes ajuda o público a reconhecer mudanças de modo narrativo; planos idênticos sem teste podem criar confusão involuntária. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3503,10 +3503,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_out_of_nature_2014-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment is most relevant to the film?",
-          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
-          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
-          "pt": "Que experiência sonora é mais relevante para o filme?"
+          "en": "How can Martin's inner voice make an apparently uneventful walk dramatically active?",
+          "nb": "Hvordan kan Martins indre stemme gjøre en tilsynelatende begivenhetsløs fjelltur dramatisk aktiv?",
+          "fr": "Comment la voix intérieure de Martin peut-elle rendre dramatiquement active une marche apparemment sans événement ?",
+          "pt": "Como pode a voz interior de Martin tornar dramaticamente ativa uma caminhada aparentemente sem acontecimentos?"
         },
         "options": [
           {
@@ -3539,10 +3539,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. Allow the inner voice to contradict the outwardly uneventful walk. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. La den indre stemmen motsi den tilsynelatende begivenhetsløse turen. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. Laisser la voix intérieure contredire la marche apparemment sans événement. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. Deixar a voz interior contradizer a caminhada aparentemente sem acontecimentos. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. A contrast between ordinary movement and complicated thought produces two simultaneous dramatic layers; literal route commentary merely duplicates the visible journey. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. Kontrasten mellom hverdagslig bevegelse og sammensatte tanker skaper to samtidige dramatiske nivåer; bokstavelig rutekommentar gjentar bare den synlige turen. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. Le contraste entre mouvement ordinaire et pensée complexe crée deux niveaux dramatiques simultanés ; un commentaire de l’itinéraire répète seulement le trajet visible. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. O contraste entre movimento comum e pensamento complexo cria dois níveis dramáticos simultâneos; comentar literalmente o percurso apenas repete a caminhada visível. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -3552,10 +3552,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_out_of_nature_2014-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual experiment best serves this case?",
-          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
-          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
-          "pt": "Que experiência visual serve melhor este caso?"
+          "en": "How can the camera portray Martin's ordinary physical experience without turning his walk into an adventure spectacle?",
+          "nb": "Hvordan kan kameraet skildre Martins alminnelige kroppslige erfaring uten å gjøre turen til et eventyrskue?",
+          "fr": "Comment la caméra peut-elle représenter l’expérience physique ordinaire de Martin sans transformer sa marche en spectacle d’aventure ?",
+          "pt": "Como pode a câmara representar a experiência física comum de Martin sem transformar a caminhada num espetáculo de aventura?"
         },
         "options": [
           {
@@ -3588,10 +3588,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. Frame the ordinary physical effort rather than turning the trip into a heroic spectacle. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. Vis den alminnelige kroppslige anstrengelsen framfor å gjøre turen til et heroisk skue. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. Cadrer l’effort physique ordinaire plutôt que transformer la randonnée en spectacle héroïque. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. Enquadrar o esforço físico comum em vez de transformar a caminhada num espetáculo heroico. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. Attention to pace, bodily effort and ordinary gestures supports the character study; a heroic silhouette makes the landscape spectacle dominate his mundane experience. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. Oppmerksomhet på tempo, fysisk anstrengelse og hverdagsgester støtter karakterstudien; en heroisk silhuett lar naturskuet dominere den alminnelige erfaringen. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. L’attention au rythme, à l’effort et aux gestes ordinaires soutient l’étude du personnage ; une silhouette héroïque laisse le spectacle naturel dominer son expérience. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. A atenção ao ritmo, esforço e gestos comuns apoia o estudo da personagem; uma silhueta heroica deixa o espetáculo natural dominar a experiência quotidiana. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -3601,10 +3601,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_out_of_nature_2014-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best develops this narrative?",
-          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
-          "fr": "Quel plan de montage développe le mieux ce récit ?",
-          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+          "en": "Which editing principle can connect the rhythms of walking to Martin's changing train of thought?",
+          "nb": "Hvilket klippeprinsipp kan knytte vandringens rytme til Martins skiftende tankerekker?",
+          "fr": "Quel principe de montage peut relier le rythme de la marche aux changements de pensée de Martin ?",
+          "pt": "Que princípio de montagem pode ligar o ritmo da caminhada às mudanças de pensamento de Martin?"
         },
         "options": [
           {
@@ -3637,10 +3637,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. Cut between walking and thought according to changing attention, not just distance travelled. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. Klipp mellom vandring og tanker etter skiftende oppmerksomhet, ikke bare tilbakelagt avstand. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. Monter marche et pensée selon l’attention changeante, pas seulement la distance parcourue. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. Montar caminhada e pensamento segundo a atenção variável, não apenas a distância percorrida. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. Cutting on changes of attention makes thought a structural element; a strictly geographical chronology treats the inner monologue as an accessory. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. Klipp ved skifter i oppmerksomhet gjør tanken til et strukturelt element; en strengt geografisk kronologi gjør den indre monologen til et vedheng. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. Monter selon les changements d’attention fait de la pensée un élément structurel ; une chronologie strictement géographique réduit le monologue intérieur à un accessoire. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. Montar segundo as mudanças de atenção torna o pensamento um elemento estrutural; uma cronologia estritamente geográfica reduz o monólogo interior a um acessório. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -3676,10 +3676,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_thelma_2017-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual experiment best serves this case?",
-          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
-          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
-          "pt": "Que experiência visual serve melhor este caso?"
+          "en": "What lens test explores the trade-off between wide anamorphic composition and intimate facial framing?",
+          "nb": "Hvilken optikktest undersøker avveiningen mellom bred anamorfisk komposisjon og intime ansiktsutsnitt?",
+          "fr": "Quel essai optique explore le compromis entre composition anamorphique large et cadrage intime des visages ?",
+          "pt": "Que teste de objetivas explora o compromisso entre composição anamórfica ampla e enquadramento íntimo de rostos?"
         },
         "options": [
           {
@@ -3712,10 +3712,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. Test anamorphic distortion and wide framing against intimate character portraits. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Test anamorfisk forvrengning og bred komposisjon mot intime portretter. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Tester la distorsion anamorphique et le cadre large face aux portraits intimes. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Testar distorção anamórfica e enquadramento amplo perante retratos íntimos. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. Testing both framing scales reveals how optical distortion, spatial context and intimacy interact; choosing solely from close-ups leaves the wide-image behavior unknown. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Testing av begge utsnittsskalaer viser samspillet mellom optisk forvrengning, romlig kontekst og nærhet; valg bare fra nærbilder sier lite om bredformatets egenskaper. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Tester les deux échelles révèle l’interaction entre distorsion, contexte spatial et intimité ; choisir uniquement sur des gros plans laisse le comportement du cadre large inconnu. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Testar ambas as escalas revela a interação entre distorção, contexto espacial e intimidade; escolher apenas por primeiros planos deixa desconhecido o comportamento do quadro amplo. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3726,10 +3726,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_thelma_2017-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation decision is best supported by this case?",
-          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
-          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
-          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+          "en": "How should a crew prepare an effects sequence that must fit a real location and its lighting?",
+          "nb": "Hvordan bør filmteamet forberede en effektsekvens som skal passe inn på et virkelig opptakssted og dets lys?",
+          "fr": "Comment préparer une séquence d’effets qui doit s’intégrer à un lieu réel et à son éclairage ?",
+          "pt": "Como deve a equipa preparar uma sequência de efeitos que precisa de integrar um local real e a sua iluminação?"
         },
         "options": [
           {
@@ -3762,10 +3762,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. Storyboard effects and coordinate location, lighting and post-production before shooting. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Lag storyboard for effekter og samordne innspillingssted, lys og etterarbeid før opptak. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Storyboarder les effets et coordonner lieux, lumière et postproduction avant le tournage. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Criar storyboards dos efeitos e coordenar locais, luz e pós-produção antes da rodagem. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. A storyboard and coordinated tests expose dependencies among camera, location, lighting and postproduction while changes are still affordable; reference images alone do not test integration. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Storyboard og samordnede tester avdekker avhengigheter mellom kamera, opptakssted, lys og etterarbeid mens endringer fortsatt er rimelige; referansebilder alene tester ikke integrasjonen. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Un storyboard et des essais coordonnés révèlent les dépendances entre caméra, lieu, lumière et postproduction tant que les changements restent abordables ; les références seules ne testent pas l’intégration. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Um storyboard e testes coordenados revelam dependências entre câmara, local, luz e pós-produção enquanto as alterações são viáveis; referências isoladas não testam a integração. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3776,10 +3776,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_thelma_2017-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment is most relevant to the film?",
-          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
-          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
-          "pt": "Que experiência sonora é mais relevante para o filme?"
+          "en": "What sound comparison tests whether a slow zoom becomes unsettling through sustained texture rather than a conventional musical cue?",
+          "nb": "Hvilken lydsammenligning tester om en langsom zoom blir urovekkende gjennom vedvarende lydtekstur fremfor et konvensjonelt musikksignal?",
+          "fr": "Quelle comparaison sonore permet de vérifier si un zoom lent devient inquiétant par une texture continue plutôt que par un signal musical conventionnel ?",
+          "pt": "Que comparação sonora testa se um zoom lento se torna inquietante por uma textura contínua em vez de um sinal musical convencional?"
         },
         "options": [
           {
@@ -3812,10 +3812,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. Test a sustained low-frequency texture during a motivated zoom and compare it with silence. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Prøv en vedvarende lavfrekvent lydtekstur under en motivert zoom, og sammenlign med stillhet. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Tester une texture grave soutenue pendant un zoom motivé et la comparer au silence. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Testar uma textura grave sustentada durante um zoom motivado e compará-la com silêncio. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. Comparing the same movement with a sustained low texture and silence isolates the soundtrack's contribution; a fixed cue supplies a predetermined emotion. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Å sammenligne samme bevegelse med en vedvarende lav lydtekstur og stillhet isolerer lydsporets bidrag; et fast signal tilfører en forhåndsbestemt følelse. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Comparer le même mouvement avec une texture grave continue et le silence isole l’apport du son ; un signal fixe impose une émotion prédéterminée. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Comparar o mesmo movimento com textura grave contínua e silêncio isola o contributo do som; um sinal fixo impõe uma emoção predeterminada. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3852,10 +3852,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_what_will_people_say_2017-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation decision is best supported by this case?",
-          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
-          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
-          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+          "en": "How can casting and rehearsals maintain Nisha's agency while portraying complex family relationships without excusing coercion?",
+          "nb": "Hvordan kan casting og prøver bevare Nishas handlekraft samtidig som komplekse familierelasjoner framstilles uten å unnskylde tvang?",
+          "fr": "Comment le casting et les répétitions peuvent-ils préserver l’autonomie de Nisha tout en représentant des relations familiales complexes sans excuser la contrainte ?",
+          "pt": "Como podem o casting e os ensaios preservar a autonomia de Nisha e representar relações familiares complexas sem desculpar a coerção?"
         },
         "options": [
           {
@@ -3888,10 +3888,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Build casting and rehearsal around Nisha's agency and the family's complexity without excusing coercion. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Bygg casting og prøver rundt Nishas handlekraft og familiens kompleksitet uten å unnskylde tvang. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Construire casting et répétitions autour de l’autonomie de Nisha et de la complexité familiale sans excuser la coercition. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Construir seleção e ensaios em torno da autonomia de Nisha e da complexidade familiar sem desculpar a coerção. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Building individual motivations and playing relationships within the ensemble allows complexity without losing the central character's perspective; concentrating on one parent narrows the conflict. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Å utvikle individuelle motivasjoner og spille relasjonene i ensemblet gir kompleksitet uten å miste hovedfigurens perspektiv; vekt på én forelder innsnevrer konflikten. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Construire les motivations individuelles et travailler les relations d’ensemble permet la complexité sans perdre le point de vue central ; se concentrer sur un parent réduit le conflit. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Construir motivações individuais e trabalhar relações de conjunto permite complexidade sem perder a perspetiva central; concentrar-se num progenitor reduz o conflito. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3902,10 +3902,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_what_will_people_say_2017-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual experiment best serves this case?",
-          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
-          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
-          "pt": "Que experiência visual serve melhor este caso?"
+          "en": "How can framing communicate changes in Nisha's freedom when her surroundings change?",
+          "nb": "Hvordan kan utsnitt formidle endringer i Nishas frihet når omgivelsene hennes endres?",
+          "fr": "Comment le cadrage peut-il communiquer les changements de liberté de Nisha lorsque son environnement change ?",
+          "pt": "Como pode o enquadramento comunicar mudanças na liberdade de Nisha quando o seu ambiente muda?"
         },
         "options": [
           {
@@ -3938,10 +3938,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Maintain Nisha's perceptual access as her surroundings and freedom change. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Bevar Nishas perspektiv når omgivelser og frihet endres. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Préserver le point de vue perceptif de Nisha quand son environnement et sa liberté changent. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Preservar a perspetiva de Nisha quando o ambiente e a liberdade mudam. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Linking spatial access, eyeline and movement to Nisha's experience makes restrictions visible; detached establishing shots leave this change largely to verbal explanation. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Å knytte romlig tilgang, blikk og bevegelse til Nishas erfaring gjør begrensningene synlige; løsrevne oversiktsbilder overlater endringen til muntlig forklaring. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Relier accès spatial, regard et mouvement à l’expérience de Nisha rend visibles les restrictions ; des plans généraux détachés laissent ce changement à l’explication verbale. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Relacionar acesso espacial, olhar e movimento com a experiência de Nisha torna visíveis as restrições; planos gerais desligados deixam a mudança à explicação verbal. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3952,10 +3952,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_what_will_people_say_2017-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment is most relevant to the film?",
-          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
-          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
-          "pt": "Que experiência sonora é mais relevante para o filme?"
+          "en": "What dialogue and subtitle approach preserves the dramatic meaning of changes between Norwegian and Urdu?",
+          "nb": "Hvilken dialog- og underteksttilnærming bevarer den dramatiske betydningen av vekslingen mellom norsk og urdu?",
+          "fr": "Quelle approche du dialogue et des sous-titres préserve le sens dramatique des passages entre norvégien et ourdou ?",
+          "pt": "Que abordagem de diálogo e legendagem preserva o sentido dramático das mudanças entre norueguês e urdu?"
         },
         "options": [
           {
@@ -3988,10 +3988,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Preserve language changes and plan subtitles that retain relationship and register. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Bevar språkvekslinger og planlegg undertekster som ivaretar relasjoner og språklig register. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Préserver les changements de langue et prévoir des sous-titres respectant relations et registres. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Preservar mudanças de língua e planear legendas que mantenham relações e registo. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Retaining language changes and testing forms of address helps preserve intimacy, authority and exclusion; a single neutral translation register can erase those relationships. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Å bevare språkvekslinger og prøve tiltaleformer bidrar til å bevare nærhet, autoritet og utestengelse; ett nøytralt oversettelsesregister kan viske ut relasjonene. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Conserver les changements de langue et tester les formes d’adresse préserve intimité, autorité et exclusion ; un registre de traduction neutre peut effacer ces relations. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Preservar mudanças de língua e testar formas de tratamento mantém intimidade, autoridade e exclusão; um registo neutro de tradução pode apagar essas relações. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4028,10 +4028,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_beware_of_children_2019-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best develops this narrative?",
-          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
-          "fr": "Quel plan de montage développe le mieux ce récit ?",
-          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+          "en": "How can editing keep competing accounts of a school tragedy open long enough for their consequences to emerge?",
+          "nb": "Hvordan kan klippingen holde konkurrerende forklaringer på en skoletragedie åpne lenge nok til at konsekvensene kommer fram?",
+          "fr": "Comment le montage peut-il laisser ouvertes les versions concurrentes d’une tragédie scolaire assez longtemps pour que leurs conséquences émergent ?",
+          "pt": "Como pode a montagem manter abertas versões concorrentes de uma tragédia escolar até emergirem as suas consequências?"
         },
         "options": [
           {
@@ -4064,10 +4064,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Distribute information among adults without prematurely declaring one account definitive. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Fordel informasjon mellom de voksne uten for tidlig å erklære én forklaring som endelig. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Distribuer l’information entre adultes sans déclarer trop tôt une version définitive. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Distribuir informação entre adultos sem declarar prematuramente uma versão definitiva. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Distributing information among characters lets later scenes reframe earlier claims; establishing an official version at the outset makes competing experiences subordinate. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Å fordele informasjon mellom figurer lar senere scener endre forståelsen av tidligere påstander; en offisiell versjon etablert først underordner konkurrerende erfaringer. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Répartir l’information entre les personnages permet aux scènes ultérieures de recontextualiser les affirmations ; une version officielle initiale subordonne les expériences concurrentes. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Distribuir informação entre personagens permite que cenas posteriores recontextualizem afirmações anteriores; uma versão oficial inicial subordina experiências concorrentes. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4078,10 +4078,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_beware_of_children_2019-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual experiment best serves this case?",
-          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
-          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
-          "pt": "Que experiência visual serve melhor este caso?"
+          "en": "How can group framing make conflicting private and professional obligations visible during a meeting?",
+          "nb": "Hvordan kan gruppebilder synliggjøre motstridende private og profesjonelle forpliktelser under et møte?",
+          "fr": "Comment les cadrages de groupe peuvent-ils rendre visibles des obligations privées et professionnelles contradictoires lors d’une réunion ?",
+          "pt": "Como podem enquadramentos de grupo tornar visíveis obrigações privadas e profissionais contraditórias numa reunião?"
         },
         "options": [
           {
@@ -4114,10 +4114,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Stage group conversations so conflicting obligations appear in reactions and distances. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Iscenesett gruppesamtaler slik at motstridende forpliktelser vises i reaksjoner og avstand. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Mettre en scène les conversations de groupe pour montrer les obligations contradictoires dans les réactions et distances. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Encenar conversas de grupo para mostrar obrigações contraditórias nas reações e distâncias. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Showing listeners, shifting distances and reactions makes power and divided loyalties visible alongside the speaker; single-person coverage loses simultaneous information. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Å vise lyttere, skiftende avstander og reaksjoner gjør makt og delt lojalitet synlig ved siden av taleren; enkeltbilder mister samtidig informasjon. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Montrer les auditeurs, distances changeantes et réactions rend visibles pouvoir et loyautés divisées ; des plans individuels perdent l’information simultanée. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Mostrar ouvintes, distâncias variáveis e reações torna visíveis poder e lealdades divididas; planos individuais perdem informação simultânea. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4128,10 +4128,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_beware_of_children_2019-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment is most relevant to the film?",
-          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
-          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
-          "pt": "Que experiência sonora é mais relevante para o filme?"
+          "en": "How can dialogue rehearsals preserve overlapping perspectives without making the competing statements unintelligible?",
+          "nb": "Hvordan kan dialogprøver bevare overlappende perspektiver uten at de motstridende utsagnene blir uforståelige?",
+          "fr": "Comment répéter les dialogues pour préserver les perspectives qui se chevauchent sans rendre les propos concurrents inintelligibles ?",
+          "pt": "Como ensaiar o diálogo para preservar perspetivas sobrepostas sem tornar ininteligíveis as afirmações concorrentes?"
         },
         "options": [
           {
@@ -4164,10 +4164,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Rehearse overlapping speech and pauses so different interpretations remain audible. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Øv på overlappende tale og pauser slik at ulike tolkninger forblir hørbare. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Répéter chevauchements de paroles et pauses pour garder audibles les interprétations divergentes. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Ensaiar sobreposição de falas e pausas para manter audíveis interpretações divergentes. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Controlled overlaps and meaningful pauses allow disagreement to remain audible as behavior; removing every interruption can erase the dynamics of the conversation. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Kontrollert overlapping og meningsfulle pauser lar uenighet høres som atferd; å fjerne alle avbrytelser kan viske ut samtalens dynamikk. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Des chevauchements maîtrisés et des pauses signifiantes rendent le désaccord audible comme comportement ; supprimer toutes les interruptions peut effacer la dynamique. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Sobreposições controladas e pausas significativas tornam audível a discordância como comportamento; eliminar todas as interrupções pode apagar a dinâmica. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
