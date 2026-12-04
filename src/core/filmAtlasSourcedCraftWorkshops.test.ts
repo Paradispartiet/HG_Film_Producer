@@ -2655,3 +2655,23 @@ test("Norwegian canon adds 32 explicitly provisional workshops without changing 
     }
   }
 });
+
+
+test("Norwegian provisional film exercises have distinct localized alternatives and balanced correct-answer placement", () => {
+  const questions = norwegianCanonSourceWorkshops.flatMap(workshop => [...workshop.questions]);
+  assert.equal(questions.length, 96);
+  assert.deepEqual([0, 1, 2].map(index =>
+    questions.filter(question => question.options[index]?.id === question.bestSupportedOptionId).length), [32, 32, 32]);
+  for (const language of FILMWORK_LANGUAGES) {
+    const alternativeLabels = questions.map(question => {
+      const option = question.options.find(candidate => candidate.id === "alternative-b");
+      assert.ok(option, question.id + ": missing second alternative");
+      return option.label[language].trim();
+    });
+    assert.equal(new Set(alternativeLabels).size, questions.length, language + ": generic repeated production alternative");
+    for (const question of questions) {
+      assert.equal(new Set(question.options.map(option => option.label[language].trim())).size, 3,
+        question.id + ":" + language + ": choices must have distinct labels");
+    }
+  }
+});
