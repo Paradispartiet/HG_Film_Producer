@@ -1,0 +1,59 @@
+## Norwegian canon expansion — 2026-12-04
+
+32 requested films from 1929–2025 are defined as provisional atlas cases. Markens grøde already has a dedicated expansion and is not duplicated. Existing matching IDs are retained. The film-specific briefs are interpretive learning exercises, not verified production records; exact equipment, runtime, ratings, full source workshops, translations and book chapter placement remain editorial work. Filmoteket pages are catalogue records only, not tested loans. Barn is identified by its director and title; the provider lists 2018 whereas the festival/release year used in the atlas is 2019. Uno and other unconfirmed titles remain without a Filmoteket link.
+
+- Fant (1937) — scenario_fant_1937
+- Kampen om tungtvannet (1948) — scenario_battle_for_heavy_water_1948
+- Kalde spor (1962) — scenario_cold_tracks_1962
+- An-Magritt (1969) — scenario_an_magritt_1969
+- Hustruer (1975) — scenario_wives_1975
+- Orions belte (1985) — scenario_orions_belt_1985
+- Veiviseren (1987) — scenario_pathfinder_1987
+- Døden på Oslo S (1990) — scenario_death_at_oslo_central_1990
+- Uno (2004) — scenario_uno_2004
+- Mot naturen (2014) — scenario_out_of_nature_2014
+- Thelma (2017) — scenario_thelma_2017
+- Hva vil folk si (2017) — scenario_what_will_people_say_2017
+- Barn (2019) — scenario_beware_of_children_2019
+- Håp (2019) — scenario_hope_2019
+- Kunstneren og tyven (2020) — scenario_the_painter_and_the_thief_2020
+- Ninjababy (2021) — scenario_ninjababy_2021
+- De uskyldige (2021) — scenario_the_innocents_2021
+- Gritt (2021) — scenario_gritt_2021
+- Ellos eatnu – La elva leve (2023) — scenario_let_the_river_flow_2023
+- Armand (2024) — scenario_armand_2024
+- Den stygge stesøsteren (2025) — scenario_the_ugly_stepsister_2025
+- Laila (1929) — scenario_laila_1929
+- Døden er et kjærtegn (1949) — scenario_death_is_a_caress_1949
+- Ni liv (1957) — scenario_nine_lives_1957
+- Jakten (1959) — scenario_the_hunt_1959
+- Sult (1966) — scenario_hunger_1966
+- Motforestilling (1972) — scenario_remonstrance_1972
+- Flåklypa Grand Prix (1975) — scenario_pinchcliffe_grand_prix_1975
+- Løperjenten (1981) — scenario_betrayal_1981
+- Adjø solidaritet (1985) — scenario_farewell_solidarity_1985
+- X (1986) — scenario_x_1986
+- Reprise (2006) — scenario_reprise_2006
+
+### Filmoteket catalogue records
+
+- Fant (1937) — https://filmoteket.no/film/166850
+- Kampen om tungtvannet (1948) — https://filmoteket.no/film/196137
+- Kalde spor (1962) — https://filmoteket.no/film/171253
+- An-Magritt (1969) — https://filmoteket.no/film/166836
+- Hustruer (1975) — https://filmoteket.no/film/166830
+- Orions belte (1985) — https://filmoteket.no/film/195864
+- Veiviseren (1987) — https://filmoteket.no/film/195377
+- Døden på Oslo S (1990) — https://filmoteket.no/film/185932
+- Mot naturen (2014) — https://filmoteket.no/film/176511
+- Thelma (2017) — https://filmoteket.no/film/184525
+- Hva vil folk si (2017) — https://filmoteket.no/film/185562
+- Barn (2019) — https://filmoteket.no/film/191464
+- Håp (2019) — https://filmoteket.no/film/190422
+- Kunstneren og tyven (2020) — https://filmoteket.no/film/191394
+- Ninjababy (2021) — https://filmoteket.no/film/193019
+- De uskyldige (2021) — https://filmoteket.no/film/195162
+- Gritt (2021) — https://filmoteket.no/film/195161
+- Ellos eatnu – La elva leve (2023) — https://filmoteket.no/film/195486
+- Armand (2024) — https://filmoteket.no/film/195883
+- Den stygge stesøsteren (2025) — https://filmoteket.no/film/195961
