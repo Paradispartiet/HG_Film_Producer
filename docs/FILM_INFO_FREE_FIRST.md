@@ -901,3 +901,14 @@ Both individual pages include Norwegian-market library loan interface; no live p
 - Searching for Sugar Man (2012), scenario_searching_for_sugar_man_2012: https://filmoteket.no/film/170224 — individual provider page indexed last month, Malik Bendjelloul, 82 min, English.
 - Halloween (1978), scenario_halloween_1978: https://filmoteket.no/film/196012 — individual provider page indexed two months ago, John Carpenter, 91 min, English; library login form visible.
 All three matched existing commercial registry IDs and had no prior free entries. Pages explicitly indicate Norwegian regional restriction. Provider-level subtitle policy only; playback and individual borrowing entitlement not verified. Other direct pages excluded without confirmed academy identity. Exact insertion and duplicate checks passed. Under existing counting convention: 133 registered no-cost routes, 549 positive subtitle-information routes including provider-level labels (not individual tracks), three separate catalogue-only leads, 641 total registered links including leads. Runtime tests pending.
+
+## Free-first candidate queue — 2026-12-04
+
+No additional direct film pages with both an academy identity and confirmed provider evidence were found in this pass. Do not increment viewing or subtitle totals.
+
+- scenario_evil_does_not_exist_2023: official Filmoteket editorial page https://filmoteket.no/news/506 (published 2026-10-01) and catalogue https://filmoteket.no/Films/FilmList/14 list Hjortestien (2023). Exact title-page URL not retrievable.
+- scenario_the_gleaners_and_i_2000: official Filmoteket homepage https://filmoteket.no/ and new releases https://filmoteket.no/Films/FilmList/2 list the film in recent search snapshots; older linked snapshots do not show it. Await exact individual page.
+- scenario_paterson_2016: https://www.playpilot.com/no/movie/paterson/ lists Cineast, but outbound redirect failed; no direct provider evidence.
+- scenario_the_piano_1993: https://filmsok.no/film/the-piano-1993/ reports Cineasterna and Rakuten TV as free options, observation claimed 2026-11-30. Direct provider URLs not established; do not add.
+
+Plex individual pages for Oldboy, The Host, The Lobster, Mommy, Force Majeure, A Separation, Tangerine and Paterson could not be retrieved; no inference about availability. Official Filmoteket catalogue pages for other films without matched academy IDs were excluded. Existing entries unchanged: 133 registered no-cost routes, 549 positive subtitle-information routes (including provider-level policy), three catalogue-only leads, 641 registered links under existing convention.
