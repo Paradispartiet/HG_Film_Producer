@@ -777,6 +777,43 @@ export const filmCovers: readonly FilmCover[] = [
     "reviewedOn": "2026-12-04",
     "status": "public-domain-origin-link-only",
     "originCountry": "Algeria"
+  },
+  {
+    "filmId": "scenario_la_strada_1954",
+    "file": "La_Strada_(1956_American_theatrical_poster).jpg",
+    "credit": "Trans Lux / Heritage Auctions, lot 26188",
+    "posterYear": 1956,
+    "lastAuthorDeath": null,
+    "width": 2146,
+    "height": 2867,
+    "evidence": "Commons file revision 1058433805 identifies American theatrical release of the 1954 film; US public domain due to missing notice. Other territorial rights remain unreviewed.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_12_angry_men_1957",
+    "file": "12_Angry_Men_(1957_film_poster).jpg",
+    "credit": "United Artists Corp.; illustrator unknown / Heritage Auctions",
+    "posterYear": 1957,
+    "lastAuthorDeath": null,
+    "width": 1902,
+    "height": 2907,
+    "evidence": "Commons file revision 1051300450 describes the original US theatrical poster and nonrenewal of copyright. Other territories remain unreviewed.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_orochi_1925",
+    "file": "Orochi_(1925)_poster.jpg",
+    "credit": "Bantsuma Production Nara (as credited by Commons)",
+    "posterYear": 1925,
+    "lastAuthorDeath": null,
+    "width": 499,
+    "height": 701,
+    "evidence": "Commons marks PD-Japan-organization and PD-1996; prior deletion nomination identified but outcome not verified. Secondary social-media source; original attribution and provenance require review. Source only.",
+    "reviewedOn": "2026-12-04",
+    "status": "rights-unverified-link-only",
+    "originCountry": "Japan"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {
