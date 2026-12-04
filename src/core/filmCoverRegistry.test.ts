@@ -70,7 +70,9 @@ test("CC BY 4.0 requires explicit license URL; uncertain Kelly Gang poster stays
   const atlantis = getFilmCover("scenario_atlantis_1913");
   assert.ok(atlantis);
   assert.equal(canEmbedCover(atlantis), true);
-  assert.equal(canEmbedCover({...atlantis, licenseUrl: undefined}), false);
+  const { licenseUrl: omittedLicense, ...withoutLicense } = atlantis;
+  assert.equal(omittedLicense, "https://creativecommons.org/licenses/by/4.0/");
+  assert.equal(canEmbedCover(withoutLicense), false);
   const kelly = getFilmCover("scenario_the_story_of_the_kelly_gang_1906");
   assert.ok(kelly);
   assert.equal(canEmbedCover(kelly), false);
