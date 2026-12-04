@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Focused 4.2–4.3 browser regression. Run against local Vite preview, not production.
+// Focused 4.2–4.4 browser regression. Run against local Vite preview, not production.
 // node scripts/film-academy-review-browser-smoke.mjs [--webkit]
 import assert from "node:assert/strict";
 import {build} from "esbuild";
@@ -106,8 +106,45 @@ try{
    assert.equal(result.decades.reduce((n,d)=>n+d.explored,0),1);
    assert.ok(!raw.includes("QA_SECRET_"));
    assert.ok(!raw.includes(workshop.scenarioId));
+   assert.ok(await nav.count()>=11);
+   await nav.nth(10).click();
+   const timeline=page.locator(".film-academy-timeline");
+   await timeline.waitFor({state:"visible"});
+   const timelineTitles={nb:"Min filmhistoriske tidslinje",en:"My film-history timeline",fr:"Ma frise de l’histoire du cinéma",pt:"A minha cronologia do cinema"};
+   assert.equal((await timeline.locator("h3").textContent()).trim(),timelineTitles[language]);
+   assert.equal(await report.isVisible(),false);
+   const films=timeline.locator("ol > li");
+   assert.equal(await films.count(),1);
+   const year=Number((await films.locator("strong").textContent()).split(" · ")[0]);
+   assert.ok(Number.isFinite(year));
+   const decade=String(Math.floor(year/10)*10);
+   const picker=timeline.locator("select");
+   const values=await picker.locator("option").evaluateAll(options=>options.map(o=>o.value));
+   const otherDecade=values.find(v=>v!=="all"&&v!==decade);
+   assert.ok(otherDecade);
+   await picker.selectOption(otherDecade);
+   assert.equal(await films.count(),0);
+   await picker.selectOption(decade);
+   assert.equal(await films.count(),1);
+   const timelineFilters=timeline.locator(".film-guide-filters button");
+   assert.equal(await timelineFilters.count(),6);
+   await timelineFilters.nth(3).click(); // no archived evidence
+   assert.equal(await films.count(),0);
+   await timelineFilters.nth(4).click(); // note exists
+   assert.equal(await films.count(),1);
+   await timelineFilters.nth(5).click(); // project reference exists
+   assert.equal(await films.count(),1);
+   assert.ok(!(await timeline.innerText()).includes("QA_SECRET_"));
+   await films.locator("button").click();
+   await panel.waitFor({state:"visible"});
+   assert.equal(await choices.nth(supported).getAttribute("aria-pressed"),"true");
+   await page.locator(".film-workshop-catalogue > button").first().click();
+   await timeline.waitFor({state:"visible"});
+   assert.equal(await films.count(),1);
+   const dimensions=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+   assert.ok(dimensions.scroll<=dimensions.client+2,"timeline horizontal overflow");
    assert.deepEqual(errors,[]);
-   console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload and private aggregate report export");
+   console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export and film-history timeline");
   }finally{await context.close();}
  }
 }finally{await browser.close();}
