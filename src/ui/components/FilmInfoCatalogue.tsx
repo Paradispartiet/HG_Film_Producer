@@ -31,7 +31,7 @@ export function FilmInfoCatalogue({ scenarios, language, onOpen }: { readonly sc
  const catalogue = useMemo(() => {
    const canonical = scenarios.map(s => ({ id: s.id, title: s.film.title, original: s.film.original_title, year: s.film.year, directors: s.film.directors, slug: createFilmSlug(s.film.title, s.film.year), candidate: false, workshop: Boolean(getSourceBackedCaseWorkshop(s.id)) }));
    const slugs = new Set(canonical.map(s => s.slug));
-   const candidates = getFilmStudyCandidates().filter(c => !slugs.has(c.routeSlug)).map(c => ({ id: c.candidateId, title: c.identity.title, original: c.identity.originalTitle, year: c.identity.year, directors: c.identity.directors, slug: c.routeSlug, candidate: true, workshop: c.questions.length > 0 }));
+   const candidates = getFilmStudyCandidates().filter(c => !slugs.has(c.routeSlug)).map(c => ({ id: c.candidateId, title: c.identity.title, original: [c.identity.originalTitle, ...(c.aliases ?? [])].join(" "), year: c.identity.year, directors: c.identity.directors, slug: c.routeSlug, candidate: true, workshop: c.questions.length > 0 }));
    return [...canonical, ...candidates].sort((a,b) => b.year - a.year || a.title.localeCompare(b.title));
  }, [scenarios]);
  const rows = useMemo(() => catalogue.map(film => ({ ...film, free: getFreeFilmEntries(film.id, film.title, film.year, market).length > 0, archive: getFilmArchiveEntries(film.id, film.title, film.year, market).length > 0, paid: getFilmInfoOffers(film.id, market).length > 0, media: hasFilmMedia(film.id) })).sort((a,b) => Number(b.free) - Number(a.free)), [catalogue, market]);
