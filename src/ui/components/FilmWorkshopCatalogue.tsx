@@ -3,6 +3,7 @@ import { WORKSHOP_PROGRESS_KEY, parseWorkshopProgress, getWorkshopProgress, vali
 import { WORKSHOP_INTEREST_KEY, WORKSHOP_AREAS, parseWorkshopInterests, buildWorkshopLearningPaths, recommendWorkshops, type WorkshopArea } from "../../core/filmWorkshopLearning";
 import { FilmAcademyStudyPlan } from "./FilmAcademyStudyPlan";
 import { FilmAcademyJournal } from "./FilmAcademyJournal";
+import { FilmAcademyPortfolio } from "./FilmAcademyPortfolio";
 import { parseStudyJournal,archiveStudyPlan,type StudyJournal } from "../../core/filmAcademyJournal";
 import { STUDY_PLAN_KEY,parseStudyPlan,createStudyPlan,type StudyPlan,type StudyFocus,type StudyTarget } from "../../core/filmAcademyStudyPlan";
 import { FilmAcademySpecialization } from "./FilmAcademySpecialization";
@@ -213,6 +214,8 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     </section>
     </div>
     <div className="film-academy-module" hidden={!show("portfolio")}>
+    {enableNotebook && <FilmAcademyPortfolio language={language} rows={studyPlanRows} notes={notes} projects={projects} journal={studyJournal} focus={specialization} areaLabel={areaLabel} onOpen={openWorkshop} onStudio={()=>setAcademyView("studio")}/>}
+
     <FilmWorkshopPortfolio rows={portfolioRows} progress={saved.data} language={language} onOpen={openWorkshop} onMerge={incoming => save(current => mergeWorkshopPortfolioBackup(current, incoming, portfolioRows).progress)} />
     </div>
     {enableNotebook && <div className="film-academy-module" hidden={!show("studio")}><FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} projects={projects} onProjectsChange={setProjects} /></div>}

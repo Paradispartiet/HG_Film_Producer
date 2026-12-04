@@ -87,3 +87,9 @@
 .film-academy-journal summary{cursor:pointer;overflow-wrap:anywhere;}
 .film-academy-journal article{overflow-wrap:anywhere;}
 .film-academy-journal .journal-reflection{white-space:pre-wrap;overflow-wrap:anywhere;}
+
+.film-academy-portfolio .film-study-picker{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));}
+.film-academy-portfolio .film-academy-journey-grid article{overflow-wrap:anywhere;}
+.film-academy-portfolio details{min-width:0;border-top:1px solid #454b55;padding:.6rem 0;}
+.film-academy-portfolio summary{cursor:pointer;}
+.film-academy-portfolio .portfolio-note{white-space:pre-wrap;overflow-wrap:anywhere;}
