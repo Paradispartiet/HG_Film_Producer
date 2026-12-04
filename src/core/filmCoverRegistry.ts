@@ -13,8 +13,9 @@ export type FilmCover = {
   readonly height: number;
   readonly evidence: string;
   readonly reviewedOn: string;
-  readonly status: "source-reviewed-public-domain" | "public-domain-us" | "public-domain-origin-link-only" | "public-domain-us-link-only" | "cc-by-4.0";
+  readonly status: "source-reviewed-public-domain" | "public-domain-us" | "public-domain-origin-link-only" | "public-domain-us-link-only" | "cc-by-4.0" | "rights-unverified-link-only";
   readonly licenseUrl?: string;
+  readonly assetKind?: "promotional-flyer";
 };
 export const filmCovers: readonly FilmCover[] = [
   {
@@ -725,6 +726,19 @@ export const filmCovers: readonly FilmCover[] = [
     "evidence": "Commons identifies the Australian film poster and labels it PD-US. Secondary blog source, cropped scan, creator and original publication date not independently established; Australian origin status needs confirmation. Source link only.",
     "reviewedOn": "2026-12-04",
     "status": "public-domain-us-link-only"
+  },
+  {
+    "filmId": "scenario_the_red_shoes_1948",
+    "file": "Original_flyer_for_the_film_\"The_Red_Shoes.\"_From_The_Red_Shoes_(1948)_Collection_at_Ailina_Dance_Archives.jpg",
+    "credit": "Ailina Dance Archives / Wikimedia contributor Ballerinailina",
+    "posterYear": 1948,
+    "lastAuthorDeath": null,
+    "width": 3083,
+    "height": 2444,
+    "evidence": "Commons describes an original promotional flyer from the 1948 collection; upload dated 2015. Contributor declares CC BY-SA 4.0 for their own work, but authority to license the underlying historical flyer has not been established. Source link only; not a theatrical poster.",
+    "reviewedOn": "2026-12-04",
+    "status": "rights-unverified-link-only",
+    "assetKind": "promotional-flyer"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {
