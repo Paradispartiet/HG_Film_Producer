@@ -1,7 +1,7 @@
 import {WORKSHOP_AREAS,type WorkshopArea,type WorkshopLearningRow} from "./filmWorkshopLearning.js";
 import {validWorkshopAnswers,type ProgressQuestion} from "./filmWorkshopProgress.js";
 
-export type ReviewRow = WorkshopLearningRow & {readonly workshopId:string;readonly questions:readonly (ProgressQuestion & {readonly area:string;readonly bestSupportedOptionId:string})[]};
+export type ReviewRow = Omit<WorkshopLearningRow, "questions"> & {readonly workshopId:string;readonly questions:readonly (ProgressQuestion & {readonly area:string;readonly bestSupportedOptionId:string})[]};
 export type ReviewFocus = WorkshopArea | "all";
 export function buildReviewRoom(rows:readonly ReviewRow[],focus:ReviewFocus="all"){
  const unique=[...new Map(rows.map(row=>[row.workshopId,row])).values()];
