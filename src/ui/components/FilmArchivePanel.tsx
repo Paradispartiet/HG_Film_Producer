@@ -138,6 +138,7 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_searching_for_sugar_man_2012","title":"Searching for Sugar Man","year":2012,"url":"https://filmoteket.no/film/170224","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04"},
   {"id":"scenario_halloween_1978","title":"Halloween","year":1978,"url":"https://filmoteket.no/film/196012","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04"},
   {"id":"scenario_a_monster_calls_2016","title":"A Monster Calls","year":2016,"url":"https://filmoteket.no/film/182333","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_metropolis_1927","title":"Metropolis","year":1927,"provider":"Filmoteket","url":"https://filmoteket.no/film/181524","edition":"153 min","market":"no","kind":"library","reviewedOn":"2026-12-04"},
   {"id":"scenario_nosferatu_1922","title":"Nosferatu","year":1922,"provider":"Filmoteket","url":"https://filmoteket.no/film/190896","edition":"94 min","market":"no","kind":"library","reviewedOn":"2026-12-04"},
   {"id":"scenario_the_seed_of_the_sacred_fig_2024","title":"The Seed of the Sacred Fig","year":2024,"url":"https://filmoteket.no/film/196158","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
   {"id":"scenario_four_daughters_2023","title":"Four Daughters","year":2023,"url":"https://filmoteket.no/film/195913","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
