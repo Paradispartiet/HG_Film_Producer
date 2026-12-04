@@ -7,6 +7,7 @@ import { FilmAcademyPortfolio } from "./FilmAcademyPortfolio";
 import { parseStudyJournal,archiveStudyPlan,type StudyJournal } from "../../core/filmAcademyJournal";
 import { STUDY_PLAN_KEY,parseStudyPlan,createStudyPlan,type StudyPlan,type StudyFocus,type StudyTarget } from "../../core/filmAcademyStudyPlan";
 import { FilmAcademyCompetence } from "./FilmAcademyCompetence";
+import { FilmAcademyReview } from "./FilmAcademyReview";
 import { FilmAcademySpecialization } from "./FilmAcademySpecialization";
 import { buildSpecializations,parseSpecialization,SPECIALIZATION_KEY } from "../../core/filmAcademySpecialization";
 import { FilmAcademyJourney } from "./FilmAcademyJourney";
@@ -243,6 +244,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     </div>
     <div className="film-academy-module" hidden={!show("learning")}>
     {enableNotebook && <FilmAcademyCompetence language={language} rows={studyPlanRows} journal={studyJournal} areaLabel={areaLabel} onOpen={openWorkshop} onBrowse={area=>{setFilters({...initialFilters,area});setProgressFilter("all");setLimit(PAGE_SIZE);revealCatalogue();}}/>}
+    {enableNotebook && <FilmAcademyReview language={language} rows={learningRows.map(row=>({...row,workshopId:row.workshop.scenarioId}))} areaLabel={areaLabel} onOpen={openWorkshop}/>}
     {enableNotebook && <FilmAcademySpecialization language={language} tracks={specializations} area={specialization} onArea={chooseSpecialization} onOpen={openWorkshop} onBrowse={area=>{setFilters({...initialFilters,area});setProgressFilter("all");setLimit(PAGE_SIZE);revealCatalogue();}} areaLabel={areaLabel} failed={specializationFailed}/>}
     <section className="film-workshop-progress film-workshop-learning">
       <h3>{lc.interests}</h3>
