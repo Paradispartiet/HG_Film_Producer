@@ -86,3 +86,7 @@ All 32 definitions now have a positive runtime. The following 12 values are from
 - scenario_x_1986: 94 min — https://www.cinemateket.no/filmer/x
 - scenario_uno_2004: 102 min — https://www.cinemateket.no/filmer/uno
 - scenario_reprise_2006: 105 min — https://iffr.com/en/iffr/2007/films/reprise
+
+### Audit boundary
+
+The existing 614-case historical representation audit remains frozen. The 32 Norwegian entries are provisional regional studies, not newly verified core cases. The public catalogue and workshop browser tests target 646 cases and 1,938 exercises; the representation audit independently compares its original source inventory to the actual runtime core export and requires provisional identities to remain outside production verification. Existing core source requirements remain unchanged. The new workshop feedback explicitly describes recommended editorial choices rather than verified historical methods. Nineteen new workshops currently have one source record; further independent source work is required. CI results have not yet established the new boundary end to end.
