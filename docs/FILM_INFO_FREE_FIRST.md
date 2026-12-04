@@ -584,3 +584,40 @@ Exceptions:
 - https://tv.apple.com/no/movie/goodfellas/umc.cmc.77gvldp7rsv3dl2s6iec16srm — Norwegian omitted, indexed three months ago.
 - https://tv.apple.com/no/movie/decision-to-leave/umc.cmc.7ikt8jklfvyxvrj5i0r0ola8c — Norwegian omitted, indexed last month.
 - https://tv.apple.com/no/movie/fargo/umc.cmc.46zwrnq6440y8iaj43gwm3v2d — Norwegian omitted, indexed last month.
+
+## Apple TV subtitle catalogue batch 3 — 2026-12-04
+
+30 additional registered Norwegian storefront URLs attempted; 27 explicitly list Norwegian in subtitles. Three exact URLs inaccessible; search by exact Apple content ID yielded no result. Source copies four weeks to 1.3 years old, so historical evidence only. Vertigo and Before Sunrise catalogue display release years differ from canonical 1958 and 1995; copyright and title match. Taxi Driver is described as Special Collector's Edition, copyright 1976 despite displayed 1975. Ex Machina, Her, The Lighthouse, Manchester by the Sea, Nebraska and The Hateful Eight have differing catalogue release years; existing exact content IDs retained. No current availability, price, affiliate or playback claims. 66 positive Apple TV routes / 73 attempted, 230 SF Anytime positives and 96 library labels = 392 positive subtitle-information routes. All 505 paid records preserved except 27 new metadata fields. Separate stacked PR to avoid restarting parent CI.
+
+- https://tv.apple.com/no/movie/gravity/umc.cmc.6drvg8zg02248k7sipdbwicgh — scenario_gravity_2013; catalogue crawl 4 weeks ago.
+- https://tv.apple.com/no/movie/children-of-men/umc.cmc.29nj4u6tuaexxtdi0ofkv58rp — scenario_children_of_men_2006; catalogue crawl 3 months ago.
+- https://tv.apple.com/no/movie/ex-machina/umc.cmc.3px5tjkllmjkrluv2ui9m6hbw — scenario_ex_machina_2014; catalogue crawl last month.
+- https://tv.apple.com/no/movie/raging-bull/umc.cmc.1b4fm4n7ysgazalrhn1deyhce — scenario_raging_bull_1980; catalogue crawl last month.
+- https://tv.apple.com/no/movie/tenet/umc.cmc.198i48vdau0mtd8gtsdxjtz9w — scenario_tenet_2020; catalogue crawl 3 months ago.
+- https://tv.apple.com/no/movie/lost-in-translation/umc.cmc.4e1hhenepzwuv36lgkmm8ns84 — scenario_lost_in_translation_2003; catalogue crawl last month.
+- https://tv.apple.com/no/movie/groundhog-day/umc.cmc.1w6jlmh7a3csaxq764zd0b6f0 — scenario_groundhog_day_1993; catalogue crawl last month.
+- https://tv.apple.com/no/movie/boyhood/umc.cmc.4axgvzn6bs6yn40r5z8sn6t2e — scenario_boyhood_2014; catalogue crawl last month.
+- https://tv.apple.com/no/movie/taxi-driver/umc.cmc.3dnsidxjodrqqk4eqg8i5wg8r?l=nb — scenario_taxi_driver_1976; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/before-sunrise/umc.cmc.65m3n3lrca1e6nljfyvhn76u0 — scenario_before_sunrise_1995; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/no-country-for-old-men/umc.cmc.1nrcu9h8nypvl4v3bxohft1j5 — scenario_no_country_for_old_men_2007; catalogue crawl 3 months ago.
+- https://tv.apple.com/no/movie/her/umc.cmc.4ky5qbtddgx232de23d3bqr6i — scenario_her_2013; catalogue crawl 3 months ago.
+- https://tv.apple.com/no/movie/inside-out/umc.cmc.e8rnwzv7klnnt9d5gq9m45nv — scenario_inside_out_2015; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/vertigo/umc.cmc.1iro7q91g96imy1odfx8d7ce0 — scenario_vertigo_1958; catalogue crawl 1.3 years ago.
+- https://tv.apple.com/no/movie/top-gun-maverick/umc.cmc.670544bajp6s4pysx4rvctczz?l=nb — scenario_top_gun_maverick_2022; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/district-9/umc.cmc.3usb8g6i8utbtkm4j3hy70x8c?l=nb — scenario_district_9_2009; catalogue crawl 5 months ago.
+- https://tv.apple.com/no/movie/before-sunset/umc.cmc.6ybvbqfmbxp9upda7hzyvf03z — scenario_before_sunset_2004; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/rush/umc.cmc.2n3ko6yr05rnlyj0pybkrru24 — scenario_rush_2013; catalogue crawl 3 months ago.
+- https://tv.apple.com/no/movie/the-hateful-eight/umc.cmc.1t2k0vp0w0w0ayfvezfym9s1e — scenario_the_hateful_eight_2015; catalogue crawl 5 months ago.
+- https://tv.apple.com/no/movie/call-me-by-your-name/umc.cmc.4qs91ldaqauuwed1v8i1dz1c7 — scenario_call_me_by_your_name_2017; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/moonrise-kingdom/umc.cmc.1vqsgnnt5f0jcvvt0g1wfi8un?l=nb — scenario_moonrise_kingdom_2012; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/manchester-by-the-sea/umc.cmc.2zz8wiwkw06s5lzqbl8lqw69l?l=nb — scenario_manchester_by_the_sea_2016; catalogue crawl last year.
+- https://tv.apple.com/no/movie/a-clockwork-orange/umc.cmc.3ldbiqqnpx3d6bd8eknxioyaf — scenario_a_clockwork_orange_1971; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/the-lighthouse/umc.cmc.2gh13feg8tcy7lr2fzv2q09b7 — scenario_the_lighthouse_2019; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/the-favourite/umc.cmc.5tda5w0sbd5xedwtnmvuqgpji — scenario_the_favourite_2018; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/the-big-sick/umc.cmc.5z80febrs9qjg5u4ig9rjs26i — scenario_the_big_sick_2017; catalogue crawl 6 months ago.
+- https://tv.apple.com/no/movie/nebraska/umc.cmc.720hw4m74cpapl8p8bvhb196l?l=nb — scenario_nebraska_2013; catalogue crawl 6 months ago.
+
+Inconclusive:
+- https://tv.apple.com/no/movie/mad-max-fury-road/umc.cmc.6xerenwn1999cjd2y6421r2ex?ctx_brand=tvs.sbd.4000 — exact page inaccessible and exact-ID search empty; no subtitle assertion.
+- https://tv.apple.com/no/movie/the-shining/umc.cmc.be3gn94hs3l9fjvg34ex9sy1 — exact page inaccessible and exact-ID search empty; no subtitle assertion.
+- https://tv.apple.com/no/movie/anomalisa/umc.cmc.6gxb39imyux6lxdnwuxady2zf — exact page inaccessible and exact-ID search empty; no subtitle assertion.
