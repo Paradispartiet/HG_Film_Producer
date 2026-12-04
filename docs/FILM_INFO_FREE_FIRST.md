@@ -692,3 +692,18 @@ Exceptions:
 - https://tv.apple.com/no/movie/do-the-right-thing/umc.cmc.lcpoq9lw7napkt74kemrkeha?l=nb — Norwegian omitted from displayed subtitles, 6 months; no positive assertion.
 - https://tv.apple.com/no/movie/the-maltese-falcon/umc.cmc.2h6et9ctdvrjoibkhkxqn3c5t — truncated subtitle list, 2 years; no positive assertion.
 - https://tv.apple.com/no/movie/the-lunchbox/umc.cmc.4olwlr963l4i0pc3p8721an1g — subtitle field empty, 1.4 years; no positive assertion.
+
+## Apple TV subtitle catalogue batch 6 — 2026-12-04
+
+10 exact Norwegian storefront pages reviewed; 8 explicitly list Norwegian subtitles, 2 do not. Subtitle-field retrieval reports crawled today. 127 Apple TV positives / 143 attempted; 453 positive routes overall. No playback, pricing or current entitlement verified. Only positive subtitle metadata changed; all existing links retained.
+
+- https://tv.apple.com/no/movie/brazil/umc.cmc.25tn9231aa7mzrvk4y5ssijqj?l=nb — scenario_brazil_1985; Norwegian (Norway).
+- https://tv.apple.com/no/movie/oldboy/umc.cmc.2q0xcgvjxb6i1c5dpkah6s7po?l=nb — scenario_oldboy_2003; No Norwegian in displayed subtitles; English, French, Spanish.
+- https://tv.apple.com/no/movie/coda/umc.cmc.3hqkbis4othcpslua41ljnjqu — scenario_coda_2021; Norwegian (SDH).
+- https://tv.apple.com/no/movie/the-host/umc.cmc.k1e6cehkytpyaw0ksg5l5paa — scenario_the_host_2006; No Norwegian in displayed subtitles; German (SDH).
+- https://tv.apple.com/no/movie/spider-man-into-the-spider-verse/umc.cmc.4a2ypxddplsdsahwxrc5fkz4x — scenario_spider_man_into_the_spider_verse_2018; Norwegian.
+- https://tv.apple.com/no/movie/soul/umc.cmc.6wle5itf2fkzl2gvlw9r14xcx — scenario_soul_2020; Norwegian.
+- https://tv.apple.com/no/movie/victoria/umc.cmc.15xup26lk8rl63custvlegllv — scenario_victoria_2015; Norwegian.
+- https://tv.apple.com/no/movie/the-seventh-seal/umc.cmc.1rovx26v5irut9bpkvqac83uj — scenario_the_seventh_seal_1957; Norwegian; copyright 1957, storefront release 2003.
+- https://tv.apple.com/no/movie/the-400-blows/umc.cmc.2a7t9kl0shxqqfyk1xcuwgwqw — scenario_the_400_blows_1959; Norwegian Bokmal.
+- https://tv.apple.com/no/movie/persona/umc.cmc.75cc4hugsyzg204nw5htn7hki — scenario_persona_1966; Norwegian; copyright 1966, storefront release 2018.
