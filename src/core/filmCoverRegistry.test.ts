@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
-  assert.equal(filmCovers.length, 26);
-  assert.equal(filmCovers.filter(canEmbedCover).length, 24);
+  assert.equal(filmCovers.length, 35);
+  assert.equal(filmCovers.filter(canEmbedCover).length, 33);
   assert.equal(new Set(filmCovers.map(cover => cover.filmId)).size, filmCovers.length);
   for (const cover of filmCovers) {
     assert.equal(getFilmCover(cover.filmId), cover);
@@ -31,4 +31,11 @@ test("explicit Norway restriction keeps Psycho source-only", () => {
   const cover = getFilmCover("scenario_psycho_1960");
   assert.ok(cover);
   assert.equal(canEmbedCover(cover), false);
+});
+
+test("American release poster remains tied to the original Japanese film", () => {
+  const cover = getFilmCover("scenario_seven_samurai_1954");
+  assert.ok(cover);
+  assert.equal(cover.posterYear, 1956);
+  assert.equal(getFilmCover("scenario_the_magnificent_seven_1960"), undefined);
 });
