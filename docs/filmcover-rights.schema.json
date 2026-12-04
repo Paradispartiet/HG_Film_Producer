@@ -45,7 +45,9 @@
           "CC-BY-SA",
           "written-permission",
           "commercial-agreement",
-          "other"
+          "other",
+          "CC-BY-NC",
+          "CC-BY-NC-SA"
         ]
       },
       "evidenceReference": {
@@ -97,6 +99,21 @@
           "null"
         ],
         "format": "date"
+      },
+      "noncommercialUse": {
+        "type": "boolean"
+      },
+      "originCountry": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+      },
+      "publicDomainTerritories": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        }
       }
     },
     "allOf": [
@@ -122,13 +139,14 @@
             "publicRepositoryStorage",
             "modificationAllowed",
             "credit",
-            "expiresOn"
+            "expiresOn",
+            "noncommercialUse"
           ],
           "properties": {
-            "commercialUse": {
+            "digitalDisplay": {
               "const": true
             },
-            "digitalDisplay": {
+            "noncommercialUse": {
               "const": true
             }
           }
