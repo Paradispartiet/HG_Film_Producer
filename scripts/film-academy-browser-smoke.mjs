@@ -31,7 +31,7 @@ try {
       page.setDefaultTimeout(25000);
       page.on("pageerror",e=>errors.push(language+": "+e.message));
       const dashboard=page.locator(".film-academy-dashboard");
-      const nav=dashboard.locator(".film-academy-navigation button");
+      const nav=dashboard.locator(".film-academy-navigation button[aria-pressed]");
       async function openAcademy(){
         await page.locator(".film-atlas-tabs button[aria-pressed]").click();
         await dashboard.waitFor({state:"visible"});
@@ -66,7 +66,7 @@ try {
       const ref=await picker.locator("option").nth(1).getAttribute("value");
       assert.ok(ref);
       await picker.selectOption(ref);
-      await calendar.locator(".film-study-picker").filter({has:picker}).locator("button").click();
+      await calendar.locator(".film-study-picker:has(select)").locator("button").click();
       const done=calendar.locator("article input[type=checkbox]");
       await done.check();
       const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("hg_filmwork_academy_calendar_v1")??"[]"));
