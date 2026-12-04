@@ -31,10 +31,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_fant_1937-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How can the boat's interior make Josefa's lack of freedom visible without exposition?",
+          "nb": "Hvordan kan båtens indre gjøre Josefas mangel på frihet synlig uten forklarende dialog?",
+          "fr": "Comment l’intérieur du bateau peut-il rendre visible le manque de liberté de Josefa sans explication ?",
+          "pt": "Como pode o interior do barco tornar visível a falta de liberdade de Josefa sem explicação?"
         },
         "options": [
           {
@@ -67,10 +67,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Josefa is trapped aboard Fenrik's boat while Oscar searches for her. Make the confined boat express Josefa's limited freedom. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Josefa er fanget om bord i Fenriks båt mens Oscar leter etter henne. La den trange båten uttrykke Josefas begrensede frihet. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Josefa est prisonnière à bord du bateau de Fenrik tandis qu’Oscar la cherche. Faire du bateau exigu une expression de la liberté limitée de Josefa. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Josefa está presa no barco de Fenrik enquanto Oscar a procura. Fazer do barco apertado uma expressão da liberdade limitada de Josefa. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Josefa is trapped aboard Fenrik's boat while Oscar searches for her. Restricted movement and blocked sightlines make confinement spatial; comfortable symmetry would soften that pressure. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Josefa er fanget om bord i Fenriks båt mens Oscar leter etter henne. Begrenset bevegelse og stengte siktlinjer gjør ufriheten romlig; behagelig symmetri ville dempet presset. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Josefa est prisonnière à bord du bateau de Fenrik tandis qu’Oscar la cherche. Les mouvements limités et les regards obstrués spatialisent l’enfermement ; la symétrie confortable atténuerait cette pression. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Josefa está presa no barco de Fenrik enquanto Oscar a procura. Movimentos limitados e linhas de visão bloqueadas tornam o confinamento espacial; a simetria confortável atenuaria essa pressão. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -80,10 +80,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_fant_1937-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best serves the film's dramatic premise?",
-          "nb": "Hvilken klippeplan tjener filmens dramatiske utgangspunkt best?",
-          "fr": "Quel plan de montage sert le mieux la prémisse dramatique ?",
-          "pt": "Que plano de montagem serve melhor a premissa dramática?"
+          "en": "How can editing sustain the tension between Josefa's situation and Oscar's search?",
+          "nb": "Hvordan kan klippingen opprettholde spenningen mellom Josefas situasjon og Oscars leting?",
+          "fr": "Comment le montage peut-il maintenir la tension entre la situation de Josefa et les recherches d’Oscar ?",
+          "pt": "Como pode a montagem manter a tensão entre a situação de Josefa e a procura de Oscar?"
         },
         "options": [
           {
@@ -116,10 +116,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Josefa is trapped aboard Fenrik's boat while Oscar searches for her. Contrast Josefa's confinement with Oscar's search. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Josefa er fanget om bord i Fenriks båt mens Oscar leter etter henne. Sett Josefas fangenskap opp mot Oscars leting. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Josefa est prisonnière à bord du bateau de Fenrik tandis qu’Oscar la cherche. Opposer la captivité de Josefa à la recherche d’Oscar. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Josefa está presa no barco de Fenrik enquanto Oscar a procura. Contrapor o cativeiro de Josefa à procura de Oscar. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Josefa is trapped aboard Fenrik's boat while Oscar searches for her. Alternation builds a shared dramatic deadline; separate episodes reduce the sense of simultaneous pressure. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Josefa er fanget om bord i Fenriks båt mens Oscar leter etter henne. Veksling skaper en felles dramatisk tidsfrist; separate episoder svekker opplevelsen av samtidig press. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Josefa est prisonnière à bord du bateau de Fenrik tandis qu’Oscar la cherche. L’alternance crée une échéance dramatique commune ; des épisodes séparés réduisent cette pression simultanée. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Josefa está presa no barco de Fenrik enquanto Oscar a procura. A alternância cria um prazo dramático comum; episódios separados reduzem a pressão simultânea. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -129,10 +129,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_fant_1937-research",
         "area": "research",
         "prompt": {
-          "en": "Which research decision is most responsible for this case?",
-          "nb": "Hvilket researchvalg er mest ansvarlig i dette tilfellet?",
-          "fr": "Quelle décision de recherche est la plus responsable dans ce cas ?",
-          "pt": "Que decisão de pesquisa é mais responsável neste caso?"
+          "en": "Which preparation best clarifies what changes when Gabriel Scott's characters become screen characters?",
+          "nb": "Hvilket forarbeid avklarer best hva som endres når Gabriel Scotts litterære figurer blir filmfigurer?",
+          "fr": "Quelle préparation éclaire le mieux la transformation des personnages littéraires de Gabriel Scott en personnages de cinéma ?",
+          "pt": "Que preparação esclarece melhor a transformação das personagens literárias de Gabriel Scott em personagens cinematográficas?"
         },
         "options": [
           {
@@ -165,10 +165,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Josefa is trapped aboard Fenrik's boat while Oscar searches for her. Compare the adaptation with Gabriel Scott's literary source. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Josefa er fanget om bord i Fenriks båt mens Oscar leter etter henne. Sammenlign filmatiseringen med Gabriel Scotts litterære forelegg. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Josefa est prisonnière à bord du bateau de Fenrik tandis qu’Oscar la cherche. Comparer l’adaptation à l’œuvre de Gabriel Scott. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Josefa está presa no barco de Fenrik enquanto Oscar a procura. Comparar a adaptação com a obra de Gabriel Scott. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Josefa is trapped aboard Fenrik's boat while Oscar searches for her. Comparison reveals omissions, shifts in viewpoint and adaptation choices; equipment inventories alone cannot establish character interpretation. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Josefa er fanget om bord i Fenriks båt mens Oscar leter etter henne. Sammenligning avdekker utelatelser, perspektivskifter og filmatiseringsvalg; utstyrslister alene kan ikke begrunne karaktertolkningen. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Josefa est prisonnière à bord du bateau de Fenrik tandis qu’Oscar la cherche. La comparaison révèle les omissions, les changements de perspective et les choix d’adaptation ; les inventaires techniques ne suffisent pas. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Josefa está presa no barco de Fenrik enquanto Oscar a procura. A comparação revela omissões, mudanças de perspetiva e escolhas de adaptação; inventários técnicos não bastam. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -204,10 +204,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_battle_for_heavy_water_1948-research",
         "area": "research",
         "prompt": {
-          "en": "Which research decision is most responsible for this case?",
-          "nb": "Hvilket researchvalg er mest ansvarlig i dette tilfellet?",
-          "fr": "Quelle décision de recherche est la plus responsable dans ce cas ?",
-          "pt": "Que decisão de pesquisa é mais responsável neste caso?"
+          "en": "When actual participants play themselves in a reconstruction, how should the team assess the historical evidence?",
+          "nb": "Når faktiske deltakere spiller seg selv i en rekonstruksjon, hvordan bør filmteamet vurdere det historiske belegget?",
+          "fr": "Quand des participants réels jouent leur propre rôle dans une reconstitution, comment évaluer les preuves historiques ?",
+          "pt": "Quando participantes reais interpretam o próprio papel numa reconstituição, como avaliar as provas históricas?"
         },
         "options": [
           {
@@ -240,10 +240,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "The film reconstructs wartime events with several actual participants playing their own roles. Distinguish the participants' testimony from scripted reconstruction. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Filmen rekonstruerer krigshendelser med flere faktiske deltakere i sine egne roller. Skill deltakernes vitnesbyrd fra manusbasert rekonstruksjon. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Le film reconstitue des événements de guerre avec plusieurs participants dans leur propre rôle. Distinguer le témoignage des participants de la reconstitution scénarisée. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "O filme reconstitui acontecimentos da guerra com vários participantes nos seus próprios papéis. Distinguir o testemunho dos participantes da reconstituição escrita. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "The film reconstructs wartime events with several actual participants playing their own roles. Participation does not turn a scripted reenactment into contemporary evidence; independent corroboration separates memory from reconstruction. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Filmen rekonstruerer krigshendelser med flere faktiske deltakere i sine egne roller. Deltakelse gjør ikke en manusstyrt rekonstruksjon til samtidige bevis; uavhengig dokumentasjon skiller erindring fra rekonstruksjon. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Le film reconstitue des événements de guerre avec plusieurs participants dans leur propre rôle. La participation ne transforme pas une reconstitution scénarisée en document d’époque ; un recoupement indépendant distingue mémoire et reconstitution. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "O filme reconstitui acontecimentos da guerra com vários participantes nos seus próprios papéis. A participação não transforma uma reconstituição encenada em documento da época; a confirmação independente distingue memória e reconstituição. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -253,10 +253,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_battle_for_heavy_water_1948-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How should a reconstruction distinguish staged material from genuinely archival images?",
+          "nb": "Hvordan bør en rekonstruksjon skille iscenesatt materiale fra autentiske arkivbilder?",
+          "fr": "Comment une reconstitution doit-elle distinguer les images mises en scène des véritables archives ?",
+          "pt": "Como deve uma reconstituição distinguir imagens encenadas de verdadeiras imagens de arquivo?"
         },
         "options": [
           {
@@ -289,10 +289,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "The film reconstructs wartime events with several actual participants playing their own roles. Plan staging that distinguishes fictionalized scenes from archival evidence. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Filmen rekonstruerer krigshendelser med flere faktiske deltakere i sine egne roller. Planlegg iscenesettelse som skiller dramatiserte scener fra arkivbevis. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Le film reconstitue des événements de guerre avec plusieurs participants dans leur propre rôle. Prévoir une mise en scène distinguant dramatisation et archives. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "O filme reconstitui acontecimentos da guerra com vários participantes nos seus próprios papéis. Planear uma encenação que distinga dramatização e arquivo. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "The film reconstructs wartime events with several actual participants playing their own roles. Clear visual or editorial cues preserve the evidentiary status of each image without preventing dramatic immersion. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Filmen rekonstruerer krigshendelser med flere faktiske deltakere i sine egne roller. Tydelige visuelle eller redaksjonelle markører bevarer bildenes ulike bevisstatus uten å hindre dramatisk innlevelse. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Le film reconstitue des événements de guerre avec plusieurs participants dans leur propre rôle. Des repères visuels ou éditoriaux préservent le statut de chaque image sans empêcher l’immersion dramatique. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "O filme reconstitui acontecimentos da guerra com vários participantes nos seus próprios papéis. Referências visuais ou editoriais preservam o estatuto de cada imagem sem impedir a imersão dramática. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -302,10 +302,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_battle_for_heavy_water_1948-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best serves the film's dramatic premise?",
-          "nb": "Hvilken klippeplan tjener filmens dramatiske utgangspunkt best?",
-          "fr": "Quel plan de montage sert le mieux la prémisse dramatique ?",
-          "pt": "Que plano de montagem serve melhor a premissa dramática?"
+          "en": "What editing principle helps viewers follow the historical sequence of reconstructed events?",
+          "nb": "Hvilket klippeprinsipp hjelper seeren å følge det historiske forløpet i rekonstruerte hendelser?",
+          "fr": "Quel principe de montage aide le spectateur à suivre la chronologie des événements reconstitués ?",
+          "pt": "Que princípio de montagem ajuda o espectador a acompanhar a cronologia dos acontecimentos reconstituídos?"
         },
         "options": [
           {
@@ -338,10 +338,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "The film reconstructs wartime events with several actual participants playing their own roles. Use explicit temporal context when moving between reconstructed episodes. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Filmen rekonstruerer krigshendelser med flere faktiske deltakere i sine egne roller. Gi tydelig tidskontekst mellom rekonstruerte episoder. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Le film reconstitue des événements de guerre avec plusieurs participants dans leur propre rôle. Donner un contexte temporel explicite entre les épisodes reconstitués. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "O filme reconstitui acontecimentos da guerra com vários participantes nos seus próprios papéis. Dar contexto temporal explícito entre episódios reconstituídos. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "The film reconstructs wartime events with several actual participants playing their own roles. Temporal anchors keep dramatic compression legible; intensity alone can create a misleading impression of chronology. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Filmen rekonstruerer krigshendelser med flere faktiske deltakere i sine egne roller. Tidsmarkører gjør dramatisk komprimering forståelig; intensitet alene kan gi et misvisende inntrykk av kronologien. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Le film reconstitue des événements de guerre avec plusieurs participants dans leur propre rôle. Les repères temporels rendent la compression dramatique lisible ; l’intensité seule peut fausser la chronologie. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "O filme reconstitui acontecimentos da guerra com vários participantes nos seus próprios papéis. Referências temporais tornam a compressão dramática compreensível; a intensidade por si só pode distorcer a cronologia. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -377,10 +377,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_cold_tracks_1962-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best serves the film's dramatic premise?",
-          "nb": "Hvilken klippeplan tjener filmens dramatiske utgangspunkt best?",
-          "fr": "Quel plan de montage sert le mieux la prémisse dramatique ?",
-          "pt": "Que plano de montagem serve melhor a premissa dramática?"
+          "en": "How can Oddmund's return to the mountains gradually expose the past without confusing the two time periods?",
+          "nb": "Hvordan kan Oddmunds tilbakekomst til fjellet gradvis avdekke fortiden uten å forveksle tidsplanene?",
+          "fr": "Comment le retour d’Oddmund dans les montagnes peut-il révéler progressivement le passé sans confondre les époques ?",
+          "pt": "Como pode o regresso de Oddmund à montanha revelar gradualmente o passado sem confundir as épocas?"
         },
         "options": [
           {
@@ -413,10 +413,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Oddmund returns to the mountains fifteen years after a fatal wartime decision. Link present-day encounters to selected memories without erasing the time gap. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Oddmund vender tilbake til fjellet femten år etter en fatal beslutning under krigen. Knytt møtene i nåtiden til utvalgte minner uten å viske ut tidsgapet. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Oddmund retourne à la montagne quinze ans après une décision fatale pendant la guerre. Relier les rencontres présentes à des souvenirs choisis sans effacer l’écart temporel. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Oddmund regressa à montanha quinze anos após uma decisão fatal durante a guerra. Ligar encontros presentes a memórias selecionadas sem apagar a distância temporal. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Oddmund returns to the mountains fifteen years after a fatal wartime decision. Motivated memory fragments let the present encounter change the meaning of the past, while temporal cues preserve orientation. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Oddmund vender tilbake til fjellet femten år etter en fatal beslutning under krigen. Motiverte minnefragmenter lar møtet i nåtiden endre fortidens betydning, mens tidsmarkører bevarer orienteringen. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Oddmund retourne à la montagne quinze ans après une décision fatale pendant la guerre. Des fragments de mémoire motivés font évoluer le sens du passé au fil du présent ; des repères temporels maintiennent l’orientation. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Oddmund regressa à montanha quinze anos após uma decisão fatal durante a guerra. Fragmentos de memória motivados alteram o sentido do passado à luz do presente; referências temporais mantêm a orientação. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -426,10 +426,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_cold_tracks_1962-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How can the mountain setting express Oddmund's guilt rather than merely provide scenery?",
+          "nb": "Hvordan kan fjellandskapet uttrykke Oddmunds skyld fremfor bare å være naturkulisse?",
+          "fr": "Comment le paysage montagneux peut-il exprimer la culpabilité d’Oddmund plutôt que servir de simple décor ?",
+          "pt": "Como pode a paisagem montanhosa expressar a culpa de Oddmund em vez de servir apenas de cenário?"
         },
         "options": [
           {
@@ -462,10 +462,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Oddmund returns to the mountains fifteen years after a fatal wartime decision. Frame the mountain as a place of memory and moral pressure. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Oddmund vender tilbake til fjellet femten år etter en fatal beslutning under krigen. Vis fjellet som et sted for minner og moralsk press. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Oddmund retourne à la montagne quinze ans après une décision fatale pendant la guerre. Cadrer la montagne comme lieu de mémoire et de pression morale. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Oddmund regressa à montanha quinze anos após uma decisão fatal durante a guerra. Enquadrar a montanha como lugar de memória e pressão moral. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Oddmund returns to the mountains fifteen years after a fatal wartime decision. Recurring spatial relationships can associate a place with a difficult memory; scenic grandeur alone says little about his conflict. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Oddmund vender tilbake til fjellet femten år etter en fatal beslutning under krigen. Gjentatte romlige relasjoner kan knytte et sted til et vanskelig minne; storslått natur alene sier lite om konflikten. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Oddmund retourne à la montagne quinze ans après une décision fatale pendant la guerre. Des rapports spatiaux récurrents peuvent associer un lieu à un souvenir douloureux ; la grandeur du paysage ne suffit pas. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Oddmund regressa à montanha quinze anos após uma decisão fatal durante a guerra. Relações espaciais recorrentes podem associar um lugar a uma memória difícil; a grandiosidade da paisagem não basta. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -475,10 +475,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_cold_tracks_1962-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment best supports the stated dramatic premise?",
-          "nb": "Hvilket lydeksperiment støtter det dramatiske utgangspunktet best?",
-          "fr": "Quelle expérience sonore sert le mieux la prémisse dramatique ?",
-          "pt": "Que experiência sonora serve melhor a premissa dramática?"
+          "en": "Which sound test leaves room for guilt and hesitation to emerge in a mountain encounter?",
+          "nb": "Hvilken lydprøve gir plass til at skyld og nøling kan tre fram i et møte på fjellet?",
+          "fr": "Quel essai sonore laisse émerger la culpabilité et l’hésitation lors d’une rencontre en montagne ?",
+          "pt": "Que teste sonoro permite que a culpa e a hesitação surjam num encontro na montanha?"
         },
         "options": [
           {
@@ -511,10 +511,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Oddmund returns to the mountains fifteen years after a fatal wartime decision. Test sparse wind and pauses against a more explicit musical treatment. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Oddmund vender tilbake til fjellet femten år etter en fatal beslutning under krigen. Prøv sparsom vindlyd og pauser mot en mer forklarende musikkløsning. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Oddmund retourne à la montagne quinze ans après une décision fatale pendant la guerre. Comparer vent discret et pauses à une musique plus explicative. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Oddmund regressa à montanha quinze anos após uma decisão fatal durante a guerra. Comparar vento discreto e pausas com música mais explicativa. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Oddmund returns to the mountains fifteen years after a fatal wartime decision. Comparing sparse ambience with explanatory music tests how much interpretation the soundtrack imposes on a pause. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Oddmund vender tilbake til fjellet femten år etter en fatal beslutning under krigen. Ved å sammenligne sparsom miljølyd med forklarende musikk tester man hvor mye lydsporet styrer tolkningen av en pause. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Oddmund retourne à la montagne quinze ans après une décision fatale pendant la guerre. Comparer une ambiance rare à une musique explicative permet d’évaluer combien le son impose une interprétation du silence. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Oddmund regressa à montanha quinze anos após uma decisão fatal durante a guerra. Comparar ambiente sonoro discreto com música explicativa testa quanto a banda sonora impõe uma interpretação da pausa. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -550,10 +550,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_an_magritt_1969-research",
         "area": "research",
         "prompt": {
-          "en": "Which research decision is most responsible for this case?",
-          "nb": "Hvilket researchvalg er mest ansvarlig i dette tilfellet?",
-          "fr": "Quelle décision de recherche est la plus responsable dans ce cas ?",
-          "pt": "Que decisão de pesquisa é mais responsável neste caso?"
+          "en": "What research connects the physical work of a seventeenth-century mining community to An-Magritt's social position?",
+          "nb": "Hvilket forarbeid knytter det fysiske bergverksarbeidet på 1600-tallet til An-Magritts sosiale posisjon?",
+          "fr": "Quelle recherche relie le travail physique d’une communauté minière du XVIIe siècle à la position sociale d’An-Magritt ?",
+          "pt": "Que pesquisa relaciona o trabalho físico de uma comunidade mineira do século XVII com a posição social de An-Magritt?"
         },
         "options": [
           {
@@ -586,10 +586,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Arne Skouen adapts Falkberget's story of a woman in a seventeenth-century mining community. Research period work, clothing and social hierarchy before designing the scene. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Arne Skouen filmatiserer Falkbergets fortelling om en kvinne i et bergverkssamfunn på 1600-tallet. Undersøk periodens arbeid, klær og sosiale hierarki før scenen utformes. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Arne Skouen adapte le récit de Falkberget sur une femme dans une communauté minière du XVIIe siècle. Étudier travail, vêtements et hiérarchie de l’époque avant de concevoir la scène. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Arne Skouen adapta a história de Falkberget sobre uma mulher numa comunidade mineira do século XVII. Pesquisar trabalho, vestuário e hierarquia da época antes de conceber a cena. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Arne Skouen adapts Falkberget's story of a woman in a seventeenth-century mining community. Tools, clothing and hierarchy affect movement, gestures and relationships; isolated costume accuracy cannot establish the whole social world. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Arne Skouen filmatiserer Falkbergets fortelling om en kvinne i et bergverkssamfunn på 1600-tallet. Redskap, klær og hierarki påvirker bevegelse, gester og relasjoner; korrekte kostymer alene etablerer ikke hele det sosiale miljøet. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Arne Skouen adapte le récit de Falkberget sur une femme dans une communauté minière du XVIIe siècle. Outils, vêtements et hiérarchie influencent mouvements, gestes et relations ; l’exactitude des costumes seule ne suffit pas. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Arne Skouen adapta a história de Falkberget sobre uma mulher numa comunidade mineira do século XVII. Ferramentas, roupas e hierarquia afetam movimentos, gestos e relações; o rigor dos figurinos por si só não basta. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -599,10 +599,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_an_magritt_1969-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How can the staging show both An-Magritt's place in the working community and her capacity to act?",
+          "nb": "Hvordan kan iscenesettelsen vise både An-Magritts plass i arbeidsfellesskapet og hennes handlekraft?",
+          "fr": "Comment la mise en scène peut-elle montrer à la fois la place d’An-Magritt dans la communauté de travail et sa capacité d’agir ?",
+          "pt": "Como pode a encenação mostrar simultaneamente o lugar de An-Magritt na comunidade de trabalho e a sua capacidade de agir?"
         },
         "options": [
           {
@@ -635,10 +635,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Arne Skouen adapts Falkberget's story of a woman in a seventeenth-century mining community. Stage An-Magritt within the working community while retaining her agency. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Arne Skouen filmatiserer Falkbergets fortelling om en kvinne i et bergverkssamfunn på 1600-tallet. Plasser An-Magritt i arbeidsfellesskapet uten å miste hennes handlekraft. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Arne Skouen adapte le récit de Falkberget sur une femme dans une communauté minière du XVIIe siècle. Mettre An-Magritt en scène dans la communauté de travail en préservant son autonomie. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Arne Skouen adapta a história de Falkberget sobre uma mulher numa comunidade mineira do século XVII. Encenar An-Magritt na comunidade de trabalho preservando a sua autonomia. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Arne Skouen adapts Falkberget's story of a woman in a seventeenth-century mining community. Blocking should reveal who initiates action and who responds; a tableau can show the period while obscuring agency. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Arne Skouen filmatiserer Falkbergets fortelling om en kvinne i et bergverkssamfunn på 1600-tallet. Plasseringen bør vise hvem som tar initiativ og hvem som reagerer; et tablå kan vise tidsperioden og samtidig skjule handlekraften. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Arne Skouen adapte le récit de Falkberget sur une femme dans une communauté minière du XVIIe siècle. La disposition doit révéler qui prend l’initiative et qui réagit ; un tableau peut montrer l’époque tout en masquant l’autonomie. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Arne Skouen adapta a história de Falkberget sobre uma mulher numa comunidade mineira do século XVII. A disposição deve mostrar quem toma a iniciativa e quem reage; um quadro pode mostrar a época e ocultar a autonomia. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -648,10 +648,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_an_magritt_1969-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment best supports the stated dramatic premise?",
-          "nb": "Hvilket lydeksperiment støtter det dramatiske utgangspunktet best?",
-          "fr": "Quelle expérience sonore sert le mieux la prémisse dramatique ?",
-          "pt": "Que experiência sonora serve melhor a premissa dramática?"
+          "en": "Which sound plan makes labor, weather and social interaction tangible in the historical setting?",
+          "nb": "Hvilken lydplan gjør arbeid, vær og sosialt samspill sanselig i det historiske miljøet?",
+          "fr": "Quel plan sonore rend sensibles le travail, les intempéries et les rapports sociaux dans ce cadre historique ?",
+          "pt": "Que plano sonoro torna percetíveis o trabalho, o clima e as relações sociais no ambiente histórico?"
         },
         "options": [
           {
@@ -684,10 +684,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Arne Skouen adapts Falkberget's story of a woman in a seventeenth-century mining community. Design a period-appropriate soundscape of labor, weather and speech. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Arne Skouen filmatiserer Falkbergets fortelling om en kvinne i et bergverkssamfunn på 1600-tallet. Utform et tidsriktig lydbilde av arbeid, vær og tale. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Arne Skouen adapte le récit de Falkberget sur une femme dans une communauté minière du XVIIe siècle. Concevoir un paysage sonore d’époque mêlant travail, météo et paroles. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Arne Skouen adapta a história de Falkberget sobre uma mulher numa comunidade mineira do século XVII. Conceber uma paisagem sonora de época com trabalho, clima e fala. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Arne Skouen adapts Falkberget's story of a woman in a seventeenth-century mining community. Researching the material sources of sound gives the environment its own dramatic texture; a dominant score may mask that texture. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Arne Skouen filmatiserer Falkbergets fortelling om en kvinne i et bergverkssamfunn på 1600-tallet. Research på lydens materielle kilder gir miljøet egen dramatisk tekstur; dominerende musikk kan skjule den. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Arne Skouen adapte le récit de Falkberget sur une femme dans une communauté minière du XVIIe siècle. L’étude des sources matérielles du son donne au milieu sa propre texture dramatique ; une musique dominante peut la masquer. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Arne Skouen adapta a história de Falkberget sobre uma mulher numa comunidade mineira do século XVII. Estudar as fontes materiais do som dá ao ambiente textura dramática própria; música dominante pode ocultá-la. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -723,10 +723,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_wives_1975-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How can shared framing reveal changing alliances among the three friends in a conversation?",
+          "nb": "Hvordan kan felles bilder vise skiftende allianser mellom de tre venninnene i en samtale?",
+          "fr": "Comment un cadrage partagé peut-il révéler les alliances changeantes entre les trois amies pendant une conversation ?",
+          "pt": "Como pode um enquadramento partilhado revelar as alianças mutáveis entre as três amigas numa conversa?"
         },
         "options": [
           {
@@ -759,10 +759,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Three friends leave their everyday domestic obligations for a few days in Anja Breien's 1975 comedy-drama. Block the three women as an ensemble and preserve their changing alliances. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Tre venninner forlater hverdagens hjemlige plikter noen dager i Anja Breiens dramakomedie fra 1975. Iscenesett de tre kvinnene som ensemble og bevar skiftende allianser. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Trois amies quittent quelques jours leurs obligations domestiques dans la comédie dramatique d’Anja Breien de 1975. Mettre en scène les trois femmes en ensemble et préserver leurs alliances changeantes. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Três amigas deixam por alguns dias as obrigações domésticas na comédia dramática de Anja Breien de 1975. Encenar as três mulheres em conjunto e preservar as alianças mutáveis. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Three friends leave their everyday domestic obligations for a few days in Anja Breien's 1975 comedy-drama. Keeping reactions visible within the group shows agreement and dissent at the same time; isolated portraits can lose that interplay. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Tre venninner forlater hverdagens hjemlige plikter noen dager i Anja Breiens dramakomedie fra 1975. Synlige reaksjoner i gruppen viser enighet og motstand samtidig; isolerte portretter kan miste dette samspillet. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Trois amies quittent quelques jours leurs obligations domestiques dans la comédie dramatique d’Anja Breien de 1975. Les réactions visibles dans le groupe montrent simultanément accord et désaccord ; les portraits isolés peuvent perdre cette interaction. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Três amigas deixam por alguns dias as obrigações domésticas na comédia dramática de Anja Breien de 1975. Reações visíveis no grupo mostram acordo e desacordo simultaneamente; retratos isolados podem perder essa interação. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -772,10 +772,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_wives_1975-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best serves the film's dramatic premise?",
-          "nb": "Hvilken klippeplan tjener filmens dramatiske utgangspunkt best?",
-          "fr": "Quel plan de montage sert le mieux la prémisse dramatique ?",
-          "pt": "Que plano de montagem serve melhor a premissa dramática?"
+          "en": "What editing approach makes everyday encounters expose conflicting expectations of women?",
+          "nb": "Hvilken klippestrategi lar hverdagens møter avdekke motstridende forventninger til kvinner?",
+          "fr": "Quelle stratégie de montage permet aux rencontres quotidiennes de révéler les attentes contradictoires envers les femmes ?",
+          "pt": "Que estratégia de montagem permite que encontros quotidianos revelem expectativas contraditórias sobre as mulheres?"
         },
         "options": [
           {
@@ -808,10 +808,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Three friends leave their everyday domestic obligations for a few days in Anja Breien's 1975 comedy-drama. Let everyday encounters expose contradictions in gender expectations. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Tre venninner forlater hverdagens hjemlige plikter noen dager i Anja Breiens dramakomedie fra 1975. La hverdagsmøter avdekke motsetninger i kjønnsforventninger. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Trois amies quittent quelques jours leurs obligations domestiques dans la comédie dramatique d’Anja Breien de 1975. Laisser les rencontres quotidiennes révéler les contradictions des normes de genre. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Três amigas deixam por alguns dias as obrigações domésticas na comédia dramática de Anja Breien de 1975. Deixar encontros quotidianos revelar contradições nas expectativas de género. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Three friends leave their everyday domestic obligations for a few days in Anja Breien's 1975 comedy-drama. Giving conversation and reaction time allows contradictions to develop; a destination-driven montage compresses their social meaning. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Tre venninner forlater hverdagens hjemlige plikter noen dager i Anja Breiens dramakomedie fra 1975. Tid til samtaler og reaksjoner lar motsetningene utvikle seg; en reisemålsdrevet montasje komprimerer den sosiale betydningen. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Trois amies quittent quelques jours leurs obligations domestiques dans la comédie dramatique d’Anja Breien de 1975. Donner du temps aux échanges et aux réactions permet aux contradictions de se développer ; un montage centré sur les destinations les comprime. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Três amigas deixam por alguns dias as obrigações domésticas na comédia dramática de Anja Breien de 1975. Dar tempo às conversas e reações permite desenvolver contradições; uma montagem centrada nos destinos comprime o sentido social. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -821,10 +821,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_wives_1975-research",
         "area": "research",
         "prompt": {
-          "en": "Which research decision is most responsible for this case?",
-          "nb": "Hvilket researchvalg er mest ansvarlig i dette tilfellet?",
-          "fr": "Quelle décision de recherche est la plus responsable dans ce cas ?",
-          "pt": "Que decisão de pesquisa é mais responsável neste caso?"
+          "en": "Which research helps distinguish the comedy's social critique from familiar travel-comedy conventions?",
+          "nb": "Hvilket forarbeid hjelper til å skille komediens samfunnskritikk fra kjente reisekomediekonvensjoner?",
+          "fr": "Quelle recherche distingue la critique sociale de la comédie des conventions habituelles du récit de voyage ?",
+          "pt": "Que pesquisa distingue a crítica social da comédia das convenções habituais da comédia de viagem?"
         },
         "options": [
           {
@@ -857,10 +857,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Three friends leave their everyday domestic obligations for a few days in Anja Breien's 1975 comedy-drama. Compare the role reversal with the social context of International Women's Year 1975. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Tre venninner forlater hverdagens hjemlige plikter noen dager i Anja Breiens dramakomedie fra 1975. Sammenlign rollebyttet med samfunnskonteksten rundt kvinneåret 1975. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Trois amies quittent quelques jours leurs obligations domestiques dans la comédie dramatique d’Anja Breien de 1975. Comparer l’inversion des rôles au contexte de l’Année internationale de la femme en 1975. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Três amigas deixam por alguns dias as obrigações domésticas na comédia dramática de Anja Breien de 1975. Comparar a inversão de papéis com o contexto do Ano Internacional da Mulher de 1975. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Three friends leave their everyday domestic obligations for a few days in Anja Breien's 1975 comedy-drama. Comparing the story with contemporary debate about women's roles reveals the stakes behind the comic reversal. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Tre venninner forlater hverdagens hjemlige plikter noen dager i Anja Breiens dramakomedie fra 1975. Sammenligning med samtidens debatt om kvinneroller avdekker hva som står på spill bak det komiske rollebyttet. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Trois amies quittent quelques jours leurs obligations domestiques dans la comédie dramatique d’Anja Breien de 1975. La comparaison avec les débats contemporains sur les rôles des femmes éclaire les enjeux derrière l’inversion comique. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Três amigas deixam por alguns dias as obrigações domésticas na comédia dramática de Anja Breien de 1975. A comparação com os debates da época sobre os papéis das mulheres revela o que está em jogo na inversão cómica. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -896,10 +896,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_orions_belt_1985-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How can a thriller limit the viewer's knowledge to the sailors' uncertain perception of their surroundings?",
+          "nb": "Hvordan kan thrilleren begrense publikums kunnskap til sjøfolkenes usikre oppfatning av omgivelsene?",
+          "fr": "Comment le thriller peut-il limiter le savoir du spectateur à la perception incertaine des marins ?",
+          "pt": "Como pode o thriller limitar o conhecimento do espectador à perceção incerta dos marinheiros?"
         },
         "options": [
           {
@@ -932,10 +932,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Three sailors in Svalbard become caught in a Cold War crisis. Use fog and limited visibility to restrict what the characters can know. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Tre sjøfolk på Svalbard blir fanget i en kaldkrigskrise. Bruk tåke og begrenset sikt til å avgrense hva personene kan vite. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Trois marins au Svalbard se retrouvent pris dans une crise de la guerre froide. Utiliser brouillard et visibilité réduite pour limiter ce que savent les personnages. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Três marinheiros em Svalbard envolvem-se numa crise da Guerra Fria. Usar nevoeiro e visibilidade reduzida para limitar o que as personagens sabem. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Three sailors in Svalbard become caught in a Cold War crisis. Restricted visibility makes the audience share uncertainty; aerial overview grants information the characters do not have. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Tre sjøfolk på Svalbard blir fanget i en kaldkrigskrise. Begrenset sikt lar publikum dele usikkerheten; oversiktsbilder gir informasjon figurene ikke har. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Trois marins au Svalbard se retrouvent pris dans une crise de la guerre froide. Une visibilité réduite fait partager l’incertitude au public ; une vue aérienne lui donne des informations inconnues des personnages. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Três marinheiros em Svalbard envolvem-se numa crise da Guerra Fria. Visibilidade reduzida faz o público partilhar a incerteza; vistas aéreas dão informação desconhecida das personagens. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -945,10 +945,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_orions_belt_1985-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment best supports the stated dramatic premise?",
-          "nb": "Hvilket lydeksperiment støtter det dramatiske utgangspunktet best?",
-          "fr": "Quelle expérience sonore sert le mieux la prémisse dramatique ?",
-          "pt": "Que experiência sonora serve melhor a premissa dramática?"
+          "en": "Which sound strategy lets the threat become perceptible before its source appears in the frame?",
+          "nb": "Hvilken lydstrategi lar trusselen bli merkbar før lydkilden kommer inn i bildet?",
+          "fr": "Quelle stratégie sonore rend la menace perceptible avant l’apparition de sa source dans le cadre ?",
+          "pt": "Que estratégia sonora torna a ameaça percetível antes de a sua fonte aparecer no enquadramento?"
         },
         "options": [
           {
@@ -981,10 +981,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Three sailors in Svalbard become caught in a Cold War crisis. Build suspense with an unseen helicopter sound before a visual reveal. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Tre sjøfolk på Svalbard blir fanget i en kaldkrigskrise. Bygg spenning med lyden av et usett helikopter før det avsløres visuelt. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Trois marins au Svalbard se retrouvent pris dans une crise de la guerre froide. Créer le suspense avec le bruit d’un hélicoptère invisible avant sa révélation. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Três marinheiros em Svalbard envolvem-se numa crise da Guerra Fria. Criar suspense com o som de um helicóptero invisível antes da revelação visual. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Three sailors in Svalbard become caught in a Cold War crisis. Offscreen sound extends the space beyond the frame and allows viewers to infer danger before seeing its source. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Tre sjøfolk på Svalbard blir fanget i en kaldkrigskrise. Lyd utenfor bildet utvider rommet og lar publikum ane fare før kilden blir synlig. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Trois marins au Svalbard se retrouvent pris dans une crise de la guerre froide. Le son hors champ étend l’espace et permet au spectateur de pressentir le danger avant d’en voir la source. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Três marinheiros em Svalbard envolvem-se numa crise da Guerra Fria. O som fora de campo amplia o espaço e permite ao espectador pressentir perigo antes de ver a fonte. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -994,10 +994,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_orions_belt_1985-research",
         "area": "research",
         "prompt": {
-          "en": "Which research decision is most responsible for this case?",
-          "nb": "Hvilket researchvalg er mest ansvarlig i dette tilfellet?",
-          "fr": "Quelle décision de recherche est la plus responsable dans ce cas ?",
-          "pt": "Que decisão de pesquisa é mais responsável neste caso?"
+          "en": "What preparation keeps the thriller's fictional conflict distinct from the historical Cold War context?",
+          "nb": "Hvilket forarbeid holder thrillerens fiktive konflikt atskilt fra den historiske kaldkrigskonteksten?",
+          "fr": "Quelle préparation distingue le conflit fictif du thriller du contexte historique de la guerre froide ?",
+          "pt": "Que preparação distingue o conflito ficcional do thriller do contexto histórico da Guerra Fria?"
         },
         "options": [
           {
@@ -1030,10 +1030,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Three sailors in Svalbard become caught in a Cold War crisis. Separate the fictional geopolitical plot from documented Cold War history. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Tre sjøfolk på Svalbard blir fanget i en kaldkrigskrise. Skill det fiktive storpolitiske plottet fra dokumentert kaldkrigshistorie. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Trois marins au Svalbard se retrouvent pris dans une crise de la guerre froide. Distinguer l’intrigue géopolitique fictive de l’histoire documentée de la guerre froide. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Três marinheiros em Svalbard envolvem-se numa crise da Guerra Fria. Distinguir o enredo geopolítico fictício da história documentada da Guerra Fria. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Three sailors in Svalbard become caught in a Cold War crisis. Contextual research can explain why the conflict is plausible without treating fictional episodes as historical evidence. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Tre sjøfolk på Svalbard blir fanget i en kaldkrigskrise. Kontekstuell research kan forklare hvorfor konflikten virker troverdig uten å bruke fiktive episoder som historiske bevis. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Trois marins au Svalbard se retrouvent pris dans une crise de la guerre froide. La recherche contextuelle peut expliquer la vraisemblance du conflit sans traiter les épisodes fictifs comme des preuves historiques. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Três marinheiros em Svalbard envolvem-se numa crise da Guerra Fria. A pesquisa contextual explica a plausibilidade do conflito sem tratar episódios ficcionais como provas históricas. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -1069,10 +1069,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_pathfinder_1987-research",
         "area": "research",
         "prompt": {
-          "en": "Which research decision is most responsible for this case?",
-          "nb": "Hvilket researchvalg er mest ansvarlig i dette tilfellet?",
-          "fr": "Quelle décision de recherche est la plus responsable dans ce cas ?",
-          "pt": "Que decisão de pesquisa é mais responsável neste caso?"
+          "en": "What preparation respects the Sámi oral tradition and language when developing a new screen adaptation?",
+          "nb": "Hvilket forarbeid ivaretar samisk muntlig tradisjon og språk ved utvikling av en ny filmatisering?",
+          "fr": "Quelle préparation respecte la tradition orale et la langue samies lors d’une nouvelle adaptation ?",
+          "pt": "Que preparação respeita a tradição oral e a língua sámi ao desenvolver uma nova adaptação?"
         },
         "options": [
           {
@@ -1105,10 +1105,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Nils Gaup's film tells Aigin's story in Northern Sámi. Consult Sámi cultural and language expertise when adapting an oral tradition. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Nils Gaups film forteller Aigins historie på nordsamisk. Rådfør deg med samisk kultur- og språkkompetanse ved filmatisering av muntlig tradisjon. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Le film de Nils Gaup raconte l’histoire d’Aigin en sámi du Nord. Consulter des spécialistes de la culture et de la langue sámies pour adapter une tradition orale. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "O filme de Nils Gaup conta a história de Aigin em sámi do norte. Consultar especialistas em cultura e língua sámi ao adaptar uma tradição oral. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Nils Gaup's film tells Aigin's story in Northern Sámi. Cultural and linguistic collaboration makes specific meanings available and challenges assumptions drawn from generic adventure stories. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Nils Gaups film forteller Aigins historie på nordsamisk. Samarbeid med kultur- og språkkompetanse gir tilgang til særegne betydninger og utfordrer antakelser fra generelle eventyrfortellinger. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Le film de Nils Gaup raconte l’histoire d’Aigin en sámi du Nord. La collaboration culturelle et linguistique donne accès aux significations spécifiques et remet en cause les présupposés des récits d’aventure génériques. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "O filme de Nils Gaup conta a história de Aigin em sámi do norte. A colaboração cultural e linguística revela sentidos específicos e questiona pressupostos de narrativas genéricas de aventura. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -1118,10 +1118,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_pathfinder_1987-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How can the winter landscape be filmed as a space Aigin must understand and navigate?",
+          "nb": "Hvordan kan vinterlandskapet filmes som et rom Aigin må forstå og orientere seg i?",
+          "fr": "Comment filmer le paysage hivernal comme un espace qu’Aigin doit comprendre et parcourir ?",
+          "pt": "Como filmar a paisagem de inverno como um espaço que Aigin precisa de compreender e percorrer?"
         },
         "options": [
           {
@@ -1154,10 +1154,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Nils Gaup's film tells Aigin's story in Northern Sámi. Make the winter landscape readable from Aigin's perspective. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Nils Gaups film forteller Aigins historie på nordsamisk. Gjør vinterlandskapet lesbart fra Aigins perspektiv. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Le film de Nils Gaup raconte l’histoire d’Aigin en sámi du Nord. Rendre le paysage hivernal lisible du point de vue d’Aigin. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "O filme de Nils Gaup conta a história de Aigin em sámi do norte. Tornar a paisagem de inverno legível do ponto de vista de Aigin. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Nils Gaup's film tells Aigin's story in Northern Sámi. Connecting viewpoint, terrain and movement lets the viewer understand the character's decisions rather than admire a detached panorama. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Nils Gaups film forteller Aigins historie på nordsamisk. Sammenheng mellom blikk, terreng og bevegelse lar seeren forstå figurens valg fremfor bare å beundre et løsrevet panorama. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Le film de Nils Gaup raconte l’histoire d’Aigin en sámi du Nord. Relier regard, terrain et mouvement aide à comprendre les décisions du personnage plutôt qu’à admirer un panorama détaché. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "O filme de Nils Gaup conta a história de Aigin em sámi do norte. Relacionar olhar, terreno e movimento permite compreender as decisões da personagem em vez de admirar um panorama isolado. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -1167,10 +1167,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_pathfinder_1987-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment best supports the stated dramatic premise?",
-          "nb": "Hvilket lydeksperiment støtter det dramatiske utgangspunktet best?",
-          "fr": "Quelle expérience sonore sert le mieux la prémisse dramatique ?",
-          "pt": "Que experiência sonora serve melhor a premissa dramática?"
+          "en": "Which sound approach preserves the cultural and dramatic significance of Northern Sámi speech?",
+          "nb": "Hvilken lydtilnærming bevarer den kulturelle og dramatiske betydningen av nordsamisk tale?",
+          "fr": "Quelle approche sonore préserve la signification culturelle et dramatique de la parole en sami du Nord ?",
+          "pt": "Que abordagem sonora preserva o significado cultural e dramático da fala em sámi do norte?"
         },
         "options": [
           {
@@ -1203,10 +1203,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Nils Gaup's film tells Aigin's story in Northern Sámi. Retain Northern Sámi speech and research the musical context. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Nils Gaups film forteller Aigins historie på nordsamisk. Behold nordsamisk tale og undersøk musikkens kontekst. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Le film de Nils Gaup raconte l’histoire d’Aigin en sámi du Nord. Conserver les paroles en sámi du Nord et étudier le contexte musical. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "O filme de Nils Gaup conta a história de Aigin em sámi do norte. Manter a fala em sámi do norte e pesquisar o contexto musical. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Nils Gaup's film tells Aigin's story in Northern Sámi. Speech rhythm and culturally informed music choices should shape the soundtrack rather than being forced into an unrelated score. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Nils Gaups film forteller Aigins historie på nordsamisk. Talerytme og kulturelt begrunnede musikkvalg bør forme lydsporet fremfor å presses inn i et uvedkommende partitur. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Le film de Nils Gaup raconte l’histoire d’Aigin en sámi du Nord. Le rythme de la parole et des choix musicaux culturellement informés doivent façonner la bande sonore plutôt que subir une partition étrangère. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "O filme de Nils Gaup conta a história de Aigin em sámi do norte. O ritmo da fala e escolhas musicais culturalmente informadas devem moldar a banda sonora em vez de se submeterem a uma partitura alheia. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -1242,10 +1242,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_death_at_oslo_central_1990-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How can a location plan make Oslo recognizable through the young characters' everyday movements?",
+          "nb": "Hvordan kan en opptaksstedsplan gjøre Oslo gjenkjennelig gjennom ungdommenes hverdagslige ferdsel?",
+          "fr": "Comment un plan de lieux peut-il rendre Oslo reconnaissable à travers les déplacements quotidiens des jeunes ?",
+          "pt": "Como pode um plano de locais tornar Oslo reconhecível através das deslocações quotidianas dos jovens?"
         },
         "options": [
           {
@@ -1278,10 +1278,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Eva Isaksen adapts the Pelle and Proffen novel about friendship and vulnerable young people in Oslo. Map the city's spaces from the young characters' point of view. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Eva Isaksen filmatiserer Pelle og Proffen-romanen om vennskap og utsatte ungdommer i Oslo. Kartlegg byrommene fra ungdommenes perspektiv. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Eva Isaksen adapte le roman de Pelle et Proffen sur l’amitié et les jeunes vulnérables à Oslo. Cartographier les espaces urbains du point de vue des jeunes personnages. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Eva Isaksen adapta o romance de Pelle e Proffen sobre amizade e jovens vulneráveis em Oslo. Mapear os espaços urbanos do ponto de vista das personagens jovens. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Eva Isaksen adapts the Pelle and Proffen novel about friendship and vulnerable young people in Oslo. Choosing routes and viewpoints tied to the teenagers' experience makes urban space part of their social world, rather than an adult map. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Eva Isaksen filmatiserer Pelle og Proffen-romanen om vennskap og utsatte ungdommer i Oslo. Ruter og synsvinkler knyttet til ungdommenes erfaring gjør byrommet til en del av deres sosiale verden, fremfor et voksenkart. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Eva Isaksen adapte le roman de Pelle et Proffen sur l’amitié et les jeunes vulnérables à Oslo. Des trajets et points de vue liés à l’expérience des adolescents intègrent la ville à leur monde social plutôt qu’à une carte d’adulte. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Eva Isaksen adapta o romance de Pelle e Proffen sobre amizade e jovens vulneráveis em Oslo. Percursos e pontos de vista ligados à experiência dos adolescentes integram a cidade no seu mundo social em vez de num mapa adulto. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -1291,10 +1291,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_death_at_oslo_central_1990-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best serves the film's dramatic premise?",
-          "nb": "Hvilken klippeplan tjener filmens dramatiske utgangspunkt best?",
-          "fr": "Quel plan de montage sert le mieux la prémisse dramatique ?",
-          "pt": "Que plano de montagem serve melhor a premissa dramática?"
+          "en": "How can the investigation stay suspenseful while the friendship and responsibility develop?",
+          "nb": "Hvordan kan etterforskningen bevare spenningen samtidig som vennskap og ansvar utvikles?",
+          "fr": "Comment maintenir le suspense de l’enquête tout en développant l’amitié et la responsabilité ?",
+          "pt": "Como manter o suspense da investigação enquanto se desenvolvem a amizade e a responsabilidade?"
         },
         "options": [
           {
@@ -1327,10 +1327,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Eva Isaksen adapts the Pelle and Proffen novel about friendship and vulnerable young people in Oslo. Balance the mystery with the development of friendship and responsibility. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Eva Isaksen filmatiserer Pelle og Proffen-romanen om vennskap og utsatte ungdommer i Oslo. Balanser mysteriet med utviklingen av vennskap og ansvar. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Eva Isaksen adapte le roman de Pelle et Proffen sur l’amitié et les jeunes vulnérables à Oslo. Équilibrer le mystère avec le développement de l’amitié et de la responsabilité. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Eva Isaksen adapta o romance de Pelle e Proffen sobre amizade e jovens vulneráveis em Oslo. Equilibrar o mistério com o desenvolvimento da amizade e responsabilidade. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Eva Isaksen adapts the Pelle and Proffen novel about friendship and vulnerable young people in Oslo. Interleaving discoveries with relational consequences makes each plot advance matter to the characters; isolated suspense can weaken that connection. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Eva Isaksen filmatiserer Pelle og Proffen-romanen om vennskap og utsatte ungdommer i Oslo. Veksling mellom oppdagelser og relasjonelle konsekvenser gjør hver utvikling i plottet viktig for figurene; isolert spenning kan svekke forbindelsen. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Eva Isaksen adapte le roman de Pelle et Proffen sur l’amitié et les jeunes vulnérables à Oslo. Alterner découvertes et conséquences relationnelles donne du poids aux avancées de l’intrigue ; un suspense isolé peut affaiblir ce lien. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Eva Isaksen adapta o romance de Pelle e Proffen sobre amizade e jovens vulneráveis em Oslo. Alternar descobertas e consequências relacionais dá peso aos avanços do enredo; suspense isolado pode enfraquecer essa ligação. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -1340,10 +1340,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_death_at_oslo_central_1990-research",
         "area": "research",
         "prompt": {
-          "en": "Which research decision is most responsible for this case?",
-          "nb": "Hvilket researchvalg er mest ansvarlig i dette tilfellet?",
-          "fr": "Quelle décision de recherche est la plus responsable dans ce cas ?",
-          "pt": "Que decisão de pesquisa é mais responsável neste caso?"
+          "en": "What adaptation research balances the novel's plot with responsible portrayal of vulnerable teenagers?",
+          "nb": "Hvilket filmatiseringsarbeid balanserer romanens handling med ansvarlig framstilling av utsatte ungdommer?",
+          "fr": "Quelle recherche d’adaptation équilibre l’intrigue du roman et une représentation responsable des adolescents vulnérables ?",
+          "pt": "Que pesquisa de adaptação equilibra o enredo do romance com uma representação responsável de adolescentes vulneráveis?"
         },
         "options": [
           {
@@ -1376,10 +1376,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Eva Isaksen adapts the Pelle and Proffen novel about friendship and vulnerable young people in Oslo. Compare the novel and adaptation and plan respectful portrayal of vulnerable youth. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Eva Isaksen filmatiserer Pelle og Proffen-romanen om vennskap og utsatte ungdommer i Oslo. Sammenlign roman og filmatisering og planlegg respektfull framstilling av utsatt ungdom. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Eva Isaksen adapte le roman de Pelle et Proffen sur l’amitié et les jeunes vulnérables à Oslo. Comparer roman et adaptation et prévoir une représentation respectueuse des jeunes vulnérables. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Eva Isaksen adapta o romance de Pelle e Proffen sobre amizade e jovens vulneráveis em Oslo. Comparar romance e adaptação e planear representação respeitosa dos jovens vulneráveis. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Eva Isaksen adapts the Pelle and Proffen novel about friendship and vulnerable young people in Oslo. Comparing source and adaptation while considering representation helps distinguish dramatic compression from stereotypes about real young people. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Eva Isaksen filmatiserer Pelle og Proffen-romanen om vennskap og utsatte ungdommer i Oslo. Sammenligning av forelegg og film, kombinert med vurdering av framstillingen, skiller dramatisk komprimering fra stereotypier om virkelige ungdommer. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Eva Isaksen adapte le roman de Pelle et Proffen sur l’amitié et les jeunes vulnérables à Oslo. Comparer le texte et l’adaptation tout en examinant la représentation distingue compression dramatique et stéréotypes sur les jeunes réels. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Eva Isaksen adapta o romance de Pelle e Proffen sobre amizade e jovens vulneráveis em Oslo. Comparar texto e adaptação, analisando a representação, distingue compressão dramática de estereótipos sobre jovens reais. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
