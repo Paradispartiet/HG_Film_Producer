@@ -11,3 +11,11 @@ test("empty academy is safe and overview displays all modules",()=>{
  assert.deepEqual(buildAcademySummary([],{},{}),{workshops:0,total:0,answered:0,completed:0,started:0,review:0,noted:0});
  for(const view of ACADEMY_VIEWS){if(view!=="overview"){assert.equal(academyShows("overview",view),true);assert.equal(academyShows(view,view),true);assert.equal(academyShows(view,view==="studio"?"study":"studio"),false);}}
 });
+
+test("review room is a distinct academy view available from overview",()=>{
+ assert.ok(ACADEMY_VIEWS.includes("review"));
+ assert.equal(academyShows("overview","review"),true);
+ assert.equal(academyShows("review","review"),true);
+ assert.equal(academyShows("learning","review"),false);
+ assert.equal(academyShows("review","workshops"),false);
+});
