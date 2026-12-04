@@ -870,3 +870,72 @@ All ten registered Norwegian storefront pages explicitly list Norwegian under su
 - https://viaplay.no/store/boyz-n-the-hood-1991 — scenario_boyz_n_the_hood_1991; Norwegian explicitly listed under subtitles; indexed 5 months ago.
 - https://viaplay.no/store/scarface-1932 — scenario_scarface_1932; Norwegian explicitly listed under subtitles; indexed 8 months ago.
 - https://viaplay.no/store/boys-dont-cry-1999 — scenario_boys_dont_cry_1999; Norwegian explicitly listed under subtitles; indexed 10 months ago.
+
+## Filmoteket curated catalogue cross-check — 2026-12-04
+
+The official Sight and Sound list (https://filmoteket.no/Films/FilmList/53, indexed four months ago) links to Nosferatu (1922), https://filmoteket.no/film/190896. The individual page was retrievable from an indexed copy 1.3 years old; title, year, F.W. Murnau and 94-minute edition match. Added as an additional library route, not a new unique free film ID (Plex already registered). The Filmoteket provider-level subtitle policy applies, not individually verified subtitle tracks. No current playback or library entitlement verified. Prior links preserved; 127 registered no-cost routes under the previous counting convention, 95 Filmoteket routes and 543 routes with positive subtitle information under that convention.
+
+Deferred candidates from official Filmperler list (https://filmoteket.no/Films/FilmList/14, indexed four months ago):
+- scenario_the_seed_of_the_sacred_fig_2024 — https://filmoteket.no/film/196158 (2024).
+- scenario_four_daughters_2023 — https://filmoteket.no/film/195913 (2023).
+- scenario_birds_of_passage_2018 — https://filmoteket.no/film/193035 (2018).
+The list supplied exact direct links and matching titles/years, but individual pages could not be retrieved. Do not count or publish these as free routes until individual catalogue pages can be verified. Full catalogue export was not accessible; this is a curated-list cross-check, not a complete inventory.
+
+## Filmoteket catalogue-only leads — 2026-12-04
+
+The three deferred titles are still listed in the official Filmperler collection (https://filmoteket.no/Films/FilmList/14; search index two weeks old, detailed linked snapshot four months old). Each exact link was retried unsuccessfully. Instead of discarding useful official catalogue links, display these three as explicitly unconfirmed catalogue-only leads in the film panel, in all four languages. Do not count them in free-film filters or positive subtitle totals; suppress individual subtitle labels for these leads. 127 registered no-cost routes and 543 positive subtitle-information routes remain unchanged under the existing convention; three separate catalogue leads. No current borrowing or playback verification. Existing library and archive rows unchanged. Static insertion and label checks passed; runtime checks pending.
+
+## Filmoteket direct title match — 2026-12-04
+
+- Psychobitch (2019), scenario_psychobitch_2019: https://filmoteket.no/film/196078 — official individual film page, indexed last month; director Martin Lund, 109 min, Norwegian spoken language. Matched against the existing commercial registry and scenario seed. First library/free route for this film. Provider-level subtitle policy applies, not an individual track assertion. No playback or library entitlement verified. The three previously deferred catalogue-only links were retried and remain inaccessible; do not promote them. All previous records preserved. Under the existing counting convention: 128 registered no-cost routes, 544 positive subtitle-information routes (including provider-level policy), three separate catalogue-only leads and 636 total registered links including leads. Static insertion check passed; runtime checks pending.
+
+## Filmoteket classics and Ghibli cross-check — 2026-12-04
+
+- Brief Encounter (1945), scenario_brief_encounter_1945: https://filmoteket.no/film/193079 — official individual page, indexed nine months ago; David Lean, 82 min, title/year match the film-history profile. Source collection https://filmoteket.no/Films/FilmList/58.
+- Princess Mononoke (1997), scenario_princess_mononoke_1997: https://filmoteket.no/film/195234 — official individual page, indexed five months ago; Hayao Miyazaki, 137 min, title/year match commercial registry. Source collection https://filmoteket.no/Films/FilmList/54.
+Both individual pages include Norwegian-market library loan interface; no live playback or loan entitlement verified. Provider-level Norwegian subtitle policy, not individual track verification. Three prior catalogue-only leads remain unchanged after unsuccessful retrieval attempts. Other individual film pages lacking a matched academy ID excluded. Exact insertion and ID/URL duplicate checks passed; runtime tests pending. Under the previous counting convention: 130 registered no-cost routes, 546 positive subtitle-information routes, three separate catalogue-only leads, 638 total registered links including leads.
+
+## Filmoteket animation, documentary and horror — 2026-12-04
+
+- Flow (2024), scenario_flow_2024: https://filmoteket.no/film/195979 — individual provider page indexed last month, Gints Zilbalodis, 84 min. No dialogue per https://filmoteket.no/news/426; provider-level subtitle policy is not proof of a subtitle track and subtitles may be unnecessary.
+- Searching for Sugar Man (2012), scenario_searching_for_sugar_man_2012: https://filmoteket.no/film/170224 — individual provider page indexed last month, Malik Bendjelloul, 82 min, English.
+- Halloween (1978), scenario_halloween_1978: https://filmoteket.no/film/196012 — individual provider page indexed two months ago, John Carpenter, 91 min, English; library login form visible.
+All three matched existing commercial registry IDs and had no prior free entries. Pages explicitly indicate Norwegian regional restriction. Provider-level subtitle policy only; playback and individual borrowing entitlement not verified. Other direct pages excluded without confirmed academy identity. Exact insertion and duplicate checks passed. Under existing counting convention: 133 registered no-cost routes, 549 positive subtitle-information routes including provider-level labels (not individual tracks), three separate catalogue-only leads, 641 total registered links including leads. Runtime tests pending.
+
+## Free-first candidate queue — 2026-12-04
+
+No additional direct film pages with both an academy identity and confirmed provider evidence were found in this pass. Do not increment viewing or subtitle totals.
+
+- scenario_evil_does_not_exist_2023: official Filmoteket editorial page https://filmoteket.no/news/506 (published 2026-10-01) and catalogue https://filmoteket.no/Films/FilmList/14 list Hjortestien (2023). Exact title-page URL not retrievable.
+- scenario_the_gleaners_and_i_2000: official Filmoteket homepage https://filmoteket.no/ and new releases https://filmoteket.no/Films/FilmList/2 list the film in recent search snapshots; older linked snapshots do not show it. Await exact individual page.
+- scenario_paterson_2016: https://www.playpilot.com/no/movie/paterson/ lists Cineast, but outbound redirect failed; no direct provider evidence.
+- scenario_the_piano_1993: https://filmsok.no/film/the-piano-1993/ reports Cineasterna and Rakuten TV as free options, observation claimed 2026-11-30. Direct provider URLs not established; do not add.
+
+Plex individual pages for Oldboy, The Host, The Lobster, Mommy, Force Majeure, A Separation, Tangerine and Paterson could not be retrieved; no inference about availability. Official Filmoteket catalogue pages for other films without matched academy IDs were excluded. Existing entries unchanged: 133 registered no-cost routes, 549 positive subtitle-information routes (including provider-level policy), three catalogue-only leads, 641 registered links under existing convention.
+
+## Filmoteket direct catalogue follow-up — 2026-12-04
+
+- A Monster Calls (2016), scenario_a_monster_calls_2016: https://filmoteket.no/film/182333 — indexed individual Filmoteket page crawled last month, J.A. Bayona, 101 minutes, English, Norwegian regional restriction. Existing commercial ID matched; first library route. Provider-level subtitle policy, not individual subtitle track evidence. No live playback or entitlement check. The current Filmoteket front page and recent catalogue search snapshots still list Hjortestien and The Gleaners & I but no exact individual URLs were retrieved. Paterson and The Piano direct library URLs remain unverified. Prior entries retained; 134 registered no-cost routes, 550 positive subtitle-information routes under previous convention, three catalogue-only leads, 642 registered links including leads. Exact insertion and duplicate checks passed, runtime tests pending.
+
+## Filmoteket Metropolis — 2026-12-04
+
+- Metropolis (1927), scenario_metropolis_1927: https://filmoteket.no/film/181524 — individual provider page indexed last month, Fritz Lang, 153 minutes, no spoken dialogue, Norwegian regional restriction. First registered free route for the existing commercial ID. Provider-level subtitle policy only; no individual intertitle/subtitle track or playback verified. Hjortestien and The Gleaners & I remain visible in newer official list search snapshots, but retrievable linked snapshots are older and exact detail URLs remain unconfirmed. Existing records preserved. Under previous counting convention: 135 no-cost routes, 551 routes with positive subtitle information including provider policy, three catalogue-only leads, 643 total including leads. Static ID/URL and insertion checks passed; runtime pending.
+
+## Plex catalogue follow-up — 2026-12-04
+
+- Good Time (2017), scenario_good_time_2017: https://watch.plex.tv/no/movie/good-time — indexed exact Norwegian-language provider page two months old, 101 min, Benny and Josh Safdie, explicitly Se gratis. First registered no-cost route for this ID. Direct open failed, but search-indexed individual page and current Plex on-demand list agree.
+- It's a Wonderful Life (1946), scenario_it_s_a_wonderful_life_1946: https://watch.plex.tv/no/movie/its-a-wonderful-life-1946?context.unit=HC — indexed individual provider page last week, Frank Capra, 106 min, explicitly Se gratis; already has Filmoteket. Additional route, not new unique film.
+Current Plex catalogue https://watch.plex.tv/no/on-demand also lists both as free. Locale does not guarantee Norwegian playback rights. No playback or Norwegian subtitles verified. The Brutalist and True Romance remain deferred pending direct title evidence; no new Filmoteket detail pages verified. Under previous counting convention: 137 registered no-cost routes, 551 positive subtitle-information routes, three catalogue-only leads, 645 links including leads. Exact insertion and duplicate checks passed; runtime checks pending.
+
+## Plex free catalogue — 2026-12-04
+
+- Detachment (2011), scenario_detachment_2011: https://watch.plex.tv/no/movie/detachment-2011?context.unit=HC — Tony Kaye, 97 min, indexed four days ago, explicitly Se gratis.
+- The Battle of Algiers (1966), scenario_the_battle_of_algiers_1966: https://watch.plex.tv/no/movie/the-battle-of-algiers — Gillo Pontecorvo, 121 min, indexed two months ago, explicitly Se gratis; also in https://watch.plex.tv/no/on-demand/category/war (indexed two days ago). Identity matched to existing film history profile.
+- The Brand New Testament (2015), scenario_the_brand_new_testament_2015: https://watch.plex.tv/no/movie/the-brand-new-testament-2015 — Jaco Van Dormael, 114 min, indexed two weeks ago, explicitly Se gratis.
+All three are first registered no-cost routes by existing ID. Norwegian locale does not guarantee regional playback. Norwegian subtitle tracks not verified. The Host (2013) and The Hunt (2016) are wrong-year matches and excluded. Other free catalogue hits without confirmed academy IDs excluded. Prior records unchanged. Under the existing counting convention: 140 no-cost routes, 551 routes with positive subtitle information, three catalogue-only leads, 648 registered links including leads. Static ID/URL and preservation checks passed; runtime checks pending.
+
+## Plex romance catalogue cross-check — 2026-12-04
+
+- Brief Encounter (1945), scenario_brief_encounter_1945: https://watch.plex.tv/no/movie/brief-encounter — indexed individual page two months old, David Lean, 82 min, explicitly Se gratis.
+- Blue Is the Warmest Colour (2013), scenario_blue_is_the_warmest_colour_2013: https://watch.plex.tv/no/movie/blue-is-the-warmest-colour — indexed individual page last month, Abdellatif Kechiche, 179 min, explicitly Se gratis.
+Both also appear in https://watch.plex.tv/no/on-demand/category/romance (indexed today); both already have Filmoteket entries, so these are two additional routes, zero new unique free IDs. Norwegian playback and subtitles not verified. True Romance and The Brutalist appear in today's https://watch.plex.tv/no/on-demand free catalogue, but individual pages could not be opened; keep deferred. Sunrise (1927) and The Piano Teacher (2001) have free individual Plex pages but no matching ID established in inspected registry, seed or named profile; excluded. Hjortestien and The Gleaners & I still have Filmoteket catalogue evidence but no direct URLs established. Prior records preserved; under previous counting convention 142 no-cost routes, 551 positive subtitle-information routes, three separate catalogue-only leads, 650 total registered links including leads. Static duplicate and preservation checks passed; runtime pending.
