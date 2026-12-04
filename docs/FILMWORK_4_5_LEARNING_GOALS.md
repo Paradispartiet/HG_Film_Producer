@@ -1,0 +1,3 @@
+# FilmWork 4.5 — Personal learning goals
+
+Optional long-term absolute targets for completed workshops, valid answered exercises, explored release decades and finished personal projects. Preset targets, no free text; local Atlas-only storage; live progress from canonical current data. Independent of weekly plan, no invented time or historical credits, no grades. Warn if a catalogue-based target exceeds available material. No default imposed goals or game changes. Four languages, four focused core tests. Based on the 4.4 release candidate; tests and publication outstanding. No additional CI started.
