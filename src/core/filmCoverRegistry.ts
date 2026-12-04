@@ -435,6 +435,102 @@ export const filmCovers: readonly FilmCover[] = [
     "evidence": "Commons PD-US nonrenewal; Heritage scan",
     "reviewedOn": "2026-12-04",
     "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_cabiria_1914",
+    "file": "Cabiria_poster.jpg",
+    "credit": "Pier Luigi Caldanzano",
+    "posterYear": 1914,
+    "lastAuthorDeath": 1928,
+    "width": 1056,
+    "height": 2284,
+    "evidence": "Commons PD-US; credited illustrator died 1928; source scan provenance still to review",
+    "reviewedOn": "2026-12-04",
+    "status": "source-reviewed-public-domain"
+  },
+  {
+    "filmId": "scenario_the_cheat_1915",
+    "file": "The_Cheat_FilmPoster.jpeg",
+    "credit": "Paramount Pictures",
+    "posterYear": 1915,
+    "lastAuthorDeath": null,
+    "width": 811,
+    "height": 1200,
+    "evidence": "Commons PD-US, publication before 1931; secondary scan",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_it_1927",
+    "file": "It_(1927_film_poster).jpg",
+    "credit": "Paramount Pictures; illustrator unknown",
+    "posterYear": 1927,
+    "lastAuthorDeath": null,
+    "width": 1020,
+    "height": 1304,
+    "evidence": "Commons PD-US, published circa 1926–1927; Doctor Macro scan",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_wings_1927",
+    "file": "Wings_(1927)_poster.jpg",
+    "credit": "Paramount Famous Lasky Corp.",
+    "posterYear": 1927,
+    "lastAuthorDeath": null,
+    "width": 1887,
+    "height": 2354,
+    "evidence": "Commons PD-US, published 1927; Heritage source",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_the_jazz_singer_1927",
+    "file": "The_Jazz_Singer_1927_Poster.jpg",
+    "credit": "Warner Bros.; illustrator unknown",
+    "posterYear": 1927,
+    "lastAuthorDeath": null,
+    "width": 873,
+    "height": 1326,
+    "evidence": "Commons PD-US publication before 1931; Heritage scan metadata warrants follow-up",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_the_crowd_1928",
+    "file": "Crowd_1928_film_poster.jpg",
+    "credit": "Metro-Goldwyn-Mayer",
+    "posterYear": 1928,
+    "lastAuthorDeath": null,
+    "width": 735,
+    "height": 1109,
+    "evidence": "Commons PD scan of 1928 theatrical poster",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_the_broadway_melody_1929",
+    "file": "Broadway_Melody_poster.jpg",
+    "credit": "Metro-Goldwyn-Mayer",
+    "posterYear": 1929,
+    "lastAuthorDeath": null,
+    "width": 1704,
+    "height": 2563,
+    "evidence": "Commons PD-US publication before 1931; Doctor Macro source",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_top_hat_1935",
+    "file": "Top_Hat_(1935).jpg",
+    "credit": "RKO Radio Pictures",
+    "posterYear": 1935,
+    "lastAuthorDeath": null,
+    "width": 1768,
+    "height": 2679,
+    "evidence": "Commons PD-US publication without copyright notice; Heritage scan",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {
