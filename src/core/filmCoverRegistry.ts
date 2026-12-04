@@ -15,6 +15,7 @@ export type FilmCover = {
   readonly reviewedOn: string;
   readonly status: "source-reviewed-public-domain" | "public-domain-us" | "public-domain-origin-link-only" | "public-domain-us-link-only" | "cc-by-4.0" | "rights-unverified-link-only";
   readonly licenseUrl?: string;
+  readonly originCountry?: string;
   readonly assetKind?: "promotional-flyer";
 };
 export const filmCovers: readonly FilmCover[] = [
@@ -751,6 +752,31 @@ export const filmCovers: readonly FilmCover[] = [
     "evidence": "Commons cites the 2014 US Copyright Office refusal to register Jaws Illustration and defective copyright notice. JPEG lists Norway as public domain; PNG variant lists Norway as protected until 2094. Contradictory territory tables require independent review; trademark noted. Preview candidate only, no worldwide clearance.",
     "reviewedOn": "2026-12-04",
     "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_traffic_in_souls_1913",
+    "file": "Traffic_in_Souls_Poster.jpg",
+    "credit": "Unknown illustrator / Universal Pictures; Česko-Slovenská filmová databáze",
+    "posterYear": 1913,
+    "lastAuthorDeath": null,
+    "width": 663,
+    "height": 973,
+    "evidence": "Commons identifies 1913 theatrical release poster and marks US copyright expired (publication before 1931). Secondary database scan; origin and other territories require review.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_the_battle_of_algiers_1966",
+    "file": "La_bataille_d'Alger_film.jpg",
+    "credit": "Unknown artist; secondary scan via Okbob",
+    "posterYear": 1966,
+    "lastAuthorDeath": null,
+    "width": 754,
+    "height": 1024,
+    "evidence": "Commons uses Algerian public-domain tag under Article 64 of Ordinance 73-14 for qualifying applied art/photographs published before 1987. Exact classification and original publication evidence require review; no US conclusion inferred.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-origin-link-only",
+    "originCountry": "Algeria"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {
