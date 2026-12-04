@@ -1,0 +1,25 @@
+name: FilmWork 4.0 candidate checks
+on:
+  push:
+    branches: [qa/filmwork-4-0-core]
+permissions:
+  contents: read
+concurrency:
+  group: filmwork-4-0-candidate-qa
+  cancel-in-progress: true
+jobs:
+  candidate:
+    name: TypeScript, academy regression and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: node --test dist/core/filmAcademy*.test.js dist/core/filmPersonalProjects.test.js dist/core/filmWorkshopStudy.test.js dist/core/filmWorkshopProgress.test.js dist/core/filmWorkshopPortfolio.test.js
+      - run: npm run build:ui
