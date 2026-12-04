@@ -797,3 +797,28 @@ Exceptions:
 - https://tv.apple.com/no/movie/the-jazz-singer/umc.cmc.56xf9893yfczbnubvssvgj742?l=nb — scenario_the_jazz_singer_1927; Unconfirmed: exact page inaccessible.
 - https://tv.apple.com/no/movie/flee/umc.cmc.17lcrpl370dsmjgnjzqsdkt4q — scenario_flee_2021; Norwegian; indexed 3 months.
 - https://tv.apple.com/no/movie/trollhunter/umc.cmc.5zz6fiyzy4srouv85jucrzlay — scenario_troll_hunter_2010; Norwegian (SDH); indexed 3 months.
+
+## Apple TV subtitle catalogue batch 11 — 2026-12-04
+
+20 exact Norwegian storefront records attempted; 15 explicitly list Norwegian in the subtitle field. Positive indexed evidence 3 months to 1.1 years old. 193 Apple TV positive routes / 233 attempted; 519 positive routes overall. No current playback, pricing or entitlement verified. All previous links preserved.
+
+- https://tv.apple.com/no/movie/den-fabelaktige-amelie-fra-montmartre/umc.cmc.3bum7tsq7nui4tlour7vsn19i?l=nb — scenario_amelie_2001; Unconfirmed: Norwegian omitted; indexed 4 months.
+- https://tv.apple.com/no/movie/the-motorcycle-diaries/umc.cmc.47805zd1xkgf8viootmuvymo8 — scenario_the_motorcycle_diaries_2004; Norwegian; indexed 5 months; copyright 2004, storefront 2007.
+- https://tv.apple.com/no/movie/the-brand-new-testament/umc.cmc.3krjs8h3on87juf5dzpp2mgp3 — scenario_the_brand_new_testament_2015; Norwegian; indexed 3 months.
+- https://tv.apple.com/no/movie/festen/umc.cmc.6rkhco9k4meqysxgtzo4z0pqz?l=nb — scenario_the_celebration_1998; Norwegian (Norway); indexed 4 months.
+- https://tv.apple.com/no/movie/touch-of-evil/umc.cmc.2pys6q5pfd609zvfinh0k2yab — scenario_touch_of_evil_1958; Unconfirmed: English and Swedish only; indexed 7 months.
+- https://tv.apple.com/no/movie/the-white-ribbon/umc.cmc.4cg8vt9k722l2fgeuvfb6488u — scenario_the_white_ribbon_2009; Norwegian; indexed 8 months; director and cast match, storefront 2022.
+- https://tv.apple.com/no/movie/cache/umc.cmc.7kas2fq0x4b5851hsi4hvu3xx — scenario_cache_2005; Norwegian; indexed 6 months; director and cast match, storefront 2022.
+- https://tv.apple.com/no/movie/ida/umc.cmc.3vkqemk9s5hgjxmftaspjj16l — scenario_ida_2013; Norwegian; indexed 4 months; copyright 2013, storefront 2014.
+- https://tv.apple.com/no/movie/cold-war/umc.cmc.2sbhusqi4r3zhvc80pyodzdv9 — scenario_cold_war_2018; Norwegian; indexed 9 months.
+- https://tv.apple.com/no/movie/the-double-life-of-veronique/umc.cmc.3lfn4gcne030ugfk6vkkot382 — scenario_the_double_life_of_veronique_1991; Norwegian Bokmal; indexed 4 months.
+- https://tv.apple.com/no/movie/three-colors-red/umc.cmc.503y3cu9kbre80e9lcvvp0fg1 — scenario_three_colours_red_1994; Norwegian Bokmal; indexed 1.1 years.
+- https://tv.apple.com/no/movie/elephant/umc.cmc.39q9ehc6lpx0r70oe8iwwmt39?l=nb — scenario_elephant_2003; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/the-rider/umc.cmc.38ccpc3e8z30aixdvkx7gj1mw — scenario_the_rider_2017; Norwegian; indexed 4 months; copyright 2017, storefront 2018.
+- https://tv.apple.com/no/movie/american-splendor/umc.cmc.32t38r974mqggq6824erryiyw?l=nb — scenario_american_splendor_2003; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/blue-is-the-warmest-color/umc.cmc.120heo114onnhkb4u2sbo143i?l=nb — scenario_blue_is_the_warmest_colour_2013; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/the-measure-of-a-man/umc.cmc.exkpmsno64ujzvmn5y86ctsz — scenario_the_measure_of_a_man_2015; Norwegian; indexed 4 months; copyright 2015, storefront 2016.
+- https://tv.apple.com/no/movie/the-man-without-a-past/umc.cmc.5vr8qaj02ae7hvwiaonm9b6ch — scenario_the_man_without_a_past_2002; Norwegian Bokmal; indexed 5 months.
+- https://tv.apple.com/no/movie/annette/umc.cmc.vrikbr8h6mn7q6uwtggjp7ju — scenario_annette_2021; Norwegian; indexed 1.1 years.
+- https://tv.apple.com/no/movie/a-hero/umc.cmc.45eo68vr9ommfkl7w8x0hu3fv?l=nb — scenario_a_hero_2021; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/secrets--lies/umc.cmc.56zgjxlify8ar384x3l0t4bpx?l=nb — scenario_secrets_and_lies_1996; Norwegian Bokmal; indexed 4 months.
