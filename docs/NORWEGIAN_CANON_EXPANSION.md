@@ -69,3 +69,20 @@ All 32 films now have thematic comparative placements in the existing Film Histo
 ### Catalogue and source link check (2026-12-04)
 
 All 20 Filmoteket URLs were retrieved and matched to their intended films in indexed catalogue pages. Runtime in minutes is recorded for those 20 editions; remaining runtime values are unknown. Barn has a 2018 catalogue year and a 2019 atlas release year. No playback or quota test was performed. Eight additional historical URLs returned the intended film or exhibition records: Laila, Døden er et kjærtegn, Ni liv, Jakten, Sult, Motforestilling, Flåklypa Grand Prix and Løperjenten. Link matching is not independent validation of every craft interpretation or production claim. Remaining editorial review and CI are required before merge.
+
+### Remaining reference-edition runtimes (2026-12-04)
+
+All 32 definitions now have a positive runtime. The following 12 values are from the cited edition, not a guarantee of every release length. Laila is 165 minutes in BFI's record (the Flicker Alley DVD is listed at 145); Ni liv uses Cinemateket's 99-minute 35mm print rather than NDLA's 100-minute listing; Uno uses Cinemateket's 102-minute 35mm print rather than Apple TV's 120-minute listing. No new streaming claims are made.
+
+- scenario_laila_1929: 165 min — https://www.bfi.org.uk/film/70fb1c64-7a68-5e41-a73b-cc6e9fe83e25/laila
+- scenario_death_is_a_caress_1949: 88 min — https://www.cinemateket.no/filmer/doden-er-et-kjaertegn
+- scenario_nine_lives_1957: 99 min — https://www.cinemateket.no/filmer/ni-liv
+- scenario_the_hunt_1959: 94 min — https://filmrommet.no/home/jakten
+- scenario_hunger_1966: 110 min — https://www.cinemateket.no/filmer/sult
+- scenario_remonstrance_1972: 97 min — https://www.cinemateket.no/filmer/motforestilling
+- scenario_pinchcliffe_grand_prix_1975: 87 min — https://www.medietilsynet.no/filmdatabasen/8571
+- scenario_betrayal_1981: 110 min — https://www.cinemateket.no/filmer/loperjenten
+- scenario_farewell_solidarity_1985: 141 min — https://www.cinemateket.no/filmer/adjo-solidaritet
+- scenario_x_1986: 94 min — https://www.cinemateket.no/filmer/x
+- scenario_uno_2004: 102 min — https://www.cinemateket.no/filmer/uno
+- scenario_reprise_2006: 105 min — https://iffr.com/en/iffr/2007/films/reprise
