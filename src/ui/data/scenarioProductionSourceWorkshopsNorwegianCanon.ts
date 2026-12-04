@@ -1415,10 +1415,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_laila_1929-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "How could a silent-film scene communicate separation without recorded dialogue?",
+          "nb": "Hvordan kan en stumfilmscene formidle adskillelse uten innspilt dialog?",
+          "fr": "Comment une scène muette peut-elle exprimer une séparation sans dialogue enregistré ?",
+          "pt": "Como pode uma cena muda comunicar uma separação sem diálogo gravado?"
         },
         "options": [
           {
@@ -1451,10 +1451,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "A silent adaptation of J. A. Friis, photographed by Valdemar Christensen and Allan Lynge. Tell a separation through gestures, eyelines and landscape. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Stumfilm etter J. A. Friis, med foto av Valdemar Christensen og Allan Lynge. Fortell om en adskillelse gjennom gester, blikkretninger og landskap. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Adaptation muette de J. A. Friis, photographiée par Valdemar Christensen et Allan Lynge. Raconter une séparation par les gestes, les regards et le paysage. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Adaptação muda de J. A. Friis, fotografada por Valdemar Christensen e Allan Lynge. Narrar uma separação através de gestos, olhares e paisagem. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "A silent adaptation of J. A. Friis, photographed by Valdemar Christensen and Allan Lynge. Gesture and eyeline carry emotional and spatial information through the image; explanatory intertitles alone reduce the expressive work of the performers. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Stumfilm etter J. A. Friis, med foto av Valdemar Christensen og Allan Lynge. Gester og blikkretning bærer følelsesmessig og romlig informasjon i bildet; forklarende mellomtekster alene reduserer skuespillernes uttrykksarbeid. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Adaptation muette de J. A. Friis, photographiée par Valdemar Christensen et Allan Lynge. Les gestes et les regards transmettent des informations émotionnelles et spatiales par l’image ; les intertitres seuls réduisent le rôle expressif des interprètes. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Adaptação muda de J. A. Friis, fotografada por Valdemar Christensen e Allan Lynge. Gestos e olhares transmitem informação emocional e espacial pela imagem; os intertítulos isolados reduzem o papel expressivo dos intérpretes. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1464,10 +1464,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_laila_1929-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment develops this narrative form?",
-          "nb": "Hvilket klippeeksperiment utvikler denne fortellerformen?",
-          "fr": "Quelle expérience de montage développe cette forme narrative ?",
-          "pt": "Que experiência de montagem desenvolve esta forma narrativa?"
+          "en": "How can a silent-film montage make the wedding and the delayed arrival feel connected in time?",
+          "nb": "Hvordan kan en stumfilmmontasje knytte bryllupet og den forsinkede ankomsten sammen i tid?",
+          "fr": "Comment un montage muet peut-il relier temporellement le mariage et l’arrivée tardive ?",
+          "pt": "Como pode uma montagem muda ligar temporalmente o casamento e a chegada tardia?"
         },
         "options": [
           {
@@ -1500,10 +1500,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "A silent adaptation of J. A. Friis, photographed by Valdemar Christensen and Allan Lynge. Alternate the wedding and the late arrival with clear spatial cues. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Stumfilm etter J. A. Friis, med foto av Valdemar Christensen og Allan Lynge. Veksle mellom bryllupet og den forsinkede ankomsten med tydelige romlige holdepunkter. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Adaptation muette de J. A. Friis, photographiée par Valdemar Christensen et Allan Lynge. Alterner le mariage et l’arrivée tardive avec des repères spatiaux clairs. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Adaptação muda de J. A. Friis, fotografada por Valdemar Christensen e Allan Lynge. Alternar o casamento e a chegada tardia com referências espaciais claras. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "A silent adaptation of J. A. Friis, photographed by Valdemar Christensen and Allan Lynge. Alternating the events with legible locations creates anticipation; finishing one before introducing the other sacrifices the tension of simultaneity. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Stumfilm etter J. A. Friis, med foto av Valdemar Christensen og Allan Lynge. Veksling mellom hendelsene med tydelige steder skaper forventning; å avslutte den ene før den andre introduseres fjerner samtidighetens spenning. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Adaptation muette de J. A. Friis, photographiée par Valdemar Christensen et Allan Lynge. Alterner les événements avec des lieux lisibles crée une attente ; achever l’un avant l’autre sacrifie la tension de la simultanéité. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Adaptação muda de J. A. Friis, fotografada por Valdemar Christensen e Allan Lynge. Alternar os acontecimentos com locais reconhecíveis cria expectativa; terminar um antes do outro perde a tensão da simultaneidade. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1513,10 +1513,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_laila_1929-research",
         "area": "research",
         "prompt": {
-          "en": "Which research or rehearsal approach best addresses this case?",
-          "nb": "Hvilken research- eller prøveform passer best her?",
-          "fr": "Quelle approche de recherche ou de répétition convient le mieux ?",
-          "pt": "Que abordagem de pesquisa ou ensaio é mais adequada?"
+          "en": "How should a new adaptation investigate the historical representation of Sámi communities in Friis's story?",
+          "nb": "Hvordan bør en ny filmatisering undersøke den historiske framstillingen av samiske samfunn i Friis’ fortelling?",
+          "fr": "Comment une nouvelle adaptation devrait-elle étudier la représentation historique des communautés samies dans le récit de Friis ?",
+          "pt": "Como deve uma nova adaptação investigar a representação histórica das comunidades sámi na narrativa de Friis?"
         },
         "options": [
           {
@@ -1549,10 +1549,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "A silent adaptation of J. A. Friis, photographed by Valdemar Christensen and Allan Lynge. Compare Friis's representation with Sámi historical perspectives. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Stumfilm etter J. A. Friis, med foto av Valdemar Christensen og Allan Lynge. Sammenlign Friis' framstilling med samiske historiske perspektiver. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Adaptation muette de J. A. Friis, photographiée par Valdemar Christensen et Allan Lynge. Comparer la représentation de Friis aux perspectives historiques sámies. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Adaptação muda de J. A. Friis, fotografada por Valdemar Christensen e Allan Lynge. Comparar a representação de Friis com perspetivas históricas sámi. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "A silent adaptation of J. A. Friis, photographed by Valdemar Christensen and Allan Lynge. Comparing literary representation with Sámi historical perspectives exposes the difference between a melodramatic convention and the lived experiences of a community. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Stumfilm etter J. A. Friis, med foto av Valdemar Christensen og Allan Lynge. Sammenligning av litterær framstilling og samiske historiske perspektiver synliggjør forskjellen mellom melodramatiske konvensjoner og levde erfaringer. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Adaptation muette de J. A. Friis, photographiée par Valdemar Christensen et Allan Lynge. Comparer la représentation littéraire aux perspectives historiques samies distingue les conventions mélodramatiques des expériences vécues. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Adaptação muda de J. A. Friis, fotografada por Valdemar Christensen e Allan Lynge. Comparar a representação literária com perspetivas históricas sámi distingue convenções melodramáticas de experiências vividas. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1588,10 +1588,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_death_is_a_caress_1949-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "How can the mechanic's workplace and the wealthy home reveal the class difference within the relationship?",
+          "nb": "Hvordan kan mekanikerens arbeidsplass og det velstående hjemmet vise klasseforskjellen i forholdet?",
+          "fr": "Comment l’atelier du mécanicien et la demeure aisée peuvent-ils révéler la différence de classe au sein de la relation ?",
+          "pt": "Como podem a oficina do mecânico e a casa abastada revelar a diferença de classe na relação?"
         },
         "options": [
           {
@@ -1624,10 +1624,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "The early Norwegian noir concerns a mechanic and an upper-class married woman in a destructive relationship. Contrast the garage and wealthy domestic interiors to explore class. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Den tidlige norske noir-filmen handler om en mekaniker og en gift overklassekvinne i et destruktivt forhold. Sett verkstedet opp mot velstående hjem for å utforske klasse. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Ce film noir norvégien précoce met en scène un mécanicien et une femme mariée de la haute société dans une relation destructrice. Opposer le garage aux intérieurs aisés pour explorer les classes sociales. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Este filme noir norueguês inicial acompanha um mecânico e uma mulher casada da alta sociedade numa relação destrutiva. Contrastar a oficina com interiores abastados para explorar a classe social. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "The early Norwegian noir concerns a mechanic and an upper-class married woman in a destructive relationship. Contrasting materials, space and access makes social inequality perceptible; treating both locations as equally romantic conceals that dimension. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Den tidlige norske noir-filmen handler om en mekaniker og en gift overklassekvinne i et destruktivt forhold. Kontrast i materialer, rom og tilgang gjør sosial ulikhet merkbar; å behandle begge steder som like romantiske skjuler denne dimensjonen. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Ce film noir norvégien précoce met en scène un mécanicien et une femme mariée de la haute société dans une relation destructrice. Contraster matériaux, espace et accès rend l’inégalité sociale perceptible ; traiter les deux lieux comme également romantiques masque cette dimension. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Este filme noir norueguês inicial acompanha um mecânico e uma mulher casada da alta sociedade numa relação destrutiva. Contrastar materiais, espaço e acesso torna a desigualdade social percetível; tratar ambos os locais como igualmente românticos oculta essa dimensão. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1637,10 +1637,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_death_is_a_caress_1949-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment develops this narrative form?",
-          "nb": "Hvilket klippeeksperiment utvikler denne fortellerformen?",
-          "fr": "Quelle expérience de montage développe cette forme narrative ?",
-          "pt": "Que experiência de montagem desenvolve esta forma narrativa?"
+          "en": "Which narrative arrangement lets a destructive relationship undermine its own initial romantic promise?",
+          "nb": "Hvilken fortellerstruktur lar et destruktivt forhold undergrave sitt eget innledende romantiske løfte?",
+          "fr": "Quelle construction narrative permet à une relation destructrice de défaire sa promesse romantique initiale ?",
+          "pt": "Que construção narrativa permite que uma relação destrutiva desfaça a sua promessa romântica inicial?"
         },
         "options": [
           {
@@ -1673,10 +1673,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "The early Norwegian noir concerns a mechanic and an upper-class married woman in a destructive relationship. Let accumulating choices undermine the promise of romance. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Den tidlige norske noir-filmen handler om en mekaniker og en gift overklassekvinne i et destruktivt forhold. La stadig nye valg undergrave løftet om romantikk. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Ce film noir norvégien précoce met en scène un mécanicien et une femme mariée de la haute société dans une relation destructrice. Laisser les choix successifs miner la promesse amoureuse. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Este filme noir norueguês inicial acompanha um mecânico e uma mulher casada da alta sociedade numa relação destrutiva. Deixar escolhas sucessivas minar a promessa romântica. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "The early Norwegian noir concerns a mechanic and an upper-class married woman in a destructive relationship. Giving choices and their consequences dramatic weight makes the deterioration cumulative; postponing all consequences until the ending weakens this process. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Den tidlige norske noir-filmen handler om en mekaniker og en gift overklassekvinne i et destruktivt forhold. Dramatisk vekt på valg og konsekvenser gjør forfallet gradvis; å utsette alle konsekvenser til avslutningen svekker denne utviklingen. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Ce film noir norvégien précoce met en scène un mécanicien et une femme mariée de la haute société dans une relation destructrice. Donner du poids aux choix et à leurs conséquences rend la dégradation cumulative ; reporter toutes les conséquences à la fin affaiblit ce processus. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Este filme noir norueguês inicial acompanha um mecânico e uma mulher casada da alta sociedade numa relação destrutiva. Dar peso às escolhas e consequências torna a deterioração cumulativa; adiar todas as consequências para o fim enfraquece esse processo. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1686,10 +1686,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_death_is_a_caress_1949-research",
         "area": "research",
         "prompt": {
-          "en": "Which research or rehearsal approach best addresses this case?",
-          "nb": "Hvilken research- eller prøveform passer best her?",
-          "fr": "Quelle approche de recherche ou de répétition convient le mieux ?",
-          "pt": "Que abordagem de pesquisa ou ensaio é mais adequada?"
+          "en": "What research prevents a crime-inspired adaptation from being mistaken for a factual account of the real case?",
+          "nb": "Hvilket forarbeid hindrer at en kriminalitetsinspirert filmatisering blir oppfattet som en faktisk gjengivelse av den virkelige saken?",
+          "fr": "Quelle recherche évite de confondre une adaptation inspirée d’un crime avec un récit factuel de l’affaire réelle ?",
+          "pt": "Que pesquisa impede confundir uma adaptação inspirada num crime com um relato factual do caso real?"
         },
         "options": [
           {
@@ -1722,10 +1722,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "The early Norwegian noir concerns a mechanic and an upper-class married woman in a destructive relationship. Separate the fictional adaptation from the real crime behind its source. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Den tidlige norske noir-filmen handler om en mekaniker og en gift overklassekvinne i et destruktivt forhold. Skill filmatiseringen fra den virkelige forbrytelsen bak forelegget. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Ce film noir norvégien précoce met en scène un mécanicien et une femme mariée de la haute société dans une relation destructrice. Distinguer l’adaptation fictive du crime réel à l’origine du récit. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Este filme noir norueguês inicial acompanha um mecânico e uma mulher casada da alta sociedade numa relação destrutiva. Distinguir a adaptação ficcional do crime real na origem da obra. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "The early Norwegian noir concerns a mechanic and an upper-class married woman in a destructive relationship. Separate evidence for the real events, literary source and screen adaptation; publicity summaries cannot establish which details belong to each layer. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Den tidlige norske noir-filmen handler om en mekaniker og en gift overklassekvinne i et destruktivt forhold. Skill dokumentasjon av virkelige hendelser, litterært forelegg og filmatisering; reklamesammendrag kan ikke fastslå hvilke detaljer som tilhører hvert nivå. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Ce film noir norvégien précoce met en scène un mécanicien et une femme mariée de la haute société dans une relation destructrice. Distinguez les preuves concernant les faits réels, le texte littéraire et l’adaptation ; les résumés publicitaires ne suffisent pas à les départager. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Este filme noir norueguês inicial acompanha um mecânico e uma mulher casada da alta sociedade numa relação destrutiva. Separe as provas dos factos reais, do texto literário e da adaptação; resumos publicitários não permitem distinguir cada nível. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1761,10 +1761,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_nine_lives_1957-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "How can framing make the viewer experience the winter landscape through the exhausted survivor's limited perception?",
+          "nb": "Hvordan kan utsnitt la seeren erfare vinterlandskapet gjennom den utmattede overlevendes begrensede persepsjon?",
+          "fr": "Comment le cadrage peut-il faire éprouver le paysage hivernal à travers la perception limitée du survivant épuisé ?",
+          "pt": "Como pode o enquadramento fazer sentir a paisagem de inverno através da perceção limitada do sobrevivente exausto?"
         },
         "options": [
           {
@@ -1797,10 +1797,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Skouen dramatizes Jan Baalsrud's wartime escape and the civilians who help him survive. Frame exhaustion and snowbound space through the survivor's limited perspective. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Skouen dramatiserer Jan Baalsruds flukt under krigen og sivilbefolkningens hjelp til å overleve. Vis utmattelse og snødekte omgivelser fra den overlevendes begrensede perspektiv. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Skouen dramatise la fuite de Jan Baalsrud pendant la guerre et l’aide des civils à sa survie. Cadrer l’épuisement et l’espace enneigé du point de vue limité du survivant. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Skouen dramatiza a fuga de Jan Baalsrud durante a guerra e a ajuda dos civis à sua sobrevivência. Enquadrar a exaustão e o espaço nevado pela perspetiva limitada do sobrevivente. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Skouen dramatizes Jan Baalsrud's wartime escape and the civilians who help him survive. Scale, visibility and physical effort can restrict what the viewer knows; constant objective panoramas distance the audience from that experience. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Skouen dramatiserer Jan Baalsruds flukt under krigen og sivilbefolkningens hjelp til å overleve. Skala, sikt og fysisk anstrengelse kan begrense seerens kunnskap; konstante objektive panoramaer skaper avstand til erfaringen. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Skouen dramatise la fuite de Jan Baalsrud pendant la guerre et l’aide des civils à sa survie. L’échelle, la visibilité et l’effort physique peuvent limiter le savoir du spectateur ; des panoramas objectifs constants l’éloignent de cette expérience. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Skouen dramatiza a fuga de Jan Baalsrud durante a guerra e a ajuda dos civis à sua sobrevivência. Escala, visibilidade e esforço físico podem limitar o conhecimento do espectador; panoramas objetivos constantes afastam-no dessa experiência. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1810,10 +1810,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_nine_lives_1957-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment develops this narrative form?",
-          "nb": "Hvilket klippeeksperiment utvikler denne fortellerformen?",
-          "fr": "Quelle expérience de montage développe cette forme narrative ?",
-          "pt": "Que experiência de montagem desenvolve esta forma narrativa?"
+          "en": "How can a survival story give civilian helpers meaningful dramatic agency rather than treating them as background?",
+          "nb": "Hvordan kan en overlevelsesfortelling gi sivile hjelpere reell dramatisk handlekraft fremfor å gjøre dem til bakgrunn?",
+          "fr": "Comment un récit de survie peut-il donner une véritable capacité d’agir aux civils venus en aide plutôt que les reléguer au décor ?",
+          "pt": "Como pode um relato de sobrevivência dar verdadeira capacidade de agir aos civis que prestam ajuda em vez de os relegar para o fundo?"
         },
         "options": [
           {
@@ -1846,10 +1846,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Skouen dramatizes Jan Baalsrud's wartime escape and the civilians who help him survive. Give the helpers' decisions dramatic weight alongside the protagonist's endurance. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Skouen dramatiserer Jan Baalsruds flukt under krigen og sivilbefolkningens hjelp til å overleve. Gi hjelpernes beslutninger dramatisk tyngde ved siden av hovedpersonens utholdenhet. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Skouen dramatise la fuite de Jan Baalsrud pendant la guerre et l’aide des civils à sa survie. Donner du poids aux décisions des sauveteurs autant qu’à l’endurance du protagoniste. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Skouen dramatiza a fuga de Jan Baalsrud durante a guerra e a ajuda dos civis à sua sobrevivência. Dar peso dramático às decisões dos ajudantes além da resistência do protagonista. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Skouen dramatizes Jan Baalsrud's wartime escape and the civilians who help him survive. Show the consequences of their independent decisions alongside the survivor's experience; a retrospective summary obscures the choices that made survival possible. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Skouen dramatiserer Jan Baalsruds flukt under krigen og sivilbefolkningens hjelp til å overleve. Vis konsekvensene av deres selvstendige beslutninger ved siden av den overlevendes erfaring; et tilbakeblikkssammendrag skjuler valgene som muliggjorde overlevelsen. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Skouen dramatise la fuite de Jan Baalsrud pendant la guerre et l’aide des civils à sa survie. Montrer les conséquences de leurs décisions à côté de l’expérience du survivant révèle leur rôle ; un résumé rétrospectif masque ces choix. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Skouen dramatiza a fuga de Jan Baalsrud durante a guerra e a ajuda dos civis à sua sobrevivência. Mostrar as consequências das suas decisões ao lado da experiência do sobrevivente revela o seu papel; um resumo retrospetivo oculta essas escolhas. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1859,10 +1859,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_nine_lives_1957-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment develops the film's perspective?",
-          "nb": "Hvilket lydeksperiment utvikler filmens perspektiv?",
-          "fr": "Quelle expérience sonore développe le point de vue du film ?",
-          "pt": "Que experiência sonora desenvolve a perspetiva do filme?"
+          "en": "What sound comparison can reveal whether a scene communicates physical exhaustion rather than triumphant adventure?",
+          "nb": "Hvilken lydsammenligning kan avdekke om en scene formidler fysisk utmattelse fremfor triumferende eventyr?",
+          "fr": "Quelle comparaison sonore peut révéler si une scène communique l’épuisement physique plutôt qu’une aventure triomphante ?",
+          "pt": "Que comparação sonora pode revelar se uma cena comunica esgotamento físico em vez de uma aventura triunfante?"
         },
         "options": [
           {
@@ -1895,10 +1895,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Skouen dramatizes Jan Baalsrud's wartime escape and the civilians who help him survive. Compare sparse weather and breath with a more musical version of an endurance scene. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Skouen dramatiserer Jan Baalsruds flukt under krigen og sivilbefolkningens hjelp til å overleve. Sammenlign sparsom værlyd og pust med en mer musikalsk versjon av en utholdenhetsscene. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Skouen dramatise la fuite de Jan Baalsrud pendant la guerre et l’aide des civils à sa survie. Comparer vent et souffle discrets à une version plus musicale d’une scène d’endurance. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Skouen dramatiza a fuga de Jan Baalsrud durante a guerra e a ajuda dos civis à sua sobrevivência. Comparar sons discretos do clima e respiração com uma versão mais musical de uma cena de resistência. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Skouen dramatizes Jan Baalsrud's wartime escape and the civilians who help him survive. Breathing and weather can place the audience close to the body's effort; comparing a musical version tests whether the score distances or strengthens that experience. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Skouen dramatiserer Jan Baalsruds flukt under krigen og sivilbefolkningens hjelp til å overleve. Pust og vær kan plassere publikum tett på kroppens anstrengelse; en musikalsk versjon tester om musikken skaper avstand eller styrker erfaringen. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Skouen dramatise la fuite de Jan Baalsrud pendant la guerre et l’aide des civils à sa survie. Le souffle et les intempéries rapprochent le public de l’effort physique ; une version musicale permet de tester si la partition éloigne ou renforce cette expérience. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Skouen dramatiza a fuga de Jan Baalsrud durante a guerra e a ajuda dos civis à sua sobrevivência. A respiração e o clima aproximam o público do esforço físico; uma versão musical testa se a partitura distancia ou reforça essa experiência. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1934,10 +1934,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_hunt_1959-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "Which framing experiment challenges the narrator's authority in a story with competing versions of events?",
+          "nb": "Hvilket bildeeksperiment utfordrer fortellerens autoritet i en historie med konkurrerende hendelsesversjoner?",
+          "fr": "Quelle expérience de cadrage remet en cause l’autorité du narrateur dans un récit aux versions concurrentes ?",
+          "pt": "Que experiência de enquadramento questiona a autoridade do narrador numa narrativa com versões concorrentes?"
         },
         "options": [
           {
@@ -1970,10 +1970,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Løchen's mountain triangle breaks narrative convention with direct address and a narrator whose reliability is uncertain. Let a character look into the lens and challenge the narrator's account. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Løchens trekantdrama i fjellet bryter fortellerkonvensjoner med direkte henvendelser og en usikker forteller. La en rollefigur se inn i objektivet og utfordre fortellerens versjon. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Le triangle amoureux de Løchen en montagne rompt les conventions avec des adresses directes et un narrateur incertain. Faire regarder un personnage dans l’objectif pour contester le récit du narrateur. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "O triângulo amoroso de Løchen na montanha rompe convenções com interpelações diretas e um narrador incerto. Deixar uma personagem olhar para a objetiva e contestar o relato do narrador. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Løchen's mountain triangle breaks narrative convention with direct address and a narrator whose reliability is uncertain. Direct address can expose narration as a constructed position; conventional coverage can leave that position unexamined. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Løchens trekantdrama i fjellet bryter fortellerkonvensjoner med direkte henvendelser og en usikker forteller. Direkte henvendelse kan synliggjøre fortellingen som en konstruert posisjon; konvensjonelle opptak kan la posisjonen stå uundersøkt. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Le triangle amoureux de Løchen en montagne rompt les conventions avec des adresses directes et un narrateur incertain. L’adresse directe peut révéler la narration comme une position construite ; une couverture conventionnelle peut laisser cette position intacte. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "O triângulo amoroso de Løchen na montanha rompe convenções com interpelações diretas e um narrador incerto. O discurso direto à câmara pode revelar a narração como uma posição construída; a cobertura convencional pode deixar essa posição intacta. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1983,10 +1983,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_hunt_1959-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment develops this narrative form?",
-          "nb": "Hvilket klippeeksperiment utvikler denne fortellerformen?",
-          "fr": "Quelle expérience de montage développe cette forme narrative ?",
-          "pt": "Que experiência de montagem desenvolve esta forma narrativa?"
+          "en": "How can editing preserve a genuine contradiction between two accounts instead of solving the mystery for the viewer?",
+          "nb": "Hvordan kan klippingen bevare en reell motsetning mellom to versjoner fremfor å løse mysteriet for seeren?",
+          "fr": "Comment le montage peut-il préserver une véritable contradiction entre deux récits au lieu de résoudre le mystère pour le spectateur ?",
+          "pt": "Como pode a montagem preservar uma verdadeira contradição entre dois relatos em vez de resolver o mistério para o espectador?"
         },
         "options": [
           {
@@ -2019,10 +2019,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Løchen's mountain triangle breaks narrative convention with direct address and a narrator whose reliability is uncertain. Construct two incompatible accounts of one event without confirming either. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Løchens trekantdrama i fjellet bryter fortellerkonvensjoner med direkte henvendelser og en usikker forteller. Bygg to uforenlige versjoner av én hendelse uten å bekrefte noen av dem. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Le triangle amoureux de Løchen en montagne rompt les conventions avec des adresses directes et un narrateur incertain. Construire deux versions incompatibles d’un événement sans en confirmer aucune. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "O triângulo amoroso de Løchen na montanha rompe convenções com interpelações diretas e um narrador incerto. Construir duas versões incompatíveis de um acontecimento sem confirmar nenhuma. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Løchen's mountain triangle breaks narrative convention with direct address and a narrator whose reliability is uncertain. Giving each version coherent dramatic evidence without privileging either lets the audience confront uncertainty; a definitive correction closes that interpretive space. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Løchens trekantdrama i fjellet bryter fortellerkonvensjoner med direkte henvendelser og en usikker forteller. Sammenhengende dramatisk belegg for begge versjoner, uten å privilegere én, lar publikum møte usikkerheten; en endelig korreksjon lukker tolkningsrommet. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Le triangle amoureux de Løchen en montagne rompt les conventions avec des adresses directes et un narrateur incertain. Donner à chaque version des éléments dramatiques cohérents sans en privilégier une confronte le public à l’incertitude ; une correction définitive ferme cet espace. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "O triângulo amoroso de Løchen na montanha rompe convenções com interpelações diretas e um narrador incerto. Dar a cada versão elementos dramáticos coerentes sem privilegiar uma confronta o público com a incerteza; uma correção definitiva fecha esse espaço. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2032,10 +2032,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_hunt_1959-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment develops the film's perspective?",
-          "nb": "Hvilket lydeksperiment utvikler filmens perspektiv?",
-          "fr": "Quelle expérience sonore développe le point de vue du film ?",
-          "pt": "Que experiência sonora desenvolve a perspetiva do filme?"
+          "en": "How could a narrator's voice produce a second, conflicting layer of meaning over the images?",
+          "nb": "Hvordan kan fortellerstemmen skape et nytt, motstridende betydningslag over bildene?",
+          "fr": "Comment la voix du narrateur peut-elle produire un second niveau de sens contradictoire avec les images ?",
+          "pt": "Como pode a voz do narrador produzir uma segunda camada de sentido em conflito com as imagens?"
         },
         "options": [
           {
@@ -2068,10 +2068,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Løchen's mountain triangle breaks narrative convention with direct address and a narrator whose reliability is uncertain. Experiment with narration that contradicts rather than repeats the image. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Løchens trekantdrama i fjellet bryter fortellerkonvensjoner med direkte henvendelser og en usikker forteller. Eksperimenter med fortellerstemme som motsier bildet i stedet for å gjenta det. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Le triangle amoureux de Løchen en montagne rompt les conventions avec des adresses directes et un narrateur incertain. Expérimenter une voix narrative qui contredit plutôt que répète l’image. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "O triângulo amoroso de Løchen na montanha rompe convenções com interpelações diretas e um narrador incerto. Experimentar uma voz narrativa que contradiz a imagem em vez de a repetir. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Løchen's mountain triangle breaks narrative convention with direct address and a narrator whose reliability is uncertain. A productive mismatch between words and images makes the reliability of narration itself a question; a literal description merely duplicates visible information. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Løchens trekantdrama i fjellet bryter fortellerkonvensjoner med direkte henvendelser og en usikker forteller. Et produktivt misforhold mellom ord og bilder gjør fortellerens pålitelighet til et spørsmål; bokstavelig beskrivelse gjentar bare synlig informasjon. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Le triangle amoureux de Løchen en montagne rompt les conventions avec des adresses directes et un narrateur incertain. Un décalage productif entre les mots et les images interroge la fiabilité de la narration ; une description littérale ne fait que répéter l’information visible. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "O triângulo amoroso de Løchen na montanha rompe convenções com interpelações diretas e um narrador incerto. Um desfasamento produtivo entre palavras e imagens questiona a fiabilidade da narração; uma descrição literal apenas repete informação visível. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2107,10 +2107,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_hunger_1966-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "How can a city encounter be framed to communicate the writer's changing perception of his surroundings?",
+          "nb": "Hvordan kan et møte i byen filmes slik at forfatterens skiftende oppfatning av omgivelsene blir merkbar?",
+          "fr": "Comment cadrer une rencontre urbaine pour communiquer la perception changeante de l’écrivain ?",
+          "pt": "Como enquadrar um encontro urbano para comunicar a perceção mutável do escritor?"
         },
         "options": [
           {
@@ -2143,10 +2143,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Per Oscarsson won the Cannes acting prize; Henning Kristiansen photographed the film and Krzysztof Komeda composed its music. Let urban encounters reflect the writer's unstable perception. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Per Oscarsson vant skuespillerprisen i Cannes; Henning Kristiansen sto for foto og Krzysztof Komeda for musikken. La møter i byen gjenspeile forfatterens ustabile persepsjon. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Per Oscarsson a remporté le prix d’interprétation à Cannes ; Henning Kristiansen signe l’image et Krzysztof Komeda la musique. Faire refléter la perception instable de l’écrivain par les rencontres urbaines. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Per Oscarsson venceu o prémio de interpretação em Cannes; Henning Kristiansen assinou a fotografia e Krzysztof Komeda a música. Fazer os encontros urbanos refletirem a perceção instável do escritor. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Per Oscarsson won the Cannes acting prize; Henning Kristiansen photographed the film and Krzysztof Komeda composed its music. Changes in distance, attention and framing can make perception part of the drama; an invariant observational viewpoint weakens that subjectivity. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Per Oscarsson vant skuespillerprisen i Cannes; Henning Kristiansen sto for foto og Krzysztof Komeda for musikken. Endringer i avstand, oppmerksomhet og utsnitt kan gjøre persepsjonen til en del av dramaet; en uforanderlig observerende synsvinkel svekker subjektiviteten. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Per Oscarsson a remporté le prix d’interprétation à Cannes ; Henning Kristiansen signe l’image et Krzysztof Komeda la musique. Les variations de distance, d’attention et de cadrage peuvent intégrer la perception au drame ; un point de vue observationnel invariable affaiblit cette subjectivité. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Per Oscarsson venceu o prémio de interpretação em Cannes; Henning Kristiansen assinou a fotografia e Krzysztof Komeda a música. Variações de distância, atenção e enquadramento podem integrar a perceção no drama; um ponto de vista observacional invariável enfraquece essa subjetividade. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2156,10 +2156,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_hunger_1966-research",
         "area": "research",
         "prompt": {
-          "en": "Which research or rehearsal approach best addresses this case?",
-          "nb": "Hvilken research- eller prøveform passer best her?",
-          "fr": "Quelle approche de recherche ou de répétition convient le mieux ?",
-          "pt": "Que abordagem de pesquisa ou ensaio é mais adequada?"
+          "en": "How should rehearsals communicate exhaustion while safeguarding the performer's physical wellbeing?",
+          "nb": "Hvordan bør prøvene formidle utmattelse samtidig som skuespillerens fysiske helse ivaretas?",
+          "fr": "Comment les répétitions doivent-elles communiquer l’épuisement tout en protégeant la santé physique de l’interprète ?",
+          "pt": "Como devem os ensaios comunicar o esgotamento protegendo a saúde física do intérprete?"
         },
         "options": [
           {
@@ -2192,10 +2192,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Per Oscarsson won the Cannes acting prize; Henning Kristiansen photographed the film and Krzysztof Komeda composed its music. Rehearse physical exhaustion safely through performance and makeup, not deprivation. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Per Oscarsson vant skuespillerprisen i Cannes; Henning Kristiansen sto for foto og Krzysztof Komeda for musikken. Øv på fysisk utmattelse trygt gjennom spill og sminke, ikke matmangel. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Per Oscarsson a remporté le prix d’interprétation à Cannes ; Henning Kristiansen signe l’image et Krzysztof Komeda la musique. Répéter l’épuisement en sécurité par le jeu et le maquillage, sans privation. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Per Oscarsson venceu o prémio de interpretação em Cannes; Henning Kristiansen assinou a fotografia e Krzysztof Komeda a música. Ensaiar a exaustão em segurança através da interpretação e maquilhagem, sem privação. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Per Oscarsson won the Cannes acting prize; Henning Kristiansen photographed the film and Krzysztof Komeda composed its music. Safe performance methods can express exhaustion through attention, posture and makeup; physical deprivation is neither necessary nor an acceptable shortcut. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Per Oscarsson vant skuespillerprisen i Cannes; Henning Kristiansen sto for foto og Krzysztof Komeda for musikken. Trygge spillmetoder kan uttrykke utmattelse gjennom oppmerksomhet, holdning og sminke; fysisk deprivasjon er verken nødvendig eller en akseptabel snarvei. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Per Oscarsson a remporté le prix d’interprétation à Cannes ; Henning Kristiansen signe l’image et Krzysztof Komeda la musique. Des méthodes de jeu sûres expriment l’épuisement par l’attention, la posture et le maquillage ; la privation physique n’est ni nécessaire ni acceptable. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Per Oscarsson venceu o prémio de interpretação em Cannes; Henning Kristiansen assinou a fotografia e Krzysztof Komeda a música. Métodos de interpretação seguros exprimem o esgotamento pela atenção, postura e maquilhagem; a privação física não é necessária nem aceitável. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2205,10 +2205,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_hunger_1966-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment develops the film's perspective?",
-          "nb": "Hvilket lydeksperiment utvikler filmens perspektiv?",
-          "fr": "Quelle expérience sonore développe le point de vue du film ?",
-          "pt": "Que experiência sonora desenvolve a perspetiva do filme?"
+          "en": "Which musical experiment could reinforce the writer's subjective experience without explaining every encounter?",
+          "nb": "Hvilket musikalsk eksperiment kan styrke forfatterens subjektive erfaring uten å forklare hvert møte?",
+          "fr": "Quelle expérience musicale peut renforcer l’expérience subjective de l’écrivain sans expliquer chaque rencontre ?",
+          "pt": "Que experiência musical pode reforçar a experiência subjetiva do escritor sem explicar cada encontro?"
         },
         "options": [
           {
@@ -2241,10 +2241,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Per Oscarsson won the Cannes acting prize; Henning Kristiansen photographed the film and Krzysztof Komeda composed its music. Test a restrained musical motif against the writer's subjective city experience. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Per Oscarsson vant skuespillerprisen i Cannes; Henning Kristiansen sto for foto og Krzysztof Komeda for musikken. Prøv et tilbakeholdent musikalsk motiv mot forfatterens subjektive byopplevelse. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Per Oscarsson a remporté le prix d’interprétation à Cannes ; Henning Kristiansen signe l’image et Krzysztof Komeda la musique. Tester un motif musical discret face à l’expérience urbaine subjective de l’écrivain. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Per Oscarsson venceu o prémio de interpretação em Cannes; Henning Kristiansen assinou a fotografia e Krzysztof Komeda a música. Testar um motivo musical contido perante a experiência urbana subjetiva do escritor. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Per Oscarsson won the Cannes acting prize; Henning Kristiansen photographed the film and Krzysztof Komeda composed its music. A restrained recurring motif can shift in meaning with the character's state; assigning music to locations alone makes the soundtrack a geographical label. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Per Oscarsson vant skuespillerprisen i Cannes; Henning Kristiansen sto for foto og Krzysztof Komeda for musikken. Et tilbakeholdent, tilbakevendende motiv kan skifte betydning med figurens tilstand; musikk knyttet bare til steder gjør lydsporet til en geografisk merkelapp. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Per Oscarsson a remporté le prix d’interprétation à Cannes ; Henning Kristiansen signe l’image et Krzysztof Komeda la musique. Un motif récurrent discret peut changer de sens avec l’état du personnage ; associer la musique uniquement aux lieux réduit le son à une étiquette géographique. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Per Oscarsson venceu o prémio de interpretação em Cannes; Henning Kristiansen assinou a fotografia e Krzysztof Komeda a música. Um motivo recorrente discreto pode mudar de significado com o estado da personagem; associar música apenas aos locais reduz o som a uma etiqueta geográfica. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2280,10 +2280,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_remonstrance_1972-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment develops this narrative form?",
-          "nb": "Hvilket klippeeksperiment utvikler denne fortellerformen?",
-          "fr": "Quelle expérience de montage développe cette forme narrative ?",
-          "pt": "Que experiência de montagem desenvolve esta forma narrativa?"
+          "en": "How should five interchangeable film modules be designed if they must remain intelligible in different orders?",
+          "nb": "Hvordan bør fem ombyttbare filmmoduler utformes dersom de skal være forståelige i ulike rekkefølger?",
+          "fr": "Comment concevoir cinq modules filmiques interchangeables pour qu’ils restent intelligibles dans des ordres différents ?",
+          "pt": "Como conceber cinco módulos fílmicos intercambiáveis para continuarem inteligíveis em ordens diferentes?"
         },
         "options": [
           {
@@ -2316,10 +2316,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Five reels can be screened in different orders, yielding 120 possible sequences. Design five modules with beginnings and endings that remain intelligible in different orders. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Fem filmruller kan vises i ulik rekkefølge, noe som gir 120 mulige sekvenser. Utform fem moduler med begynnelser og avslutninger som gir mening i ulik rekkefølge. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Cinq bobines peuvent être projetées dans différents ordres, donnant 120 séquences possibles. Concevoir cinq modules dont les débuts et fins restent intelligibles dans différents ordres. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Cinco bobinas podem ser projetadas em ordens diferentes, criando 120 sequências possíveis. Conceber cinco módulos cujos inícios e finais permanecem inteligíveis em ordens diferentes. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Five reels can be screened in different orders, yielding 120 possible sequences. Each module needs enough internal orientation and open connections to neighboring modules; a strictly dependent plot defeats the variable-order experiment. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Fem filmruller kan vises i ulik rekkefølge, noe som gir 120 mulige sekvenser. Hver modul trenger tilstrekkelig intern orientering og åpne forbindelser til nabomoduler; et strengt avhengig plott motvirker eksperimentet med variabel rekkefølge. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Cinq bobines peuvent être projetées dans différents ordres, donnant 120 séquences possibles. Chaque module exige une orientation interne suffisante et des liens ouverts avec les autres ; une intrigue strictement dépendante contrarie l’expérience d’ordre variable. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Cinco bobinas podem ser projetadas em ordens diferentes, criando 120 sequências possíveis. Cada módulo exige orientação interna suficiente e ligações abertas aos restantes; um enredo estritamente dependente contraria a experiência de ordem variável. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2329,10 +2329,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_remonstrance_1972-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "How can a filmed scene make the relationship between the crew's working space and the fiction visible?",
+          "nb": "Hvordan kan en filmscene synliggjøre forholdet mellom stabens arbeidsrom og fiksjonen?",
+          "fr": "Comment une scène filmée peut-elle rendre visible le rapport entre l’espace de travail de l’équipe et la fiction ?",
+          "pt": "Como pode uma cena filmada tornar visível a relação entre o espaço de trabalho da equipa e a ficção?"
         },
         "options": [
           {
@@ -2365,10 +2365,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Five reels can be screened in different orders, yielding 120 possible sequences. Distinguish a film crew's working space from the political fiction it stages, then test their overlap. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Fem filmruller kan vises i ulik rekkefølge, noe som gir 120 mulige sekvenser. Skill filmstabens arbeidsrom fra den politiske fiksjonen den iscenesetter, og prøv deretter overlapping. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Cinq bobines peuvent être projetées dans différents ordres, donnant 120 séquences possibles. Distinguer l’espace de travail de l’équipe de la fiction politique qu’elle met en scène, puis tester leur chevauchement. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Cinco bobinas podem ser projetadas em ordens diferentes, criando 120 sequências possíveis. Distinguir o espaço de trabalho da equipa da ficção política que encena e testar a sobreposição. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Five reels can be screened in different orders, yielding 120 possible sequences. Establishing distinguishable layers lets a later overlap become an intentional formal intervention; hiding the crew removes the contrast the experiment investigates. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Fem filmruller kan vises i ulik rekkefølge, noe som gir 120 mulige sekvenser. Å etablere adskilte nivåer gjør en senere overlapping til et bevisst formgrep; å skjule staben fjerner kontrasten eksperimentet undersøker. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Cinq bobines peuvent être projetées dans différents ordres, donnant 120 séquences possibles. Établir des niveaux distincts permet un chevauchement intentionnel ; dissimuler l’équipe supprime le contraste étudié par l’expérience. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Cinco bobinas podem ser projetadas em ordens diferentes, criando 120 sequências possíveis. Estabelecer níveis distintos permite uma sobreposição intencional; ocultar a equipa elimina o contraste investigado pela experiência. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2378,10 +2378,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_remonstrance_1972-research",
         "area": "research",
         "prompt": {
-          "en": "Which research or rehearsal approach best addresses this case?",
-          "nb": "Hvilken research- eller prøveform passer best her?",
-          "fr": "Quelle approche de recherche ou de répétition convient le mieux ?",
-          "pt": "Que abordagem de pesquisa ou ensaio é mais adequada?"
+          "en": "How can a production team test whether changing the reel order changes the political meaning rather than just the duration?",
+          "nb": "Hvordan kan filmteamet teste om en endret aktrekkefølge påvirker den politiske meningen og ikke bare spilletiden?",
+          "fr": "Comment une équipe peut-elle vérifier si l’ordre des bobines modifie le sens politique plutôt que la seule durée ?",
+          "pt": "Como pode uma equipa testar se a ordem das bobinas altera o sentido político e não apenas a duração?"
         },
         "options": [
           {
@@ -2414,10 +2414,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Five reels can be screened in different orders, yielding 120 possible sequences. Compare two reel orders and record how each changes the political interpretation. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Fem filmruller kan vises i ulik rekkefølge, noe som gir 120 mulige sekvenser. Sammenlign to rullerekkefølger og noter hvordan de endrer den politiske tolkningen. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Cinq bobines peuvent être projetées dans différents ordres, donnant 120 séquences possibles. Comparer deux ordres de bobines et noter leurs effets sur l’interprétation politique. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Cinco bobinas podem ser projetadas em ordens diferentes, criando 120 sequências possíveis. Comparar duas ordens de bobinas e registar os efeitos na interpretação política. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Five reels can be screened in different orders, yielding 120 possible sequences. Comparing specific transitions and recording interpretation in two arrangements reveals how juxtaposition changes meaning; runtime comparison alone cannot answer that question. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Fem filmruller kan vises i ulik rekkefølge, noe som gir 120 mulige sekvenser. Sammenligning av konkrete overganger og registrering av tolkning i to rekkefølger viser hvordan sammenstilling endrer mening; spilletid alene kan ikke besvare spørsmålet. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Cinq bobines peuvent être projetées dans différents ordres, donnant 120 séquences possibles. Comparer les transitions et noter les interprétations de deux ordres montre comment la juxtaposition modifie le sens ; la durée seule ne répond pas à la question. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Cinco bobinas podem ser projetadas em ordens diferentes, criando 120 sequências possíveis. Comparar transições e registar interpretações em duas ordens mostra como a justaposição altera o sentido; a duração não responde à questão. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2453,10 +2453,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_pinchcliffe_grand_prix_1975-animation",
         "area": "animation",
         "prompt": {
-          "en": "Which animation method supports this exercise?",
-          "nb": "Hvilken animasjonsmetode støtter øvelsen?",
-          "fr": "Quelle méthode d’animation sert cet exercice ?",
-          "pt": "Que método de animação serve este exercício?"
+          "en": "What animation workflow gives precise control over the acceleration and timing of miniature action?",
+          "nb": "Hvilken animasjonsarbeidsflyt gir presis kontroll over akselerasjon og timing i miniatyrhandlingen?",
+          "fr": "Quel processus d’animation permet un contrôle précis de l’accélération et du rythme de l’action miniature ?",
+          "pt": "Que processo de animação permite controlar com precisão a aceleração e o ritmo da ação em miniatura?"
         },
         "options": [
           {
@@ -2489,10 +2489,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Caprino combined real-time puppetry with frame-by-frame animation and front projection; Sandemose built the racing car model. Use frame-by-frame increments for a precisely timed miniature action. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Caprino kombinerte sanntidsdukkespill med enkeltbildeanimasjon og frontprojeksjon; Sandemose bygget racerbilen i modell. Bruk enkeltbildebevegelser til en presist tidsstyrt miniatyrhandling. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Caprino combinait marionnettes en temps réel, animation image par image et projection frontale ; Sandemose construisit le modèle de voiture. Utiliser des incréments image par image pour une action miniature précisément rythmée. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Caprino combinou marionetas em tempo real, animação fotograma a fotograma e projeção frontal; Sandemose construiu o modelo do carro. Usar incrementos fotograma a fotograma para uma ação em miniatura com ritmo preciso. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Caprino combined real-time puppetry with frame-by-frame animation and front projection; Sandemose built the racing car model. Frame-by-frame displacement allows a planned acceleration curve and consistent timing; continuous filming cannot provide that same control over each exposure. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Caprino kombinerte sanntidsdukkespill med enkeltbildeanimasjon og frontprojeksjon; Sandemose bygget racerbilen i modell. Forskyvning bilde for bilde gir en planlagt akselerasjonskurve og konsekvent timing; kontinuerlig filming gir ikke tilsvarende kontroll over hver eksponering. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Caprino combinait marionnettes en temps réel, animation image par image et projection frontale ; Sandemose construisit le modèle de voiture. Le déplacement image par image permet une courbe d’accélération planifiée et un rythme constant ; filmer en continu n’offre pas le même contrôle de chaque exposition. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Caprino combinou marionetas em tempo real, animação fotograma a fotograma e projeção frontal; Sandemose construiu o modelo do carro. O deslocamento fotograma a fotograma permite planear a curva de aceleração e o ritmo; filmar continuamente não oferece o mesmo controlo de cada exposição. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2502,10 +2502,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_pinchcliffe_grand_prix_1975-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "What camera test reveals whether a projected background and a foreground puppet look like one coherent space?",
+          "nb": "Hvilken kameratest avdekker om en projisert bakgrunn og en dukke i forgrunnen framstår som ett sammenhengende rom?",
+          "fr": "Quel essai caméra révèle si un fond projeté et une marionnette au premier plan forment un espace cohérent ?",
+          "pt": "Que teste de câmara revela se um fundo projetado e uma marioneta em primeiro plano formam um espaço coerente?"
         },
         "options": [
           {
@@ -2538,10 +2538,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Caprino combined real-time puppetry with frame-by-frame animation and front projection; Sandemose built the racing car model. Test alignment of a projected background and a foreground puppet. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Caprino kombinerte sanntidsdukkespill med enkeltbildeanimasjon og frontprojeksjon; Sandemose bygget racerbilen i modell. Test justering av projisert bakgrunn mot en dukke i forgrunnen. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Caprino combinait marionnettes en temps réel, animation image par image et projection frontale ; Sandemose construisit le modèle de voiture. Tester l’alignement d’un fond projeté et d’une marionnette au premier plan. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Caprino combinou marionetas em tempo real, animação fotograma a fotograma e projeção frontal; Sandemose construiu o modelo do carro. Testar o alinhamento de um fundo projetado com uma marioneta em primeiro plano. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Caprino combined real-time puppetry with frame-by-frame animation and front projection; Sandemose built the racing car model. A combined test exposes mismatches in perspective, scale and lighting that are invisible when the elements are approved separately. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Caprino kombinerte sanntidsdukkespill med enkeltbildeanimasjon og frontprojeksjon; Sandemose bygget racerbilen i modell. En samlet test avdekker misforhold i perspektiv, skala og lys som ikke oppdages når elementene godkjennes hver for seg. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Caprino combinait marionnettes en temps réel, animation image par image et projection frontale ; Sandemose construisit le modèle de voiture. Un essai combiné révèle les écarts de perspective, d’échelle et d’éclairage invisibles lorsque les éléments sont validés séparément. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Caprino combinou marionetas em tempo real, animação fotograma a fotograma e projeção frontal; Sandemose construiu o modelo do carro. Um teste combinado revela desajustes de perspetiva, escala e iluminação invisíveis quando os elementos são aprovados separadamente. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2551,10 +2551,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_pinchcliffe_grand_prix_1975-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment develops this narrative form?",
-          "nb": "Hvilket klippeeksperiment utvikler denne fortellerformen?",
-          "fr": "Quelle expérience de montage développe cette forme narrative ?",
-          "pt": "Que experiência de montagem desenvolve esta forma narrativa?"
+          "en": "How can a miniature race montage become faster without making the track and competitors' positions impossible to follow?",
+          "nb": "Hvordan kan en miniatyr-løpsmontasje få høyere tempo uten at banen og konkurrentenes posisjoner blir umulige å følge?",
+          "fr": "Comment accélérer le montage d’une course miniature sans perdre la lisibilité du circuit et de la position des concurrents ?",
+          "pt": "Como acelerar a montagem de uma corrida em miniatura sem perder a leitura da pista e das posições dos concorrentes?"
         },
         "options": [
           {
@@ -2587,10 +2587,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Caprino combined real-time puppetry with frame-by-frame animation and front projection; Sandemose built the racing car model. Establish the miniature track's geography before accelerating the race montage. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Caprino kombinerte sanntidsdukkespill med enkeltbildeanimasjon og frontprojeksjon; Sandemose bygget racerbilen i modell. Etabler miniatyrbanens geografi før tempoet i løpsmontasjen økes. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Caprino combinait marionnettes en temps réel, animation image par image et projection frontale ; Sandemose construisit le modèle de voiture. Établir la géographie du circuit miniature avant d’accélérer le montage de la course. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Caprino combinou marionetas em tempo real, animação fotograma a fotograma e projeção frontal; Sandemose construiu o modelo do carro. Estabelecer a geografia da pista em miniatura antes de acelerar a montagem da corrida. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Caprino combined real-time puppetry with frame-by-frame animation and front projection; Sandemose built the racing car model. Establishing geography before accelerating lets the viewer interpret close-ups and screen direction as changing race positions; detail alone lacks spatial anchors. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Caprino kombinerte sanntidsdukkespill med enkeltbildeanimasjon og frontprojeksjon; Sandemose bygget racerbilen i modell. Å etablere geografien før tempoet økes lar seeren tolke nærbilder og skjermretning som endrede løpsposisjoner; detaljer alene mangler romlige holdepunkter. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Caprino combinait marionnettes en temps réel, animation image par image et projection frontale ; Sandemose construisit le modèle de voiture. Établir la géographie avant d’accélérer permet de lire les gros plans et directions comme des changements de position ; les détails seuls manquent de repères. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Caprino combinou marionetas em tempo real, animação fotograma a fotograma e projeção frontal; Sandemose construiu o modelo do carro. Estabelecer a geografia antes de acelerar permite ler primeiros planos e direções como mudanças de posição; os detalhes isolados carecem de referências espaciais. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2626,10 +2626,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_betrayal_1981-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "How can the camera keep Kamilla's limited access to an adult conflict central to the scene?",
+          "nb": "Hvordan kan kameraet bevare Kamillas begrensede tilgang til de voksnes konflikt som scenens sentrum?",
+          "fr": "Comment la caméra peut-elle maintenir l’accès limité de Kamilla au conflit des adultes au centre de la scène ?",
+          "pt": "Como pode a câmara manter o acesso limitado de Kamilla ao conflito dos adultos no centro da cena?"
         },
         "options": [
           {
@@ -2662,10 +2662,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Løkkeberg depicts the breakup of a postwar family through Kamilla's childhood perspective. Frame adult conflict through what Kamilla can observe from her position. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Løkkeberg skildrer en families oppløsning i etterkrigstiden gjennom Kamillas barneblikk. Vis de voksnes konflikt gjennom det Kamilla kan observere fra sin posisjon. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Løkkeberg dépeint la rupture d’une famille d’après-guerre à travers le regard de l’enfant Kamilla. Cadrer le conflit des adultes à travers ce que Kamilla peut observer de sa position. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Løkkeberg retrata a rutura de uma família do pós-guerra pelo olhar infantil de Kamilla. Enquadrar o conflito dos adultos através do que Kamilla consegue observar da sua posição. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Løkkeberg depicts the breakup of a postwar family through Kamilla's childhood perspective. A child's viewing position makes partial access to information expressive; filming the entire adult conversation first shifts knowledge away from her viewpoint. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Løkkeberg skildrer en families oppløsning i etterkrigstiden gjennom Kamillas barneblikk. Barnets synsposisjon gjør begrenset informasjon uttrykksfull; å filme hele voksensamtalen først flytter kunnskapen bort fra hennes perspektiv. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Løkkeberg dépeint la rupture d’une famille d’après-guerre à travers le regard de l’enfant Kamilla. La position de regard de l’enfant rend expressif son accès partiel à l’information ; filmer d’abord toute la conversation adulte déplace le savoir hors de son point de vue. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Løkkeberg retrata a rutura de uma família do pós-guerra pelo olhar infantil de Kamilla. A posição do olhar da criança torna expressivo o acesso parcial à informação; filmar primeiro toda a conversa dos adultos desloca o conhecimento da sua perspetiva. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2675,10 +2675,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_betrayal_1981-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment develops this narrative form?",
-          "nb": "Hvilket klippeeksperiment utvikler denne fortellerformen?",
-          "fr": "Quelle expérience de montage développe cette forme narrative ?",
-          "pt": "Que experiência de montagem desenvolve esta forma narrativa?"
+          "en": "How can small events accumulate into Kamilla's changing understanding of her family?",
+          "nb": "Hvordan kan små hendelser gradvis bygge opp Kamillas endrede forståelse av familien?",
+          "fr": "Comment de petits événements peuvent-ils construire progressivement la compréhension changeante que Kamilla a de sa famille ?",
+          "pt": "Como podem pequenos acontecimentos construir gradualmente a compreensão mutável de Kamilla sobre a família?"
         },
         "options": [
           {
@@ -2711,10 +2711,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Løkkeberg depicts the breakup of a postwar family through Kamilla's childhood perspective. Let the child's small encounters accumulate into an understanding of family change. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Løkkeberg skildrer en families oppløsning i etterkrigstiden gjennom Kamillas barneblikk. La barnets små møter bygge opp en forståelse av familiens endring. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Løkkeberg dépeint la rupture d’une famille d’après-guerre à travers le regard de l’enfant Kamilla. Laisser les petites rencontres de l’enfant construire une compréhension du changement familial. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Løkkeberg retrata a rutura de uma família do pós-guerra pelo olhar infantil de Kamilla. Deixar os pequenos encontros da criança construir uma compreensão da mudança familiar. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Løkkeberg depicts the breakup of a postwar family through Kamilla's childhood perspective. Accumulated observations let the audience discover change alongside the child; organizing only around adult decisions replaces that discovery with explanation. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Løkkeberg skildrer en families oppløsning i etterkrigstiden gjennom Kamillas barneblikk. Oppsamlede observasjoner lar publikum oppdage endringen sammen med barnet; organisering bare rundt voksnes beslutninger erstatter oppdagelsen med forklaring. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Løkkeberg dépeint la rupture d’une famille d’après-guerre à travers le regard de l’enfant Kamilla. L’accumulation d’observations permet au public de découvrir le changement avec l’enfant ; une structure centrée sur les décisions adultes remplace cette découverte par l’explication. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Løkkeberg retrata a rutura de uma família do pós-guerra pelo olhar infantil de Kamilla. A acumulação de observações permite ao público descobrir a mudança com a criança; uma estrutura centrada nas decisões dos adultos substitui a descoberta pela explicação. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2724,10 +2724,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_betrayal_1981-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment develops the film's perspective?",
-          "nb": "Hvilket lydeksperiment utvikler filmens perspektiv?",
-          "fr": "Quelle expérience sonore développe le point de vue du film ?",
-          "pt": "Que experiência sonora desenvolve a perspetiva do filme?"
+          "en": "How can overheard adult dialogue express what Kamilla does not fully understand?",
+          "nb": "Hvordan kan delvis overhørt voksentale uttrykke det Kamilla ikke fullt ut forstår?",
+          "fr": "Comment des paroles adultes partiellement entendues peuvent-elles exprimer ce que Kamilla ne comprend pas entièrement ?",
+          "pt": "Como pode o diálogo dos adultos parcialmente ouvido expressar o que Kamilla não compreende por completo?"
         },
         "options": [
           {
@@ -2760,10 +2760,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Løkkeberg depicts the breakup of a postwar family through Kamilla's childhood perspective. Use partially heard adult speech to explore the child's incomplete knowledge. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Løkkeberg skildrer en families oppløsning i etterkrigstiden gjennom Kamillas barneblikk. Bruk delvis overhørt voksentale til å utforske barnets ufullstendige kunnskap. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Løkkeberg dépeint la rupture d’une famille d’après-guerre à travers le regard de l’enfant Kamilla. Utiliser des paroles adultes partiellement entendues pour explorer le savoir incomplet de l’enfant. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Løkkeberg retrata a rutura de uma família do pós-guerra pelo olhar infantil de Kamilla. Usar falas adultas parcialmente ouvidas para explorar o conhecimento incompleto da criança. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Løkkeberg depicts the breakup of a postwar family through Kamilla's childhood perspective. Distance, obstruction and selective intelligibility make the soundtrack share her incomplete knowledge; uniformly clear dialogue gives viewers information beyond her experience. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Løkkeberg skildrer en families oppløsning i etterkrigstiden gjennom Kamillas barneblikk. Avstand, hindringer og selektiv tydelighet lar lydsporet dele hennes ufullstendige kunnskap; like tydelige replikker gir seeren informasjon utover hennes erfaring. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Løkkeberg dépeint la rupture d’une famille d’après-guerre à travers le regard de l’enfant Kamilla. Distance, obstacles et intelligibilité sélective font partager son savoir incomplet ; des dialogues uniformément clairs donnent au public plus d’information qu’à elle. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Løkkeberg retrata a rutura de uma família do pós-guerra pelo olhar infantil de Kamilla. Distância, obstáculos e inteligibilidade seletiva fazem partilhar o seu conhecimento incompleto; diálogos uniformemente claros dão ao público mais informação do que a ela. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
