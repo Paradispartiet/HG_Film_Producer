@@ -61,3 +61,7 @@
 ### Workshop completion
 
 All 32 requested definitions have three editorial production exercises in Norwegian, English, French and Portuguese (96 exercises, 288 answer alternatives). The registry includes the Norwegian workshop module. Structural validation checks unique film and question IDs, one best answer per question, three alternatives, four nonempty translations and resolved source IDs. Source links support film premises or selected documented practices; the proposed production experiments are interpretive. Full build, browser and editorial verification remain pending. No claim of tested library playback.
+
+### Textbook comparative studies
+
+All 32 films now have thematic comparative placements in the existing Film History reader. A separate registry leaves the thirty canonical chapters and their audited reference matrices unchanged. Retrospective war films and cross-national genre comparisons are explicitly identified as comparative, not chapter-period or national-production claims. The reader resolves existing Atlas identities by the film definition rather than assuming all newly proposed IDs were admitted. This is a reading guide, not a new source-verified textbook essay or a completed editorial review.
