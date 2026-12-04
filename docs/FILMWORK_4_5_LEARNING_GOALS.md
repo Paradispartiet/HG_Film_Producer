@@ -5,3 +5,7 @@ Optional long-term absolute targets for completed workshops, valid answered exer
 ## Focused local verification
 
 On 2026-12-04, 16 exact GitHub source/test blobs from the 4.5 branch were reproduced in an isolated local environment and individually matched by Git blob SHA. Compiled with TypeScript using the repository's strict ES2022/NodeNext, noUncheckedIndexedAccess and exactOptionalPropertyTypes options. Node's test runner passed all 15 tests: review room 4, learning report 4, history timeline 3, learning goals 4. This is core-only evidence, not a full application build or browser run. The shared four-language Chromium/WebKit smoke now also exercises optional goal creation, real workshop completion, live progress, persisted targets after reload and independent goal deletion. Browser execution remains pending.
+
+## Browser runner capacity
+
+4.4 run 47402844893, WebKit shard 5 (job 145298444192), logged 281 successful journeys of 307 expected and zero logged test failures before cancellation approximately 60 minutes after the job began. The existing 60-minute limit is the likely cause. The 4.5 candidate increases both browser job limits to 120 minutes while keeping all eight shards per engine, the same four-language coverage, and the existing deployment gate. No new workflow run is started by this feature-branch commit. Rechecked the 16 local source and test blob hashes against the feature branch and compiled with local TypeScript 5.8.3 and Node 22.16.0: 15/15 core tests passed, zero failures. Full browser verification remains outstanding.
