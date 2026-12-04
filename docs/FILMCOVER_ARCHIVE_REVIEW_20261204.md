@@ -19,3 +19,13 @@ Registry: 60 records, 53 configured for preview image display, seven source-only
 - Pather Panchali: https://commons.wikimedia.org/wiki/File:Publicity_still_from_Pather_Panchali.jpg is a publicity still, not a poster; distinct rights assessment required.
 
 Merged main commit f808ae56ec67f6da3170e929f16112572aec65b3 into the pilot at 2e091dff5f63ad70f1456003b28af7a8862d616d; retained the newer main audit, including its exact calendar date allowance and personal-study controls. No deploy or rights approval implied.
+
+## Verified posters pending atlas identity — 2026-12-04
+
+- Opening Night (1977): https://commons.wikimedia.org/wiki/File:Opening_Night_(1977_poster).jpg — alternate theatrical release poster, 1961 × 2969, Faces Distribution Corp., designer unknown, Heritage Auctions scan; Commons marks US PD for missing notice. File revision 1053730578.
+- Eraserhead (1977): https://commons.wikimedia.org/wiki/File:Eraserhead_-_Filmex_%2777_poster.jpg — original March 1977 Filmex premiere poster, 2270 × 2932, Filmex, Heritage Auctions lot 86337; Commons marks US PD for missing notice. Alternative: https://commons.wikimedia.org/wiki/File:Eraserhead.jpg — Libra Films poster, 1786 × 2354, US PD marking, revision 984140522.
+- Neither title was found in the current scenario seed, representation coverage registry, early cinema or priority indie expansions, or filmScenarios.ts. Do not treat these searches as an exhaustive runtime inventory; verify actual catalogue IDs or admit films through the normal editorial process before integration. No registry count increase.
+- Queen Elizabeth (1912): https://www.bdcmuseum.org.uk/explore/item/40431/ — museum catalogue item 40431, postcard reproducing a film advertising illustration. Reproduction date and artwork/image rights are not verified. Source lead only.
+- Nosferatu (1922): https://commons.wikimedia.org/wiki/Category:Nosferatu — category contains stills and logos, not a verified 1922 original poster. Do not use the 2024 poster or AI-generated streaming artwork for the 1922 film.
+
+Current count: 68 registry records, 59 configured display candidates, nine source-only records. No new image-display entries in this round.
