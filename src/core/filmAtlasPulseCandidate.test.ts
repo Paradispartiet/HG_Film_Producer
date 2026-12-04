@@ -83,13 +83,19 @@ test("Filmoteket catalogue entries use editorial candidate IDs and stay outside 
   const candidates = JSON.parse(readFileSync("data/film/candidates/filmoteket-catalogue.json", "utf8"));
   const archive = readFileSync("src/ui/components/FilmArchivePanel.tsx", "utf8");
   const core = readFileSync("src/core/modernCanonExpansion.ts", "utf8");
-  assert.equal(candidates.length, 4);
-  assert.equal(new Set(candidates.map((entry: { routeSlug: string }) => entry.routeSlug)).size, 4);
+  assert.equal(candidates.length, 13);
+  assert.equal(new Set(candidates.map((entry: { routeSlug: string }) => entry.routeSlug)).size, candidates.length);
+  const coverage = JSON.parse(readFileSync("data/film/film_history_representation_coverage_v1.json", "utf8"));
+  const seed = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
+  const canonicalIds = new Set([...coverage.scenario_reviews.map((row: {scenario_id: string}) => row.scenario_id), ...seed.scenarios.map((row: {id: string}) => row.id)]);
+  assert.equal(new Set(candidates.map((entry: { candidateId: string }) => entry.candidateId)).size, candidates.length);
+  assert.equal(new Set(candidates.map((entry: { proposedScenarioId: string }) => entry.proposedScenarioId)).size, candidates.length);
   for (const entry of candidates) {
     assert.equal(entry.review.runtimeAdmission, false);
     assert.equal(entry.review.bookLinkApproved, false);
     assert.equal(entry.review.studyPreview, true);
     assert.ok(!core.includes(entry.proposedScenarioId));
+    assert.ok(!canonicalIds.has(entry.proposedScenarioId), entry.proposedScenarioId);
     const link = archive.split("\n").find(line => line.includes(JSON.stringify(entry.candidateId)));
     assert.ok(link?.includes(entry.sources[0].url));
     assert.ok(link?.includes('"catalogueOnly":true'));
