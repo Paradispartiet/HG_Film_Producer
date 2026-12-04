@@ -1,6 +1,7 @@
 import type { SourceBackedCaseWorkshop } from "./scenarioProductionSourceWorkshops.js";
 
 // Sources establish premises and selected documented methods; craft exercises remain editorial interpretations.
+// Secondary context records are not proof of each individual craft recommendation.
 export const norwegianCanonSourceWorkshops = [
   {
     "scenarioId": "scenario_fant_1937",
@@ -17,6 +18,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Fant",
         "publisher": "Filmoteket",
         "url": "https://filmoteket.no/film/166850"
+      },
+      {
+        "id": "context2",
+        "title": "Fant (film)",
+        "publisher": "Store norske leksikon",
+        "url": "https://snl.no/Fant_-_film"
       }
     ],
     "questions": [
@@ -184,6 +191,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Kampen om tungtvannet",
         "publisher": "Filmoteket",
         "url": "https://filmoteket.no/film/196137"
+      },
+      {
+        "id": "context2",
+        "title": "Kampen om tungtvannet (film)",
+        "publisher": "Store norske leksikon",
+        "url": "https://snl.no/Kampen_om_tungtvannet_-_film"
       }
     ],
     "questions": [
@@ -351,6 +364,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Kalde spor",
         "publisher": "Filmoteket",
         "url": "https://filmoteket.no/film/171253"
+      },
+      {
+        "id": "context2",
+        "title": "Kalde spor",
+        "publisher": "Cinemateket",
+        "url": "https://www.cinemateket.no/filmer/kalde-spor"
       }
     ],
     "questions": [
@@ -518,6 +537,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "An-Magritt",
         "publisher": "Filmoteket",
         "url": "https://filmoteket.no/film/166836"
+      },
+      {
+        "id": "context2",
+        "title": "An-Magritt",
+        "publisher": "Cinemateket",
+        "url": "https://www.cinemateket.no/filmer/an-magritt"
       }
     ],
     "questions": [
@@ -685,6 +710,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Hustruer",
         "publisher": "Filmoteket",
         "url": "https://filmoteket.no/film/166830"
+      },
+      {
+        "id": "context2",
+        "title": "Hustruer",
+        "publisher": "Cinemateket",
+        "url": "https://www.cinemateket.no/filmer/hustruer"
       }
     ],
     "questions": [
@@ -852,6 +883,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Orions belte",
         "publisher": "Filmoteket",
         "url": "https://filmoteket.no/film/195864"
+      },
+      {
+        "id": "context2",
+        "title": "Orions belte (film)",
+        "publisher": "Store norske leksikon",
+        "url": "https://snl.no/Orions_belte_-_film"
       }
     ],
     "questions": [
@@ -1019,6 +1056,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Veiviseren",
         "publisher": "Filmoteket",
         "url": "https://filmoteket.no/film/195377"
+      },
+      {
+        "id": "context2",
+        "title": "Veiviseren",
+        "publisher": "Cinemateket",
+        "url": "https://www.cinemateket.no/filmer/veiviseren"
       }
     ],
     "questions": [
@@ -1186,6 +1229,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Døden på Oslo S",
         "publisher": "Filmoteket",
         "url": "https://filmoteket.no/film/185932"
+      },
+      {
+        "id": "context2",
+        "title": "Døden på Oslo S",
+        "publisher": "Store norske leksikon",
+        "url": "https://snl.no/D%C3%B8den_p%C3%A5_Oslo_S"
       }
     ],
     "questions": [
@@ -1353,6 +1402,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Laila",
         "publisher": "Nasjonalbiblioteket",
         "url": "https://www.nb.no/filmografi/show?id=791576"
+      },
+      {
+        "id": "context2",
+        "title": "Laila (1929) – Progressive Silent Film List",
+        "publisher": "Silent Era",
+        "url": "https://www.silentera.com/PSFL/data/L/Laila1929.html"
       }
     ],
     "questions": [
@@ -1520,6 +1575,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Døden er et kjærtegn",
         "publisher": "Nasjonalbiblioteket",
         "url": "https://www.nb.no/historier-fra-samlingen/norges-forste-noir-krim/"
+      },
+      {
+        "id": "context2",
+        "title": "Døden er et kjærtegn",
+        "publisher": "Cinemateket",
+        "url": "https://www.cinemateket.no/filmer/doden-er-et-kjaertegn"
       }
     ],
     "questions": [
@@ -1687,6 +1748,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Ni liv",
         "publisher": "Nasjonalbiblioteket",
         "url": "https://www.nb.no/filmografi/show?id=791947"
+      },
+      {
+        "id": "context2",
+        "title": "Ni liv",
+        "publisher": "Cinemateket",
+        "url": "https://www.cinemateket.no/filmer/ni-liv"
       }
     ],
     "questions": [
@@ -1854,6 +1921,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Jakten",
         "publisher": "Store norske leksikon",
         "url": "https://snl.no/Jakten"
+      },
+      {
+        "id": "context2",
+        "title": "Jakten er tidenes norske kinofilm",
+        "publisher": "Rushprint",
+        "url": "https://rushprint.no/2011/12/jakten-er-tidenes-norske-kinofilm/"
       }
     ],
     "questions": [
@@ -2021,6 +2094,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Sult",
         "publisher": "Festival de Cannes",
         "url": "https://www.festival-cannes.com/f/sult/"
+      },
+      {
+        "id": "context2",
+        "title": "Sult",
+        "publisher": "Cinemateket",
+        "url": "https://www.cinemateket.no/filmer/sult"
       }
     ],
     "questions": [
@@ -2188,6 +2267,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Motforestilling",
         "publisher": "Tromsø Kunstforening",
         "url": "https://www.tromsokunstforening.no/en/exhibitions/motforestillinger"
+      },
+      {
+        "id": "context2",
+        "title": "Motforestilling",
+        "publisher": "Cinemateket",
+        "url": "https://www.cinemateket.no/filmer/motforestilling"
       }
     ],
     "questions": [
@@ -2355,6 +2440,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Flåklypa Grand Prix",
         "publisher": "Store norske leksikon",
         "url": "https://snl.no/Fl%C3%A5klypa_Grand_Prix"
+      },
+      {
+        "id": "context2",
+        "title": "Flåklypa – Kjell Aukrusts univers",
+        "publisher": "Huset Aukrust",
+        "url": "https://www.aukrust.no/flaklypa"
       }
     ],
     "questions": [
@@ -2522,6 +2613,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Løperjenten",
         "publisher": "Nasjonalbiblioteket",
         "url": "https://www.nb.no/historier-fra-samlingen/loperjenten-1981/"
+      },
+      {
+        "id": "context2",
+        "title": "Løperjenten",
+        "publisher": "Cinemateket",
+        "url": "https://www.cinemateket.no/filmer/loperjenten"
       }
     ],
     "questions": [
@@ -3393,6 +3490,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Mot naturen",
         "publisher": "Cineuropa",
         "url": "https://cineuropa.org/en/film/262749"
+      },
+      {
+        "id": "context2",
+        "title": "Mot naturen – Norway",
+        "publisher": "Nordic Council",
+        "url": "https://www.norden.org/en/nominee/mot-naturen-out-nature-norway"
       }
     ],
     "questions": [
@@ -4968,6 +5071,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Ellos eatnu – La elva leve",
         "publisher": "Cineuropa",
         "url": "https://cineuropa.org/en/interview/439932"
+      },
+      {
+        "id": "context2",
+        "title": "Let the River Flow",
+        "publisher": "Trento Film Festival",
+        "url": "https://trentofestival.it/en/archives/2023/let-the-river-flow/"
       }
     ],
     "questions": [
@@ -5311,6 +5420,12 @@ export const norwegianCanonSourceWorkshops = [
         "title": "Den stygge stesøsteren",
         "publisher": "Eye For Film",
         "url": "https://www.eyeforfilm.co.uk/feature/2026-01-10-interview-with-anne-catherine-sauerberg-and-thomas-foldberg-about-the-ugly-stepsister-feature-story-by-jennie-kermode"
+      },
+      {
+        "id": "context2",
+        "title": "Interview with the hair and makeup team",
+        "publisher": "InSession Film",
+        "url": "https://insessionfilm.com/chasing-the-gold-interview-the-ugly-stepsister-director-emilie-blichfeldt-and-hair-and-makeup-designers-anne-cathrine-sauerberg-thomas-foldberg/"
       }
     ],
     "questions": [
