@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
-  assert.equal(filmCovers.length, 51);
-  assert.equal(filmCovers.filter(canEmbedCover).length, 49);
+  assert.equal(filmCovers.length, 54);
+  assert.equal(filmCovers.filter(canEmbedCover).length, 51);
   assert.equal(new Set(filmCovers.map(cover => cover.filmId)).size, filmCovers.length);
   for (const cover of filmCovers) {
     assert.equal(getFilmCover(cover.filmId), cover);
@@ -49,4 +49,10 @@ test("historical release and special poster variants retain their identity", () 
   assert.equal(getFilmCover("scenario_napoleon_1927")?.posterYear, 1929);
   assert.equal(getFilmCover("scenario_napoleon_2023"), undefined);
   assert.ok(getFilmCover("scenario_night_of_the_living_dead_1968")?.evidence.includes("variant only"));
+});
+
+test("Danish Blue Angel poster remains source-only while origin rights are unclear", () => {
+  const cover = getFilmCover("scenario_the_blue_angel_1930");
+  assert.ok(cover);
+  assert.equal(canEmbedCover(cover), false);
 });
