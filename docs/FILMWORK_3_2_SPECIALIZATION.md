@@ -1,0 +1,5 @@
+# FilmWork 3.2 — Craft specialization
+
+Five optional tracks (camera, editing, sound, animation, research/production) use the existing source-backed workshop questions. A track selects up to two distinct films in each of three periods: before 1960, 1960–1989 and 1990 onward. Selection is deterministic by year and ID, choosing the earliest and latest covered films per period. No claim of representative canon, instructional ranking, or professional qualification is made; it is a starting selection. Missing coverage is explicitly shown. The full catalogue remains accessible through the craft filter.
+
+Only valid saved answers for the chosen craft count. Progress is derived from current canonical catalogue rows and recalculated after an answer is changed or reset. The selected craft is saved locally in hg_filmwork_academy_specialization_v1, independently of multi-craft interests. No new film facts, game mechanics, grades, or new source claims. The panel is Atlas-only, within the learning paths and craft map view. Four languages and three focused core tests added, not yet executed. Branch builds on 3.1; no PR or main update until pending releases are settled.
