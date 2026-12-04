@@ -747,3 +747,28 @@ Exceptions:
 - https://tv.apple.com/no/movie/the-room-next-door/umc.cmc.41piqa7p033aipnykdqq35uaf?l=nb — scenario_the_room_next_door_2024; Norwegian; indexed 5 months.
 - https://tv.apple.com/no/movie/el-mariachi/umc.cmc.7izfmvsg6wc8iorn1xjm43aer — scenario_el_mariachi_1992; Norwegian (Norway); indexed 7 months; director and cast match, storefront year 1993.
 - https://tv.apple.com/no/movie/star-wars-klonene-angriper/umc.cmc.27tj6w4r4fpeziazh0cyza2bq?l=nb — scenario_star_wars_episode_ii_attack_of_the_clones_2002; Norwegian; indexed 4 months.
+
+## Apple TV subtitle catalogue batch 9 — 2026-12-04
+
+20 exact Norwegian storefront records attempted; 15 explicitly list Norwegian in the subtitle field. Positive indexed evidence 3 months to 1.2 years old. 164 Apple TV positive routes / 193 attempted; 490 positive routes overall. No current playback, pricing or entitlement verified. All previous links preserved.
+
+- https://tv.apple.com/no/movie/aliens/umc.cmc.65qmv8mospg448bevgyv8kjgf?l=nb — scenario_aliens_1986; Norwegian (Norway); indexed 4 months.
+- https://tv.apple.com/no/movie/dune/umc.cmc.2l7qj9p33t3jww1roxi8cgiw5?l=nb — scenario_dune_2021; Norwegian; indexed 3 months.
+- https://tv.apple.com/no/movie/sinners/umc.cmc.tl0hc0j1vx7nrrz89gxzxsx9 — scenario_sinners_2025; Norwegian; indexed 3 months.
+- https://tv.apple.com/no/movie/anora/umc.cmc.ka0xf4gk3tckil4x7x14hpcy?l=nb — scenario_anora_2024; Unconfirmed: subtitle field retrieval inaccessible; page indexed 10 months.
+- https://tv.apple.com/no/movie/fallen-leaves/umc.cmc.bcj90ocbylgr9501teozjeox — scenario_fallen_leaves_2023; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/parasite/umc.cmc.5j8t2blurpxgpnxeqtm15n8i1 — scenario_parasite_2019; Norwegian; indexed 3 months; copyright 2019, local release 2020.
+- https://tv.apple.com/no/movie/barbie/umc.cmc.3u6lep5fj0lq4f4lvvrntr9rh — scenario_barbie_2023; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/flow/umc.cmc.22galt2spi1jlic15bdjvf1mz?l=nb — scenario_flow_2024; Unconfirmed: no subtitle field found; indexed 4 months.
+- https://tv.apple.com/no/movie/manhattan/umc.cmc.2rp4a797gvmo1d8mwdn7sgicj?l=nb — scenario_manhattan_1979; Norwegian; indexed 10 months.
+- https://tv.apple.com/no/movie/amy/umc.cmc.2jhzj3f3ic3shrf0gt5450j9z?l=nb — scenario_amy_2015; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/requiem-for-a-dream/umc.cmc.rt99eoiffoybrsxilnrq0s32?l=nb — scenario_requiem_for_a_dream_2000; Norwegian; indexed 4 months; local release 2001, director and cast match.
+- https://tv.apple.com/no/movie/28-days-later/umc.cmc.6o1742rqdwxl2dxav5trdajut — scenario_28_days_later_2002; Norwegian; indexed 3 months; local release 2003, director and cast match.
+- https://tv.apple.com/no/movie/halloween/umc.cmc.3ucmuzhhu97vky5ss9shi57ba?l=nb — scenario_halloween_1978; Unconfirmed: Norwegian omitted; indexed 6 months.
+- https://tv.apple.com/no/movie/gone-with-the-wind/umc.cmc.yrquc45v8733x85h5klgxbeh — scenario_gone_with_the_wind_1939; Norwegian (Norway); indexed 4 months.
+- https://tv.apple.com/no/movie/good-time/umc.cmc.7950weot61ytepv84enkastys?l=nb — scenario_good_time_2017; Unconfirmed: truncated subtitle list; indexed 1.7 years.
+- https://tv.apple.com/no/movie/capernaum/umc.cmc.55s3m8r2p013chcv27tgiy1y2 — scenario_capernaum_2018; Norwegian; indexed 5 months.
+- https://tv.apple.com/no/movie/leaving-las-vegas/umc.cmc.6ra7h775b8guzeey79r5wn83n — scenario_leaving_las_vegas_1995; Norwegian explicitly listed in expanded subtitle field; indexed 1.2 years; copyright 1995, local release 1996.
+- https://tv.apple.com/no/movie/45-years/umc.cmc.1gs3u3qxifl3df42b9f3evt4 — scenario_45_years_2015; Norwegian; indexed 5 months.
+- https://tv.apple.com/no/movie/the-new-world/umc.cmc.6m2gcb5rryhdtk2ggitt6su1c?l=nb — scenario_the_new_world_2005; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/a-prophet/umc.cmc.jberoc7npdsgphgmihtpalkt — scenario_a_prophet_2009; Norwegian; indexed 4 months; local release 2010, matching cast and title.
