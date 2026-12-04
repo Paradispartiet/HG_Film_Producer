@@ -692,3 +692,35 @@ Exceptions:
 - https://tv.apple.com/no/movie/do-the-right-thing/umc.cmc.lcpoq9lw7napkt74kemrkeha?l=nb — Norwegian omitted from displayed subtitles, 6 months; no positive assertion.
 - https://tv.apple.com/no/movie/the-maltese-falcon/umc.cmc.2h6et9ctdvrjoibkhkxqn3c5t — truncated subtitle list, 2 years; no positive assertion.
 - https://tv.apple.com/no/movie/the-lunchbox/umc.cmc.4olwlr963l4i0pc3p8721an1g — subtitle field empty, 1.4 years; no positive assertion.
+
+## Apple TV subtitle catalogue batch 6 — 2026-12-04
+
+10 exact Norwegian storefront pages reviewed; 8 explicitly list Norwegian subtitles, 2 do not. Subtitle-field retrieval reports crawled today. 127 Apple TV positives / 143 attempted; 453 positive routes overall. No playback, pricing or current entitlement verified. Only positive subtitle metadata changed; all existing links retained.
+
+- https://tv.apple.com/no/movie/brazil/umc.cmc.25tn9231aa7mzrvk4y5ssijqj?l=nb — scenario_brazil_1985; Norwegian (Norway).
+- https://tv.apple.com/no/movie/oldboy/umc.cmc.2q0xcgvjxb6i1c5dpkah6s7po?l=nb — scenario_oldboy_2003; No Norwegian in displayed subtitles; English, French, Spanish.
+- https://tv.apple.com/no/movie/coda/umc.cmc.3hqkbis4othcpslua41ljnjqu — scenario_coda_2021; Norwegian (SDH).
+- https://tv.apple.com/no/movie/the-host/umc.cmc.k1e6cehkytpyaw0ksg5l5paa — scenario_the_host_2006; No Norwegian in displayed subtitles; German (SDH).
+- https://tv.apple.com/no/movie/spider-man-into-the-spider-verse/umc.cmc.4a2ypxddplsdsahwxrc5fkz4x — scenario_spider_man_into_the_spider_verse_2018; Norwegian.
+- https://tv.apple.com/no/movie/soul/umc.cmc.6wle5itf2fkzl2gvlw9r14xcx — scenario_soul_2020; Norwegian.
+- https://tv.apple.com/no/movie/victoria/umc.cmc.15xup26lk8rl63custvlegllv — scenario_victoria_2015; Norwegian.
+- https://tv.apple.com/no/movie/the-seventh-seal/umc.cmc.1rovx26v5irut9bpkvqac83uj — scenario_the_seventh_seal_1957; Norwegian; copyright 1957, storefront release 2003.
+- https://tv.apple.com/no/movie/the-400-blows/umc.cmc.2a7t9kl0shxqqfyk1xcuwgwqw — scenario_the_400_blows_1959; Norwegian Bokmal.
+- https://tv.apple.com/no/movie/persona/umc.cmc.75cc4hugsyzg204nw5htn7hki — scenario_persona_1966; Norwegian; copyright 1966, storefront release 2018.
+
+## Apple TV subtitle catalogue batch 7 — 2026-12-04
+
+12 exact Norwegian storefront records reviewed, 10 explicitly list Norwegian subtitles. Subtitle-field retrieval reports crawl today. 137 Apple TV positive routes / 155 attempted; 463 positive routes overall. No current playback, pricing or entitlement verified. All previous links retained; exceptions below.
+
+- https://tv.apple.com/no/movie/nerve/umc.cmc.40bble6int3pkrpbz3l2fpd6j?l=nb — scenario_nerve_2016; Norwegian.
+- https://tv.apple.com/no/movie/true-romance/umc.cmc.3vh47uqbjaogzof2erqy1w27r?l=nb — scenario_true_romance_1993; Unconfirmed: subtitle field missing.
+- https://tv.apple.com/no/movie/dogville/umc.cmc.75dpjitjdklqnnzsi79m7p6st — scenario_dogville_2003; Norwegian.
+- https://tv.apple.com/no/movie/star-wars-stjernekrigen/umc.cmc.2o65qvudvwq1l1rqjlbyfszwn?l=nb — scenario_star_wars_1977; Norwegian.
+- https://tv.apple.com/no/movie/the-savages/umc.cmc.4zu4kjdfr99l3miwosqiq4nyl — scenario_the_savages_2007; Norwegian; copyright 2007, storefront release 2009.
+- https://tv.apple.com/no/movie/snow-white-and-the-seven-dwarfs/umc.cmc.5uuypkuso8d8hpir1y348k5n9 — scenario_snow_white_and_the_seven_dwarfs_1937; Norwegian subtitles and audio; copyright 1937.
+- https://tv.apple.com/no/movie/dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb/umc.cmc.5ljuxkgsnadlgpbjkpyb39zhf — scenario_dr_strangelove_1964; Norwegian; director and cast match, storefront release 2000.
+- https://tv.apple.com/no/movie/the-public-enemy/umc.cmc.47ry0z3iz6w165z2diht54uad — scenario_the_public_enemy_1931; Unconfirmed: Norwegian omitted from subtitle list.
+- https://tv.apple.com/no/movie/42nd-street/umc.cmc.6vxefdc9rpoo3wa59k7oikubs — scenario_42nd_street_1933; Norwegian; copyright 1933, storefront release 2014.
+- https://tv.apple.com/no/movie/smoke/umc.cmc.hvojsv7w2vlrnhzs0p0ix42r?l=nb — scenario_smoke_1995; Norwegian; copyright 1995, storefront release 2004.
+- https://tv.apple.com/no/movie/12-angry-men/umc.cmc.2w9gsodu34xfgr9wjpa4a3llb?l=nb — scenario_12_angry_men_1957; Norwegian.
+- https://tv.apple.com/no/movie/all-about-my-mother/umc.cmc.ttczvysh0yttws9xapvj7rer — scenario_all_about_my_mother_1999; Norwegian.
