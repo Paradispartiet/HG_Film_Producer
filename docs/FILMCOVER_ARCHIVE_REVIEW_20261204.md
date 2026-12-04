@@ -10,3 +10,12 @@
 - Man with a Movie Camera (1929): https://commons.wikimedia.org/wiki/Category:Copyright_deletion_requests_-_Vladimir_Stenberg lists poster deletion requests. Do not treat early date alone as clearance.
 
 Registry: 60 records, 53 configured for preview image display, seven source-only. Counts are not public deployment or fully cleared rights. No new image-display candidates in this review. Actual image delivery and CI remain unverified.
+
+## Additional source review
+- Pather Panchali (1955): https://collection.sciencemuseumgroup.org.uk/objects/co8101816/poster-for-film-pather-panchali — Science Museum Group object 2008-5066. The CC0/CC BY terms in the catalogue cover metadata and text, not necessarily the artwork. Record as a licensing lead; no image imported.
+- The 400 Blows (1959), Jules and Jim (1962): https://commons.wikimedia.org/wiki/File:Three_by_Truffaut_poster.jpg — 960 × 1460, Janus Films triple-feature rerelease circa 1980s. Commons states US public domain for missing notice and registration. Not an individual first-release cover; no count increase.
+- Nosferatu (1922): https://commons.wikimedia.org/wiki/File:Nosferatu_Poster.jpg is dated 2024 and attributed to Focus Features, not the 1922 film. Exclude as wrong edition. https://commons.wikimedia.org/wiki/File:Nosferatu_logo.png is a logo, not the complete poster.
+- The Godfather (1972): https://commons.wikimedia.org/wiki/File:The_Godfather_logo.svg is a logo, not the complete poster. Exclude from poster count.
+- Pather Panchali: https://commons.wikimedia.org/wiki/File:Publicity_still_from_Pather_Panchali.jpg is a publicity still, not a poster; distinct rights assessment required.
+
+Merged main commit f808ae56ec67f6da3170e929f16112572aec65b3 into the pilot at 2e091dff5f63ad70f1456003b28af7a8862d616d; retained the newer main audit, including its exact calendar date allowance and personal-study controls. No deploy or rights approval implied.
