@@ -13,7 +13,7 @@ export type FilmCover = {
   readonly height: number;
   readonly evidence: string;
   readonly reviewedOn: string;
-  readonly status: "source-reviewed-public-domain" | "public-domain-us" | "public-domain-origin-link-only";
+  readonly status: "source-reviewed-public-domain" | "public-domain-us" | "public-domain-origin-link-only" | "public-domain-us-link-only";
 };
 export const filmCovers: readonly FilmCover[] = [
   {
@@ -183,6 +183,150 @@ export const filmCovers: readonly FilmCover[] = [
     "evidence": "Commons PD-Japan organization; possible restored US copyright explicitly flagged",
     "reviewedOn": "2026-12-04",
     "status": "public-domain-origin-link-only"
+  },
+  {
+    "filmId": "scenario_the_public_enemy_1931",
+    "file": "The_Public_Enemy_1931_Poster.jpg",
+    "credit": "Warner Bros. Pictures",
+    "posterYear": 1931,
+    "lastAuthorDeath": null,
+    "width": 1992,
+    "height": 3000,
+    "evidence": "Commons reports no renewal in 1958–1959",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_42nd_street_1933",
+    "file": "42nd_Street_(1933_film_poster).jpg",
+    "credit": "Warner Bros.",
+    "posterYear": 1933,
+    "lastAuthorDeath": null,
+    "width": 750,
+    "height": 1125,
+    "evidence": "Commons reports no renewal in 1960–1961; secondary scan",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_scarface_1932",
+    "file": "Scarface_(1932_film_poster).jpg",
+    "credit": "United Artists; illustrator unknown",
+    "posterYear": 1932,
+    "lastAuthorDeath": null,
+    "width": 2065,
+    "height": 3177,
+    "evidence": "Commons reports absent notice and nonrenewal",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_it_happened_one_night_1934",
+    "file": "It_Happened_One_Night_(1934)_Style_A_Poster.jpg",
+    "credit": "Columbia Pictures",
+    "posterYear": 1934,
+    "lastAuthorDeath": null,
+    "width": 1949,
+    "height": 2932,
+    "evidence": "Commons PD-US-not renewed; scan via Heritage",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_gone_with_the_wind_1939",
+    "file": "Gone_With_the_Wind_Poster_1939.jpg",
+    "credit": "Tooker Litho Co. (printer)",
+    "posterYear": 1939,
+    "lastAuthorDeath": null,
+    "width": 1315,
+    "height": 1944,
+    "evidence": "Commons documents absence of US copyright marking",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_sunset_boulevard_1950",
+    "file": "Sunset_Boulevard_(1950_poster).jpg",
+    "credit": "Paramount Pictures",
+    "posterYear": 1950,
+    "lastAuthorDeath": null,
+    "width": 1955,
+    "height": 2937,
+    "evidence": "Commons reports US nonrenewal",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_the_gold_rush_1925",
+    "file": "Gold_rush_poster.jpg",
+    "credit": "Charles Chaplin Productions / United Artists",
+    "posterYear": 1925,
+    "lastAuthorDeath": null,
+    "width": 3112,
+    "height": 4096,
+    "evidence": "US publication before 1931; file history records light correction",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_fantomas_1913",
+    "file": "Fantomas_early_film_poster.jpg",
+    "credit": "Gaumont; individual artist unconfirmed",
+    "posterYear": 1913,
+    "lastAuthorDeath": null,
+    "width": 1654,
+    "height": 2508,
+    "evidence": "Commons US PD and anonymous-work EU tag; attribution requires follow-up",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_vertigo_1958",
+    "file": "Vertigomovie_restoration.png",
+    "credit": "Saul Bass; restoration Adam Cuerden",
+    "posterYear": 1958,
+    "lastAuthorDeath": 1996,
+    "width": 2703,
+    "height": 4189,
+    "evidence": "Commons reports US nonrenewal; restored scan",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_citizen_kane_1941",
+    "file": "Citizen_Kane_poster,_1941_(Style_B,_unrestored).jpg",
+    "credit": "William Rose / RKO",
+    "posterYear": 1941,
+    "lastAuthorDeath": 1972,
+    "width": 2117,
+    "height": 3181,
+    "evidence": "Commons reports US nonrenewal; unrestored Style B",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_the_wizard_of_oz_1939",
+    "file": "WIZARD_OF_OZ_ORIGINAL_POSTER_1939.jpg",
+    "credit": "MGM; illustrator unconfirmed",
+    "posterYear": 1939,
+    "lastAuthorDeath": null,
+    "width": 2094,
+    "height": 3179,
+    "evidence": "Commons US nonrenewal; underlying artwork and territories require review",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_psycho_1960",
+    "file": "Psycho_(1960)_theatrical_poster.jpg",
+    "credit": "Macario Gómez Quibus / Shamley Productions",
+    "posterYear": 1960,
+    "lastAuthorDeath": 2018,
+    "width": 1957,
+    "height": 2899,
+    "evidence": "Commons US nonrenewal; explicitly flags Norway as protected until 2089",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us-link-only"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {
@@ -196,5 +340,5 @@ export function coverImage(cover: FilmCover): string {
 }
 
 export function canEmbedCover(cover: FilmCover): boolean {
-  return cover.status !== "public-domain-origin-link-only";
+  return cover.status === "source-reviewed-public-domain" || cover.status === "public-domain-us";
 }
