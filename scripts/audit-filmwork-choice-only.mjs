@@ -7,6 +7,11 @@ import { join } from "node:path";
 const root = "src/ui/components";
 const components = readdirSync(root).filter((name) => name.endsWith(".tsx"));
 const allowedInputTypes = new Set(["radio", "checkbox", "search", "file"]);
+const academyNoteFields = new Map([
+  ["FilmAcademyCapstone.tsx", ["maxLength={CAPSTONE_NOTE_LIMIT}", "value={c.steps[id]?.note??\"\"}", "updateCapstone"]],
+  ["FilmAcademyHandbook.tsx", ["maxLength={HANDBOOK_NOTE_LIMIT}", "value={entry.note}"]],
+  ["FilmAcademyJournal.tsx", ["maxLength={REFLECTION_LIMIT}", "value={journal.reflection}"]],
+]);
 let totalInputs = 0;
 let backupTextareas = 0;
 let notebookTextareas = 0;
@@ -25,6 +30,12 @@ for (const filename of components) {
     assert.ok(textareas[0][0].includes("maxLength={MAX_FILM_NOTE_LENGTH}") && textareas[0][0].includes("value={draft}"), "Expected bounded personal note field");
     assert.ok(!/onSelectOption|recordWorkshopAnswer|gameSave|onSubmit/.test(source), "Personal note editor must not submit gameplay choices");
     notebookTextareas += textareas.length;
+  } else if (academyNoteFields.has(filename)) {
+    assert.equal(textareas.length, 1, `${filename}: expected one personal project notes field`);
+    for (const fragment of academyNoteFields.get(filename)) {
+      assert.ok(textareas[0][0].includes(fragment), `${filename}: invalid personal project notes field`);
+    }
+    assert.ok(!/onSelectOption|recordWorkshopAnswer|gameSave/.test(source), `${filename}: project notes must not submit gameplay choices`);
   } else {
     assert.equal(textareas.length, 0, `${filename}: no typed answers or textareas in the game`);
   }
@@ -38,7 +49,11 @@ for (const filename of components) {
     const reportControl = filename === "FilmInfoRevenueRoom.tsx" && ["month", "number"].includes(match[1]);
     // The personal calendar accepts dates, never typed gameplay answers.
     const calendarControl = filename === "FilmAcademyCalendar.tsx" && match[1] === "date" && tag.includes('min="1900-01-01"') && tag.includes('max="9999-12-31"') && (tag.includes("value={date}") || tag.includes("value={e.date}"));
-    assert.ok(allowedInputTypes.has(match[1]) || reportControl || calendarControl, `${filename}: unexpected free-text input: ${match[1]}`);
+    const academyTitleControl = match[1] === "text" && (
+      (filename === "FilmAcademyCapstone.tsx" && tag.includes("maxLength={CAPSTONE_TITLE_LIMIT}") && tag.includes('value={c.title??""}')) ||
+      (filename === "FilmAcademyHandbook.tsx" && tag.includes("maxLength={HANDBOOK_TITLE_LIMIT}") && tag.includes("value={title}"))
+    );
+    assert.ok(allowedInputTypes.has(match[1]) || reportControl || calendarControl || academyTitleControl, `${filename}: unexpected free-text input: ${match[1]}`);
   }
 }
 const catalogue = readFileSync(join(root, "FilmWorkshopCatalogue.tsx"), "utf8");
