@@ -10,7 +10,7 @@ const copy={
 export function FilmAcademyDashboard({language,view,onView,summary,next,onOpen,history,school}:{readonly language:FilmWorkLanguage;readonly view:AcademyView;readonly onView:(v:AcademyView)=>void;readonly summary:ReturnType<typeof buildAcademySummary>;readonly next?:{readonly id:string;readonly title:string;readonly started:boolean}|undefined;readonly onOpen:(id:string)=>void;readonly history?:()=>void;readonly school?:()=>void}){
  const ui=copy[language];
  return <section className="film-workshop-progress film-academy-dashboard" aria-label={ACADEMY_TITLE[language]}>
-  <span className="filmverket-kicker">FilmWork 3.0</span><h2>{ACADEMY_TITLE[language]}</h2><p>{ui.intro}</p>
+  <span className="filmverket-kicker">FilmWork 3.1</span><h2>{ACADEMY_TITLE[language]}</h2><p>{ui.intro}</p>
   <div className="film-academy-metrics">
     <div><strong>{summary.answered}/{summary.total}</strong><small>{ui.answered}</small></div>
     <div><strong>{summary.completed}/{summary.workshops}</strong><small>{ui.completed}</small></div>

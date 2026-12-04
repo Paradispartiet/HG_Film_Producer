@@ -64,3 +64,10 @@
 .film-academy-navigation button[aria-pressed="true"] {border-color:#f0cf82;color:#f0cf82;}
 .film-academy-module {display:grid;gap:.65rem;min-width:0;}
 .film-academy-module[hidden] {display:none!important;}
+
+.film-academy-journey {gap:.8rem;}
+.film-academy-journey-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:.65rem;}
+.film-academy-journey-grid article {display:grid;align-content:start;gap:.5rem;padding:.8rem;border:1px solid #424955;border-radius:.45rem;min-width:0;}
+.film-academy-journey-grid article p {margin:0;}
+.film-academy-journey-grid article small {color:#bec4cf;}
+.film-academy-journey-grid article button[aria-pressed="true"] {border-color:#f0cf82;color:#f0cf82;}

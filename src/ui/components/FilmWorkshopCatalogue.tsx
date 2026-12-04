@@ -1,6 +1,9 @@
 import { useMemo, useState } from "react";
 import { WORKSHOP_PROGRESS_KEY, parseWorkshopProgress, getWorkshopProgress, validWorkshopAnswers, recordWorkshopAnswer, resetWorkshopAnswers, type WorkshopProgress, type WorkshopStatus } from "../../core/filmWorkshopProgress";
 import { WORKSHOP_INTEREST_KEY, WORKSHOP_AREAS, parseWorkshopInterests, buildWorkshopLearningPaths, recommendWorkshops, type WorkshopArea } from "../../core/filmWorkshopLearning";
+import { FilmAcademyJourney } from "./FilmAcademyJourney";
+import { buildAcademyJourney, parseJourneyCheckins, JOURNEY_KEY, type JourneyCheckin, type JourneyStepId } from "../../core/filmAcademyJourney";
+import { PROJECTS_KEY, parseFilmProjects, type FilmProject } from "../../core/filmPersonalProjects";
 import { FilmAcademyDashboard } from "./FilmAcademyDashboard";
 import { academyShows, buildAcademySummary, type AcademyView } from "../../core/filmAcademy";
 import { FilmPersonalStudio } from "./FilmPersonalStudio";
@@ -86,6 +89,10 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [academyView, setAcademyView] = useState<AcademyView>("overview");
+  const [checkins,setCheckins] = useState<JourneyCheckin[]>(()=>{try{return enableNotebook?parseJourneyCheckins(window.localStorage.getItem(JOURNEY_KEY)):[];}catch{return [];}});
+  const [journeyFailed,setJourneyFailed] = useState(false);
+  const [projects,setProjects] = useState<readonly FilmProject[]>(()=>{try{return enableNotebook?parseFilmProjects(window.localStorage.getItem(PROJECTS_KEY)):[];}catch{return [];}});
+  function toggleCheckin(id:JourneyCheckin){const next=checkins.includes(id)?checkins.filter(x=>x!==id):[...checkins,id];setCheckins(next);try{window.localStorage.setItem(JOURNEY_KEY,JSON.stringify(next));setJourneyFailed(false);}catch{setJourneyFailed(true);}}
   const show = (section: Exclude<AcademyView,"overview">) => !enableNotebook || academyShows(academyView, section);
   function revealCatalogue() {
     if (enableNotebook && !academyShows(academyView,"workshops")) setAcademyView("workshops");
@@ -124,6 +131,15 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const portfolioRows = useMemo(() => rows.map(row => ({ id: row.id, workshopId: row.workshop.scenarioId, title: row.title, year: row.year, questions: row.workshop.questions })), [rows]);
   const academySummary = useMemo(() => buildAcademySummary(portfolioRows, saved.data, notes), [portfolioRows, saved.data, notes]);
   const nextRecommendation = recommendations[0];
+  const journey = useMemo(()=>buildAcademyJourney(portfolioRows,saved.data,notes,projects,checkins),[portfolioRows,saved.data,notes,projects,checkins]);
+  function openJourneyStep(id:JourneyStepId){
+    if(id==="foundation"){onOpenSchool?.();return;}
+    if(id==="history"){onOpenHistory?.();return;}
+    if(id==="project"){setAcademyView("studio");return;}
+    if(id==="reflection"){const target=rows.find(row=>Boolean(statusById.get(row.id)?.answered)&&!notes[row.workshop.scenarioId]?.trim())??rows.find(row=>!notes[row.workshop.scenarioId]?.trim())??rows[0];if(target){openWorkshop(target.id);return;}setAcademyView("study");return;}
+    if(nextRecommendation){openWorkshop(nextRecommendation.row.id);return;}
+    const target=rows.find(row=>statusById.get(row.id)?.status!=="completed");if(target){openWorkshop(target.id);return;}setAcademyView("workshops");
+  }
   function toggleInterest(area: WorkshopArea) {
     const next = interests.includes(area) ? interests.filter(value => value !== area) : [...interests, area];
     setInterests(next);
@@ -157,6 +173,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
 
   return <section className="film-info-catalogue film-workshop-catalogue">
     {enableNotebook && <FilmAcademyDashboard language={language} view={academyView} onView={setAcademyView} summary={academySummary} next={nextRecommendation ? {id:nextRecommendation.row.id,title:nextRecommendation.row.title,started:nextRecommendation.started} : undefined} onOpen={openWorkshop} {...(onOpenHistory ? {history:onOpenHistory} : {})} {...(onOpenSchool ? {school:onOpenSchool} : {})} />}
+    {enableNotebook && academyView==="overview" && <FilmAcademyJourney language={language} steps={journey} onOpen={openJourneyStep} onCheckin={toggleCheckin} failed={journeyFailed}/>}
     <h2>{WORKSHOP_TITLE[language]}</h2>
     <p>{ui.intro}</p>
     <p className="film-workshop-total"><strong>{rows.length}</strong> {ui.count} · <strong>{rows.reduce((n, row) => n + row.workshop.questions.length, 0)}</strong> {ui.tasks}</p>
@@ -171,7 +188,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     <div className="film-academy-module" hidden={!show("portfolio")}>
     <FilmWorkshopPortfolio rows={portfolioRows} progress={saved.data} language={language} onOpen={openWorkshop} onMerge={incoming => save(current => mergeWorkshopPortfolioBackup(current, incoming, portfolioRows).progress)} />
     </div>
-    {enableNotebook && <div className="film-academy-module" hidden={!show("studio")}><FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} /></div>}
+    {enableNotebook && <div className="film-academy-module" hidden={!show("studio")}><FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} projects={projects} onProjectsChange={setProjects} /></div>}
     <div className="film-academy-module" hidden={!show("study")}>
     <FilmStudyWorkspace rows={studyRows} notes={notes} language={language} onOpen={openWorkshop} enableNotebook={enableNotebook} />
     </div>
