@@ -2632,7 +2632,8 @@ test("Norwegian canon adds 32 explicitly provisional workshops without changing 
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
     assert.equal(new Set(workshop.questions.map(q=>q.id)).size, 3);
-    assert.ok(workshop.sources.length >= 1, "Draft requires traceable provenance");
+    assert.ok(workshop.sources.length >= 2, "Norwegian draft requires two distinct contextual source records");
+    assert.equal(new Set(workshop.sources.map(s=>s.url)).size, workshop.sources.length);
     const sourceIds = new Set(workshop.sources.map(s=>s.id));
     assert.equal(sourceIds.size, workshop.sources.length);
     for (const source of workshop.sources) {
