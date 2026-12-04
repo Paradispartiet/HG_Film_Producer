@@ -2669,6 +2669,13 @@ test("Norwegian provisional film exercises have distinct localized alternatives 
       return option.label[language].trim();
     });
     assert.equal(new Set(alternativeLabels).size, questions.length, language + ": generic repeated production alternative");
+    assert.equal(new Set(questions.map(question => question.prompt[language].trim())).size, questions.length,
+      language + ": repeated generic question prompt");
+    assert.equal(new Set(questions.map(question => question.explanation[language].trim())).size, questions.length,
+      language + ": repeated feedback");
+    for (const question of questions) {
+      assert.ok(question.prompt[language].trim().endsWith("?"), question.id + ":" + language + ": expected a question");
+    }
     for (const question of questions) {
       assert.equal(new Set(question.options.map(option => option.label[language].trim())).size, 3,
         question.id + ":" + language + ": choices must have distinct labels");
