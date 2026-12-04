@@ -58,10 +58,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Frame the boat's interior with symmetrical, spacious compositions that emphasize comfort.",
+              "nb": "Bruk symmetriske, romslige komposisjoner som fremhever komforten om bord.",
+              "fr": "Cadrez l’intérieur du bateau par des compositions symétriques et aérées qui privilégient le confort.",
+              "pt": "Enquadre o interior do barco com composições simétricas e amplas que salientem o conforto."
             }
           }
         ],
@@ -98,10 +98,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Complete the boat sequence before introducing Oscar's search as a separate episode.",
+              "nb": "Fullfør båtscenen før Oscars leting introduseres som en egen episode.",
+              "fr": "Terminez la séquence du bateau avant d’introduire les recherches d’Oscar dans un épisode distinct.",
+              "pt": "Conclua a sequência do barco antes de apresentar a procura de Oscar num episódio separado."
             }
           },
           {
@@ -138,10 +138,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Use only maritime equipment inventories as the basis for adapting the characters.",
+              "nb": "Bruk bare inventarlister over skipsutstyr som grunnlag for å utvikle karakterene.",
+              "fr": "Fondez l’adaptation des personnages uniquement sur des inventaires de matériel maritime.",
+              "pt": "Baseie a adaptação das personagens apenas em inventários de equipamento marítimo."
             }
           },
           {
@@ -222,10 +222,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Treat the participants' agreement with the script as sufficient corroboration of every episode.",
+              "nb": "Regn deltakernes godkjenning av manuset som tilstrekkelig bekreftelse på alle episodene.",
+              "fr": "Considérez l’accord des participants avec le scénario comme une confirmation suffisante de chaque épisode.",
+              "pt": "Considere a aprovação do argumento pelos participantes como confirmação suficiente de todos os episódios."
             }
           },
           {
@@ -262,10 +262,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Use a uniform documentary-looking visual style without distinguishing the types of evidence.",
+              "nb": "Bruk et ensartet dokumentarisk bildespråk uten å skille mellom ulike typer belegg.",
+              "fr": "Employez un style documentaire uniforme sans distinguer les différents types de preuves.",
+              "pt": "Use um estilo visual documental uniforme sem distinguir os tipos de evidência."
             }
           },
           {
@@ -329,10 +329,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Arrange reconstructed events only by dramatic intensity, without a temporal reference for the viewer.",
+              "nb": "Ordne de rekonstruerte hendelsene bare etter dramatisk intensitet, uten tidsmessige holdepunkter for seeren.",
+              "fr": "Ordonnez les événements reconstitués uniquement selon leur intensité, sans repère temporel.",
+              "pt": "Organize os acontecimentos reconstituídos apenas pela intensidade dramática, sem referências temporais."
             }
           }
         ],
@@ -386,10 +386,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Present the memories as a complete prologue before the present-day encounters begin.",
+              "nb": "Vis minnene som en sammenhengende prolog før møtene i nåtiden begynner.",
+              "fr": "Présentez les souvenirs dans un prologue complet avant les rencontres du présent.",
+              "pt": "Apresente as memórias num prólogo completo antes dos encontros no presente."
             }
           },
           {
@@ -453,10 +453,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Prioritize expansive scenic vistas rather than the characters' spatial relationship to the past.",
+              "nb": "Prioriter storslåtte naturutsyn fremfor personenes romlige forhold til fortiden.",
+              "fr": "Privilégiez les panoramas grandioses plutôt que le rapport spatial des personnages au passé.",
+              "pt": "Privilegie panoramas grandiosos em vez da relação espacial das personagens com o passado."
             }
           }
         ],
@@ -493,10 +493,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Use a continuous explanatory theme that leaves little room for the characters' silences.",
+              "nb": "Bruk et gjennomgående forklarende musikktema med liten plass til personenes stillhet.",
+              "fr": "Utilisez un thème musical explicatif continu qui laisse peu de place au silence des personnages.",
+              "pt": "Use um tema musical explicativo contínuo que deixe pouco espaço ao silêncio das personagens."
             }
           },
           {
@@ -577,10 +577,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Research period costumes in isolation from the mining work and social conditions.",
+              "nb": "Undersøk historiske kostymer isolert fra bergverksarbeidet og de sosiale forholdene.",
+              "fr": "Étudiez les costumes d’époque indépendamment du travail minier et des conditions sociales.",
+              "pt": "Investigue os figurinos de época separadamente do trabalho mineiro e das condições sociais."
             }
           }
         ],
@@ -617,10 +617,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Compose each scene as a static historical tableau, with little attention to who makes decisions.",
+              "nb": "Komponer hver scene som et statisk historisk tablå, med liten vekt på hvem som tar beslutningene.",
+              "fr": "Composez chaque scène comme un tableau historique fixe, sans insister sur les décisions des personnages.",
+              "pt": "Componha cada cena como um quadro histórico estático, sem destacar quem toma as decisões."
             }
           },
           {
@@ -657,10 +657,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Let a continuous orchestral score dominate the sound of work and weather.",
+              "nb": "La et sammenhengende orkesterpartitur dominere lydene av arbeid og vær.",
+              "fr": "Laissez une partition orchestrale continue dominer les sons du travail et des intempéries.",
+              "pt": "Deixe uma partitura orquestral contínua dominar os sons do trabalho e do clima."
             }
           },
           {
@@ -741,10 +741,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Give each woman an isolated close-up, minimizing the others' reactions in shared scenes.",
+              "nb": "Gi hver kvinne et isolert nærbilde, med minst mulig reaksjoner fra de andre i fellesscenene.",
+              "fr": "Isolez chaque femme en gros plan en réduisant les réactions des autres dans les scènes communes.",
+              "pt": "Isole cada mulher em primeiro plano, reduzindo as reações das outras nas cenas partilhadas."
             }
           },
           {
@@ -781,10 +781,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Condense ordinary encounters into a rapid travel montage centered on destinations.",
+              "nb": "Komprimer hverdagssamtalene til en rask reisemontasje med vekt på reisemålene.",
+              "fr": "Condensez les rencontres ordinaires en un montage de voyage rapide centré sur les destinations.",
+              "pt": "Condense os encontros quotidianos numa montagem rápida de viagem centrada nos destinos."
             }
           },
           {
@@ -848,10 +848,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Study only the plot conventions of road comedies, excluding contemporary debates about domestic labor.",
+              "nb": "Undersøk bare reisekomediens sjangerregler, uten samtidens debatt om husarbeid.",
+              "fr": "Étudiez uniquement les conventions de la comédie de voyage, sans les débats sur le travail domestique.",
+              "pt": "Estude apenas as convenções da comédia de viagem, sem os debates contemporâneos sobre trabalho doméstico."
             }
           }
         ],
@@ -905,10 +905,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Use elevated establishing shots to give spectators more geographical information than the sailors have.",
+              "nb": "Bruk oversiktsbilder ovenfra som gir publikum mer geografisk informasjon enn sjøfolkene har.",
+              "fr": "Employez des plans d’ensemble en hauteur donnant au spectateur plus d’informations spatiales qu’aux marins.",
+              "pt": "Use planos gerais elevados que deem ao público mais informação geográfica do que aos marinheiros."
             }
           },
           {
@@ -972,10 +972,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Signal the impending threat with a musical theme before any environmental sound is heard.",
+              "nb": "Varsle trusselen med et musikalsk tema før noen miljølyd høres.",
+              "fr": "Annoncez la menace par un thème musical avant tout son d’ambiance.",
+              "pt": "Anuncie a ameaça com um tema musical antes de qualquer som ambiente."
             }
           }
         ],
@@ -1012,10 +1012,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Focus exclusively on filming locations, leaving the historical geopolitical context unexamined.",
+              "nb": "Undersøk bare innspillingsstedene, uten å undersøke den historiske storpolitiske konteksten.",
+              "fr": "Concentrez la recherche sur les lieux de tournage sans étudier le contexte géopolitique historique.",
+              "pt": "Concentre a pesquisa nos locais de rodagem sem estudar o contexto geopolítico histórico."
             }
           },
           {
@@ -1096,10 +1096,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Base cultural interpretation solely on translated adventure-film summaries.",
+              "nb": "Bygg kulturtolkningen utelukkende på oversatte handlingsreferater fra eventyrfilm.",
+              "fr": "Fondez l’interprétation culturelle uniquement sur des résumés traduits de films d’aventure.",
+              "pt": "Baseie a interpretação cultural apenas em resumos traduzidos de filmes de aventura."
             }
           }
         ],
@@ -1136,10 +1136,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Favor distant landscape panoramas even when Aigin's immediate orientation is the dramatic concern.",
+              "nb": "Prioriter fjerne landskapspanoramaer også når Aigins orientering er det dramatiske poenget.",
+              "fr": "Privilégiez les panoramas lointains même quand l’orientation immédiate d’Aigin est l’enjeu dramatique.",
+              "pt": "Privilegie panoramas distantes mesmo quando a orientação imediata de Aigin é a questão dramática."
             }
           },
           {
@@ -1176,10 +1176,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Choose a familiar adventure score first and fit the spoken-language rhythm around it.",
+              "nb": "Velg et kjent eventyrfilmpartitur først, og tilpass talens rytme til musikken.",
+              "fr": "Choisissez d’abord une musique d’aventure familière, puis adaptez le rythme des paroles à celle-ci.",
+              "pt": "Escolha primeiro uma música de aventura familiar e adapte o ritmo da fala a ela."
             }
           },
           {
@@ -1260,10 +1260,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Map the city from an adult investigator's viewpoint instead of the teenagers' routes.",
+              "nb": "Kartlegg byen fra en voksen etterforskers synsvinkel fremfor ungdommenes ferdselsveier.",
+              "fr": "Cartographiez la ville du point de vue d’un enquêteur adulte plutôt que des trajets des adolescents.",
+              "pt": "Mapeie a cidade do ponto de vista de um investigador adulto e não dos trajetos dos adolescentes."
             }
           },
           {
@@ -1300,10 +1300,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Compress the investigation into one uninterrupted suspense sequence before developing the friendship.",
+              "nb": "Komprimer etterforskningen til én sammenhengende spenningssekvens før vennskapet utvikles.",
+              "fr": "Condensez l’enquête en une séquence de suspense continue avant de développer l’amitié.",
+              "pt": "Comprima a investigação numa sequência contínua de suspense antes de desenvolver a amizade."
             }
           },
           {
@@ -1367,10 +1367,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Limit adaptation research to plot changes and omit the depiction of vulnerable youth.",
+              "nb": "Begrens filmatiseringsarbeidet til endringer i plottet og utelat framstillingen av utsatt ungdom.",
+              "fr": "Limitez la recherche d’adaptation aux changements d’intrigue sans examiner la représentation des jeunes vulnérables.",
+              "pt": "Limite a pesquisa da adaptação às alterações do enredo sem analisar a representação dos jovens vulneráveis."
             }
           }
         ],
@@ -1442,10 +1442,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Rely chiefly on explanatory intertitles, with gestures and eyelines serving as incidental illustration.",
+              "nb": "Stol hovedsakelig på forklarende mellomtekster, med gester og blikk som tilfeldig illustrasjon.",
+              "fr": "Appuyez-vous surtout sur les intertitres explicatifs, les gestes et les regards servant d’illustration secondaire.",
+              "pt": "Apoie-se sobretudo em intertítulos explicativos, usando gestos e olhares como ilustração secundária."
             }
           }
         ],
@@ -1482,10 +1482,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Finish the wedding episode before revealing the delayed arrival in a separate chapter.",
+              "nb": "Avslutt bryllupsepisoden før den forsinkede ankomsten avsløres i et eget kapittel.",
+              "fr": "Terminez l’épisode du mariage avant de révéler l’arrivée tardive dans un chapitre distinct.",
+              "pt": "Termine o episódio do casamento antes de revelar a chegada tardia num capítulo separado."
             }
           },
           {
@@ -1522,10 +1522,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Compare only versions of the literary adaptation, without consulting Sámi perspectives.",
+              "nb": "Sammenlign bare ulike filmatiseringer av forelegget, uten å oppsøke samiske perspektiver.",
+              "fr": "Comparez uniquement les adaptations du texte, sans consulter les perspectives samies.",
+              "pt": "Compare apenas adaptações do texto, sem consultar perspetivas sámi."
             }
           },
           {
@@ -1606,10 +1606,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Photograph both spaces primarily as romantic interiors, minimizing the contrast in material surroundings.",
+              "nb": "Fotografer begge miljøer først og fremst som romantiske interiører, med liten materiell kontrast.",
+              "fr": "Filmez les deux lieux surtout comme des intérieurs romantiques, en atténuant leurs différences matérielles.",
+              "pt": "Fotografe ambos os espaços como interiores românticos, atenuando o contraste material."
             }
           },
           {
@@ -1646,10 +1646,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Organize the relationship around a succession of romantic highlights, postponing the consequences to the ending.",
+              "nb": "Ordne forholdet rundt romantiske høydepunkter og utsett konsekvensene til avslutningen.",
+              "fr": "Organisez la relation autour de moments romantiques en reportant les conséquences à la fin.",
+              "pt": "Organize a relação em torno de momentos românticos, adiando as consequências para o final."
             }
           },
           {
@@ -1713,10 +1713,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Use publicity summaries alone to reconstruct the relationship between the real case and the adaptation.",
+              "nb": "Bruk bare reklamesammendrag til å rekonstruere forholdet mellom den virkelige saken og filmatiseringen.",
+              "fr": "Utilisez uniquement des résumés publicitaires pour reconstituer le rapport entre l’affaire réelle et l’adaptation.",
+              "pt": "Use apenas resumos publicitários para reconstruir a relação entre o caso real e a adaptação."
             }
           }
         ],
@@ -1770,10 +1770,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Favor wide, objective views of the journey even during moments of restricted perception.",
+              "nb": "Prioriter vide, objektive bilder av reisen også når den overlevendes sanser er begrenset.",
+              "fr": "Privilégiez les vues larges et objectives du voyage même lorsque la perception du survivant est limitée.",
+              "pt": "Privilegie planos amplos e objetivos da viagem mesmo quando a perceção do sobrevivente é limitada."
             }
           },
           {
@@ -1837,10 +1837,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Present the helpers mainly through a retrospective summary after the journey.",
+              "nb": "Presenter hjelperne hovedsakelig i et tilbakeblikk etter at reisen er over.",
+              "fr": "Présentez les personnes venues en aide surtout dans un résumé rétrospectif après le voyage.",
+              "pt": "Apresente os ajudantes sobretudo num resumo retrospetivo depois da viagem."
             }
           }
         ],
@@ -1877,10 +1877,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Maintain a full orchestral theme throughout the endurance scene, masking changes in breathing.",
+              "nb": "Hold et fyldig orkesterpartitur gjennom hele utholdenhetsscenen slik at endringer i pusten forsvinner.",
+              "fr": "Maintenez une orchestration dense pendant toute la scène d’endurance, masquant les variations du souffle.",
+              "pt": "Mantenha uma orquestração densa durante toda a cena de resistência, ocultando as variações da respiração."
             }
           },
           {
@@ -1961,10 +1961,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Use conventional shot-reverse-shot coverage that keeps the narrator's authority unchallenged.",
+              "nb": "Bruk konvensjonelle bilde–motbilde-opptak som lar fortellerens autoritet stå uimotsagt.",
+              "fr": "Employez un champ-contrechamp conventionnel laissant intacte l’autorité du narrateur.",
+              "pt": "Use campo-contracampo convencional que deixe intacta a autoridade do narrador."
             }
           }
         ],
@@ -2001,10 +2001,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Use the second version as a definitive correction of the first, resolving every contradiction.",
+              "nb": "Bruk den andre versjonen som endelig korreksjon av den første og løs alle motsetninger.",
+              "fr": "Utilisez la seconde version comme correction définitive de la première, en résolvant chaque contradiction.",
+              "pt": "Use a segunda versão como correção definitiva da primeira, resolvendo todas as contradições."
             }
           },
           {
@@ -2041,10 +2041,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Give the narrator an explanatory introduction that establishes one authoritative version of events.",
+              "nb": "Gi fortelleren en forklarende innledning som etablerer én autoritativ hendelsesversjon.",
+              "fr": "Donnez au narrateur une introduction explicative établissant une version incontestable des faits.",
+              "pt": "Dê ao narrador uma introdução explicativa que estabeleça uma versão incontestável dos acontecimentos."
             }
           },
           {
@@ -2125,10 +2125,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Maintain the same stable viewpoint throughout every encounter, even as the writer's perception changes.",
+              "nb": "Behold samme stabile synsvinkel gjennom alle møter, selv når forfatterens persepsjon endres.",
+              "fr": "Conservez le même point de vue stable dans chaque rencontre, même lorsque la perception de l’écrivain change.",
+              "pt": "Mantenha o mesmo ponto de vista estável em todos os encontros, mesmo quando a perceção do escritor muda."
             }
           },
           {
@@ -2165,10 +2165,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Concentrate rehearsals on the external appearance of exhaustion, without testing changes in attention and behavior.",
+              "nb": "Konsentrer prøvene om utmattelsens ytre uttrykk, uten å prøve endringer i oppmerksomhet og atferd.",
+              "fr": "Concentrez les répétitions sur l’apparence extérieure de l’épuisement sans travailler l’attention ni le comportement.",
+              "pt": "Concentre os ensaios na aparência exterior do esgotamento, sem testar alterações da atenção e do comportamento."
             }
           },
           {
@@ -2232,10 +2232,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Assign a separate objective musical theme to each street location rather than following subjective experience.",
+              "nb": "Gi hvert byrom et eget objektivt musikktema fremfor å følge den subjektive opplevelsen.",
+              "fr": "Attribuez un thème musical objectif à chaque rue plutôt que de suivre l’expérience subjective.",
+              "pt": "Atribua um tema musical objetivo a cada rua em vez de seguir a experiência subjetiva."
             }
           }
         ],
@@ -2289,10 +2289,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Build five modules around a single escalating plot that must always preserve their original order.",
+              "nb": "Bygg fem moduler rundt ett eskalerende plott som alltid krever den opprinnelige rekkefølgen.",
+              "fr": "Construisez cinq modules autour d’une intrigue croissante exigeant toujours leur ordre initial.",
+              "pt": "Construa cinco módulos em torno de um enredo crescente que exija sempre a ordem inicial."
             }
           },
           {
@@ -2356,10 +2356,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Use a consistent transparent fiction style so viewers cannot distinguish the crew's perspective from the characters'.",
+              "nb": "Bruk et konsekvent illusjonistisk fiksjonsuttrykk slik at stabens og rollefigurenes perspektiv ikke kan skilles.",
+              "fr": "Adoptez une fiction transparente empêchant de distinguer le point de vue de l’équipe de celui des personnages.",
+              "pt": "Adote uma ficção transparente que impeça distinguir a perspetiva da equipa da das personagens."
             }
           }
         ],
@@ -2396,10 +2396,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Compare the two cuts only by duration, excluding changes in meaning or audience interpretation.",
+              "nb": "Sammenlign de to klippene bare etter spilletid, uten å vurdere mening eller publikums tolkning.",
+              "fr": "Comparez les deux montages uniquement par leur durée, sans examiner leur sens ni leur interprétation.",
+              "pt": "Compare as duas montagens apenas pela duração, sem analisar o sentido ou a interpretação do público."
             }
           },
           {
@@ -2480,10 +2480,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Record the miniature action continuously at a fixed speed, with no frame-by-frame timing control.",
+              "nb": "Ta opp miniatyrhandlingen kontinuerlig i fast hastighet, uten kontroll over timingen bilde for bilde.",
+              "fr": "Filmez l’action miniature en continu à vitesse fixe, sans contrôle du rythme image par image.",
+              "pt": "Filme a ação em miniatura continuamente a velocidade fixa, sem controlo do ritmo fotograma a fotograma."
             }
           }
         ],
@@ -2520,10 +2520,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Prepare the background and puppet lighting separately and approve the elements before combining them.",
+              "nb": "Forbered bakgrunn og dukkebelysning hver for seg og godkjenn elementene før de settes sammen.",
+              "fr": "Préparez séparément l’arrière-plan et l’éclairage de la marionnette, puis validez-les avant assemblage.",
+              "pt": "Prepare separadamente o fundo e a luz da marioneta e aprove-os antes da composição."
             }
           },
           {
@@ -2560,10 +2560,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Open with a fast succession of vehicle details and postpone the track's spatial layout until the finish.",
+              "nb": "Åpne med raske bildetaljer og utsett oversikten over banen til målgang.",
+              "fr": "Ouvrez sur une succession rapide de détails des voitures et reportez la géographie du circuit à l’arrivée.",
+              "pt": "Comece com detalhes rápidos dos carros e adie a geografia da pista até à chegada."
             }
           },
           {
@@ -2644,10 +2644,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Cover the adults' discussions from their own eye level, then cut to Kamilla's reaction.",
+              "nb": "Dekk de voksnes samtaler fra deres øyehøyde og klipp deretter til Kamillas reaksjon.",
+              "fr": "Filmez les conversations des adultes à leur hauteur de regard, puis coupez sur la réaction de Kamilla.",
+              "pt": "Filme as conversas dos adultos à altura dos seus olhos e corte depois para a reação de Kamilla."
             }
           },
           {
@@ -2684,10 +2684,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Arrange the family story mainly around the adults' major decisions, with Kamilla's encounters as transitions.",
+              "nb": "Ordne familiehistorien hovedsakelig rundt de voksnes store beslutninger, med Kamillas møter som overganger.",
+              "fr": "Organisez l’histoire familiale autour des grandes décisions des adultes, les rencontres de Kamilla servant de transitions.",
+              "pt": "Organize a história familiar em torno das grandes decisões dos adultos, usando os encontros de Kamilla como transições."
             }
           },
           {
@@ -2751,10 +2751,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Mix every adult conversation at equal clarity regardless of the child's distance from the speakers.",
+              "nb": "Miks alle voksensamtaler like tydelig uansett barnets avstand til dem som snakker.",
+              "fr": "Mixez toutes les conversations d’adultes avec la même clarté, quelle que soit la distance de l’enfant.",
+              "pt": "Misture todas as conversas dos adultos com igual clareza, independentemente da distância da criança."
             }
           }
         ],
