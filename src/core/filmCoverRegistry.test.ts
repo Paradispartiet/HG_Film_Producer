@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
-  assert.equal(filmCovers.length, 63);
-  assert.equal(filmCovers.filter(canEmbedCover).length, 55);
+  assert.equal(filmCovers.length, 66);
+  assert.equal(filmCovers.filter(canEmbedCover).length, 57);
   assert.equal(new Set(filmCovers.map(cover => cover.filmId)).size, filmCovers.length);
   for (const cover of filmCovers) {
     assert.equal(getFilmCover(cover.filmId), cover);
@@ -97,4 +97,12 @@ test("origin-country status does not imply US clearance", () => {
   assert.ok(cover);
   assert.equal(cover.originCountry, "Algeria");
   assert.equal(canEmbedCover(cover), false);
+});
+
+test("new poster sources preserve release years and unresolved rights holds", () => {
+  assert.equal(getFilmCover("scenario_la_strada_1954")?.posterYear, 1956);
+  assert.equal(getFilmCover("scenario_12_angry_men_1957")?.height, 2907);
+  const orochi = getFilmCover("scenario_orochi_1925");
+  assert.ok(orochi);
+  assert.equal(canEmbedCover(orochi), false);
 });
