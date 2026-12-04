@@ -57,3 +57,7 @@
 - Ellos eatnu – La elva leve (2023) — https://filmoteket.no/film/195486
 - Armand (2024) — https://filmoteket.no/film/195883
 - Den stygge stesøsteren (2025) — https://filmoteket.no/film/195961
+
+### Workshop completion
+
+All 32 requested definitions have three editorial production exercises in Norwegian, English, French and Portuguese (96 exercises, 288 answer alternatives). The registry includes the Norwegian workshop module. Structural validation checks unique film and question IDs, one best answer per question, three alternatives, four nonempty translations and resolved source IDs. Source links support film premises or selected documented practices; the proposed production experiments are interpretive. Full build, browser and editorial verification remain pending. No claim of tested library playback.
