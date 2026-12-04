@@ -65,3 +65,7 @@ All 32 requested definitions have three editorial production exercises in Norweg
 ### Textbook comparative studies
 
 All 32 films now have thematic comparative placements in the existing Film History reader. A separate registry leaves the thirty canonical chapters and their audited reference matrices unchanged. Retrospective war films and cross-national genre comparisons are explicitly identified as comparative, not chapter-period or national-production claims. The reader resolves existing Atlas identities by the film definition rather than assuming all newly proposed IDs were admitted. This is a reading guide, not a new source-verified textbook essay or a completed editorial review.
+
+### Catalogue and source link check (2026-12-04)
+
+All 20 Filmoteket URLs were retrieved and matched to their intended films in indexed catalogue pages. Runtime in minutes is recorded for those 20 editions; remaining runtime values are unknown. Barn has a 2018 catalogue year and a 2019 atlas release year. No playback or quota test was performed. Eight additional historical URLs returned the intended film or exhibition records: Laila, Døden er et kjærtegn, Ni liv, Jakten, Sult, Motforestilling, Flåklypa Grand Prix and Løperjenten. Link matching is not independent validation of every craft interpretation or production claim. Remaining editorial review and CI are required before merge.
