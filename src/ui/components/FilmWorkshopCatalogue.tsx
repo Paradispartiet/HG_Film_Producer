@@ -15,6 +15,8 @@ import { FilmAcademyDashboard } from "./FilmAcademyDashboard";
 import { academyShows, buildAcademySummary, type AcademyView } from "../../core/filmAcademy";
 import { FilmPersonalStudio } from "./FilmPersonalStudio";
 import { FilmStudyWorkspace } from "./FilmStudyWorkspace";
+import { FilmAcademyHandbook } from "./FilmAcademyHandbook";
+import { HANDBOOK_KEY,parseHandbook,type HandbookEntry } from "../../core/filmAcademyHandbook";
 import { FilmNoteEditor } from "./FilmNoteEditor";
 import { FILM_NOTES_KEY, parseFilmNotes, updateFilmNote, type FilmNotes } from "../../core/filmWorkshopStudy";
 import { FilmWorkshopPortfolio } from "./FilmWorkshopPortfolio";
@@ -91,6 +93,9 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     setNotes(next);
     try { window.localStorage.setItem(FILM_NOTES_KEY, JSON.stringify(next)); return true; } catch { return false; }
   }
+  const [handbook,setHandbook]=useState<readonly HandbookEntry[]>(()=>{try{return enableNotebook?parseHandbook(window.localStorage.getItem(HANDBOOK_KEY)):[];}catch{return [];}});
+  const [handbookFailed,setHandbookFailed]=useState(false);
+  function changeHandbook(next:readonly HandbookEntry[]){setHandbook(next);try{window.localStorage.setItem(HANDBOOK_KEY,JSON.stringify(next));setHandbookFailed(false);}catch{setHandbookFailed(true);}}
   const [progressFilter, setProgressFilter] = useState<WorkshopStatus | "all">("all");
   const [filters, setFilters] = useState(() => ({ ...initialFilters, area: initialArea ?? "all" }));
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -220,6 +225,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     </div>
     {enableNotebook && <div className="film-academy-module" hidden={!show("studio")}><FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} projects={projects} onProjectsChange={setProjects} /></div>}
     <div className="film-academy-module" hidden={!show("study")}>
+    {enableNotebook && <FilmAcademyHandbook rows={studyRows} language={language} entries={handbook} onChange={changeHandbook} onOpen={openWorkshop} areaLabel={areaLabel} failed={handbookFailed}/>}
     <FilmStudyWorkspace rows={studyRows} notes={notes} language={language} onOpen={openWorkshop} enableNotebook={enableNotebook} />
     </div>
     <div className="film-academy-module" hidden={!show("learning")}>
