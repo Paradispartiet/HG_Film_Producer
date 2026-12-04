@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
-  assert.equal(filmCovers.length, 61);
-  assert.equal(filmCovers.filter(canEmbedCover).length, 54);
+  assert.equal(filmCovers.length, 63);
+  assert.equal(filmCovers.filter(canEmbedCover).length, 55);
   assert.equal(new Set(filmCovers.map(cover => cover.filmId)).size, filmCovers.length);
   for (const cover of filmCovers) {
     assert.equal(getFilmCover(cover.filmId), cover);
@@ -90,4 +90,11 @@ test("Jaws uses the specific documented JPEG rather than a different variant", (
   assert.equal(cover.width, 2395);
   assert.equal(cover.height, 3600);
   assert.ok(cover.evidence.includes("Contradictory territory tables"));
+});
+
+test("origin-country status does not imply US clearance", () => {
+  const cover = getFilmCover("scenario_the_battle_of_algiers_1966");
+  assert.ok(cover);
+  assert.equal(cover.originCountry, "Algeria");
+  assert.equal(canEmbedCover(cover), false);
 });
