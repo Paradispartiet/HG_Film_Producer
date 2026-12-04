@@ -16,6 +16,8 @@ import { academyShows, buildAcademySummary, type AcademyView } from "../../core/
 import { FilmPersonalStudio } from "./FilmPersonalStudio";
 import { FilmStudyWorkspace } from "./FilmStudyWorkspace";
 import { FilmAcademyHandbook } from "./FilmAcademyHandbook";
+import { FilmAcademyLibrary } from "./FilmAcademyLibrary";
+import { FILM_LIBRARY_KEY,parseFilmLibrary,type FilmLibraryEntry } from "../../core/filmAcademyLibrary";
 import { HANDBOOK_KEY,parseHandbook,type HandbookEntry } from "../../core/filmAcademyHandbook";
 import { FilmNoteEditor } from "./FilmNoteEditor";
 import { FILM_NOTES_KEY, parseFilmNotes, updateFilmNote, type FilmNotes } from "../../core/filmWorkshopStudy";
@@ -95,6 +97,9 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   }
   const [handbook,setHandbook]=useState<readonly HandbookEntry[]>(()=>{try{return enableNotebook?parseHandbook(window.localStorage.getItem(HANDBOOK_KEY)):[];}catch{return [];}});
   const [handbookFailed,setHandbookFailed]=useState(false);
+  const [filmLibrary,setFilmLibrary]=useState<readonly FilmLibraryEntry[]>(()=>{try{return enableNotebook?parseFilmLibrary(window.localStorage.getItem(FILM_LIBRARY_KEY)):[];}catch{return [];}});
+  const [filmLibraryFailed,setFilmLibraryFailed]=useState(false);
+  function changeFilmLibrary(next:readonly FilmLibraryEntry[]){setFilmLibrary(next);try{window.localStorage.setItem(FILM_LIBRARY_KEY,JSON.stringify(next));setFilmLibraryFailed(false);}catch{setFilmLibraryFailed(true);}}
   function changeHandbook(next:readonly HandbookEntry[]){setHandbook(next);try{window.localStorage.setItem(HANDBOOK_KEY,JSON.stringify(next));setHandbookFailed(false);}catch{setHandbookFailed(true);}}
   const [progressFilter, setProgressFilter] = useState<WorkshopStatus | "all">("all");
   const [filters, setFilters] = useState(() => ({ ...initialFilters, area: initialArea ?? "all" }));
@@ -224,6 +229,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     <FilmWorkshopPortfolio rows={portfolioRows} progress={saved.data} language={language} onOpen={openWorkshop} onMerge={incoming => save(current => mergeWorkshopPortfolioBackup(current, incoming, portfolioRows).progress)} />
     </div>
     {enableNotebook && <div className="film-academy-module" hidden={!show("studio")}><FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} projects={projects} onProjectsChange={setProjects} /></div>}
+    {enableNotebook && <div className="film-academy-module" hidden={!show("library")}><FilmAcademyLibrary language={language} scenarios={scenarios} workshopRows={studyPlanRows} entries={filmLibrary} projects={projects} onChange={changeFilmLibrary} onOpenWorkshop={openWorkshop} {...(onOpenFilm?{onOpenFilm}:{})} failed={filmLibraryFailed}/></div>}
     <div className="film-academy-module" hidden={!show("study")}>
     {enableNotebook && <FilmAcademyHandbook rows={studyRows} language={language} entries={handbook} onChange={changeHandbook} onOpen={openWorkshop} areaLabel={areaLabel} failed={handbookFailed}/>}
     <FilmStudyWorkspace rows={studyRows} notes={notes} language={language} onOpen={openWorkshop} enableNotebook={enableNotebook} />

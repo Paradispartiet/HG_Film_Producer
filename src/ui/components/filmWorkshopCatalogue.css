@@ -108,3 +108,9 @@
 .film-handbook article p{white-space:pre-wrap;}
 .film-handbook details{min-width:0;}
 .film-handbook summary{cursor:pointer;}
+
+.film-academy-library .film-study-picker{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));}
+.film-academy-library .film-library-tags{display:flex;flex-wrap:wrap;gap:.45rem;}
+.film-academy-library .film-library-tags button[aria-pressed=true]{border-color:#f0cf82;color:#f0cf82;}
+.film-academy-library .film-academy-journey-grid article{overflow-wrap:anywhere;}
+.film-academy-library .film-library-tags button{white-space:normal;}

@@ -2,7 +2,7 @@ import { getWorkshopProgress, validWorkshopAnswers, type WorkshopProgress } from
 import type { PortfolioRow } from "./filmWorkshopPortfolio.js";
 import type { FilmNotes } from "./filmWorkshopStudy.js";
 
-export const ACADEMY_VIEWS = ["overview","workshops","portfolio","learning","study","studio"] as const;
+export const ACADEMY_VIEWS = ["overview","workshops","portfolio","learning","study","studio","library"] as const;
 export type AcademyView = typeof ACADEMY_VIEWS[number];
 export function academyShows(view: AcademyView, section: Exclude<AcademyView,"overview">): boolean {
   return view === "overview" || view === section;
