@@ -814,6 +814,18 @@ export const filmCovers: readonly FilmCover[] = [
     "reviewedOn": "2026-12-04",
     "status": "rights-unverified-link-only",
     "originCountry": "Japan"
+  },
+  {
+    "filmId": "scenario_it_s_a_wonderful_life_1946",
+    "file": "It's_a_Wonderful_Life_(1946_poster).jpeg",
+    "credit": "RKO Radio Pictures Inc. / Heritage Auctions",
+    "posterYear": 1946,
+    "lastAuthorDeath": null,
+    "width": 1993,
+    "height": 3000,
+    "evidence": "Wikimedia Commons file page identifies 1946 US theatrical poster, scanned by Heritage Auctions (lot 83042). Copyright notice present; artwork renewal not found in 1974–1975 according to Commons. Territorial rights review pending. This evidence concerns poster art, not film rights.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {
