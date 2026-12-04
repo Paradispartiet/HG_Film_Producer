@@ -367,9 +367,9 @@ export const norwegianCanonSourceWorkshops = [
       },
       {
         "id": "context2",
-        "title": "Kalde spor",
-        "publisher": "Cinemateket",
-        "url": "https://www.cinemateket.no/filmer/kalde-spor"
+        "title": "Kalde spor – Norsk filmografi",
+        "publisher": "Nasjonalbiblioteket",
+        "url": "https://www.nb.no/filmografi/show?id=792184"
       }
     ],
     "questions": [
@@ -541,8 +541,8 @@ export const norwegianCanonSourceWorkshops = [
       {
         "id": "context2",
         "title": "An-Magritt",
-        "publisher": "Cinemateket",
-        "url": "https://www.cinemateket.no/filmer/an-magritt"
+        "publisher": "Store norske leksikon",
+        "url": "https://snl.no/An-Magritt"
       }
     ],
     "questions": [
@@ -714,8 +714,8 @@ export const norwegianCanonSourceWorkshops = [
       {
         "id": "context2",
         "title": "Hustruer",
-        "publisher": "Cinemateket",
-        "url": "https://www.cinemateket.no/filmer/hustruer"
+        "publisher": "Store norske leksikon",
+        "url": "https://snl.no/Hustruer"
       }
     ],
     "questions": [
@@ -1060,8 +1060,8 @@ export const norwegianCanonSourceWorkshops = [
       {
         "id": "context2",
         "title": "Veiviseren",
-        "publisher": "Cinemateket",
-        "url": "https://www.cinemateket.no/filmer/veiviseren"
+        "publisher": "Store norske leksikon",
+        "url": "https://snl.no/Veiviseren"
       }
     ],
     "questions": [
@@ -1578,9 +1578,9 @@ export const norwegianCanonSourceWorkshops = [
       },
       {
         "id": "context2",
-        "title": "Døden er et kjærtegn",
-        "publisher": "Cinemateket",
-        "url": "https://www.cinemateket.no/filmer/doden-er-et-kjaertegn"
+        "title": "Døden er et kjærtegn – Norsk filmografi",
+        "publisher": "Nasjonalbiblioteket",
+        "url": "https://www.nb.no/filmografi/show?id=791455"
       }
     ],
     "questions": [
@@ -1752,8 +1752,8 @@ export const norwegianCanonSourceWorkshops = [
       {
         "id": "context2",
         "title": "Ni liv",
-        "publisher": "Cinemateket",
-        "url": "https://www.cinemateket.no/filmer/ni-liv"
+        "publisher": "Store norske leksikon",
+        "url": "https://snl.no/Ni_liv"
       }
     ],
     "questions": [
@@ -2097,9 +2097,9 @@ export const norwegianCanonSourceWorkshops = [
       },
       {
         "id": "context2",
-        "title": "Sult",
-        "publisher": "Cinemateket",
-        "url": "https://www.cinemateket.no/filmer/sult"
+        "title": "Sult – roman og filmatisering",
+        "publisher": "Store norske leksikon",
+        "url": "https://snl.no/Sult_-_roman"
       }
     ],
     "questions": [
@@ -2443,9 +2443,9 @@ export const norwegianCanonSourceWorkshops = [
       },
       {
         "id": "context2",
-        "title": "Flåklypa – Kjell Aukrusts univers",
-        "publisher": "Huset Aukrust",
-        "url": "https://www.aukrust.no/flaklypa"
+        "title": "Flåklypa Grand Prix – Norsk filmografi",
+        "publisher": "Nasjonalbiblioteket",
+        "url": "https://www.nb.no/filmografi/show?id=415502"
       }
     ],
     "questions": [
@@ -2617,8 +2617,8 @@ export const norwegianCanonSourceWorkshops = [
       {
         "id": "context2",
         "title": "Løperjenten",
-        "publisher": "Cinemateket",
-        "url": "https://www.cinemateket.no/filmer/loperjenten"
+        "publisher": "Store norske leksikon",
+        "url": "https://snl.no/L%C3%B8perjenten"
       }
     ],
     "questions": [
@@ -5074,9 +5074,9 @@ export const norwegianCanonSourceWorkshops = [
       },
       {
         "id": "context2",
-        "title": "Let the River Flow",
-        "publisher": "Trento Film Festival",
-        "url": "https://trentofestival.it/en/archives/2023/let-the-river-flow/"
+        "title": "Ellos eatnu – La elva leve",
+        "publisher": "NDLA",
+        "url": "https://ndla.no/nb/r/media-and-information-knowledge-1/ellos-eatnu---la-elva-leve/66bfc92fc4"
       }
     ],
     "questions": [
