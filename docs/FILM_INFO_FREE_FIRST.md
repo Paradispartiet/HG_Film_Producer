@@ -323,3 +323,24 @@ Norgesfilm, the operator of Filmoteket, explicitly states that all films have No
 - https://www.sfanytime.com/no/movie/room — canonical 2015; indexed 1 month(s) ago.
 - https://www.sfanytime.com/no/movie/before-sunrise — canonical 1995; indexed 1 month(s) ago.
 - https://www.sfanytime.com/no/movie/the-favourite — canonical 2018; indexed 1 month(s) ago.
+
+## SF Anytime historical subtitle catalogue batch 4 — 2026-12-04
+
+16 additional exact registered Norwegian SF Anytime URLs explicitly list Norsk in the subtitle field of indexed individual film pages. Source observations range from one week to three months old; retrieval date is not observation date. Each existing URL, market, partner and canonical year checked. The Lighthouse (2019) returned a different URL ending in the-lighthouse-2019; the registered URL was not verified, so no metadata added for that film. Other search results without matching exact individual source evidence were excluded. 77/234 SF Anytime rows tagged; 96 earlier free-route subtitle labels retained (173 total). All 505 commercial links preserved. No prices, current availability, affiliate changes or playback claims. Prior aggregate PR #973 merged into main; this batch starts directly from main.
+
+- https://www.sfanytime.com/no/movie/once-upon-a-time-in-hollywood — 2019; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/trainspotting — 1996; indexed 1 week ago.
+- https://www.sfanytime.com/no/movie/the-impossible — 2012; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/the-big-sick — 2017; indexed 4 weeks ago.
+- https://www.sfanytime.com/no/movie/rush — 2013; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/capernaum — 2018; indexed 2 weeks ago.
+- https://www.sfanytime.com/no/movie/the-square — 2017; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/searching-for-sugar-man — 2012; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/moonrise-kingdom — 2012; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/the-florida-project — 2017; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/call-me-by-your-name — 2017; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/it-follows — 2014; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/a-clockwork-orange — 1971; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/shoplifters — 2018; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/hugo-cabret — 2011; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/den-skyldige — 2018; indexed 1 month ago.
