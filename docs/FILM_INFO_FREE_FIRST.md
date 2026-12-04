@@ -370,3 +370,34 @@ Norgesfilm, the operator of Filmoteket, explicitly states that all films have No
 - https://www.sfanytime.com/no/movie/tangerine — 2015; indexed 3 months ago.
 - https://www.sfanytime.com/no/movie/45-years — 2015; indexed 3 months ago.
 - https://www.sfanytime.com/no/movie/loveless — 2017; indexed 3 months ago.
+
+## SF Anytime historical subtitle catalogue batch 6 — 2026-12-04
+
+26 additional exact registered Norwegian SF Anytime pages retrieved or indexed with Norwegian explicitly listed in the subtitle field. Evidence ranges from one month to older than one year; older records remain historical, not current confirmation. Norwegian is listed as Norsk, Norska, Norja or language.no. Dogtooth is served with Finnish interface labels on its Norwegian URL; Mad Max 2 with Swedish interface labels. Psychobitch explicitly lists Norwegian both in audio and subtitle fields. Rams was retrieved but its subtitle line was not verified in the returned text, so excluded. 124/234 SF Anytime rows tagged; 96 earlier free-route subtitle labels retained (220 total). All 505 commercial links preserved; no prices, current availability, affiliate changes or playback claims. Exact URL, partner, market, year and preservation checks passed. Extended existing PR #974; runtime checks on new head pending.
+
+- https://www.sfanytime.com/no/movie/a-prophet — 2009; source age 4 months.
+- https://www.sfanytime.com/no/movie/clockers — 1995; source age last year.
+- https://www.sfanytime.com/no/movie/leaving-las-vegas — 1995; source age 9 months.
+- https://www.sfanytime.com/no/movie/happy-as-lazzaro — 2018; source age 10 months.
+- https://www.sfanytime.com/no/movie/eo — 2022; source age 2 months.
+- https://www.sfanytime.com/no/movie/annette — 2021; source age 3 months.
+- https://www.sfanytime.com/no/movie/a-hero — 2021; source age 4 months.
+- https://www.sfanytime.com/no/movie/son-of-saul — 2015; source age 4 months.
+- https://www.sfanytime.com/no/movie/pina — 2011; source age 7 months.
+- https://www.sfanytime.com/no/movie/cafe-society — 2016; source age 3 months.
+- https://www.sfanytime.com/no/movie/anatomie-dun-chute — 2023; source age 4 months.
+- https://www.sfanytime.com/no/movie/le-otto-montagne — 2022; source age 1 month.
+- https://www.sfanytime.com/no/movie/dogtooth- — 2009; source age 5 months.
+- https://www.sfanytime.com/no/movie/mad-max-2-the-road-warrior — 1981; source age 5 months.
+- https://www.sfanytime.com/no/movie/gone-with-the-wind — 1939; source age 4 months.
+- https://www.sfanytime.com/no/movie/princess-mononoke — 1997; source age 4 months.
+- https://www.sfanytime.com/no/movie/spider-man-across-the-spider-verse — 2023; source age 3 months.
+- https://www.sfanytime.com/no/movie/adams-abler — 2005; source age 4 months.
+- https://www.sfanytime.com/no/movie/leviatan — 2014; source age 4 months.
+- https://www.sfanytime.com/no/movie/winters-bone — 2010; source age 9 months.
+- https://www.sfanytime.com/no/movie/jagten — 2012; source age 4 months.
+- https://www.sfanytime.com/no/movie/festen — 1998; source age 4 months.
+- https://www.sfanytime.com/no/movie/i-daniel-blake — 2016; source age 1.1 years.
+- https://www.sfanytime.com/no/movie/the-motorcycle-diaries — 2004; source age 10 months.
+- https://www.sfanytime.com/no/movie/taxi-teheran — 2015; source age 6 months.
+- https://www.sfanytime.com/no/movie/psychobitch — 2019; source age 9 months.
