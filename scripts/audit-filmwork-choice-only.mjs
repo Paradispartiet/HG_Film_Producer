@@ -7,14 +7,16 @@ import { join } from "node:path";
 const root = "src/ui/components";
 const components = readdirSync(root).filter((name) => name.endsWith(".tsx"));
 const allowedInputTypes = new Set(["radio", "checkbox", "search", "file"]);
-const academyNoteFields = new Map([
-  ["FilmAcademyCapstone.tsx", ["maxLength={CAPSTONE_NOTE_LIMIT}", "value={c.steps[id]?.note??\"\"}", "updateCapstone"]],
-  ["FilmAcademyHandbook.tsx", ["maxLength={HANDBOOK_NOTE_LIMIT}", "value={entry.note}"]],
-  ["FilmAcademyJournal.tsx", ["maxLength={REFLECTION_LIMIT}", "value={journal.reflection}"]],
-]);
 let totalInputs = 0;
 let backupTextareas = 0;
 let notebookTextareas = 0;
+// Explicit personal-study fields, never typed gameplay answers.
+const academyFields = {
+  "FilmAcademyJournal.tsx": { notes: ["maxLength={REFLECTION_LIMIT}"], inputs: [] },
+  "FilmAcademyHandbook.tsx": { notes: ["maxLength={HANDBOOK_NOTE_LIMIT}"], inputs: ["maxLength={HANDBOOK_TITLE_LIMIT}"] },
+  "FilmAcademyCapstone.tsx": { notes: ["maxLength={CAPSTONE_NOTE_LIMIT}"], inputs: ["maxLength={CAPSTONE_TITLE_LIMIT}"] },
+  "FilmAcademyCalendar.tsx": { notes: [], inputs: [] },
+};
 for (const filename of components) {
   const source = readFileSync(join(root, filename), "utf8");
   assert.ok(!/contentEditable\s*=\s*\{?true/.test(source), `${filename}: editable content not allowed`);
@@ -30,30 +32,32 @@ for (const filename of components) {
     assert.ok(textareas[0][0].includes("maxLength={MAX_FILM_NOTE_LENGTH}") && textareas[0][0].includes("value={draft}"), "Expected bounded personal note field");
     assert.ok(!/onSelectOption|recordWorkshopAnswer|gameSave|onSubmit/.test(source), "Personal note editor must not submit gameplay choices");
     notebookTextareas += textareas.length;
-  } else if (academyNoteFields.has(filename)) {
-    assert.equal(textareas.length, 1, `${filename}: expected one personal project notes field`);
-    for (const fragment of academyNoteFields.get(filename)) {
-      assert.ok(textareas[0][0].includes(fragment), `${filename}: invalid personal project notes field`);
-    }
-    assert.ok(!/onSelectOption|recordWorkshopAnswer|gameSave/.test(source), `${filename}: project notes must not submit gameplay choices`);
+  } else if (Object.hasOwn(academyFields, filename)) {
+    const fields = academyFields[filename];
+    assert.equal(textareas.length, fields.notes.length, filename + ": unexpected personal textareas");
+    for (const bound of fields.notes) assert.equal(textareas.filter(([tag]) => tag.includes(bound)).length, 1);
+    assert.ok(!/onSelectOption|recordWorkshopAnswer|gameSave|onSubmit/.test(source), filename + ": personal study must not submit gameplay answers");
+    notebookTextareas += textareas.length;
   } else {
     assert.equal(textareas.length, 0, `${filename}: no typed answers or textareas in the game`);
   }
 
   const inputs = [...source.matchAll(/<input\b[\s\S]*?\/>/g)];
+  if (Object.hasOwn(academyFields, filename)) {
+    for (const bound of academyFields[filename].inputs) {
+      assert.equal(inputs.filter(([tag]) => tag.includes('type="text"') && tag.includes(bound)).length, 1);
+    }
+  }
+  if (filename === "FilmAcademyCalendar.tsx") assert.equal(inputs.filter(([tag]) => tag.includes('type="date"')).length, 2);
   for (const [tag] of inputs) {
     totalInputs += 1;
     const match = tag.match(/\btype\s*=\s*["']([^"']+)["']/);
     assert.ok(match, `${filename}: input must have explicit type`);
     // Administrative report controls are not gameplay answers.
     const reportControl = filename === "FilmInfoRevenueRoom.tsx" && ["month", "number"].includes(match[1]);
-    // The personal calendar accepts dates, never typed gameplay answers.
-    const calendarControl = filename === "FilmAcademyCalendar.tsx" && match[1] === "date" && tag.includes('min="1900-01-01"') && tag.includes('max="9999-12-31"') && (tag.includes("value={date}") || tag.includes("value={e.date}"));
-    const academyTitleControl = match[1] === "text" && (
-      (filename === "FilmAcademyCapstone.tsx" && tag.includes("maxLength={CAPSTONE_TITLE_LIMIT}") && tag.includes('value={c.title??""}')) ||
-      (filename === "FilmAcademyHandbook.tsx" && tag.includes("maxLength={HANDBOOK_TITLE_LIMIT}") && tag.includes("value={title}"))
-    );
-    assert.ok(allowedInputTypes.has(match[1]) || reportControl || calendarControl || academyTitleControl, `${filename}: unexpected free-text input: ${match[1]}`);
+    const personalTitle = Object.hasOwn(academyFields, filename) && match[1] === "text" && academyFields[filename].inputs.some(bound => tag.includes(bound));
+    const calendarDate = filename === "FilmAcademyCalendar.tsx" && match[1] === "date" && tag.includes('min="1900-01-01"') && tag.includes('max="9999-12-31"');
+    assert.ok(allowedInputTypes.has(match[1]) || reportControl || personalTitle || calendarDate, `${filename}: unexpected free-text input: ${match[1]}`);
   }
 }
 const catalogue = readFileSync(join(root, "FilmWorkshopCatalogue.tsx"), "utf8");
@@ -67,6 +71,25 @@ for (const filename of components) {
   }
   if (filename !== "FilmWorkshopCatalogue.tsx") {
     assert.ok(!/<FilmNoteEditor\b/.test(source), filename + ": editor must use guarded catalogue");
+  }
+}
+// Enforce the existing Atlas-only component chain for every personal field.
+const personalParents = {
+  FilmAcademyJournal: "FilmWorkshopCatalogue.tsx",
+  FilmAcademyHandbook: "FilmWorkshopCatalogue.tsx",
+  FilmAcademyCalendar: "FilmWorkshopCatalogue.tsx",
+  FilmPersonalStudio: "FilmWorkshopCatalogue.tsx",
+  FilmAcademyCapstone: "FilmPersonalStudio.tsx",
+};
+for (const [name, parent] of Object.entries(personalParents)) {
+  for (const filename of components) {
+    const source = readFileSync(join(root, filename), "utf8");
+    const uses = [...source.matchAll(new RegExp("<" + name + "\\b", "g"))].length;
+    assert.equal(uses, filename === parent ? 1 : 0, name + ": unexpected component entry point in " + filename);
+  }
+  if (parent === "FilmWorkshopCatalogue.tsx") {
+    const line = catalogue.split("\n").find(line => line.includes("<" + name + " "));
+    assert.ok(line?.includes("{enableNotebook &&"), name + ": missing Atlas notebook gate");
   }
 }
 assert.ok(components.length >= 70, "Unexpectedly incomplete component scan");
