@@ -114,3 +114,10 @@
 .film-academy-library .film-library-tags button[aria-pressed=true]{border-color:#f0cf82;color:#f0cf82;}
 .film-academy-library .film-academy-journey-grid article{overflow-wrap:anywhere;}
 .film-academy-library .film-library-tags button{white-space:normal;}
+
+.film-academy-calendar .film-study-picker{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));}
+.film-academy-calendar .calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem;}
+.film-academy-calendar .calendar-days button{min-width:0;padding:.45rem .1rem;display:grid;justify-items:center;gap:.25rem;}
+.film-academy-calendar .calendar-days button[aria-pressed=true]{color:#f0cf82;border-color:#f0cf82;}
+.film-academy-calendar article{overflow-wrap:anywhere;min-width:0;}
+.film-academy-calendar .calendar-days small{font-size:.72rem;}

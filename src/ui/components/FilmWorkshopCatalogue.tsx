@@ -17,6 +17,8 @@ import { FilmPersonalStudio } from "./FilmPersonalStudio";
 import { FilmStudyWorkspace } from "./FilmStudyWorkspace";
 import { FilmAcademyHandbook } from "./FilmAcademyHandbook";
 import { FilmAcademyLibrary } from "./FilmAcademyLibrary";
+import { FilmAcademyCalendar } from "./FilmAcademyCalendar";
+import { CALENDAR_KEY,parseFilmCalendar,type FilmCalendarEvent } from "../../core/filmAcademyCalendar";
 import { FILM_LIBRARY_KEY,parseFilmLibrary,type FilmLibraryEntry } from "../../core/filmAcademyLibrary";
 import { HANDBOOK_KEY,parseHandbook,type HandbookEntry } from "../../core/filmAcademyHandbook";
 import { FilmNoteEditor } from "./FilmNoteEditor";
@@ -99,6 +101,9 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const [handbookFailed,setHandbookFailed]=useState(false);
   const [filmLibrary,setFilmLibrary]=useState<readonly FilmLibraryEntry[]>(()=>{try{return enableNotebook?parseFilmLibrary(window.localStorage.getItem(FILM_LIBRARY_KEY)):[];}catch{return [];}});
   const [filmLibraryFailed,setFilmLibraryFailed]=useState(false);
+  const [filmCalendar,setFilmCalendar]=useState<readonly FilmCalendarEvent[]>(()=>{try{return enableNotebook?parseFilmCalendar(window.localStorage.getItem(CALENDAR_KEY)):[];}catch{return [];}});
+  const [filmCalendarFailed,setFilmCalendarFailed]=useState(false);
+  function changeFilmCalendar(next:readonly FilmCalendarEvent[]){setFilmCalendar(next);try{window.localStorage.setItem(CALENDAR_KEY,JSON.stringify(next));setFilmCalendarFailed(false);}catch{setFilmCalendarFailed(true);}}
   function changeFilmLibrary(next:readonly FilmLibraryEntry[]){setFilmLibrary(next);try{window.localStorage.setItem(FILM_LIBRARY_KEY,JSON.stringify(next));setFilmLibraryFailed(false);}catch{setFilmLibraryFailed(true);}}
   function changeHandbook(next:readonly HandbookEntry[]){setHandbook(next);try{window.localStorage.setItem(HANDBOOK_KEY,JSON.stringify(next));setHandbookFailed(false);}catch{setHandbookFailed(true);}}
   const [progressFilter, setProgressFilter] = useState<WorkshopStatus | "all">("all");
@@ -230,6 +235,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     </div>
     {enableNotebook && <div className="film-academy-module" hidden={!show("studio")}><FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} projects={projects} onProjectsChange={setProjects} /></div>}
     {enableNotebook && <div className="film-academy-module" hidden={!show("library")}><FilmAcademyLibrary language={language} scenarios={scenarios} workshopRows={studyPlanRows} entries={filmLibrary} projects={projects} onChange={changeFilmLibrary} onOpenWorkshop={openWorkshop} {...(onOpenFilm?{onOpenFilm}:{})} failed={filmLibraryFailed}/></div>}
+    {enableNotebook && <div className="film-academy-module" hidden={academyView!=="calendar"}><FilmAcademyCalendar language={language} scenarios={scenarios} rows={studyPlanRows} library={filmLibrary} plan={studyPlan} projects={projects} events={filmCalendar} onChange={changeFilmCalendar} onOpenWorkshop={openWorkshop} {...(onOpenFilm?{onOpenFilm}:{})} onStudio={()=>setAcademyView("studio")} failed={filmCalendarFailed}/></div>}
     <div className="film-academy-module" hidden={!show("study")}>
     {enableNotebook && <FilmAcademyHandbook rows={studyRows} language={language} entries={handbook} onChange={changeHandbook} onOpen={openWorkshop} areaLabel={areaLabel} failed={handbookFailed}/>}
     <FilmStudyWorkspace rows={studyRows} notes={notes} language={language} onOpen={openWorkshop} enableNotebook={enableNotebook} />
