@@ -205,7 +205,7 @@ export const modernCanonExpansionDefinitions = [
   {
     id: "scenario_tinker_tailor_soldier_spy_2011",
     title: "Tinker Tailor Soldier Spy",
-    originalTitle: "Muldvarpen",
+    originalTitle: "Tinker Tailor Soldier Spy",
     year: 2011,
     directors: ["Tomas Alfredson"],
     genres: ["Thriller"],
@@ -217,7 +217,7 @@ export const modernCanonExpansionDefinitions = [
     editing: "Map how flashbacks reorder the viewer's understanding of the suspects.",
     sound: "Listen for how measured voices and room tone permit pauses and hesitations to register.",
     learning: "Explain how an ensemble procedural can sustain suspense through selective disclosure.",
-    aliases: ["Tinker, Tailor, Soldier, Spy"],
+    aliases: ["Tinker, Tailor, Soldier, Spy", "Muldvarpen"],
   },
 ] as const satisfies readonly ModernCanonExpansionDefinition[];
 
