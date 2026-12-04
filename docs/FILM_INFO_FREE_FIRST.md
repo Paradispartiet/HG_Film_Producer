@@ -323,3 +323,231 @@ Norgesfilm, the operator of Filmoteket, explicitly states that all films have No
 - https://www.sfanytime.com/no/movie/room — canonical 2015; indexed 1 month(s) ago.
 - https://www.sfanytime.com/no/movie/before-sunrise — canonical 1995; indexed 1 month(s) ago.
 - https://www.sfanytime.com/no/movie/the-favourite — canonical 2018; indexed 1 month(s) ago.
+
+## SF Anytime historical subtitle catalogue batch 4 — 2026-12-04
+
+16 additional exact registered Norwegian SF Anytime URLs explicitly list Norsk in the subtitle field of indexed individual film pages. Source observations range from one week to three months old; retrieval date is not observation date. Each existing URL, market, partner and canonical year checked. The Lighthouse (2019) returned a different URL ending in the-lighthouse-2019; the registered URL was not verified, so no metadata added for that film. Other search results without matching exact individual source evidence were excluded. 77/234 SF Anytime rows tagged; 96 earlier free-route subtitle labels retained (173 total). All 505 commercial links preserved. No prices, current availability, affiliate changes or playback claims. Prior aggregate PR #973 merged into main; this batch starts directly from main.
+
+- https://www.sfanytime.com/no/movie/once-upon-a-time-in-hollywood — 2019; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/trainspotting — 1996; indexed 1 week ago.
+- https://www.sfanytime.com/no/movie/the-impossible — 2012; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/the-big-sick — 2017; indexed 4 weeks ago.
+- https://www.sfanytime.com/no/movie/rush — 2013; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/capernaum — 2018; indexed 2 weeks ago.
+- https://www.sfanytime.com/no/movie/the-square — 2017; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/searching-for-sugar-man — 2012; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/moonrise-kingdom — 2012; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/the-florida-project — 2017; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/call-me-by-your-name — 2017; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/it-follows — 2014; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/a-clockwork-orange — 1971; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/shoplifters — 2018; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/hugo-cabret — 2011; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/den-skyldige — 2018; indexed 1 month ago.
+
+## SF Anytime historical subtitle catalogue batch 5 — 2026-12-04
+
+21 additional exact registered Norwegian SF Anytime URLs show Norwegian subtitles (Norsk, Norska, or explicit language.no within subtitle field). Indexed observations one week to ten months old. The Lobster Norwegian URL has Swedish UI labels; Cold War and Raiders use explicit language.no in subtitle field. Nebraska was retrieved but subtitle line unavailable on recheck, so excluded. Inside Out 2, Amour Fou and other mismatches excluded. All 505 commercial links preserved; no live availability, price, affiliate or playback assertion. 98/234 SF Anytime rows tagged; 96 free-route labels retained (194 total). Exact URL, partner, market, year and preservation checks passed. Extended existing PR #974; runtime checks must cover new head.
+
+- https://www.sfanytime.com/no/movie/amy — 2015; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/birdman — 2014; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/the-tree-of-life — 2011; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/crouching-tiger-hidden-dragon — 2000; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/manchester-by-the-sea — 2016; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/one-flew-over-the-cuckoos-nest — 1975; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/a-monster-calls — 2016; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/28-days-later — 2002; indexed 1 week ago.
+- https://www.sfanytime.com/no/movie/inside-out — 2015; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/paris-texas — 1984; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/the-lobster — 2015; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/cold-war — 2018; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/kinds-of-kindness — 2024; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/raiders-of-the-lost-ark — 1981; indexed 10 months ago.
+- https://www.sfanytime.com/no/movie/amour — 2012; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/amelie-fran-montmartre — 2001; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-killing-of-a-sacred-deer — 2017; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/mommy — 2014; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/tangerine — 2015; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/45-years — 2015; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/loveless — 2017; indexed 3 months ago.
+
+## SF Anytime historical subtitle catalogue batch 6 — 2026-12-04
+
+26 additional exact registered Norwegian SF Anytime pages retrieved or indexed with Norwegian explicitly listed in the subtitle field. Evidence ranges from one month to older than one year; older records remain historical, not current confirmation. Norwegian is listed as Norsk, Norska, Norja or language.no. Dogtooth is served with Finnish interface labels on its Norwegian URL; Mad Max 2 with Swedish interface labels. Psychobitch explicitly lists Norwegian both in audio and subtitle fields. Rams was retrieved but its subtitle line was not verified in the returned text, so excluded. 124/234 SF Anytime rows tagged; 96 earlier free-route subtitle labels retained (220 total). All 505 commercial links preserved; no prices, current availability, affiliate changes or playback claims. Exact URL, partner, market, year and preservation checks passed. Extended existing PR #974; runtime checks on new head pending.
+
+- https://www.sfanytime.com/no/movie/a-prophet — 2009; source age 4 months.
+- https://www.sfanytime.com/no/movie/clockers — 1995; source age last year.
+- https://www.sfanytime.com/no/movie/leaving-las-vegas — 1995; source age 9 months.
+- https://www.sfanytime.com/no/movie/happy-as-lazzaro — 2018; source age 10 months.
+- https://www.sfanytime.com/no/movie/eo — 2022; source age 2 months.
+- https://www.sfanytime.com/no/movie/annette — 2021; source age 3 months.
+- https://www.sfanytime.com/no/movie/a-hero — 2021; source age 4 months.
+- https://www.sfanytime.com/no/movie/son-of-saul — 2015; source age 4 months.
+- https://www.sfanytime.com/no/movie/pina — 2011; source age 7 months.
+- https://www.sfanytime.com/no/movie/cafe-society — 2016; source age 3 months.
+- https://www.sfanytime.com/no/movie/anatomie-dun-chute — 2023; source age 4 months.
+- https://www.sfanytime.com/no/movie/le-otto-montagne — 2022; source age 1 month.
+- https://www.sfanytime.com/no/movie/dogtooth- — 2009; source age 5 months.
+- https://www.sfanytime.com/no/movie/mad-max-2-the-road-warrior — 1981; source age 5 months.
+- https://www.sfanytime.com/no/movie/gone-with-the-wind — 1939; source age 4 months.
+- https://www.sfanytime.com/no/movie/princess-mononoke — 1997; source age 4 months.
+- https://www.sfanytime.com/no/movie/spider-man-across-the-spider-verse — 2023; source age 3 months.
+- https://www.sfanytime.com/no/movie/adams-abler — 2005; source age 4 months.
+- https://www.sfanytime.com/no/movie/leviatan — 2014; source age 4 months.
+- https://www.sfanytime.com/no/movie/winters-bone — 2010; source age 9 months.
+- https://www.sfanytime.com/no/movie/jagten — 2012; source age 4 months.
+- https://www.sfanytime.com/no/movie/festen — 1998; source age 4 months.
+- https://www.sfanytime.com/no/movie/i-daniel-blake — 2016; source age 1.1 years.
+- https://www.sfanytime.com/no/movie/the-motorcycle-diaries — 2004; source age 10 months.
+- https://www.sfanytime.com/no/movie/taxi-teheran — 2015; source age 6 months.
+- https://www.sfanytime.com/no/movie/psychobitch — 2019; source age 9 months.
+
+## SF Anytime historical subtitle catalogue batch 7 — 2026-12-04
+
+22 additional exact registered Norwegian SF Anytime URLs explicitly list Norwegian in the subtitle field. Source copies retrieved from search/open, indexed three weeks to eight months ago. Aftersun is catalogued as 2023 (Norwegian release), but Charlotte Wells, Paul Mescal, Frankie Corio and 102-minute duration match canonical 2022 film. Some Norwegian URLs return Swedish, Danish or Finnish UI; explicit Norska/Norja in subtitle field accepted. Holy Spider (https://www.sfanytime.com/no/movie/holy-spider, indexed five months ago) lists only Danish, Finnish and Swedish subtitles, and indicates unavailable in that historical copy; no positive subtitle flag or live unavailability assertion added. 146/234 SF Anytime rows tagged; 96 earlier free-route labels retained (242 total). All 505 commercial links preserved, no price, affiliate or current availability change. Exact URL, market, partner, canonical ID/year and preservation checks passed. No playback test. Extended PR #974; checks pending for new head.
+
+- https://www.sfanytime.com/no/movie/quo-vadis-aida — canonical 2020; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/close — canonical 2022; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/aftersun — canonical 2022; indexed 3 weeks ago.
+- https://www.sfanytime.com/no/movie/cinema-paradiso — canonical 1988; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/triangle-of-sadness — canonical 2022; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/the-godfather — canonical 1972; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/one-battle-after-another — canonical 2025; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/toni-erdmann — canonical 2016; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/return-to-seoul — canonical 2022; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/saint-omer — canonical 2022; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/jaws — canonical 1975; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/casablanca — canonical 1942; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/psycho — canonical 1960; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/reservoir-dogs — canonical 1992; indexed 7 months ago.
+- https://www.sfanytime.com/no/movie/the-wizard-of-oz — canonical 1939; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/the-banshees-of-inisherin — canonical 2022; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/citizen-kane — canonical 1941; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/breakfast-at-tiffanys — canonical 1961; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/lawrence-of-arabia — canonical 1962; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/2001-a-space-odyssey — canonical 1968; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/in-the-name-of-the-father — canonical 1993; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/wheel-of-fortune-and-fantasy — canonical 2021; indexed 5 months ago.
+
+## SF Anytime historical subtitle catalogue batch 8 — 2026-12-04
+
+27 exact registered Norwegian SF Anytime URLs retrieved with explicit Norwegian subtitles (Norsk, Norska, Norja, or language.no in the subtitle field). Source ages range from one month to 1.9 years. Monster (2023) matched only the hyphen-suffixed URL, not the unrelated 2003 film. The Boy and the Heron is listed as unavailable in its four-month-old copy despite listed Norwegian subtitles; historical subtitle metadata only, no current availability assertion. Alcarras and Dahomey individual pages inaccessible in this review; left unmarked. Earlier Holy Spider negative observation retained in batch 7 documentation. 173/234 SF Anytime rows tagged, 96 earlier free-route labels retained (269 total). All 505 commercial links preserved; no price, affiliate, current availability or playback changes. Exact URL, year, market, partner and preservation checks passed. PR #974 extended; runtime checks on new head pending.
+
+- https://www.sfanytime.com/no/movie/affeksjonsverdi — 2025; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/titane — 2021; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/the-room-next-door — 2024; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/sirat — 2025; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/monster- — 2023; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/trolljegeren — 2010; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/druk — 2020; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/boy-from-heaven — 2022; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/all-we-imagine-as-light — 2024; indexed 10 months ago.
+- https://www.sfanytime.com/no/movie/emilia-perez — 2024; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/nitram — 2021; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/f1-the-movie — 2025; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-boy-and-the-heron — 2023; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/la-passion-de-dodin-bouffant — 2023; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/woman-at-war — 2018; indexed 1.8 years ago.
+- https://www.sfanytime.com/no/movie/burning-2018 — 2018; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/phoenix — 2014; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/there-is-no-evil — 2020; indexed 1.9 years ago.
+- https://www.sfanytime.com/no/movie/the-seed-of-the-sacred-fig — 2024; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/avatar-the-way-of-water — 2022; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/city-of-god — 2002; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/spirited-away — 2001; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/it-was-just-an-accident — 2025; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/o-agente-secreto — 2025; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/in-die-sonne-schauen — 2025; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/evil-does-not-exist — 2023; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/the-rider — 2017; indexed 9 months ago.
+
+## SF Anytime historical subtitle catalogue batch 9 — 2026-12-04
+
+34 exact registered Norwegian SF Anytime pages opened individually with explicit Norsk/Norska/language.no in the subtitle field. Observations are 3 months to 1.6 years old (Raging Bull indexed last year). Nine Norwegian films individually list Norwegian subtitles, not inferred from audio. RoboCop page matches Paul Verhoeven's 1987 film. Brødre matches Aslaug Holm's 2015 documentary. In the Mood for Love has mixed cast/genre metadata, but exact title, 2000 year, 98-minute runtime, plot and Wong Kar-wai credits match. Vera Drake and The Wrestler are marked unavailable in historical copies despite listed subtitles: no present availability assertion. Flow has no subtitle field in retrieved copy; do not label as a negative confirmed subtitle result. Alcarras and Dahomey direct pages remain inaccessible. 207/234 SF Anytime rows tagged, 96 earlier free-route labels retained (303 total). All 505 commercial links preserved byte-for-byte except added metadata. Exact URL, market, partner, year and count checks passed. No live playback, price, affiliate or availability changes. PR #974 extended, checks pending on new head.
+
+- https://www.sfanytime.com/no/movie/gategutter — 1949; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/fjols-till-fjells-1957 — 1957; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/de-dodes-tjern — 1958; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/insomnia-1997 — 1997; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/brodre — 2015; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/de-narmeste — 2015; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/oslo-31-august — 2011; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/den-brysomme-mannen — 2006; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/en-ganske-snill-mann — 2010; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/pelle-erovraren — 1987; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/min-lilla-syster — 2015; indexed 1.1 years ago.
+- https://www.sfanytime.com/no/movie/vera-drake — 2004; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/inland-empire — 2006; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/hunger — 2008; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/the-assassin — 2015; indexed 7 months ago.
+- https://www.sfanytime.com/no/movie/columbus — 2017; indexed 11 months ago.
+- https://www.sfanytime.com/no/movie/infernal-affairs — 2002; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/stars-at-noon — 2022; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/all-the-beauty-and-the-bloodshed — 2022; indexed 11 months ago.
+- https://www.sfanytime.com/no/movie/bad-luck-banging-or-loony-porn — 2021; indexed 7 months ago.
+- https://www.sfanytime.com/no/movie/black-coal-thin-ice — 2014; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/pieta — 2012; indexed 1.6 years ago.
+- https://www.sfanytime.com/no/movie/the-million-dollar-hotel — 2000; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-wrestler — 2008; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/chungking-express — 1994; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/in-the-mood-for-love — 2000; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/dheepan — 2015; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/rams — 2015; indexed 1.4 years ago.
+- https://www.sfanytime.com/no/movie/fallen-leaves — 2023; indexed 1.1 years ago.
+- https://www.sfanytime.com/no/movie/flee — 2021; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/gravity — 2013; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/nomadland — 2020; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/robocop — 1987; indexed 10 months ago.
+- https://www.sfanytime.com/no/movie/raging-bull — 1980; indexed last year ago.
+
+## SF Anytime subtitle audit closeout — 2026-12-04
+
+Final 27 previously untagged rows reviewed. 23 positive subtitle observations, including one corrected URL: the original /no/movie/the-lighthouse is the 2016 Chris Crow film; /no/movie/the-lighthouse-2019 is the 2019 Robert Eggers film, with Norska explicitly under Undertexter. Corrected exact URL, retained film ID and legacy registration date. No other existing link changed. Remaining four: Flow (2024) page has no subtitle section, unknown; Holy Spider (2022) historical page lists Danish/Finnish/Swedish only and unavailable, no positive label; Alcarras (2022) and Dahomey (2024) exact pages inaccessible, unknown. Do not infer no subtitles from missing metadata or present availability from historical pages. 230/234 SF Anytime entries now carry positive historical subtitle metadata; all 234 accounted for in the audit, 4 exceptions documented. 96 earlier library-route labels retained (326 total). 505 commercial links preserved in count, with one corrected destination. No live playback, price, affiliate or availability claims. Static checks: exact film ID/year, URL, partner, market, counts and preservation apart from intended metadata and corrected URL. PR #974 extended; runtime checks pending.
+
+- https://www.sfanytime.com/no/movie/brokeback-mountain — 2005; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/requiem-for-a-dream — 2000; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/mad-max-fury-road — 2015; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/boyhood — 2014; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/the-hateful-eight — 2015; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/before-sunset — 2004; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/vertigo — 1958; indexed 11 months ago.
+- https://www.sfanytime.com/no/movie/blue-jasmine — 2013; indexed 1.3 years ago.
+- https://www.sfanytime.com/no/movie/the-game — 1997; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/anomalisa — 2015; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/good-time — 2017; indexed last year ago.
+- https://www.sfanytime.com/no/movie/halloween — 1978; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/wall-e___-2008 — 2008; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/nebraska — 2013; indexed 10 months ago.
+- https://www.sfanytime.com/no/movie/detachment — 2011; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/sunset-boulevard — 1950; indexed 1.7 years ago.
+- https://www.sfanytime.com/no/movie/its-a-wonderful-life — 1946; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/the-new-world — 2005; indexed 1.1 years ago.
+- https://www.sfanytime.com/no/movie/manhattan — 1979; indexed 1.1 years ago.
+- https://www.sfanytime.com/no/movie/clerks — 1994; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/dog-day-afternoon — 1975; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/the-blair-witch-project — 1999; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/the-lighthouse-2019 — 2019; indexed 5 months ago.
+
+Exceptions: https://www.sfanytime.com/no/movie/flow (3 months); https://www.sfanytime.com/no/movie/holy-spider (5 months); https://www.sfanytime.com/no/movie/alcarras and https://www.sfanytime.com/no/movie/dahomey (not retrievable).
+
+## Apple TV Norwegian subtitle catalogue pilot — 2026-12-04
+
+17 Norwegian storefront pages checked, each with Norwegian explicitly in the subtitle field (not only audio or interface locale). Source copies one week to six months old. The Social Network's older nb view truncates the list; the same Norwegian storefront and Apple content ID at https://tv.apple.com/no/movie/the-social-network/umc.cmc.36jj4rzu3eh9jk7uhicvr4vhb?action=play explicitly lists Norwegian, indexed two months ago. Titanic, Moonlight, Brokeback Mountain and The Hunt have localized release years; film identity matched by title, cast, credits and canonical ID. Blade Runner is specifically Final Cut; no claim about other editions. Toy Story explicitly lists Norwegian audio and subtitles. 17/261 Apple TV, 230/234 SF Anytime, 96 library labels = 343 positive subtitle-information routes. No current availability, prices, subscription inclusion or playback claim. Exact Norwegian content IDs and registry preservation checks passed; all 505 commercial links retained. Extended PR #974 while its previous head was queued. Runtime tests pending.
+
+- https://tv.apple.com/no/movie/pulp-fiction/umc.cmc.1hfvw2p79f9qdeydow8nmrn7t — scenario_pulp_fiction_1994; indexed 4 months ago.
+- https://tv.apple.com/no/movie/titanic/umc.cmc.2xfg89gkgo2469x0985e0eqq7 — scenario_titanic_1997; indexed 4 months ago.
+- https://tv.apple.com/no/movie/oppenheimer/umc.cmc.5gylew9icuhfiifdv3oxwxen8 — scenario_oppenheimer_2023; indexed 4 months ago.
+- https://tv.apple.com/no/movie/dunkirk/umc.cmc.92rtp3fxthxcj84etmv1ymj5 — scenario_dunkirk_2017; indexed 4 months ago.
+- https://tv.apple.com/no/movie/the-social-network/umc.cmc.36jj4rzu3eh9jk7uhicvr4vhb?l=nb — scenario_the_social_network_2010; indexed 2 months ago.
+- https://tv.apple.com/no/movie/moonlight/umc.cmc.p9d5zx37x34vvepbrgtjtfm4 — scenario_moonlight_2016; indexed 4 months ago.
+- https://tv.apple.com/no/movie/blade-runner-the-final-cut/umc.cmc.2f7fxf8y3u7yidd1b24vm65hv — scenario_blade_runner_1982; indexed 3 months ago.
+- https://tv.apple.com/no/movie/forrest-gump/umc.cmc.5ov9f55aw8qvmd5pumhgnwu3e — scenario_forrest_gump_1994; indexed 5 months ago.
+- https://tv.apple.com/no/movie/the-truman-show/umc.cmc.3thpf98o5diknnctdycef69fu?l=nb — scenario_the_truman_show_1998; indexed 3 months ago.
+- https://tv.apple.com/no/movie/the-terminator/umc.cmc.14nmbhqhdyj6b4dfol85fpoou — scenario_the_terminator_1984; indexed 6 months ago.
+- https://tv.apple.com/no/movie/the-piano/umc.cmc.7g5rk9u4tjrkaovu6tbgg2tx — scenario_the_piano_1993; indexed 3 months ago.
+- https://tv.apple.com/no/movie/brokeback-mountain/umc.cmc.rgagpqyoonuqiddm96d66tu2 — scenario_brokeback_mountain_2005; indexed 1 month ago.
+- https://tv.apple.com/no/movie/collateral/umc.cmc.78jh6hepzapdc5t0zq0ozujpl — scenario_collateral_2004; indexed 2 months ago.
+- https://tv.apple.com/no/movie/et-the-extra-terrestrial/umc.cmc.y7sdg83ku22c7qmfh4v16q2e — scenario_et_the_extra_terrestrial_1982; indexed 2 months ago.
+- https://tv.apple.com/no/movie/toy-story/umc.cmc.qrdx9s4xrk47f4taowt4tx82 — scenario_toy_story_1995; indexed 1 month ago.
+- https://tv.apple.com/no/movie/another-round/umc.cmc.3mcqgmi9vb3ifxj9r8knajtzr — scenario_another_round_2020; indexed 1 week ago.
+- https://tv.apple.com/no/movie/the-hunt/umc.cmc.46ha0yistrl29rowoi94t26qq — scenario_the_hunt_2012; indexed 2 months ago.
