@@ -951,3 +951,14 @@ Both also appear in https://watch.plex.tv/no/on-demand/category/romance (indexed
 ## Official cinema channel — 2026-12-04
 
 - Battleship Potemkin (1925), scenario_battleship_potemkin_1925: https://www.youtube.com/watch?v=a_bkBbrdyyw — Mosfilm's international channel, published 2022-05-13, explicitly labelled FULL MOVIE and English subtitles. Existing atlas ID confirmed in earlyCinemaExpansion.ts. No duplicate ID or URL in FilmArchivePanel. Norwegian regional playback and Norwegian subtitles are not independently verified. One additional official free-film listing; inherited documented counts of 652 links / 144 no-cost routes / 552 subtitle-information routes become 653 / 145 / 552, with the four catalogue-only candidates in #995 counted separately. The Great Train Robbery remains unconfirmed because Library of Congress identifies incomplete material in its holdings; BFI Player is UK-only. Runtime CI pending.
+
+## Open film archives — 2026-12-04
+
+Five direct online viewing copies for existing IDs (confirmed in earlyCinemaExpansion.ts and chapterOneEarlyCinemaExpansion.ts):
+- The Great Train Robbery (1903), scenario_the_great_train_robbery_1903: https://www.si.edu/object/yt_DX320FynxXg — Smithsonian National Postal Museum, Parts 1–3 · 11:51.
+- A Trip to the Moon (1902), scenario_a_trip_to_the_moon_1902: https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm — Wikimedia Commons, 12:46.
+- Life of an American Fireman (1903), scenario_life_of_an_american_fireman_1903: https://commons.wikimedia.org/wiki/File:The_life_of_an_american_fireman.webm — Wikimedia Commons, 6:03 · silent copy.
+- Fire! (1901), scenario_fire_1901: https://commons.wikimedia.org/wiki/File:Fire_(1901).webm — Wikimedia Commons, 4:48.
+- Man with a Movie Camera (1929), scenario_man_with_a_movie_camera_1929: https://commons.wikimedia.org/wiki/File:Man_With_A_Movie_Camera_(Dziga_Vertov,_1929).webm — Wikimedia Commons, 67 min.
+
+Smithsonian labels its 11:51 Train Robbery copy parts 1–3; retain the separate incomplete/unconfirmed LOC row unchanged. Commons lists public-domain files; Fire! 4:48 agrees with BFI's rounded five-minute listing, and Life of an American Fireman is a 6:03 silent copy with music removed; do not claim definitive original cuts. Man with a Movie Camera is explicitly described as complete. No media copied or hosted; no playback test from Norway or Norwegian subtitles verified. Counts under inherited convention: 658 registered links, 150 no-cost catalogue routes, 552 subtitle-information routes; four #995 catalogue-only candidate links counted separately. Counts are candidate-branch documentation, not production metrics. Static preservation and duplicate URL checks passed; runtime CI pending.
