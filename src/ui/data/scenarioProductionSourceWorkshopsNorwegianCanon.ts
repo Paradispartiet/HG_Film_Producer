@@ -2826,10 +2826,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Arrange the political youth and adult life as two independent chronological blocks without cross-references.",
+              "nb": "Ordne den politiske ungdomstiden og voksenlivet i to selvstendige kronologiske blokker uten kryssreferanser.",
+              "fr": "Organisez la jeunesse militante et la vie adulte en deux blocs chronologiques indépendants, sans renvois.",
+              "pt": "Organize a juventude militante e a vida adulta em dois blocos cronológicos independentes, sem referências cruzadas."
             }
           }
         ],
@@ -2867,10 +2867,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Use a consistent heroic composition for the characters in both public and private situations.",
+              "nb": "Bruk en konsekvent heroisk komposisjon av personene både offentlig og privat.",
+              "fr": "Employez une composition constamment héroïque des personnages, en public comme en privé.",
+              "pt": "Use uma composição sempre heroica das personagens, tanto em público como em privado."
             }
           },
           {
@@ -2908,10 +2908,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Develop each actor's scenes separately before comparing how the characters' relationships change over time.",
+              "nb": "Utvikle hver skuespillers scener separat før utviklingen i relasjonene over tid sammenlignes.",
+              "fr": "Développez séparément les scènes de chaque interprète avant de comparer l’évolution des relations dans le temps.",
+              "pt": "Desenvolva separadamente as cenas de cada intérprete antes de comparar a evolução das relações ao longo do tempo."
             }
           },
           {
@@ -2993,10 +2993,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Group the fragments by location rather than by the changing relationships and associations between the characters.",
+              "nb": "Grupper fragmentene etter opptakssted fremfor skiftende relasjoner og assosiasjoner mellom personene.",
+              "fr": "Regroupez les fragments par lieu plutôt que par les relations et associations changeantes entre les personnages.",
+              "pt": "Agrupe os fragmentos por local em vez das relações e associações mutáveis entre as personagens."
             }
           },
           {
@@ -3034,10 +3034,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Use one uninterrupted musical atmosphere across the different urban subcultures.",
+              "nb": "Bruk én uavbrutt musikalsk atmosfære på tvers av de ulike urbane subkulturene.",
+              "fr": "Utilisez une seule ambiance musicale continue pour les différents milieux urbains.",
+              "pt": "Use uma única atmosfera musical contínua nos diferentes meios urbanos."
             }
           },
           {
@@ -3102,10 +3102,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Research the city's subcultures without examining how the unequal relationship shapes each character's perspective.",
+              "nb": "Undersøk byens subkulturer uten å se på hvordan den ujevne relasjonen former personenes perspektiv.",
+              "fr": "Étudiez les sous-cultures urbaines sans examiner comment la relation inégale façonne le point de vue des personnages.",
+              "pt": "Estude as subculturas urbanas sem examinar como a relação desigual molda a perspetiva das personagens."
             }
           }
         ],
@@ -3160,10 +3160,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Use tight heroic portraits in both environments, reducing the contrast between collective pressure and private vulnerability.",
+              "nb": "Bruk tette heroiske portretter i begge miljøene slik at kontrasten mellom gruppepress og privat sårbarhet blir mindre.",
+              "fr": "Employez des portraits héroïques serrés dans les deux milieux, atténuant le contraste entre pression collective et vulnérabilité privée.",
+              "pt": "Use retratos heroicos fechados nos dois ambientes, reduzindo o contraste entre pressão coletiva e vulnerabilidade privada."
             }
           },
           {
@@ -3228,10 +3228,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Follow each obligation in a self-contained sequence rather than juxtaposing their competing deadlines.",
+              "nb": "Følg hver forpliktelse i en selvstendig sekvens fremfor å stille de konkurrerende tidsfristene opp mot hverandre.",
+              "fr": "Suivez chaque obligation dans une séquence autonome au lieu de juxtaposer les échéances concurrentes.",
+              "pt": "Siga cada obrigação numa sequência autónoma em vez de justapor os prazos concorrentes."
             }
           }
         ],
@@ -3269,10 +3269,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Rehearse physical confidence in the training environment but leave family scenes until the camera setup is fixed.",
+              "nb": "Øv på fysisk selvsikkerhet i treningsmiljøet, men utsett familiescenene til bildeplanen er låst.",
+              "fr": "Répétez l’assurance physique dans le milieu sportif, mais reportez les scènes familiales jusqu’au verrouillage du dispositif caméra.",
+              "pt": "Ensaie a confiança física no ginásio, mas adie as cenas familiares até fixar o plano de câmara."
             }
           },
           {
@@ -3354,10 +3354,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Collect the imagined futures in a single closing montage after the present-day choice has been resolved.",
+              "nb": "Samle de forestilte framtidene i én avsluttende montasje etter at valget i nåtiden er avgjort.",
+              "fr": "Rassemblez les futurs imaginés dans un montage final, après la résolution du choix au présent.",
+              "pt": "Reúna os futuros imaginados numa montagem final, depois de resolver a escolha no presente."
             }
           }
         ],
@@ -3395,10 +3395,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Record a neutral retrospective narrator who explains only events confirmed by the plot.",
+              "nb": "Spill inn en nøytral, tilbakeskuende forteller som bare forklarer hendelser plottet bekrefter.",
+              "fr": "Enregistrez une narration rétrospective neutre qui explique uniquement les événements confirmés par l’intrigue.",
+              "pt": "Grave uma narração retrospetiva neutra que explique apenas acontecimentos confirmados pelo enredo."
             }
           },
           {
@@ -3436,10 +3436,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Apply the same observational visual treatment to the present and imagined future, without testing their contrast.",
+              "nb": "Gi nåtid og forestilt framtid samme observerende bildeuttrykk, uten å prøve ut kontrasten.",
+              "fr": "Appliquez le même traitement visuel observationnel au présent et au futur imaginé, sans tester leur contraste.",
+              "pt": "Aplique o mesmo tratamento visual observacional ao presente e ao futuro imaginado, sem testar o contraste."
             }
           },
           {
@@ -3521,10 +3521,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Limit the voice-over to practical reflections about the route and physical surroundings.",
+              "nb": "Begrens fortellerstemmen til praktiske refleksjoner om ruten og de fysiske omgivelsene.",
+              "fr": "Limitez la voix intérieure aux réflexions pratiques sur l’itinéraire et le paysage.",
+              "pt": "Limite a voz interior a reflexões práticas sobre o percurso e a paisagem."
             }
           },
           {
@@ -3561,10 +3561,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Frame the walker mainly as a heroic silhouette against expansive landscapes.",
+              "nb": "Komponer vandreren hovedsakelig som en heroisk silhuett mot store landskap.",
+              "fr": "Cadrez le marcheur principalement comme une silhouette héroïque devant de vastes paysages.",
+              "pt": "Enquadre o caminhante sobretudo como uma silhueta heroica perante paisagens grandiosas."
             }
           },
           {
@@ -3628,10 +3628,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Organize the film as an uninterrupted chronological travelogue, postponing digressive thoughts to the ending.",
+              "nb": "Ordne filmen som en sammenhengende kronologisk turberetning og utsett tankesprangene til avslutningen.",
+              "fr": "Organisez le film comme un récit de randonnée chronologique continu et reportez les digressions à la fin.",
+              "pt": "Organize o filme como um relato cronológico contínuo da caminhada e adie as digressões para o final."
             }
           }
         ],
@@ -3685,10 +3685,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Choose the lens package solely for facial close-ups, without testing distortion or wide framing.",
+              "nb": "Velg optikk utelukkende etter ansiktsnærbilder, uten å prøve forvrengning eller bred komposisjon.",
+              "fr": "Choisissez les objectifs uniquement pour les gros plans de visages, sans tester la distorsion ni le cadre large.",
+              "pt": "Escolha as objetivas apenas para primeiros planos de rostos, sem testar distorção nem enquadramentos largos."
             }
           },
           {
@@ -3753,10 +3753,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Prepare effects reference images but leave their interaction with location lighting outside the preproduction tests.",
+              "nb": "Forbered referansebilder for effektene, men hold samspillet med lys på opptaksstedet utenfor forarbeidstestene.",
+              "fr": "Préparez des images de référence pour les effets sans tester leur interaction avec la lumière des lieux avant le tournage.",
+              "pt": "Prepare imagens de referência para os efeitos sem testar a interação com a luz dos locais antes da rodagem."
             }
           }
         ],
@@ -3794,10 +3794,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Assign a fixed musical cue to every zoom regardless of the character's changing state.",
+              "nb": "Gi hver zoom et fast musikalsk signal uavhengig av personens skiftende tilstand.",
+              "fr": "Attribuez un signal musical fixe à chaque zoom, indépendamment de l’état changeant du personnage.",
+              "pt": "Atribua um sinal musical fixo a cada zoom, independentemente do estado variável da personagem."
             }
           },
           {
@@ -3879,10 +3879,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Develop the family scenes primarily around a single parent's motivation rather than the relationships within the ensemble.",
+              "nb": "Utvikle familiescenene hovedsakelig rundt én forelders motivasjon fremfor relasjonene i ensemblet.",
+              "fr": "Développez les scènes familiales surtout autour de la motivation d’un seul parent, plutôt que des relations dans l’ensemble.",
+              "pt": "Desenvolva as cenas familiares sobretudo em torno da motivação de um progenitor, em vez das relações no elenco."
             }
           }
         ],
@@ -3920,10 +3920,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Emphasize new locations through objective establishing shots, leaving Nisha's changing experience to dialogue.",
+              "nb": "Fremhev nye opptakssteder gjennom objektive oversiktsbilder, og overlat Nishas endrede opplevelse til dialogen.",
+              "fr": "Mettez en valeur les nouveaux lieux par des plans d’ensemble objectifs, en confiant l’expérience changeante de Nisha au dialogue.",
+              "pt": "Realce os novos locais através de planos gerais objetivos, deixando a experiência mutável de Nisha para o diálogo."
             }
           },
           {
@@ -3961,10 +3961,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Translate every exchange into the same neutral register, even where forms of address reveal intimacy or authority.",
+              "nb": "Oversett alle replikkvekslinger til samme nøytrale register, også der tiltaleformer viser nærhet eller autoritet.",
+              "fr": "Traduisez chaque échange dans le même registre neutre, même lorsque les formes d’adresse signalent intimité ou autorité.",
+              "pt": "Traduza cada diálogo no mesmo registo neutro, mesmo quando as formas de tratamento revelam intimidade ou autoridade."
             }
           },
           {
@@ -4046,10 +4046,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Present the school's explanation as the framing account before introducing the other adults' experiences.",
+              "nb": "Presenter skolens forklaring som den overordnede hendelsesversjonen før de andre voksnes erfaringer introduseres.",
+              "fr": "Présentez l’explication de l’école comme récit-cadre avant d’introduire l’expérience des autres adultes.",
+              "pt": "Apresente a explicação da escola como versão enquadradora antes de introduzir as experiências dos restantes adultos."
             }
           },
           {
@@ -4087,10 +4087,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Use individual speaker coverage with minimal reaction shots during group disagreements.",
+              "nb": "Dekk hver taler enkeltvis med få reaksjonsbilder når gruppen er uenig.",
+              "fr": "Filmez chaque orateur séparément avec peu de plans de réaction lors des désaccords collectifs.",
+              "pt": "Filme cada interlocutor isoladamente com poucos planos de reação durante os desacordos do grupo."
             }
           },
           {
@@ -4155,10 +4155,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Record each speaker separately and remove all overlaps to maximize the clarity of individual statements.",
+              "nb": "Spill inn hver taler separat og fjern alle overlapp for å maksimere tydeligheten i enkeltutsagnene.",
+              "fr": "Enregistrez chaque interlocuteur séparément et supprimez tous les chevauchements pour clarifier les propos individuels.",
+              "pt": "Grave cada interlocutor separadamente e elimine todas as sobreposições para maximizar a clareza de cada afirmação."
             }
           }
         ],
@@ -4231,10 +4231,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Fix a rigid shot list and ask the actors to adapt their spontaneous movement to it.",
+              "nb": "Lås en rigid bildeliste og be skuespillerne tilpasse spontane bevegelser til den.",
+              "fr": "Fixez un découpage rigide et demandez aux acteurs d’y adapter leurs mouvements spontanés.",
+              "pt": "Fixe uma lista rígida de planos e peça aos atores que adaptem os movimentos espontâneos a ela."
             }
           }
         ],
@@ -4272,10 +4272,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Use biographical detail as the principal criterion for casting rather than exploring dramatic relationships.",
+              "nb": "Bruk biografiske detaljer som hovedkriterium for rollebesetning fremfor å utforske dramatiske relasjoner.",
+              "fr": "Utilisez les détails biographiques comme principal critère de casting plutôt que d’explorer les relations dramatiques.",
+              "pt": "Use os pormenores biográficos como principal critério de casting em vez de explorar as relações dramáticas."
             }
           },
           {
@@ -4313,10 +4313,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Select the technically cleanest take for every scene before evaluating emotional continuity between scenes.",
+              "nb": "Velg den teknisk reneste tagningen i hver scene før den følelsesmessige kontinuiteten vurderes.",
+              "fr": "Choisissez la prise techniquement la plus propre de chaque scène avant d’évaluer la continuité émotionnelle.",
+              "pt": "Escolha a tomada tecnicamente mais limpa de cada cena antes de avaliar a continuidade emocional."
             }
           },
           {
@@ -4398,10 +4398,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Retell the shared event only from the first participant's point of view, then advance the chronology.",
+              "nb": "Gjenfortell den felles hendelsen bare fra den første deltakerens perspektiv før kronologien går videre.",
+              "fr": "Racontez l’événement commun uniquement du point de vue du premier participant avant de poursuivre la chronologie.",
+              "pt": "Reconte o acontecimento partilhado apenas do ponto de vista do primeiro participante antes de avançar na cronologia."
             }
           },
           {
@@ -4439,10 +4439,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Assess proposed cuts chiefly by narrative clarity, without consulting participants about sensitive changes in emphasis.",
+              "nb": "Vurder foreslåtte klipp hovedsakelig etter fortellerklarhet, uten å rådføre deg med deltakerne om følsomme endringer i vektlegging.",
+              "fr": "Évaluez les montages surtout selon la clarté narrative, sans consulter les participants sur les changements sensibles d’accent.",
+              "pt": "Avalie as montagens sobretudo pela clareza narrativa, sem consultar os participantes sobre alterações sensíveis de ênfase."
             }
           },
           {
@@ -4507,10 +4507,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Restrict coverage to prearranged interviews, using spontaneous encounters only as incidental illustrations.",
+              "nb": "Begrens opptakene til avtalte intervjuer og bruk spontane møter bare som illustrerende innslag.",
+              "fr": "Limitez les prises de vues aux entretiens prévus, les rencontres spontanées servant seulement d’illustrations.",
+              "pt": "Limite a cobertura a entrevistas agendadas, usando encontros espontâneos apenas como ilustrações."
             }
           }
         ],
@@ -4565,10 +4565,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Set the animation timing from the script alone, without testing its relationship to the live performances.",
+              "nb": "Fastsett animasjonstimingen ut fra manuset alene, uten å prøve samspillet med realfilmspillet.",
+              "fr": "Fixez le rythme de l’animation d’après le scénario seul, sans tester son rapport au jeu filmé.",
+              "pt": "Defina o ritmo da animação apenas pelo argumento, sem testar a relação com a interpretação em imagem real."
             }
           },
           {
@@ -4633,10 +4633,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Approve the live-action rhythm first, then require every animated beat to fit the fixed gaps.",
+              "nb": "Godkjenn realfilmrytmen først, og krev deretter at alle animerte innslag passer i de låste mellomrommene.",
+              "fr": "Validez d’abord le rythme des prises de vues réelles, puis imposez aux animations de s’insérer dans les espaces fixés.",
+              "pt": "Aprove primeiro o ritmo da imagem real e obrigue depois os momentos animados a caber nos espaços fixos."
             }
           }
         ],
@@ -4674,10 +4674,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Record the imaginary character's voice with a fixed delivery before rehearsing its exchanges with Rakel.",
+              "nb": "Spill inn fantasifigurens stemme med fast framføring før replikkvekslingene med Rakel prøves.",
+              "fr": "Enregistrez la voix du personnage imaginaire avec un jeu fixe avant de répéter ses échanges avec Rakel.",
+              "pt": "Grave a voz da personagem imaginária com uma interpretação fixa antes de ensaiar as trocas com Rakel."
             }
           },
           {
@@ -4759,10 +4759,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Use a consistent adult-height medium shot to make every child's encounter equally observable.",
+              "nb": "Bruk gjennomgående halvnære bilder i voksenhøyde for å gjøre alle barnas møter like observerbare.",
+              "fr": "Utilisez systématiquement des plans moyens à hauteur d’adulte pour rendre chaque rencontre des enfants également observable.",
+              "pt": "Use sistematicamente planos médios à altura de um adulto para tornar todos os encontros das crianças igualmente observáveis."
             }
           }
         ],
@@ -4800,10 +4800,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Focus the rehearsal plan on technical precision, postponing the discussion of emotional boundaries until shooting.",
+              "nb": "Konsentrer prøveplanen om teknisk presisjon og utsett samtalen om følelsesmessige grenser til opptak.",
+              "fr": "Concentrez les répétitions sur la précision technique et reportez la discussion des limites émotionnelles au tournage.",
+              "pt": "Concentre os ensaios na precisão técnica e adie a discussão dos limites emocionais para a rodagem."
             }
           },
           {
@@ -4841,10 +4841,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Keep sensory inserts together in a separate montage rather than contrasting them with ordinary surroundings.",
+              "nb": "Samle sansedetaljene i en egen montasje fremfor å kontrastere dem med de alminnelige omgivelsene.",
+              "fr": "Regroupez les inserts sensoriels dans un montage séparé au lieu de les opposer au décor ordinaire.",
+              "pt": "Agrupe os planos sensoriais numa montagem separada em vez de os contrastar com o ambiente comum."
             }
           },
           {
@@ -4926,10 +4926,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Set a single rehearsal schedule at the beginning and assess the material only after the final session.",
+              "nb": "Fastsett én prøveplan ved oppstart og vurder materialet først etter siste prøve.",
+              "fr": "Fixez un seul calendrier de répétition au départ et n’évaluez les matériaux qu’après la dernière séance.",
+              "pt": "Fixe um único calendário de ensaios no início e avalie o material apenas depois da última sessão."
             }
           },
           {
@@ -4967,10 +4967,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Document the performance gesture in identical close-ups at each location, omitting how institutions surround it.",
+              "nb": "Dokumenter performancegesten i identiske nærbilder på hvert sted, uten å vise de institusjonelle omgivelsene.",
+              "fr": "Documentez le geste performatif par des gros plans identiques dans chaque lieu, sans montrer le cadre institutionnel.",
+              "pt": "Documente o gesto performativo com primeiros planos idênticos em cada local, sem mostrar o contexto institucional."
             }
           },
           {
@@ -5035,10 +5035,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Arrange the material as a linear series of finished performances, leaving failed experiments between scenes unexamined.",
+              "nb": "Ordne materialet som en lineær rekke ferdige performancer, uten å undersøke mislykkede forsøk mellom scenene.",
+              "fr": "Organisez les matériaux en série linéaire de performances achevées, sans examiner les essais infructueux entre les scènes.",
+              "pt": "Organize o material numa série linear de performances concluídas, sem analisar as experiências falhadas entre cenas."
             }
           }
         ],
@@ -5093,10 +5093,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Use only a general chronology of the protest, leaving language policy and individual cultural experiences outside the research.",
+              "nb": "Bruk bare en generell kronologi over protesten, og hold språkpolitikk og individuelle kulturelle erfaringer utenfor researchen.",
+              "fr": "Utilisez uniquement une chronologie générale de la protestation, sans étudier la politique linguistique ni les expériences culturelles individuelles.",
+              "pt": "Use apenas uma cronologia geral do protesto, sem estudar a política linguística nem as experiências culturais individuais."
             }
           },
           {
@@ -5160,10 +5160,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Mark language shifts solely through subtitle color without testing readability for viewers who cannot distinguish the colors.",
+              "nb": "Marker språkveksling utelukkende med undertekstfarge, uten å teste lesbarheten for seere som ikke kan skille fargene.",
+              "fr": "Signalez les changements de langue uniquement par la couleur des sous-titres, sans tester la lisibilité pour les personnes qui ne distinguent pas ces couleurs.",
+              "pt": "Assinale as mudanças de língua apenas pela cor das legendas, sem testar a legibilidade para quem não distingue essas cores."
             }
           }
         ],
@@ -5200,10 +5200,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Separate the personal journey from the collective protest into independent blocks with little thematic interaction.",
+              "nb": "Skill den personlige reisen fra den kollektive protesten i selvstendige blokker med lite tematisk samspill.",
+              "fr": "Séparez le parcours personnel de la protestation collective en blocs indépendants interagissant peu sur le plan thématique.",
+              "pt": "Separe o percurso pessoal do protesto coletivo em blocos independentes com pouca interação temática."
             }
           },
           {
@@ -5284,10 +5284,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Schedule scenes by location alone, without comparing the emotional continuity of different shooting orders.",
+              "nb": "Planlegg scenene bare etter opptakssted, uten å sammenligne følelsesmessig kontinuitet ved ulike opptaksrekkefølger.",
+              "fr": "Planifiez les scènes uniquement selon les lieux, sans comparer la continuité émotionnelle des différents ordres de tournage.",
+              "pt": "Planeie as cenas apenas por local, sem comparar a continuidade emocional das diferentes ordens de rodagem."
             }
           }
         ],
@@ -5325,10 +5325,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Choose neutral, uniformly lit school interiors that minimize the changing spatial tension.",
+              "nb": "Velg nøytrale, jevnt belyste skoleinteriører som minimerer den skiftende romlige spenningen.",
+              "fr": "Choisissez des intérieurs scolaires neutres et uniformément éclairés qui réduisent les variations de tension spatiale.",
+              "pt": "Escolha interiores escolares neutros e uniformemente iluminados que reduzam as variações da tensão espacial."
             }
           },
           {
@@ -5366,10 +5366,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Place choreographic passages into separate interludes, irrespective of the changing dynamics of the meeting.",
+              "nb": "Plasser koreografiske partier i egne mellomspill uavhengig av møtets skiftende dynamikk.",
+              "fr": "Placez les passages chorégraphiques dans des intermèdes séparés, indépendamment de la dynamique changeante de la réunion.",
+              "pt": "Coloque as passagens coreográficas em interlúdios separados, independentemente da dinâmica variável da reunião."
             }
           },
           {
@@ -5451,10 +5451,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Finalize the prosthetic designs from historical illustrations before scheduling fit and comfort tests with the performer.",
+              "nb": "Lås protesedesignet ut fra historiske illustrasjoner før tilpasning og komforttest med skuespilleren planlegges.",
+              "fr": "Finalisez les prothèses d’après les illustrations historiques avant de planifier les essais d’ajustement et de confort avec l’interprète.",
+              "pt": "Finalize as próteses a partir de ilustrações históricas antes de planear testes de ajuste e conforto com a intérprete."
             }
           },
           {
@@ -5491,10 +5491,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Approve wardrobe and makeup under separate neutral test lights without assessing their combined appearance.",
+              "nb": "Godkjenn kostyme og sminke under separate nøytrale testlys uten å vurdere det samlede uttrykket.",
+              "fr": "Validez costumes et maquillage sous des éclairages neutres séparés, sans évaluer leur apparence combinée.",
+              "pt": "Aprove figurinos e maquilhagem sob luzes neutras separadas, sem avaliar a sua aparência conjunta."
             }
           },
           {
@@ -5558,10 +5558,10 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Organize the transformation as a conventional makeover montage focused on the completed visual result.",
+              "nb": "Ordne forvandlingen som en konvensjonell makeover-montasje med vekt på det ferdige visuelle resultatet.",
+              "fr": "Organisez la transformation comme un montage de relooking classique centré sur le résultat visuel final.",
+              "pt": "Organize a transformação como uma montagem convencional de mudança de visual centrada no resultado final."
             }
           }
         ],
