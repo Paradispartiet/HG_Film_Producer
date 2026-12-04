@@ -105,6 +105,7 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_night_of_the_living_dead_1968","title":"Night of the Living Dead","year":1968,"provider":"Filmoteket","url":"https://filmoteket.no/film/195028","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_victoria_2015","title":"Victoria","year":2015,"provider":"Filmoteket","url":"https://filmoteket.no/film/180046","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_come_and_see_1985","title":"Come and See","year":1985,"provider":"Mosfilm / YouTube","url":"https://www.youtube.com/watch?v=zjIiApN6cfg","kind":"official","reviewedOn":"2026-12-03"},
+  {"id":"scenario_battleship_potemkin_1925","title":"Battleship Potemkin","year":1925,"provider":"Mosfilm / YouTube","url":"https://www.youtube.com/watch?v=a_bkBbrdyyw","kind":"official","reviewedOn":"2026-12-04"},
   {"id":"scenario_dahomey_2024","title":"Dahomey","year":2024,"provider":"Filmoteket","url":"https://filmoteket.no/film/195802","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_on_body_and_soul_2017","title":"On Body and Soul","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/184748","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_columbus_2017","title":"Columbus","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/195778","market":"no","kind":"library","reviewedOn":"2026-12-03"},
