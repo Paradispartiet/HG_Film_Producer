@@ -1,3 +1,4 @@
+import { norwegianCanonSourceWorkshops } from "../ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -624,15 +625,16 @@ const ids = [
   "scenario_apocalypto_2006",
   "scenario_eo_2022",
 ] as const;
+const auditedCoreWorkshops = SOURCE_BACKED_CASE_WORKSHOPS.filter(workshop => !norwegianCanonSourceWorkshops.some(candidate => candidate.scenarioId === workshop.scenarioId));
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
 test("Exactly 614 existing cases have 1842 original, source-backed decisions", () => {
-  assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 614);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1842);
-  for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
+  assert.deepEqual(auditedCoreWorkshops.map(w => w.scenarioId), ids);
+  assert.equal(auditedCoreWorkshops.length, 614);
+  assert.equal(auditedCoreWorkshops.reduce((n, w) => n + w.questions.length, 0), 1842);
+  for (const workshop of auditedCoreWorkshops) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
     assert.ok(workshop.sources.length >= 2);
@@ -2613,5 +2615,42 @@ test("All 614 audited representation-core cases resolve a unique workshop", () =
     return workshop;
   });
   assert.equal(new Set(workshops).size, 614);
-  assert.deepEqual(new Set(workshops), new Set(SOURCE_BACKED_CASE_WORKSHOPS));
+  assert.deepEqual(new Set(workshops), new Set(auditedCoreWorkshops));
+});
+
+
+test("Norwegian canon adds 32 explicitly provisional workshops without changing the 614 audited cases", () => {
+  assert.equal(norwegianCanonSourceWorkshops.length, 32);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 646);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n,w) => n+w.questions.length,0),1938);
+  assert.equal(new Set(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId)).size, 646);
+  assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w=>w.scenarioId), [...ids, ...norwegianCanonSourceWorkshops.map(w=>w.scenarioId)]);
+  const definitions = readFileSync("src/core/norwegianCanonExpansion.ts", "utf8");
+  for (const workshop of norwegianCanonSourceWorkshops) {
+    assert.ok(definitions.includes(workshop.scenarioId));
+    assert.equal(getSourceBackedCaseWorkshop(workshop.scenarioId), workshop);
+    assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
+    assert.equal(workshop.questions.length, 3);
+    assert.equal(new Set(workshop.questions.map(q=>q.id)).size, 3);
+    assert.ok(workshop.sources.length >= 1, "Draft requires traceable provenance");
+    const sourceIds = new Set(workshop.sources.map(s=>s.id));
+    assert.equal(sourceIds.size, workshop.sources.length);
+    for (const source of workshop.sources) {
+      assert.match(source.url,/^https:\/\//);
+      assert.ok(source.title.trim() && source.publisher.trim());
+    }
+    for (const question of workshop.questions) {
+      assert.equal(question.options.length, 3);
+      assert.equal(new Set(question.options.map(o=>o.id)).size, 3);
+      assert.equal(question.options.filter(o=>isBestSupportedWorkshopOption(question,o.id)).length,1);
+      assert.ok(question.sourceIds.length > 0);
+      for (const id of question.sourceIds) assert.ok(sourceIds.has(id));
+      for (const language of FILMWORK_LANGUAGES) {
+        assert.ok(workshop.introduction[language].trim().length > 20);
+        assert.ok(question.prompt[language].trim().length > 20);
+        assert.ok(question.explanation[language].trim().length > 45);
+        for (const option of question.options) assert.ok(option.label[language].trim().length > 12);
+      }
+    }
+  }
 });
