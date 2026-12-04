@@ -855,3 +855,18 @@ Final 28 exact Norwegian storefront URLs attempted; 13 explicitly list Norwegian
 - https://tv.apple.com/no/movie/a-pigeon-sat-on-a-branch-reflecting-on-existence/umc.cmc.1uc6ux3mln3k2mfr4qbylh1q7 — scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014; Norwegian; indexed 4 months.
 - https://tv.apple.com/no/movie/pariah/umc.cmc.3gmlq2jx3dt54u489piehcz2y — scenario_pariah_2011; Unconfirmed: English CC and Thai only; indexed 3 months.
 - https://tv.apple.com/no/movie/filmworker/umc.cmc.2ezc7es8zc20a2duxyqacu07n?l=nb — scenario_filmworker_2017; Unconfirmed: page inaccessible.
+
+## Viaplay Store subtitle catalogue — 2026-12-04
+
+All ten registered Norwegian storefront pages explicitly list Norwegian under subtitles. Indexed evidence 4–11 months old. 542 positive routes overall. No current playback, pricing or entitlement verified. All previous links retained.
+
+- https://viaplay.no/store/paterson-2016 — scenario_paterson_2016; Norwegian explicitly listed under subtitles; indexed 8 months ago.
+- https://viaplay.no/store/being-john-malkovich-1999 — scenario_being_john_malkovich_1999; Norwegian explicitly listed under subtitles; indexed 10 months ago.
+- https://viaplay.no/store/under-sanden-2015 — scenario_land_of_mine_2015; Norwegian explicitly listed under subtitles; indexed 7 months ago.
+- https://viaplay.no/store/the-house-that-jack-built-2018 — scenario_the_house_that_jack_built_2018; Norwegian explicitly listed under subtitles; indexed 11 months ago.
+- https://viaplay.no/store/crash-2004 — scenario_crash_2004; Norwegian explicitly listed under subtitles; indexed 5 months ago.
+- https://viaplay.no/store/furiosa-a-mad-max-saga-2024 — scenario_furiosa_a_mad_max_saga_2024; Norwegian explicitly listed under subtitles; indexed 4 months ago.
+- https://viaplay.no/store/killers-of-the-flower-moon-2023 — scenario_killers_of_the_flower_moon_2023; Norwegian explicitly listed under subtitles; indexed 5 months ago.
+- https://viaplay.no/store/boyz-n-the-hood-1991 — scenario_boyz_n_the_hood_1991; Norwegian explicitly listed under subtitles; indexed 5 months ago.
+- https://viaplay.no/store/scarface-1932 — scenario_scarface_1932; Norwegian explicitly listed under subtitles; indexed 8 months ago.
+- https://viaplay.no/store/boys-dont-cry-1999 — scenario_boys_dont_cry_1999; Norwegian explicitly listed under subtitles; indexed 10 months ago.
