@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
-  assert.equal(filmCovers.length, 35);
-  assert.equal(filmCovers.filter(canEmbedCover).length, 33);
+  assert.equal(filmCovers.length, 43);
+  assert.equal(filmCovers.filter(canEmbedCover).length, 41);
   assert.equal(new Set(filmCovers.map(cover => cover.filmId)).size, filmCovers.length);
   for (const cover of filmCovers) {
     assert.equal(getFilmCover(cover.filmId), cover);
@@ -38,4 +38,9 @@ test("American release poster remains tied to the original Japanese film", () =>
   assert.ok(cover);
   assert.equal(cover.posterYear, 1956);
   assert.equal(getFilmCover("scenario_the_magnificent_seven_1960"), undefined);
+});
+
+test("1927 It poster never attaches to the modern horror remake", () => {
+  assert.equal(getFilmCover("scenario_it_1927")?.posterYear, 1927);
+  assert.equal(getFilmCover("scenario_it_2017"), undefined);
 });
