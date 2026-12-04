@@ -125,3 +125,201 @@ Eight individually indexed Filmoteket catalog pages retrieved and matched to exa
 - scenario_slumdog_millionaire_2008 — https://filmoteket.no/film/137206
 - scenario_taxi_2015 — https://filmoteket.no/film/180050
 - scenario_alcarras_2022 — https://filmoteket.no/film/195399
+
+## Batch 9 — 2026-12-03
+
+Four individually indexed Filmoteket film pages matched by title, release year and director; source copies crawled between one week and two months ago. Woman at War (Kona fer í stríð), The Great Beauty (La grande bellezza), My Skinny Sister (Min lilla syster), Phoenix (Christian Petzold). All existing 82 library entries preserved; exact ID and duplicate checks passed. Current borrowing and playback remain untested. Three previously deferred direct URLs could not be retrieved on recheck; no availability conclusion. 86 library records.
+
+- scenario_woman_at_war_2018 — https://filmoteket.no/film/190593
+- scenario_the_great_beauty_2013 — https://filmoteket.no/film/174301
+- scenario_my_skinny_sister_2015 — https://filmoteket.no/film/180049
+- scenario_phoenix_2014 — https://filmoteket.no/film/179581
+
+## Batch 10 — 2026-12-03
+
+Three individual Filmoteket catalogue pages retrieved by following the links from https://filmoteket.no/Films/FilmList/58 (Klassikere). The Gold Rush: 1925, 80 min, Charlie Chaplin (catalogue copy nine months old); It's a Wonderful Life: 1946, 129 min, Frank Capra (three months); Night of the Living Dead: 1968, 96 min, George A. Romero (eight months). All three match exact existing registered film IDs; no live loan or playback confirmation. Norwegian access restrictions apply. All 86 previous library records preserved. The three deferred direct URLs from batch 6 were rechecked and remain inaccessible via the retrieval tool; the provider's collection still lists them, which does not prove live availability. 89 library records.
+
+- scenario_the_gold_rush_1925 — https://filmoteket.no/film/185820
+- scenario_it_s_a_wonderful_life_1946 — https://filmoteket.no/film/195745
+- scenario_night_of_the_living_dead_1968 — https://filmoteket.no/film/195028
+
+## Batch 11 — 2026-12-03
+
+- scenario_victoria_2015 — https://filmoteket.no/film/180046 — En natt i Berlin, original title Victoria, Sebastian Schipper, Laia Costa, catalogue year 2014, matched to 2015 release. Indexed copy crawled three weeks ago. Independent identity and availability lead: https://filmsok.no/film/victoria-2015/ (checked 2026-11-29); no live loan or playback verified. Not the Norwegian Victoria (2013), https://filmoteket.no/film/169370.
+
+Retried the three deferred individual pages from the provider's collection https://filmoteket.no/Films/FilmList/14: direct retrieval still failed, so not counted. Additional provider pages retrieved for Sorry We Missed You, Hope and Barn but no matching ID established in the seed/paid registry during this review; deferred. The Piano has a third-party lead for Cineasterna and Rakuten TV (https://filmsok.no/film/the-piano-1993/); direct Norwegian provider evidence still needed. 90 Filmoteket rows, previous rows preserved, no commercial changes.
+
+## Official full-film pilot — 2026-12-03
+
+Add a separately localized official full-film access type, included in the free filter but not the archive-only filter. Come and See (1985), exact existing ID scenario_come_and_see_1985, is explicitly marked a full movie on Mosfilm's official YouTube channel: https://www.youtube.com/watch?v=zjIiApN6cfg (published 2022-05-06; indexed last month). Studio identity and film metadata cross-checked against https://www.mosfilm.ru/cinema/films/idi-i-smotri/ and official channel https://www.youtube.com/@Mosfilm_eng. No Norway-specific playback or subtitle validation; region and age restrictions may apply. Link out only. NRK program pages were blocked by robots.txt during this review, so no NRK availability claim. Previously deferred Filmoteket URLs 196158, 195913 and 193035 still could not be individually retrieved. All existing records preserved. 90 library records plus one new official full-film link and three previously counted non-excerpt archive routes (94 registered no-cost routes under the existing audited count).
+
+## Batch 12 — 2026-12-03
+
+Three individually retrieved Filmoteket pages matched by title, year and director: Mati Diop (Dahomey), Ildikó Enyedi (On Body and Soul), Kogonada (Columbus). Discovered via https://filmoteket.no/news/444 and the related films on https://filmoteket.no/film/184748. Retrieved copies four to six months old, all explicitly restricted to Norway. Exact existing IDs checked against paid registry or scenario seed. No live loan or playback test. Three previously deferred direct pages still inaccessible. Saint Omer and Happening have third-party VG TV-guide leads but direct provider pages not established in this review. All previous rows retained. 93 Filmoteket records, one official full-film link and three previously counted audited archive routes: 97 registered no-cost alternatives.
+
+- scenario_dahomey_2024 — https://filmoteket.no/film/195802
+- scenario_on_body_and_soul_2017 — https://filmoteket.no/film/184748
+- scenario_columbus_2017 — https://filmoteket.no/film/195778
+
+## Batch 13 — 2026-12-03
+
+- scenario_tradgardsgatan_2017 — https://filmoteket.no/film/194367 — Garden Lane, original title Trädgårdsgatan, Olof Spaak, 2017, 110 minutes. Exact seed identity verified, including runtime. Provider page indexed three months ago; Norway-only, no live loan/playback test. Found through the related titles on https://filmoteket.no/film/184748.
+
+Rechecked three deferred titles in Filmoteket's own collection https://filmoteket.no/Films/FilmList/14. The collection lists Frøet fra det hellige fikentreet (2024, 160 min), Olfas døtre (2023, 107 min), and Birds of Passage (2018, 125 min). Direct pages 196158, 195913 and 193035 still inaccessible to the retrieval tool; not counted as verified individual records. After Yang (195400) has a retrieved provider page but no exact seed or paid registry ID established in this review. The official filmportal.de Nosferatu opening https://www.filmportal.de/video/nosferatu-1921-0 is explicitly an excerpt, not a full film. Wikimedia restoration uploads need additional rights/edition review; not added. 94 library rows, 98 audited no-cost routes using the prior counting convention. All previous records preserved.
+
+## Plex free-with-ads pilot — 2026-12-03
+
+Add a distinct four-language ad-supported access type, included in free filter but excluded from archive-only filter; restricted to Norwegian market. Three individual Norwegian Plex pages explicitly show Se gratis, with matching title/year/director. Indexed copies two months old; Plex Norwegian free catalogue and FAQ retrieved today: https://watch.plex.tv/no/on-demand and https://support.plex.tv/articles/frequently-asked-questions-vod/. License windows and region restrictions vary; no actual playback or subtitle check. Nosferatu Norwegian page was retrieved with its existing query parameter; the bare path was not retrievable. Running times reflect provider editions, not claims of complete original restorations. Night of the Living Dead already has a Filmoteket entry; additional provider URL is intentional, not a new unique film. 94 library + 1 official + 3 Plex + 3 previously counted audited archive routes = 101 no-cost routes under prior counting convention; two new film IDs with no-cost routes. All prior records and commercial registry preserved.
+
+- scenario_nosferatu_1922 — https://watch.plex.tv/no/movie/nosferatu?supportsPublicPosts=1 (85 min)
+- scenario_the_cabinet_of_dr_caligari_1920 — https://watch.plex.tv/no/movie/the-cabinet-of-dr-caligari-1920 (66 min)
+- scenario_night_of_the_living_dead_1968 — https://watch.plex.tv/no/movie/night-of-the-living-dead (95 min)
+
+## Plex batch 2 — 2026-12-03
+
+13 Norwegian-language individual Plex catalog pages retrieved via web search, each explicitly displaying “Se gratis” and matching title, year and director; indexed copies two weeks to three months old. Exact existing film IDs checked against paid registry, seed or existing free records. 7 IDs have their first registered free route; remaining additions are alternative providers for existing films. No live playback, geographic entitlement or subtitle checks; Norwegian locale is not proof of Norwegian streaming rights. Runtime describes provider catalog edition. No earlier entries removed; commercial registry unchanged. 114 registered no-cost routes under the previous counting convention, including 16 Plex routes. Charade and other incidental search hits omitted without exact ID validation.
+
+- scenario_the_general_1926 — https://watch.plex.tv/no/movie/the-general-1926 (74 min)
+- scenario_the_third_man_1949 — https://watch.plex.tv/no/movie/the-third-man (104 min)
+- scenario_the_400_blows_1959 — https://watch.plex.tv/no/movie/the-400-blows-1959 (100 min)
+- scenario_the_red_shoes_1948 — https://watch.plex.tv/no/movie/the-red-shoes (129 min)
+- scenario_m_1931 — https://watch.plex.tv/no/movie/m-1931 (109 min)
+- scenario_the_passion_of_joan_of_arc_1928 — https://watch.plex.tv/no/movie/the-passion-of-joan-of-arc (79 min)
+- scenario_tokyo_story_1953 — https://watch.plex.tv/no/movie/tokyo-story-1953 (135 min)
+- scenario_rashomon_1950 — https://watch.plex.tv/no/movie/rashomon (87 min)
+- scenario_the_seventh_seal_1957 — https://watch.plex.tv/no/movie/the-seventh-seal-1957 (97 min)
+- scenario_seven_samurai_1954 — https://watch.plex.tv/no/movie/seven-samurai (207 min)
+- scenario_paris_texas_1984 — https://watch.plex.tv/no/movie/paris-texas-1984 (146 min)
+- scenario_8_1_2_1963 — https://watch.plex.tv/no/movie/81-2 (139 min)
+- scenario_down_by_law_1986 — https://watch.plex.tv/no/movie/down-by-law (107 min)
+
+## Plex batch 3 — 2026-12-03
+
+Five exact existing IDs without a prior free route. Indexed individual Norwegian-language provider pages explicitly show Se gratis, matching title/year/director/runtime. Direct open of some canonical URLs failed; retain exact indexed URLs, not inferred alternatives. Indexed pages are three weeks to three months old. Norwegian playback rights, actual playback and subtitles not confirmed. Deferred Winter's Bone (Norwegian category listing and Danish individual page, but no retrieved Norwegian individual page); excluded wrong-title The Hunt (2016) and The Host (2013), and titles without a matched ID. 21 Plex routes; 119 audited no-cost routes under the previous counting convention. All previous entries and paid registry unchanged.
+
+- scenario_leaving_las_vegas_1995 — https://watch.plex.tv/no/movie/leaving-las-vegas-1995?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1 — Mike Figgis, 111 min; indexed 3 weeks ago.
+- scenario_ex_machina_2014 — https://watch.plex.tv/no/movie/ex-machina?context.groupID=moreFromCredits&context.groupIndex=0&context.itemIndex=19&context.page=activityDetail&detailsSource=discover — Alex Garland, 108 min; indexed 3 weeks ago.
+- scenario_another_round_2020 — https://watch.plex.tv/no/movie/another-round — Thomas Vinterberg, 116 min; indexed 3 months ago.
+- scenario_requiem_for_a_dream_2000 — https://watch.plex.tv/no/movie/requiem-for-a-dream — Darren Aronofsky, 101 min; indexed 1 month ago.
+- scenario_inland_empire_2006 — https://watch.plex.tv/no/movie/inland-empire-2006 — David Lynch, 180 min; indexed 1 month ago.
+
+## Plex batch 4 — 2026-12-03
+
+Three first-free film IDs matched against the existing paid registry or scenario seed. Retrieved indexed Norwegian-language individual Plex pages explicitly show Se gratis; title, year, director and duration match. Copies two to three months old. Buffalo '66 also has a second indexed source crawled five days ago: https://watch.plex.tv/no/movie/buffalo-66-1998?context.groupID=activityDetail&context.groupIndex=0&context.itemIndex=0&context.page=activityDetail . Norwegian locale is not proof of Norwegian playback rights; no live playback or subtitle validation. Winter's Bone Norwegian individual page remained inaccessible; wrong-year The Host, The Hunt and The Return hits excluded. Other free provider titles without a matched ID deferred. 24 Plex routes, 122 no-cost routes under prior counting convention. All previous rows preserved, commercial registry unchanged.
+
+- scenario_the_broken_circle_breakdown_2012 — https://watch.plex.tv/no/movie/the-broken-circle-breakdown — Felix van Groeningen, 111 min; indexed 3 months ago.
+- scenario_buffalo_66_1998 — https://watch.plex.tv/no/movie/buffalo-66 — Vincent Gallo, 109 min; indexed 2 months ago.
+- scenario_tangerines_2013 — https://watch.plex.tv/no/movie/tangerines — Zaza Urushadze, 86 min; indexed 2 months ago.
+
+## Plex batch 4 extension — 2026-12-04
+
+Two indexed individual Norwegian-language pages explicitly display Se gratis. Hunger (2008), Steve McQueen, 96 min: indexed last week, first free route. The Florida Project (2017), Sean Baker, 111 min: indexed three months ago, additional free-with-ads option alongside its existing Filmoteket entry. The exact IDs and unique provider URLs were checked; no prior entries removed. Actual playback, Norway-specific entitlement, and subtitles remain unverified. Winter's Bone is listed in Plex's Norwegian drama and mystery free catalogues, but its Norwegian individual page could not be retrieved. True Romance is listed as free on the Norwegian homepage but the direct individual page could not be retrieved. These are leads only and not counted. 26 Plex routes and 124 no-cost routes under the prior audited counting convention.
+
+- scenario_hunger_2008 — https://watch.plex.tv/no/movie/hunger-2008?context.unit=HC
+- scenario_the_florida_project_2017 — https://watch.plex.tv/no/movie/the-florida-project
+
+## Availability conflict audit — 2026-12-04
+
+Do not promote a title into the free registry on the basis of a category tile, locale or an overseas page alone. If an individual page and a category disagree, record the conflict and defer the free claim. Retrieval failure is unknown, not unavailable. Keep registered links separate from confirmed Norwegian playback; existing counts are registration counts only.
+
+| Candidate | Evidence | Decision |
+|---|---|---|
+| True Romance (1993) | https://watch.plex.tv/no/on-demand (free feature, indexed today); https://watch.plex.tv/no/movie/true-romance-1993 (individual page indexed two weeks ago, rental/purchase in USD) | Conflicting snapshots; defer free entry. |
+| Winter's Bone (2010) | https://watch.plex.tv/no/on-demand/category/drama (free category); https://watch.plex.tv/movie/winters-bone-2010 (free individual non-localized page); Norwegian individual URL could not be retrieved | Defer pending regional evidence. |
+| Boyhood (2014) | https://watch.plex.tv/no/on-demand/category/comedy?context.groupID=activityFeed&context.groupIndex=0&context.itemIndex=2&context.page=profileRatingsAndReviews (free category); https://filmsok.no/film/boyhood-2014/ (Norwegian paid-only lead); Norwegian individual page could not be retrieved | Defer. |
+| The Seed of the Sacred Fig, Four Daughters, Birds of Passage | Filmoteket individual URLs 196158, 195913 and 193035 inaccessible on recheck | Keep deferred. |
+
+The five newly registered Plex URLs in batch 4 could not be opened directly during this recheck. This does not establish that they are unavailable; their prior indexed observations remain unconfirmed and must not be described as freshly verified playback. No new viewing entries added, no old rows deleted, and no commercial registry changes. Prior count remains 124 registered no-cost routes, not 124 confirmed playable offers.
+
+## Cineast pilot — 2026-12-04
+
+Two retrieved individual Norwegian-language Cineast catalog snapshots (indexed last month) show a play/loan button and matching film identities. Both IDs already have Filmoteket links; these are additional provider routes, not first-free films. Pages list Norwegian subtitles, not verified during playback. Library-specific URLs are retained exactly; local catalogue rights, participating home library, borrower and monthly library quota determine access. No login, borrowing or playback performed. Sources: https://cineast.zendesk.com/hc/nb/articles/19460427926161-Koster-det-noe-%C3%A5-l%C3%A5ne-via-Cineasterna ; https://cineasterna-com.gitbook.io/cineast-no/sporsmal-og-svar ; https://www.mossebibliotekene.no/e-materialer/cineast-og-filmoteket ; https://cineast.zendesk.com/hc/nb/articles/42990570776977-Problemer-og-feils%C3%B8king-Deichman . Moss provides direct evidence of a Norwegian library catalogue using library ID 388. The specific library name for 287 has not been independently established; link is a Norwegian-language loan catalogue listing, not confirmed local entitlement. The Swedish-subtitle-only Straight Story entry (library 12) was excluded. Jeanne Dielman is explicitly listed by Moss with a direct Cineast link (https://www.cineast.no/no/library/388/title/2851), but the detail page was inaccessible and exact registry ID not established during this review, so deferred. Filmbib is a separate national-library-card service for Norwegian shorts and documentaries: https://www.nfi.no/barn-og-unge/film-i-bibliotek . No verified exact-title Filmbib match added.
+
+- scenario_moonlight_2016 — https://www.cineast.no/no/library/388/title/2657 — Barry Jenkins, 111 min.
+- scenario_the_eight_mountains_2022 — https://www.cineast.no/no/library/287/title/4865 — Felix van Groeningen and Charlotte Vandermeersch, 147 min.
+
+94 Filmoteket, 2 Cineast, 26 Plex, 1 official and 3 previously counted audited archive routes: 126 registered no-cost routes under previous counting convention. No paid registry changes.
+
+## Cineast subtitle and library eligibility UI — 2026-12-04
+
+Show a localized "Norwegian subtitles listed" label only on the two existing Cineast rows with source evidence: https://www.cineast.no/no/library/388/title/2657 and https://www.cineast.no/no/library/287/title/4865. Add a provider-specific home-library and quota note in all four languages. These are catalogue observations, not verified playback. Cineast's own instructions require selecting a library and using its eligible card: https://cineast.zendesk.com/hc/nb/articles/19107753891601-Hvordan-l%C3%A5ner-jeg-en-film . Deichman requires national borrower status and Deichman as home library: https://cineast.zendesk.com/hc/nb/articles/42990570776977-Problemer-og-feils%C3%B8king-Deichman . An inactive-title counterexample https://www.cineast.no/no/library/12/title/5413 displays a play button alongside an explicit warning that borrowing is impossible; reject such pages irrespective of button. Parasite is listed by Moss libraries as available through both services, but a direct Cineast title link was not established. Jeanne Dielman remains deferred pending exact film ID and direct title evidence; no ID found in searched registry/seed/imports. No new viewing routes added. Existing 126 registered no-cost routes retained. Static checks: exactly two subtitle flags; 96 library records preserved. Runtime tests pending.
+
+## Filmoteket provider-level subtitle policy — 2026-12-04
+
+Norgesfilm, the operator of Filmoteket, explicitly states that all films have Norwegian subtitles and metadata as part of universal design: https://norgesfilm.no/filmoteket/ (retrieved 2026-12-04). Filmoteket's own FAQ explains how to activate subtitles and use screen-reader support: https://filmoteket.no/faq . Six individual film pages were retrieved in this review (Close 195291, Perfect Days 195642, Drive My Car 194981, Dahomey 195802, On Body and Soul 184748, Columbus 195778); their public metadata identifies spoken language, not individual subtitle tracks. Consequently use a separate localized provider-policy label for Filmoteket rather than setting title-level subtitle flags. All 94 Filmoteket entries now display this label; two Cineast entries retain their distinct individual catalogue label. No playback test, no claim of SDH or complete captioning. No new viewing routes, all 126 previously registered no-cost routes retained. Static checks: 94 Filmoteket rows and two individual flags, all four locale keys added. Runtime tests pending.
+
+## SF Anytime historical subtitle catalogue pilot — 2026-12-04
+
+20 exact registered Norwegian SF Anytime URLs retrieved with Norwegian (Norsk/Norska) explicitly listed in the subtitle section. Source snapshots are approximately one to six months old, as recorded below; retrieval date is NOT the provider observation date. Some /no pages have Swedish UI labels. SF Anytime's policy is not universal: older Norwegian films usually lack Norwegian subtitles and foreign films normally offer Nordic subtitles, with exceptions: https://www.sfanytime.com/no/support/article/har-alle-filmene-undertekster . Brokeback Mountain could not be retrieved and was not tagged. Drive My Car provider release year 2022 vs canonical 2021 matched by title, director and 179-minute duration; Parasite cast metadata has a director-credit anomaly but plot/title/year/cast match. The historical catalogue label is localized in four languages and independent of availability. Current confirmed subtitle data, including a negative value, takes precedence. No price, availability snapshot or affiliate status changed. Registry inspection: 505 commercial entries, of which 234 are SF Anytime (not the older 212 count); 20 have the new evidence field. Static checks: exact unique URL matching, full original registry recovered after stripping the new metadata, four locale labels. No live playback or runtime test.
+
+- https://www.sfanytime.com/no/movie/back-to-the-future — indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/blade-runner — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/pulp-fiction — indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/titanic — indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/the-matrix — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/drive-my-car — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/parasite — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/moonlight — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/dunkirk — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/barbie — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-piano — indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/forrest-gump — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/truman-show — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-terminator — indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/aliens-special-edition — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/et-extra-terrestrial — indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/toy-story — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-social-network — indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/oppenheimer — indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/perfect-days — indexed 1 month ago.
+
+## SF Anytime historical subtitle catalogue batch 2 — 2026-12-04
+
+20 additional individual Norwegian SF Anytime catalogue pages explicitly list Norsk in the subtitle field. Each exact registered URL, market, partner and canonical year checked; Dune (2021) distinguished from the 1984 film. Indexed source observations approximately one to three months old. Retrieval date is not observation date. No current availability, prices, affiliate status or playback asserted. 40/234 SF Anytime routes now carry historical catalogue subtitle metadata, and 96 free routes retain previous subtitle information (136 total). All previous registry records preserved byte-for-byte apart from the 20 added metadata fields. Gravity, Fallen Leaves, Flee and Nomadland lacked matching individual evidence in this search and remain unmarked. Runtime tests pending.
+
+- https://www.sfanytime.com/no/movie/collateral — 2004; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/zodiac — 2007; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/avatar — 2009; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/dune- — 2021; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/dune-part-2 — 2024; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/get-out — 2017; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/there-will-be-blood — 2007; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/nope — 2022; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-revenant-2015 — 2015; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/1917- — 2019; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-substance — 2024; indexed 3 month(s) ago.
+- https://www.sfanytime.com/no/movie/anora — 2024; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/poor-things — 2023; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/goodfellas — 1990; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/decision-to-leave — 2022; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-brutalist — 2024; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-zone-of-interest — 2023; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/tenet — 2020; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/top-gun-maverick — 2022; indexed 3 month(s) ago.
+- https://www.sfanytime.com/no/movie/sinners — 2025; indexed 3 month(s) ago.
+
+## SF Anytime historical subtitle catalogue batch 3 — 2026-12-04
+
+21 additional individual Norwegian SF Anytime catalogue pages explicitly list Norsk in the subtitle field, in indexed copies one to two months old. Each exact registered URL, market, partner and canonical ID checked. Ex Machina has provider year 2015 versus canonical 2014; title, director Alex Garland, lead cast and runtime 108 minutes establish identity. Excluded RoboCop (2014, not the registered 1987 film), Mad Max: Fury Road Black and Chrome Edition (different edition), and search results without exact title/URL evidence. Raging Bull, Boyhood, The Hateful Eight, Before Sunset, Vertigo and Blue Jasmine remain unmarked from this search. Retrieval date is not observation date. 61/234 SF Anytime rows tagged; 96 previous free-route subtitle labels retained (157 total). No current availability, prices, affiliate status or playback asserted. All previous registry records preserved byte-for-byte apart from 21 added metadata fields. Runtime tests pending.
+
+- https://www.sfanytime.com/no/movie/children-of-men — canonical 2006; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/slumdog-millionaire — canonical 2008; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/ex-machina — canonical 2014; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/eyes-wide-shut — canonical 1999; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-shining — canonical 1980; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/gran-torino — canonical 2008; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/fargo — canonical 1996; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-big-lebowski — canonical 1998; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/no-country-for-old-men — canonical 2007; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/her — canonical 2013; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/lost-in-translation- — canonical 2003; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/taxi-driver — canonical 1976; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/district-9 — canonical 2009; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/into-the-wild — canonical 2007; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/midnight-in-paris — canonical 2011; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/groundhog-day — canonical 1993; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-pianist — canonical 2002; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/nightcrawler — canonical 2014; indexed 2 month(s) ago.
+- https://www.sfanytime.com/no/movie/room — canonical 2015; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/before-sunrise — canonical 1995; indexed 1 month(s) ago.
+- https://www.sfanytime.com/no/movie/the-favourite — canonical 2018; indexed 1 month(s) ago.

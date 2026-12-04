@@ -1,7 +1,7 @@
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 
-type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed"; readonly reviewedOn?: string };
+type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official" | "ad-supported"; readonly reviewedOn?: string; readonly norwegianSubtitlesListed?: boolean };
 const films: readonly ArchiveFilm[] = [
   { id: "scenario_blacksmith_scene_1893", title: "Blacksmith Scene", year: 1893, provider: "National Film Preservation Foundation", url: "https://www.m.filmpreservation.org/dvds-and-books/clips/blacksmithing-scene-1893", edition: "MoMA print · music by Martin Marks" },
   { id: "scenario_workers_leaving_lumiere_factory_1895", title: "Workers Leaving the Lumière Factory", year: 1895, provider: "Yanco / Film Fest Gent", url: "https://yanco.be/en/index/workers-leaving-lumiere-factory" },
@@ -91,14 +91,60 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_the_rider_2017","title":"The Rider","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/189808","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_slumdog_millionaire_2008","title":"Slumdog Millionaire","year":2008,"provider":"Filmoteket","url":"https://filmoteket.no/film/137206","market":"no","kind":"library","reviewedOn":"2026-12-03"},
   {"id":"scenario_taxi_2015","title":"Taxi","year":2015,"provider":"Filmoteket","url":"https://filmoteket.no/film/180050","market":"no","kind":"library","reviewedOn":"2026-12-03"},
-  {"id":"scenario_alcarras_2022","title":"Alcarràs","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/195399","market":"no","kind":"library","reviewedOn":"2026-12-03"}
+  {"id":"scenario_alcarras_2022","title":"Alcarràs","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/195399","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_woman_at_war_2018","title":"Woman at War","year":2018,"provider":"Filmoteket","url":"https://filmoteket.no/film/190593","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_great_beauty_2013","title":"The Great Beauty","year":2013,"provider":"Filmoteket","url":"https://filmoteket.no/film/174301","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_my_skinny_sister_2015","title":"My Skinny Sister","year":2015,"provider":"Filmoteket","url":"https://filmoteket.no/film/180049","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_phoenix_2014","title":"Phoenix","year":2014,"provider":"Filmoteket","url":"https://filmoteket.no/film/179581","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_gold_rush_1925","title":"The Gold Rush","year":1925,"provider":"Filmoteket","url":"https://filmoteket.no/film/185820","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_it_s_a_wonderful_life_1946","title":"It's a Wonderful Life","year":1946,"provider":"Filmoteket","url":"https://filmoteket.no/film/195745","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_night_of_the_living_dead_1968","title":"Night of the Living Dead","year":1968,"provider":"Filmoteket","url":"https://filmoteket.no/film/195028","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_victoria_2015","title":"Victoria","year":2015,"provider":"Filmoteket","url":"https://filmoteket.no/film/180046","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_come_and_see_1985","title":"Come and See","year":1985,"provider":"Mosfilm / YouTube","url":"https://www.youtube.com/watch?v=zjIiApN6cfg","kind":"official","reviewedOn":"2026-12-03"},
+  {"id":"scenario_dahomey_2024","title":"Dahomey","year":2024,"provider":"Filmoteket","url":"https://filmoteket.no/film/195802","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_on_body_and_soul_2017","title":"On Body and Soul","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/184748","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_columbus_2017","title":"Columbus","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/195778","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_tradgardsgatan_2017","title":"Trädgårdsgatan","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/194367","market":"no","kind":"library","reviewedOn":"2026-12-03"},
+  {"id":"scenario_nosferatu_1922","title":"Nosferatu","year":1922,"provider":"Plex","url":"https://watch.plex.tv/no/movie/nosferatu?supportsPublicPosts=1","edition":"85 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_cabinet_of_dr_caligari_1920","title":"The Cabinet of Dr. Caligari","year":1920,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-cabinet-of-dr-caligari-1920","edition":"66 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_night_of_the_living_dead_1968","title":"Night of the Living Dead","year":1968,"provider":"Plex","url":"https://watch.plex.tv/no/movie/night-of-the-living-dead","edition":"95 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_general_1926","title":"The General","year":1926,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-general-1926","edition":"74 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_third_man_1949","title":"The Third Man","year":1949,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-third-man","edition":"104 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_400_blows_1959","title":"The 400 Blows","year":1959,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-400-blows-1959","edition":"100 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_red_shoes_1948","title":"The Red Shoes","year":1948,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-red-shoes","edition":"129 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_m_1931","title":"M","year":1931,"provider":"Plex","url":"https://watch.plex.tv/no/movie/m-1931","edition":"109 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_passion_of_joan_of_arc_1928","title":"The Passion of Joan of Arc","year":1928,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-passion-of-joan-of-arc","edition":"79 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_tokyo_story_1953","title":"Tokyo Story","year":1953,"provider":"Plex","url":"https://watch.plex.tv/no/movie/tokyo-story-1953","edition":"135 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_rashomon_1950","title":"Rashomon","year":1950,"provider":"Plex","url":"https://watch.plex.tv/no/movie/rashomon","edition":"87 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_seventh_seal_1957","title":"The Seventh Seal","year":1957,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-seventh-seal-1957","edition":"97 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_seven_samurai_1954","title":"Seven Samurai","year":1954,"provider":"Plex","url":"https://watch.plex.tv/no/movie/seven-samurai","edition":"207 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_paris_texas_1984","title":"Paris, Texas","year":1984,"provider":"Plex","url":"https://watch.plex.tv/no/movie/paris-texas-1984","edition":"146 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_8_1_2_1963","title":"8½","year":1963,"provider":"Plex","url":"https://watch.plex.tv/no/movie/81-2","edition":"139 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_down_by_law_1986","title":"Down by Law","year":1986,"provider":"Plex","url":"https://watch.plex.tv/no/movie/down-by-law","edition":"107 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_leaving_las_vegas_1995","title":"Leaving Las Vegas","year":1995,"provider":"Plex","url":"https://watch.plex.tv/no/movie/leaving-las-vegas-1995?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1","edition":"111 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_ex_machina_2014","title":"Ex Machina","year":2014,"provider":"Plex","url":"https://watch.plex.tv/no/movie/ex-machina?context.groupID=moreFromCredits&context.groupIndex=0&context.itemIndex=19&context.page=activityDetail&detailsSource=discover","edition":"108 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_another_round_2020","title":"Another Round","year":2020,"provider":"Plex","url":"https://watch.plex.tv/no/movie/another-round","edition":"116 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_requiem_for_a_dream_2000","title":"Requiem for a Dream","year":2000,"provider":"Plex","url":"https://watch.plex.tv/no/movie/requiem-for-a-dream","edition":"101 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_inland_empire_2006","title":"Inland Empire","year":2006,"provider":"Plex","url":"https://watch.plex.tv/no/movie/inland-empire-2006","edition":"180 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_the_broken_circle_breakdown_2012","title":"The Broken Circle Breakdown","year":2012,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-broken-circle-breakdown","edition":"111 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_buffalo_66_1998","title":"Buffalo '66","year":1998,"provider":"Plex","url":"https://watch.plex.tv/no/movie/buffalo-66","edition":"109 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_tangerines_2013","title":"Tangerines","year":2013,"provider":"Plex","url":"https://watch.plex.tv/no/movie/tangerines","edition":"86 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
+  {"id":"scenario_hunger_2008","title":"Hunger","year":2008,"provider":"Plex","url":"https://watch.plex.tv/no/movie/hunger-2008?context.unit=HC","edition":"96 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_florida_project_2017","title":"The Florida Project","year":2017,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-florida-project","edition":"111 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_moonlight_2016","title":"Moonlight","year":2016,"provider":"Cineast","url":"https://www.cineast.no/no/library/388/title/2657","market":"no","kind":"library","reviewedOn":"2026-12-04","norwegianSubtitlesListed":true},
+  {"id":"scenario_the_eight_mountains_2022","title":"The Eight Mountains","year":2022,"provider":"Cineast","url":"https://www.cineast.no/no/library/287/title/4865","market":"no","kind":"library","reviewedOn":"2026-12-04","norwegianSubtitlesListed":true}
 ];
 const copy = {
   "nb": {
     "heading": "Se gratis eller lån filmen",
     "note": "Registrerte visningssider, ikke bekreftet avspilling. Biblioteklån krever lånekort hos et deltakende bibliotek og ledig lånekvote. Arkivets vilkår og geografiske begrensninger gjelder.",
     "library": "Gratis med lånekort",
+    "norwegianSubtitlesListed": "Norske undertekster oppgitt",
+    "norwegianSubtitlesProviderPolicy": "Norsk tekst ifølge leverandøren",
+    "cineastNote": "Velg hjemmebiblioteket ditt hos Cineast. Tilgang avhenger av bibliotekets avtale og lånekvote.",
     "archive": "Gratis arkivvisning",
+    "official": "Gratis offisiell fullfilm",
+    "ad-supported": "Gratis med reklame",
     "excerpt": "Arkivutdrag (ikke hele filmen)",
     "unconfirmed": "Arkivkopi (fullstendighet ikke bekreftet)"
   },
@@ -106,7 +152,12 @@ const copy = {
     "heading": "Watch free or borrow the film",
     "note": "Registered viewing pages, not confirmed playback. Library loans require a participating library card and remaining loan allowance. Archive terms and regional restrictions apply.",
     "library": "Free with library card",
+    "norwegianSubtitlesListed": "Norwegian subtitles listed",
+    "norwegianSubtitlesProviderPolicy": "Norwegian subtitles according to provider",
+    "cineastNote": "Choose your home library in Cineast. Access depends on the library agreement and loan allowance.",
     "archive": "Free archive viewing",
+    "official": "Free official full film",
+    "ad-supported": "Free with ads",
     "excerpt": "Archive excerpt (not the full film)",
     "unconfirmed": "Archive copy (completeness unconfirmed)"
   },
@@ -114,7 +165,12 @@ const copy = {
     "heading": "Voir gratuitement ou emprunter le film",
     "note": "Pages de visionnage recensées, lecture non confirmée. Le prêt nécessite une carte de bibliothèque participante et un quota disponible. Conditions et restrictions géographiques des archives applicables.",
     "library": "Gratuit avec carte de bibliothèque",
+    "norwegianSubtitlesListed": "Sous-titres norvégiens indiqués",
+    "norwegianSubtitlesProviderPolicy": "Sous-titres norvégiens selon le fournisseur",
+    "cineastNote": "Sélectionnez votre bibliothèque de rattachement dans Cineast. L’accès dépend de son abonnement et du quota de prêt.",
     "archive": "Visionnage gratuit aux archives",
+    "official": "Film intégral officiel gratuit",
+    "ad-supported": "Gratuit avec publicité",
     "excerpt": "Extrait d’archive (pas le film entier)",
     "unconfirmed": "Copie d’archive (intégralité non confirmée)"
   },
@@ -122,7 +178,12 @@ const copy = {
     "heading": "Ver gratuitamente ou requisitar o filme",
     "note": "Páginas de visualização registadas, reprodução não confirmada. O empréstimo exige um cartão de biblioteca participante e quota disponível. Aplicam-se as condições e restrições geográficas do arquivo.",
     "library": "Grátis com cartão de biblioteca",
+    "norwegianSubtitlesListed": "Legendas em norueguês indicadas",
+    "norwegianSubtitlesProviderPolicy": "Legendas em norueguês segundo o fornecedor",
+    "cineastNote": "Selecione a sua biblioteca de origem no Cineast. O acesso depende do acordo da biblioteca e da quota de empréstimos.",
     "archive": "Visualização gratuita no arquivo",
+    "official": "Filme completo oficial gratuito",
+    "ad-supported": "Grátis com publicidade",
     "excerpt": "Excerto de arquivo (não é o filme completo)",
     "unconfirmed": "Cópia de arquivo (integralidade não confirmada)"
   }
@@ -137,7 +198,7 @@ function getViewingEntries(filmId: string, title: string, year: number, market: 
 }
 
 export function getFilmArchiveEntries(filmId: string, title: string, year: number, market: FilmAffiliateMarket) {
-  return getViewingEntries(filmId, title, year, market).filter(film => film.kind !== "library");
+  return getViewingEntries(filmId, title, year, market).filter(film => film.kind !== "library" && film.kind !== "official" && film.kind !== "ad-supported");
 }
 
 function isFullFilm(film: ArchiveFilm) {
@@ -156,7 +217,7 @@ export function FilmArchivePanel({ filmId, title, year, language, market }: {
   const ui = copy[language];
   return <div className="film-info-archive">
     <h4>{entries.some(isFullFilm) ? ui.heading : entries.some(film => film.kind === "unconfirmed") ? ui.unconfirmed : ui.excerpt}</h4>
-    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""} ↗</a>)}</div>
-    <p className="film-info-note">{ui.note}</p>
+    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : film.provider === "Filmoteket" ? " · " + ui.norwegianSubtitlesProviderPolicy : ""} ↗</a>)}</div>
+    <p className="film-info-note">{ui.note}{entries.some(film => film.provider === "Cineast") ? " " + ui.cineastNote : ""}</p>
   </div>;
 }
