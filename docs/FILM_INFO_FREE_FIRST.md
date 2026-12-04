@@ -621,3 +621,37 @@ Inconclusive:
 - https://tv.apple.com/no/movie/mad-max-fury-road/umc.cmc.6xerenwn1999cjd2y6421r2ex?ctx_brand=tvs.sbd.4000 — exact page inaccessible and exact-ID search empty; no subtitle assertion.
 - https://tv.apple.com/no/movie/the-shining/umc.cmc.be3gn94hs3l9fjvg34ex9sy1 — exact page inaccessible and exact-ID search empty; no subtitle assertion.
 - https://tv.apple.com/no/movie/anomalisa/umc.cmc.6gxb39imyux6lxdnwuxady2zf — exact page inaccessible and exact-ID search empty; no subtitle assertion.
+
+## Apple TV subtitle catalogue batch 4 — 2026-12-04
+
+30 exact Norwegian storefront content IDs reviewed; 29 explicitly list Norwegian in subtitles. The Game (1997), https://tv.apple.com/no/movie/the-game/umc.cmc.4qsoncn3e1vwwz692g01rqw5d, indexed four months ago, omits Norwegian in its displayed subtitle list; no positive tag or current negative assertion. All 29 positive source pages match Norwegian storefront and registered IDs; source ages two days to ten months. Crouching Tiger, Into the Wild, The Florida Project, The Pianist, Drive My Car, Room, Slumdog Millionaire, It Follows, Nightcrawler, Anatomy of a Fall and The Lobster have localized release years; matched title and director/cast and copyright where present. One Flew Over the Cuckoo's Nest lists 2002 release and 1975 copyright, with original cast and director. Wall-E and Spider-Man additionally list Norwegian audio. No current playback, availability, pricing or affiliate claims. 95 positive Apple TV routes / 103 reviewed, 230 SF Anytime positives and 96 library labels = 421 positive subtitle-information routes. All 505 paid records preserved except 29 intended metadata fields. Separate stacked PR to preserve parent CI.
+
+- https://tv.apple.com/no/movie/the-tree-of-life/umc.cmc.3e2wwm7nu0260c18eh7uh0jv1?l=nb — scenario_tree_of_life_2011; indexed 2 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/hugo/umc.cmc.56uqlfteouwj2u8vljw8wqxz5 — scenario_hugo_2011; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/midnight-in-paris/umc.cmc.2y8vzdbwligazb3681mvrd76j?l=nb — scenario_midnight_in_paris_2011; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/blue-jasmine/umc.cmc.6kb6p2ip9t4e96fdexd0dmp91 — scenario_blue_jasmine_2013; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/crouching-tiger-hidden-dragon/umc.cmc.1qyopok7zvm57lvbxa2oz4ibq?l=nb — scenario_crouching_tiger_hidden_dragon_2000; indexed 3 weeks ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/into-the-wild/umc.cmc.3nuas5m80l7dxppd8iu2n3n2p?l=nb — scenario_into_the_wild_2007; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-florida-project/umc.cmc.xji65u9og5s2mij32svpn5wy — scenario_the_florida_project_2017; indexed 2 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/trainspotting/umc.cmc.7h6dams52clx8k350g3qhw1et?l=nb — scenario_trainspotting_1996; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-pianist/umc.cmc.1btossg2o9wo1q2b0d0qwt913?l=nb — scenario_the_pianist_2002; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/drive-my-car/umc.cmc.yjsrt5pn0yjvl57dyq5t7a6l?l=nb — scenario_drive_my_car_2021; indexed 2 weeks ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-square/umc.cmc.5989jojf9uzt0ro26eb962sag?l=nb — scenario_the_square_2017; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/shoplifters/umc.cmc.3a10g7qwaeclpe5aac406iutq — scenario_shoplifters_2018; indexed 2 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/room/umc.cmc.4qedzhrvrx38fydedbko7xr0l?l=nb — scenario_room_2015; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/searching-for-sugar-man/umc.cmc.1lcngneqdbyigkp42hucqsg8y?l=nb — scenario_searching_for_sugar_man_2012; indexed 2 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/it-follows/umc.cmc.2fbp8olg5q5g8mmdeliqjrs2t?l=nb — scenario_it_follows_2014; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/robocop/umc.cmc.1a8d88y8168wemudh9skn3qje — scenario_robocop_1987; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/anatomy-of-a-fall/umc.cmc.axfjrmbaehi02ae6q3ell0hn — scenario_anatomy_of_a_fall_2023; indexed 2 days ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/slumdog-millionaire/umc.cmc.4z31qtliob8zcfmkqbuf3aka1?l=nb — scenario_slumdog_millionaire_2008; indexed 2 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-big-lebowski/umc.cmc.3ev2yyf8c4chboxiibx165ysv?l=nb — scenario_the_big_lebowski_1998; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/nomadland/umc.cmc.6vwzl6aa6vi63zt7vhblvbeum — scenario_nomadland_2020; indexed 2 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/once-upon-a-time-in-hollywood/umc.cmc.3z4cyiai3b0ui437ekpxou5yd?l=nb — scenario_once_upon_a_time_in_hollywood_2019; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/nightcrawler/umc.cmc.1h8fjzqshxpg22pa0bm7iho27?l=nb — scenario_nightcrawler_2014; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/a-monster-calls/umc.cmc.48jwix00dr2kh0w3n2vm1c7hj?l=nb — scenario_a_monster_calls_2016; indexed 2 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/kinds-of-kindness/umc.cmc.1ckornzoxtbk2kt35y8fxa7r — scenario_kinds_of_kindness_2024; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/one-flew-over-the-cuckoos-nest/umc.cmc.4hu7kevesky7vaq64ldw3ebvs — scenario_one_flew_over_the_cuckoo_s_nest_1975; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/wall-e/umc.cmc.4hey5l45tegyvjbr84vuihdqf?l=nb — scenario_walle_2008; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-lobster/umc.cmc.53sd1btc65tto9igfxy3gorya?l=nb — scenario_the_lobster_2015; indexed 10 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/spider-man-across-the-spider-verse/umc.cmc.2zphwshxw2ejh2znevhod0u01 — scenario_spider_man_across_the_spider_verse_2023; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/avatar-the-way-of-water/umc.cmc.5k5xo2espahvd6kcswi2b5oe9 — scenario_avatar_the_way_of_water_2022; indexed 3 months ago; Norwegian explicitly listed in subtitles.
