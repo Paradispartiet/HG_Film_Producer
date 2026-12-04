@@ -772,3 +772,28 @@ Exceptions:
 - https://tv.apple.com/no/movie/45-years/umc.cmc.1gs3u3qxifl3df42b9f3evt4 — scenario_45_years_2015; Norwegian; indexed 5 months.
 - https://tv.apple.com/no/movie/the-new-world/umc.cmc.6m2gcb5rryhdtk2ggitt6su1c?l=nb — scenario_the_new_world_2005; Unconfirmed: exact page inaccessible.
 - https://tv.apple.com/no/movie/a-prophet/umc.cmc.jberoc7npdsgphgmihtpalkt — scenario_a_prophet_2009; Norwegian; indexed 4 months; local release 2010, matching cast and title.
+
+## Apple TV subtitle catalogue batch 10 — 2026-12-04
+
+20 exact Norwegian storefront records attempted; 14 explicitly list Norwegian in the subtitle field. Positive indexed evidence 3–9 months old. 178 Apple TV positive routes / 213 attempted; 504 positive routes overall. No current playback, pricing or entitlement verified. All previous links preserved.
+
+- https://tv.apple.com/no/movie/cafe-society/umc.cmc.2s8qrcm8jnb3i2l9ggl9noqnt — scenario_cafe_society_2016; Norwegian; indexed 3 months.
+- https://tv.apple.com/no/movie/mommy/umc.cmc.74ovwuq8bljn721votresylqv — scenario_mommy_2014; Norwegian Bokmal; indexed 9 months.
+- https://tv.apple.com/no/movie/somewhere/umc.cmc.5hjc9v8egzz4pye4qw600a1gf — scenario_somewhere_2010; Norwegian Bokmal (Norway); indexed 6 months.
+- https://tv.apple.com/no/movie/back-to-the-future/umc.cmc.1alygfljzpxrofhgpoa6mmjnb — scenario_back_to_the_future_1985; Unconfirmed: Norwegian omitted from subtitle list; indexed 6 months.
+- https://tv.apple.com/no/movie/the-matrix/umc.cmc.af8k9kcq9r1s1qmmdxpq4itn — scenario_the_matrix_1999; Norwegian; indexed 3 months.
+- https://tv.apple.com/no/movie/the-blair-witch-project/umc.cmc.4gek5q98zy7f5kjvm1ju6919f?l=nb — scenario_the_blair_witch_project_1999; Norwegian; indexed 7 months.
+- https://tv.apple.com/no/movie/sentimental-value/umc.cmc.qh7lq4wx36i46l4fwxycwkvz — scenario_sentimental_value_2025; Norwegian (SDH); indexed 3 months.
+- https://tv.apple.com/no/movie/one-battle-after-another/umc.cmc.66y1fmjq8p3jni6jntoj53id7?l=nb — scenario_one_battle_after_another_2025; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/mad-max-2-the-road-warrior/umc.cmc.6eaxo321g6k6dqcgyg00jmrfn — scenario_the_road_warrior_1981; Norwegian; indexed 5 months; copyright 1981, local release 1982.
+- https://tv.apple.com/no/movie/clerks/umc.cmc.3xrzh87m7i7k6p6cdtn04bhyx — scenario_clerks_1994; Norwegian; indexed 3 months; copyright 1994, local release 2012.
+- https://tv.apple.com/no/movie/all-we-imagine-as-light/umc.cmc.mii4ukvzatk6lwmsej6gm38m — scenario_all_we_imagine_as_light_2024; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/the-seed-of-the-sacred-fig/umc.cmc.97e99kk5cta2ni7ctuxk3zm3 — scenario_the_seed_of_the_sacred_fig_2024; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/the-secret-agent/umc.cmc.21554rd2m8oygfzk07s8l2flh?l=nb — scenario_the_secret_agent_2025; Norwegian; indexed 4 months; copyright 2025, local release 2026.
+- https://tv.apple.com/no/movie/the-eight-mountains/umc.cmc.5kq7jyd793nv80g5cif8kn4vx — scenario_the_eight_mountains_2022; Norwegian; indexed 4 months; copyright 2022, local release 2023.
+- https://tv.apple.com/no/movie/sirat/umc.cmc.4t3cxva0dloeyybv1vf786tzl?l=nb — scenario_sirat_2025; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/the-conformist/umc.cmc.2n0oznnii97liggm2zr52mouj — scenario_the_conformist_1970; Unconfirmed: only English subtitles listed; indexed 7 months.
+- https://tv.apple.com/no/movie/king-kong/umc.cmc.12lmiy110dcxushc08uidmnv9?l=nb — scenario_king_kong_1933; Norwegian; indexed 6 months; copyright 1933, local release 2005, Fay Wray cast.
+- https://tv.apple.com/no/movie/the-jazz-singer/umc.cmc.56xf9893yfczbnubvssvgj742?l=nb — scenario_the_jazz_singer_1927; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/flee/umc.cmc.17lcrpl370dsmjgnjzqsdkt4q — scenario_flee_2021; Norwegian; indexed 3 months.
+- https://tv.apple.com/no/movie/trollhunter/umc.cmc.5zz6fiyzy4srouv85jucrzlay — scenario_troll_hunter_2010; Norwegian (SDH); indexed 3 months.
