@@ -344,3 +344,29 @@ Norgesfilm, the operator of Filmoteket, explicitly states that all films have No
 - https://www.sfanytime.com/no/movie/shoplifters — 2018; indexed 2 months ago.
 - https://www.sfanytime.com/no/movie/hugo-cabret — 2011; indexed 1 month ago.
 - https://www.sfanytime.com/no/movie/den-skyldige — 2018; indexed 1 month ago.
+
+## SF Anytime historical subtitle catalogue batch 5 — 2026-12-04
+
+21 additional exact registered Norwegian SF Anytime URLs show Norwegian subtitles (Norsk, Norska, or explicit language.no within subtitle field). Indexed observations one week to ten months old. The Lobster Norwegian URL has Swedish UI labels; Cold War and Raiders use explicit language.no in subtitle field. Nebraska was retrieved but subtitle line unavailable on recheck, so excluded. Inside Out 2, Amour Fou and other mismatches excluded. All 505 commercial links preserved; no live availability, price, affiliate or playback assertion. 98/234 SF Anytime rows tagged; 96 free-route labels retained (194 total). Exact URL, partner, market, year and preservation checks passed. Extended existing PR #974; runtime checks must cover new head.
+
+- https://www.sfanytime.com/no/movie/amy — 2015; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/birdman — 2014; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/the-tree-of-life — 2011; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/crouching-tiger-hidden-dragon — 2000; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/manchester-by-the-sea — 2016; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/one-flew-over-the-cuckoos-nest — 1975; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/a-monster-calls — 2016; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/28-days-later — 2002; indexed 1 week ago.
+- https://www.sfanytime.com/no/movie/inside-out — 2015; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/paris-texas — 1984; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/the-lobster — 2015; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/cold-war — 2018; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/kinds-of-kindness — 2024; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/raiders-of-the-lost-ark — 1981; indexed 10 months ago.
+- https://www.sfanytime.com/no/movie/amour — 2012; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/amelie-fran-montmartre — 2001; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-killing-of-a-sacred-deer — 2017; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/mommy — 2014; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/tangerine — 2015; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/45-years — 2015; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/loveless — 2017; indexed 3 months ago.
