@@ -880,3 +880,7 @@ Deferred candidates from official Filmperler list (https://filmoteket.no/Films/F
 - scenario_four_daughters_2023 — https://filmoteket.no/film/195913 (2023).
 - scenario_birds_of_passage_2018 — https://filmoteket.no/film/193035 (2018).
 The list supplied exact direct links and matching titles/years, but individual pages could not be retrieved. Do not count or publish these as free routes until individual catalogue pages can be verified. Full catalogue export was not accessible; this is a curated-list cross-check, not a complete inventory.
+
+## Filmoteket catalogue-only leads — 2026-12-04
+
+The three deferred titles are still listed in the official Filmperler collection (https://filmoteket.no/Films/FilmList/14; search index two weeks old, detailed linked snapshot four months old). Each exact link was retried unsuccessfully. Instead of discarding useful official catalogue links, display these three as explicitly unconfirmed catalogue-only leads in the film panel, in all four languages. Do not count them in free-film filters or positive subtitle totals; suppress individual subtitle labels for these leads. 127 registered no-cost routes and 543 positive subtitle-information routes remain unchanged under the existing convention; three separate catalogue leads. No current borrowing or playback verification. Existing library and archive rows unchanged. Static insertion and label checks passed; runtime checks pending.

@@ -1,7 +1,7 @@
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 
-type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official" | "ad-supported"; readonly reviewedOn?: string; readonly norwegianSubtitlesListed?: boolean };
+type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official" | "ad-supported"; readonly reviewedOn?: string; readonly norwegianSubtitlesListed?: boolean; readonly catalogueOnly?: boolean };
 const films: readonly ArchiveFilm[] = [
   { id: "scenario_blacksmith_scene_1893", title: "Blacksmith Scene", year: 1893, provider: "National Film Preservation Foundation", url: "https://www.m.filmpreservation.org/dvds-and-books/clips/blacksmithing-scene-1893", edition: "MoMA print · music by Martin Marks" },
   { id: "scenario_workers_leaving_lumiere_factory_1895", title: "Workers Leaving the Lumière Factory", year: 1895, provider: "Yanco / Film Fest Gent", url: "https://yanco.be/en/index/workers-leaving-lumiere-factory" },
@@ -132,6 +132,9 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_hunger_2008","title":"Hunger","year":2008,"provider":"Plex","url":"https://watch.plex.tv/no/movie/hunger-2008?context.unit=HC","edition":"96 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
   {"id":"scenario_the_florida_project_2017","title":"The Florida Project","year":2017,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-florida-project","edition":"111 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
   {"id":"scenario_nosferatu_1922","title":"Nosferatu","year":1922,"provider":"Filmoteket","url":"https://filmoteket.no/film/190896","edition":"94 min","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_seed_of_the_sacred_fig_2024","title":"The Seed of the Sacred Fig","year":2024,"url":"https://filmoteket.no/film/196158","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_four_daughters_2023","title":"Four Daughters","year":2023,"url":"https://filmoteket.no/film/195913","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_birds_of_passage_2018","title":"Birds of Passage","year":2018,"url":"https://filmoteket.no/film/193035","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
   {"id":"scenario_moonlight_2016","title":"Moonlight","year":2016,"provider":"Cineast","url":"https://www.cineast.no/no/library/388/title/2657","market":"no","kind":"library","reviewedOn":"2026-12-04","norwegianSubtitlesListed":true},
   {"id":"scenario_the_eight_mountains_2022","title":"The Eight Mountains","year":2022,"provider":"Cineast","url":"https://www.cineast.no/no/library/287/title/4865","market":"no","kind":"library","reviewedOn":"2026-12-04","norwegianSubtitlesListed":true}
 ];
@@ -140,6 +143,7 @@ const copy = {
     "heading": "Se gratis eller lån filmen",
     "note": "Registrerte visningssider, ikke bekreftet avspilling. Biblioteklån krever lånekort hos et deltakende bibliotek og ledig lånekvote. Arkivets vilkår og geografiske begrensninger gjelder.",
     "library": "Gratis med lånekort",
+    "catalogueOnly": "Oppført i katalogen – lån ikke bekreftet",
     "norwegianSubtitlesListed": "Norske undertekster oppgitt",
     "norwegianSubtitlesProviderPolicy": "Norsk tekst ifølge leverandøren",
     "cineastNote": "Velg hjemmebiblioteket ditt hos Cineast. Tilgang avhenger av bibliotekets avtale og lånekvote.",
@@ -153,6 +157,7 @@ const copy = {
     "heading": "Watch free or borrow the film",
     "note": "Registered viewing pages, not confirmed playback. Library loans require a participating library card and remaining loan allowance. Archive terms and regional restrictions apply.",
     "library": "Free with library card",
+    "catalogueOnly": "Listed in catalogue – borrowing unconfirmed",
     "norwegianSubtitlesListed": "Norwegian subtitles listed",
     "norwegianSubtitlesProviderPolicy": "Norwegian subtitles according to provider",
     "cineastNote": "Choose your home library in Cineast. Access depends on the library agreement and loan allowance.",
@@ -166,6 +171,7 @@ const copy = {
     "heading": "Voir gratuitement ou emprunter le film",
     "note": "Pages de visionnage recensées, lecture non confirmée. Le prêt nécessite une carte de bibliothèque participante et un quota disponible. Conditions et restrictions géographiques des archives applicables.",
     "library": "Gratuit avec carte de bibliothèque",
+    "catalogueOnly": "Au catalogue – prêt non confirmé",
     "norwegianSubtitlesListed": "Sous-titres norvégiens indiqués",
     "norwegianSubtitlesProviderPolicy": "Sous-titres norvégiens selon le fournisseur",
     "cineastNote": "Sélectionnez votre bibliothèque de rattachement dans Cineast. L’accès dépend de son abonnement et du quota de prêt.",
@@ -179,6 +185,7 @@ const copy = {
     "heading": "Ver gratuitamente ou requisitar o filme",
     "note": "Páginas de visualização registadas, reprodução não confirmada. O empréstimo exige um cartão de biblioteca participante e quota disponível. Aplicam-se as condições e restrições geográficas do arquivo.",
     "library": "Grátis com cartão de biblioteca",
+    "catalogueOnly": "No catálogo – empréstimo não confirmado",
     "norwegianSubtitlesListed": "Legendas em norueguês indicadas",
     "norwegianSubtitlesProviderPolicy": "Legendas em norueguês segundo o fornecedor",
     "cineastNote": "Selecione a sua biblioteca de origem no Cineast. O acesso depende do acordo da biblioteca e da quota de empréstimos.",
@@ -203,7 +210,7 @@ export function getFilmArchiveEntries(filmId: string, title: string, year: numbe
 }
 
 function isFullFilm(film: ArchiveFilm) {
-  return film.kind !== "excerpt" && film.kind !== "unconfirmed";
+  return !film.catalogueOnly && film.kind !== "excerpt" && film.kind !== "unconfirmed";
 }
 
 export function getFreeFilmEntries(filmId: string, title: string, year: number, market: FilmAffiliateMarket) {
@@ -217,8 +224,8 @@ export function FilmArchivePanel({ filmId, title, year, language, market }: {
   if (!entries.length) return null;
   const ui = copy[language];
   return <div className="film-info-archive">
-    <h4>{entries.some(isFullFilm) ? ui.heading : entries.some(film => film.kind === "unconfirmed") ? ui.unconfirmed : ui.excerpt}</h4>
-    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : film.provider === "Filmoteket" ? " · " + ui.norwegianSubtitlesProviderPolicy : ""} ↗</a>)}</div>
+    <h4>{entries.some(isFullFilm) ? ui.heading : entries.some(film => film.catalogueOnly) ? ui.catalogueOnly : entries.some(film => film.kind === "unconfirmed") ? ui.unconfirmed : ui.excerpt}</h4>
+    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{film.catalogueOnly ? ui.catalogueOnly : ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : film.provider === "Filmoteket" && !film.catalogueOnly ? " · " + ui.norwegianSubtitlesProviderPolicy : ""} ↗</a>)}</div>
     <p className="film-info-note">{ui.note}{entries.some(film => film.provider === "Cineast") ? " " + ui.cineastNote : ""}</p>
   </div>;
 }
