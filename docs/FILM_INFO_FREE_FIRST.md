@@ -499,3 +499,33 @@ Norgesfilm, the operator of Filmoteket, explicitly states that all films have No
 - https://www.sfanytime.com/no/movie/nomadland — 2020; indexed 4 months ago.
 - https://www.sfanytime.com/no/movie/robocop — 1987; indexed 10 months ago.
 - https://www.sfanytime.com/no/movie/raging-bull — 1980; indexed last year ago.
+
+## SF Anytime subtitle audit closeout — 2026-12-04
+
+Final 27 previously untagged rows reviewed. 23 positive subtitle observations, including one corrected URL: the original /no/movie/the-lighthouse is the 2016 Chris Crow film; /no/movie/the-lighthouse-2019 is the 2019 Robert Eggers film, with Norska explicitly under Undertexter. Corrected exact URL, retained film ID and legacy registration date. No other existing link changed. Remaining four: Flow (2024) page has no subtitle section, unknown; Holy Spider (2022) historical page lists Danish/Finnish/Swedish only and unavailable, no positive label; Alcarras (2022) and Dahomey (2024) exact pages inaccessible, unknown. Do not infer no subtitles from missing metadata or present availability from historical pages. 230/234 SF Anytime entries now carry positive historical subtitle metadata; all 234 accounted for in the audit, 4 exceptions documented. 96 earlier library-route labels retained (326 total). 505 commercial links preserved in count, with one corrected destination. No live playback, price, affiliate or availability claims. Static checks: exact film ID/year, URL, partner, market, counts and preservation apart from intended metadata and corrected URL. PR #974 extended; runtime checks pending.
+
+- https://www.sfanytime.com/no/movie/brokeback-mountain — 2005; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/requiem-for-a-dream — 2000; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/mad-max-fury-road — 2015; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/boyhood — 2014; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/the-hateful-eight — 2015; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/before-sunset — 2004; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/vertigo — 1958; indexed 11 months ago.
+- https://www.sfanytime.com/no/movie/blue-jasmine — 2013; indexed 1.3 years ago.
+- https://www.sfanytime.com/no/movie/the-game — 1997; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/anomalisa — 2015; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/good-time — 2017; indexed last year ago.
+- https://www.sfanytime.com/no/movie/halloween — 1978; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/wall-e___-2008 — 2008; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/nebraska — 2013; indexed 10 months ago.
+- https://www.sfanytime.com/no/movie/detachment — 2011; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/sunset-boulevard — 1950; indexed 1.7 years ago.
+- https://www.sfanytime.com/no/movie/its-a-wonderful-life — 1946; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/the-new-world — 2005; indexed 1.1 years ago.
+- https://www.sfanytime.com/no/movie/manhattan — 1979; indexed 1.1 years ago.
+- https://www.sfanytime.com/no/movie/clerks — 1994; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/dog-day-afternoon — 1975; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/the-blair-witch-project — 1999; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/the-lighthouse-2019 — 2019; indexed 5 months ago.
+
+Exceptions: https://www.sfanytime.com/no/movie/flow (3 months); https://www.sfanytime.com/no/movie/holy-spider (5 months); https://www.sfanytime.com/no/movie/alcarras and https://www.sfanytime.com/no/movie/dahomey (not retrievable).
