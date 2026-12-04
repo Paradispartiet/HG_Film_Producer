@@ -531,6 +531,102 @@ export const filmCovers: readonly FilmCover[] = [
     "evidence": "Commons PD-US publication without copyright notice; Heritage scan",
     "reviewedOn": "2026-12-04",
     "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_a_trip_to_the_moon_1902",
+    "file": "Trip-to-moon-1902.jpg",
+    "credit": "Georges Méliès (attributed)",
+    "posterYear": 1902,
+    "lastAuthorDeath": 1938,
+    "width": 260,
+    "height": 273,
+    "evidence": "Commons identifies as 1902 poster and PD-old faithful reproduction; low-resolution image, attribution to verify",
+    "reviewedOn": "2026-12-04",
+    "status": "source-reviewed-public-domain"
+  },
+  {
+    "filmId": "scenario_battleship_potemkin_1925",
+    "file": "Vintage_Potemkin.jpg",
+    "credit": "Unknown poster artist; Russian State Library record 01008520003",
+    "posterYear": 1925,
+    "lastAuthorDeath": null,
+    "width": 3541,
+    "height": 5000,
+    "evidence": "Commons marks PD in Russia and US; publication before 1931; confirm source scan",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_napoleon_1927",
+    "file": "Napoleon_(1927)_-_US_poster.jpg",
+    "credit": "Metro-Goldwyn-Mayer",
+    "posterYear": 1929,
+    "lastAuthorDeath": null,
+    "width": 1000,
+    "height": 757,
+    "evidence": "Commons US term expired; 1929 US release, secondary Amazon scan",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_pandoras_box_1929",
+    "file": "LB_Pandora's_Box_Belgium,_1929.jpg",
+    "credit": "Unknown artist; Belgian release",
+    "posterYear": 1929,
+    "lastAuthorDeath": null,
+    "width": 1163,
+    "height": 1600,
+    "evidence": "Commons PD-anon-expired; source blog, verify anonymity and provenance",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_breakfast_at_tiffany_s_1961",
+    "file": "Breakfast_at_Tiffany's_(1961_poster).jpg",
+    "credit": "Robert McGinnis / Paramount Pictures",
+    "posterYear": 1961,
+    "lastAuthorDeath": null,
+    "width": 718,
+    "height": 1024,
+    "evidence": "Commons US nonrenewal claim for this specific poster; artist and territory review pending",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_lawrence_of_arabia_1962",
+    "file": "Lawrence_of_Arabia.jpg",
+    "credit": "Unknown artist",
+    "posterYear": 1962,
+    "lastAuthorDeath": null,
+    "width": 519,
+    "height": 755,
+    "evidence": "Commons US nonrenewal and simultaneous publication claims; non-US work, UK and Norwegian review pending",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_bonnie_and_clyde_1967",
+    "file": "Bonnie_and_Clyde_(1967_campus_poster).jpg",
+    "credit": "Warner Bros.-Seven Arts",
+    "posterYear": 1967,
+    "lastAuthorDeath": null,
+    "width": 1882,
+    "height": 2906,
+    "evidence": "Commons US no notice; campus promotional window card, not standard one-sheet",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_night_of_the_living_dead_1968",
+    "file": "Night_Of_The_Living_Dead_(1968)_-_Poster.jpg",
+    "credit": "Unknown artist",
+    "posterYear": 1968,
+    "lastAuthorDeath": null,
+    "width": 917,
+    "height": 1319,
+    "evidence": "Commons US no notice for this variant only; likely Pittsburgh-area advertisement; common poster bears notice",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {
