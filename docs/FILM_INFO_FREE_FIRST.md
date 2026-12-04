@@ -655,3 +655,40 @@ Inconclusive:
 - https://tv.apple.com/no/movie/the-lobster/umc.cmc.53sd1btc65tto9igfxy3gorya?l=nb — scenario_the_lobster_2015; indexed 10 months ago; Norwegian explicitly listed in subtitles.
 - https://tv.apple.com/no/movie/spider-man-across-the-spider-verse/umc.cmc.2zphwshxw2ejh2znevhod0u01 — scenario_spider_man_across_the_spider_verse_2023; indexed 3 months ago; Norwegian explicitly listed in subtitles.
 - https://tv.apple.com/no/movie/avatar-the-way-of-water/umc.cmc.5k5xo2espahvd6kcswi2b5oe9 — scenario_avatar_the_way_of_water_2022; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+
+## Apple TV subtitle catalogue batch 5 — 2026-12-04
+
+30 exact Norwegian storefront records attempted, 24 explicitly list Norwegian in their subtitle fields. Positive indexed pages are 3–11 months old. Local release years differ for Gran Torino, The Impossible, Portrait of a Lady on Fire, The Banshees of Inisherin, Pan's Labyrinth, Jaws, The Third Man and 2001: A Space Odyssey; title and copyright and/or director match canonical records. No current playback, pricing, affiliate or availability claims. Six exceptions below. 119 Apple TV positive routes / 133 attempted, 230 SF Anytime positives and 96 library labels = 445 positive subtitle-information routes. Exact content ID and registry preservation checks passed; all 505 commercial records retained. Separate stacked PR to avoid restarting parent checks.
+
+- https://tv.apple.com/no/movie/gran-torino/umc.cmc.15qlx2wxzhn9dp55cub1lb814?l=nb — scenario_gran_torino_2008; indexed 8 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-guilty/umc.cmc.2s1iohtj389dpl6fxy6xb4of1 — scenario_the_guilty_2018; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-impossible/umc.cmc.59377163m39259wbiw9vw8zdn?l=nb — scenario_the_impossible_2012; indexed 6 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-killing-of-a-sacred-deer/umc.cmc.1ulk45au8g7lgv32azv2xccjc — scenario_the_killing_of_a_sacred_deer_2017; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/indiana-jones-and-the-raiders-of-the-lost-ark/umc.cmc.askk2uyh039pu6ik4h8kv4dn — scenario_raiders_of_the_lost_ark_1981; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-worst-person-in-the-world/umc.cmc.2hnkifuob5arwcg23hx1khztd — scenario_the_worst_person_in_the_world_2021; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/portrait-of-a-lady-on-fire/umc.cmc.6vs2ly3786rfgnwhiymmdu8h2 — scenario_portrait_of_a_lady_on_fire_2019; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/everything-everywhere-all-at-once/umc.cmc.5cxq4yswbsp3apykshwrcb890 — scenario_everything_everywhere_all_at_once_2022; indexed 5 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-wizard-of-oz/umc.cmc.3p71qm0cvb8vsh77ii5cukibs — scenario_the_wizard_of_oz_1939; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-banshees-of-inisherin/umc.cmc.1t34y7y40m382avdbrvj28q85 — scenario_the_banshees_of_inisherin_2022; indexed 5 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/pans-labyrinth/umc.cmc.4og9i55k8iyps0m7zadae33lt?l=nb — scenario_pans_labyrinth_2006; indexed 5 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/casablanca/umc.cmc.6i7o1550iyqet6xexqniqyp4k — scenario_casablanca_1942; indexed 11 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/modern-times/umc.cmc.3tcp1o8pfpodim7m9r2bjk3t3 — scenario_modern_times_1936; indexed 7 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/jaws/umc.cmc.2bz6csnv519zyivpg4qb9cgbn — scenario_jaws_1975; indexed 6 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-godfather/umc.cmc.3ew9fykdnpfaq9t2jq5da011c — scenario_the_godfather_1972; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-third-man/umc.cmc.33e6r9d99u94yb2l9zuorhmgr — scenario_the_third_man_1949; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/2001-en-romodysse/umc.cmc.1au04fbnh3q5i2p6sy0ik4rkz?l=nb — scenario_2001_a_space_odyssey_1968; indexed 5 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/it-happened-one-night/umc.cmc.19i0oe02iziz7y5qwnylq1klo — scenario_it_happened_one_night_1934; indexed 6 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-gold-rush/umc.cmc.5qq4q26fkw6e5117h6pq9uc3x — scenario_the_gold_rush_1925; indexed 7 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/city-lights/umc.cmc.6n59ydvc5tp08sgucbaovxogi — scenario_city_lights_1931; indexed 11 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/bonnie-and-clyde/umc.cmc.7kl9ddums5ph3oqt783kmja6q?l=nb — scenario_bonnie_and_clyde_1967; indexed 6 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/a-separation/umc.cmc.6xuqpuk6y220yqqd0p6jne5ip — scenario_a_separation_2011; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-night-of-the-hunter/umc.cmc.2qjprghmb4qrp4oi731s85cf2 — scenario_the_night_of_the_hunter_1955; indexed 6 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-red-shoes/umc.cmc.tnbdzhus37tgju8xp3b2v4u9 — scenario_the_red_shoes_1948; indexed 5 months ago; Norwegian explicitly listed in subtitles.
+
+Exceptions:
+- https://tv.apple.com/no/movie/double-indemnity/umc.cmc.3joointkchb96eldsm3xu0hlo — English only, 5 months; no positive assertion.
+- https://tv.apple.com/no/movie/citizen-kane/umc.cmc.42bh02qjj9pwomt79n7ci0g6e?l=nb — exact page inaccessible; no positive assertion.
+- https://tv.apple.com/no/movie/dracula/umc.cmc.2gvp54wdmqy9xqy41vv94sw87 — exact page inaccessible; no positive assertion.
+- https://tv.apple.com/no/movie/do-the-right-thing/umc.cmc.lcpoq9lw7napkt74kemrkeha?l=nb — Norwegian omitted from displayed subtitles, 6 months; no positive assertion.
+- https://tv.apple.com/no/movie/the-maltese-falcon/umc.cmc.2h6et9ctdvrjoibkhkxqn3c5t — truncated subtitle list, 2 years; no positive assertion.
+- https://tv.apple.com/no/movie/the-lunchbox/umc.cmc.4olwlr963l4i0pc3p8721an1g — subtitle field empty, 1.4 years; no positive assertion.
