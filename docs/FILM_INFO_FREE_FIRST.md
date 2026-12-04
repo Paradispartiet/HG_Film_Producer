@@ -428,3 +428,35 @@ Norgesfilm, the operator of Filmoteket, explicitly states that all films have No
 - https://www.sfanytime.com/no/movie/2001-a-space-odyssey — canonical 1968; indexed 3 months ago.
 - https://www.sfanytime.com/no/movie/in-the-name-of-the-father — canonical 1993; indexed 6 months ago.
 - https://www.sfanytime.com/no/movie/wheel-of-fortune-and-fantasy — canonical 2021; indexed 5 months ago.
+
+## SF Anytime historical subtitle catalogue batch 8 — 2026-12-04
+
+27 exact registered Norwegian SF Anytime URLs retrieved with explicit Norwegian subtitles (Norsk, Norska, Norja, or language.no in the subtitle field). Source ages range from one month to 1.9 years. Monster (2023) matched only the hyphen-suffixed URL, not the unrelated 2003 film. The Boy and the Heron is listed as unavailable in its four-month-old copy despite listed Norwegian subtitles; historical subtitle metadata only, no current availability assertion. Alcarras and Dahomey individual pages inaccessible in this review; left unmarked. Earlier Holy Spider negative observation retained in batch 7 documentation. 173/234 SF Anytime rows tagged, 96 earlier free-route labels retained (269 total). All 505 commercial links preserved; no price, affiliate, current availability or playback changes. Exact URL, year, market, partner and preservation checks passed. PR #974 extended; runtime checks on new head pending.
+
+- https://www.sfanytime.com/no/movie/affeksjonsverdi — 2025; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/titane — 2021; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/the-room-next-door — 2024; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/sirat — 2025; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/monster- — 2023; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/trolljegeren — 2010; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/druk — 2020; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/boy-from-heaven — 2022; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/all-we-imagine-as-light — 2024; indexed 10 months ago.
+- https://www.sfanytime.com/no/movie/emilia-perez — 2024; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/nitram — 2021; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/f1-the-movie — 2025; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-boy-and-the-heron — 2023; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/la-passion-de-dodin-bouffant — 2023; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/woman-at-war — 2018; indexed 1.8 years ago.
+- https://www.sfanytime.com/no/movie/burning-2018 — 2018; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/phoenix — 2014; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/there-is-no-evil — 2020; indexed 1.9 years ago.
+- https://www.sfanytime.com/no/movie/the-seed-of-the-sacred-fig — 2024; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/avatar-the-way-of-water — 2022; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/city-of-god — 2002; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/spirited-away — 2001; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/it-was-just-an-accident — 2025; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/o-agente-secreto — 2025; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/in-die-sonne-schauen — 2025; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/evil-does-not-exist — 2023; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/the-rider — 2017; indexed 9 months ago.
