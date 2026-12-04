@@ -551,3 +551,36 @@ Exceptions: https://www.sfanytime.com/no/movie/flow (3 months); https://www.sfan
 - https://tv.apple.com/no/movie/toy-story/umc.cmc.qrdx9s4xrk47f4taowt4tx82 — scenario_toy_story_1995; indexed 1 month ago.
 - https://tv.apple.com/no/movie/another-round/umc.cmc.3mcqgmi9vb3ifxj9r8knajtzr — scenario_another_round_2020; indexed 1 week ago.
 - https://tv.apple.com/no/movie/the-hunt/umc.cmc.46ha0yistrl29rowoi94t26qq — scenario_the_hunt_2012; indexed 2 months ago.
+
+## Apple TV subtitle catalogue batch 2 — 2026-12-04
+
+26 additional Norwegian storefront records reviewed against exact Apple content IDs. 22 explicitly list Norwegian or Norwegian Bokmal in the subtitle section, source copies two weeks to five months old. Local release years differ on Paris, Texas, Sunset Boulevard, Dog Day Afternoon, There Will Be Blood, 1917, Perfect Days, Poor Things and The Zone of Interest; title, cast/director and/or copyright match the canonical films. Four exceptions remain untagged: Aftersun (subtitle field absent, unknown); GoodFellas, Decision to Leave and Fargo (displayed subtitle lists omit Norwegian; not proof of current absence). No playback, live availability, price or affiliate claims. 39 Apple TV positives, 230 SF Anytime positives and 96 library labels = 365 positive subtitle-information routes. All 505 paid records preserved apart from intended 22 metadata fields. Separate stacked PR to avoid restarting existing #974 checks.
+
+- https://tv.apple.com/no/movie/close/umc.cmc.1ldgkydezahpjwnb60btcr6hl — scenario_close_2022; indexed 3 months ago.
+- https://tv.apple.com/no/movie/amour/umc.cmc.6unhxgooyohjelip1zcsstgsc — scenario_amour_2012; indexed 1 month ago.
+- https://tv.apple.com/no/movie/paris-texas/umc.cmc.2whzw3m7z822nnhncasu2lxq5 — scenario_paris_texas_1984; indexed 1 month ago.
+- https://tv.apple.com/no/movie/city-of-god/umc.cmc.5gm6ep1tkdtkx8nnohlu9of7f — scenario_city_of_god_2002; indexed 3 months ago.
+- https://tv.apple.com/no/movie/triangle-of-sadness/umc.cmc.6oh5rve3nyng22546ojytkc9x — scenario_triangle_of_sadness_2022; indexed 2 months ago.
+- https://tv.apple.com/no/movie/sunset-boulevard/umc.cmc.qi2fx1gye3tajufjsaqqxx2t — scenario_sunset_boulevard_1950; indexed 5 months ago.
+- https://tv.apple.com/no/movie/dog-day-afternoon/umc.cmc.3doaj7qaif83rqhfeuju94xy — scenario_dog_day_afternoon_1975; indexed 1 month ago.
+- https://tv.apple.com/no/movie/min-pappa-toni-erdmann/umc.cmc.2evxe8lo2wgzsaoywoqcrutwf?l=nb — scenario_toni_erdmann_2016; indexed 2 weeks ago.
+- https://tv.apple.com/no/movie/zodiac/umc.cmc.72ndda4xnbbkiggs8mk8ndpfk — scenario_zodiac_2007; indexed 1 month ago.
+- https://tv.apple.com/no/movie/avatar/umc.cmc.1hmaf5hccvdvn71dc5hr7mgcj — scenario_avatar_2009; indexed 2 months ago.
+- https://tv.apple.com/no/movie/dune-part-two/umc.cmc.363aycnv6vy9qgekvew6fveb9 — scenario_dune_part_two_2024; indexed 3 months ago.
+- https://tv.apple.com/no/movie/get-out/umc.cmc.2nh80sbq32nedy9rm09gtv8rb — scenario_get_out_2017; indexed 2 months ago.
+- https://tv.apple.com/no/movie/there-will-be-blood/umc.cmc.45s5e33zqu277lcdym5taili — scenario_there_will_be_blood_2007; indexed 3 weeks ago.
+- https://tv.apple.com/no/movie/nope/umc.cmc.5wgdm57j2x5ikq82v129dvx9k — scenario_nope_2022; indexed 3 months ago.
+- https://tv.apple.com/no/movie/the-revenant/umc.cmc.qxc9i3vdi3e4ly16rh32raak — scenario_the_revenant_2015; indexed 2 months ago.
+- https://tv.apple.com/no/movie/1917/umc.cmc.6obl95cblvxp3q916q1t66w66 — scenario_1917_2019; indexed 2 months ago.
+- https://tv.apple.com/no/movie/the-substance/umc.cmc.3fc032hv09dz1k89a1fa47396 — scenario_the_substance_2024; indexed 2 months ago.
+- https://tv.apple.com/no/movie/perfect-days/umc.cmc.4144icbf4p6lsxokikch0zfzq — scenario_perfect_days_2023; indexed 2 weeks ago.
+- https://tv.apple.com/no/movie/the-zone-of-interest/umc.cmc.7kkyptyet8f8uon4ijegjj1di — scenario_the_zone_of_interest_2023; indexed 2 months ago.
+- https://tv.apple.com/no/movie/poor-things/umc.cmc.3mshuc064vnbpvdq7rl6d3lpf — scenario_poor_things_2023; indexed 2 months ago.
+- https://tv.apple.com/no/movie/the-brutalist/umc.cmc.2n2y70pww3ds8rcdeeu2h6u82 — scenario_the_brutalist_2024; indexed 2 months ago.
+- https://tv.apple.com/no/movie/eyes-wide-shut/umc.cmc.1irw7dm1va90skxgsout422l9 — scenario_eyes_wide_shut_1999; indexed 3 months ago.
+
+Exceptions:
+- https://tv.apple.com/no/movie/aftersun/umc.cmc.5y4yb2dmuaubbfamqzja4pjry — subtitle field absent, indexed last month.
+- https://tv.apple.com/no/movie/goodfellas/umc.cmc.77gvldp7rsv3dl2s6iec16srm — Norwegian omitted, indexed three months ago.
+- https://tv.apple.com/no/movie/decision-to-leave/umc.cmc.7ikt8jklfvyxvrj5i0r0ola8c — Norwegian omitted, indexed last month.
+- https://tv.apple.com/no/movie/fargo/umc.cmc.46zwrnq6440y8iaj43gwm3v2d — Norwegian omitted, indexed last month.
