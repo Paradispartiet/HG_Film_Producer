@@ -1,0 +1,41 @@
+name: FilmWork 4.0 academy browser smoke
+on:
+  push:
+    branches: [qa/filmwork-4-0-browser-smoke]
+permissions:
+  contents: read
+concurrency:
+  group: filmwork-4-0-academy-browser-smoke
+  cancel-in-progress: true
+jobs:
+  academy-browser:
+    name: Academy browser smoke (Chromium and WebKit)
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npm run build:ui
+      - name: Run both browser engines sequentially
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > academy-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          node --input-type=module -e 'for(let i=0;i<40;i++){try{if((await fetch("http://127.0.0.1:4173/HG_Film_Producer/")).ok)process.exit(0)}catch{}await new Promise(r=>setTimeout(r,750))}process.exit(1)'
+          node scripts/film-academy-browser-smoke.mjs
+          node scripts/film-academy-browser-smoke.mjs --webkit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: academy-preview-log
+          path: academy-preview.log
+          if-no-files-found: warn
+          retention-days: 7
