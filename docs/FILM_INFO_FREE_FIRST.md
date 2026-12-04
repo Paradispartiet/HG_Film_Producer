@@ -822,3 +822,36 @@ Exceptions:
 - https://tv.apple.com/no/movie/annette/umc.cmc.vrikbr8h6mn7q6uwtggjp7ju — scenario_annette_2021; Norwegian; indexed 1.1 years.
 - https://tv.apple.com/no/movie/a-hero/umc.cmc.45eo68vr9ommfkl7w8x0hu3fv?l=nb — scenario_a_hero_2021; Unconfirmed: exact page inaccessible.
 - https://tv.apple.com/no/movie/secrets--lies/umc.cmc.56zgjxlify8ar384x3l0t4bpx?l=nb — scenario_secrets_and_lies_1996; Norwegian Bokmal; indexed 4 months.
+
+## Apple TV subtitle catalogue batch 12 — 2026-12-04
+
+Final 28 exact Norwegian storefront URLs attempted; 13 explicitly list Norwegian subtitles. Positive indexed evidence 3 months to 1.2 years old. 206 Apple TV positives / 261 attempted; 55 without positive confirmation; 532 positive routes overall. All Apple TV URLs attempted, not all readable. No current playback, pricing or entitlement verified. All previous links preserved.
+
+- https://tv.apple.com/no/movie/das-cabinet-des-dr-caligari/umc.cmc.66a8vrjuuwgni43wzc5nsrek4?l=nb — scenario_the_cabinet_of_dr_caligari_1920; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/the-umbrellas-of-cherbourg/umc.cmc.y1npvc8belb4rh1kzzermmwd — scenario_the_umbrellas_of_cherbourg_1964; Norwegian; indexed 1.1 years.
+- https://tv.apple.com/no/movie/generalen/umc.cmc.6de1w3fmaggxhxfpen10h62th?l=nb — scenario_the_general_1926; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/the-passion-of-joan-of-arc/umc.cmc.6mn8qf7mz97nmlbsoa332r0hq — scenario_the_passion_of_joan_of_arc_1928; Norwegian; indexed 6 months.
+- https://tv.apple.com/no/movie/nosferatu-eine-symphonie-des-grauens/umc.cmc.3txkoj5nr5rt0bxk3pofow1by?l=nb — scenario_nosferatu_1922; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/metropolis/umc.cmc.77qb1mzju1ufshb6ztfi51gbu — scenario_metropolis_1927; Norwegian; indexed 6 months.
+- https://tv.apple.com/no/movie/m/umc.cmc.4k3awgjtmwousdfm5fv9xiig7 — scenario_m_1931; Unconfirmed: no subtitle field; indexed 4 months.
+- https://tv.apple.com/no/movie/rashomon/umc.cmc.5ol8tzkoqwrs8amaqlf57plu7 — scenario_rashomon_1950; Norwegian; indexed 5 months; copyright 1950, storefront 2011.
+- https://tv.apple.com/no/movie/tokyo-story/umc.cmc.2uou0pg9gyn4tc895xtxwpmxs?l=nb — scenario_tokyo_story_1953; Norwegian; indexed 6 months; copyright 1953, storefront 2018.
+- https://tv.apple.com/no/movie/seven-samurai/umc.cmc.3j1e4hzd95tf9vtnjot79gwbp — scenario_seven_samurai_1954; Norwegian; indexed 3 months; copyright 1954, storefront 2015.
+- https://tv.apple.com/no/movie/happening/umc.cmc.4ux8qtrlctcr4qwu5vuyml28y — scenario_happening_2021; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/four-daughters/umc.cmc.2w0e69fi3whlh10e4y1q80wl3 — scenario_four_daughters_2023; Norwegian; indexed 3 months; copyright 2023, storefront 2024.
+- https://tv.apple.com/no/movie/my-own-private-idaho/umc.cmc.1l2mq35y11y7yni7dcb9jnqmp?l=nb — scenario_my_own_private_idaho_1991; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/sex-lies-and-videotape/umc.cmc.69ssl29s0kt39dn7yk41h7k60?l=nb — scenario_sex_lies_and_videotape_1989; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/dancer-in-the-dark/umc.cmc.13emt0jncyo7p2ng60v0j93y — scenario_dancer_in_the_dark_2000; Norwegian; indexed 6 months.
+- https://tv.apple.com/no/movie/police-story/umc.cmc.2da13mt8to8420h87it6yi6br — scenario_police_story_1985; Norwegian; indexed 5 months; director and cast match, storefront 2018, copyright 1993.
+- https://tv.apple.com/no/movie/beasts-of-the-southern-wild/umc.cmc.30cflb31h1szx1vpgvs6ff7m8 — scenario_beasts_of_the_southern_wild_2012; Norwegian Bokmal; indexed 9 months.
+- https://tv.apple.com/no/movie/night-of-the-living-dead/umc.cmc.5yxg24w94798nq94xsgd2hisv — scenario_night_of_the_living_dead_1968; Unconfirmed: Norwegian omitted; indexed 4 months.
+- https://tv.apple.com/no/movie/kitchen-stories/umc.cmc.1k8q6vhj7ok984umq7gbcwjuw — scenario_kitchen_stories_2003; Unconfirmed: no subtitle field; indexed 4 months.
+- https://tv.apple.com/no/movie/ga-og-se/umc.cmc.3eb5vzooka0je73d5ru7e6bbt?l=nb — scenario_come_and_see_1985; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/ringu/umc.cmc.17ik6igs9j73uzjdjkkgizgv9?l=nb — scenario_ringu_1998; Norwegian; indexed 3 months; copyright 1998, storefront 2001.
+- https://tv.apple.com/no/movie/the-little-sister/umc.cmc.6uuycav1djq1gssatag6emnqu — scenario_the_little_sister_2025; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/on-the-adamant/umc.cmc.4fl330u15tfbrdb9kvxaeqw16 — scenario_on_the_adamant_2023; Norwegian; indexed 1.2 years; director and title match, storefront 2024.
+- https://tv.apple.com/no/movie/father-mother-sister-brother/umc.cmc.4gc839mlciax6zjcxzovu1hae?l=nb — scenario_father_mother_sister_brother_2025; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/collective/umc.cmc.iwnl7n111ztb91m0flp0ocd8 — scenario_collective_2020; Unconfirmed: no subtitle field; indexed 4 months.
+- https://tv.apple.com/no/movie/a-pigeon-sat-on-a-branch-reflecting-on-existence/umc.cmc.1uc6ux3mln3k2mfr4qbylh1q7 — scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/pariah/umc.cmc.3gmlq2jx3dt54u489piehcz2y — scenario_pariah_2011; Unconfirmed: English CC and Thai only; indexed 3 months.
+- https://tv.apple.com/no/movie/filmworker/umc.cmc.2ezc7es8zc20a2duxyqacu07n?l=nb — scenario_filmworker_2017; Unconfirmed: page inaccessible.
