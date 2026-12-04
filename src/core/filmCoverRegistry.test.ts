@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
-  assert.equal(filmCovers.length, 14);
-  assert.equal(filmCovers.filter(canEmbedCover).length, 13);
+  assert.equal(filmCovers.length, 26);
+  assert.equal(filmCovers.filter(canEmbedCover).length, 24);
   assert.equal(new Set(filmCovers.map(cover => cover.filmId)).size, filmCovers.length);
   for (const cover of filmCovers) {
     assert.equal(getFilmCover(cover.filmId), cover);
@@ -17,12 +17,18 @@ test("pilot covers use unique canonical IDs and preserve source provenance", () 
 });
 test("unreviewed or different editions never inherit a poster", () => {
   assert.equal(getFilmCover("scenario_frankenstein_2025"), undefined);
-  assert.equal(getFilmCover("scenario_psycho_1960"), undefined);
+  assert.equal(getFilmCover("scenario_psycho_1998"), undefined);
   assert.equal(getFilmCover(""), undefined);
 });
 
 test("Japan-only record links to the source rather than embedding", () => {
   const cover = getFilmCover("scenario_tokyo_story_1953");
+  assert.ok(cover);
+  assert.equal(canEmbedCover(cover), false);
+});
+
+test("explicit Norway restriction keeps Psycho source-only", () => {
+  const cover = getFilmCover("scenario_psycho_1960");
   assert.ok(cover);
   assert.equal(canEmbedCover(cover), false);
 });
