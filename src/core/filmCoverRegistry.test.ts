@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
-  assert.equal(filmCovers.length, 59);
+  assert.equal(filmCovers.length, 60);
   assert.equal(filmCovers.filter(canEmbedCover).length, 53);
   assert.equal(new Set(filmCovers.map(cover => cover.filmId)).size, filmCovers.length);
   for (const cover of filmCovers) {
@@ -74,4 +74,11 @@ test("CC BY 4.0 requires explicit license URL; uncertain Kelly Gang poster stays
   const kelly = getFilmCover("scenario_the_story_of_the_kelly_gang_1906");
   assert.ok(kelly);
   assert.equal(canEmbedCover(kelly), false);
+});
+
+test("archival flyer with unverified underlying rights must remain source only", () => {
+  const flyer = getFilmCover("scenario_the_red_shoes_1948");
+  assert.ok(flyer);
+  assert.equal(flyer.assetKind, "promotional-flyer");
+  assert.equal(canEmbedCover(flyer), false);
 });
