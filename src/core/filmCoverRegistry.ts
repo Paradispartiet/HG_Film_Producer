@@ -627,6 +627,42 @@ export const filmCovers: readonly FilmCover[] = [
     "evidence": "Commons US no notice for this variant only; likely Pittsburgh-area advertisement; common poster bears notice",
     "reviewedOn": "2026-12-04",
     "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_blackmail_1929",
+    "file": "BlackmailUSWindowCardOndra.jpg",
+    "credit": "Sono Art-World Wide",
+    "posterYear": 1929,
+    "lastAuthorDeath": null,
+    "width": 434,
+    "height": 582,
+    "evidence": "Commons identifies a 1929 US theatrical window card; US publication before 1931. Commons no-notice template date range is inconsistent with the stated date; verify original scan before deployment.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_applause_1929",
+    "file": "Applause_(1929_film_poster).jpg",
+    "credit": "Paramount Pictures; illustrator unknown",
+    "posterYear": 1929,
+    "lastAuthorDeath": null,
+    "width": 969,
+    "height": 1246,
+    "evidence": "Commons PD-US expired; 1929 theatrical poster, secondary Blogspot scan.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_the_blue_angel_1930",
+    "file": "Den_blaa_Engel_(The_Blue_Angel)_(film)_Danish_poster,_Marlene_Dietrich,_Emil_Jannings.jpg",
+    "credit": "UFA / Paramount Pictures; poster artist unverified",
+    "posterYear": 1930,
+    "lastAuthorDeath": null,
+    "width": 550,
+    "height": 800,
+    "evidence": "Commons labels Danish poster US public domain on no-notice basis, but US publication and Danish rights are not demonstrated; source link only.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us-link-only"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {
