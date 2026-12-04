@@ -13,7 +13,8 @@ export type FilmCover = {
   readonly height: number;
   readonly evidence: string;
   readonly reviewedOn: string;
-  readonly status: "source-reviewed-public-domain" | "public-domain-us" | "public-domain-origin-link-only" | "public-domain-us-link-only";
+  readonly status: "source-reviewed-public-domain" | "public-domain-us" | "public-domain-origin-link-only" | "public-domain-us-link-only" | "cc-by-4.0";
+  readonly licenseUrl?: string;
 };
 export const filmCovers: readonly FilmCover[] = [
   {
@@ -699,6 +700,31 @@ export const filmCovers: readonly FilmCover[] = [
     "evidence": "Commons PD-Japan-organization, explicit US copyright warning; inconsistent author year in metadata. Source link only.",
     "reviewedOn": "2026-12-04",
     "status": "public-domain-origin-link-only"
+  },
+  {
+    "filmId": "scenario_atlantis_1913",
+    "file": "Atlantis.png",
+    "credit": "Åge Lund; photo: Pernille Klemp / Danish Film Institute",
+    "posterYear": 1913,
+    "lastAuthorDeath": null,
+    "width": 840,
+    "height": 1206,
+    "evidence": "Commons identifies the 1913 poster, Danish Film Institute source, CC BY 4.0 license, and photographer in metadata. Retain credit and license link; no modifications. Confirm licensor authority before public release.",
+    "reviewedOn": "2026-12-04",
+    "status": "cc-by-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "filmId": "scenario_the_story_of_the_kelly_gang_1906",
+    "file": "The_Story_of_the_Kelly_Gang_-_Poster.jpg",
+    "credit": "Unknown artist; source: Film Ab Initio via Wikimedia Commons",
+    "posterYear": 1906,
+    "lastAuthorDeath": null,
+    "width": 480,
+    "height": 1180,
+    "evidence": "Commons identifies the Australian film poster and labels it PD-US. Secondary blog source, cropped scan, creator and original publication date not independently established; Australian origin status needs confirmation. Source link only.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us-link-only"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {
@@ -712,5 +738,5 @@ export function coverImage(cover: FilmCover): string {
 }
 
 export function canEmbedCover(cover: FilmCover): boolean {
-  return cover.status === "source-reviewed-public-domain" || cover.status === "public-domain-us";
+  return cover.status === "source-reviewed-public-domain" || cover.status === "public-domain-us" || (cover.status === "cc-by-4.0" && cover.licenseUrl === "https://creativecommons.org/licenses/by/4.0/");
 }
