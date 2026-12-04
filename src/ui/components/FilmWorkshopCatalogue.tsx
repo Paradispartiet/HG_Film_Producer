@@ -9,6 +9,7 @@ import { STUDY_PLAN_KEY,parseStudyPlan,createStudyPlan,type StudyPlan,type Study
 import { FilmAcademyCompetence } from "./FilmAcademyCompetence";
 import { FilmAcademyReview } from "./FilmAcademyReview";
 import { FilmAcademyReport } from "./FilmAcademyReport";
+import { FilmAcademyTimeline } from "./FilmAcademyTimeline";
 import { FilmAcademySpecialization } from "./FilmAcademySpecialization";
 import { buildSpecializations,parseSpecialization,SPECIALIZATION_KEY } from "../../core/filmAcademySpecialization";
 import { FilmAcademyJourney } from "./FilmAcademyJourney";
@@ -243,6 +244,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     {enableNotebook && <FilmAcademyHandbook rows={studyRows} language={language} entries={handbook} onChange={changeHandbook} onOpen={openWorkshop} areaLabel={areaLabel} failed={handbookFailed}/>}
     <FilmStudyWorkspace rows={studyRows} notes={notes} language={language} onOpen={openWorkshop} enableNotebook={enableNotebook} />
     </div>
+    {enableNotebook && <div className="film-academy-module" hidden={!show("timeline")}><FilmAcademyTimeline language={language} rows={studyPlanRows} notes={notes} journal={studyJournal} projects={projects} onOpen={openWorkshop}/></div>}
     {enableNotebook && <div className="film-academy-module" hidden={!show("report")}><FilmAcademyReport language={language} rows={studyPlanRows} notes={notes} journal={studyJournal} projects={projects} areaLabel={areaLabel}/></div>}
     {enableNotebook && <div className="film-academy-module" hidden={!show("review")}><FilmAcademyReview language={language} rows={studyPlanRows} areaLabel={areaLabel} onOpen={openWorkshop}/></div>}
     <div className="film-academy-module" hidden={!show("learning")}>
