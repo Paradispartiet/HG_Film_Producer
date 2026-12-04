@@ -53,6 +53,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk vide landskapsbilder uten å knytte dem til personene.",
               "fr": "Utiliser des paysages larges sans lien avec les personnages.",
               "pt": "Usar planos amplos da paisagem sem ligação às personagens."
+            },
+            "consequence": {
+              "en": "Landscape can establish geography, but Josefa's physical confinement remains unseen.",
+              "nb": "Landskapet etablerer geografien, men Josefas fysiske ufrihet blir usynlig.",
+              "fr": "Le paysage situe l’action, mais l’enfermement physique de Josefa reste invisible.",
+              "pt": "A paisagem situa a ação, mas o confinamento físico de Josefa permanece invisível."
             }
           },
           {
@@ -62,6 +68,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk symmetriske, romslige komposisjoner som fremhever komforten om bord.",
               "fr": "Cadrez l’intérieur du bateau par des compositions symétriques et aérées qui privilégient le confort.",
               "pt": "Enquadre o interior do barco com composições simétricas e amplas que salientem o conforto."
+            },
+            "consequence": {
+              "en": "Symmetry and spacious framing may make the boat feel safe rather than restrictive.",
+              "nb": "Symmetri og romslige utsnitt kan få båten til å virke trygg fremfor begrensende.",
+              "fr": "La symétrie et les cadres larges peuvent rendre le bateau rassurant plutôt que contraignant.",
+              "pt": "Simetria e enquadramentos amplos podem tornar o barco acolhedor em vez de opressivo."
             }
           }
         ],
@@ -93,6 +105,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fjern Oscars leting fra fortellingen.",
               "fr": "Supprimer la recherche d’Oscar du récit.",
               "pt": "Eliminar a procura de Oscar da narrativa."
+            },
+            "consequence": {
+              "en": "Removing the search eliminates a second line of tension and the possibility of convergence.",
+              "nb": "Å fjerne letingen tar bort en annen spenningslinje og muligheten for at de møtes.",
+              "fr": "Supprimer les recherches élimine une seconde ligne de tension et la possibilité de convergence.",
+              "pt": "Eliminar a procura retira uma segunda linha de tensão e a possibilidade de convergência."
             }
           },
           {
@@ -102,6 +120,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fullfør båtscenen før Oscars leting introduseres som en egen episode.",
               "fr": "Terminez la séquence du bateau avant d’introduire les recherches d’Oscar dans un épisode distinct.",
               "pt": "Conclua a sequência do barco antes de apresentar a procura de Oscar num episódio separado."
+            },
+            "consequence": {
+              "en": "A sequential structure gives each episode clarity but weakens the urgency of parallel action.",
+              "nb": "En sekvensiell struktur gjør hver episode tydelig, men svekker hastverket i parallelle handlinger.",
+              "fr": "Une structure successive clarifie les épisodes mais réduit l’urgence des actions parallèles.",
+              "pt": "Uma estrutura sucessiva clarifica os episódios mas reduz a urgência das ações paralelas."
             }
           },
           {
@@ -142,6 +166,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk bare inventarlister over skipsutstyr som grunnlag for å utvikle karakterene.",
               "fr": "Fondez l’adaptation des personnages uniquement sur des inventaires de matériel maritime.",
               "pt": "Baseie a adaptação das personagens apenas em inventários de equipamento marítimo."
+            },
+            "consequence": {
+              "en": "Equipment lists help design props but cannot explain why the characters' motivations change in adaptation.",
+              "nb": "Utstyrslister hjelper rekvisittarbeidet, men forklarer ikke hvorfor figurenes motivasjon endres i filmatiseringen.",
+              "fr": "Les inventaires aident les accessoires mais n’expliquent pas les changements de motivation dans l’adaptation.",
+              "pt": "Inventários ajudam os adereços mas não explicam mudanças de motivação na adaptação."
             }
           },
           {
@@ -160,6 +190,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Behandle fiksjonen som historisk dokumentasjon av et helt miljø.",
               "fr": "Traiter la fiction comme un document historique sur toute une communauté.",
               "pt": "Tratar a ficção como registo histórico de toda uma comunidade."
+            },
+            "consequence": {
+              "en": "A fictional character cannot serve as evidence for an entire historical community.",
+              "nb": "En fiktiv rollefigur kan ikke være bevis for et helt historisk miljø.",
+              "fr": "Un personnage fictif ne peut pas servir de preuve concernant toute une communauté historique.",
+              "pt": "Uma personagem ficcional não pode servir de prova sobre toda uma comunidade histórica."
             }
           }
         ],
@@ -217,6 +253,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Merk alle rekonstruerte scener som autentiske arkivopptak.",
               "fr": "Présenter chaque reconstitution comme une archive originale.",
               "pt": "Identificar cada reconstituição como imagem de arquivo original."
+            },
+            "consequence": {
+              "en": "Labeling reenactment as archival evidence misleads viewers about the provenance of the footage.",
+              "nb": "Å merke rekonstruksjon som arkivbevis villeder seeren om opptakenes opphav.",
+              "fr": "Présenter une reconstitution comme archive trompe sur la provenance des images.",
+              "pt": "Apresentar uma reconstituição como arquivo engana sobre a proveniência das imagens."
             }
           },
           {
@@ -226,6 +268,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Regn deltakernes godkjenning av manuset som tilstrekkelig bekreftelse på alle episodene.",
               "fr": "Considérez l’accord des participants avec le scénario comme une confirmation suffisante de chaque épisode.",
               "pt": "Considere a aprovação do argumento pelos participantes como confirmação suficiente de todos os episódios."
+            },
+            "consequence": {
+              "en": "Agreement with a script does not independently confirm the historical accuracy of each scene.",
+              "nb": "Enighet om et manus bekrefter ikke uavhengig hver scenes historiske nøyaktighet.",
+              "fr": "L’accord sur un scénario ne confirme pas indépendamment l’exactitude historique de chaque scène.",
+              "pt": "Concordar com um argumento não confirma independentemente a exatidão histórica de cada cena."
             }
           },
           {
@@ -266,6 +314,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk et ensartet dokumentarisk bildespråk uten å skille mellom ulike typer belegg.",
               "fr": "Employez un style documentaire uniforme sans distinguer les différents types de preuves.",
               "pt": "Use um estilo visual documental uniforme sem distinguir os tipos de evidência."
+            },
+            "consequence": {
+              "en": "Uniform documentary style can create immersion but risks giving staged and archival footage equal evidentiary weight.",
+              "nb": "Et ensartet dokumentaruttrykk kan gi innlevelse, men risikerer å gi iscenesatte og arkiverte opptak samme bevisverdi.",
+              "fr": "Un style documentaire uniforme favorise l’immersion mais risque d’accorder le même poids probant aux images jouées et archivées.",
+              "pt": "Um estilo documental uniforme favorece a imersão mas arrisca atribuir igual valor probatório a imagens encenadas e de arquivo."
             }
           },
           {
@@ -284,6 +338,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Gjør bildekildene uatskillelige og skjul opphavet.",
               "fr": "Rendre les sources visuelles indiscernables et cacher leur origine.",
               "pt": "Tornar as fontes visuais indistinguíveis e ocultar a origem."
+            },
+            "consequence": {
+              "en": "Hiding image provenance removes the viewer's ability to distinguish evidence from dramatization.",
+              "nb": "Å skjule bildenes opphav fjerner seerens mulighet til å skille bevis fra dramatisering.",
+              "fr": "Masquer la provenance empêche de distinguer document et dramatisation.",
+              "pt": "Ocultar a proveniência impede distinguir documento e dramatização."
             }
           }
         ],
@@ -324,6 +384,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Endre rekkefølgen på historiske hendelser uten å opplyse om det.",
               "fr": "Réordonner les événements historiques sans signaler ce changement.",
               "pt": "Reordenar acontecimentos históricos sem indicar a alteração."
+            },
+            "consequence": {
+              "en": "Unannounced rearrangement can suggest a sequence of historical causes that did not occur.",
+              "nb": "Uvarslet omstokking kan antyde et historisk årsaksforløp som ikke fant sted.",
+              "fr": "Un réordonnancement non signalé peut suggérer une chaîne causale historique inexistante.",
+              "pt": "Reordenar sem aviso pode sugerir uma sequência causal histórica inexistente."
             }
           },
           {
@@ -333,6 +399,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Ordne de rekonstruerte hendelsene bare etter dramatisk intensitet, uten tidsmessige holdepunkter for seeren.",
               "fr": "Ordonnez les événements reconstitués uniquement selon leur intensité, sans repère temporel.",
               "pt": "Organize os acontecimentos reconstituídos apenas pela intensidade dramática, sem referências temporais."
+            },
+            "consequence": {
+              "en": "Prioritizing intensity can make the edit gripping while leaving the timing of the reconstructed events unclear.",
+              "nb": "Å prioritere intensitet kan gjøre klippet fengende, men tidspunktet for de rekonstruerte hendelsene blir uklart.",
+              "fr": "Privilégier l’intensité peut captiver tout en rendant la chronologie des reconstitutions incertaine.",
+              "pt": "Privilegiar intensidade pode cativar mas deixar incerta a cronologia das reconstituições."
             }
           }
         ],
@@ -390,6 +462,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Vis minnene som en sammenhengende prolog før møtene i nåtiden begynner.",
               "fr": "Présentez les souvenirs dans un prologue complet avant les rencontres du présent.",
               "pt": "Apresente as memórias num prólogo completo antes dos encontros no presente."
+            },
+            "consequence": {
+              "en": "A complete prologue clarifies backstory but leaves less room for the present to reshape our understanding of it.",
+              "nb": "En fullstendig prolog avklarer bakgrunnen, men gir mindre rom for at nåtiden endrer forståelsen av den.",
+              "fr": "Un prologue complet clarifie le passé mais laisse moins de place au présent pour en modifier le sens.",
+              "pt": "Um prólogo completo esclarece o passado mas deixa menos espaço ao presente para alterar o seu sentido."
             }
           },
           {
@@ -408,6 +486,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Vis fortid og nåtid som én sammenhengende dag.",
               "fr": "Présenter passé et présent comme une seule journée.",
               "pt": "Apresentar passado e presente como um único dia."
+            },
+            "consequence": {
+              "en": "Merging the two time periods obscures how fifteen years of memory affect the present encounter.",
+              "nb": "Å slå sammen tidsplanene skjuler hvordan femten års erindring påvirker møtet i nåtiden.",
+              "fr": "Fusionner les époques masque l’effet de quinze années de mémoire sur la rencontre présente.",
+              "pt": "Fundir as épocas oculta o efeito de quinze anos de memória no encontro presente."
             }
           }
         ],
@@ -448,6 +532,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk naturbilder bare som pynt uten forbindelse til skyld.",
               "fr": "Utiliser les paysages comme simple décoration sans rapport avec la culpabilité.",
               "pt": "Usar paisagens apenas como decoração sem relação com a culpa."
+            },
+            "consequence": {
+              "en": "Scenery detached from the characters may look attractive while weakening the connection between landscape and guilt.",
+              "nb": "Natur løsrevet fra figurene kan være vakker, men svekker forbindelsen mellom landskap og skyld.",
+              "fr": "Un paysage détaché des personnages peut séduire mais affaiblit le lien entre espace et culpabilité.",
+              "pt": "Uma paisagem desligada das personagens pode ser bela mas enfraquece a ligação entre espaço e culpa."
             }
           },
           {
@@ -457,6 +547,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Prioriter storslåtte naturutsyn fremfor personenes romlige forhold til fortiden.",
               "fr": "Privilégiez les panoramas grandioses plutôt que le rapport spatial des personnages au passé.",
               "pt": "Privilegie panoramas grandiosos em vez da relação espacial das personagens com o passado."
+            },
+            "consequence": {
+              "en": "Wide scenic views emphasize grandeur; they need a motivated spatial relationship to express a remembered conflict.",
+              "nb": "Store naturutsyn fremhever storslagenhet; de trenger en motivert romlig relasjon for å uttrykke en husket konflikt.",
+              "fr": "Les panoramas valorisent la grandeur ; un rapport spatial motivé est nécessaire pour exprimer le conflit remémoré.",
+              "pt": "Panoramas salientam a grandiosidade; uma relação espacial motivada é necessária para expressar o conflito recordado."
             }
           }
         ],
@@ -488,6 +584,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk triumferende fanfare ved hvert skyldbetont minne.",
               "fr": "Employer une fanfare triomphale pour chaque souvenir de culpabilité.",
               "pt": "Usar fanfarra triunfal em cada memória de culpa."
+            },
+            "consequence": {
+              "en": "Triumphant music assigns an emotional victory to a moment intended to carry moral uncertainty.",
+              "nb": "Triumferende musikk tillegger øyeblikket en følelsesmessig seier der målet er moralsk usikkerhet.",
+              "fr": "Une musique triomphale attribue une victoire émotionnelle à un moment d’incertitude morale.",
+              "pt": "Música triunfal atribui uma vitória emocional a um momento de incerteza moral."
             }
           },
           {
@@ -497,6 +599,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk et gjennomgående forklarende musikktema med liten plass til personenes stillhet.",
               "fr": "Utilisez un thème musical explicatif continu qui laisse peu de place au silence des personnages.",
               "pt": "Use um tema musical explicativo contínuo que deixe pouco espaço ao silêncio das personagens."
+            },
+            "consequence": {
+              "en": "Continuous explanation by music leaves fewer pauses in which the audience can interpret hesitation independently.",
+              "nb": "Kontinuerlig musikalsk forklaring gir færre pauser hvor publikum selv kan tolke nølingen.",
+              "fr": "Une musique explicative continue laisse moins de pauses pour interpréter l’hésitation librement.",
+              "pt": "Música explicativa contínua deixa menos pausas para interpretar a hesitação livremente."
             }
           },
           {
@@ -572,6 +680,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk moderne gruveutstyr uten å forklare anakronismen.",
               "fr": "Utiliser des machines minières modernes sans expliquer l’anachronisme.",
               "pt": "Usar maquinaria mineira moderna sem explicar o anacronismo."
+            },
+            "consequence": {
+              "en": "Unexplained modern equipment breaks period coherence and may misrepresent the labor itself.",
+              "nb": "Uforklart moderne utstyr bryter tidskoloritten og kan gi et feilaktig bilde av arbeidet.",
+              "fr": "Le matériel moderne non expliqué rompt la cohérence d’époque et peut déformer le travail représenté.",
+              "pt": "Equipamento moderno sem explicação quebra a coerência histórica e pode deturpar o trabalho representado."
             }
           },
           {
@@ -581,6 +695,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Undersøk historiske kostymer isolert fra bergverksarbeidet og de sosiale forholdene.",
               "fr": "Étudiez les costumes d’époque indépendamment du travail minier et des conditions sociales.",
               "pt": "Investigue os figurinos de época separadamente do trabalho mineiro e das condições sociais."
+            },
+            "consequence": {
+              "en": "Accurate clothing does not establish how tools, status and working conditions constrain a character's movements.",
+              "nb": "Korrekte klær forklarer ikke hvordan redskap, status og arbeidsvilkår begrenser figurens bevegelser.",
+              "fr": "Des vêtements exacts n’expliquent pas comment outils, statut et conditions de travail limitent les mouvements.",
+              "pt": "Roupas rigorosas não explicam como ferramentas, estatuto e condições de trabalho limitam os movimentos."
             }
           }
         ],
@@ -612,6 +732,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Utelat henne fra alle beslutninger og fokuser bare på mennene.",
               "fr": "L’exclure de toutes les décisions et ne montrer que les hommes.",
               "pt": "Excluí-la de todas as decisões e focar apenas os homens."
+            },
+            "consequence": {
+              "en": "Centering only men's decisions changes the protagonist from an active participant into an observer.",
+              "nb": "Å sentrere bare mennenes beslutninger gjør hovedpersonen fra aktiv deltaker til tilskuer.",
+              "fr": "Centrer uniquement les décisions masculines transforme la protagoniste active en observatrice.",
+              "pt": "Centrar apenas decisões masculinas transforma a protagonista ativa em observadora."
             }
           },
           {
@@ -621,6 +747,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Komponer hver scene som et statisk historisk tablå, med liten vekt på hvem som tar beslutningene.",
               "fr": "Composez chaque scène comme un tableau historique fixe, sans insister sur les décisions des personnages.",
               "pt": "Componha cada cena como um quadro histórico estático, sem destacar quem toma as decisões."
+            },
+            "consequence": {
+              "en": "A static tableau can communicate historical setting yet leave the distribution of agency unclear.",
+              "nb": "Et statisk tablå kan formidle det historiske miljøet, men lar fordelingen av handlekraft forbli uklar.",
+              "fr": "Un tableau fixe peut communiquer l’époque mais laisser obscure la répartition de l’initiative.",
+              "pt": "Um quadro fixo pode comunicar a época mas deixar obscura a distribuição da iniciativa."
             }
           },
           {
@@ -661,6 +793,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "La et sammenhengende orkesterpartitur dominere lydene av arbeid og vær.",
               "fr": "Laissez une partition orchestrale continue dominer les sons du travail et des intempéries.",
               "pt": "Deixe uma partitura orquestral contínua dominar os sons do trabalho e do clima."
+            },
+            "consequence": {
+              "en": "A dominant orchestral layer can obscure the rhythms of work and the audible texture of weather.",
+              "nb": "Et dominerende orkesterlag kan skjule arbeidsrytmene og værets hørbare tekstur.",
+              "fr": "Une couche orchestrale dominante peut masquer les rythmes du travail et la texture audible des intempéries.",
+              "pt": "Uma camada orquestral dominante pode ocultar os ritmos do trabalho e a textura audível do clima."
             }
           },
           {
@@ -679,6 +817,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Legg inn moderne industrialarmer som om de var historisk korrekte.",
               "fr": "Ajouter des alarmes industrielles modernes comme si elles étaient historiques.",
               "pt": "Adicionar alarmes industriais modernos como se fossem históricos."
+            },
+            "consequence": {
+              "en": "Modern industrial alarms introduce an unmarked anachronism into the represented sound world.",
+              "nb": "Moderne industrialarmer innfører en umarkert anakronisme i den framstilte lydverdenen.",
+              "fr": "Des alarmes industrielles modernes introduisent un anachronisme non signalé dans l’univers sonore.",
+              "pt": "Alarmes industriais modernos introduzem um anacronismo não assinalado no universo sonoro."
             }
           }
         ],
@@ -736,6 +880,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Vis bare ektemennenes reaksjoner.",
               "fr": "Ne cadrer que les réactions de leurs maris.",
               "pt": "Enquadrar apenas as reações dos maridos."
+            },
+            "consequence": {
+              "en": "Focusing on husbands' reactions displaces the women's shared point of view.",
+              "nb": "Fokus på ektemennenes reaksjoner fortrenger kvinnenes felles perspektiv.",
+              "fr": "Se concentrer sur les réactions des maris déplace le point de vue partagé des femmes.",
+              "pt": "Centrar as reações dos maridos desloca a perspetiva partilhada das mulheres."
             }
           },
           {
@@ -745,6 +895,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Gi hver kvinne et isolert nærbilde, med minst mulig reaksjoner fra de andre i fellesscenene.",
               "fr": "Isolez chaque femme en gros plan en réduisant les réactions des autres dans les scènes communes.",
               "pt": "Isole cada mulher em primeiro plano, reduzindo as reações das outras nas cenas partilhadas."
+            },
+            "consequence": {
+              "en": "Isolated close-ups give individual emphasis but can hide the simultaneous shifts in alliance.",
+              "nb": "Isolerte nærbilder gir individuell vekt, men kan skjule samtidige skifter i alliansene.",
+              "fr": "Des gros plans isolés valorisent l’individu mais peuvent masquer les alliances changeantes simultanées.",
+              "pt": "Primeiros planos isolados valorizam a pessoa mas podem ocultar mudanças simultâneas de aliança."
             }
           },
           {
@@ -785,6 +941,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Komprimer hverdagssamtalene til en rask reisemontasje med vekt på reisemålene.",
               "fr": "Condensez les rencontres ordinaires en un montage de voyage rapide centré sur les destinations.",
               "pt": "Condense os encontros quotidianos numa montagem rápida de viagem centrada nos destinos."
+            },
+            "consequence": {
+              "en": "A fast travel montage privileges destinations over the conversations in which social contradictions emerge.",
+              "nb": "En rask reisemontasje prioriterer reisemål fremfor samtalene der sosiale motsetninger kommer fram.",
+              "fr": "Un montage rapide de voyage privilégie les destinations au détriment des échanges où émergent les contradictions sociales.",
+              "pt": "Uma montagem rápida de viagem privilegia destinos em detrimento das conversas onde surgem contradições sociais."
             }
           },
           {
@@ -803,6 +965,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Klipp bort hver gang kvinnene utfordrer en forventning.",
               "fr": "Couper chaque fois que les femmes contestent une attente.",
               "pt": "Cortar sempre que as mulheres contestam uma expectativa."
+            },
+            "consequence": {
+              "en": "Removing challenges to gender expectations removes the conflict that gives the comedy its social force.",
+              "nb": "Å fjerne utfordringer til kjønnsforventninger fjerner konflikten som gir komedien samfunnskraft.",
+              "fr": "Supprimer les contestations des attentes de genre élimine le conflit qui donne sa force sociale à la comédie.",
+              "pt": "Eliminar desafios às expectativas de género retira o conflito que dá força social à comédia."
             }
           }
         ],
@@ -843,6 +1011,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Ignorer utgivelseskonteksten og behandle filmen som en upolitisk reisekomedie.",
               "fr": "Ignorer le contexte de sortie et traiter le film comme une comédie de voyage apolitique.",
               "pt": "Ignorar o contexto de estreia e tratar o filme como comédia de viagem apolítica."
+            },
+            "consequence": {
+              "en": "Treating the film as apolitical prevents an informed examination of its historical gender critique.",
+              "nb": "Å behandle filmen som upolitisk hindrer en informert undersøkelse av dens historiske kjønnskritikk.",
+              "fr": "Traiter le film comme apolitique empêche une analyse éclairée de sa critique historique des rôles de genre.",
+              "pt": "Tratar o filme como apolítico impede uma análise informada da crítica histórica dos papéis de género."
             }
           },
           {
@@ -852,6 +1026,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Undersøk bare reisekomediens sjangerregler, uten samtidens debatt om husarbeid.",
               "fr": "Étudiez uniquement les conventions de la comédie de voyage, sans les débats sur le travail domestique.",
               "pt": "Estude apenas as convenções da comédia de viagem, sem os debates contemporâneos sobre trabalho doméstico."
+            },
+            "consequence": {
+              "en": "Genre research helps with comic structure, but omitting domestic-labor debates loses the context of the reversal.",
+              "nb": "Sjangerresearch hjelper komediestrukturen, men utelatelse av husarbeidsdebatten mister rollebyttets kontekst.",
+              "fr": "L’étude du genre aide la structure comique, mais omettre les débats domestiques prive l’inversion de son contexte.",
+              "pt": "Estudar o género ajuda a estrutura cómica, mas omitir debates sobre trabalho doméstico retira contexto à inversão."
             }
           }
         ],
@@ -909,6 +1089,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk oversiktsbilder ovenfra som gir publikum mer geografisk informasjon enn sjøfolkene har.",
               "fr": "Employez des plans d’ensemble en hauteur donnant au spectateur plus d’informations spatiales qu’aux marins.",
               "pt": "Use planos gerais elevados que deem ao público mais informação geográfica do que aos marinheiros."
+            },
+            "consequence": {
+              "en": "An aerial overview gives the audience privileged knowledge and moves suspense away from the sailors' restricted perspective.",
+              "nb": "Oversiktsbilder ovenfra gir publikum privilegert kunnskap og flytter spenningen bort fra sjøfolkenes begrensede perspektiv.",
+              "fr": "Une vue aérienne donne au public un savoir privilégié et éloigne le suspense de la perspective limitée des marins.",
+              "pt": "Uma vista aérea dá ao público conhecimento privilegiado e afasta o suspense da perspetiva limitada dos marinheiros."
             }
           },
           {
@@ -927,6 +1113,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Vis alle fjerne trusler i klart dagslys fra starten.",
               "fr": "Révéler toutes les menaces lointaines en plein jour dès le début.",
               "pt": "Revelar todas as ameaças distantes à luz do dia desde o início."
+            },
+            "consequence": {
+              "en": "Revealing distant threats immediately trades uncertainty for clear external information.",
+              "nb": "Å avsløre fjerne trusler umiddelbart bytter usikkerhet mot tydelig ytre informasjon.",
+              "fr": "Révéler immédiatement les menaces lointaines remplace l’incertitude par une information externe claire.",
+              "pt": "Revelar imediatamente ameaças distantes troca incerteza por informação externa clara."
             }
           }
         ],
@@ -967,6 +1159,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fjern all lyd utenfor bildet til trusselen vises.",
               "fr": "Supprimer tous les sons hors champ jusqu’à l’apparition de la menace.",
               "pt": "Eliminar todos os sons fora de campo até a ameaça surgir."
+            },
+            "consequence": {
+              "en": "Removing offscreen sound delays awareness until the image reveal and loses the anticipatory layer.",
+              "nb": "Å fjerne lyd utenfor bildet utsetter bevisstheten til bildeavsløringen og mister forventningslaget.",
+              "fr": "Supprimer le hors-champ sonore retarde la perception jusqu’à la révélation visuelle et perd l’anticipation.",
+              "pt": "Eliminar som fora de campo adia a perceção até à revelação visual e perde a antecipação."
             }
           },
           {
@@ -976,6 +1174,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Varsle trusselen med et musikalsk tema før noen miljølyd høres.",
               "fr": "Annoncez la menace par un thème musical avant tout son d’ambiance.",
               "pt": "Anuncie a ameaça com um tema musical antes de qualquer som ambiente."
+            },
+            "consequence": {
+              "en": "A musical warning can build suspense, but it does not locate a physical threat within the story's unseen space.",
+              "nb": "Et musikalsk varsel kan bygge spenning, men plasserer ikke en fysisk trussel i fortellingens usynlige rom.",
+              "fr": "Un avertissement musical crée du suspense sans situer une menace physique dans l’espace invisible du récit.",
+              "pt": "Um aviso musical cria suspense sem situar uma ameaça física no espaço invisível da narrativa."
             }
           }
         ],
@@ -1007,6 +1211,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk thrilleren selv som bevis for de fiktive hendelsene.",
               "fr": "Citer le thriller comme preuve de ses événements fictifs.",
               "pt": "Citar o thriller como prova dos seus acontecimentos fictícios."
+            },
+            "consequence": {
+              "en": "The thriller is fiction, so citing its invented plot as historical proof is circular reasoning.",
+              "nb": "Thrilleren er fiksjon, så å bruke dens oppdiktede plott som historisk bevis er sirkelargumentasjon.",
+              "fr": "Le thriller est fictif : citer son intrigue inventée comme preuve historique est un raisonnement circulaire.",
+              "pt": "O thriller é ficcional: citar o enredo inventado como prova histórica é raciocínio circular."
             }
           },
           {
@@ -1016,6 +1226,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Undersøk bare innspillingsstedene, uten å undersøke den historiske storpolitiske konteksten.",
               "fr": "Concentrez la recherche sur les lieux de tournage sans étudier le contexte géopolitique historique.",
               "pt": "Concentre a pesquisa nos locais de rodagem sem estudar o contexto geopolítico histórico."
+            },
+            "consequence": {
+              "en": "Location research supports geography but leaves the plausibility of the political conflict unexplored.",
+              "nb": "Stedsresearch støtter geografien, men lar den politiske konfliktens troverdighet stå uundersøkt.",
+              "fr": "La recherche de lieux soutient la géographie mais laisse inexplorée la vraisemblance du conflit politique.",
+              "pt": "A pesquisa de locais apoia a geografia mas deixa por explorar a plausibilidade do conflito político."
             }
           },
           {
@@ -1091,6 +1307,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Erstatt samisk kulturspesifisitet med generelle eventyrkonvensjoner.",
               "fr": "Remplacer la spécificité culturelle sámie par des conventions d’aventure génériques.",
               "pt": "Substituir a especificidade cultural sámi por convenções genéricas de aventura."
+            },
+            "consequence": {
+              "en": "Generic adventure conventions can flatten cultural specificity and displace the knowledge of Sámi collaborators.",
+              "nb": "Generelle eventyrkonvensjoner kan flate ut kulturspesifisitet og fortrenge samiske samarbeidspartneres kunnskap.",
+              "fr": "Les conventions d’aventure génériques peuvent aplatir la spécificité culturelle et évincer le savoir des collaborateurs samis.",
+              "pt": "Convenções genéricas de aventura podem reduzir a especificidade cultural e afastar o conhecimento de colaboradores sámi."
             }
           },
           {
@@ -1100,6 +1322,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bygg kulturtolkningen utelukkende på oversatte handlingsreferater fra eventyrfilm.",
               "fr": "Fondez l’interprétation culturelle uniquement sur des résumés traduits de films d’aventure.",
               "pt": "Baseie a interpretação cultural apenas em resumos traduzidos de filmes de aventura."
+            },
+            "consequence": {
+              "en": "Translated summaries cannot provide the linguistic and cultural context needed for informed adaptation choices.",
+              "nb": "Oversatte sammendrag gir ikke språk- og kulturkonteksten som trengs for informerte filmatiseringsvalg.",
+              "fr": "Les résumés traduits ne fournissent pas le contexte linguistique et culturel nécessaire aux choix d’adaptation.",
+              "pt": "Resumos traduzidos não fornecem o contexto linguístico e cultural necessário às escolhas de adaptação."
             }
           }
         ],
@@ -1131,6 +1359,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Behandle landskapet som en utskiftbar kulisse.",
               "fr": "Traiter le paysage comme un décor interchangeable.",
               "pt": "Tratar a paisagem como cenário intercambiável."
+            },
+            "consequence": {
+              "en": "An interchangeable backdrop removes the terrain's role in making the character's choices understandable.",
+              "nb": "En utskiftbar bakgrunn fjerner terrengets rolle i å gjøre figurens valg forståelige.",
+              "fr": "Un décor interchangeable retire au terrain son rôle dans la compréhension des choix du personnage.",
+              "pt": "Um cenário intercambiável retira ao terreno o papel de tornar compreensíveis as escolhas da personagem."
             }
           },
           {
@@ -1140,6 +1374,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Prioriter fjerne landskapspanoramaer også når Aigins orientering er det dramatiske poenget.",
               "fr": "Privilégiez les panoramas lointains même quand l’orientation immédiate d’Aigin est l’enjeu dramatique.",
               "pt": "Privilegie panoramas distantes mesmo quando a orientação imediata de Aigin é a questão dramática."
+            },
+            "consequence": {
+              "en": "Panoramas communicate scale but do not alone explain what Aigin can see or how he interprets the terrain.",
+              "nb": "Panoramaer formidler skala, men forklarer ikke alene hva Aigin ser eller hvordan han tolker terrenget.",
+              "fr": "Les panoramas communiquent l’échelle sans expliquer seuls ce qu’Aigin voit ni comment il interprète le terrain.",
+              "pt": "Panoramas comunicam escala mas não explicam por si só o que Aigin vê nem como interpreta o terreno."
             }
           },
           {
@@ -1180,6 +1420,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Velg et kjent eventyrfilmpartitur først, og tilpass talens rytme til musikken.",
               "fr": "Choisissez d’abord une musique d’aventure familière, puis adaptez le rythme des paroles à celle-ci.",
               "pt": "Escolha primeiro uma música de aventura familiar e adapte o ritmo da fala a ela."
+            },
+            "consequence": {
+              "en": "An unrelated score can dictate pacing before the speech rhythms and musical context are understood.",
+              "nb": "Et uvedkommende partitur kan bestemme tempoet før talerytmene og musikkens kontekst er forstått.",
+              "fr": "Une partition étrangère peut imposer le rythme avant que la parole et le contexte musical soient compris.",
+              "pt": "Uma partitura alheia pode impor o ritmo antes de se compreender a fala e o contexto musical."
             }
           },
           {
@@ -1198,6 +1444,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Erstatt språket med oppdiktede stavelser.",
               "fr": "Remplacer la langue par des syllabes inventées.",
               "pt": "Substituir a língua por sílabas inventadas."
+            },
+            "consequence": {
+              "en": "Invented syllables erase the specific language and its expressive resources.",
+              "nb": "Oppdiktede stavelser visker ut det konkrete språket og dets uttrykksmuligheter.",
+              "fr": "Des syllabes inventées effacent la langue spécifique et ses ressources expressives.",
+              "pt": "Sílabas inventadas apagam a língua específica e os seus recursos expressivos."
             }
           }
         ],
@@ -1255,6 +1507,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk bare postkortmotiver som unngår ungdommenes hverdagsrom.",
               "fr": "Utiliser seulement des vues de carte postale en évitant les espaces quotidiens.",
               "pt": "Usar apenas vistas de postal evitando os espaços quotidianos."
+            },
+            "consequence": {
+              "en": "Postcard locations risk making the teenagers' everyday social world invisible.",
+              "nb": "Postkortmotiver risikerer å gjøre ungdommenes hverdagslige sosiale verden usynlig.",
+              "fr": "Les vues de carte postale risquent de rendre invisible le monde social quotidien des adolescents.",
+              "pt": "Vistas de postal arriscam tornar invisível o mundo social quotidiano dos adolescentes."
             }
           },
           {
@@ -1264,6 +1522,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Kartlegg byen fra en voksen etterforskers synsvinkel fremfor ungdommenes ferdselsveier.",
               "fr": "Cartographiez la ville du point de vue d’un enquêteur adulte plutôt que des trajets des adolescents.",
               "pt": "Mapeie a cidade do ponto de vista de um investigador adulto e não dos trajetos dos adolescentes."
+            },
+            "consequence": {
+              "en": "An adult investigator's map may clarify the case but shifts spatial authority away from the young characters.",
+              "nb": "En voksen etterforskers kart kan avklare saken, men flytter romlig autoritet bort fra de unge figurene.",
+              "fr": "La carte d’un enquêteur adulte peut clarifier l’affaire mais déplace l’autorité spatiale hors des jeunes personnages.",
+              "pt": "O mapa de um investigador adulto pode clarificar o caso mas desloca a autoridade espacial das personagens jovens."
             }
           },
           {
@@ -1304,6 +1568,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Komprimer etterforskningen til én sammenhengende spenningssekvens før vennskapet utvikles.",
               "fr": "Condensez l’enquête en une séquence de suspense continue avant de développer l’amitié.",
               "pt": "Comprima a investigação numa sequência contínua de suspense antes de desenvolver a amizade."
+            },
+            "consequence": {
+              "en": "A separate suspense block may sustain momentum but postpones the friendship that gives discoveries personal meaning.",
+              "nb": "En separat spenningsblokk kan holde tempoet oppe, men utsetter vennskapet som gir oppdagelsene personlig mening.",
+              "fr": "Un bloc de suspense séparé maintient le rythme mais retarde l’amitié qui donne un sens personnel aux découvertes.",
+              "pt": "Um bloco separado de suspense mantém o ritmo mas adia a amizade que dá sentido pessoal às descobertas."
             }
           },
           {
@@ -1322,6 +1592,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fjern relasjonene og behold bare sensasjonelle hendelser.",
               "fr": "Supprimer les relations et ne garder que les incidents sensationnels.",
               "pt": "Eliminar as relações e manter apenas incidentes sensacionalistas."
+            },
+            "consequence": {
+              "en": "Sensational events without relational stakes reduce vulnerable characters to plot devices.",
+              "nb": "Sensasjonelle hendelser uten relasjonelle innsatser reduserer utsatte figurer til plottredskaper.",
+              "fr": "Des événements sensationnels sans enjeux relationnels réduisent les personnages vulnérables à des ressorts narratifs.",
+              "pt": "Acontecimentos sensacionais sem relações em jogo reduzem personagens vulneráveis a mecanismos narrativos."
             }
           }
         ],
@@ -1362,6 +1638,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Anta at fiktive personer representerer all ungdom i Oslo.",
               "fr": "Supposer que les personnages fictifs représentent tous les jeunes d’Oslo.",
               "pt": "Supor que as personagens fictícias representam todos os jovens de Oslo."
+            },
+            "consequence": {
+              "en": "Generalizing from fictional teenagers to an entire city population produces an unsupported stereotype.",
+              "nb": "Å generalisere fra fiktive ungdommer til hele byens ungdomsbefolkning skaper en ubegrunnet stereotypi.",
+              "fr": "Généraliser à partir d’adolescents fictifs à toute la jeunesse urbaine produit un stéréotype sans fondement.",
+              "pt": "Generalizar de adolescentes ficcionais para toda a juventude urbana cria um estereótipo sem fundamento."
             }
           },
           {
@@ -1371,6 +1653,12 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Begrens filmatiseringsarbeidet til endringer i plottet og utelat framstillingen av utsatt ungdom.",
               "fr": "Limitez la recherche d’adaptation aux changements d’intrigue sans examiner la représentation des jeunes vulnérables.",
               "pt": "Limite a pesquisa da adaptação às alterações do enredo sem analisar a representação dos jovens vulneráveis."
+            },
+            "consequence": {
+              "en": "Plot comparison alone can identify structural changes without identifying harmful assumptions in characterization.",
+              "nb": "Plottsammenligning alene kan avdekke strukturendringer uten å identifisere skadelige antakelser i personframstillingen.",
+              "fr": "Comparer seulement les intrigues révèle des changements structurels sans repérer les présupposés nuisibles dans les personnages.",
+              "pt": "Comparar só enredos revela mudanças estruturais sem identificar pressupostos nocivos na caracterização."
             }
           }
         ],
