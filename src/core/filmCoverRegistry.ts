@@ -663,6 +663,42 @@ export const filmCovers: readonly FilmCover[] = [
     "evidence": "Commons labels Danish poster US public domain on no-notice basis, but US publication and Danish rights are not demonstrated; source link only.",
     "reviewedOn": "2026-12-04",
     "status": "public-domain-us-link-only"
+  },
+  {
+    "filmId": "scenario_the_great_train_robbery_1903",
+    "file": "The_Great_Train_Robbery,_Edwin_S._Porter,_Edison_Films,_1903_Poster.jpg",
+    "credit": "Edison Films; artist unknown",
+    "posterYear": 1903,
+    "lastAuthorDeath": null,
+    "width": 325,
+    "height": 522,
+    "evidence": "Commons PD-US expired. Cover of a 1903 distributor leaflet (Rutgers University reference), not the unrelated 1896 theatre poster. Low-resolution secondary scan; seek archive master.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_snow_white_and_the_seven_dwarfs_1937",
+    "file": "Snow_White_and_the_Seven_Dwarfs_(Style_B)_poster.jpg",
+    "credit": "Gustaf Tenggren / RKO Radio Pictures / Walt Disney Productions",
+    "posterYear": 1937,
+    "lastAuthorDeath": 1970,
+    "width": 1926,
+    "height": 2938,
+    "evidence": "Commons states US artwork copyright not renewed; scan via Heritage Auctions. Commons also flags German copyright; Swedish-American artist and underlying characters require territorial review. Source link only.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us-link-only"
+  },
+  {
+    "filmId": "scenario_ugetsu_1953",
+    "file": "Ugetsu_monogatari_poster.jpg",
+    "credit": "Daiei Motion Picture Company",
+    "posterYear": 1953,
+    "lastAuthorDeath": null,
+    "width": 660,
+    "height": 920,
+    "evidence": "Commons PD-Japan-organization, explicit US copyright warning; inconsistent author year in metadata. Source link only.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-origin-link-only"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {
