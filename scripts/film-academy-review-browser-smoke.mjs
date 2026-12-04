@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Focused 4.2 browser regression. Run against local Vite preview, not production.
+// Focused 4.2–4.3 browser regression. Run against local Vite preview, not production.
 // node scripts/film-academy-review-browser-smoke.mjs [--webkit]
 import assert from "node:assert/strict";
 import {build} from "esbuild";
+import {readFile} from "node:fs/promises";
 import {chromium,webkit} from "playwright";
 
 const tablet=process.argv.includes("--webkit");
@@ -20,13 +21,16 @@ const browser=await (tablet?webkit:chromium).launch({headless:true});
 const titles={nb:"Mitt fordypningsrom",en:"My review room",fr:"Mon espace d’approfondissement",pt:"O meu espaço de aprofundamento"};
 try{
  for(const language of ["nb","en","fr","pt"]){
-  const context=await browser.newContext({viewport:tablet?{width:768,height:1024}:{width:1440,height:900},hasTouch:tablet,locale:{nb:"nb-NO",en:"en-GB",fr:"fr-FR",pt:"pt-PT"}[language]});
+  const context=await browser.newContext({viewport:tablet?{width:768,height:1024}:{width:1440,height:900},hasTouch:tablet,acceptDownloads:true,locale:{nb:"nb-NO",en:"en-GB",fr:"fr-FR",pt:"pt-PT"}[language]});
   try{
    // Seed once in a fresh isolated context; reload must preserve real UI changes.
    await context.addInitScript(({language,id,qid,alternative})=>{
     localStorage.setItem("hg_filmwork_language_v1",language);
     if(!sessionStorage.getItem("review-smoke-seeded")){
      localStorage.setItem("hg_filmwork_workshop_progress_v1",JSON.stringify({[id]:{[qid]:alternative}}));
+     localStorage.setItem("hg_filmwork_film_notes_v1",JSON.stringify({[id]:"QA_SECRET_NOTE"}));
+     localStorage.setItem("hg_filmwork_personal_projects_v1",JSON.stringify([{id:"QA_SECRET_PROJECT_ID",format:"short",phase:"production",areas:["camera"],references:[id],capstone:{title:"QA_SECRET_TITLE",steps:{concept:{done:true,note:"QA_SECRET_CAPSTONE"}}}}]));
+     localStorage.setItem("hg_filmwork_academy_weekly_plan_v1",JSON.stringify({week:"2026-11-30",focus:"camera",target:1,workshopIds:[id],journal:{entries:[],reflection:"QA_SECRET_REFLECTION"}}));
      sessionStorage.setItem("review-smoke-seeded","yes");
     }
    },{language,id:workshop.scenarioId,qid:q.id,alternative});
@@ -72,8 +76,38 @@ try{
    assert.equal(await cards.count(),0);
    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("hg_filmwork_workshop_progress_v1")??"{}"));
    assert.equal(saved[workshop.scenarioId][q.id],q.bestSupportedOptionId);
+   // The aggregate report must retain valid practice but exclude all seeded private content.
+   assert.ok(await nav.count()>=10);
+   await nav.nth(9).click();
+   const report=page.locator(".film-academy-report");
+   await report.waitFor({state:"visible"});
+   const reportTitles={nb:"Min læringsrapport",en:"My learning report",fr:"Mon bilan d’apprentissage",pt:"O meu relatório de aprendizagem"};
+   assert.equal((await report.locator("h3").textContent()).trim(),reportTitles[language]);
+   assert.equal(await review.isVisible(),false);
+   assert.equal(await report.locator(".film-academy-metrics > div").count(),10);
+   assert.ok(await report.locator("progress").count()>=5);
+   const pending=page.waitForEvent("download");
+   await report.locator("button").click();
+   const downloaded=await pending;
+   assert.equal(await downloaded.failure(),null);
+   assert.equal(downloaded.suggestedFilename(),"filmwork-learning-report.json");
+   const raw=await readFile(await downloaded.path(),"utf8"),result=JSON.parse(raw);
+   assert.equal(result.version,1);
+   assert.equal(result.current.answered,1);
+   assert.equal(result.current.explored,1);
+   assert.equal(result.current.noted,1);
+   assert.equal(result.current.review,0);
+   assert.equal(result.projects.total,1);
+   assert.equal(result.projects.capstones,1);
+   assert.equal(result.projects.stepsCompleted,1);
+   assert.equal(result.projects.stepsTotal,7);
+   assert.equal(result.crafts.length,5);
+   assert.equal(result.crafts.find(c=>c.area==="camera").answered,1);
+   assert.equal(result.decades.reduce((n,d)=>n+d.explored,0),1);
+   assert.ok(!raw.includes("QA_SECRET_"));
+   assert.ok(!raw.includes(workshop.scenarioId));
    assert.deepEqual(errors,[]);
-   console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal and reload");
+   console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload and private aggregate report export");
   }finally{await context.close();}
  }
 }finally{await browser.close();}
