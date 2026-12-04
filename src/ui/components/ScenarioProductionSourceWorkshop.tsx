@@ -137,6 +137,16 @@ export function ScenarioProductionSourceWorkshop({
           );
         })}
       </div>
+      {isNorwegianDraft && workshop.sources.some(source => !workshop.questions.some(question => question.sourceIds.includes(source.id))) && (
+        <details className="scenario-source-workshop__sources">
+          <summary>{({"en":"Additional film context (not proof of each production recommendation)","nb":"Supplerende filmhistoriske kilder (ikke bevis for hvert produksjonsvalg)","fr":"Sources contextuelles supplémentaires (sans preuve de chaque choix de production)","pt":"Fontes contextuais adicionais (não comprovam cada escolha de produção)"})[language]}</summary>
+          <ul>
+            {workshop.sources.filter(source => !workshop.questions.some(question => question.sourceIds.includes(source.id))).map(source => (
+              <li key={source.id}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a><small>{source.publisher}</small></li>
+            ))}
+          </ul>
+        </details>
+      )}
       <p className="scenario-source-workshop__caveat">{ui.caveat}</p>
     </section>
   );
