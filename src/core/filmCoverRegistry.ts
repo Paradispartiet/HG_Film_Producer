@@ -826,6 +826,18 @@ export const filmCovers: readonly FilmCover[] = [
     "evidence": "Wikimedia Commons file page identifies 1946 US theatrical poster, scanned by Heritage Auctions (lot 83042). Copyright notice present; artwork renewal not found in 1974–1975 according to Commons. Territorial rights review pending. This evidence concerns poster art, not film rights.",
     "reviewedOn": "2026-12-04",
     "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_aguirre_the_wrath_of_god_1972",
+    "file": "Aguirre,_The_Wrath_of_God_(New_Yorker_Films,_1977).jpg",
+    "credit": "Sawyer Studios / Michael J. Deas / New Yorker Films; Heritage Auctions lot 26008",
+    "posterYear": 1977,
+    "lastAuthorDeath": null,
+    "width": 1832,
+    "height": 2702,
+    "evidence": "Commons revision 967262980 identifies the 1977 US theatrical release poster of the 1972 film, with US public-domain no-notice marking. Designer and illustrator credited. Other territories not independently cleared; pilot candidate only.",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {
