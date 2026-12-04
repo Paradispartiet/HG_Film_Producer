@@ -36,7 +36,9 @@ for (const filename of components) {
     assert.ok(match, `${filename}: input must have explicit type`);
     // Administrative report controls are not gameplay answers.
     const reportControl = filename === "FilmInfoRevenueRoom.tsx" && ["month", "number"].includes(match[1]);
-    assert.ok(allowedInputTypes.has(match[1]) || reportControl, `${filename}: unexpected free-text input: ${match[1]}`);
+    // The personal calendar accepts dates, never typed gameplay answers.
+    const calendarControl = filename === "FilmAcademyCalendar.tsx" && match[1] === "date" && tag.includes('min="1900-01-01"') && tag.includes('max="9999-12-31"') && (tag.includes("value={date}") || tag.includes("value={e.date}"));
+    assert.ok(allowedInputTypes.has(match[1]) || reportControl || calendarControl, `${filename}: unexpected free-text input: ${match[1]}`);
   }
 }
 const catalogue = readFileSync(join(root, "FilmWorkshopCatalogue.tsx"), "utf8");
