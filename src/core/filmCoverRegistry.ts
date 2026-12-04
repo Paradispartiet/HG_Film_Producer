@@ -327,6 +327,114 @@ export const filmCovers: readonly FilmCover[] = [
     "evidence": "Commons US nonrenewal; explicitly flags Norway as protected until 2089",
     "reviewedOn": "2026-12-04",
     "status": "public-domain-us-link-only"
+  },
+  {
+    "filmId": "scenario_king_kong_1933",
+    "file": "King-Kong-1933-RKO.jpg",
+    "credit": "RKO Radio Pictures / Morgan Litho Co.",
+    "posterYear": 1933,
+    "lastAuthorDeath": null,
+    "width": 1517,
+    "height": 3000,
+    "evidence": "Commons PD-US missing notice; Style B three-sheet",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_casablanca_1942",
+    "file": "CasablancaPoster-Gold.jpg",
+    "credit": "Bill Gold / Warner Bros.",
+    "posterYear": 1942,
+    "lastAuthorDeath": 2018,
+    "width": 580,
+    "height": 859,
+    "evidence": "Commons PD-US missing notice; Norway term review pending",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_rashomon_1950",
+    "file": "Rashomon_(US_poster).jpg",
+    "credit": "RKO Pictures",
+    "posterYear": 1951,
+    "lastAuthorDeath": null,
+    "width": 1918,
+    "height": 2903,
+    "evidence": "Commons PD-US nonrenewal; American release",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_seven_samurai_1954",
+    "file": "Seven_Samurai_US_Release_Poster.png",
+    "credit": "Kingsley International / Columbia International",
+    "posterYear": 1956,
+    "lastAuthorDeath": null,
+    "width": 548,
+    "height": 836,
+    "evidence": "Commons PD-US nonrenewal; 1956 American release under title The Magnificent Seven",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_the_rules_of_the_game_1939",
+    "file": "Rules_of_the_Game_(1939)_-_US_rerelease_poster.jpg",
+    "credit": "Janus Films",
+    "posterYear": 1961,
+    "lastAuthorDeath": null,
+    "width": 1968,
+    "height": 2916,
+    "evidence": "Commons PD-US missing notice; 1961 rerelease, not 1939 original; embedded review quote requires review",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_the_lost_weekend_1945",
+    "file": "The_Lost_Weekend_(1945_film).jpg",
+    "credit": "Paramount Pictures; illustrator unknown",
+    "posterYear": 1945,
+    "lastAuthorDeath": null,
+    "width": 1943,
+    "height": 2915,
+    "evidence": "Commons PD-US nonrenewal; Heritage scan",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_out_of_the_past_1947",
+    "file": "Out_of_the_Past_(1947_poster).jpg",
+    "credit": "William Rose / RKO",
+    "posterYear": 1947,
+    "lastAuthorDeath": 1972,
+    "width": 1956,
+    "height": 2937,
+    "evidence": "Commons PD-US nonrenewal; Heritage scan",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_the_night_of_the_hunter_1955",
+    "file": "The_Night_of_the_Hunter_(1955_poster).jpg",
+    "credit": "United Artists",
+    "posterYear": 1955,
+    "lastAuthorDeath": null,
+    "width": 1908,
+    "height": 2937,
+    "evidence": "Commons PD-US nonrenewal; Heritage scan",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
+  },
+  {
+    "filmId": "scenario_touch_of_evil_1958",
+    "file": "Touch_of_Evil_(1958_poster).jpg",
+    "credit": "Universal Pictures",
+    "posterYear": 1958,
+    "lastAuthorDeath": null,
+    "width": 1904,
+    "height": 2931,
+    "evidence": "Commons PD-US nonrenewal; Heritage scan",
+    "reviewedOn": "2026-12-04",
+    "status": "public-domain-us"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {
