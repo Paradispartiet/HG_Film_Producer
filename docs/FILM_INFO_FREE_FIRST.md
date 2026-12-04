@@ -724,3 +724,26 @@ Exceptions:
 - https://tv.apple.com/no/movie/smoke/umc.cmc.hvojsv7w2vlrnhzs0p0ix42r?l=nb — scenario_smoke_1995; Norwegian; copyright 1995, storefront release 2004.
 - https://tv.apple.com/no/movie/12-angry-men/umc.cmc.2w9gsodu34xfgr9wjpa4a3llb?l=nb — scenario_12_angry_men_1957; Norwegian.
 - https://tv.apple.com/no/movie/all-about-my-mother/umc.cmc.ttczvysh0yttws9xapvj7rer — scenario_all_about_my_mother_1999; Norwegian.
+
+## Apple TV subtitle catalogue batch 8 — 2026-12-04
+
+18 exact Norwegian storefront records attempted; 12 explicitly list Norwegian in the subtitle field. Indexed evidence 3–10 months old. 149 Apple TV positive routes / 173 attempted; 475 positive routes overall. No current playback, pricing or entitlement verified. All previous links preserved.
+
+- https://tv.apple.com/no/movie/force-majeure/umc.cmc.6mu0k0l7bx79ip9zeg8otoesd — scenario_force_majeure_2014; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/wings-of-desire/umc.cmc.5gbf979hprqpwjav1gclkmbc1 — scenario_wings_of_desire_1987; Norwegian (Norway); indexed 4 months; director and cast match, storefront year 2009.
+- https://tv.apple.com/no/movie/the-lost-weekend/umc.cmc.61xbqy50sm239dna4j2cs3ntq — scenario_the_lost_weekend_1945; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/the-man-who-wasnt-there/umc.cmc.76i5nse4v6pwkmutarnml0uis?l=nb — scenario_the_man_who_wasn_t_there_2001; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/frankenstein/umc.cmc.2lhlymoxsjrqr9phsp74z8op2 — scenario_frankenstein_1931; Norwegian; indexed 7 months.
+- https://tv.apple.com/no/movie/psycho/umc.cmc.4v3c9578iqv2wvizz23izdkx3 — scenario_psycho_1960; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/breakfast-at-tiffanys/umc.cmc.1koujdt79icsqlz8pmpcxx1nq — scenario_breakfast_at_tiffany_s_1961; Norwegian (Norway); indexed 4 months; director and cast match, storefront year 1992.
+- https://tv.apple.com/no/movie/lawrence-of-arabia/umc.cmc.2s4go74gbzljtyng2w5isg0ny?l=nb — scenario_lawrence_of_arabia_1962; Norwegian; indexed 5 months.
+- https://tv.apple.com/no/movie/barton-fink/umc.cmc.12rs5sdwm0ygn620x02dj425x — scenario_barton_fink_1991; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/reservoir-dogs/umc.cmc.7iuglffk5zzbfzcki63wclmdo — scenario_reservoir_dogs_1992; Unconfirmed: only English CC listed; indexed 5 months.
+- https://tv.apple.com/no/movie/i-fars-navn/umc.cmc.27ahnmqrtuxqxc2l47lpnflzw?l=nb — scenario_in_the_name_of_the_father_1993; Norwegian; indexed 4 months; director and cast match, storefront year 1994.
+- https://tv.apple.com/no/movie/apocalypto/umc.cmc.7knt9g5x8piqrp8u6isb8f1vb?l=nb — scenario_apocalypto_2006; Norwegian (Norway); indexed 3 months; copyright 2006.
+- https://tv.apple.com/no/movie/the-broken-circle-breakdown/umc.cmc.7bbg6kv1grjt8z1e6zek2cwiy?l=nb — scenario_the_broken_circle_breakdown_2012; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/the-great-beauty/umc.cmc.4iwwbrb2tskddpq9953tlgln1?l=nb — scenario_the_great_beauty_2013; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/sound-of-metal/umc.cmc.tq9fx7eigyh5vrzx484vbtvf?l=nb — scenario_sound_of_metal_2019; Norwegian; indexed 10 months; director and cast match, storefront year 2021.
+- https://tv.apple.com/no/movie/the-room-next-door/umc.cmc.41piqa7p033aipnykdqq35uaf?l=nb — scenario_the_room_next_door_2024; Norwegian; indexed 5 months.
+- https://tv.apple.com/no/movie/el-mariachi/umc.cmc.7izfmvsg6wc8iorn1xjm43aer — scenario_el_mariachi_1992; Norwegian (Norway); indexed 7 months; director and cast match, storefront year 1993.
+- https://tv.apple.com/no/movie/star-wars-klonene-angriper/umc.cmc.27tj6w4r4fpeziazh0cyza2bq?l=nb — scenario_star_wars_episode_ii_attack_of_the_clones_2002; Norwegian; indexed 4 months.
