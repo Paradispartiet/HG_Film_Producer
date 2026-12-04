@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
-  assert.equal(filmCovers.length, 54);
-  assert.equal(filmCovers.filter(canEmbedCover).length, 51);
+  assert.equal(filmCovers.length, 57);
+  assert.equal(filmCovers.filter(canEmbedCover).length, 52);
   assert.equal(new Set(filmCovers.map(cover => cover.filmId)).size, filmCovers.length);
   for (const cover of filmCovers) {
     assert.equal(getFilmCover(cover.filmId), cover);
@@ -55,4 +55,13 @@ test("Danish Blue Angel poster remains source-only while origin rights are uncle
   const cover = getFilmCover("scenario_the_blue_angel_1930");
   assert.ok(cover);
   assert.equal(canEmbedCover(cover), false);
+});
+
+test("historical promotional leaflet and territorial holds", () => {
+  assert.equal(getFilmCover("scenario_the_great_train_robbery_1903")?.posterYear, 1903);
+  for (const id of ["scenario_snow_white_and_the_seven_dwarfs_1937", "scenario_ugetsu_1953"]) {
+    const cover = getFilmCover(id);
+    assert.ok(cover);
+    assert.equal(canEmbedCover(cover), false);
+  }
 });
