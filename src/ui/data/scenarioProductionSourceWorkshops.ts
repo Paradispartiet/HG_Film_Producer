@@ -19,6 +19,8 @@ export type WorkshopSource = {
 export type WorkshopOption = {
   readonly id: string;
   readonly label: WorkshopText;
+  /** Optional hypothetical consequence in an editorial learning exercise, not historical evidence. */
+  readonly consequence?: WorkshopText;
 };
 export type WorkshopQuestion = {
   readonly id: string;

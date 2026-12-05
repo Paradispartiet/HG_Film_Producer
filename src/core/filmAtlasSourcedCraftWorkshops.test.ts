@@ -2655,3 +2655,53 @@ test("Norwegian canon adds 32 explicitly provisional workshops without changing 
     }
   }
 });
+
+
+test("Norwegian provisional film exercises have distinct localized alternatives and balanced correct-answer placement", () => {
+  const questions = norwegianCanonSourceWorkshops.flatMap(workshop => [...workshop.questions]);
+  assert.equal(questions.length, 96);
+  assert.deepEqual([0, 1, 2].map(index =>
+    questions.filter(question => question.options[index]?.id === question.bestSupportedOptionId).length), [32, 32, 32]);
+  for (const language of FILMWORK_LANGUAGES) {
+    const alternativeLabels = questions.map(question => {
+      const option = question.options.find(candidate => candidate.id === "alternative-b");
+      assert.ok(option, question.id + ": missing second alternative");
+      return option.label[language].trim();
+    });
+    assert.equal(new Set(alternativeLabels).size, questions.length, language + ": generic repeated production alternative");
+    assert.equal(new Set(questions.map(question => question.prompt[language].trim())).size, questions.length,
+      language + ": repeated generic question prompt");
+    assert.equal(new Set(questions.map(question => question.explanation[language].trim())).size, questions.length,
+      language + ": repeated feedback");
+    for (const question of questions) {
+      assert.ok(question.prompt[language].trim().endsWith("?"), question.id + ":" + language + ": expected a question");
+    }
+    for (const question of questions) {
+      assert.equal(new Set(question.options.map(option => option.label[language].trim())).size, 3,
+        question.id + ":" + language + ": choices must have distinct labels");
+    }
+  }
+});
+
+test("Every Norwegian alternative has distinct localized choice consequences without changing the recommended answer", () => {
+  const questions = norwegianCanonSourceWorkshops.flatMap(workshop => [...workshop.questions]);
+  assert.equal(questions.length, 96);
+  for (const language of FILMWORK_LANGUAGES) {
+    const consequences: string[] = [];
+    for (const question of questions) {
+      for (const option of question.options) {
+        if (option.id === question.bestSupportedOptionId) {
+          assert.ok(!("consequence" in option), question.id + ": recommended answer uses the common rationale");
+        } else {
+          assert.ok("consequence" in option, question.id + ":" + option.id + ": missing consequence");
+          const localized = option.consequence[language].trim();
+          assert.ok(localized.length >= 35, question.id + ":" + language + ": missing substantive consequence");
+          assert.notEqual(localized, option.label[language].trim(), question.id + ": consequence must explain rather than repeat the choice");
+          consequences.push(localized);
+        }
+      }
+    }
+    assert.equal(consequences.length, 192);
+    assert.equal(new Set(consequences).size, 192, language + ": repeated consequence feedback");
+  }
+});

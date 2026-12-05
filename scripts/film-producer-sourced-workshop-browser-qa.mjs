@@ -125,10 +125,22 @@ async function check(browser, language, item) {
       assert.equal(await buttons.nth(wrong).getAttribute("aria-pressed"), "true");
       const feedback = row.locator(".scenario-source-workshop__feedback");
       assert.equal((await feedback.locator("strong").textContent())?.trim(), (item.isDraft ? draftStatuses : statuses)[language][0], label + ": wrong feedback");
-      assert.equal((await feedback.locator("p").textContent())?.trim(), question.explanation[language], label + ": explanation");
+      assert.equal((await feedback.locator(".scenario-source-workshop__explanation").textContent())?.trim(), question.explanation[language], label + ": explanation");
+      if (item.isDraft) {
+        for (const [index, option] of question.options.entries()) {
+          if (!option.consequence) continue;
+          await buttons.nth(index).click();
+          assert.equal(await row.locator('.scenario-source-workshop__choice[aria-pressed="true"]').count(), 1);
+          const impact = feedback.locator(".scenario-source-workshop__choice-impact");
+          assert.equal(await impact.count(), 1, label + ": choice-specific consequence");
+          assert.equal((await impact.locator(":scope > p").textContent())?.trim(), option.consequence[language], label + ": selected consequence");
+          assert.equal((await impact.locator(".scenario-source-workshop__recommended p").textContent())?.trim(), question.options[right].label[language], label + ": recommendation");
+        }
+      }
       await buttons.nth(right).click();
       assert.equal(await row.locator('.scenario-source-workshop__choice[aria-pressed="true"]').count(), 1);
       assert.equal((await feedback.locator("strong").textContent())?.trim(), (item.isDraft ? draftStatuses : statuses)[language][1], label + ": supported feedback");
+      assert.equal(await feedback.locator(".scenario-source-workshop__choice-impact").count(), 0, label + ": previous alternative consequence cleared");
 
       const sources = row.locator("details.scenario-source-workshop__sources");
       await sources.locator("summary").click();

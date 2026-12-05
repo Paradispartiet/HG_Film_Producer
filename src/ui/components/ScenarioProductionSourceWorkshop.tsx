@@ -63,6 +63,13 @@ const candidateFeedback: Record<FilmWorkLanguage, { readonly supported: string; 
   pt: { supported: "Escolha recomendada neste exercício provisório", reconsider: "Considerar a escolha recomendada neste exercício provisório" },
 };
 
+const consequenceCopy: Record<FilmWorkLanguage, { readonly impact: string; readonly recommended: string }> = {
+  en: { impact: "Possible consequence of your choice", recommended: "Recommended alternative for this exercise" },
+  nb: { impact: "Mulig konsekvens av valget ditt", recommended: "Anbefalt alternativ i denne øvelsen" },
+  fr: { impact: "Conséquence possible de votre choix", recommended: "Autre choix recommandé pour cet exercice" },
+  pt: { impact: "Possível consequência da sua escolha", recommended: "Alternativa recomendada para este exercício" },
+};
+
 export function ScenarioProductionSourceWorkshop({
   scenarioId,
   language,
@@ -96,6 +103,9 @@ export function ScenarioProductionSourceWorkshop({
         {workshop.questions.map((question, index) => {
           const selected = selections[question.id];
           const supported = selected ? isBestSupportedWorkshopOption(question, selected) : null;
+          const selectedOption = question.options.find(option => option.id === selected);
+          const consequence = isNorwegianDraft ? selectedOption?.consequence?.[language] : undefined;
+          const recommended = question.options.find(option => option.id === question.bestSupportedOptionId);
           const sourceLinks = question.sourceIds.map((id) =>
             workshop.sources.find((source) => source.id === id)
           ).filter((source) => source !== undefined);
@@ -119,7 +129,19 @@ export function ScenarioProductionSourceWorkshop({
               {selected ? (
                 <div className="scenario-source-workshop__feedback" role="status" aria-live="polite">
                   <strong>{supported ? feedback.supported : feedback.reconsider}</strong>
-                  <p>{question.explanation[language]}</p>
+                  {consequence && (
+                    <div className="scenario-source-workshop__choice-impact">
+                      <span className="scenario-source-workshop__impact-label">{consequenceCopy[language].impact}</span>
+                      <p>{consequence}</p>
+                      {!supported && recommended && (
+                        <div className="scenario-source-workshop__recommended">
+                          <span className="scenario-source-workshop__impact-label">{consequenceCopy[language].recommended}</span>
+                          <p>{recommended.label[language]}</p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  <p className="scenario-source-workshop__explanation">{question.explanation[language]}</p>
                 </div>
               ) : null}
               <details className="scenario-source-workshop__sources">

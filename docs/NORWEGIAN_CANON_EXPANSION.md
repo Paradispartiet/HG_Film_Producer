@@ -94,3 +94,24 @@ The existing 614-case historical representation audit remains frozen. The 32 Nor
 ### Additional contextual source review (2026-12-04)
 
 Added 19 retrieved contextual records, bringing the Norwegian workshop bibliography to 64 distinct-per-workshop records (two per workshop). The additional records are visible separately from question-level citations; contextual corroboration does not prove every craft recommendation. Cinemateket lists Kalde spor at 96 minutes and Veiviseren at 86, compared with the Filmoteket edition values of 90 and 83 respectively; the catalogue values are retained with edition caveats. Full source and production-method review remains open; the historical verified core is unchanged.
+
+
+### Exercise-depth follow-up (2026-12-04)
+
+A separate follow-up branch from the PR #991 tested candidate replaces the repeated `alternative-b` text in all 96 provisional exercises with film-specific alternative production strategies. Each of the 96 rewritten alternatives has four authored language variants (384 text changes). The alternatives are hypothetical exercises, not new assertions about historical filmmaking. Their relative suitability depends on the stated learning objective; they are not intrinsically wrong techniques.
+
+A direct before/after data comparison confirmed 32 identical workshop identities, 96 identical question identities and prompts, 64 unchanged source records, unchanged explanations, unchanged correct answer identities, unchanged option ordering and unchanged first distractors. All 96 revised second alternatives are unique in each language, and correct answers retain a balanced placement (32 at each of three positions). A regression test protects localized diversity and placement. Full editorial source verification and evaluation of the competing options by a second reviewer remain open.
+
+The follow-up branch is separate from the active PR #991 verification run and has not been merged or browser-tested. Integrate only after the current candidate's checks and repeat applicable tests for these content changes.
+
+### Question and feedback depth
+
+All 96 provisional workshop questions now use individual film-specific production situations rather than repeated category prompts. Each explanation retains its original contextual statement and provisional-exercise caveat, replacing repetition of the selected answer with a concrete rationale and comparison to a less suitable approach. Four language variants are authored for each prompt and explanation (384 prompts and 384 explanations). Direct data comparison against the preceding follow-up commit confirmed that the 32 workshops, 64 source records, 96 question identities, all option labels, option ordering and answer keys remain unchanged. Every language contains 96 distinct prompts and explanations; correct answers remain distributed 32/32/32 across the three positions.
+
+These changes clarify pedagogical objectives; they do not establish new verified historical production methods. Editorial review and browser verification of the follow-up remain outstanding.
+
+### Choice-specific consequences
+
+Each of the 96 provisional workshop questions now has two individually authored hypothetical consequences for its less suitable production choices (192 choices, 768 localized strings). The selected consequence and recommended alternative are displayed before the existing explanatory rationale; changing the selection replaces the displayed consequence, and choosing the recommendation clears the alternative panel. Existing audited workshops without this feature retain their existing behavior. No scores, rewards, production verification or game-save behavior are changed.
+
+A direct data comparison confirmed that removing only the new consequence field reproduces the preceding Norwegian workshop data exactly. All 192 consequences are distinct per language; the recommended answers, source records and existing text are unchanged. New regression assertions require both alternatives to include consequences in all four languages. Browser QA now checks both feedback paths, switching to the recommendation, and the existing no-save-mutation and overflow checks. These consequences are pedagogical hypotheses, not verified historical facts. The follow-up requires a full build, browser verification and editorial review before integration.

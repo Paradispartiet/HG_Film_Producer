@@ -31,10 +31,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_fant_1937-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How can the boat's interior make Josefa's lack of freedom visible without exposition?",
+          "nb": "Hvordan kan båtens indre gjøre Josefas mangel på frihet synlig uten forklarende dialog?",
+          "fr": "Comment l’intérieur du bateau peut-il rendre visible le manque de liberté de Josefa sans explication ?",
+          "pt": "Como pode o interior do barco tornar visível a falta de liberdade de Josefa sem explicação?"
         },
         "options": [
           {
@@ -53,24 +53,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk vide landskapsbilder uten å knytte dem til personene.",
               "fr": "Utiliser des paysages larges sans lien avec les personnages.",
               "pt": "Usar planos amplos da paisagem sem ligação às personagens."
+            },
+            "consequence": {
+              "en": "Landscape can establish geography, but Josefa's physical confinement remains unseen.",
+              "nb": "Landskapet etablerer geografien, men Josefas fysiske ufrihet blir usynlig.",
+              "fr": "Le paysage situe l’action, mais l’enfermement physique de Josefa reste invisible.",
+              "pt": "A paisagem situa a ação, mas o confinamento físico de Josefa permanece invisível."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Frame the boat's interior with symmetrical, spacious compositions that emphasize comfort.",
+              "nb": "Bruk symmetriske, romslige komposisjoner som fremhever komforten om bord.",
+              "fr": "Cadrez l’intérieur du bateau par des compositions symétriques et aérées qui privilégient le confort.",
+              "pt": "Enquadre o interior do barco com composições simétricas e amplas que salientem o conforto."
+            },
+            "consequence": {
+              "en": "Symmetry and spacious framing may make the boat feel safe rather than restrictive.",
+              "nb": "Symmetri og romslige utsnitt kan få båten til å virke trygg fremfor begrensende.",
+              "fr": "La symétrie et les cadres larges peuvent rendre le bateau rassurant plutôt que contraignant.",
+              "pt": "Simetria e enquadramentos amplos podem tornar o barco acolhedor em vez de opressivo."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Josefa is trapped aboard Fenrik's boat while Oscar searches for her. Make the confined boat express Josefa's limited freedom. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Josefa er fanget om bord i Fenriks båt mens Oscar leter etter henne. La den trange båten uttrykke Josefas begrensede frihet. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Josefa est prisonnière à bord du bateau de Fenrik tandis qu’Oscar la cherche. Faire du bateau exigu une expression de la liberté limitée de Josefa. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Josefa está presa no barco de Fenrik enquanto Oscar a procura. Fazer do barco apertado uma expressão da liberdade limitada de Josefa. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Josefa is trapped aboard Fenrik's boat while Oscar searches for her. Restricted movement and blocked sightlines make confinement spatial; comfortable symmetry would soften that pressure. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Josefa er fanget om bord i Fenriks båt mens Oscar leter etter henne. Begrenset bevegelse og stengte siktlinjer gjør ufriheten romlig; behagelig symmetri ville dempet presset. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Josefa est prisonnière à bord du bateau de Fenrik tandis qu’Oscar la cherche. Les mouvements limités et les regards obstrués spatialisent l’enfermement ; la symétrie confortable atténuerait cette pression. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Josefa está presa no barco de Fenrik enquanto Oscar a procura. Movimentos limitados e linhas de visão bloqueadas tornam o confinamento espacial; a simetria confortável atenuaria essa pressão. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -80,10 +92,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_fant_1937-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best serves the film's dramatic premise?",
-          "nb": "Hvilken klippeplan tjener filmens dramatiske utgangspunkt best?",
-          "fr": "Quel plan de montage sert le mieux la prémisse dramatique ?",
-          "pt": "Que plano de montagem serve melhor a premissa dramática?"
+          "en": "How can editing sustain the tension between Josefa's situation and Oscar's search?",
+          "nb": "Hvordan kan klippingen opprettholde spenningen mellom Josefas situasjon og Oscars leting?",
+          "fr": "Comment le montage peut-il maintenir la tension entre la situation de Josefa et les recherches d’Oscar ?",
+          "pt": "Como pode a montagem manter a tensão entre a situação de Josefa e a procura de Oscar?"
         },
         "options": [
           {
@@ -93,15 +105,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fjern Oscars leting fra fortellingen.",
               "fr": "Supprimer la recherche d’Oscar du récit.",
               "pt": "Eliminar a procura de Oscar da narrativa."
+            },
+            "consequence": {
+              "en": "Removing the search eliminates a second line of tension and the possibility of convergence.",
+              "nb": "Å fjerne letingen tar bort en annen spenningslinje og muligheten for at de møtes.",
+              "fr": "Supprimer les recherches élimine une seconde ligne de tension et la possibilité de convergence.",
+              "pt": "Eliminar a procura retira uma segunda linha de tensão e a possibilidade de convergência."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Complete the boat sequence before introducing Oscar's search as a separate episode.",
+              "nb": "Fullfør båtscenen før Oscars leting introduseres som en egen episode.",
+              "fr": "Terminez la séquence du bateau avant d’introduire les recherches d’Oscar dans un épisode distinct.",
+              "pt": "Conclua a sequência do barco antes de apresentar a procura de Oscar num episódio separado."
+            },
+            "consequence": {
+              "en": "A sequential structure gives each episode clarity but weakens the urgency of parallel action.",
+              "nb": "En sekvensiell struktur gjør hver episode tydelig, men svekker hastverket i parallelle handlinger.",
+              "fr": "Une structure successive clarifie les épisodes mais réduit l’urgence des actions parallèles.",
+              "pt": "Uma estrutura sucessiva clarifica os episódios mas reduz a urgência das ações paralelas."
             }
           },
           {
@@ -116,10 +140,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Josefa is trapped aboard Fenrik's boat while Oscar searches for her. Contrast Josefa's confinement with Oscar's search. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Josefa er fanget om bord i Fenriks båt mens Oscar leter etter henne. Sett Josefas fangenskap opp mot Oscars leting. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Josefa est prisonnière à bord du bateau de Fenrik tandis qu’Oscar la cherche. Opposer la captivité de Josefa à la recherche d’Oscar. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Josefa está presa no barco de Fenrik enquanto Oscar a procura. Contrapor o cativeiro de Josefa à procura de Oscar. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Josefa is trapped aboard Fenrik's boat while Oscar searches for her. Alternation builds a shared dramatic deadline; separate episodes reduce the sense of simultaneous pressure. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Josefa er fanget om bord i Fenriks båt mens Oscar leter etter henne. Veksling skaper en felles dramatisk tidsfrist; separate episoder svekker opplevelsen av samtidig press. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Josefa est prisonnière à bord du bateau de Fenrik tandis qu’Oscar la cherche. L’alternance crée une échéance dramatique commune ; des épisodes séparés réduisent cette pression simultanée. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Josefa está presa no barco de Fenrik enquanto Oscar a procura. A alternância cria um prazo dramático comum; episódios separados reduzem a pressão simultânea. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -129,19 +153,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_fant_1937-research",
         "area": "research",
         "prompt": {
-          "en": "Which research decision is most responsible for this case?",
-          "nb": "Hvilket researchvalg er mest ansvarlig i dette tilfellet?",
-          "fr": "Quelle décision de recherche est la plus responsable dans ce cas ?",
-          "pt": "Que decisão de pesquisa é mais responsável neste caso?"
+          "en": "Which preparation best clarifies what changes when Gabriel Scott's characters become screen characters?",
+          "nb": "Hvilket forarbeid avklarer best hva som endres når Gabriel Scotts litterære figurer blir filmfigurer?",
+          "fr": "Quelle préparation éclaire le mieux la transformation des personnages littéraires de Gabriel Scott en personnages de cinéma ?",
+          "pt": "Que preparação esclarece melhor a transformação das personagens literárias de Gabriel Scott em personagens cinematográficas?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Use only maritime equipment inventories as the basis for adapting the characters.",
+              "nb": "Bruk bare inventarlister over skipsutstyr som grunnlag for å utvikle karakterene.",
+              "fr": "Fondez l’adaptation des personnages uniquement sur des inventaires de matériel maritime.",
+              "pt": "Baseie a adaptação das personagens apenas em inventários de equipamento marítimo."
+            },
+            "consequence": {
+              "en": "Equipment lists help design props but cannot explain why the characters' motivations change in adaptation.",
+              "nb": "Utstyrslister hjelper rekvisittarbeidet, men forklarer ikke hvorfor figurenes motivasjon endres i filmatiseringen.",
+              "fr": "Les inventaires aident les accessoires mais n’expliquent pas les changements de motivation dans l’adaptation.",
+              "pt": "Inventários ajudam os adereços mas não explicam mudanças de motivação na adaptação."
             }
           },
           {
@@ -160,15 +190,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Behandle fiksjonen som historisk dokumentasjon av et helt miljø.",
               "fr": "Traiter la fiction comme un document historique sur toute une communauté.",
               "pt": "Tratar a ficção como registo histórico de toda uma comunidade."
+            },
+            "consequence": {
+              "en": "A fictional character cannot serve as evidence for an entire historical community.",
+              "nb": "En fiktiv rollefigur kan ikke være bevis for et helt historisk miljø.",
+              "fr": "Un personnage fictif ne peut pas servir de preuve concernant toute une communauté historique.",
+              "pt": "Uma personagem ficcional não pode servir de prova sobre toda uma comunidade histórica."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Josefa is trapped aboard Fenrik's boat while Oscar searches for her. Compare the adaptation with Gabriel Scott's literary source. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Josefa er fanget om bord i Fenriks båt mens Oscar leter etter henne. Sammenlign filmatiseringen med Gabriel Scotts litterære forelegg. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Josefa est prisonnière à bord du bateau de Fenrik tandis qu’Oscar la cherche. Comparer l’adaptation à l’œuvre de Gabriel Scott. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Josefa está presa no barco de Fenrik enquanto Oscar a procura. Comparar a adaptação com a obra de Gabriel Scott. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Josefa is trapped aboard Fenrik's boat while Oscar searches for her. Comparison reveals omissions, shifts in viewpoint and adaptation choices; equipment inventories alone cannot establish character interpretation. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Josefa er fanget om bord i Fenriks båt mens Oscar leter etter henne. Sammenligning avdekker utelatelser, perspektivskifter og filmatiseringsvalg; utstyrslister alene kan ikke begrunne karaktertolkningen. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Josefa est prisonnière à bord du bateau de Fenrik tandis qu’Oscar la cherche. La comparaison révèle les omissions, les changements de perspective et les choix d’adaptation ; les inventaires techniques ne suffisent pas. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Josefa está presa no barco de Fenrik enquanto Oscar a procura. A comparação revela omissões, mudanças de perspetiva e escolhas de adaptação; inventários técnicos não bastam. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -204,10 +240,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_battle_for_heavy_water_1948-research",
         "area": "research",
         "prompt": {
-          "en": "Which research decision is most responsible for this case?",
-          "nb": "Hvilket researchvalg er mest ansvarlig i dette tilfellet?",
-          "fr": "Quelle décision de recherche est la plus responsable dans ce cas ?",
-          "pt": "Que decisão de pesquisa é mais responsável neste caso?"
+          "en": "When actual participants play themselves in a reconstruction, how should the team assess the historical evidence?",
+          "nb": "Når faktiske deltakere spiller seg selv i en rekonstruksjon, hvordan bør filmteamet vurdere det historiske belegget?",
+          "fr": "Quand des participants réels jouent leur propre rôle dans une reconstitution, comment évaluer les preuves historiques ?",
+          "pt": "Quando participantes reais interpretam o próprio papel numa reconstituição, como avaliar as provas históricas?"
         },
         "options": [
           {
@@ -217,15 +253,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Merk alle rekonstruerte scener som autentiske arkivopptak.",
               "fr": "Présenter chaque reconstitution comme une archive originale.",
               "pt": "Identificar cada reconstituição como imagem de arquivo original."
+            },
+            "consequence": {
+              "en": "Labeling reenactment as archival evidence misleads viewers about the provenance of the footage.",
+              "nb": "Å merke rekonstruksjon som arkivbevis villeder seeren om opptakenes opphav.",
+              "fr": "Présenter une reconstitution comme archive trompe sur la provenance des images.",
+              "pt": "Apresentar uma reconstituição como arquivo engana sobre a proveniência das imagens."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Treat the participants' agreement with the script as sufficient corroboration of every episode.",
+              "nb": "Regn deltakernes godkjenning av manuset som tilstrekkelig bekreftelse på alle episodene.",
+              "fr": "Considérez l’accord des participants avec le scénario comme une confirmation suffisante de chaque épisode.",
+              "pt": "Considere a aprovação do argumento pelos participantes como confirmação suficiente de todos os episódios."
+            },
+            "consequence": {
+              "en": "Agreement with a script does not independently confirm the historical accuracy of each scene.",
+              "nb": "Enighet om et manus bekrefter ikke uavhengig hver scenes historiske nøyaktighet.",
+              "fr": "L’accord sur un scénario ne confirme pas indépendamment l’exactitude historique de chaque scène.",
+              "pt": "Concordar com um argumento não confirma independentemente a exatidão histórica de cada cena."
             }
           },
           {
@@ -240,10 +288,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "The film reconstructs wartime events with several actual participants playing their own roles. Distinguish the participants' testimony from scripted reconstruction. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Filmen rekonstruerer krigshendelser med flere faktiske deltakere i sine egne roller. Skill deltakernes vitnesbyrd fra manusbasert rekonstruksjon. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Le film reconstitue des événements de guerre avec plusieurs participants dans leur propre rôle. Distinguer le témoignage des participants de la reconstitution scénarisée. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "O filme reconstitui acontecimentos da guerra com vários participantes nos seus próprios papéis. Distinguir o testemunho dos participantes da reconstituição escrita. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "The film reconstructs wartime events with several actual participants playing their own roles. Participation does not turn a scripted reenactment into contemporary evidence; independent corroboration separates memory from reconstruction. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Filmen rekonstruerer krigshendelser med flere faktiske deltakere i sine egne roller. Deltakelse gjør ikke en manusstyrt rekonstruksjon til samtidige bevis; uavhengig dokumentasjon skiller erindring fra rekonstruksjon. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Le film reconstitue des événements de guerre avec plusieurs participants dans leur propre rôle. La participation ne transforme pas une reconstitution scénarisée en document d’époque ; un recoupement indépendant distingue mémoire et reconstitution. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "O filme reconstitui acontecimentos da guerra com vários participantes nos seus próprios papéis. A participação não transforma uma reconstituição encenada em documento da época; a confirmação independente distingue memória e reconstituição. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -253,19 +301,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_battle_for_heavy_water_1948-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How should a reconstruction distinguish staged material from genuinely archival images?",
+          "nb": "Hvordan bør en rekonstruksjon skille iscenesatt materiale fra autentiske arkivbilder?",
+          "fr": "Comment une reconstitution doit-elle distinguer les images mises en scène des véritables archives ?",
+          "pt": "Como deve uma reconstituição distinguir imagens encenadas de verdadeiras imagens de arquivo?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Use a uniform documentary-looking visual style without distinguishing the types of evidence.",
+              "nb": "Bruk et ensartet dokumentarisk bildespråk uten å skille mellom ulike typer belegg.",
+              "fr": "Employez un style documentaire uniforme sans distinguer les différents types de preuves.",
+              "pt": "Use um estilo visual documental uniforme sem distinguir os tipos de evidência."
+            },
+            "consequence": {
+              "en": "Uniform documentary style can create immersion but risks giving staged and archival footage equal evidentiary weight.",
+              "nb": "Et ensartet dokumentaruttrykk kan gi innlevelse, men risikerer å gi iscenesatte og arkiverte opptak samme bevisverdi.",
+              "fr": "Un style documentaire uniforme favorise l’immersion mais risque d’accorder le même poids probant aux images jouées et archivées.",
+              "pt": "Um estilo documental uniforme favorece a imersão mas arrisca atribuir igual valor probatório a imagens encenadas e de arquivo."
             }
           },
           {
@@ -284,15 +338,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Gjør bildekildene uatskillelige og skjul opphavet.",
               "fr": "Rendre les sources visuelles indiscernables et cacher leur origine.",
               "pt": "Tornar as fontes visuais indistinguíveis e ocultar a origem."
+            },
+            "consequence": {
+              "en": "Hiding image provenance removes the viewer's ability to distinguish evidence from dramatization.",
+              "nb": "Å skjule bildenes opphav fjerner seerens mulighet til å skille bevis fra dramatisering.",
+              "fr": "Masquer la provenance empêche de distinguer document et dramatisation.",
+              "pt": "Ocultar a proveniência impede distinguir documento e dramatização."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "The film reconstructs wartime events with several actual participants playing their own roles. Plan staging that distinguishes fictionalized scenes from archival evidence. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Filmen rekonstruerer krigshendelser med flere faktiske deltakere i sine egne roller. Planlegg iscenesettelse som skiller dramatiserte scener fra arkivbevis. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Le film reconstitue des événements de guerre avec plusieurs participants dans leur propre rôle. Prévoir une mise en scène distinguant dramatisation et archives. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "O filme reconstitui acontecimentos da guerra com vários participantes nos seus próprios papéis. Planear uma encenação que distinga dramatização e arquivo. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "The film reconstructs wartime events with several actual participants playing their own roles. Clear visual or editorial cues preserve the evidentiary status of each image without preventing dramatic immersion. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Filmen rekonstruerer krigshendelser med flere faktiske deltakere i sine egne roller. Tydelige visuelle eller redaksjonelle markører bevarer bildenes ulike bevisstatus uten å hindre dramatisk innlevelse. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Le film reconstitue des événements de guerre avec plusieurs participants dans leur propre rôle. Des repères visuels ou éditoriaux préservent le statut de chaque image sans empêcher l’immersion dramatique. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "O filme reconstitui acontecimentos da guerra com vários participantes nos seus próprios papéis. Referências visuais ou editoriais preservam o estatuto de cada imagem sem impedir a imersão dramática. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -302,10 +362,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_battle_for_heavy_water_1948-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best serves the film's dramatic premise?",
-          "nb": "Hvilken klippeplan tjener filmens dramatiske utgangspunkt best?",
-          "fr": "Quel plan de montage sert le mieux la prémisse dramatique ?",
-          "pt": "Que plano de montagem serve melhor a premissa dramática?"
+          "en": "What editing principle helps viewers follow the historical sequence of reconstructed events?",
+          "nb": "Hvilket klippeprinsipp hjelper seeren å følge det historiske forløpet i rekonstruerte hendelser?",
+          "fr": "Quel principe de montage aide le spectateur à suivre la chronologie des événements reconstitués ?",
+          "pt": "Que princípio de montagem ajuda o espectador a acompanhar a cronologia dos acontecimentos reconstituídos?"
         },
         "options": [
           {
@@ -324,24 +384,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Endre rekkefølgen på historiske hendelser uten å opplyse om det.",
               "fr": "Réordonner les événements historiques sans signaler ce changement.",
               "pt": "Reordenar acontecimentos históricos sem indicar a alteração."
+            },
+            "consequence": {
+              "en": "Unannounced rearrangement can suggest a sequence of historical causes that did not occur.",
+              "nb": "Uvarslet omstokking kan antyde et historisk årsaksforløp som ikke fant sted.",
+              "fr": "Un réordonnancement non signalé peut suggérer une chaîne causale historique inexistante.",
+              "pt": "Reordenar sem aviso pode sugerir uma sequência causal histórica inexistente."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Arrange reconstructed events only by dramatic intensity, without a temporal reference for the viewer.",
+              "nb": "Ordne de rekonstruerte hendelsene bare etter dramatisk intensitet, uten tidsmessige holdepunkter for seeren.",
+              "fr": "Ordonnez les événements reconstitués uniquement selon leur intensité, sans repère temporel.",
+              "pt": "Organize os acontecimentos reconstituídos apenas pela intensidade dramática, sem referências temporais."
+            },
+            "consequence": {
+              "en": "Prioritizing intensity can make the edit gripping while leaving the timing of the reconstructed events unclear.",
+              "nb": "Å prioritere intensitet kan gjøre klippet fengende, men tidspunktet for de rekonstruerte hendelsene blir uklart.",
+              "fr": "Privilégier l’intensité peut captiver tout en rendant la chronologie des reconstitutions incertaine.",
+              "pt": "Privilegiar intensidade pode cativar mas deixar incerta a cronologia das reconstituições."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "The film reconstructs wartime events with several actual participants playing their own roles. Use explicit temporal context when moving between reconstructed episodes. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Filmen rekonstruerer krigshendelser med flere faktiske deltakere i sine egne roller. Gi tydelig tidskontekst mellom rekonstruerte episoder. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Le film reconstitue des événements de guerre avec plusieurs participants dans leur propre rôle. Donner un contexte temporel explicite entre les épisodes reconstitués. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "O filme reconstitui acontecimentos da guerra com vários participantes nos seus próprios papéis. Dar contexto temporal explícito entre episódios reconstituídos. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "The film reconstructs wartime events with several actual participants playing their own roles. Temporal anchors keep dramatic compression legible; intensity alone can create a misleading impression of chronology. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Filmen rekonstruerer krigshendelser med flere faktiske deltakere i sine egne roller. Tidsmarkører gjør dramatisk komprimering forståelig; intensitet alene kan gi et misvisende inntrykk av kronologien. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Le film reconstitue des événements de guerre avec plusieurs participants dans leur propre rôle. Les repères temporels rendent la compression dramatique lisible ; l’intensité seule peut fausser la chronologie. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "O filme reconstitui acontecimentos da guerra com vários participantes nos seus próprios papéis. Referências temporais tornam a compressão dramática compreensível; a intensidade por si só pode distorcer a cronologia. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -377,19 +449,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_cold_tracks_1962-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best serves the film's dramatic premise?",
-          "nb": "Hvilken klippeplan tjener filmens dramatiske utgangspunkt best?",
-          "fr": "Quel plan de montage sert le mieux la prémisse dramatique ?",
-          "pt": "Que plano de montagem serve melhor a premissa dramática?"
+          "en": "How can Oddmund's return to the mountains gradually expose the past without confusing the two time periods?",
+          "nb": "Hvordan kan Oddmunds tilbakekomst til fjellet gradvis avdekke fortiden uten å forveksle tidsplanene?",
+          "fr": "Comment le retour d’Oddmund dans les montagnes peut-il révéler progressivement le passé sans confondre les époques ?",
+          "pt": "Como pode o regresso de Oddmund à montanha revelar gradualmente o passado sem confundir as épocas?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Present the memories as a complete prologue before the present-day encounters begin.",
+              "nb": "Vis minnene som en sammenhengende prolog før møtene i nåtiden begynner.",
+              "fr": "Présentez les souvenirs dans un prologue complet avant les rencontres du présent.",
+              "pt": "Apresente as memórias num prólogo completo antes dos encontros no presente."
+            },
+            "consequence": {
+              "en": "A complete prologue clarifies backstory but leaves less room for the present to reshape our understanding of it.",
+              "nb": "En fullstendig prolog avklarer bakgrunnen, men gir mindre rom for at nåtiden endrer forståelsen av den.",
+              "fr": "Un prologue complet clarifie le passé mais laisse moins de place au présent pour en modifier le sens.",
+              "pt": "Um prólogo completo esclarece o passado mas deixa menos espaço ao presente para alterar o seu sentido."
             }
           },
           {
@@ -408,15 +486,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Vis fortid og nåtid som én sammenhengende dag.",
               "fr": "Présenter passé et présent comme une seule journée.",
               "pt": "Apresentar passado e presente como um único dia."
+            },
+            "consequence": {
+              "en": "Merging the two time periods obscures how fifteen years of memory affect the present encounter.",
+              "nb": "Å slå sammen tidsplanene skjuler hvordan femten års erindring påvirker møtet i nåtiden.",
+              "fr": "Fusionner les époques masque l’effet de quinze années de mémoire sur la rencontre présente.",
+              "pt": "Fundir as épocas oculta o efeito de quinze anos de memória no encontro presente."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Oddmund returns to the mountains fifteen years after a fatal wartime decision. Link present-day encounters to selected memories without erasing the time gap. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Oddmund vender tilbake til fjellet femten år etter en fatal beslutning under krigen. Knytt møtene i nåtiden til utvalgte minner uten å viske ut tidsgapet. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Oddmund retourne à la montagne quinze ans après une décision fatale pendant la guerre. Relier les rencontres présentes à des souvenirs choisis sans effacer l’écart temporel. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Oddmund regressa à montanha quinze anos após uma decisão fatal durante a guerra. Ligar encontros presentes a memórias selecionadas sem apagar a distância temporal. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Oddmund returns to the mountains fifteen years after a fatal wartime decision. Motivated memory fragments let the present encounter change the meaning of the past, while temporal cues preserve orientation. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Oddmund vender tilbake til fjellet femten år etter en fatal beslutning under krigen. Motiverte minnefragmenter lar møtet i nåtiden endre fortidens betydning, mens tidsmarkører bevarer orienteringen. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Oddmund retourne à la montagne quinze ans après une décision fatale pendant la guerre. Des fragments de mémoire motivés font évoluer le sens du passé au fil du présent ; des repères temporels maintiennent l’orientation. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Oddmund regressa à montanha quinze anos após uma decisão fatal durante a guerra. Fragmentos de memória motivados alteram o sentido do passado à luz do presente; referências temporais mantêm a orientação. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -426,10 +510,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_cold_tracks_1962-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How can the mountain setting express Oddmund's guilt rather than merely provide scenery?",
+          "nb": "Hvordan kan fjellandskapet uttrykke Oddmunds skyld fremfor bare å være naturkulisse?",
+          "fr": "Comment le paysage montagneux peut-il exprimer la culpabilité d’Oddmund plutôt que servir de simple décor ?",
+          "pt": "Como pode a paisagem montanhosa expressar a culpa de Oddmund em vez de servir apenas de cenário?"
         },
         "options": [
           {
@@ -448,24 +532,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk naturbilder bare som pynt uten forbindelse til skyld.",
               "fr": "Utiliser les paysages comme simple décoration sans rapport avec la culpabilité.",
               "pt": "Usar paisagens apenas como decoração sem relação com a culpa."
+            },
+            "consequence": {
+              "en": "Scenery detached from the characters may look attractive while weakening the connection between landscape and guilt.",
+              "nb": "Natur løsrevet fra figurene kan være vakker, men svekker forbindelsen mellom landskap og skyld.",
+              "fr": "Un paysage détaché des personnages peut séduire mais affaiblit le lien entre espace et culpabilité.",
+              "pt": "Uma paisagem desligada das personagens pode ser bela mas enfraquece a ligação entre espaço e culpa."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Prioritize expansive scenic vistas rather than the characters' spatial relationship to the past.",
+              "nb": "Prioriter storslåtte naturutsyn fremfor personenes romlige forhold til fortiden.",
+              "fr": "Privilégiez les panoramas grandioses plutôt que le rapport spatial des personnages au passé.",
+              "pt": "Privilegie panoramas grandiosos em vez da relação espacial das personagens com o passado."
+            },
+            "consequence": {
+              "en": "Wide scenic views emphasize grandeur; they need a motivated spatial relationship to express a remembered conflict.",
+              "nb": "Store naturutsyn fremhever storslagenhet; de trenger en motivert romlig relasjon for å uttrykke en husket konflikt.",
+              "fr": "Les panoramas valorisent la grandeur ; un rapport spatial motivé est nécessaire pour exprimer le conflit remémoré.",
+              "pt": "Panoramas salientam a grandiosidade; uma relação espacial motivada é necessária para expressar o conflito recordado."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Oddmund returns to the mountains fifteen years after a fatal wartime decision. Frame the mountain as a place of memory and moral pressure. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Oddmund vender tilbake til fjellet femten år etter en fatal beslutning under krigen. Vis fjellet som et sted for minner og moralsk press. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Oddmund retourne à la montagne quinze ans après une décision fatale pendant la guerre. Cadrer la montagne comme lieu de mémoire et de pression morale. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Oddmund regressa à montanha quinze anos após uma decisão fatal durante a guerra. Enquadrar a montanha como lugar de memória e pressão moral. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Oddmund returns to the mountains fifteen years after a fatal wartime decision. Recurring spatial relationships can associate a place with a difficult memory; scenic grandeur alone says little about his conflict. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Oddmund vender tilbake til fjellet femten år etter en fatal beslutning under krigen. Gjentatte romlige relasjoner kan knytte et sted til et vanskelig minne; storslått natur alene sier lite om konflikten. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Oddmund retourne à la montagne quinze ans après une décision fatale pendant la guerre. Des rapports spatiaux récurrents peuvent associer un lieu à un souvenir douloureux ; la grandeur du paysage ne suffit pas. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Oddmund regressa à montanha quinze anos após uma decisão fatal durante a guerra. Relações espaciais recorrentes podem associar um lugar a uma memória difícil; a grandiosidade da paisagem não basta. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -475,10 +571,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_cold_tracks_1962-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment best supports the stated dramatic premise?",
-          "nb": "Hvilket lydeksperiment støtter det dramatiske utgangspunktet best?",
-          "fr": "Quelle expérience sonore sert le mieux la prémisse dramatique ?",
-          "pt": "Que experiência sonora serve melhor a premissa dramática?"
+          "en": "Which sound test leaves room for guilt and hesitation to emerge in a mountain encounter?",
+          "nb": "Hvilken lydprøve gir plass til at skyld og nøling kan tre fram i et møte på fjellet?",
+          "fr": "Quel essai sonore laisse émerger la culpabilité et l’hésitation lors d’une rencontre en montagne ?",
+          "pt": "Que teste sonoro permite que a culpa e a hesitação surjam num encontro na montanha?"
         },
         "options": [
           {
@@ -488,15 +584,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk triumferende fanfare ved hvert skyldbetont minne.",
               "fr": "Employer une fanfare triomphale pour chaque souvenir de culpabilité.",
               "pt": "Usar fanfarra triunfal em cada memória de culpa."
+            },
+            "consequence": {
+              "en": "Triumphant music assigns an emotional victory to a moment intended to carry moral uncertainty.",
+              "nb": "Triumferende musikk tillegger øyeblikket en følelsesmessig seier der målet er moralsk usikkerhet.",
+              "fr": "Une musique triomphale attribue une victoire émotionnelle à un moment d’incertitude morale.",
+              "pt": "Música triunfal atribui uma vitória emocional a um momento de incerteza moral."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Use a continuous explanatory theme that leaves little room for the characters' silences.",
+              "nb": "Bruk et gjennomgående forklarende musikktema med liten plass til personenes stillhet.",
+              "fr": "Utilisez un thème musical explicatif continu qui laisse peu de place au silence des personnages.",
+              "pt": "Use um tema musical explicativo contínuo que deixe pouco espaço ao silêncio das personagens."
+            },
+            "consequence": {
+              "en": "Continuous explanation by music leaves fewer pauses in which the audience can interpret hesitation independently.",
+              "nb": "Kontinuerlig musikalsk forklaring gir færre pauser hvor publikum selv kan tolke nølingen.",
+              "fr": "Une musique explicative continue laisse moins de pauses pour interpréter l’hésitation librement.",
+              "pt": "Música explicativa contínua deixa menos pausas para interpretar a hesitação livremente."
             }
           },
           {
@@ -511,10 +619,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Oddmund returns to the mountains fifteen years after a fatal wartime decision. Test sparse wind and pauses against a more explicit musical treatment. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Oddmund vender tilbake til fjellet femten år etter en fatal beslutning under krigen. Prøv sparsom vindlyd og pauser mot en mer forklarende musikkløsning. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Oddmund retourne à la montagne quinze ans après une décision fatale pendant la guerre. Comparer vent discret et pauses à une musique plus explicative. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Oddmund regressa à montanha quinze anos após uma decisão fatal durante a guerra. Comparar vento discreto e pausas com música mais explicativa. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Oddmund returns to the mountains fifteen years after a fatal wartime decision. Comparing sparse ambience with explanatory music tests how much interpretation the soundtrack imposes on a pause. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Oddmund vender tilbake til fjellet femten år etter en fatal beslutning under krigen. Ved å sammenligne sparsom miljølyd med forklarende musikk tester man hvor mye lydsporet styrer tolkningen av en pause. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Oddmund retourne à la montagne quinze ans après une décision fatale pendant la guerre. Comparer une ambiance rare à une musique explicative permet d’évaluer combien le son impose une interprétation du silence. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Oddmund regressa à montanha quinze anos após uma decisão fatal durante a guerra. Comparar ambiente sonoro discreto com música explicativa testa quanto a banda sonora impõe uma interpretação da pausa. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -550,10 +658,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_an_magritt_1969-research",
         "area": "research",
         "prompt": {
-          "en": "Which research decision is most responsible for this case?",
-          "nb": "Hvilket researchvalg er mest ansvarlig i dette tilfellet?",
-          "fr": "Quelle décision de recherche est la plus responsable dans ce cas ?",
-          "pt": "Que decisão de pesquisa é mais responsável neste caso?"
+          "en": "What research connects the physical work of a seventeenth-century mining community to An-Magritt's social position?",
+          "nb": "Hvilket forarbeid knytter det fysiske bergverksarbeidet på 1600-tallet til An-Magritts sosiale posisjon?",
+          "fr": "Quelle recherche relie le travail physique d’une communauté minière du XVIIe siècle à la position sociale d’An-Magritt ?",
+          "pt": "Que pesquisa relaciona o trabalho físico de uma comunidade mineira do século XVII com a posição social de An-Magritt?"
         },
         "options": [
           {
@@ -572,24 +680,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk moderne gruveutstyr uten å forklare anakronismen.",
               "fr": "Utiliser des machines minières modernes sans expliquer l’anachronisme.",
               "pt": "Usar maquinaria mineira moderna sem explicar o anacronismo."
+            },
+            "consequence": {
+              "en": "Unexplained modern equipment breaks period coherence and may misrepresent the labor itself.",
+              "nb": "Uforklart moderne utstyr bryter tidskoloritten og kan gi et feilaktig bilde av arbeidet.",
+              "fr": "Le matériel moderne non expliqué rompt la cohérence d’époque et peut déformer le travail représenté.",
+              "pt": "Equipamento moderno sem explicação quebra a coerência histórica e pode deturpar o trabalho representado."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Research period costumes in isolation from the mining work and social conditions.",
+              "nb": "Undersøk historiske kostymer isolert fra bergverksarbeidet og de sosiale forholdene.",
+              "fr": "Étudiez les costumes d’époque indépendamment du travail minier et des conditions sociales.",
+              "pt": "Investigue os figurinos de época separadamente do trabalho mineiro e das condições sociais."
+            },
+            "consequence": {
+              "en": "Accurate clothing does not establish how tools, status and working conditions constrain a character's movements.",
+              "nb": "Korrekte klær forklarer ikke hvordan redskap, status og arbeidsvilkår begrenser figurens bevegelser.",
+              "fr": "Des vêtements exacts n’expliquent pas comment outils, statut et conditions de travail limitent les mouvements.",
+              "pt": "Roupas rigorosas não explicam como ferramentas, estatuto e condições de trabalho limitam os movimentos."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Arne Skouen adapts Falkberget's story of a woman in a seventeenth-century mining community. Research period work, clothing and social hierarchy before designing the scene. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Arne Skouen filmatiserer Falkbergets fortelling om en kvinne i et bergverkssamfunn på 1600-tallet. Undersøk periodens arbeid, klær og sosiale hierarki før scenen utformes. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Arne Skouen adapte le récit de Falkberget sur une femme dans une communauté minière du XVIIe siècle. Étudier travail, vêtements et hiérarchie de l’époque avant de concevoir la scène. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Arne Skouen adapta a história de Falkberget sobre uma mulher numa comunidade mineira do século XVII. Pesquisar trabalho, vestuário e hierarquia da época antes de conceber a cena. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Arne Skouen adapts Falkberget's story of a woman in a seventeenth-century mining community. Tools, clothing and hierarchy affect movement, gestures and relationships; isolated costume accuracy cannot establish the whole social world. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Arne Skouen filmatiserer Falkbergets fortelling om en kvinne i et bergverkssamfunn på 1600-tallet. Redskap, klær og hierarki påvirker bevegelse, gester og relasjoner; korrekte kostymer alene etablerer ikke hele det sosiale miljøet. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Arne Skouen adapte le récit de Falkberget sur une femme dans une communauté minière du XVIIe siècle. Outils, vêtements et hiérarchie influencent mouvements, gestes et relations ; l’exactitude des costumes seule ne suffit pas. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Arne Skouen adapta a história de Falkberget sobre uma mulher numa comunidade mineira do século XVII. Ferramentas, roupas e hierarquia afetam movimentos, gestos e relações; o rigor dos figurinos por si só não basta. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -599,10 +719,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_an_magritt_1969-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How can the staging show both An-Magritt's place in the working community and her capacity to act?",
+          "nb": "Hvordan kan iscenesettelsen vise både An-Magritts plass i arbeidsfellesskapet og hennes handlekraft?",
+          "fr": "Comment la mise en scène peut-elle montrer à la fois la place d’An-Magritt dans la communauté de travail et sa capacité d’agir ?",
+          "pt": "Como pode a encenação mostrar simultaneamente o lugar de An-Magritt na comunidade de trabalho e a sua capacidade de agir?"
         },
         "options": [
           {
@@ -612,15 +732,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Utelat henne fra alle beslutninger og fokuser bare på mennene.",
               "fr": "L’exclure de toutes les décisions et ne montrer que les hommes.",
               "pt": "Excluí-la de todas as decisões e focar apenas os homens."
+            },
+            "consequence": {
+              "en": "Centering only men's decisions changes the protagonist from an active participant into an observer.",
+              "nb": "Å sentrere bare mennenes beslutninger gjør hovedpersonen fra aktiv deltaker til tilskuer.",
+              "fr": "Centrer uniquement les décisions masculines transforme la protagoniste active en observatrice.",
+              "pt": "Centrar apenas decisões masculinas transforma a protagonista ativa em observadora."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Compose each scene as a static historical tableau, with little attention to who makes decisions.",
+              "nb": "Komponer hver scene som et statisk historisk tablå, med liten vekt på hvem som tar beslutningene.",
+              "fr": "Composez chaque scène comme un tableau historique fixe, sans insister sur les décisions des personnages.",
+              "pt": "Componha cada cena como um quadro histórico estático, sem destacar quem toma as decisões."
+            },
+            "consequence": {
+              "en": "A static tableau can communicate historical setting yet leave the distribution of agency unclear.",
+              "nb": "Et statisk tablå kan formidle det historiske miljøet, men lar fordelingen av handlekraft forbli uklar.",
+              "fr": "Un tableau fixe peut communiquer l’époque mais laisser obscure la répartition de l’initiative.",
+              "pt": "Um quadro fixo pode comunicar a época mas deixar obscura a distribuição da iniciativa."
             }
           },
           {
@@ -635,10 +767,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Arne Skouen adapts Falkberget's story of a woman in a seventeenth-century mining community. Stage An-Magritt within the working community while retaining her agency. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Arne Skouen filmatiserer Falkbergets fortelling om en kvinne i et bergverkssamfunn på 1600-tallet. Plasser An-Magritt i arbeidsfellesskapet uten å miste hennes handlekraft. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Arne Skouen adapte le récit de Falkberget sur une femme dans une communauté minière du XVIIe siècle. Mettre An-Magritt en scène dans la communauté de travail en préservant son autonomie. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Arne Skouen adapta a história de Falkberget sobre uma mulher numa comunidade mineira do século XVII. Encenar An-Magritt na comunidade de trabalho preservando a sua autonomia. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Arne Skouen adapts Falkberget's story of a woman in a seventeenth-century mining community. Blocking should reveal who initiates action and who responds; a tableau can show the period while obscuring agency. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Arne Skouen filmatiserer Falkbergets fortelling om en kvinne i et bergverkssamfunn på 1600-tallet. Plasseringen bør vise hvem som tar initiativ og hvem som reagerer; et tablå kan vise tidsperioden og samtidig skjule handlekraften. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Arne Skouen adapte le récit de Falkberget sur une femme dans une communauté minière du XVIIe siècle. La disposition doit révéler qui prend l’initiative et qui réagit ; un tableau peut montrer l’époque tout en masquant l’autonomie. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Arne Skouen adapta a história de Falkberget sobre uma mulher numa comunidade mineira do século XVII. A disposição deve mostrar quem toma a iniciativa e quem reage; um quadro pode mostrar a época e ocultar a autonomia. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -648,19 +780,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_an_magritt_1969-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment best supports the stated dramatic premise?",
-          "nb": "Hvilket lydeksperiment støtter det dramatiske utgangspunktet best?",
-          "fr": "Quelle expérience sonore sert le mieux la prémisse dramatique ?",
-          "pt": "Que experiência sonora serve melhor a premissa dramática?"
+          "en": "Which sound plan makes labor, weather and social interaction tangible in the historical setting?",
+          "nb": "Hvilken lydplan gjør arbeid, vær og sosialt samspill sanselig i det historiske miljøet?",
+          "fr": "Quel plan sonore rend sensibles le travail, les intempéries et les rapports sociaux dans ce cadre historique ?",
+          "pt": "Que plano sonoro torna percetíveis o trabalho, o clima e as relações sociais no ambiente histórico?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Let a continuous orchestral score dominate the sound of work and weather.",
+              "nb": "La et sammenhengende orkesterpartitur dominere lydene av arbeid og vær.",
+              "fr": "Laissez une partition orchestrale continue dominer les sons du travail et des intempéries.",
+              "pt": "Deixe uma partitura orquestral contínua dominar os sons do trabalho e do clima."
+            },
+            "consequence": {
+              "en": "A dominant orchestral layer can obscure the rhythms of work and the audible texture of weather.",
+              "nb": "Et dominerende orkesterlag kan skjule arbeidsrytmene og værets hørbare tekstur.",
+              "fr": "Une couche orchestrale dominante peut masquer les rythmes du travail et la texture audible des intempéries.",
+              "pt": "Uma camada orquestral dominante pode ocultar os ritmos do trabalho e a textura audível do clima."
             }
           },
           {
@@ -679,15 +817,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Legg inn moderne industrialarmer som om de var historisk korrekte.",
               "fr": "Ajouter des alarmes industrielles modernes comme si elles étaient historiques.",
               "pt": "Adicionar alarmes industriais modernos como se fossem históricos."
+            },
+            "consequence": {
+              "en": "Modern industrial alarms introduce an unmarked anachronism into the represented sound world.",
+              "nb": "Moderne industrialarmer innfører en umarkert anakronisme i den framstilte lydverdenen.",
+              "fr": "Des alarmes industrielles modernes introduisent un anachronisme non signalé dans l’univers sonore.",
+              "pt": "Alarmes industriais modernos introduzem um anacronismo não assinalado no universo sonoro."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Arne Skouen adapts Falkberget's story of a woman in a seventeenth-century mining community. Design a period-appropriate soundscape of labor, weather and speech. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Arne Skouen filmatiserer Falkbergets fortelling om en kvinne i et bergverkssamfunn på 1600-tallet. Utform et tidsriktig lydbilde av arbeid, vær og tale. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Arne Skouen adapte le récit de Falkberget sur une femme dans une communauté minière du XVIIe siècle. Concevoir un paysage sonore d’époque mêlant travail, météo et paroles. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Arne Skouen adapta a história de Falkberget sobre uma mulher numa comunidade mineira do século XVII. Conceber uma paisagem sonora de época com trabalho, clima e fala. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Arne Skouen adapts Falkberget's story of a woman in a seventeenth-century mining community. Researching the material sources of sound gives the environment its own dramatic texture; a dominant score may mask that texture. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Arne Skouen filmatiserer Falkbergets fortelling om en kvinne i et bergverkssamfunn på 1600-tallet. Research på lydens materielle kilder gir miljøet egen dramatisk tekstur; dominerende musikk kan skjule den. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Arne Skouen adapte le récit de Falkberget sur une femme dans une communauté minière du XVIIe siècle. L’étude des sources matérielles du son donne au milieu sa propre texture dramatique ; une musique dominante peut la masquer. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Arne Skouen adapta a história de Falkberget sobre uma mulher numa comunidade mineira do século XVII. Estudar as fontes materiais do som dá ao ambiente textura dramática própria; música dominante pode ocultá-la. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -723,10 +867,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_wives_1975-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How can shared framing reveal changing alliances among the three friends in a conversation?",
+          "nb": "Hvordan kan felles bilder vise skiftende allianser mellom de tre venninnene i en samtale?",
+          "fr": "Comment un cadrage partagé peut-il révéler les alliances changeantes entre les trois amies pendant une conversation ?",
+          "pt": "Como pode um enquadramento partilhado revelar as alianças mutáveis entre as três amigas numa conversa?"
         },
         "options": [
           {
@@ -736,15 +880,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Vis bare ektemennenes reaksjoner.",
               "fr": "Ne cadrer que les réactions de leurs maris.",
               "pt": "Enquadrar apenas as reações dos maridos."
+            },
+            "consequence": {
+              "en": "Focusing on husbands' reactions displaces the women's shared point of view.",
+              "nb": "Fokus på ektemennenes reaksjoner fortrenger kvinnenes felles perspektiv.",
+              "fr": "Se concentrer sur les réactions des maris déplace le point de vue partagé des femmes.",
+              "pt": "Centrar as reações dos maridos desloca a perspetiva partilhada das mulheres."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Give each woman an isolated close-up, minimizing the others' reactions in shared scenes.",
+              "nb": "Gi hver kvinne et isolert nærbilde, med minst mulig reaksjoner fra de andre i fellesscenene.",
+              "fr": "Isolez chaque femme en gros plan en réduisant les réactions des autres dans les scènes communes.",
+              "pt": "Isole cada mulher em primeiro plano, reduzindo as reações das outras nas cenas partilhadas."
+            },
+            "consequence": {
+              "en": "Isolated close-ups give individual emphasis but can hide the simultaneous shifts in alliance.",
+              "nb": "Isolerte nærbilder gir individuell vekt, men kan skjule samtidige skifter i alliansene.",
+              "fr": "Des gros plans isolés valorisent l’individu mais peuvent masquer les alliances changeantes simultanées.",
+              "pt": "Primeiros planos isolados valorizam a pessoa mas podem ocultar mudanças simultâneas de aliança."
             }
           },
           {
@@ -759,10 +915,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Three friends leave their everyday domestic obligations for a few days in Anja Breien's 1975 comedy-drama. Block the three women as an ensemble and preserve their changing alliances. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Tre venninner forlater hverdagens hjemlige plikter noen dager i Anja Breiens dramakomedie fra 1975. Iscenesett de tre kvinnene som ensemble og bevar skiftende allianser. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Trois amies quittent quelques jours leurs obligations domestiques dans la comédie dramatique d’Anja Breien de 1975. Mettre en scène les trois femmes en ensemble et préserver leurs alliances changeantes. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Três amigas deixam por alguns dias as obrigações domésticas na comédia dramática de Anja Breien de 1975. Encenar as três mulheres em conjunto e preservar as alianças mutáveis. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Three friends leave their everyday domestic obligations for a few days in Anja Breien's 1975 comedy-drama. Keeping reactions visible within the group shows agreement and dissent at the same time; isolated portraits can lose that interplay. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Tre venninner forlater hverdagens hjemlige plikter noen dager i Anja Breiens dramakomedie fra 1975. Synlige reaksjoner i gruppen viser enighet og motstand samtidig; isolerte portretter kan miste dette samspillet. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Trois amies quittent quelques jours leurs obligations domestiques dans la comédie dramatique d’Anja Breien de 1975. Les réactions visibles dans le groupe montrent simultanément accord et désaccord ; les portraits isolés peuvent perdre cette interaction. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Três amigas deixam por alguns dias as obrigações domésticas na comédia dramática de Anja Breien de 1975. Reações visíveis no grupo mostram acordo e desacordo simultaneamente; retratos isolados podem perder essa interação. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -772,19 +928,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_wives_1975-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best serves the film's dramatic premise?",
-          "nb": "Hvilken klippeplan tjener filmens dramatiske utgangspunkt best?",
-          "fr": "Quel plan de montage sert le mieux la prémisse dramatique ?",
-          "pt": "Que plano de montagem serve melhor a premissa dramática?"
+          "en": "What editing approach makes everyday encounters expose conflicting expectations of women?",
+          "nb": "Hvilken klippestrategi lar hverdagens møter avdekke motstridende forventninger til kvinner?",
+          "fr": "Quelle stratégie de montage permet aux rencontres quotidiennes de révéler les attentes contradictoires envers les femmes ?",
+          "pt": "Que estratégia de montagem permite que encontros quotidianos revelem expectativas contraditórias sobre as mulheres?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Condense ordinary encounters into a rapid travel montage centered on destinations.",
+              "nb": "Komprimer hverdagssamtalene til en rask reisemontasje med vekt på reisemålene.",
+              "fr": "Condensez les rencontres ordinaires en un montage de voyage rapide centré sur les destinations.",
+              "pt": "Condense os encontros quotidianos numa montagem rápida de viagem centrada nos destinos."
+            },
+            "consequence": {
+              "en": "A fast travel montage privileges destinations over the conversations in which social contradictions emerge.",
+              "nb": "En rask reisemontasje prioriterer reisemål fremfor samtalene der sosiale motsetninger kommer fram.",
+              "fr": "Un montage rapide de voyage privilégie les destinations au détriment des échanges où émergent les contradictions sociales.",
+              "pt": "Uma montagem rápida de viagem privilegia destinos em detrimento das conversas onde surgem contradições sociais."
             }
           },
           {
@@ -803,15 +965,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Klipp bort hver gang kvinnene utfordrer en forventning.",
               "fr": "Couper chaque fois que les femmes contestent une attente.",
               "pt": "Cortar sempre que as mulheres contestam uma expectativa."
+            },
+            "consequence": {
+              "en": "Removing challenges to gender expectations removes the conflict that gives the comedy its social force.",
+              "nb": "Å fjerne utfordringer til kjønnsforventninger fjerner konflikten som gir komedien samfunnskraft.",
+              "fr": "Supprimer les contestations des attentes de genre élimine le conflit qui donne sa force sociale à la comédie.",
+              "pt": "Eliminar desafios às expectativas de género retira o conflito que dá força social à comédia."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Three friends leave their everyday domestic obligations for a few days in Anja Breien's 1975 comedy-drama. Let everyday encounters expose contradictions in gender expectations. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Tre venninner forlater hverdagens hjemlige plikter noen dager i Anja Breiens dramakomedie fra 1975. La hverdagsmøter avdekke motsetninger i kjønnsforventninger. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Trois amies quittent quelques jours leurs obligations domestiques dans la comédie dramatique d’Anja Breien de 1975. Laisser les rencontres quotidiennes révéler les contradictions des normes de genre. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Três amigas deixam por alguns dias as obrigações domésticas na comédia dramática de Anja Breien de 1975. Deixar encontros quotidianos revelar contradições nas expectativas de género. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Three friends leave their everyday domestic obligations for a few days in Anja Breien's 1975 comedy-drama. Giving conversation and reaction time allows contradictions to develop; a destination-driven montage compresses their social meaning. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Tre venninner forlater hverdagens hjemlige plikter noen dager i Anja Breiens dramakomedie fra 1975. Tid til samtaler og reaksjoner lar motsetningene utvikle seg; en reisemålsdrevet montasje komprimerer den sosiale betydningen. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Trois amies quittent quelques jours leurs obligations domestiques dans la comédie dramatique d’Anja Breien de 1975. Donner du temps aux échanges et aux réactions permet aux contradictions de se développer ; un montage centré sur les destinations les comprime. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Três amigas deixam por alguns dias as obrigações domésticas na comédia dramática de Anja Breien de 1975. Dar tempo às conversas e reações permite desenvolver contradições; uma montagem centrada nos destinos comprime o sentido social. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -821,10 +989,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_wives_1975-research",
         "area": "research",
         "prompt": {
-          "en": "Which research decision is most responsible for this case?",
-          "nb": "Hvilket researchvalg er mest ansvarlig i dette tilfellet?",
-          "fr": "Quelle décision de recherche est la plus responsable dans ce cas ?",
-          "pt": "Que decisão de pesquisa é mais responsável neste caso?"
+          "en": "Which research helps distinguish the comedy's social critique from familiar travel-comedy conventions?",
+          "nb": "Hvilket forarbeid hjelper til å skille komediens samfunnskritikk fra kjente reisekomediekonvensjoner?",
+          "fr": "Quelle recherche distingue la critique sociale de la comédie des conventions habituelles du récit de voyage ?",
+          "pt": "Que pesquisa distingue a crítica social da comédia das convenções habituais da comédia de viagem?"
         },
         "options": [
           {
@@ -843,24 +1011,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Ignorer utgivelseskonteksten og behandle filmen som en upolitisk reisekomedie.",
               "fr": "Ignorer le contexte de sortie et traiter le film comme une comédie de voyage apolitique.",
               "pt": "Ignorar o contexto de estreia e tratar o filme como comédia de viagem apolítica."
+            },
+            "consequence": {
+              "en": "Treating the film as apolitical prevents an informed examination of its historical gender critique.",
+              "nb": "Å behandle filmen som upolitisk hindrer en informert undersøkelse av dens historiske kjønnskritikk.",
+              "fr": "Traiter le film comme apolitique empêche une analyse éclairée de sa critique historique des rôles de genre.",
+              "pt": "Tratar o filme como apolítico impede uma análise informada da crítica histórica dos papéis de género."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Study only the plot conventions of road comedies, excluding contemporary debates about domestic labor.",
+              "nb": "Undersøk bare reisekomediens sjangerregler, uten samtidens debatt om husarbeid.",
+              "fr": "Étudiez uniquement les conventions de la comédie de voyage, sans les débats sur le travail domestique.",
+              "pt": "Estude apenas as convenções da comédia de viagem, sem os debates contemporâneos sobre trabalho doméstico."
+            },
+            "consequence": {
+              "en": "Genre research helps with comic structure, but omitting domestic-labor debates loses the context of the reversal.",
+              "nb": "Sjangerresearch hjelper komediestrukturen, men utelatelse av husarbeidsdebatten mister rollebyttets kontekst.",
+              "fr": "L’étude du genre aide la structure comique, mais omettre les débats domestiques prive l’inversion de son contexte.",
+              "pt": "Estudar o género ajuda a estrutura cómica, mas omitir debates sobre trabalho doméstico retira contexto à inversão."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Three friends leave their everyday domestic obligations for a few days in Anja Breien's 1975 comedy-drama. Compare the role reversal with the social context of International Women's Year 1975. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Tre venninner forlater hverdagens hjemlige plikter noen dager i Anja Breiens dramakomedie fra 1975. Sammenlign rollebyttet med samfunnskonteksten rundt kvinneåret 1975. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Trois amies quittent quelques jours leurs obligations domestiques dans la comédie dramatique d’Anja Breien de 1975. Comparer l’inversion des rôles au contexte de l’Année internationale de la femme en 1975. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Três amigas deixam por alguns dias as obrigações domésticas na comédia dramática de Anja Breien de 1975. Comparar a inversão de papéis com o contexto do Ano Internacional da Mulher de 1975. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Three friends leave their everyday domestic obligations for a few days in Anja Breien's 1975 comedy-drama. Comparing the story with contemporary debate about women's roles reveals the stakes behind the comic reversal. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Tre venninner forlater hverdagens hjemlige plikter noen dager i Anja Breiens dramakomedie fra 1975. Sammenligning med samtidens debatt om kvinneroller avdekker hva som står på spill bak det komiske rollebyttet. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Trois amies quittent quelques jours leurs obligations domestiques dans la comédie dramatique d’Anja Breien de 1975. La comparaison avec les débats contemporains sur les rôles des femmes éclaire les enjeux derrière l’inversion comique. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Três amigas deixam por alguns dias as obrigações domésticas na comédia dramática de Anja Breien de 1975. A comparação com os debates da época sobre os papéis das mulheres revela o que está em jogo na inversão cómica. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -896,19 +1076,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_orions_belt_1985-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How can a thriller limit the viewer's knowledge to the sailors' uncertain perception of their surroundings?",
+          "nb": "Hvordan kan thrilleren begrense publikums kunnskap til sjøfolkenes usikre oppfatning av omgivelsene?",
+          "fr": "Comment le thriller peut-il limiter le savoir du spectateur à la perception incertaine des marins ?",
+          "pt": "Como pode o thriller limitar o conhecimento do espectador à perceção incerta dos marinheiros?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Use elevated establishing shots to give spectators more geographical information than the sailors have.",
+              "nb": "Bruk oversiktsbilder ovenfra som gir publikum mer geografisk informasjon enn sjøfolkene har.",
+              "fr": "Employez des plans d’ensemble en hauteur donnant au spectateur plus d’informations spatiales qu’aux marins.",
+              "pt": "Use planos gerais elevados que deem ao público mais informação geográfica do que aos marinheiros."
+            },
+            "consequence": {
+              "en": "An aerial overview gives the audience privileged knowledge and moves suspense away from the sailors' restricted perspective.",
+              "nb": "Oversiktsbilder ovenfra gir publikum privilegert kunnskap og flytter spenningen bort fra sjøfolkenes begrensede perspektiv.",
+              "fr": "Une vue aérienne donne au public un savoir privilégié et éloigne le suspense de la perspective limitée des marins.",
+              "pt": "Uma vista aérea dá ao público conhecimento privilegiado e afasta o suspense da perspetiva limitada dos marinheiros."
             }
           },
           {
@@ -927,15 +1113,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Vis alle fjerne trusler i klart dagslys fra starten.",
               "fr": "Révéler toutes les menaces lointaines en plein jour dès le début.",
               "pt": "Revelar todas as ameaças distantes à luz do dia desde o início."
+            },
+            "consequence": {
+              "en": "Revealing distant threats immediately trades uncertainty for clear external information.",
+              "nb": "Å avsløre fjerne trusler umiddelbart bytter usikkerhet mot tydelig ytre informasjon.",
+              "fr": "Révéler immédiatement les menaces lointaines remplace l’incertitude par une information externe claire.",
+              "pt": "Revelar imediatamente ameaças distantes troca incerteza por informação externa clara."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Three sailors in Svalbard become caught in a Cold War crisis. Use fog and limited visibility to restrict what the characters can know. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Tre sjøfolk på Svalbard blir fanget i en kaldkrigskrise. Bruk tåke og begrenset sikt til å avgrense hva personene kan vite. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Trois marins au Svalbard se retrouvent pris dans une crise de la guerre froide. Utiliser brouillard et visibilité réduite pour limiter ce que savent les personnages. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Três marinheiros em Svalbard envolvem-se numa crise da Guerra Fria. Usar nevoeiro e visibilidade reduzida para limitar o que as personagens sabem. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Three sailors in Svalbard become caught in a Cold War crisis. Restricted visibility makes the audience share uncertainty; aerial overview grants information the characters do not have. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Tre sjøfolk på Svalbard blir fanget i en kaldkrigskrise. Begrenset sikt lar publikum dele usikkerheten; oversiktsbilder gir informasjon figurene ikke har. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Trois marins au Svalbard se retrouvent pris dans une crise de la guerre froide. Une visibilité réduite fait partager l’incertitude au public ; une vue aérienne lui donne des informations inconnues des personnages. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Três marinheiros em Svalbard envolvem-se numa crise da Guerra Fria. Visibilidade reduzida faz o público partilhar a incerteza; vistas aéreas dão informação desconhecida das personagens. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -945,10 +1137,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_orions_belt_1985-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment best supports the stated dramatic premise?",
-          "nb": "Hvilket lydeksperiment støtter det dramatiske utgangspunktet best?",
-          "fr": "Quelle expérience sonore sert le mieux la prémisse dramatique ?",
-          "pt": "Que experiência sonora serve melhor a premissa dramática?"
+          "en": "Which sound strategy lets the threat become perceptible before its source appears in the frame?",
+          "nb": "Hvilken lydstrategi lar trusselen bli merkbar før lydkilden kommer inn i bildet?",
+          "fr": "Quelle stratégie sonore rend la menace perceptible avant l’apparition de sa source dans le cadre ?",
+          "pt": "Que estratégia sonora torna a ameaça percetível antes de a sua fonte aparecer no enquadramento?"
         },
         "options": [
           {
@@ -967,24 +1159,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fjern all lyd utenfor bildet til trusselen vises.",
               "fr": "Supprimer tous les sons hors champ jusqu’à l’apparition de la menace.",
               "pt": "Eliminar todos os sons fora de campo até a ameaça surgir."
+            },
+            "consequence": {
+              "en": "Removing offscreen sound delays awareness until the image reveal and loses the anticipatory layer.",
+              "nb": "Å fjerne lyd utenfor bildet utsetter bevisstheten til bildeavsløringen og mister forventningslaget.",
+              "fr": "Supprimer le hors-champ sonore retarde la perception jusqu’à la révélation visuelle et perd l’anticipation.",
+              "pt": "Eliminar som fora de campo adia a perceção até à revelação visual e perde a antecipação."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Signal the impending threat with a musical theme before any environmental sound is heard.",
+              "nb": "Varsle trusselen med et musikalsk tema før noen miljølyd høres.",
+              "fr": "Annoncez la menace par un thème musical avant tout son d’ambiance.",
+              "pt": "Anuncie a ameaça com um tema musical antes de qualquer som ambiente."
+            },
+            "consequence": {
+              "en": "A musical warning can build suspense, but it does not locate a physical threat within the story's unseen space.",
+              "nb": "Et musikalsk varsel kan bygge spenning, men plasserer ikke en fysisk trussel i fortellingens usynlige rom.",
+              "fr": "Un avertissement musical crée du suspense sans situer une menace physique dans l’espace invisible du récit.",
+              "pt": "Um aviso musical cria suspense sem situar uma ameaça física no espaço invisível da narrativa."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Three sailors in Svalbard become caught in a Cold War crisis. Build suspense with an unseen helicopter sound before a visual reveal. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Tre sjøfolk på Svalbard blir fanget i en kaldkrigskrise. Bygg spenning med lyden av et usett helikopter før det avsløres visuelt. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Trois marins au Svalbard se retrouvent pris dans une crise de la guerre froide. Créer le suspense avec le bruit d’un hélicoptère invisible avant sa révélation. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Três marinheiros em Svalbard envolvem-se numa crise da Guerra Fria. Criar suspense com o som de um helicóptero invisível antes da revelação visual. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Three sailors in Svalbard become caught in a Cold War crisis. Offscreen sound extends the space beyond the frame and allows viewers to infer danger before seeing its source. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Tre sjøfolk på Svalbard blir fanget i en kaldkrigskrise. Lyd utenfor bildet utvider rommet og lar publikum ane fare før kilden blir synlig. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Trois marins au Svalbard se retrouvent pris dans une crise de la guerre froide. Le son hors champ étend l’espace et permet au spectateur de pressentir le danger avant d’en voir la source. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Três marinheiros em Svalbard envolvem-se numa crise da Guerra Fria. O som fora de campo amplia o espaço e permite ao espectador pressentir perigo antes de ver a fonte. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -994,10 +1198,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_orions_belt_1985-research",
         "area": "research",
         "prompt": {
-          "en": "Which research decision is most responsible for this case?",
-          "nb": "Hvilket researchvalg er mest ansvarlig i dette tilfellet?",
-          "fr": "Quelle décision de recherche est la plus responsable dans ce cas ?",
-          "pt": "Que decisão de pesquisa é mais responsável neste caso?"
+          "en": "What preparation keeps the thriller's fictional conflict distinct from the historical Cold War context?",
+          "nb": "Hvilket forarbeid holder thrillerens fiktive konflikt atskilt fra den historiske kaldkrigskonteksten?",
+          "fr": "Quelle préparation distingue le conflit fictif du thriller du contexte historique de la guerre froide ?",
+          "pt": "Que preparação distingue o conflito ficcional do thriller do contexto histórico da Guerra Fria?"
         },
         "options": [
           {
@@ -1007,15 +1211,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk thrilleren selv som bevis for de fiktive hendelsene.",
               "fr": "Citer le thriller comme preuve de ses événements fictifs.",
               "pt": "Citar o thriller como prova dos seus acontecimentos fictícios."
+            },
+            "consequence": {
+              "en": "The thriller is fiction, so citing its invented plot as historical proof is circular reasoning.",
+              "nb": "Thrilleren er fiksjon, så å bruke dens oppdiktede plott som historisk bevis er sirkelargumentasjon.",
+              "fr": "Le thriller est fictif : citer son intrigue inventée comme preuve historique est un raisonnement circulaire.",
+              "pt": "O thriller é ficcional: citar o enredo inventado como prova histórica é raciocínio circular."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Focus exclusively on filming locations, leaving the historical geopolitical context unexamined.",
+              "nb": "Undersøk bare innspillingsstedene, uten å undersøke den historiske storpolitiske konteksten.",
+              "fr": "Concentrez la recherche sur les lieux de tournage sans étudier le contexte géopolitique historique.",
+              "pt": "Concentre a pesquisa nos locais de rodagem sem estudar o contexto geopolítico histórico."
+            },
+            "consequence": {
+              "en": "Location research supports geography but leaves the plausibility of the political conflict unexplored.",
+              "nb": "Stedsresearch støtter geografien, men lar den politiske konfliktens troverdighet stå uundersøkt.",
+              "fr": "La recherche de lieux soutient la géographie mais laisse inexplorée la vraisemblance du conflit politique.",
+              "pt": "A pesquisa de locais apoia a geografia mas deixa por explorar a plausibilidade do conflito político."
             }
           },
           {
@@ -1030,10 +1246,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Three sailors in Svalbard become caught in a Cold War crisis. Separate the fictional geopolitical plot from documented Cold War history. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Tre sjøfolk på Svalbard blir fanget i en kaldkrigskrise. Skill det fiktive storpolitiske plottet fra dokumentert kaldkrigshistorie. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Trois marins au Svalbard se retrouvent pris dans une crise de la guerre froide. Distinguer l’intrigue géopolitique fictive de l’histoire documentée de la guerre froide. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Três marinheiros em Svalbard envolvem-se numa crise da Guerra Fria. Distinguir o enredo geopolítico fictício da história documentada da Guerra Fria. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Three sailors in Svalbard become caught in a Cold War crisis. Contextual research can explain why the conflict is plausible without treating fictional episodes as historical evidence. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Tre sjøfolk på Svalbard blir fanget i en kaldkrigskrise. Kontekstuell research kan forklare hvorfor konflikten virker troverdig uten å bruke fiktive episoder som historiske bevis. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Trois marins au Svalbard se retrouvent pris dans une crise de la guerre froide. La recherche contextuelle peut expliquer la vraisemblance du conflit sans traiter les épisodes fictifs comme des preuves historiques. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Três marinheiros em Svalbard envolvem-se numa crise da Guerra Fria. A pesquisa contextual explica a plausibilidade do conflito sem tratar episódios ficcionais como provas históricas. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -1069,10 +1285,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_pathfinder_1987-research",
         "area": "research",
         "prompt": {
-          "en": "Which research decision is most responsible for this case?",
-          "nb": "Hvilket researchvalg er mest ansvarlig i dette tilfellet?",
-          "fr": "Quelle décision de recherche est la plus responsable dans ce cas ?",
-          "pt": "Que decisão de pesquisa é mais responsável neste caso?"
+          "en": "What preparation respects the Sámi oral tradition and language when developing a new screen adaptation?",
+          "nb": "Hvilket forarbeid ivaretar samisk muntlig tradisjon og språk ved utvikling av en ny filmatisering?",
+          "fr": "Quelle préparation respecte la tradition orale et la langue samies lors d’une nouvelle adaptation ?",
+          "pt": "Que preparação respeita a tradição oral e a língua sámi ao desenvolver uma nova adaptação?"
         },
         "options": [
           {
@@ -1091,24 +1307,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Erstatt samisk kulturspesifisitet med generelle eventyrkonvensjoner.",
               "fr": "Remplacer la spécificité culturelle sámie par des conventions d’aventure génériques.",
               "pt": "Substituir a especificidade cultural sámi por convenções genéricas de aventura."
+            },
+            "consequence": {
+              "en": "Generic adventure conventions can flatten cultural specificity and displace the knowledge of Sámi collaborators.",
+              "nb": "Generelle eventyrkonvensjoner kan flate ut kulturspesifisitet og fortrenge samiske samarbeidspartneres kunnskap.",
+              "fr": "Les conventions d’aventure génériques peuvent aplatir la spécificité culturelle et évincer le savoir des collaborateurs samis.",
+              "pt": "Convenções genéricas de aventura podem reduzir a especificidade cultural e afastar o conhecimento de colaboradores sámi."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Base cultural interpretation solely on translated adventure-film summaries.",
+              "nb": "Bygg kulturtolkningen utelukkende på oversatte handlingsreferater fra eventyrfilm.",
+              "fr": "Fondez l’interprétation culturelle uniquement sur des résumés traduits de films d’aventure.",
+              "pt": "Baseie a interpretação cultural apenas em resumos traduzidos de filmes de aventura."
+            },
+            "consequence": {
+              "en": "Translated summaries cannot provide the linguistic and cultural context needed for informed adaptation choices.",
+              "nb": "Oversatte sammendrag gir ikke språk- og kulturkonteksten som trengs for informerte filmatiseringsvalg.",
+              "fr": "Les résumés traduits ne fournissent pas le contexte linguistique et culturel nécessaire aux choix d’adaptation.",
+              "pt": "Resumos traduzidos não fornecem o contexto linguístico e cultural necessário às escolhas de adaptação."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Nils Gaup's film tells Aigin's story in Northern Sámi. Consult Sámi cultural and language expertise when adapting an oral tradition. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Nils Gaups film forteller Aigins historie på nordsamisk. Rådfør deg med samisk kultur- og språkkompetanse ved filmatisering av muntlig tradisjon. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Le film de Nils Gaup raconte l’histoire d’Aigin en sámi du Nord. Consulter des spécialistes de la culture et de la langue sámies pour adapter une tradition orale. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "O filme de Nils Gaup conta a história de Aigin em sámi do norte. Consultar especialistas em cultura e língua sámi ao adaptar uma tradição oral. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Nils Gaup's film tells Aigin's story in Northern Sámi. Cultural and linguistic collaboration makes specific meanings available and challenges assumptions drawn from generic adventure stories. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Nils Gaups film forteller Aigins historie på nordsamisk. Samarbeid med kultur- og språkkompetanse gir tilgang til særegne betydninger og utfordrer antakelser fra generelle eventyrfortellinger. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Le film de Nils Gaup raconte l’histoire d’Aigin en sámi du Nord. La collaboration culturelle et linguistique donne accès aux significations spécifiques et remet en cause les présupposés des récits d’aventure génériques. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "O filme de Nils Gaup conta a história de Aigin em sámi do norte. A colaboração cultural e linguística revela sentidos específicos e questiona pressupostos de narrativas genéricas de aventura. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -1118,10 +1346,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_pathfinder_1987-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How can the winter landscape be filmed as a space Aigin must understand and navigate?",
+          "nb": "Hvordan kan vinterlandskapet filmes som et rom Aigin må forstå og orientere seg i?",
+          "fr": "Comment filmer le paysage hivernal comme un espace qu’Aigin doit comprendre et parcourir ?",
+          "pt": "Como filmar a paisagem de inverno como um espaço que Aigin precisa de compreender e percorrer?"
         },
         "options": [
           {
@@ -1131,15 +1359,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Behandle landskapet som en utskiftbar kulisse.",
               "fr": "Traiter le paysage comme un décor interchangeable.",
               "pt": "Tratar a paisagem como cenário intercambiável."
+            },
+            "consequence": {
+              "en": "An interchangeable backdrop removes the terrain's role in making the character's choices understandable.",
+              "nb": "En utskiftbar bakgrunn fjerner terrengets rolle i å gjøre figurens valg forståelige.",
+              "fr": "Un décor interchangeable retire au terrain son rôle dans la compréhension des choix du personnage.",
+              "pt": "Um cenário intercambiável retira ao terreno o papel de tornar compreensíveis as escolhas da personagem."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Favor distant landscape panoramas even when Aigin's immediate orientation is the dramatic concern.",
+              "nb": "Prioriter fjerne landskapspanoramaer også når Aigins orientering er det dramatiske poenget.",
+              "fr": "Privilégiez les panoramas lointains même quand l’orientation immédiate d’Aigin est l’enjeu dramatique.",
+              "pt": "Privilegie panoramas distantes mesmo quando a orientação imediata de Aigin é a questão dramática."
+            },
+            "consequence": {
+              "en": "Panoramas communicate scale but do not alone explain what Aigin can see or how he interprets the terrain.",
+              "nb": "Panoramaer formidler skala, men forklarer ikke alene hva Aigin ser eller hvordan han tolker terrenget.",
+              "fr": "Les panoramas communiquent l’échelle sans expliquer seuls ce qu’Aigin voit ni comment il interprète le terrain.",
+              "pt": "Panoramas comunicam escala mas não explicam por si só o que Aigin vê nem como interpreta o terreno."
             }
           },
           {
@@ -1154,10 +1394,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Nils Gaup's film tells Aigin's story in Northern Sámi. Make the winter landscape readable from Aigin's perspective. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Nils Gaups film forteller Aigins historie på nordsamisk. Gjør vinterlandskapet lesbart fra Aigins perspektiv. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Le film de Nils Gaup raconte l’histoire d’Aigin en sámi du Nord. Rendre le paysage hivernal lisible du point de vue d’Aigin. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "O filme de Nils Gaup conta a história de Aigin em sámi do norte. Tornar a paisagem de inverno legível do ponto de vista de Aigin. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Nils Gaup's film tells Aigin's story in Northern Sámi. Connecting viewpoint, terrain and movement lets the viewer understand the character's decisions rather than admire a detached panorama. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Nils Gaups film forteller Aigins historie på nordsamisk. Sammenheng mellom blikk, terreng og bevegelse lar seeren forstå figurens valg fremfor bare å beundre et løsrevet panorama. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Le film de Nils Gaup raconte l’histoire d’Aigin en sámi du Nord. Relier regard, terrain et mouvement aide à comprendre les décisions du personnage plutôt qu’à admirer un panorama détaché. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "O filme de Nils Gaup conta a história de Aigin em sámi do norte. Relacionar olhar, terreno e movimento permite compreender as decisões da personagem em vez de admirar um panorama isolado. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -1167,19 +1407,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_pathfinder_1987-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment best supports the stated dramatic premise?",
-          "nb": "Hvilket lydeksperiment støtter det dramatiske utgangspunktet best?",
-          "fr": "Quelle expérience sonore sert le mieux la prémisse dramatique ?",
-          "pt": "Que experiência sonora serve melhor a premissa dramática?"
+          "en": "Which sound approach preserves the cultural and dramatic significance of Northern Sámi speech?",
+          "nb": "Hvilken lydtilnærming bevarer den kulturelle og dramatiske betydningen av nordsamisk tale?",
+          "fr": "Quelle approche sonore préserve la signification culturelle et dramatique de la parole en sami du Nord ?",
+          "pt": "Que abordagem sonora preserva o significado cultural e dramático da fala em sámi do norte?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Choose a familiar adventure score first and fit the spoken-language rhythm around it.",
+              "nb": "Velg et kjent eventyrfilmpartitur først, og tilpass talens rytme til musikken.",
+              "fr": "Choisissez d’abord une musique d’aventure familière, puis adaptez le rythme des paroles à celle-ci.",
+              "pt": "Escolha primeiro uma música de aventura familiar e adapte o ritmo da fala a ela."
+            },
+            "consequence": {
+              "en": "An unrelated score can dictate pacing before the speech rhythms and musical context are understood.",
+              "nb": "Et uvedkommende partitur kan bestemme tempoet før talerytmene og musikkens kontekst er forstått.",
+              "fr": "Une partition étrangère peut imposer le rythme avant que la parole et le contexte musical soient compris.",
+              "pt": "Uma partitura alheia pode impor o ritmo antes de se compreender a fala e o contexto musical."
             }
           },
           {
@@ -1198,15 +1444,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Erstatt språket med oppdiktede stavelser.",
               "fr": "Remplacer la langue par des syllabes inventées.",
               "pt": "Substituir a língua por sílabas inventadas."
+            },
+            "consequence": {
+              "en": "Invented syllables erase the specific language and its expressive resources.",
+              "nb": "Oppdiktede stavelser visker ut det konkrete språket og dets uttrykksmuligheter.",
+              "fr": "Des syllabes inventées effacent la langue spécifique et ses ressources expressives.",
+              "pt": "Sílabas inventadas apagam a língua específica e os seus recursos expressivos."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Nils Gaup's film tells Aigin's story in Northern Sámi. Retain Northern Sámi speech and research the musical context. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Nils Gaups film forteller Aigins historie på nordsamisk. Behold nordsamisk tale og undersøk musikkens kontekst. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Le film de Nils Gaup raconte l’histoire d’Aigin en sámi du Nord. Conserver les paroles en sámi du Nord et étudier le contexte musical. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "O filme de Nils Gaup conta a história de Aigin em sámi do norte. Manter a fala em sámi do norte e pesquisar o contexto musical. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Nils Gaup's film tells Aigin's story in Northern Sámi. Speech rhythm and culturally informed music choices should shape the soundtrack rather than being forced into an unrelated score. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Nils Gaups film forteller Aigins historie på nordsamisk. Talerytme og kulturelt begrunnede musikkvalg bør forme lydsporet fremfor å presses inn i et uvedkommende partitur. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Le film de Nils Gaup raconte l’histoire d’Aigin en sámi du Nord. Le rythme de la parole et des choix musicaux culturellement informés doivent façonner la bande sonore plutôt que subir une partition étrangère. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "O filme de Nils Gaup conta a história de Aigin em sámi do norte. O ritmo da fala e escolhas musicais culturalmente informadas devem moldar a banda sonora em vez de se submeterem a uma partitura alheia. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -1242,10 +1494,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_death_at_oslo_central_1990-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual design best explores the stated dramatic problem?",
-          "nb": "Hvilket bildegrep utforsker det beskrevne dramatiske problemet best?",
-          "fr": "Quel choix visuel explore le mieux le problème dramatique décrit ?",
-          "pt": "Que opção visual explora melhor o problema dramático descrito?"
+          "en": "How can a location plan make Oslo recognizable through the young characters' everyday movements?",
+          "nb": "Hvordan kan en opptaksstedsplan gjøre Oslo gjenkjennelig gjennom ungdommenes hverdagslige ferdsel?",
+          "fr": "Comment un plan de lieux peut-il rendre Oslo reconnaissable à travers les déplacements quotidiens des jeunes ?",
+          "pt": "Como pode um plano de locais tornar Oslo reconhecível através das deslocações quotidianas dos jovens?"
         },
         "options": [
           {
@@ -1255,15 +1507,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk bare postkortmotiver som unngår ungdommenes hverdagsrom.",
               "fr": "Utiliser seulement des vues de carte postale en évitant les espaces quotidiens.",
               "pt": "Usar apenas vistas de postal evitando os espaços quotidianos."
+            },
+            "consequence": {
+              "en": "Postcard locations risk making the teenagers' everyday social world invisible.",
+              "nb": "Postkortmotiver risikerer å gjøre ungdommenes hverdagslige sosiale verden usynlig.",
+              "fr": "Les vues de carte postale risquent de rendre invisible le monde social quotidien des adolescents.",
+              "pt": "Vistas de postal arriscam tornar invisível o mundo social quotidiano dos adolescentes."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Map the city from an adult investigator's viewpoint instead of the teenagers' routes.",
+              "nb": "Kartlegg byen fra en voksen etterforskers synsvinkel fremfor ungdommenes ferdselsveier.",
+              "fr": "Cartographiez la ville du point de vue d’un enquêteur adulte plutôt que des trajets des adolescents.",
+              "pt": "Mapeie a cidade do ponto de vista de um investigador adulto e não dos trajetos dos adolescentes."
+            },
+            "consequence": {
+              "en": "An adult investigator's map may clarify the case but shifts spatial authority away from the young characters.",
+              "nb": "En voksen etterforskers kart kan avklare saken, men flytter romlig autoritet bort fra de unge figurene.",
+              "fr": "La carte d’un enquêteur adulte peut clarifier l’affaire mais déplace l’autorité spatiale hors des jeunes personnages.",
+              "pt": "O mapa de um investigador adulto pode clarificar o caso mas desloca a autoridade espacial das personagens jovens."
             }
           },
           {
@@ -1278,10 +1542,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Eva Isaksen adapts the Pelle and Proffen novel about friendship and vulnerable young people in Oslo. Map the city's spaces from the young characters' point of view. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Eva Isaksen filmatiserer Pelle og Proffen-romanen om vennskap og utsatte ungdommer i Oslo. Kartlegg byrommene fra ungdommenes perspektiv. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Eva Isaksen adapte le roman de Pelle et Proffen sur l’amitié et les jeunes vulnérables à Oslo. Cartographier les espaces urbains du point de vue des jeunes personnages. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Eva Isaksen adapta o romance de Pelle e Proffen sobre amizade e jovens vulneráveis em Oslo. Mapear os espaços urbanos do ponto de vista das personagens jovens. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Eva Isaksen adapts the Pelle and Proffen novel about friendship and vulnerable young people in Oslo. Choosing routes and viewpoints tied to the teenagers' experience makes urban space part of their social world, rather than an adult map. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Eva Isaksen filmatiserer Pelle og Proffen-romanen om vennskap og utsatte ungdommer i Oslo. Ruter og synsvinkler knyttet til ungdommenes erfaring gjør byrommet til en del av deres sosiale verden, fremfor et voksenkart. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Eva Isaksen adapte le roman de Pelle et Proffen sur l’amitié et les jeunes vulnérables à Oslo. Des trajets et points de vue liés à l’expérience des adolescents intègrent la ville à leur monde social plutôt qu’à une carte d’adulte. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Eva Isaksen adapta o romance de Pelle e Proffen sobre amizade e jovens vulneráveis em Oslo. Percursos e pontos de vista ligados à experiência dos adolescentes integram a cidade no seu mundo social em vez de num mapa adulto. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -1291,19 +1555,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_death_at_oslo_central_1990-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best serves the film's dramatic premise?",
-          "nb": "Hvilken klippeplan tjener filmens dramatiske utgangspunkt best?",
-          "fr": "Quel plan de montage sert le mieux la prémisse dramatique ?",
-          "pt": "Que plano de montagem serve melhor a premissa dramática?"
+          "en": "How can the investigation stay suspenseful while the friendship and responsibility develop?",
+          "nb": "Hvordan kan etterforskningen bevare spenningen samtidig som vennskap og ansvar utvikles?",
+          "fr": "Comment maintenir le suspense de l’enquête tout en développant l’amitié et la responsabilité ?",
+          "pt": "Como manter o suspense da investigação enquanto se desenvolvem a amizade e a responsabilidade?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Compress the investigation into one uninterrupted suspense sequence before developing the friendship.",
+              "nb": "Komprimer etterforskningen til én sammenhengende spenningssekvens før vennskapet utvikles.",
+              "fr": "Condensez l’enquête en une séquence de suspense continue avant de développer l’amitié.",
+              "pt": "Comprima a investigação numa sequência contínua de suspense antes de desenvolver a amizade."
+            },
+            "consequence": {
+              "en": "A separate suspense block may sustain momentum but postpones the friendship that gives discoveries personal meaning.",
+              "nb": "En separat spenningsblokk kan holde tempoet oppe, men utsetter vennskapet som gir oppdagelsene personlig mening.",
+              "fr": "Un bloc de suspense séparé maintient le rythme mais retarde l’amitié qui donne un sens personnel aux découvertes.",
+              "pt": "Um bloco separado de suspense mantém o ritmo mas adia a amizade que dá sentido pessoal às descobertas."
             }
           },
           {
@@ -1322,15 +1592,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fjern relasjonene og behold bare sensasjonelle hendelser.",
               "fr": "Supprimer les relations et ne garder que les incidents sensationnels.",
               "pt": "Eliminar as relações e manter apenas incidentes sensacionalistas."
+            },
+            "consequence": {
+              "en": "Sensational events without relational stakes reduce vulnerable characters to plot devices.",
+              "nb": "Sensasjonelle hendelser uten relasjonelle innsatser reduserer utsatte figurer til plottredskaper.",
+              "fr": "Des événements sensationnels sans enjeux relationnels réduisent les personnages vulnérables à des ressorts narratifs.",
+              "pt": "Acontecimentos sensacionais sem relações em jogo reduzem personagens vulneráveis a mecanismos narrativos."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Eva Isaksen adapts the Pelle and Proffen novel about friendship and vulnerable young people in Oslo. Balance the mystery with the development of friendship and responsibility. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Eva Isaksen filmatiserer Pelle og Proffen-romanen om vennskap og utsatte ungdommer i Oslo. Balanser mysteriet med utviklingen av vennskap og ansvar. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Eva Isaksen adapte le roman de Pelle et Proffen sur l’amitié et les jeunes vulnérables à Oslo. Équilibrer le mystère avec le développement de l’amitié et de la responsabilité. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Eva Isaksen adapta o romance de Pelle e Proffen sobre amizade e jovens vulneráveis em Oslo. Equilibrar o mistério com o desenvolvimento da amizade e responsabilidade. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Eva Isaksen adapts the Pelle and Proffen novel about friendship and vulnerable young people in Oslo. Interleaving discoveries with relational consequences makes each plot advance matter to the characters; isolated suspense can weaken that connection. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Eva Isaksen filmatiserer Pelle og Proffen-romanen om vennskap og utsatte ungdommer i Oslo. Veksling mellom oppdagelser og relasjonelle konsekvenser gjør hver utvikling i plottet viktig for figurene; isolert spenning kan svekke forbindelsen. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Eva Isaksen adapte le roman de Pelle et Proffen sur l’amitié et les jeunes vulnérables à Oslo. Alterner découvertes et conséquences relationnelles donne du poids aux avancées de l’intrigue ; un suspense isolé peut affaiblir ce lien. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Eva Isaksen adapta o romance de Pelle e Proffen sobre amizade e jovens vulneráveis em Oslo. Alternar descobertas e consequências relacionais dá peso aos avanços do enredo; suspense isolado pode enfraquecer essa ligação. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -1340,10 +1616,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_death_at_oslo_central_1990-research",
         "area": "research",
         "prompt": {
-          "en": "Which research decision is most responsible for this case?",
-          "nb": "Hvilket researchvalg er mest ansvarlig i dette tilfellet?",
-          "fr": "Quelle décision de recherche est la plus responsable dans ce cas ?",
-          "pt": "Que decisão de pesquisa é mais responsável neste caso?"
+          "en": "What adaptation research balances the novel's plot with responsible portrayal of vulnerable teenagers?",
+          "nb": "Hvilket filmatiseringsarbeid balanserer romanens handling med ansvarlig framstilling av utsatte ungdommer?",
+          "fr": "Quelle recherche d’adaptation équilibre l’intrigue du roman et une représentation responsable des adolescents vulnérables ?",
+          "pt": "Que pesquisa de adaptação equilibra o enredo do romance com uma representação responsável de adolescentes vulneráveis?"
         },
         "options": [
           {
@@ -1362,24 +1638,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Anta at fiktive personer representerer all ungdom i Oslo.",
               "fr": "Supposer que les personnages fictifs représentent tous les jeunes d’Oslo.",
               "pt": "Supor que as personagens fictícias representam todos os jovens de Oslo."
+            },
+            "consequence": {
+              "en": "Generalizing from fictional teenagers to an entire city population produces an unsupported stereotype.",
+              "nb": "Å generalisere fra fiktive ungdommer til hele byens ungdomsbefolkning skaper en ubegrunnet stereotypi.",
+              "fr": "Généraliser à partir d’adolescents fictifs à toute la jeunesse urbaine produit un stéréotype sans fondement.",
+              "pt": "Generalizar de adolescentes ficcionais para toda a juventude urbana cria um estereótipo sem fundamento."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose equipment by popularity without considering this film's subject.",
-              "nb": "Velg utstyr etter popularitet uten å ta hensyn til filmens tema.",
-              "fr": "Choisir le matériel selon sa popularité sans tenir compte du sujet du film.",
-              "pt": "Escolher equipamento pela popularidade sem considerar o tema do filme."
+              "en": "Limit adaptation research to plot changes and omit the depiction of vulnerable youth.",
+              "nb": "Begrens filmatiseringsarbeidet til endringer i plottet og utelat framstillingen av utsatt ungdom.",
+              "fr": "Limitez la recherche d’adaptation aux changements d’intrigue sans examiner la représentation des jeunes vulnérables.",
+              "pt": "Limite a pesquisa da adaptação às alterações do enredo sem analisar a representação dos jovens vulneráveis."
+            },
+            "consequence": {
+              "en": "Plot comparison alone can identify structural changes without identifying harmful assumptions in characterization.",
+              "nb": "Plottsammenligning alene kan avdekke strukturendringer uten å identifisere skadelige antakelser i personframstillingen.",
+              "fr": "Comparer seulement les intrigues révèle des changements structurels sans repérer les présupposés nuisibles dans les personnages.",
+              "pt": "Comparar só enredos revela mudanças estruturais sem identificar pressupostos nocivos na caracterização."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Eva Isaksen adapts the Pelle and Proffen novel about friendship and vulnerable young people in Oslo. Compare the novel and adaptation and plan respectful portrayal of vulnerable youth. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
-          "nb": "Eva Isaksen filmatiserer Pelle og Proffen-romanen om vennskap og utsatte ungdommer i Oslo. Sammenlign roman og filmatisering og planlegg respektfull framstilling av utsatt ungdom. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
-          "fr": "Eva Isaksen adapte le roman de Pelle et Proffen sur l’amitié et les jeunes vulnérables à Oslo. Comparer roman et adaptation et prévoir une représentation respectueuse des jeunes vulnérables. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
-          "pt": "Eva Isaksen adapta o romance de Pelle e Proffen sobre amizade e jovens vulneráveis em Oslo. Comparar romance e adaptação e planear representação respeitosa dos jovens vulneráveis. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
+          "en": "Eva Isaksen adapts the Pelle and Proffen novel about friendship and vulnerable young people in Oslo. Comparing source and adaptation while considering representation helps distinguish dramatic compression from stereotypes about real young people. This is an original proposed exercise, not a claim about the historical crew's exact methods.",
+          "nb": "Eva Isaksen filmatiserer Pelle og Proffen-romanen om vennskap og utsatte ungdommer i Oslo. Sammenligning av forelegg og film, kombinert med vurdering av framstillingen, skiller dramatisk komprimering fra stereotypier om virkelige ungdommer. Dette er en egen foreslått øvelse, ikke en påstand om filmstabens eksakte arbeidsmetoder.",
+          "fr": "Eva Isaksen adapte le roman de Pelle et Proffen sur l’amitié et les jeunes vulnérables à Oslo. Comparer le texte et l’adaptation tout en examinant la représentation distingue compression dramatique et stéréotypes sur les jeunes réels. Il s’agit d’un exercice original proposé, non d’une affirmation sur les méthodes exactes de l’équipe historique.",
+          "pt": "Eva Isaksen adapta o romance de Pelle e Proffen sobre amizade e jovens vulneráveis em Oslo. Comparar texto e adaptação, analisando a representação, distingue compressão dramática de estereótipos sobre jovens reais. Trata-se de um exercício original proposto, não de uma afirmação sobre os métodos exatos da equipa histórica."
         },
         "sourceIds": [
           "catalogue"
@@ -1415,10 +1703,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_laila_1929-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "How could a silent-film scene communicate separation without recorded dialogue?",
+          "nb": "Hvordan kan en stumfilmscene formidle adskillelse uten innspilt dialog?",
+          "fr": "Comment une scène muette peut-elle exprimer une séparation sans dialogue enregistré ?",
+          "pt": "Como pode uma cena muda comunicar uma separação sem diálogo gravado?"
         },
         "options": [
           {
@@ -1437,24 +1725,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Stol på innspilt forklarende dialog.",
               "fr": "S’appuyer sur des dialogues explicatifs enregistrés.",
               "pt": "Depender de diálogos explicativos gravados."
+            },
+            "consequence": {
+              "en": "Recorded explanatory dialogue would abandon the exercise's silent-film constraints.",
+              "nb": "Innspilt forklarende dialog bryter med øvelsens stumfilmpremiss.",
+              "fr": "Le dialogue explicatif enregistré abandonne la contrainte du cinéma muet.",
+              "pt": "Diálogo explicativo gravado abandona a restrição do cinema mudo."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Rely chiefly on explanatory intertitles, with gestures and eyelines serving as incidental illustration.",
+              "nb": "Stol hovedsakelig på forklarende mellomtekster, med gester og blikk som tilfeldig illustrasjon.",
+              "fr": "Appuyez-vous surtout sur les intertitres explicatifs, les gestes et les regards servant d’illustration secondaire.",
+              "pt": "Apoie-se sobretudo em intertítulos explicativos, usando gestos e olhares como ilustração secundária."
+            },
+            "consequence": {
+              "en": "Intertitles can orient viewers, but overuse makes the performers' expressive gestures unnecessary.",
+              "nb": "Mellomtekster kan orientere seeren, men overdreven bruk gjør skuespillernes uttrykksfulle gester overflødige.",
+              "fr": "Les intertitres orientent, mais leur excès rend superflus les gestes expressifs.",
+              "pt": "Intertítulos orientam, mas o excesso torna supérfluos os gestos expressivos."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "A silent adaptation of J. A. Friis, photographed by Valdemar Christensen and Allan Lynge. Tell a separation through gestures, eyelines and landscape. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Stumfilm etter J. A. Friis, med foto av Valdemar Christensen og Allan Lynge. Fortell om en adskillelse gjennom gester, blikkretninger og landskap. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Adaptation muette de J. A. Friis, photographiée par Valdemar Christensen et Allan Lynge. Raconter une séparation par les gestes, les regards et le paysage. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Adaptação muda de J. A. Friis, fotografada por Valdemar Christensen e Allan Lynge. Narrar uma separação através de gestos, olhares e paisagem. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "A silent adaptation of J. A. Friis, photographed by Valdemar Christensen and Allan Lynge. Gesture and eyeline carry emotional and spatial information through the image; explanatory intertitles alone reduce the expressive work of the performers. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Stumfilm etter J. A. Friis, med foto av Valdemar Christensen og Allan Lynge. Gester og blikkretning bærer følelsesmessig og romlig informasjon i bildet; forklarende mellomtekster alene reduserer skuespillernes uttrykksarbeid. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Adaptation muette de J. A. Friis, photographiée par Valdemar Christensen et Allan Lynge. Les gestes et les regards transmettent des informations émotionnelles et spatiales par l’image ; les intertitres seuls réduisent le rôle expressif des interprètes. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Adaptação muda de J. A. Friis, fotografada por Valdemar Christensen e Allan Lynge. Gestos e olhares transmitem informação emocional e espacial pela imagem; os intertítulos isolados reduzem o papel expressivo dos intérpretes. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1464,10 +1764,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_laila_1929-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment develops this narrative form?",
-          "nb": "Hvilket klippeeksperiment utvikler denne fortellerformen?",
-          "fr": "Quelle expérience de montage développe cette forme narrative ?",
-          "pt": "Que experiência de montagem desenvolve esta forma narrativa?"
+          "en": "How can a silent-film montage make the wedding and the delayed arrival feel connected in time?",
+          "nb": "Hvordan kan en stumfilmmontasje knytte bryllupet og den forsinkede ankomsten sammen i tid?",
+          "fr": "Comment un montage muet peut-il relier temporellement le mariage et l’arrivée tardive ?",
+          "pt": "Como pode uma montagem muda ligar temporalmente o casamento e a chegada tardia?"
         },
         "options": [
           {
@@ -1477,15 +1777,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Skjul alle forbindelser mellom de to stedene.",
               "fr": "Masquer tout lien entre les deux lieux.",
               "pt": "Ocultar todas as ligações entre os dois locais."
+            },
+            "consequence": {
+              "en": "Without spatial connections, viewers may not recognize the relationship between the simultaneous events.",
+              "nb": "Uten romlige forbindelser kan seeren miste sammenhengen mellom de samtidige hendelsene.",
+              "fr": "Sans liens spatiaux, le public risque de perdre le rapport entre les événements simultanés.",
+              "pt": "Sem ligações espaciais, o público pode perder a relação entre acontecimentos simultâneos."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Finish the wedding episode before revealing the delayed arrival in a separate chapter.",
+              "nb": "Avslutt bryllupsepisoden før den forsinkede ankomsten avsløres i et eget kapittel.",
+              "fr": "Terminez l’épisode du mariage avant de révéler l’arrivée tardive dans un chapitre distinct.",
+              "pt": "Termine o episódio do casamento antes de revelar a chegada tardia num capítulo separado."
+            },
+            "consequence": {
+              "en": "Separate chapters clarify individual events but sacrifice the anticipation created by alternating between them.",
+              "nb": "Separate kapitler tydeliggjør enkelthendelsene, men ofrer forventningen som veksling skaper.",
+              "fr": "Des chapitres distincts clarifient les événements mais sacrifient l’attente créée par l’alternance.",
+              "pt": "Capítulos distintos clarificam acontecimentos mas sacrificam a expectativa criada pela alternância."
             }
           },
           {
@@ -1500,10 +1812,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "A silent adaptation of J. A. Friis, photographed by Valdemar Christensen and Allan Lynge. Alternate the wedding and the late arrival with clear spatial cues. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Stumfilm etter J. A. Friis, med foto av Valdemar Christensen og Allan Lynge. Veksle mellom bryllupet og den forsinkede ankomsten med tydelige romlige holdepunkter. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Adaptation muette de J. A. Friis, photographiée par Valdemar Christensen et Allan Lynge. Alterner le mariage et l’arrivée tardive avec des repères spatiaux clairs. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Adaptação muda de J. A. Friis, fotografada por Valdemar Christensen e Allan Lynge. Alternar o casamento e a chegada tardia com referências espaciais claras. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "A silent adaptation of J. A. Friis, photographed by Valdemar Christensen and Allan Lynge. Alternating the events with legible locations creates anticipation; finishing one before introducing the other sacrifices the tension of simultaneity. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Stumfilm etter J. A. Friis, med foto av Valdemar Christensen og Allan Lynge. Veksling mellom hendelsene med tydelige steder skaper forventning; å avslutte den ene før den andre introduseres fjerner samtidighetens spenning. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Adaptation muette de J. A. Friis, photographiée par Valdemar Christensen et Allan Lynge. Alterner les événements avec des lieux lisibles crée une attente ; achever l’un avant l’autre sacrifie la tension de la simultanéité. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Adaptação muda de J. A. Friis, fotografada por Valdemar Christensen e Allan Lynge. Alternar os acontecimentos com locais reconhecíveis cria expectativa; terminar um antes do outro perde a tensão da simultaneidade. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1513,19 +1825,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_laila_1929-research",
         "area": "research",
         "prompt": {
-          "en": "Which research or rehearsal approach best addresses this case?",
-          "nb": "Hvilken research- eller prøveform passer best her?",
-          "fr": "Quelle approche de recherche ou de répétition convient le mieux ?",
-          "pt": "Que abordagem de pesquisa ou ensaio é mais adequada?"
+          "en": "How should a new adaptation investigate the historical representation of Sámi communities in Friis's story?",
+          "nb": "Hvordan bør en ny filmatisering undersøke den historiske framstillingen av samiske samfunn i Friis’ fortelling?",
+          "fr": "Comment une nouvelle adaptation devrait-elle étudier la représentation historique des communautés samies dans le récit de Friis ?",
+          "pt": "Como deve uma nova adaptação investigar a representação histórica das comunidades sámi na narrativa de Friis?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Compare only versions of the literary adaptation, without consulting Sámi perspectives.",
+              "nb": "Sammenlign bare ulike filmatiseringer av forelegget, uten å oppsøke samiske perspektiver.",
+              "fr": "Comparez uniquement les adaptations du texte, sans consulter les perspectives samies.",
+              "pt": "Compare apenas adaptações do texto, sem consultar perspetivas sámi."
+            },
+            "consequence": {
+              "en": "Comparing adaptations can illuminate cinematic choices but omits knowledge from the people being represented.",
+              "nb": "Sammenligning av filmatiseringer kan belyse filmgrep, men utelater kunnskap fra menneskene som framstilles.",
+              "fr": "Comparer les adaptations éclaire les choix filmiques mais omet le savoir des personnes représentées.",
+              "pt": "Comparar adaptações esclarece escolhas cinematográficas mas omite o conhecimento das pessoas representadas."
             }
           },
           {
@@ -1544,15 +1862,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Behandle melodramaet som nøytral etnografisk dokumentasjon.",
               "fr": "Traiter le mélodrame comme preuve ethnographique neutre.",
               "pt": "Tratar o melodrama como prova etnográfica neutra."
+            },
+            "consequence": {
+              "en": "Melodrama selects and transforms social reality; it cannot be treated as neutral ethnographic evidence.",
+              "nb": "Melodrama velger ut og omformer sosial virkelighet; det kan ikke behandles som nøytralt etnografisk belegg.",
+              "fr": "Le mélodrame sélectionne et transforme la réalité sociale ; il ne constitue pas une preuve ethnographique neutre.",
+              "pt": "O melodrama seleciona e transforma a realidade social; não constitui prova etnográfica neutra."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "A silent adaptation of J. A. Friis, photographed by Valdemar Christensen and Allan Lynge. Compare Friis's representation with Sámi historical perspectives. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Stumfilm etter J. A. Friis, med foto av Valdemar Christensen og Allan Lynge. Sammenlign Friis' framstilling med samiske historiske perspektiver. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Adaptation muette de J. A. Friis, photographiée par Valdemar Christensen et Allan Lynge. Comparer la représentation de Friis aux perspectives historiques sámies. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Adaptação muda de J. A. Friis, fotografada por Valdemar Christensen e Allan Lynge. Comparar a representação de Friis com perspetivas históricas sámi. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "A silent adaptation of J. A. Friis, photographed by Valdemar Christensen and Allan Lynge. Comparing literary representation with Sámi historical perspectives exposes the difference between a melodramatic convention and the lived experiences of a community. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Stumfilm etter J. A. Friis, med foto av Valdemar Christensen og Allan Lynge. Sammenligning av litterær framstilling og samiske historiske perspektiver synliggjør forskjellen mellom melodramatiske konvensjoner og levde erfaringer. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Adaptation muette de J. A. Friis, photographiée par Valdemar Christensen et Allan Lynge. Comparer la représentation littéraire aux perspectives historiques samies distingue les conventions mélodramatiques des expériences vécues. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Adaptação muda de J. A. Friis, fotografada por Valdemar Christensen e Allan Lynge. Comparar a representação literária com perspetivas históricas sámi distingue convenções melodramáticas de experiências vividas. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1588,10 +1912,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_death_is_a_caress_1949-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "How can the mechanic's workplace and the wealthy home reveal the class difference within the relationship?",
+          "nb": "Hvordan kan mekanikerens arbeidsplass og det velstående hjemmet vise klasseforskjellen i forholdet?",
+          "fr": "Comment l’atelier du mécanicien et la demeure aisée peuvent-ils révéler la différence de classe au sein de la relation ?",
+          "pt": "Como podem a oficina do mecânico e a casa abastada revelar a diferença de classe na relação?"
         },
         "options": [
           {
@@ -1601,15 +1925,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Gjør de to sosiale miljøene visuelt identiske.",
               "fr": "Rendre les deux milieux sociaux visuellement identiques.",
               "pt": "Tornar os dois meios sociais visualmente idênticos."
+            },
+            "consequence": {
+              "en": "Identical visual environments obscure material inequality that could shape the relationship.",
+              "nb": "Identiske visuelle miljøer skjuler materiell ulikhet som kan forme forholdet.",
+              "fr": "Des milieux visuels identiques masquent l’inégalité matérielle qui peut structurer la relation.",
+              "pt": "Ambientes visuais idênticos ocultam a desigualdade material que pode moldar a relação."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Photograph both spaces primarily as romantic interiors, minimizing the contrast in material surroundings.",
+              "nb": "Fotografer begge miljøer først og fremst som romantiske interiører, med liten materiell kontrast.",
+              "fr": "Filmez les deux lieux surtout comme des intérieurs romantiques, en atténuant leurs différences matérielles.",
+              "pt": "Fotografe ambos os espaços como interiores românticos, atenuando o contraste material."
+            },
+            "consequence": {
+              "en": "A shared romantic treatment creates visual unity but underplays the characters' different access to resources and space.",
+              "nb": "Et felles romantisk bildeuttrykk skaper visuell enhet, men underbetoner figurenes ulike tilgang til ressurser og rom.",
+              "fr": "Un traitement romantique commun unifie l’image mais atténue les différences d’accès aux ressources et à l’espace.",
+              "pt": "Um tratamento romântico comum unifica a imagem mas atenua as diferenças de acesso a recursos e espaço."
             }
           },
           {
@@ -1624,10 +1960,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "The early Norwegian noir concerns a mechanic and an upper-class married woman in a destructive relationship. Contrast the garage and wealthy domestic interiors to explore class. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Den tidlige norske noir-filmen handler om en mekaniker og en gift overklassekvinne i et destruktivt forhold. Sett verkstedet opp mot velstående hjem for å utforske klasse. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Ce film noir norvégien précoce met en scène un mécanicien et une femme mariée de la haute société dans une relation destructrice. Opposer le garage aux intérieurs aisés pour explorer les classes sociales. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Este filme noir norueguês inicial acompanha um mecânico e uma mulher casada da alta sociedade numa relação destrutiva. Contrastar a oficina com interiores abastados para explorar a classe social. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "The early Norwegian noir concerns a mechanic and an upper-class married woman in a destructive relationship. Contrasting materials, space and access makes social inequality perceptible; treating both locations as equally romantic conceals that dimension. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Den tidlige norske noir-filmen handler om en mekaniker og en gift overklassekvinne i et destruktivt forhold. Kontrast i materialer, rom og tilgang gjør sosial ulikhet merkbar; å behandle begge steder som like romantiske skjuler denne dimensjonen. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Ce film noir norvégien précoce met en scène un mécanicien et une femme mariée de la haute société dans une relation destructrice. Contraster matériaux, espace et accès rend l’inégalité sociale perceptible ; traiter les deux lieux comme également romantiques masque cette dimension. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Este filme noir norueguês inicial acompanha um mecânico e uma mulher casada da alta sociedade numa relação destrutiva. Contrastar materiais, espaço e acesso torna a desigualdade social percetível; tratar ambos os locais como igualmente românticos oculta essa dimensão. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1637,19 +1973,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_death_is_a_caress_1949-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment develops this narrative form?",
-          "nb": "Hvilket klippeeksperiment utvikler denne fortellerformen?",
-          "fr": "Quelle expérience de montage développe cette forme narrative ?",
-          "pt": "Que experiência de montagem desenvolve esta forma narrativa?"
+          "en": "Which narrative arrangement lets a destructive relationship undermine its own initial romantic promise?",
+          "nb": "Hvilken fortellerstruktur lar et destruktivt forhold undergrave sitt eget innledende romantiske løfte?",
+          "fr": "Quelle construction narrative permet à une relation destructrice de défaire sa promesse romantique initiale ?",
+          "pt": "Que construção narrativa permite que uma relação destrutiva desfaça a sua promessa romântica inicial?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Organize the relationship around a succession of romantic highlights, postponing the consequences to the ending.",
+              "nb": "Ordne forholdet rundt romantiske høydepunkter og utsett konsekvensene til avslutningen.",
+              "fr": "Organisez la relation autour de moments romantiques en reportant les conséquences à la fin.",
+              "pt": "Organize a relação em torno de momentos românticos, adiando as consequências para o final."
+            },
+            "consequence": {
+              "en": "Postponing deterioration to the ending produces a sudden reversal rather than an accumulation of damaging choices.",
+              "nb": "Å utsette forfallet til avslutningen skaper et brått omslag fremfor en opphopning av skadelige valg.",
+              "fr": "Reporter la dégradation à la fin produit un renversement brusque plutôt qu’une accumulation de choix nocifs.",
+              "pt": "Adiar a deterioração para o fim produz uma viragem súbita em vez de uma acumulação de escolhas nocivas."
             }
           },
           {
@@ -1668,15 +2010,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fjern konsekvensene av forholdet.",
               "fr": "Supprimer les conséquences de la relation.",
               "pt": "Eliminar as consequências da relação."
+            },
+            "consequence": {
+              "en": "Removing consequences makes the relationship appear dramatically static and potentially romanticizes its harm.",
+              "nb": "Å fjerne konsekvensene gjør forholdet dramatisk statisk og kan romantisere skaden det gjør.",
+              "fr": "Supprimer les conséquences rend la relation statique et risque d’en romantiser les effets nocifs.",
+              "pt": "Eliminar consequências torna a relação estática e arrisca romantizar os seus efeitos nocivos."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "The early Norwegian noir concerns a mechanic and an upper-class married woman in a destructive relationship. Let accumulating choices undermine the promise of romance. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Den tidlige norske noir-filmen handler om en mekaniker og en gift overklassekvinne i et destruktivt forhold. La stadig nye valg undergrave løftet om romantikk. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Ce film noir norvégien précoce met en scène un mécanicien et une femme mariée de la haute société dans une relation destructrice. Laisser les choix successifs miner la promesse amoureuse. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Este filme noir norueguês inicial acompanha um mecânico e uma mulher casada da alta sociedade numa relação destrutiva. Deixar escolhas sucessivas minar a promessa romântica. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "The early Norwegian noir concerns a mechanic and an upper-class married woman in a destructive relationship. Giving choices and their consequences dramatic weight makes the deterioration cumulative; postponing all consequences until the ending weakens this process. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Den tidlige norske noir-filmen handler om en mekaniker og en gift overklassekvinne i et destruktivt forhold. Dramatisk vekt på valg og konsekvenser gjør forfallet gradvis; å utsette alle konsekvenser til avslutningen svekker denne utviklingen. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Ce film noir norvégien précoce met en scène un mécanicien et une femme mariée de la haute société dans une relation destructrice. Donner du poids aux choix et à leurs conséquences rend la dégradation cumulative ; reporter toutes les conséquences à la fin affaiblit ce processus. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Este filme noir norueguês inicial acompanha um mecânico e uma mulher casada da alta sociedade numa relação destrutiva. Dar peso às escolhas e consequências torna a deterioração cumulativa; adiar todas as consequências para o fim enfraquece esse processo. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1686,10 +2034,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_death_is_a_caress_1949-research",
         "area": "research",
         "prompt": {
-          "en": "Which research or rehearsal approach best addresses this case?",
-          "nb": "Hvilken research- eller prøveform passer best her?",
-          "fr": "Quelle approche de recherche ou de répétition convient le mieux ?",
-          "pt": "Que abordagem de pesquisa ou ensaio é mais adequada?"
+          "en": "What research prevents a crime-inspired adaptation from being mistaken for a factual account of the real case?",
+          "nb": "Hvilket forarbeid hindrer at en kriminalitetsinspirert filmatisering blir oppfattet som en faktisk gjengivelse av den virkelige saken?",
+          "fr": "Quelle recherche évite de confondre une adaptation inspirée d’un crime avec un récit factuel de l’affaire réelle ?",
+          "pt": "Que pesquisa impede confundir uma adaptação inspirada num crime com um relato factual do caso real?"
         },
         "options": [
           {
@@ -1708,24 +2056,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Behandle filmen som et ordrett rettsreferat.",
               "fr": "Traiter le film comme un procès-verbal judiciaire.",
               "pt": "Tratar o filme como uma ata judicial literal."
+            },
+            "consequence": {
+              "en": "A fictional adaptation is not a court transcript; the distinction between sources must remain explicit.",
+              "nb": "En fiktiv filmatisering er ikke et rettsreferat; skillet mellom kildene må være eksplisitt.",
+              "fr": "Une adaptation fictionnelle n’est pas un procès-verbal ; la distinction entre sources doit rester explicite.",
+              "pt": "Uma adaptação ficcional não é uma ata judicial; a distinção entre fontes deve permanecer explícita."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Use publicity summaries alone to reconstruct the relationship between the real case and the adaptation.",
+              "nb": "Bruk bare reklamesammendrag til å rekonstruere forholdet mellom den virkelige saken og filmatiseringen.",
+              "fr": "Utilisez uniquement des résumés publicitaires pour reconstituer le rapport entre l’affaire réelle et l’adaptation.",
+              "pt": "Use apenas resumos publicitários para reconstruir a relação entre o caso real e a adaptação."
+            },
+            "consequence": {
+              "en": "Publicity summaries can identify a general premise but cannot establish which details derive from the historical case.",
+              "nb": "Reklamesammendrag kan identifisere et overordnet premiss, men ikke fastslå hvilke detaljer som stammer fra den historiske saken.",
+              "fr": "Les résumés publicitaires donnent une prémisse générale mais n’établissent pas l’origine historique des détails.",
+              "pt": "Resumos publicitários indicam a premissa geral mas não estabelecem a origem histórica dos pormenores."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "The early Norwegian noir concerns a mechanic and an upper-class married woman in a destructive relationship. Separate the fictional adaptation from the real crime behind its source. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Den tidlige norske noir-filmen handler om en mekaniker og en gift overklassekvinne i et destruktivt forhold. Skill filmatiseringen fra den virkelige forbrytelsen bak forelegget. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Ce film noir norvégien précoce met en scène un mécanicien et une femme mariée de la haute société dans une relation destructrice. Distinguer l’adaptation fictive du crime réel à l’origine du récit. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Este filme noir norueguês inicial acompanha um mecânico e uma mulher casada da alta sociedade numa relação destrutiva. Distinguir a adaptação ficcional do crime real na origem da obra. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "The early Norwegian noir concerns a mechanic and an upper-class married woman in a destructive relationship. Separate evidence for the real events, literary source and screen adaptation; publicity summaries cannot establish which details belong to each layer. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Den tidlige norske noir-filmen handler om en mekaniker og en gift overklassekvinne i et destruktivt forhold. Skill dokumentasjon av virkelige hendelser, litterært forelegg og filmatisering; reklamesammendrag kan ikke fastslå hvilke detaljer som tilhører hvert nivå. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Ce film noir norvégien précoce met en scène un mécanicien et une femme mariée de la haute société dans une relation destructrice. Distinguez les preuves concernant les faits réels, le texte littéraire et l’adaptation ; les résumés publicitaires ne suffisent pas à les départager. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Este filme noir norueguês inicial acompanha um mecânico e uma mulher casada da alta sociedade numa relação destrutiva. Separe as provas dos factos reais, do texto literário e da adaptação; resumos publicitários não permitem distinguir cada nível. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1761,19 +2121,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_nine_lives_1957-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "How can framing make the viewer experience the winter landscape through the exhausted survivor's limited perception?",
+          "nb": "Hvordan kan utsnitt la seeren erfare vinterlandskapet gjennom den utmattede overlevendes begrensede persepsjon?",
+          "fr": "Comment le cadrage peut-il faire éprouver le paysage hivernal à travers la perception limitée du survivant épuisé ?",
+          "pt": "Como pode o enquadramento fazer sentir a paisagem de inverno através da perceção limitada do sobrevivente exausto?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Favor wide, objective views of the journey even during moments of restricted perception.",
+              "nb": "Prioriter vide, objektive bilder av reisen også når den overlevendes sanser er begrenset.",
+              "fr": "Privilégiez les vues larges et objectives du voyage même lorsque la perception du survivant est limitée.",
+              "pt": "Privilegie planos amplos e objetivos da viagem mesmo quando a perceção do sobrevivente é limitada."
+            },
+            "consequence": {
+              "en": "Objective wide views clarify terrain but can distance viewers from restricted perception and fatigue.",
+              "nb": "Objektive totalbilder tydeliggjør terrenget, men kan skape avstand til begrenset persepsjon og utmattelse.",
+              "fr": "Des plans larges objectifs clarifient le terrain mais éloignent de la perception limitée et de la fatigue.",
+              "pt": "Planos amplos objetivos clarificam o terreno mas afastam o público da perceção limitada e da fadiga."
             }
           },
           {
@@ -1792,15 +2158,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "La hver reise framstå uanstrengt.",
               "fr": "Faire paraître chaque trajet sans effort.",
               "pt": "Fazer cada percurso parecer fácil."
+            },
+            "consequence": {
+              "en": "Effortless travel removes the bodily limits essential to the intended survival experience.",
+              "nb": "Uanstrengt ferdsel fjerner de kroppslige begrensningene som er sentrale for overlevelseserfaringen.",
+              "fr": "Un déplacement sans effort supprime les limites corporelles essentielles à l’expérience de survie.",
+              "pt": "Uma deslocação sem esforço elimina limites corporais essenciais à experiência de sobrevivência."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Skouen dramatizes Jan Baalsrud's wartime escape and the civilians who help him survive. Frame exhaustion and snowbound space through the survivor's limited perspective. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Skouen dramatiserer Jan Baalsruds flukt under krigen og sivilbefolkningens hjelp til å overleve. Vis utmattelse og snødekte omgivelser fra den overlevendes begrensede perspektiv. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Skouen dramatise la fuite de Jan Baalsrud pendant la guerre et l’aide des civils à sa survie. Cadrer l’épuisement et l’espace enneigé du point de vue limité du survivant. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Skouen dramatiza a fuga de Jan Baalsrud durante a guerra e a ajuda dos civis à sua sobrevivência. Enquadrar a exaustão e o espaço nevado pela perspetiva limitada do sobrevivente. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Skouen dramatizes Jan Baalsrud's wartime escape and the civilians who help him survive. Scale, visibility and physical effort can restrict what the viewer knows; constant objective panoramas distance the audience from that experience. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Skouen dramatiserer Jan Baalsruds flukt under krigen og sivilbefolkningens hjelp til å overleve. Skala, sikt og fysisk anstrengelse kan begrense seerens kunnskap; konstante objektive panoramaer skaper avstand til erfaringen. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Skouen dramatise la fuite de Jan Baalsrud pendant la guerre et l’aide des civils à sa survie. L’échelle, la visibilité et l’effort physique peuvent limiter le savoir du spectateur ; des panoramas objectifs constants l’éloignent de cette expérience. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Skouen dramatiza a fuga de Jan Baalsrud durante a guerra e a ajuda dos civis à sua sobrevivência. Escala, visibilidade e esforço físico podem limitar o conhecimento do espectador; panoramas objetivos constantes afastam-no dessa experiência. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1810,10 +2182,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_nine_lives_1957-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment develops this narrative form?",
-          "nb": "Hvilket klippeeksperiment utvikler denne fortellerformen?",
-          "fr": "Quelle expérience de montage développe cette forme narrative ?",
-          "pt": "Que experiência de montagem desenvolve esta forma narrativa?"
+          "en": "How can a survival story give civilian helpers meaningful dramatic agency rather than treating them as background?",
+          "nb": "Hvordan kan en overlevelsesfortelling gi sivile hjelpere reell dramatisk handlekraft fremfor å gjøre dem til bakgrunn?",
+          "fr": "Comment un récit de survie peut-il donner une véritable capacité d’agir aux civils venus en aide plutôt que les reléguer au décor ?",
+          "pt": "Como pode um relato de sobrevivência dar verdadeira capacidade de agir aos civis que prestam ajuda em vez de os relegar para o fundo?"
         },
         "options": [
           {
@@ -1832,24 +2204,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fjern de sivile hjelperne fra fortellingen.",
               "fr": "Effacer les civils qui apportent leur aide.",
               "pt": "Eliminar da narrativa os civis que prestam ajuda."
+            },
+            "consequence": {
+              "en": "Removing civilian helpers erases the collective effort that the story aims to recognize.",
+              "nb": "Å fjerne sivile hjelpere visker ut den kollektive innsatsen fortellingen vil anerkjenne.",
+              "fr": "Supprimer les civils venus en aide efface l’effort collectif que le récit veut reconnaître.",
+              "pt": "Eliminar os civis que prestam ajuda apaga o esforço coletivo que a narrativa quer reconhecer."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Present the helpers mainly through a retrospective summary after the journey.",
+              "nb": "Presenter hjelperne hovedsakelig i et tilbakeblikk etter at reisen er over.",
+              "fr": "Présentez les personnes venues en aide surtout dans un résumé rétrospectif après le voyage.",
+              "pt": "Apresente os ajudantes sobretudo num resumo retrospetivo depois da viagem."
+            },
+            "consequence": {
+              "en": "A retrospective summary can acknowledge helpers but deprives their decisions of immediate dramatic weight.",
+              "nb": "Et tilbakeblikk kan anerkjenne hjelperne, men fratar beslutningene deres umiddelbar dramatisk tyngde.",
+              "fr": "Un résumé rétrospectif reconnaît les aidants mais prive leurs décisions de poids dramatique immédiat.",
+              "pt": "Um resumo retrospetivo reconhece os ajudantes mas retira peso dramático imediato às suas decisões."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Skouen dramatizes Jan Baalsrud's wartime escape and the civilians who help him survive. Give the helpers' decisions dramatic weight alongside the protagonist's endurance. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Skouen dramatiserer Jan Baalsruds flukt under krigen og sivilbefolkningens hjelp til å overleve. Gi hjelpernes beslutninger dramatisk tyngde ved siden av hovedpersonens utholdenhet. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Skouen dramatise la fuite de Jan Baalsrud pendant la guerre et l’aide des civils à sa survie. Donner du poids aux décisions des sauveteurs autant qu’à l’endurance du protagoniste. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Skouen dramatiza a fuga de Jan Baalsrud durante a guerra e a ajuda dos civis à sua sobrevivência. Dar peso dramático às decisões dos ajudantes além da resistência do protagonista. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Skouen dramatizes Jan Baalsrud's wartime escape and the civilians who help him survive. Show the consequences of their independent decisions alongside the survivor's experience; a retrospective summary obscures the choices that made survival possible. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Skouen dramatiserer Jan Baalsruds flukt under krigen og sivilbefolkningens hjelp til å overleve. Vis konsekvensene av deres selvstendige beslutninger ved siden av den overlevendes erfaring; et tilbakeblikkssammendrag skjuler valgene som muliggjorde overlevelsen. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Skouen dramatise la fuite de Jan Baalsrud pendant la guerre et l’aide des civils à sa survie. Montrer les conséquences de leurs décisions à côté de l’expérience du survivant révèle leur rôle ; un résumé rétrospectif masque ces choix. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Skouen dramatiza a fuga de Jan Baalsrud durante a guerra e a ajuda dos civis à sua sobrevivência. Mostrar as consequências das suas decisões ao lado da experiência do sobrevivente revela o seu papel; um resumo retrospetivo oculta essas escolhas. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1859,10 +2243,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_nine_lives_1957-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment develops the film's perspective?",
-          "nb": "Hvilket lydeksperiment utvikler filmens perspektiv?",
-          "fr": "Quelle expérience sonore développe le point de vue du film ?",
-          "pt": "Que experiência sonora desenvolve a perspetiva do filme?"
+          "en": "What sound comparison can reveal whether a scene communicates physical exhaustion rather than triumphant adventure?",
+          "nb": "Hvilken lydsammenligning kan avdekke om en scene formidler fysisk utmattelse fremfor triumferende eventyr?",
+          "fr": "Quelle comparaison sonore peut révéler si une scène communique l’épuisement physique plutôt qu’une aventure triomphante ?",
+          "pt": "Que comparação sonora pode revelar se uma cena comunica esgotamento físico em vez de uma aventura triunfante?"
         },
         "options": [
           {
@@ -1872,15 +2256,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk festmusikk uansett fysisk påkjenning.",
               "fr": "Employer une musique festive malgré les difficultés physiques.",
               "pt": "Usar música festiva independentemente das dificuldades físicas."
+            },
+            "consequence": {
+              "en": "Celebratory music can contradict the scene's bodily strain and turn exhaustion into spectacle.",
+              "nb": "Festmusikk kan motsi scenens kroppslige påkjenning og gjøre utmattelsen til skue.",
+              "fr": "Une musique festive contredit l’effort physique et risque de transformer l’épuisement en spectacle.",
+              "pt": "Música festiva contraria o esforço físico e arrisca transformar esgotamento em espetáculo."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Maintain a full orchestral theme throughout the endurance scene, masking changes in breathing.",
+              "nb": "Hold et fyldig orkesterpartitur gjennom hele utholdenhetsscenen slik at endringer i pusten forsvinner.",
+              "fr": "Maintenez une orchestration dense pendant toute la scène d’endurance, masquant les variations du souffle.",
+              "pt": "Mantenha uma orquestração densa durante toda a cena de resistência, ocultando as variações da respiração."
+            },
+            "consequence": {
+              "en": "A dense score can generate momentum while masking the breath and weather that communicate effort.",
+              "nb": "Et tett partitur kan gi framdrift, men skjule pust og vær som formidler anstrengelse.",
+              "fr": "Une partition dense crée de l’élan mais peut masquer souffle et intempéries qui expriment l’effort.",
+              "pt": "Uma partitura densa cria impulso mas pode ocultar respiração e clima que exprimem o esforço."
             }
           },
           {
@@ -1895,10 +2291,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Skouen dramatizes Jan Baalsrud's wartime escape and the civilians who help him survive. Compare sparse weather and breath with a more musical version of an endurance scene. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Skouen dramatiserer Jan Baalsruds flukt under krigen og sivilbefolkningens hjelp til å overleve. Sammenlign sparsom værlyd og pust med en mer musikalsk versjon av en utholdenhetsscene. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Skouen dramatise la fuite de Jan Baalsrud pendant la guerre et l’aide des civils à sa survie. Comparer vent et souffle discrets à une version plus musicale d’une scène d’endurance. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Skouen dramatiza a fuga de Jan Baalsrud durante a guerra e a ajuda dos civis à sua sobrevivência. Comparar sons discretos do clima e respiração com uma versão mais musical de uma cena de resistência. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Skouen dramatizes Jan Baalsrud's wartime escape and the civilians who help him survive. Breathing and weather can place the audience close to the body's effort; comparing a musical version tests whether the score distances or strengthens that experience. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Skouen dramatiserer Jan Baalsruds flukt under krigen og sivilbefolkningens hjelp til å overleve. Pust og vær kan plassere publikum tett på kroppens anstrengelse; en musikalsk versjon tester om musikken skaper avstand eller styrker erfaringen. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Skouen dramatise la fuite de Jan Baalsrud pendant la guerre et l’aide des civils à sa survie. Le souffle et les intempéries rapprochent le public de l’effort physique ; une version musicale permet de tester si la partition éloigne ou renforce cette expérience. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Skouen dramatiza a fuga de Jan Baalsrud durante a guerra e a ajuda dos civis à sua sobrevivência. A respiração e o clima aproximam o público do esforço físico; uma versão musical testa se a partitura distancia ou reforça essa experiência. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1934,10 +2330,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_hunt_1959-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "Which framing experiment challenges the narrator's authority in a story with competing versions of events?",
+          "nb": "Hvilket bildeeksperiment utfordrer fortellerens autoritet i en historie med konkurrerende hendelsesversjoner?",
+          "fr": "Quelle expérience de cadrage remet en cause l’autorité du narrateur dans un récit aux versions concurrentes ?",
+          "pt": "Que experiência de enquadramento questiona a autoridade do narrador numa narrativa com versões concorrentes?"
         },
         "options": [
           {
@@ -1956,24 +2352,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Forby enhver erkjennelse av kameraet.",
               "fr": "Interdire toute reconnaissance de la caméra.",
               "pt": "Proibir qualquer reconhecimento da câmara."
+            },
+            "consequence": {
+              "en": "A ban on direct acknowledgment removes a formal way to challenge the constructed narration.",
+              "nb": "Et forbud mot direkte henvendelse fjerner en formmessig mulighet til å utfordre den konstruerte fortellingen.",
+              "fr": "Interdire l’adresse directe supprime un moyen formel de questionner la narration construite.",
+              "pt": "Proibir o discurso direto elimina um meio formal de questionar a narração construída."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Use conventional shot-reverse-shot coverage that keeps the narrator's authority unchallenged.",
+              "nb": "Bruk konvensjonelle bilde–motbilde-opptak som lar fortellerens autoritet stå uimotsagt.",
+              "fr": "Employez un champ-contrechamp conventionnel laissant intacte l’autorité du narrateur.",
+              "pt": "Use campo-contracampo convencional que deixe intacta a autoridade do narrador."
+            },
+            "consequence": {
+              "en": "Shot-reverse-shot can clarify dialogue while leaving the narrator's authority largely unchallenged.",
+              "nb": "Bilde–motbilde kan tydeliggjøre dialogen, men lar fortellerens autoritet stå stort sett uimotsagt.",
+              "fr": "Le champ-contrechamp clarifie le dialogue mais laisse largement intacte l’autorité du narrateur.",
+              "pt": "Campo-contracampo clarifica diálogo mas deixa em grande parte intacta a autoridade do narrador."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Løchen's mountain triangle breaks narrative convention with direct address and a narrator whose reliability is uncertain. Let a character look into the lens and challenge the narrator's account. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Løchens trekantdrama i fjellet bryter fortellerkonvensjoner med direkte henvendelser og en usikker forteller. La en rollefigur se inn i objektivet og utfordre fortellerens versjon. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Le triangle amoureux de Løchen en montagne rompt les conventions avec des adresses directes et un narrateur incertain. Faire regarder un personnage dans l’objectif pour contester le récit du narrateur. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "O triângulo amoroso de Løchen na montanha rompe convenções com interpelações diretas e um narrador incerto. Deixar uma personagem olhar para a objetiva e contestar o relato do narrador. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Løchen's mountain triangle breaks narrative convention with direct address and a narrator whose reliability is uncertain. Direct address can expose narration as a constructed position; conventional coverage can leave that position unexamined. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Løchens trekantdrama i fjellet bryter fortellerkonvensjoner med direkte henvendelser og en usikker forteller. Direkte henvendelse kan synliggjøre fortellingen som en konstruert posisjon; konvensjonelle opptak kan la posisjonen stå uundersøkt. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Le triangle amoureux de Løchen en montagne rompt les conventions avec des adresses directes et un narrateur incertain. L’adresse directe peut révéler la narration comme une position construite ; une couverture conventionnelle peut laisser cette position intacte. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "O triângulo amoroso de Løchen na montanha rompe convenções com interpelações diretas e um narrador incerto. O discurso direto à câmara pode revelar a narração como uma posição construída; a cobertura convencional pode deixar essa posição intacta. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -1983,10 +2391,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_hunt_1959-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment develops this narrative form?",
-          "nb": "Hvilket klippeeksperiment utvikler denne fortellerformen?",
-          "fr": "Quelle expérience de montage développe cette forme narrative ?",
-          "pt": "Que experiência de montagem desenvolve esta forma narrativa?"
+          "en": "How can editing preserve a genuine contradiction between two accounts instead of solving the mystery for the viewer?",
+          "nb": "Hvordan kan klippingen bevare en reell motsetning mellom to versjoner fremfor å løse mysteriet for seeren?",
+          "fr": "Comment le montage peut-il préserver une véritable contradiction entre deux récits au lieu de résoudre le mystère pour le spectateur ?",
+          "pt": "Como pode a montagem preservar uma verdadeira contradição entre dois relatos em vez de resolver o mistério para o espectador?"
         },
         "options": [
           {
@@ -1996,15 +2404,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Avklar all usikkerhet før konflikten starter.",
               "fr": "Résoudre toute incertitude avant le conflit.",
               "pt": "Resolver toda a incerteza antes do conflito."
+            },
+            "consequence": {
+              "en": "Resolving uncertainty in advance removes the interpretive conflict the scene is designed to test.",
+              "nb": "Å løse usikkerheten på forhånd fjerner tolkningskonflikten scenen skal undersøke.",
+              "fr": "Résoudre l’incertitude d’avance supprime le conflit interprétatif étudié par la scène.",
+              "pt": "Resolver a incerteza antecipadamente elimina o conflito interpretativo que a cena investiga."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Use the second version as a definitive correction of the first, resolving every contradiction.",
+              "nb": "Bruk den andre versjonen som endelig korreksjon av den første og løs alle motsetninger.",
+              "fr": "Utilisez la seconde version comme correction définitive de la première, en résolvant chaque contradiction.",
+              "pt": "Use a segunda versão como correção definitiva da primeira, resolvendo todas as contradições."
+            },
+            "consequence": {
+              "en": "A definitive correction gives the viewer a stable account but closes the space for competing interpretations.",
+              "nb": "En endelig korreksjon gir seeren én stabil versjon, men lukker rommet for konkurrerende tolkninger.",
+              "fr": "Une correction définitive fournit un récit stable mais ferme l’espace des interprétations concurrentes.",
+              "pt": "Uma correção definitiva oferece uma versão estável mas fecha o espaço de interpretações concorrentes."
             }
           },
           {
@@ -2019,10 +2439,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Løchen's mountain triangle breaks narrative convention with direct address and a narrator whose reliability is uncertain. Construct two incompatible accounts of one event without confirming either. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Løchens trekantdrama i fjellet bryter fortellerkonvensjoner med direkte henvendelser og en usikker forteller. Bygg to uforenlige versjoner av én hendelse uten å bekrefte noen av dem. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Le triangle amoureux de Løchen en montagne rompt les conventions avec des adresses directes et un narrateur incertain. Construire deux versions incompatibles d’un événement sans en confirmer aucune. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "O triângulo amoroso de Løchen na montanha rompe convenções com interpelações diretas e um narrador incerto. Construir duas versões incompatíveis de um acontecimento sem confirmar nenhuma. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Løchen's mountain triangle breaks narrative convention with direct address and a narrator whose reliability is uncertain. Giving each version coherent dramatic evidence without privileging either lets the audience confront uncertainty; a definitive correction closes that interpretive space. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Løchens trekantdrama i fjellet bryter fortellerkonvensjoner med direkte henvendelser og en usikker forteller. Sammenhengende dramatisk belegg for begge versjoner, uten å privilegere én, lar publikum møte usikkerheten; en endelig korreksjon lukker tolkningsrommet. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Le triangle amoureux de Løchen en montagne rompt les conventions avec des adresses directes et un narrateur incertain. Donner à chaque version des éléments dramatiques cohérents sans en privilégier une confronte le public à l’incertitude ; une correction définitive ferme cet espace. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "O triângulo amoroso de Løchen na montanha rompe convenções com interpelações diretas e um narrador incerto. Dar a cada versão elementos dramáticos coerentes sem privilegiar uma confronta o público com a incerteza; uma correção definitiva fecha esse espaço. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2032,19 +2452,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_hunt_1959-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment develops the film's perspective?",
-          "nb": "Hvilket lydeksperiment utvikler filmens perspektiv?",
-          "fr": "Quelle expérience sonore développe le point de vue du film ?",
-          "pt": "Que experiência sonora desenvolve a perspetiva do filme?"
+          "en": "How could a narrator's voice produce a second, conflicting layer of meaning over the images?",
+          "nb": "Hvordan kan fortellerstemmen skape et nytt, motstridende betydningslag over bildene?",
+          "fr": "Comment la voix du narrateur peut-elle produire un second niveau de sens contradictoire avec les images ?",
+          "pt": "Como pode a voz do narrador produzir uma segunda camada de sentido em conflito com as imagens?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Give the narrator an explanatory introduction that establishes one authoritative version of events.",
+              "nb": "Gi fortelleren en forklarende innledning som etablerer én autoritativ hendelsesversjon.",
+              "fr": "Donnez au narrateur une introduction explicative établissant une version incontestable des faits.",
+              "pt": "Dê ao narrador uma introdução explicativa que estabeleça uma versão incontestável dos acontecimentos."
+            },
+            "consequence": {
+              "en": "An authoritative introduction fixes an interpretation before the audience has encountered conflicting visual evidence.",
+              "nb": "En autoritativ innledning fastsetter tolkningen før publikum har møtt motstridende visuelt belegg.",
+              "fr": "Une introduction autoritaire fixe l’interprétation avant la rencontre avec des éléments visuels contradictoires.",
+              "pt": "Uma introdução autoritária fixa a interpretação antes do contacto com elementos visuais contraditórios."
             }
           },
           {
@@ -2063,15 +2489,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "La fortellerstemmen bare beskrive det som allerede er synlig.",
               "fr": "Faire décrire à la voix uniquement ce qui est visible.",
               "pt": "Fazer a voz descrever apenas o que já é visível."
+            },
+            "consequence": {
+              "en": "Literal description adds little independent information and leaves the reliability of narration untested.",
+              "nb": "Bokstavelig beskrivelse tilfører lite selvstendig informasjon og lar fortellerens pålitelighet stå uprøvd.",
+              "fr": "La description littérale apporte peu d’information indépendante et ne teste pas la fiabilité narrative.",
+              "pt": "A descrição literal acrescenta pouca informação independente e não testa a fiabilidade narrativa."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Løchen's mountain triangle breaks narrative convention with direct address and a narrator whose reliability is uncertain. Experiment with narration that contradicts rather than repeats the image. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Løchens trekantdrama i fjellet bryter fortellerkonvensjoner med direkte henvendelser og en usikker forteller. Eksperimenter med fortellerstemme som motsier bildet i stedet for å gjenta det. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Le triangle amoureux de Løchen en montagne rompt les conventions avec des adresses directes et un narrateur incertain. Expérimenter une voix narrative qui contredit plutôt que répète l’image. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "O triângulo amoroso de Løchen na montanha rompe convenções com interpelações diretas e um narrador incerto. Experimentar uma voz narrativa que contradiz a imagem em vez de a repetir. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Løchen's mountain triangle breaks narrative convention with direct address and a narrator whose reliability is uncertain. A productive mismatch between words and images makes the reliability of narration itself a question; a literal description merely duplicates visible information. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Løchens trekantdrama i fjellet bryter fortellerkonvensjoner med direkte henvendelser og en usikker forteller. Et produktivt misforhold mellom ord og bilder gjør fortellerens pålitelighet til et spørsmål; bokstavelig beskrivelse gjentar bare synlig informasjon. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Le triangle amoureux de Løchen en montagne rompt les conventions avec des adresses directes et un narrateur incertain. Un décalage productif entre les mots et les images interroge la fiabilité de la narration ; une description littérale ne fait que répéter l’information visible. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "O triângulo amoroso de Løchen na montanha rompe convenções com interpelações diretas e um narrador incerto. Um desfasamento produtivo entre palavras e imagens questiona a fiabilidade da narração; uma descrição literal apenas repete informação visível. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2107,10 +2539,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_hunger_1966-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "How can a city encounter be framed to communicate the writer's changing perception of his surroundings?",
+          "nb": "Hvordan kan et møte i byen filmes slik at forfatterens skiftende oppfatning av omgivelsene blir merkbar?",
+          "fr": "Comment cadrer une rencontre urbaine pour communiquer la perception changeante de l’écrivain ?",
+          "pt": "Como enquadrar um encontro urbano para comunicar a perceção mutável do escritor?"
         },
         "options": [
           {
@@ -2120,15 +2552,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Gi hvert møte det distanserte perspektivet til en objektiv nyhetsreportasje.",
               "fr": "Donner à chaque rencontre le regard détaché d’un reportage objectif.",
               "pt": "Dar a cada encontro o olhar distante de uma reportagem objetiva."
+            },
+            "consequence": {
+              "en": "A detached reportorial viewpoint can conceal the writer's changing subjective experience.",
+              "nb": "Et distansert reportasjeperspektiv kan skjule forfatterens skiftende subjektive erfaring.",
+              "fr": "Un point de vue journalistique distant peut masquer l’expérience subjective changeante de l’écrivain.",
+              "pt": "Um ponto de vista jornalístico distante pode ocultar a experiência subjetiva variável do escritor."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Maintain the same stable viewpoint throughout every encounter, even as the writer's perception changes.",
+              "nb": "Behold samme stabile synsvinkel gjennom alle møter, selv når forfatterens persepsjon endres.",
+              "fr": "Conservez le même point de vue stable dans chaque rencontre, même lorsque la perception de l’écrivain change.",
+              "pt": "Mantenha o mesmo ponto de vista estável em todos os encontros, mesmo quando a perceção do escritor muda."
+            },
+            "consequence": {
+              "en": "A stable viewpoint helps continuity but offers fewer visual means to express changes in perception.",
+              "nb": "En stabil synsvinkel hjelper kontinuiteten, men gir færre visuelle midler til å uttrykke endringer i persepsjon.",
+              "fr": "Un point de vue stable favorise la continuité mais offre moins de moyens visuels d’exprimer la perception changeante.",
+              "pt": "Um ponto de vista estável favorece continuidade mas oferece menos meios visuais de expressar mudanças de perceção."
             }
           },
           {
@@ -2143,10 +2587,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Per Oscarsson won the Cannes acting prize; Henning Kristiansen photographed the film and Krzysztof Komeda composed its music. Let urban encounters reflect the writer's unstable perception. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Per Oscarsson vant skuespillerprisen i Cannes; Henning Kristiansen sto for foto og Krzysztof Komeda for musikken. La møter i byen gjenspeile forfatterens ustabile persepsjon. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Per Oscarsson a remporté le prix d’interprétation à Cannes ; Henning Kristiansen signe l’image et Krzysztof Komeda la musique. Faire refléter la perception instable de l’écrivain par les rencontres urbaines. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Per Oscarsson venceu o prémio de interpretação em Cannes; Henning Kristiansen assinou a fotografia e Krzysztof Komeda a música. Fazer os encontros urbanos refletirem a perceção instável do escritor. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Per Oscarsson won the Cannes acting prize; Henning Kristiansen photographed the film and Krzysztof Komeda composed its music. Changes in distance, attention and framing can make perception part of the drama; an invariant observational viewpoint weakens that subjectivity. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Per Oscarsson vant skuespillerprisen i Cannes; Henning Kristiansen sto for foto og Krzysztof Komeda for musikken. Endringer i avstand, oppmerksomhet og utsnitt kan gjøre persepsjonen til en del av dramaet; en uforanderlig observerende synsvinkel svekker subjektiviteten. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Per Oscarsson a remporté le prix d’interprétation à Cannes ; Henning Kristiansen signe l’image et Krzysztof Komeda la musique. Les variations de distance, d’attention et de cadrage peuvent intégrer la perception au drame ; un point de vue observationnel invariable affaiblit cette subjectivité. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Per Oscarsson venceu o prémio de interpretação em Cannes; Henning Kristiansen assinou a fotografia e Krzysztof Komeda a música. Variações de distância, atenção e enquadramento podem integrar a perceção no drama; um ponto de vista observacional invariável enfraquece essa subjetividade. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2156,19 +2600,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_hunger_1966-research",
         "area": "research",
         "prompt": {
-          "en": "Which research or rehearsal approach best addresses this case?",
-          "nb": "Hvilken research- eller prøveform passer best her?",
-          "fr": "Quelle approche de recherche ou de répétition convient le mieux ?",
-          "pt": "Que abordagem de pesquisa ou ensaio é mais adequada?"
+          "en": "How should rehearsals communicate exhaustion while safeguarding the performer's physical wellbeing?",
+          "nb": "Hvordan bør prøvene formidle utmattelse samtidig som skuespillerens fysiske helse ivaretas?",
+          "fr": "Comment les répétitions doivent-elles communiquer l’épuisement tout en protégeant la santé physique de l’interprète ?",
+          "pt": "Como devem os ensaios comunicar o esgotamento protegendo a saúde física do intérprete?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Concentrate rehearsals on the external appearance of exhaustion, without testing changes in attention and behavior.",
+              "nb": "Konsentrer prøvene om utmattelsens ytre uttrykk, uten å prøve endringer i oppmerksomhet og atferd.",
+              "fr": "Concentrez les répétitions sur l’apparence extérieure de l’épuisement sans travailler l’attention ni le comportement.",
+              "pt": "Concentre os ensaios na aparência exterior do esgotamento, sem testar alterações da atenção e do comportamento."
+            },
+            "consequence": {
+              "en": "An appearance-only rehearsal may produce convincing makeup but misses changes in attention, movement and behavior.",
+              "nb": "En prøve som bare gjelder utseende kan gi troverdig sminke, men overser endringer i oppmerksomhet, bevegelse og atferd.",
+              "fr": "Une répétition centrée sur l’apparence peut produire un maquillage crédible mais omet attention, mouvement et comportement.",
+              "pt": "Um ensaio centrado na aparência pode produzir maquilhagem convincente mas omite atenção, movimento e comportamento."
             }
           },
           {
@@ -2187,15 +2637,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Gjør reell matmangel til et castingkrav.",
               "fr": "Faire de la privation réelle une condition de casting.",
               "pt": "Tornar a privação real uma condição de seleção."
+            },
+            "consequence": {
+              "en": "Requiring actual deprivation is unsafe and unnecessary for an expressive performance.",
+              "nb": "Å kreve reell matmangel er utrygt og unødvendig for uttrykksfullt skuespill.",
+              "fr": "Exiger une privation réelle est dangereux et inutile pour un jeu expressif.",
+              "pt": "Exigir privação real é perigoso e desnecessário para uma interpretação expressiva."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Per Oscarsson won the Cannes acting prize; Henning Kristiansen photographed the film and Krzysztof Komeda composed its music. Rehearse physical exhaustion safely through performance and makeup, not deprivation. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Per Oscarsson vant skuespillerprisen i Cannes; Henning Kristiansen sto for foto og Krzysztof Komeda for musikken. Øv på fysisk utmattelse trygt gjennom spill og sminke, ikke matmangel. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Per Oscarsson a remporté le prix d’interprétation à Cannes ; Henning Kristiansen signe l’image et Krzysztof Komeda la musique. Répéter l’épuisement en sécurité par le jeu et le maquillage, sans privation. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Per Oscarsson venceu o prémio de interpretação em Cannes; Henning Kristiansen assinou a fotografia e Krzysztof Komeda a música. Ensaiar a exaustão em segurança através da interpretação e maquilhagem, sem privação. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Per Oscarsson won the Cannes acting prize; Henning Kristiansen photographed the film and Krzysztof Komeda composed its music. Safe performance methods can express exhaustion through attention, posture and makeup; physical deprivation is neither necessary nor an acceptable shortcut. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Per Oscarsson vant skuespillerprisen i Cannes; Henning Kristiansen sto for foto og Krzysztof Komeda for musikken. Trygge spillmetoder kan uttrykke utmattelse gjennom oppmerksomhet, holdning og sminke; fysisk deprivasjon er verken nødvendig eller en akseptabel snarvei. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Per Oscarsson a remporté le prix d’interprétation à Cannes ; Henning Kristiansen signe l’image et Krzysztof Komeda la musique. Des méthodes de jeu sûres expriment l’épuisement par l’attention, la posture et le maquillage ; la privation physique n’est ni nécessaire ni acceptable. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Per Oscarsson venceu o prémio de interpretação em Cannes; Henning Kristiansen assinou a fotografia e Krzysztof Komeda a música. Métodos de interpretação seguros exprimem o esgotamento pela atenção, postura e maquilhagem; a privação física não é necessária nem aceitável. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2205,10 +2661,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_hunger_1966-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment develops the film's perspective?",
-          "nb": "Hvilket lydeksperiment utvikler filmens perspektiv?",
-          "fr": "Quelle expérience sonore développe le point de vue du film ?",
-          "pt": "Que experiência sonora desenvolve a perspetiva do filme?"
+          "en": "Which musical experiment could reinforce the writer's subjective experience without explaining every encounter?",
+          "nb": "Hvilket musikalsk eksperiment kan styrke forfatterens subjektive erfaring uten å forklare hvert møte?",
+          "fr": "Quelle expérience musicale peut renforcer l’expérience subjective de l’écrivain sans expliquer chaque rencontre ?",
+          "pt": "Que experiência musical pode reforçar a experiência subjetiva do escritor sem explicar cada encontro?"
         },
         "options": [
           {
@@ -2227,24 +2683,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk identisk munter musikk til alle scener.",
               "fr": "Employer la même musique joyeuse dans chaque scène.",
               "pt": "Usar música alegre idêntica em todas as cenas."
+            },
+            "consequence": {
+              "en": "Uniformly cheerful music imposes the same mood regardless of the writer's changing perception.",
+              "nb": "Gjennomgående munter musikk påtvinger samme stemning uavhengig av forfatterens skiftende persepsjon.",
+              "fr": "Une musique uniformément joyeuse impose la même humeur malgré la perception changeante de l’écrivain.",
+              "pt": "Música uniformemente alegre impõe o mesmo estado apesar da perceção variável do escritor."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Assign a separate objective musical theme to each street location rather than following subjective experience.",
+              "nb": "Gi hvert byrom et eget objektivt musikktema fremfor å følge den subjektive opplevelsen.",
+              "fr": "Attribuez un thème musical objectif à chaque rue plutôt que de suivre l’expérience subjective.",
+              "pt": "Atribua um tema musical objetivo a cada rua em vez de seguir a experiência subjetiva."
+            },
+            "consequence": {
+              "en": "Location-specific themes aid geographical orientation but shift attention from inner experience to external places.",
+              "nb": "Stedsspesifikke temaer hjelper geografisk orientering, men flytter oppmerksomheten fra indre erfaring til ytre steder.",
+              "fr": "Des thèmes par lieu facilitent l’orientation mais déplacent l’attention de l’expérience intérieure vers les lieux.",
+              "pt": "Temas por local ajudam a orientação mas desviam a atenção da experiência interior para os lugares."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Per Oscarsson won the Cannes acting prize; Henning Kristiansen photographed the film and Krzysztof Komeda composed its music. Test a restrained musical motif against the writer's subjective city experience. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Per Oscarsson vant skuespillerprisen i Cannes; Henning Kristiansen sto for foto og Krzysztof Komeda for musikken. Prøv et tilbakeholdent musikalsk motiv mot forfatterens subjektive byopplevelse. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Per Oscarsson a remporté le prix d’interprétation à Cannes ; Henning Kristiansen signe l’image et Krzysztof Komeda la musique. Tester un motif musical discret face à l’expérience urbaine subjective de l’écrivain. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Per Oscarsson venceu o prémio de interpretação em Cannes; Henning Kristiansen assinou a fotografia e Krzysztof Komeda a música. Testar um motivo musical contido perante a experiência urbana subjetiva do escritor. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Per Oscarsson won the Cannes acting prize; Henning Kristiansen photographed the film and Krzysztof Komeda composed its music. A restrained recurring motif can shift in meaning with the character's state; assigning music to locations alone makes the soundtrack a geographical label. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Per Oscarsson vant skuespillerprisen i Cannes; Henning Kristiansen sto for foto og Krzysztof Komeda for musikken. Et tilbakeholdent, tilbakevendende motiv kan skifte betydning med figurens tilstand; musikk knyttet bare til steder gjør lydsporet til en geografisk merkelapp. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Per Oscarsson a remporté le prix d’interprétation à Cannes ; Henning Kristiansen signe l’image et Krzysztof Komeda la musique. Un motif récurrent discret peut changer de sens avec l’état du personnage ; associer la musique uniquement aux lieux réduit le son à une étiquette géographique. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Per Oscarsson venceu o prémio de interpretação em Cannes; Henning Kristiansen assinou a fotografia e Krzysztof Komeda a música. Um motivo recorrente discreto pode mudar de significado com o estado da personagem; associar música apenas aos locais reduz o som a uma etiqueta geográfica. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2280,19 +2748,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_remonstrance_1972-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment develops this narrative form?",
-          "nb": "Hvilket klippeeksperiment utvikler denne fortellerformen?",
-          "fr": "Quelle expérience de montage développe cette forme narrative ?",
-          "pt": "Que experiência de montagem desenvolve esta forma narrativa?"
+          "en": "How should five interchangeable film modules be designed if they must remain intelligible in different orders?",
+          "nb": "Hvordan bør fem ombyttbare filmmoduler utformes dersom de skal være forståelige i ulike rekkefølger?",
+          "fr": "Comment concevoir cinq modules filmiques interchangeables pour qu’ils restent intelligibles dans des ordres différents ?",
+          "pt": "Como conceber cinco módulos fílmicos intercambiáveis para continuarem inteligíveis em ordens diferentes?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Build five modules around a single escalating plot that must always preserve their original order.",
+              "nb": "Bygg fem moduler rundt ett eskalerende plott som alltid krever den opprinnelige rekkefølgen.",
+              "fr": "Construisez cinq modules autour d’une intrigue croissante exigeant toujours leur ordre initial.",
+              "pt": "Construa cinco módulos em torno de um enredo crescente que exija sempre a ordem inicial."
+            },
+            "consequence": {
+              "en": "A single escalating plot can be effective in a fixed cut but restricts the permutations these modules are meant to support.",
+              "nb": "Ett eskalerende plott kan fungere i en fast versjon, men begrenser permutasjonene modulene skal tillate.",
+              "fr": "Une intrigue croissante fonctionne dans un montage fixe mais restreint les permutations attendues.",
+              "pt": "Um enredo crescente funciona numa montagem fixa mas restringe as permutações pretendidas."
             }
           },
           {
@@ -2311,15 +2785,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Gjør hver modul avhengig av én obligatorisk foregående modul.",
               "fr": "Rendre chaque module dépendant d’un module précédent obligatoire.",
               "pt": "Tornar cada módulo dependente de um módulo anterior obrigatório."
+            },
+            "consequence": {
+              "en": "A mandatory predecessor makes modules dependent on one fixed order and undermines the formal experiment.",
+              "nb": "En obligatorisk forgjenger gjør modulene avhengige av én fast rekkefølge og undergraver formeeksperimentet.",
+              "fr": "Un prédécesseur obligatoire rend les modules dépendants d’un ordre fixe et compromet l’expérience formelle.",
+              "pt": "Um predecessor obrigatório torna os módulos dependentes de uma ordem fixa e compromete a experiência formal."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Five reels can be screened in different orders, yielding 120 possible sequences. Design five modules with beginnings and endings that remain intelligible in different orders. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Fem filmruller kan vises i ulik rekkefølge, noe som gir 120 mulige sekvenser. Utform fem moduler med begynnelser og avslutninger som gir mening i ulik rekkefølge. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Cinq bobines peuvent être projetées dans différents ordres, donnant 120 séquences possibles. Concevoir cinq modules dont les débuts et fins restent intelligibles dans différents ordres. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Cinco bobinas podem ser projetadas em ordens diferentes, criando 120 sequências possíveis. Conceber cinco módulos cujos inícios e finais permanecem inteligíveis em ordens diferentes. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Five reels can be screened in different orders, yielding 120 possible sequences. Each module needs enough internal orientation and open connections to neighboring modules; a strictly dependent plot defeats the variable-order experiment. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Fem filmruller kan vises i ulik rekkefølge, noe som gir 120 mulige sekvenser. Hver modul trenger tilstrekkelig intern orientering og åpne forbindelser til nabomoduler; et strengt avhengig plott motvirker eksperimentet med variabel rekkefølge. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Cinq bobines peuvent être projetées dans différents ordres, donnant 120 séquences possibles. Chaque module exige une orientation interne suffisante et des liens ouverts avec les autres ; une intrigue strictement dépendante contrarie l’expérience d’ordre variable. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Cinco bobinas podem ser projetadas em ordens diferentes, criando 120 sequências possíveis. Cada módulo exige orientação interna suficiente e ligações abertas aos restantes; um enredo estritamente dependente contraria a experiência de ordem variável. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2329,10 +2809,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_remonstrance_1972-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "How can a filmed scene make the relationship between the crew's working space and the fiction visible?",
+          "nb": "Hvordan kan en filmscene synliggjøre forholdet mellom stabens arbeidsrom og fiksjonen?",
+          "fr": "Comment une scène filmée peut-elle rendre visible le rapport entre l’espace de travail de l’équipe et la fiction ?",
+          "pt": "Como pode uma cena filmada tornar visível a relação entre o espaço de trabalho da equipa e a ficção?"
         },
         "options": [
           {
@@ -2351,24 +2831,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fjern alle spor av filmstaben.",
               "fr": "Supprimer toute trace de l’équipe de tournage.",
               "pt": "Eliminar todos os vestígios da equipa de filmagem."
+            },
+            "consequence": {
+              "en": "Hiding the crew removes the visible contrast between filmmaking and the fiction it creates.",
+              "nb": "Å skjule filmstaben fjerner den synlige kontrasten mellom filmarbeidet og fiksjonen det skaper.",
+              "fr": "Cacher l’équipe supprime le contraste visible entre fabrication du film et fiction créée.",
+              "pt": "Ocultar a equipa elimina o contraste visível entre a produção do filme e a ficção criada."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Use a consistent transparent fiction style so viewers cannot distinguish the crew's perspective from the characters'.",
+              "nb": "Bruk et konsekvent illusjonistisk fiksjonsuttrykk slik at stabens og rollefigurenes perspektiv ikke kan skilles.",
+              "fr": "Adoptez une fiction transparente empêchant de distinguer le point de vue de l’équipe de celui des personnages.",
+              "pt": "Adote uma ficção transparente que impeça distinguir a perspetiva da equipa da das personagens."
+            },
+            "consequence": {
+              "en": "Transparent illusion can sustain immersion but makes a deliberate overlap between the two levels difficult to recognize.",
+              "nb": "Et illusjonistisk uttrykk kan bevare innlevelsen, men gjør en bevisst overlapping mellom nivåene vanskelig å gjenkjenne.",
+              "fr": "Une illusion transparente maintient l’immersion mais rend difficile à reconnaître un chevauchement délibéré des niveaux.",
+              "pt": "Uma ilusão transparente mantém a imersão mas dificulta reconhecer uma sobreposição deliberada dos níveis."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Five reels can be screened in different orders, yielding 120 possible sequences. Distinguish a film crew's working space from the political fiction it stages, then test their overlap. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Fem filmruller kan vises i ulik rekkefølge, noe som gir 120 mulige sekvenser. Skill filmstabens arbeidsrom fra den politiske fiksjonen den iscenesetter, og prøv deretter overlapping. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Cinq bobines peuvent être projetées dans différents ordres, donnant 120 séquences possibles. Distinguer l’espace de travail de l’équipe de la fiction politique qu’elle met en scène, puis tester leur chevauchement. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Cinco bobinas podem ser projetadas em ordens diferentes, criando 120 sequências possíveis. Distinguir o espaço de trabalho da equipa da ficção política que encena e testar a sobreposição. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Five reels can be screened in different orders, yielding 120 possible sequences. Establishing distinguishable layers lets a later overlap become an intentional formal intervention; hiding the crew removes the contrast the experiment investigates. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Fem filmruller kan vises i ulik rekkefølge, noe som gir 120 mulige sekvenser. Å etablere adskilte nivåer gjør en senere overlapping til et bevisst formgrep; å skjule staben fjerner kontrasten eksperimentet undersøker. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Cinq bobines peuvent être projetées dans différents ordres, donnant 120 séquences possibles. Établir des niveaux distincts permet un chevauchement intentionnel ; dissimuler l’équipe supprime le contraste étudié par l’expérience. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Cinco bobinas podem ser projetadas em ordens diferentes, criando 120 sequências possíveis. Estabelecer níveis distintos permite uma sobreposição intencional; ocultar a equipa elimina o contraste investigado pela experiência. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2378,10 +2870,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_remonstrance_1972-research",
         "area": "research",
         "prompt": {
-          "en": "Which research or rehearsal approach best addresses this case?",
-          "nb": "Hvilken research- eller prøveform passer best her?",
-          "fr": "Quelle approche de recherche ou de répétition convient le mieux ?",
-          "pt": "Que abordagem de pesquisa ou ensaio é mais adequada?"
+          "en": "How can a production team test whether changing the reel order changes the political meaning rather than just the duration?",
+          "nb": "Hvordan kan filmteamet teste om en endret aktrekkefølge påvirker den politiske meningen og ikke bare spilletiden?",
+          "fr": "Comment une équipe peut-elle vérifier si l’ordre des bobines modifie le sens politique plutôt que la seule durée ?",
+          "pt": "Como pode uma equipa testar se a ordem das bobinas altera o sentido político e não apenas a duração?"
         },
         "options": [
           {
@@ -2391,15 +2883,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Anta at alle 120 rekkefølger nødvendigvis gir identisk mening.",
               "fr": "Supposer que les 120 ordres produisent nécessairement un sens identique.",
               "pt": "Supor que as 120 ordens produzem necessariamente um sentido idêntico."
+            },
+            "consequence": {
+              "en": "Assuming identical meaning predetermines the result and leaves the experiment unexamined.",
+              "nb": "Å anta identisk mening bestemmer resultatet på forhånd og lar eksperimentet stå uundersøkt.",
+              "fr": "Supposer un sens identique prédétermine le résultat et laisse l’expérience sans examen.",
+              "pt": "Supor sentido idêntico predetermina o resultado e deixa a experiência por examinar."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Compare the two cuts only by duration, excluding changes in meaning or audience interpretation.",
+              "nb": "Sammenlign de to klippene bare etter spilletid, uten å vurdere mening eller publikums tolkning.",
+              "fr": "Comparez les deux montages uniquement par leur durée, sans examiner leur sens ni leur interprétation.",
+              "pt": "Compare as duas montagens apenas pela duração, sem analisar o sentido ou a interpretação do público."
+            },
+            "consequence": {
+              "en": "Runtime alone cannot capture changes in emphasis, association or political interpretation between arrangements.",
+              "nb": "Spilletid alene fanger ikke endringer i vektlegging, assosiasjoner eller politisk tolkning mellom rekkefølger.",
+              "fr": "La durée seule ne saisit pas les changements d’accent, d’association ou d’interprétation politique.",
+              "pt": "A duração não capta por si só mudanças de ênfase, associação ou interpretação política."
             }
           },
           {
@@ -2414,10 +2918,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Five reels can be screened in different orders, yielding 120 possible sequences. Compare two reel orders and record how each changes the political interpretation. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Fem filmruller kan vises i ulik rekkefølge, noe som gir 120 mulige sekvenser. Sammenlign to rullerekkefølger og noter hvordan de endrer den politiske tolkningen. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Cinq bobines peuvent être projetées dans différents ordres, donnant 120 séquences possibles. Comparer deux ordres de bobines et noter leurs effets sur l’interprétation politique. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Cinco bobinas podem ser projetadas em ordens diferentes, criando 120 sequências possíveis. Comparar duas ordens de bobinas e registar os efeitos na interpretação política. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Five reels can be screened in different orders, yielding 120 possible sequences. Comparing specific transitions and recording interpretation in two arrangements reveals how juxtaposition changes meaning; runtime comparison alone cannot answer that question. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Fem filmruller kan vises i ulik rekkefølge, noe som gir 120 mulige sekvenser. Sammenligning av konkrete overganger og registrering av tolkning i to rekkefølger viser hvordan sammenstilling endrer mening; spilletid alene kan ikke besvare spørsmålet. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Cinq bobines peuvent être projetées dans différents ordres, donnant 120 séquences possibles. Comparer les transitions et noter les interprétations de deux ordres montre comment la juxtaposition modifie le sens ; la durée seule ne répond pas à la question. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Cinco bobinas podem ser projetadas em ordens diferentes, criando 120 sequências possíveis. Comparar transições e registar interpretações em duas ordens mostra como a justaposição altera o sentido; a duração não responde à questão. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2453,10 +2957,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_pinchcliffe_grand_prix_1975-animation",
         "area": "animation",
         "prompt": {
-          "en": "Which animation method supports this exercise?",
-          "nb": "Hvilken animasjonsmetode støtter øvelsen?",
-          "fr": "Quelle méthode d’animation sert cet exercice ?",
-          "pt": "Que método de animação serve este exercício?"
+          "en": "What animation workflow gives precise control over the acceleration and timing of miniature action?",
+          "nb": "Hvilken animasjonsarbeidsflyt gir presis kontroll over akselerasjon og timing i miniatyrhandlingen?",
+          "fr": "Quel processus d’animation permet un contrôle précis de l’accélération et du rythme de l’action miniature ?",
+          "pt": "Que processo de animação permite controlar com precisão a aceleração e o ritmo da ação em miniatura?"
         },
         "options": [
           {
@@ -2475,24 +2979,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Flytt dukken tilfeldig mellom eksponeringer.",
               "fr": "Déplacer la marionnette au hasard entre les expositions.",
               "pt": "Mover a marioneta aleatoriamente entre exposições."
+            },
+            "consequence": {
+              "en": "Random changes in position produce inconsistent motion and undermine planned timing.",
+              "nb": "Tilfeldige posisjonsendringer gir ujevn bevegelse og undergraver planlagt timing.",
+              "fr": "Des déplacements aléatoires produisent un mouvement incohérent et compromettent le rythme prévu.",
+              "pt": "Deslocamentos aleatórios produzem movimento incoerente e comprometem o ritmo planeado."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Record the miniature action continuously at a fixed speed, with no frame-by-frame timing control.",
+              "nb": "Ta opp miniatyrhandlingen kontinuerlig i fast hastighet, uten kontroll over timingen bilde for bilde.",
+              "fr": "Filmez l’action miniature en continu à vitesse fixe, sans contrôle du rythme image par image.",
+              "pt": "Filme a ação em miniatura continuamente a velocidade fixa, sem controlo do ritmo fotograma a fotograma."
+            },
+            "consequence": {
+              "en": "Continuous capture can record fluid motion but offers less direct control of each miniature movement between exposures.",
+              "nb": "Kontinuerlig opptak kan gi flytende bevegelse, men mindre direkte kontroll over hver miniatyrbevegelse mellom eksponeringer.",
+              "fr": "La captation continue enregistre un mouvement fluide mais contrôle moins directement chaque déplacement miniature entre expositions.",
+              "pt": "A captação contínua regista movimento fluido mas controla menos diretamente cada deslocamento em miniatura entre exposições."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Caprino combined real-time puppetry with frame-by-frame animation and front projection; Sandemose built the racing car model. Use frame-by-frame increments for a precisely timed miniature action. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Caprino kombinerte sanntidsdukkespill med enkeltbildeanimasjon og frontprojeksjon; Sandemose bygget racerbilen i modell. Bruk enkeltbildebevegelser til en presist tidsstyrt miniatyrhandling. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Caprino combinait marionnettes en temps réel, animation image par image et projection frontale ; Sandemose construisit le modèle de voiture. Utiliser des incréments image par image pour une action miniature précisément rythmée. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Caprino combinou marionetas em tempo real, animação fotograma a fotograma e projeção frontal; Sandemose construiu o modelo do carro. Usar incrementos fotograma a fotograma para uma ação em miniatura com ritmo preciso. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Caprino combined real-time puppetry with frame-by-frame animation and front projection; Sandemose built the racing car model. Frame-by-frame displacement allows a planned acceleration curve and consistent timing; continuous filming cannot provide that same control over each exposure. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Caprino kombinerte sanntidsdukkespill med enkeltbildeanimasjon og frontprojeksjon; Sandemose bygget racerbilen i modell. Forskyvning bilde for bilde gir en planlagt akselerasjonskurve og konsekvent timing; kontinuerlig filming gir ikke tilsvarende kontroll over hver eksponering. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Caprino combinait marionnettes en temps réel, animation image par image et projection frontale ; Sandemose construisit le modèle de voiture. Le déplacement image par image permet une courbe d’accélération planifiée et un rythme constant ; filmer en continu n’offre pas le même contrôle de chaque exposition. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Caprino combinou marionetas em tempo real, animação fotograma a fotograma e projeção frontal; Sandemose construiu o modelo do carro. O deslocamento fotograma a fotograma permite planear a curva de aceleração e o ritmo; filmar continuamente não oferece o mesmo controlo de cada exposição. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2502,10 +3018,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_pinchcliffe_grand_prix_1975-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "What camera test reveals whether a projected background and a foreground puppet look like one coherent space?",
+          "nb": "Hvilken kameratest avdekker om en projisert bakgrunn og en dukke i forgrunnen framstår som ett sammenhengende rom?",
+          "fr": "Quel essai caméra révèle si un fond projeté et une marionnette au premier plan forment un espace cohérent ?",
+          "pt": "Que teste de câmara revela se um fundo projetado e uma marioneta em primeiro plano formam um espaço coerente?"
         },
         "options": [
           {
@@ -2515,15 +3031,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Ignorer perspektiv og lyskontinuitet mellom dukke og bakgrunn.",
               "fr": "Ignorer la continuité de perspective et de lumière entre marionnette et fond.",
               "pt": "Ignorar a continuidade de perspetiva e luz entre marioneta e fundo."
+            },
+            "consequence": {
+              "en": "Inconsistent scale or light can reveal that the puppet and background occupy different image layers.",
+              "nb": "Ulik skala eller lys kan avsløre at dukken og bakgrunnen befinner seg i ulike bildenivåer.",
+              "fr": "Une échelle ou lumière incohérente peut révéler que la marionnette et le fond occupent des couches distinctes.",
+              "pt": "Escala ou luz incoerentes podem revelar que marioneta e fundo ocupam camadas distintas."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Prepare the background and puppet lighting separately and approve the elements before combining them.",
+              "nb": "Forbered bakgrunn og dukkebelysning hver for seg og godkjenn elementene før de settes sammen.",
+              "fr": "Préparez séparément l’arrière-plan et l’éclairage de la marionnette, puis validez-les avant assemblage.",
+              "pt": "Prepare separadamente o fundo e a luz da marioneta e aprove-os antes da composição."
+            },
+            "consequence": {
+              "en": "Separate approval postpones detection of perspective and lighting mismatches until the composite is assembled.",
+              "nb": "Separat godkjenning utsetter oppdagelsen av perspektiv- og lysavvik til komposisjonen er satt sammen.",
+              "fr": "Une validation séparée reporte la détection des écarts de perspective et de lumière à l’assemblage final.",
+              "pt": "Aprovação separada adia a deteção de diferenças de perspetiva e luz até à composição final."
             }
           },
           {
@@ -2538,10 +3066,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Caprino combined real-time puppetry with frame-by-frame animation and front projection; Sandemose built the racing car model. Test alignment of a projected background and a foreground puppet. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Caprino kombinerte sanntidsdukkespill med enkeltbildeanimasjon og frontprojeksjon; Sandemose bygget racerbilen i modell. Test justering av projisert bakgrunn mot en dukke i forgrunnen. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Caprino combinait marionnettes en temps réel, animation image par image et projection frontale ; Sandemose construisit le modèle de voiture. Tester l’alignement d’un fond projeté et d’une marionnette au premier plan. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Caprino combinou marionetas em tempo real, animação fotograma a fotograma e projeção frontal; Sandemose construiu o modelo do carro. Testar o alinhamento de um fundo projetado com uma marioneta em primeiro plano. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Caprino combined real-time puppetry with frame-by-frame animation and front projection; Sandemose built the racing car model. A combined test exposes mismatches in perspective, scale and lighting that are invisible when the elements are approved separately. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Caprino kombinerte sanntidsdukkespill med enkeltbildeanimasjon og frontprojeksjon; Sandemose bygget racerbilen i modell. En samlet test avdekker misforhold i perspektiv, skala og lys som ikke oppdages når elementene godkjennes hver for seg. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Caprino combinait marionnettes en temps réel, animation image par image et projection frontale ; Sandemose construisit le modèle de voiture. Un essai combiné révèle les écarts de perspective, d’échelle et d’éclairage invisibles lorsque les éléments sont validés séparément. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Caprino combinou marionetas em tempo real, animação fotograma a fotograma e projeção frontal; Sandemose construiu o modelo do carro. Um teste combinado revela desajustes de perspetiva, escala e iluminação invisíveis quando os elementos são aprovados separadamente. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2551,19 +3079,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_pinchcliffe_grand_prix_1975-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment develops this narrative form?",
-          "nb": "Hvilket klippeeksperiment utvikler denne fortellerformen?",
-          "fr": "Quelle expérience de montage développe cette forme narrative ?",
-          "pt": "Que experiência de montagem desenvolve esta forma narrativa?"
+          "en": "How can a miniature race montage become faster without making the track and competitors' positions impossible to follow?",
+          "nb": "Hvordan kan en miniatyr-løpsmontasje få høyere tempo uten at banen og konkurrentenes posisjoner blir umulige å følge?",
+          "fr": "Comment accélérer le montage d’une course miniature sans perdre la lisibilité du circuit et de la position des concurrents ?",
+          "pt": "Como acelerar a montagem de uma corrida em miniatura sem perder a leitura da pista e das posições dos concorrentes?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Open with a fast succession of vehicle details and postpone the track's spatial layout until the finish.",
+              "nb": "Åpne med raske bildetaljer og utsett oversikten over banen til målgang.",
+              "fr": "Ouvrez sur une succession rapide de détails des voitures et reportez la géographie du circuit à l’arrivée.",
+              "pt": "Comece com detalhes rápidos dos carros e adie a geografia da pista até à chegada."
+            },
+            "consequence": {
+              "en": "An opening burst of details creates energy but gives viewers no spatial map for interpreting those details.",
+              "nb": "En åpning med mange detaljer skaper energi, men gir seeren ikke noe romlig kart for å tolke dem.",
+              "fr": "Une ouverture riche en détails crée de l’énergie mais ne donne aucun repère spatial pour les interpréter.",
+              "pt": "Uma abertura rica em detalhes cria energia mas não dá referências espaciais para os interpretar."
             }
           },
           {
@@ -2582,15 +3116,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Gjør alle kjøreretninger og posisjoner tilfeldige.",
               "fr": "Rendre aléatoires toutes les directions et positions de course.",
               "pt": "Tornar aleatórias todas as direções e posições da corrida."
+            },
+            "consequence": {
+              "en": "Randomized directions and positions make it difficult to follow the competitors' relative progress.",
+              "nb": "Tilfeldige retninger og posisjoner gjør det vanskelig å følge konkurrentenes relative framdrift.",
+              "fr": "Des directions et positions aléatoires rendent difficile le suivi de la progression relative des concurrents.",
+              "pt": "Direções e posições aleatórias dificultam acompanhar o progresso relativo dos concorrentes."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Caprino combined real-time puppetry with frame-by-frame animation and front projection; Sandemose built the racing car model. Establish the miniature track's geography before accelerating the race montage. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Caprino kombinerte sanntidsdukkespill med enkeltbildeanimasjon og frontprojeksjon; Sandemose bygget racerbilen i modell. Etabler miniatyrbanens geografi før tempoet i løpsmontasjen økes. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Caprino combinait marionnettes en temps réel, animation image par image et projection frontale ; Sandemose construisit le modèle de voiture. Établir la géographie du circuit miniature avant d’accélérer le montage de la course. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Caprino combinou marionetas em tempo real, animação fotograma a fotograma e projeção frontal; Sandemose construiu o modelo do carro. Estabelecer a geografia da pista em miniatura antes de acelerar a montagem da corrida. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Caprino combined real-time puppetry with frame-by-frame animation and front projection; Sandemose built the racing car model. Establishing geography before accelerating lets the viewer interpret close-ups and screen direction as changing race positions; detail alone lacks spatial anchors. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Caprino kombinerte sanntidsdukkespill med enkeltbildeanimasjon og frontprojeksjon; Sandemose bygget racerbilen i modell. Å etablere geografien før tempoet økes lar seeren tolke nærbilder og skjermretning som endrede løpsposisjoner; detaljer alene mangler romlige holdepunkter. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Caprino combinait marionnettes en temps réel, animation image par image et projection frontale ; Sandemose construisit le modèle de voiture. Établir la géographie avant d’accélérer permet de lire les gros plans et directions comme des changements de position ; les détails seuls manquent de repères. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Caprino combinou marionetas em tempo real, animação fotograma a fotograma e projeção frontal; Sandemose construiu o modelo do carro. Estabelecer a geografia antes de acelerar permite ler primeiros planos e direções como mudanças de posição; os detalhes isolados carecem de referências espaciais. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2626,10 +3166,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_betrayal_1981-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which image experiment follows from this film?",
-          "nb": "Hvilket bildeeksperiment følger av denne filmen?",
-          "fr": "Quelle expérience visuelle découle de ce film ?",
-          "pt": "Que experiência visual decorre deste filme?"
+          "en": "How can the camera keep Kamilla's limited access to an adult conflict central to the scene?",
+          "nb": "Hvordan kan kameraet bevare Kamillas begrensede tilgang til de voksnes konflikt som scenens sentrum?",
+          "fr": "Comment la caméra peut-elle maintenir l’accès limité de Kamilla au conflit des adultes au centre de la scène ?",
+          "pt": "Como pode a câmara manter o acesso limitado de Kamilla ao conflito dos adultos no centro da cena?"
         },
         "options": [
           {
@@ -2639,15 +3179,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Gi barnet ubegrenset kunnskap om alle voksensamtaler.",
               "fr": "Donner à l’enfant une connaissance illimitée des conversations adultes.",
               "pt": "Dar à criança conhecimento ilimitado de todas as conversas dos adultos."
+            },
+            "consequence": {
+              "en": "Unlimited knowledge of adult conversations contradicts the child's restricted perspective.",
+              "nb": "Ubegrenset kunnskap om voksensamtaler motsier barnets begrensede perspektiv.",
+              "fr": "Un savoir illimité des conversations adultes contredit la perspective restreinte de l’enfant.",
+              "pt": "Conhecimento ilimitado das conversas adultas contradiz a perspetiva restrita da criança."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Cover the adults' discussions from their own eye level, then cut to Kamilla's reaction.",
+              "nb": "Dekk de voksnes samtaler fra deres øyehøyde og klipp deretter til Kamillas reaksjon.",
+              "fr": "Filmez les conversations des adultes à leur hauteur de regard, puis coupez sur la réaction de Kamilla.",
+              "pt": "Filme as conversas dos adultos à altura dos seus olhos e corte depois para a reação de Kamilla."
+            },
+            "consequence": {
+              "en": "Adult-height coverage can explain the conflict clearly but transfers the audience's knowledge away from Kamilla.",
+              "nb": "Opptak i voksenhøyde kan forklare konflikten tydelig, men flytter publikums kunnskap bort fra Kamilla.",
+              "fr": "Des plans à hauteur d’adulte clarifient le conflit mais déplacent le savoir du public hors de Kamilla.",
+              "pt": "Planos à altura dos adultos clarificam o conflito mas afastam o conhecimento do público de Kamilla."
             }
           },
           {
@@ -2662,10 +3214,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Løkkeberg depicts the breakup of a postwar family through Kamilla's childhood perspective. Frame adult conflict through what Kamilla can observe from her position. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Løkkeberg skildrer en families oppløsning i etterkrigstiden gjennom Kamillas barneblikk. Vis de voksnes konflikt gjennom det Kamilla kan observere fra sin posisjon. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Løkkeberg dépeint la rupture d’une famille d’après-guerre à travers le regard de l’enfant Kamilla. Cadrer le conflit des adultes à travers ce que Kamilla peut observer de sa position. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Løkkeberg retrata a rutura de uma família do pós-guerra pelo olhar infantil de Kamilla. Enquadrar o conflito dos adultos através do que Kamilla consegue observar da sua posição. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Løkkeberg depicts the breakup of a postwar family through Kamilla's childhood perspective. A child's viewing position makes partial access to information expressive; filming the entire adult conversation first shifts knowledge away from her viewpoint. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Løkkeberg skildrer en families oppløsning i etterkrigstiden gjennom Kamillas barneblikk. Barnets synsposisjon gjør begrenset informasjon uttrykksfull; å filme hele voksensamtalen først flytter kunnskapen bort fra hennes perspektiv. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Løkkeberg dépeint la rupture d’une famille d’après-guerre à travers le regard de l’enfant Kamilla. La position de regard de l’enfant rend expressif son accès partiel à l’information ; filmer d’abord toute la conversation adulte déplace le savoir hors de son point de vue. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Løkkeberg retrata a rutura de uma família do pós-guerra pelo olhar infantil de Kamilla. A posição do olhar da criança torna expressivo o acesso parcial à informação; filmar primeiro toda a conversa dos adultos desloca o conhecimento da sua perspetiva. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2675,19 +3227,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_betrayal_1981-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment develops this narrative form?",
-          "nb": "Hvilket klippeeksperiment utvikler denne fortellerformen?",
-          "fr": "Quelle expérience de montage développe cette forme narrative ?",
-          "pt": "Que experiência de montagem desenvolve esta forma narrativa?"
+          "en": "How can small events accumulate into Kamilla's changing understanding of her family?",
+          "nb": "Hvordan kan små hendelser gradvis bygge opp Kamillas endrede forståelse av familien?",
+          "fr": "Comment de petits événements peuvent-ils construire progressivement la compréhension changeante que Kamilla a de sa famille ?",
+          "pt": "Como podem pequenos acontecimentos construir gradualmente a compreensão mutável de Kamilla sobre a família?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Arrange the family story mainly around the adults' major decisions, with Kamilla's encounters as transitions.",
+              "nb": "Ordne familiehistorien hovedsakelig rundt de voksnes store beslutninger, med Kamillas møter som overganger.",
+              "fr": "Organisez l’histoire familiale autour des grandes décisions des adultes, les rencontres de Kamilla servant de transitions.",
+              "pt": "Organize a história familiar em torno das grandes decisões dos adultos, usando os encontros de Kamilla como transições."
+            },
+            "consequence": {
+              "en": "Adult decisions can form a clear chronology while relegating Kamilla's changing understanding to connective material.",
+              "nb": "Voksnes beslutninger kan gi en tydelig kronologi, men reduserer Kamillas endrede forståelse til overgangsmateriale.",
+              "fr": "Les décisions adultes donnent une chronologie claire mais réduisent la compréhension de Kamilla à des transitions.",
+              "pt": "Decisões adultas dão uma cronologia clara mas reduzem a compreensão de Kamilla a transições."
             }
           },
           {
@@ -2706,15 +3264,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Erstatt barnets observasjoner med et voksent sammendrag.",
               "fr": "Remplacer les observations de l’enfant par un résumé adulte.",
               "pt": "Substituir as observações da criança por um resumo adulto."
+            },
+            "consequence": {
+              "en": "An adult summary replaces the gradual discoveries that give the child's story its structure.",
+              "nb": "Et voksent sammendrag erstatter de gradvise oppdagelsene som gir barnets fortelling struktur.",
+              "fr": "Un résumé adulte remplace les découvertes progressives qui structurent le récit de l’enfant.",
+              "pt": "Um resumo adulto substitui descobertas graduais que estruturam a narrativa da criança."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Løkkeberg depicts the breakup of a postwar family through Kamilla's childhood perspective. Let the child's small encounters accumulate into an understanding of family change. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Løkkeberg skildrer en families oppløsning i etterkrigstiden gjennom Kamillas barneblikk. La barnets små møter bygge opp en forståelse av familiens endring. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Løkkeberg dépeint la rupture d’une famille d’après-guerre à travers le regard de l’enfant Kamilla. Laisser les petites rencontres de l’enfant construire une compréhension du changement familial. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Løkkeberg retrata a rutura de uma família do pós-guerra pelo olhar infantil de Kamilla. Deixar os pequenos encontros da criança construir uma compreensão da mudança familiar. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Løkkeberg depicts the breakup of a postwar family through Kamilla's childhood perspective. Accumulated observations let the audience discover change alongside the child; organizing only around adult decisions replaces that discovery with explanation. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Løkkeberg skildrer en families oppløsning i etterkrigstiden gjennom Kamillas barneblikk. Oppsamlede observasjoner lar publikum oppdage endringen sammen med barnet; organisering bare rundt voksnes beslutninger erstatter oppdagelsen med forklaring. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Løkkeberg dépeint la rupture d’une famille d’après-guerre à travers le regard de l’enfant Kamilla. L’accumulation d’observations permet au public de découvrir le changement avec l’enfant ; une structure centrée sur les décisions adultes remplace cette découverte par l’explication. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Løkkeberg retrata a rutura de uma família do pós-guerra pelo olhar infantil de Kamilla. A acumulação de observações permite ao público descobrir a mudança com a criança; uma estrutura centrada nas decisões dos adultos substitui a descoberta pela explicação. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2724,10 +3288,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_betrayal_1981-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment develops the film's perspective?",
-          "nb": "Hvilket lydeksperiment utvikler filmens perspektiv?",
-          "fr": "Quelle expérience sonore développe le point de vue du film ?",
-          "pt": "Que experiência sonora desenvolve a perspetiva do filme?"
+          "en": "How can overheard adult dialogue express what Kamilla does not fully understand?",
+          "nb": "Hvordan kan delvis overhørt voksentale uttrykke det Kamilla ikke fullt ut forstår?",
+          "fr": "Comment des paroles adultes partiellement entendues peuvent-elles exprimer ce que Kamilla ne comprend pas entièrement ?",
+          "pt": "Como pode o diálogo dos adultos parcialmente ouvido expressar o que Kamilla não compreende por completo?"
         },
         "options": [
           {
@@ -2746,24 +3310,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Forklar alle familiekonflikter gjennom en allvitende fortellerstemme.",
               "fr": "Expliquer toutes les tensions familiales par une voix omnisciente.",
               "pt": "Explicar todas as tensões familiares por uma voz omnisciente."
+            },
+            "consequence": {
+              "en": "An omniscient narrator gives the audience answers the child does not yet possess.",
+              "nb": "En allvitende forteller gir publikum svar barnet ennå ikke har.",
+              "fr": "Un narrateur omniscient donne au public des réponses que l’enfant ne possède pas encore.",
+              "pt": "Um narrador omnisciente dá ao público respostas que a criança ainda não possui."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Copy an unrelated film's method without testing its relevance.",
-              "nb": "Kopier en uvedkommende films metode uten å undersøke relevansen.",
-              "fr": "Copier la méthode d’un film sans rapport sans tester sa pertinence.",
-              "pt": "Copiar o método de um filme não relacionado sem testar a sua relevância."
+              "en": "Mix every adult conversation at equal clarity regardless of the child's distance from the speakers.",
+              "nb": "Miks alle voksensamtaler like tydelig uansett barnets avstand til dem som snakker.",
+              "fr": "Mixez toutes les conversations d’adultes avec la même clarté, quelle que soit la distance de l’enfant.",
+              "pt": "Misture todas as conversas dos adultos com igual clareza, independentemente da distância da criança."
+            },
+            "consequence": {
+              "en": "Equal dialogue clarity improves intelligibility but removes the acoustic experience of partial access and distance.",
+              "nb": "Lik dialogtydelighet forbedrer forståeligheten, men fjerner den akustiske erfaringen av begrenset tilgang og avstand.",
+              "fr": "Une clarté uniforme améliore l’intelligibilité mais supprime l’expérience acoustique de l’accès partiel et de la distance.",
+              "pt": "Clareza uniforme melhora a inteligibilidade mas elimina a experiência acústica do acesso parcial e da distância."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Løkkeberg depicts the breakup of a postwar family through Kamilla's childhood perspective. Use partially heard adult speech to explore the child's incomplete knowledge. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
-          "nb": "Løkkeberg skildrer en families oppløsning i etterkrigstiden gjennom Kamillas barneblikk. Bruk delvis overhørt voksentale til å utforske barnets ufullstendige kunnskap. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
-          "fr": "Løkkeberg dépeint la rupture d’une famille d’après-guerre à travers le regard de l’enfant Kamilla. Utiliser des paroles adultes partiellement entendues pour explorer le savoir incomplet de l’enfant. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
-          "pt": "Løkkeberg retrata a rutura de uma família do pós-guerra pelo olhar infantil de Kamilla. Usar falas adultas parcialmente ouvidas para explorar o conhecimento incompleto da criança. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
+          "en": "Løkkeberg depicts the breakup of a postwar family through Kamilla's childhood perspective. Distance, obstruction and selective intelligibility make the soundtrack share her incomplete knowledge; uniformly clear dialogue gives viewers information beyond her experience. The source establishes the premise or credit; the proposed exercise is an interpretation, not a claim of exact historical technique.",
+          "nb": "Løkkeberg skildrer en families oppløsning i etterkrigstiden gjennom Kamillas barneblikk. Avstand, hindringer og selektiv tydelighet lar lydsporet dele hennes ufullstendige kunnskap; like tydelige replikker gir seeren informasjon utover hennes erfaring. Kilden etablerer premiss eller kreditering; øvelsen er en tolkning, ikke en påstand om eksakt historisk teknikk.",
+          "fr": "Løkkeberg dépeint la rupture d’une famille d’après-guerre à travers le regard de l’enfant Kamilla. Distance, obstacles et intelligibilité sélective font partager son savoir incomplet ; des dialogues uniformément clairs donnent au public plus d’information qu’à elle. La source établit la prémisse ou le crédit ; l’exercice est une interprétation, non une affirmation technique historique exacte.",
+          "pt": "Løkkeberg retrata a rutura de uma família do pós-guerra pelo olhar infantil de Kamilla. Distância, obstáculos e inteligibilidade seletiva fazem partilhar o seu conhecimento incompleto; diálogos uniformemente claros dão ao público mais informação do que a ela. A fonte estabelece a premissa ou o crédito; o exercício é uma interpretação, não uma afirmação sobre técnica histórica exata."
         },
         "sourceIds": [
           "primary"
@@ -2799,10 +3375,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_farewell_solidarity_1985-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best develops this narrative?",
-          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
-          "fr": "Quel plan de montage développe le mieux ce récit ?",
-          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+          "en": "How can shifts in time reveal the tension between youthful political ideals and adult compromises?",
+          "nb": "Hvordan kan tidsskifter synliggjøre spenningen mellom ungdommens politiske idealer og voksenlivets kompromisser?",
+          "fr": "Comment les changements d’époque peuvent-ils révéler la tension entre idéaux politiques de jeunesse et compromis adultes ?",
+          "pt": "Como podem as mudanças temporais revelar a tensão entre ideais políticos da juventude e compromissos adultos?"
         },
         "options": [
           {
@@ -2821,24 +3397,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fjern de tidligere politiske overbevisningene fra fortellingen.",
               "fr": "Supprimer les engagements politiques antérieurs du récit.",
               "pt": "Eliminar os compromissos políticos anteriores da narrativa."
+            },
+            "consequence": {
+              "en": "Removing the earlier beliefs leaves the adult compromises without a meaningful historical contrast.",
+              "nb": "Å fjerne de tidligere overbevisningene lar voksenlivets kompromisser stå uten en meningsfull historisk kontrast.",
+              "fr": "Supprimer les convictions anciennes prive les compromis adultes de contraste historique.",
+              "pt": "Eliminar as convicções anteriores priva os compromissos adultos de contraste histórico."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Arrange the political youth and adult life as two independent chronological blocks without cross-references.",
+              "nb": "Ordne den politiske ungdomstiden og voksenlivet i to selvstendige kronologiske blokker uten kryssreferanser.",
+              "fr": "Organisez la jeunesse militante et la vie adulte en deux blocs chronologiques indépendants, sans renvois.",
+              "pt": "Organize a juventude militante e a vida adulta em dois blocos cronológicos independentes, sem referências cruzadas."
+            },
+            "consequence": {
+              "en": "Separate time blocks clarify chronology but weaken the immediate comparison between ideals and actions.",
+              "nb": "Adskilte tidsblokker tydeliggjør kronologien, men svekker den umiddelbare sammenligningen av idealer og handlinger.",
+              "fr": "Des blocs temporels séparés clarifient la chronologie mais affaiblissent la comparaison immédiate entre idéaux et actes.",
+              "pt": "Blocos temporais separados clarificam a cronologia mas enfraquecem a comparação imediata entre ideais e ações."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. Juxtapose youthful ideals and adult compromises through motivated temporal transitions. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. Sett ungdomsidealer opp mot voksne kompromisser gjennom motiverte tidsskifter. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Juxtaposer idéaux de jeunesse et compromis adultes par des transitions temporelles motivées. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Justapor ideais juvenis e compromissos adultos através de transições temporais motivadas. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. A motivated cut between a past ideal and a present decision creates a comparison the viewer can evaluate; isolated chronological blocks weaken that connection. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. Et motivert klipp mellom et tidligere ideal og en beslutning i nåtiden skaper en sammenligning seeren kan vurdere; isolerte tidsblokker svekker forbindelsen. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Un raccord motivé entre un idéal passé et une décision présente crée une comparaison ; des blocs chronologiques isolés affaiblissent ce lien. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Um corte motivado entre um ideal passado e uma decisão presente cria uma comparação; blocos cronológicos isolados enfraquecem essa ligação. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -2849,10 +3437,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_farewell_solidarity_1985-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual experiment best serves this case?",
-          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
-          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
-          "pt": "Que experiência visual serve melhor este caso?"
+          "en": "How can composition show the contrast between public authority and private uncertainty?",
+          "nb": "Hvordan kan komposisjonen vise kontrasten mellom offentlig autoritet og privat usikkerhet?",
+          "fr": "Comment la composition peut-elle montrer le contraste entre autorité publique et incertitude privée ?",
+          "pt": "Como pode a composição mostrar o contraste entre autoridade pública e incerteza privada?"
         },
         "options": [
           {
@@ -2862,15 +3450,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Gi alle sosiale miljøer samme romlige hierarki.",
               "fr": "Donner à tous les milieux la même hiérarchie spatiale.",
               "pt": "Dar a todos os ambientes a mesma hierarquia espacial."
+            },
+            "consequence": {
+              "en": "Identical spatial hierarchies conceal the shift between professional power and private uncertainty.",
+              "nb": "Identiske romlige hierarkier skjuler skiftet mellom profesjonell makt og privat usikkerhet.",
+              "fr": "Des hiérarchies spatiales identiques masquent le passage du pouvoir professionnel à l’incertitude privée.",
+              "pt": "Hierarquias espaciais idênticas ocultam a passagem do poder profissional à incerteza privada."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Use a consistent heroic composition for the characters in both public and private situations.",
+              "nb": "Bruk en konsekvent heroisk komposisjon av personene både offentlig og privat.",
+              "fr": "Employez une composition constamment héroïque des personnages, en public comme en privé.",
+              "pt": "Use uma composição sempre heroica das personagens, tanto em público como em privado."
+            },
+            "consequence": {
+              "en": "A consistently heroic image risks presenting every character's public and private behavior as equally confident.",
+              "nb": "Et konsekvent heroisk bilde risikerer å framstille all offentlig og privat atferd som like selvsikker.",
+              "fr": "Une image toujours héroïque risque de présenter tous les comportements publics et privés comme également assurés.",
+              "pt": "Uma imagem sempre heroica arrisca apresentar todos os comportamentos públicos e privados como igualmente confiantes."
             }
           },
           {
@@ -2885,10 +3485,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. Contrast professional authority and private insecurity through blocking and composition. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. Kontraster profesjonell autoritet og privat usikkerhet gjennom plassering og komposisjon. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Opposer autorité professionnelle et insécurité privée par le placement et la composition. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Contrastar autoridade profissional e insegurança privada através da marcação e composição. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. Changing placement, scale and access to space gives public status and private vulnerability distinct visual meanings; identical heroic framing erases the contradiction. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. Endringer i plassering, skala og tilgang til rom gir offentlig status og privat sårbarhet ulike visuelle betydninger; identiske heltebilder visker ut motsetningen. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Varier la disposition, l’échelle et l’accès à l’espace distingue visuellement le statut public et la vulnérabilité privée ; un cadrage héroïque identique efface le contraste. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Variar posição, escala e acesso ao espaço distingue visualmente estatuto público e vulnerabilidade privada; enquadramentos heroicos idênticos apagam o contraste. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -2899,19 +3499,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_farewell_solidarity_1985-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation decision is best supported by this case?",
-          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
-          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
-          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+          "en": "How should an ensemble rehearsal plan track the characters' relationships across several periods of their lives?",
+          "nb": "Hvordan bør ensemblets prøveplan følge relasjonene gjennom flere perioder av personenes liv?",
+          "fr": "Comment un plan de répétition collectif doit-il suivre les relations entre les personnages à différentes périodes de leur vie ?",
+          "pt": "Como deve um plano de ensaios de conjunto acompanhar as relações entre personagens em várias fases da vida?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Develop each actor's scenes separately before comparing how the characters' relationships change over time.",
+              "nb": "Utvikle hver skuespillers scener separat før utviklingen i relasjonene over tid sammenlignes.",
+              "fr": "Développez séparément les scènes de chaque interprète avant de comparer l’évolution des relations dans le temps.",
+              "pt": "Desenvolva separadamente as cenas de cada intérprete antes de comparar a evolução das relações ao longo do tempo."
+            },
+            "consequence": {
+              "en": "Individual rehearsals may develop credible performances but postpone discovery of shared relational inconsistencies.",
+              "nb": "Individuelle prøver kan utvikle troverdig spill, men utsetter oppdagelsen av uoverensstemmelser i felles relasjoner.",
+              "fr": "Des répétitions individuelles peuvent enrichir le jeu mais retardent la découverte des incohérences relationnelles.",
+              "pt": "Ensaios individuais podem enriquecer a interpretação mas atrasam a descoberta de incoerências relacionais."
             }
           },
           {
@@ -2930,15 +3536,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Planlegg ensemblet uten å følge figurene gjennom tidsperiodene.",
               "fr": "Planifier l’ensemble sans suivre les personnages entre les époques.",
               "pt": "Planear o elenco sem acompanhar personagens entre épocas."
+            },
+            "consequence": {
+              "en": "An ensemble plan without timelines makes changes in relationships hard to maintain across periods.",
+              "nb": "En ensembleplan uten tidslinjer gjør relasjonenes utvikling vanskelig å ivareta på tvers av tidsperioder.",
+              "fr": "Un plan collectif sans chronologie rend difficile le suivi des relations entre les époques.",
+              "pt": "Um plano coletivo sem cronologia dificulta acompanhar relações entre épocas."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. Plan the ensemble using a scene breakdown that tracks generations and time levels. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. Planlegg ensemblet med en sceneoversikt som følger generasjoner og tidsplan. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Planifier l’ensemble par un découpage suivant générations et niveaux temporels. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Planear o elenco com uma decomposição de cenas por gerações e níveis temporais. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Former radicals confront their own compromises; the film interweaves past, present and dreams. A shared scene and timeline overview helps actors preserve continuities and deliberate changes across periods; rehearsing roles in isolation can conceal relational inconsistencies. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Tidligere radikale konfronterer egne kompromisser; filmen veksler mellom fortid, nåtid og drøm. En felles scene- og tidsoversikt hjelper skuespillerne å bevare kontinuitet og bevisste endringer; isolerte rolleprøver kan skjule uoverensstemmelser i relasjonene. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "D’anciens radicaux affrontent leurs compromis ; le film mêle passé, présent et rêves. Une vue commune des scènes et de la chronologie aide à préserver continuités et évolutions voulues ; des répétitions isolées peuvent masquer des incohérences relationnelles. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Antigos radicais confrontam os seus compromissos; o filme entrelaça passado, presente e sonhos. Uma visão comum das cenas e da cronologia ajuda a preservar continuidades e mudanças deliberadas; ensaios isolados podem ocultar incoerências relacionais. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -2975,10 +3587,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_x_1986-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best develops this narrative?",
-          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
-          "fr": "Quel plan de montage développe le mieux ce récit ?",
-          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+          "en": "How can fragmented observations of Oslo's different social environments connect without imposing a conventional plot?",
+          "nb": "Hvordan kan fragmenterte observasjoner av Oslos ulike sosiale miljøer knyttes sammen uten å påtvinge dem et konvensjonelt plott?",
+          "fr": "Comment relier des observations fragmentaires des différents milieux sociaux d’Oslo sans leur imposer une intrigue conventionnelle ?",
+          "pt": "Como ligar observações fragmentadas dos diferentes meios sociais de Oslo sem lhes impor um enredo convencional?"
         },
         "options": [
           {
@@ -2988,15 +3600,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Tving alle episodene inn i et konvensjonelt kriminalplott.",
               "fr": "Forcer chaque épisode dans une intrigue policière classique.",
               "pt": "Forçar cada episódio a uma intriga policial convencional."
+            },
+            "consequence": {
+              "en": "A conventional crime plot may suppress the associative and observational relationships between fragments.",
+              "nb": "Et konvensjonelt kriminalplott kan undertrykke de assosiative og observerende forbindelsene mellom fragmentene.",
+              "fr": "Une intrigue policière conventionnelle peut étouffer les liens associatifs et observationnels entre fragments.",
+              "pt": "Um enredo policial convencional pode suprimir ligações associativas e observacionais entre fragmentos."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Group the fragments by location rather than by the changing relationships and associations between the characters.",
+              "nb": "Grupper fragmentene etter opptakssted fremfor skiftende relasjoner og assosiasjoner mellom personene.",
+              "fr": "Regroupez les fragments par lieu plutôt que par les relations et associations changeantes entre les personnages.",
+              "pt": "Agrupe os fragmentos por local em vez das relações e associações mutáveis entre as personagens."
+            },
+            "consequence": {
+              "en": "Grouping by location clarifies geography but does not necessarily reveal the social connections between the fragments.",
+              "nb": "Gruppering etter sted tydeliggjør geografien, men viser ikke nødvendigvis de sosiale forbindelsene mellom fragmentene.",
+              "fr": "Un classement par lieux clarifie la géographie sans nécessairement révéler les liens sociaux entre fragments.",
+              "pt": "Agrupar por locais clarifica a geografia sem necessariamente revelar ligações sociais entre fragmentos."
             }
           },
           {
@@ -3011,10 +3635,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Connect city episodes by association while preserving their distinct perspectives. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. Knytt byepisoder sammen gjennom assosiasjoner uten å viske ut perspektivene. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Relier les épisodes urbains par association en préservant leurs perspectives. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Ligar episódios urbanos por associação, preservando as suas perspetivas. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Associative cuts can connect gestures, spaces and social contrasts while leaving each perspective distinct; grouping solely by location may flatten those relationships. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. Assosiative klipp kan knytte gester, rom og sosiale kontraster sammen samtidig som perspektivene forblir ulike; gruppering bare etter sted kan flate ut relasjonene. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Les raccords associatifs relient gestes, espaces et contrastes sociaux tout en préservant les perspectives ; un regroupement uniquement géographique peut aplatir ces relations. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Cortes associativos ligam gestos, espaços e contrastes sociais preservando perspetivas distintas; agrupar apenas por local pode reduzir essas relações. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3025,19 +3649,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_x_1986-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment is most relevant to the film?",
-          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
-          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
-          "pt": "Que experiência sonora é mais relevante para o filme?"
+          "en": "How can contrasting music from different urban environments change the viewer's interpretation of the images?",
+          "nb": "Hvordan kan kontrasterende musikk fra ulike bymiljøer endre seerens tolkning av bildene?",
+          "fr": "Comment des musiques contrastées issues de différents milieux urbains peuvent-elles modifier l’interprétation des images ?",
+          "pt": "Como pode música contrastante de diferentes meios urbanos alterar a interpretação das imagens?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Use one uninterrupted musical atmosphere across the different urban subcultures.",
+              "nb": "Bruk én uavbrutt musikalsk atmosfære på tvers av de ulike urbane subkulturene.",
+              "fr": "Utilisez une seule ambiance musicale continue pour les différents milieux urbains.",
+              "pt": "Use uma única atmosfera musical contínua nos diferentes meios urbanos."
+            },
+            "consequence": {
+              "en": "A single atmosphere creates sonic continuity but may erase distinctions between different urban environments.",
+              "nb": "Én felles atmosfære skaper lydlig kontinuitet, men kan viske ut skillet mellom ulike bymiljøer.",
+              "fr": "Une ambiance unique crée une continuité sonore mais peut effacer les distinctions entre milieux urbains.",
+              "pt": "Uma atmosfera única cria continuidade sonora mas pode apagar distinções entre meios urbanos."
             }
           },
           {
@@ -3056,15 +3686,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Velg musikk uavhengig av miljø og rytme.",
               "fr": "Choisir la musique indépendamment du milieu et du rythme.",
               "pt": "Escolher música independentemente do meio e do ritmo."
+            },
+            "consequence": {
+              "en": "Music detached from social context and rhythm loses the opportunity to comment on the urban images.",
+              "nb": "Musikk løsrevet fra sosial kontekst og rytme mister muligheten til å kommentere bybildene.",
+              "fr": "Une musique détachée du contexte social et du rythme perd la possibilité de commenter les images urbaines.",
+              "pt": "Música desligada do contexto social e do ritmo perde a oportunidade de comentar imagens urbanas."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Test how contrasting local band music changes the meaning of urban images. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. Prøv hvordan kontrasterende lokal bandmusikk endrer meningen i bybildene. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Tester comment des musiques de groupes locaux modifient le sens des images urbaines. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Testar como músicas de bandas locais alteram o sentido das imagens urbanas. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Testing different tracks against the same image makes their social associations and rhythmic effects perceptible; a single continuous atmosphere may obscure the contrasts. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. Å prøve ulike musikkspor mot samme bilde synliggjør sosiale assosiasjoner og rytmiske virkninger; én sammenhengende atmosfære kan skjule kontrastene. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Comparer plusieurs musiques sur la même image révèle leurs associations sociales et leurs effets rythmiques ; une ambiance continue peut masquer ces contrastes. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Comparar músicas diferentes sobre a mesma imagem revela associações sociais e efeitos rítmicos; uma atmosfera contínua pode ocultar os contrastes. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3075,10 +3711,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_x_1986-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation decision is best supported by this case?",
-          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
-          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
-          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+          "en": "What preparation addresses the unequal power relationship critically while protecting younger performers?",
+          "nb": "Hvilket forarbeid behandler den skjeve maktrelasjonen kritisk samtidig som yngre skuespillere beskyttes?",
+          "fr": "Quelle préparation traite de manière critique la relation de pouvoir inégale tout en protégeant les jeunes interprètes ?",
+          "pt": "Que preparação trata criticamente a relação desigual de poder protegendo os intérpretes mais jovens?"
         },
         "options": [
           {
@@ -3097,24 +3733,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Behandle den ujevne relasjonen som en ukomplisert romanse.",
               "fr": "Traiter la relation inégale comme une romance sans problème.",
               "pt": "Tratar a relação desigual como um romance sem problemas."
+            },
+            "consequence": {
+              "en": "Treating an unequal adult-child relationship as uncomplicated romance obscures the power imbalance and risks normalizing harm.",
+              "nb": "Å behandle en ujevn voksen-barn-relasjon som ukomplisert romanse skjuler maktubalansen og kan normalisere skade.",
+              "fr": "Traiter une relation adulte-enfant inégale comme une romance simple masque le déséquilibre de pouvoir et risque de normaliser le préjudice.",
+              "pt": "Tratar uma relação desigual entre adulto e criança como romance simples oculta o desequilíbrio de poder e arrisca normalizar o dano."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Research the city's subcultures without examining how the unequal relationship shapes each character's perspective.",
+              "nb": "Undersøk byens subkulturer uten å se på hvordan den ujevne relasjonen former personenes perspektiv.",
+              "fr": "Étudiez les sous-cultures urbaines sans examiner comment la relation inégale façonne le point de vue des personnages.",
+              "pt": "Estude as subculturas urbanas sem examinar como a relação desigual molda a perspetiva das personagens."
+            },
+            "consequence": {
+              "en": "Subculture research may enrich the setting but leaves the central ethical question of power and performer safeguarding unresolved.",
+              "nb": "Research på subkulturer kan berike miljøet, men lar det sentrale etiske spørsmålet om makt og beskyttelse av skuespillere stå uløst.",
+              "fr": "La recherche sur les sous-cultures enrichit le milieu mais laisse ouverte la question éthique du pouvoir et de la protection des interprètes.",
+              "pt": "A pesquisa sobre subculturas enriquece o meio mas deixa por resolver a questão ética do poder e da proteção dos intérpretes."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Address the adult-child power imbalance critically and protect young performers. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. Behandle maktubalansen mellom voksen og barn kritisk og beskytt unge skuespillere. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Examiner de façon critique le déséquilibre adulte-enfant et protéger les jeunes interprètes. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Examinar criticamente o desequilíbrio adulto-criança e proteger jovens intérpretes. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Einarson juxtaposes an unequal relationship with fragmented observations of Oslo's marginal and fashionable milieus. Explicitly examining power and establishing age-appropriate safeguards are essential to responsible portrayal; research into subcultures alone does not address these obligations. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Einarson setter en ulik maktrelasjon opp mot fragmenterte observasjoner av Oslos marginale og trendy miljøer. En eksplisitt undersøkelse av makt og alderstilpassede sikkerhetstiltak er avgjørende for ansvarlig framstilling; research på subkulturer alene dekker ikke dette ansvaret. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Einarson juxtapose une relation inégale à des observations fragmentées des milieux marginaux et branchés d’Oslo. Examiner explicitement le pouvoir et établir des protections adaptées à l’âge est essentiel ; étudier les sous-cultures ne suffit pas à ces obligations. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Einarson contrapõe uma relação desigual a observações fragmentadas dos meios marginais e da moda em Oslo. Examinar explicitamente o poder e estabelecer proteções adequadas à idade é essencial; estudar subculturas não basta para cumprir estas obrigações. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3151,19 +3799,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_uno_2004-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual experiment best serves this case?",
-          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
-          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
-          "pt": "Que experiência visual serve melhor este caso?"
+          "en": "How can the gym and David's home be filmed to express the competing pressures on him?",
+          "nb": "Hvordan kan treningsstudioet og Davids hjem filmes for å uttrykke det motstridende presset han står i?",
+          "fr": "Comment filmer la salle de sport et le domicile de David pour exprimer les pressions contradictoires qu’il subit ?",
+          "pt": "Como filmar o ginásio e a casa de David para expressar as pressões contraditórias que enfrenta?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Use tight heroic portraits in both environments, reducing the contrast between collective pressure and private vulnerability.",
+              "nb": "Bruk tette heroiske portretter i begge miljøene slik at kontrasten mellom gruppepress og privat sårbarhet blir mindre.",
+              "fr": "Employez des portraits héroïques serrés dans les deux milieux, atténuant le contraste entre pression collective et vulnérabilité privée.",
+              "pt": "Use retratos heroicos fechados nos dois ambientes, reduzindo o contraste entre pressão coletiva e vulnerabilidade privada."
+            },
+            "consequence": {
+              "en": "Heroic portraits emphasize strength but can conceal the contrast between group pressure and family vulnerability.",
+              "nb": "Heroiske portretter fremhever styrke, men kan skjule kontrasten mellom gruppepress og familiens sårbarhet.",
+              "fr": "Des portraits héroïques valorisent la force mais peuvent masquer le contraste entre pression collective et vulnérabilité familiale.",
+              "pt": "Retratos heroicos valorizam força mas podem ocultar o contraste entre pressão coletiva e vulnerabilidade familiar."
             }
           },
           {
@@ -3182,15 +3836,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Gjør begge rom like frakoblet Davids opplevelse.",
               "fr": "Rendre les deux espaces également détachés de l’expérience de David.",
               "pt": "Tornar ambos os espaços igualmente desligados da experiência de David."
+            },
+            "consequence": {
+              "en": "Detached framing in both locations deprives the viewer of a visual connection to David's competing experiences.",
+              "nb": "Distanserte utsnitt begge steder fratar seeren en visuell forbindelse til Davids motstridende erfaringer.",
+              "fr": "Des cadres distants dans les deux lieux privent le public d’un lien visuel avec les expériences contradictoires de David.",
+              "pt": "Enquadramentos distantes nos dois locais retiram ao público a ligação visual às experiências contraditórias de David."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Contrast the gym's collective physical presence with the vulnerable domestic space. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Kontraster treningsstudioets kollektive kroppslighet med det sårbare hjemmet. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Opposer la présence physique collective du gymnase à l’espace domestique vulnérable. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Contrastar a presença física coletiva do ginásio com o espaço doméstico vulnerável. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Different group arrangements and intimate distances can make collective expectations and family vulnerability felt; identical heroic portraits diminish the contrast. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Ulik gruppeplassering og intim avstand kan gjøre gruppeforventninger og familiens sårbarhet merkbare; identiske helteportretter svekker kontrasten. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Des dispositions collectives et distances intimes différentes rendent sensibles les attentes du groupe et la vulnérabilité familiale ; des portraits héroïques identiques réduisent ce contraste. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Disposições coletivas e distâncias íntimas diferentes tornam percetíveis expectativas do grupo e vulnerabilidade familiar; retratos heroicos idênticos reduzem o contraste. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3201,10 +3861,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_uno_2004-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best develops this narrative?",
-          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
-          "fr": "Quel plan de montage développe le mieux ce récit ?",
-          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+          "en": "How can the turning point make loyalty to the gym community collide directly with a family obligation?",
+          "nb": "Hvordan kan vendepunktet la lojaliteten til treningsmiljøet kollidere direkte med en familieforpliktelse?",
+          "fr": "Comment le tournant dramatique peut-il faire entrer directement en conflit la loyauté envers le groupe sportif et une obligation familiale ?",
+          "pt": "Como pode o ponto de viragem colocar diretamente em conflito a lealdade ao grupo do ginásio e uma obrigação familiar?"
         },
         "options": [
           {
@@ -3223,24 +3883,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Løs familiekrisen før David må velge.",
               "fr": "Résoudre la crise familiale avant que David ne doive choisir.",
               "pt": "Resolver a crise familiar antes de David ter de escolher."
+            },
+            "consequence": {
+              "en": "Solving the family crisis before the decision removes one of the obligations that makes the choice difficult.",
+              "nb": "Å løse familiekrisen før beslutningen fjerner en av forpliktelsene som gjør valget vanskelig.",
+              "fr": "Résoudre la crise familiale avant la décision retire une obligation qui rend le choix difficile.",
+              "pt": "Resolver a crise familiar antes da decisão retira uma obrigação que torna a escolha difícil."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Follow each obligation in a self-contained sequence rather than juxtaposing their competing deadlines.",
+              "nb": "Følg hver forpliktelse i en selvstendig sekvens fremfor å stille de konkurrerende tidsfristene opp mot hverandre.",
+              "fr": "Suivez chaque obligation dans une séquence autonome au lieu de juxtaposer les échéances concurrentes.",
+              "pt": "Siga cada obrigação numa sequência autónoma em vez de justapor os prazos concorrentes."
+            },
+            "consequence": {
+              "en": "Self-contained sequences clarify each obligation but reduce the pressure created when both demand action at once.",
+              "nb": "Selvstendige sekvenser tydeliggjør hver forpliktelse, men reduserer presset som oppstår når begge krever handling samtidig.",
+              "fr": "Des séquences autonomes clarifient chaque obligation mais réduisent la pression de devoir agir simultanément.",
+              "pt": "Sequências autónomas clarificam cada obrigação mas reduzem a pressão de agir simultaneamente."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Build the turning point around the incompatible deadlines of loyalty and family. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Bygg vendepunktet rundt de uforenlige tidsfristene for lojalitet og familie. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Construire le tournant autour des échéances incompatibles de loyauté et de famille. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Construir a viragem em torno dos prazos incompatíveis de lealdade e família. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Competing deadlines make every delay meaningful and force a choice; resolving or isolating one obligation removes the immediate conflict. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Konkurrerende tidsfrister gjør hver forsinkelse betydningsfull og tvinger fram et valg; å løse eller isolere én forpliktelse fjerner den umiddelbare konflikten. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Des échéances concurrentes donnent du poids à chaque retard et imposent un choix ; résoudre ou isoler une obligation supprime le conflit immédiat. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Prazos concorrentes dão peso a cada atraso e impõem uma escolha; resolver ou isolar uma obrigação elimina o conflito imediato. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3251,10 +3923,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_uno_2004-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation decision is best supported by this case?",
-          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
-          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
-          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+          "en": "What actor preparation can help the camera team understand David's divided loyalties before the shot plan is fixed?",
+          "nb": "Hvilke skuespillerprøver kan hjelpe fototeamet å forstå Davids delte lojalitet før bildeplanen låses?",
+          "fr": "Quelle préparation des acteurs aide l’équipe image à comprendre les loyautés divisées de David avant de fixer le découpage ?",
+          "pt": "Que preparação dos atores ajuda a equipa de imagem a compreender as lealdades divididas de David antes de fixar os planos?"
         },
         "options": [
           {
@@ -3264,15 +3936,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Reduser hovedpersonen til en actionstereotyp uten familieforpliktelser.",
               "fr": "Réduire le protagoniste à un stéréotype d’action sans obligations familiales.",
               "pt": "Reduzir o protagonista a um estereótipo de ação sem obrigações familiares."
+            },
+            "consequence": {
+              "en": "Reducing David to an action stereotype discards the family commitments that give his dilemma emotional weight.",
+              "nb": "Å redusere David til en actionstereotyp fjerner familieforpliktelsene som gir dilemmaet følelsesmessig tyngde.",
+              "fr": "Réduire David à un stéréotype d’action écarte les engagements familiaux qui donnent du poids au dilemme.",
+              "pt": "Reduzir David a um estereótipo de ação elimina compromissos familiares que dão peso ao dilema."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Rehearse physical confidence in the training environment but leave family scenes until the camera setup is fixed.",
+              "nb": "Øv på fysisk selvsikkerhet i treningsmiljøet, men utsett familiescenene til bildeplanen er låst.",
+              "fr": "Répétez l’assurance physique dans le milieu sportif, mais reportez les scènes familiales jusqu’au verrouillage du dispositif caméra.",
+              "pt": "Ensaie a confiança física no ginásio, mas adie as cenas familiares até fixar o plano de câmara."
+            },
+            "consequence": {
+              "en": "Physical confidence rehearsals can establish group behavior but leave the contrasting family performance unexplored until framing is fixed.",
+              "nb": "Prøver på fysisk selvsikkerhet kan etablere gruppeatferd, men lar det kontrasterende familiespillet stå uprøvd til utsnittene er låst.",
+              "fr": "Travailler l’assurance physique établit le comportement collectif mais laisse le jeu familial inexploré avant de fixer les cadres.",
+              "pt": "Ensaiar confiança física estabelece comportamento coletivo mas deixa a interpretação familiar por explorar antes de fixar os enquadramentos."
             }
           },
           {
@@ -3287,10 +3971,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Rehearse the moral dilemma with actors before planning coverage. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Prøv det moralske dilemmaet med skuespillerne før bildeplanlegging. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Répéter le dilemme moral avec les acteurs avant le découpage. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Ensaiar o dilema moral com os atores antes de planear a cobertura. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "David's gym loyalties collide with his dying father's needs; John Andreas Andersen is credited for cinematography and co-direction. Rehearsing both obligations reveals changes in gesture, hesitation and attention that can guide framing; training-room performance alone misses the family stakes. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Davids lojalitet til treningsmiljøet kolliderer med farens sykdom; John Andreas Andersen er kreditert for foto og medregi. Å prøve begge forpliktelsene avdekker endringer i gester, nøling og oppmerksomhet som kan styre utsnittene; spill i treningsrommet alene overser familiens betydning. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La loyauté de David envers la salle de sport heurte les besoins de son père mourant ; John Andreas Andersen signe l’image et la coréalisation. Répéter les deux obligations révèle gestes, hésitations et attention utiles au cadrage ; le jeu dans la salle de sport seul néglige les enjeux familiaux. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A lealdade de David ao ginásio colide com as necessidades do pai moribundo; John Andreas Andersen assina a fotografia e a correalização. Ensaiar ambas as obrigações revela gestos, hesitações e atenção úteis ao enquadramento; trabalhar apenas no ginásio ignora os conflitos familiares. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3327,10 +4011,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_reprise_2006-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best develops this narrative?",
-          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
-          "fr": "Quel plan de montage développe le mieux ce récit ?",
-          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+          "en": "How can an opening montage show possible futures without presenting them as events that have already happened?",
+          "nb": "Hvordan kan en åpningsmontasje vise mulige framtider uten å framstille dem som hendelser som allerede har skjedd?",
+          "fr": "Comment un montage d’ouverture peut-il montrer des futurs possibles sans les présenter comme des événements déjà survenus ?",
+          "pt": "Como pode uma montagem inicial mostrar futuros possíveis sem os apresentar como acontecimentos já ocorridos?"
         },
         "options": [
           {
@@ -3349,24 +4033,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Vis alle forestilte framtider som bekreftede kronologiske fakta.",
               "fr": "Présenter chaque avenir imaginé comme un fait chronologique confirmé.",
               "pt": "Apresentar cada futuro imaginado como facto cronológico confirmado."
+            },
+            "consequence": {
+              "en": "Treating imagined futures as factual events removes the distinction between possibility and actual chronology.",
+              "nb": "Å behandle forestilte framtider som faktiske hendelser fjerner skillet mellom mulighet og faktisk kronologi.",
+              "fr": "Traiter les futurs imaginés comme des faits supprime la distinction entre possibilité et chronologie réelle.",
+              "pt": "Tratar futuros imaginados como factos elimina a distinção entre possibilidade e cronologia real."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Collect the imagined futures in a single closing montage after the present-day choice has been resolved.",
+              "nb": "Samle de forestilte framtidene i én avsluttende montasje etter at valget i nåtiden er avgjort.",
+              "fr": "Rassemblez les futurs imaginés dans un montage final, après la résolution du choix au présent.",
+              "pt": "Reúna os futuros imaginados numa montagem final, depois de resolver a escolha no presente."
+            },
+            "consequence": {
+              "en": "A final montage could work as a reflection, but postponing it removes the uncertainty from the opening decision.",
+              "nb": "En avsluttende montasje kan fungere som refleksjon, men utsettelsen fjerner usikkerheten fra åpningsvalget.",
+              "fr": "Un montage final peut servir de réflexion, mais le reporter retire l’incertitude de la décision initiale.",
+              "pt": "Uma montagem final pode funcionar como reflexão, mas adiá-la retira a incerteza da decisão inicial."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. Create a montage of possible futures, then return to the present decision. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. Lag en montasje av mulige framtider, og vend tilbake til valget i nåtiden. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Créer un montage de futurs possibles, puis revenir à la décision présente. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Criar uma montagem de futuros possíveis e regressar à decisão presente. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. Returning to the unresolved present makes imagined outcomes conditional and connects speculation to a decision; presenting them as fixed chronology eliminates that uncertainty. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. Tilbakevending til den uavklarte nåtiden gjør de forestilte utfallene betingede og knytter spekulasjon til et valg; fast kronologi fjerner usikkerheten. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Revenir au présent non résolu rend les futurs imaginés conditionnels et relie la spéculation à une décision ; une chronologie fixe supprime cette incertitude. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Regressar ao presente por resolver torna os futuros imaginados condicionais e liga a especulação a uma decisão; a cronologia fixa elimina a incerteza. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3377,10 +4073,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_reprise_2006-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment is most relevant to the film?",
-          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
-          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
-          "pt": "Que experiência sonora é mais relevante para o filme?"
+          "en": "How can voice-over introduce imagined possibilities that extend beyond the images of the present moment?",
+          "nb": "Hvordan kan fortellerstemmen introdusere forestilte muligheter som går utover bildene av øyeblikket i nåtiden?",
+          "fr": "Comment la voix off peut-elle introduire des possibilités imaginées au-delà des images du moment présent ?",
+          "pt": "Como pode a voz off introduzir possibilidades imaginadas para além das imagens do momento presente?"
         },
         "options": [
           {
@@ -3390,15 +4086,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk fortellerstemmen bare til å navngi synlige gjenstander.",
               "fr": "Utiliser la narration uniquement pour nommer les objets visibles.",
               "pt": "Usar a narração apenas para nomear objetos visíveis."
+            },
+            "consequence": {
+              "en": "Naming visible objects duplicates the image rather than opening another possible narrative trajectory.",
+              "nb": "Å navngi synlige gjenstander gjentar bildet fremfor å åpne et annet mulig fortellerforløp.",
+              "fr": "Nommer les objets visibles répète l’image au lieu d’ouvrir une autre trajectoire narrative possible.",
+              "pt": "Nomear objetos visíveis repete a imagem em vez de abrir outra trajetória narrativa possível."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Record a neutral retrospective narrator who explains only events confirmed by the plot.",
+              "nb": "Spill inn en nøytral, tilbakeskuende forteller som bare forklarer hendelser plottet bekrefter.",
+              "fr": "Enregistrez une narration rétrospective neutre qui explique uniquement les événements confirmés par l’intrigue.",
+              "pt": "Grave uma narração retrospetiva neutra que explique apenas acontecimentos confirmados pelo enredo."
+            },
+            "consequence": {
+              "en": "A factual retrospective voice gives a stable account but restricts the imaginative freedom of an uncertain present.",
+              "nb": "En retrospektiv faktastemme gir et stabilt hendelsesforløp, men begrenser den forestillingsmessige friheten i en usikker nåtid.",
+              "fr": "Une voix rétrospective factuelle stabilise le récit mais réduit la liberté imaginative du présent incertain.",
+              "pt": "Uma voz retrospetiva factual estabiliza o relato mas reduz a liberdade imaginativa do presente incerto."
             }
           },
           {
@@ -3413,10 +4121,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. Let narration open possibilities beyond what the images immediately show. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. La fortellerstemmen åpne muligheter utover det bildene umiddelbart viser. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Laisser la narration ouvrir des possibilités au-delà des images visibles. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Deixar a narração abrir possibilidades além do que as imagens mostram. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. A speculative voice can create alternative trajectories rather than simply confirm visible events; a retrospective factual narrator narrows the field of possibility. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. En spekulativ stemme kan skape alternative utviklingsforløp fremfor bare å bekrefte synlige hendelser; en retrospektiv faktastemme innsnevrer mulighetsrommet. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Une voix spéculative peut créer des trajectoires alternatives plutôt que confirmer les faits visibles ; une narration rétrospective factuelle réduit les possibilités. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Uma voz especulativa pode criar trajetórias alternativas em vez de confirmar factos visíveis; uma narração retrospetiva factual reduz as possibilidades. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3427,19 +4135,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_reprise_2006-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual experiment best serves this case?",
-          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
-          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
-          "pt": "Que experiência visual serve melhor este caso?"
+          "en": "What visual comparison can make a present-day action and its imagined consequences recognizable as different narrative possibilities?",
+          "nb": "Hvilken visuell sammenligning kan gjøre en handling i nåtiden og dens forestilte konsekvenser gjenkjennelige som ulike fortellermuligheter?",
+          "fr": "Quelle comparaison visuelle peut distinguer une action présente et ses conséquences imaginées comme deux possibilités narratives ?",
+          "pt": "Que comparação visual permite distinguir uma ação presente e as suas consequências imaginadas como possibilidades narrativas diferentes?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Apply the same observational visual treatment to the present and imagined future, without testing their contrast.",
+              "nb": "Gi nåtid og forestilt framtid samme observerende bildeuttrykk, uten å prøve ut kontrasten.",
+              "fr": "Appliquez le même traitement visuel observationnel au présent et au futur imaginé, sans tester leur contraste.",
+              "pt": "Aplique o mesmo tratamento visual observacional ao presente e ao futuro imaginado, sem testar o contraste."
+            },
+            "consequence": {
+              "en": "Identical visual treatment might serve a deliberate ambiguity, but without testing it cannot establish whether viewers recognize the two modes.",
+              "nb": "Identisk bildeuttrykk kan tjene bevisst tvetydighet, men uten testing vet man ikke om seerne gjenkjenner de to nivåene.",
+              "fr": "Un traitement identique peut servir une ambiguïté voulue, mais sans essai on ignore si le public reconnaît les deux modes.",
+              "pt": "Tratamento idêntico pode servir ambiguidade deliberada, mas sem teste não se sabe se o público reconhece os dois modos."
             }
           },
           {
@@ -3458,15 +4172,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fjern alle skiller mellom fantasi og observasjon uten dramatisk formål.",
               "fr": "Supprimer toute distinction entre imagination et observation sans intention dramatique.",
               "pt": "Eliminar toda distinção entre imaginação e observação sem intenção dramática."
+            },
+            "consequence": {
+              "en": "Removing distinctions without a clear dramatic reason risks making fantasy and observation accidentally indistinguishable.",
+              "nb": "Å fjerne skillet uten et tydelig dramatisk formål risikerer å gjøre fantasi og observasjon utilsiktet uatskillelige.",
+              "fr": "Supprimer les distinctions sans raison dramatique risque de rendre involontairement indiscernables fantasme et observation.",
+              "pt": "Eliminar distinções sem razão dramática arrisca tornar involuntariamente indistinguíveis fantasia e observação."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. Contrast an ordinary present-day action with visually distinct imagined episodes. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. Kontraster en hverdagslig handling i nåtiden med visuelt ulike forestilte episoder. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Opposer une action quotidienne présente à des épisodes imaginés visuellement distincts. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Contrastar uma ação quotidiana presente com episódios imaginados visualmente distintos. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Trier describes literary-inspired voiceover and montage as ways of expressing trains of thought; the opening imagines possible futures for two writers. Testing contrasting visual treatments gives viewers a way to recognize changes in narrative mode; identical coverage without a test risks accidental confusion. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Trier beskriver litterært inspirert fortellerstemme og montasje som uttrykk for tankerekker; åpningen forestiller seg to forfatteres mulige framtider. Å prøve kontrasterende bildeuttrykk gir seeren et middel til å gjenkjenne skifter i fortellermåte; identiske opptak uten test kan skape utilsiktet forvirring. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Trier décrit la voix off et le montage inspirés de la littérature comme des formes de pensée ; l’ouverture imagine les futurs possibles de deux écrivains. Tester des traitements visuels contrastés aide le public à reconnaître les changements de mode narratif ; des prises identiques non testées risquent de créer une confusion involontaire. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Trier descreve voz-off e montagem inspiradas na literatura como formas de pensamento; a abertura imagina futuros possíveis de dois escritores. Testar tratamentos visuais contrastantes ajuda o público a reconhecer mudanças de modo narrativo; planos idênticos sem teste podem criar confusão involuntária. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3503,10 +4223,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_out_of_nature_2014-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment is most relevant to the film?",
-          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
-          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
-          "pt": "Que experiência sonora é mais relevante para o filme?"
+          "en": "How can Martin's inner voice make an apparently uneventful walk dramatically active?",
+          "nb": "Hvordan kan Martins indre stemme gjøre en tilsynelatende begivenhetsløs fjelltur dramatisk aktiv?",
+          "fr": "Comment la voix intérieure de Martin peut-elle rendre dramatiquement active une marche apparemment sans événement ?",
+          "pt": "Como pode a voz interior de Martin tornar dramaticamente ativa uma caminhada aparentemente sem acontecimentos?"
         },
         "options": [
           {
@@ -3516,15 +4236,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "La stemmen bare beskrive hvert skritt.",
               "fr": "Faire décrire chaque pas par la voix.",
               "pt": "Fazer a voz apenas descrever cada passo."
+            },
+            "consequence": {
+              "en": "Describing each step leaves the inner voice dependent on visible action instead of creating an additional dramatic layer.",
+              "nb": "Å beskrive hvert skritt gjør den indre stemmen avhengig av synlig handling i stedet for å skape et nytt dramatisk nivå.",
+              "fr": "Décrire chaque pas rend la voix intérieure dépendante de l’action visible au lieu de créer un niveau dramatique supplémentaire.",
+              "pt": "Descrever cada passo torna a voz interior dependente da ação visível em vez de criar outro nível dramático."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Limit the voice-over to practical reflections about the route and physical surroundings.",
+              "nb": "Begrens fortellerstemmen til praktiske refleksjoner om ruten og de fysiske omgivelsene.",
+              "fr": "Limitez la voix intérieure aux réflexions pratiques sur l’itinéraire et le paysage.",
+              "pt": "Limite a voz interior a reflexões práticas sobre o percurso e a paisagem."
+            },
+            "consequence": {
+              "en": "Practical route commentary can orient viewers but leaves Martin's more complex inner concerns outside the scene.",
+              "nb": "Praktisk rutekommentar kan orientere seeren, men holder Martins mer sammensatte indre bekymringer utenfor scenen.",
+              "fr": "Commenter l’itinéraire oriente le public mais laisse les préoccupations intérieures complexes de Martin hors scène.",
+              "pt": "Comentar o percurso orienta o público mas deixa fora da cena as preocupações interiores complexas de Martin."
             }
           },
           {
@@ -3539,10 +4271,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. Allow the inner voice to contradict the outwardly uneventful walk. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. La den indre stemmen motsi den tilsynelatende begivenhetsløse turen. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. Laisser la voix intérieure contredire la marche apparemment sans événement. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. Deixar a voz interior contradizer a caminhada aparentemente sem acontecimentos. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. A contrast between ordinary movement and complicated thought produces two simultaneous dramatic layers; literal route commentary merely duplicates the visible journey. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. Kontrasten mellom hverdagslig bevegelse og sammensatte tanker skaper to samtidige dramatiske nivåer; bokstavelig rutekommentar gjentar bare den synlige turen. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. Le contraste entre mouvement ordinaire et pensée complexe crée deux niveaux dramatiques simultanés ; un commentaire de l’itinéraire répète seulement le trajet visible. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. O contraste entre movimento comum e pensamento complexo cria dois níveis dramáticos simultâneos; comentar literalmente o percurso apenas repete a caminhada visível. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -3552,19 +4284,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_out_of_nature_2014-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual experiment best serves this case?",
-          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
-          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
-          "pt": "Que experiência visual serve melhor este caso?"
+          "en": "How can the camera portray Martin's ordinary physical experience without turning his walk into an adventure spectacle?",
+          "nb": "Hvordan kan kameraet skildre Martins alminnelige kroppslige erfaring uten å gjøre turen til et eventyrskue?",
+          "fr": "Comment la caméra peut-elle représenter l’expérience physique ordinaire de Martin sans transformer sa marche en spectacle d’aventure ?",
+          "pt": "Como pode a câmara representar a experiência física comum de Martin sem transformar a caminhada num espetáculo de aventura?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Frame the walker mainly as a heroic silhouette against expansive landscapes.",
+              "nb": "Komponer vandreren hovedsakelig som en heroisk silhuett mot store landskap.",
+              "fr": "Cadrez le marcheur principalement comme une silhouette héroïque devant de vastes paysages.",
+              "pt": "Enquadre o caminhante sobretudo como uma silhueta heroica perante paisagens grandiosas."
+            },
+            "consequence": {
+              "en": "Heroic silhouettes emphasize spectacle and scale rather than the everyday effort that the exercise seeks to portray.",
+              "nb": "Heroiske silhuetter fremhever skue og skala fremfor den hverdagslige anstrengelsen øvelsen vil skildre.",
+              "fr": "Des silhouettes héroïques privilégient spectacle et échelle plutôt que l’effort quotidien étudié.",
+              "pt": "Silhuetas heroicas privilegiam espetáculo e escala em vez do esforço quotidiano estudado."
             }
           },
           {
@@ -3583,15 +4321,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Erstatt vandreren med bare panoramabilder.",
               "fr": "Remplacer le marcheur par de seuls panoramas.",
               "pt": "Substituir o caminhante apenas por panoramas."
+            },
+            "consequence": {
+              "en": "Panoramas without the walker lose the bodily experience at the center of the character study.",
+              "nb": "Panoramaer uten vandreren mister den kroppslige erfaringen som står sentralt i karakterstudien.",
+              "fr": "Des panoramas sans marcheur perdent l’expérience corporelle au cœur de l’étude du personnage.",
+              "pt": "Panoramas sem o caminhante perdem a experiência corporal no centro do estudo da personagem."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. Frame the ordinary physical effort rather than turning the trip into a heroic spectacle. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. Vis den alminnelige kroppslige anstrengelsen framfor å gjøre turen til et heroisk skue. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. Cadrer l’effort physique ordinaire plutôt que transformer la randonnée en spectacle héroïque. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. Enquadrar o esforço físico comum em vez de transformar a caminhada num espetáculo heroico. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. Attention to pace, bodily effort and ordinary gestures supports the character study; a heroic silhouette makes the landscape spectacle dominate his mundane experience. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. Oppmerksomhet på tempo, fysisk anstrengelse og hverdagsgester støtter karakterstudien; en heroisk silhuett lar naturskuet dominere den alminnelige erfaringen. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. L’attention au rythme, à l’effort et aux gestes ordinaires soutient l’étude du personnage ; une silhouette héroïque laisse le spectacle naturel dominer son expérience. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. A atenção ao ritmo, esforço e gestos comuns apoia o estudo da personagem; uma silhueta heroica deixa o espetáculo natural dominar a experiência quotidiana. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -3601,10 +4345,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_out_of_nature_2014-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best develops this narrative?",
-          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
-          "fr": "Quel plan de montage développe le mieux ce récit ?",
-          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+          "en": "Which editing principle can connect the rhythms of walking to Martin's changing train of thought?",
+          "nb": "Hvilket klippeprinsipp kan knytte vandringens rytme til Martins skiftende tankerekker?",
+          "fr": "Quel principe de montage peut relier le rythme de la marche aux changements de pensée de Martin ?",
+          "pt": "Que princípio de montagem pode ligar o ritmo da caminhada às mudanças de pensamento de Martin?"
         },
         "options": [
           {
@@ -3623,24 +4367,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "La hvert klipp følge et fast avstandsintervall.",
               "fr": "Faire chaque coupe à une distance fixe.",
               "pt": "Fazer cada corte a um intervalo fixo de distância."
+            },
+            "consequence": {
+              "en": "Fixed-distance cuts make movement a mechanical measure and disconnect the montage from shifting attention.",
+              "nb": "Klipp ved faste avstander gjør bevegelsen til et mekanisk mål og kobler montasjen fra skiftende oppmerksomhet.",
+              "fr": "Des coupes à distance fixe rendent la marche mécanique et détachent le montage des variations d’attention.",
+              "pt": "Cortes por distância fixa tornam a caminhada mecânica e desligam a montagem das variações de atenção."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Organize the film as an uninterrupted chronological travelogue, postponing digressive thoughts to the ending.",
+              "nb": "Ordne filmen som en sammenhengende kronologisk turberetning og utsett tankesprangene til avslutningen.",
+              "fr": "Organisez le film comme un récit de randonnée chronologique continu et reportez les digressions à la fin.",
+              "pt": "Organize o filme como um relato cronológico contínuo da caminhada e adie as digressões para o final."
+            },
+            "consequence": {
+              "en": "A chronological travelogue clarifies the route but postpones the very digressions that give the walk its dramatic form.",
+              "nb": "En kronologisk turberetning tydeliggjør ruten, men utsetter nettopp tankesprangene som gir turen dramatisk form.",
+              "fr": "Un récit de voyage chronologique clarifie le trajet mais reporte les digressions qui donnent sa forme dramatique à la marche.",
+              "pt": "Um relato cronológico de viagem clarifica o percurso mas adia as digressões que dão forma dramática à caminhada."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. Cut between walking and thought according to changing attention, not just distance travelled. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. Klipp mellom vandring og tanker etter skiftende oppmerksomhet, ikke bare tilbakelagt avstand. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. Monter marche et pensée selon l’attention changeante, pas seulement la distance parcourue. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. Montar caminhada e pensamento segundo a atenção variável, não apenas a distância percorrida. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Martin's mountain trip exposes his inner monologue; Cineuropa credits Øystein Mamen for photography and Frida Eggum Michaelsen for editing. Cutting on changes of attention makes thought a structural element; a strictly geographical chronology treats the inner monologue as an accessory. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Martins fjelltur avdekker hans indre monolog; Cineuropa krediterer Øystein Mamen for foto og Frida Eggum Michaelsen for klipp. Klipp ved skifter i oppmerksomhet gjør tanken til et strukturelt element; en strengt geografisk kronologi gjør den indre monologen til et vedheng. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La randonnée de Martin révèle son monologue intérieur ; Cineuropa crédite Øystein Mamen à l’image et Frida Eggum Michaelsen au montage. Monter selon les changements d’attention fait de la pensée un élément structurel ; une chronologie strictement géographique réduit le monologue intérieur à un accessoire. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A caminhada de Martin revela o seu monólogo interior; Cineuropa credita Øystein Mamen na fotografia e Frida Eggum Michaelsen na montagem. Montar segundo as mudanças de atenção torna o pensamento um elemento estrutural; uma cronologia estritamente geográfica reduz o monólogo interior a um acessório. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -3676,19 +4432,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_thelma_2017-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual experiment best serves this case?",
-          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
-          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
-          "pt": "Que experiência visual serve melhor este caso?"
+          "en": "What lens test explores the trade-off between wide anamorphic composition and intimate facial framing?",
+          "nb": "Hvilken optikktest undersøker avveiningen mellom bred anamorfisk komposisjon og intime ansiktsutsnitt?",
+          "fr": "Quel essai optique explore le compromis entre composition anamorphique large et cadrage intime des visages ?",
+          "pt": "Que teste de objetivas explora o compromisso entre composição anamórfica ampla e enquadramento íntimo de rostos?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Choose the lens package solely for facial close-ups, without testing distortion or wide framing.",
+              "nb": "Velg optikk utelukkende etter ansiktsnærbilder, uten å prøve forvrengning eller bred komposisjon.",
+              "fr": "Choisissez les objectifs uniquement pour les gros plans de visages, sans tester la distorsion ni le cadre large.",
+              "pt": "Escolha as objetivas apenas para primeiros planos de rostos, sem testar distorção nem enquadramentos largos."
+            },
+            "consequence": {
+              "en": "Choosing lenses only by close-ups may optimize portraits while leaving wide-frame spatial distortion untested.",
+              "nb": "Å velge optikk bare etter nærbilder kan optimalisere portretter, men lar romlig forvrengning i brede bilder stå uprøvd.",
+              "fr": "Choisir les optiques uniquement sur les gros plans peut optimiser les portraits tout en laissant la distorsion des plans larges non testée.",
+              "pt": "Escolher objetivas só por primeiros planos pode otimizar retratos mas deixa por testar a distorção dos planos amplos."
             }
           },
           {
@@ -3707,15 +4469,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Anta at sfærisk og anamorfisk optikk nødvendigvis gir identiske bilder.",
               "fr": "Supposer que les optiques sphériques et anamorphiques produisent toujours des images identiques.",
               "pt": "Supor que óticas esféricas e anamórficas produzem sempre imagens idênticas."
+            },
+            "consequence": {
+              "en": "Assuming identical optical behavior prevents a meaningful comparison of distortion and composition.",
+              "nb": "Å anta identiske optiske egenskaper hindrer en meningsfull sammenligning av forvrengning og komposisjon.",
+              "fr": "Supposer des comportements optiques identiques empêche de comparer distorsion et composition.",
+              "pt": "Supor comportamentos óticos idênticos impede comparar distorção e composição."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. Test anamorphic distortion and wide framing against intimate character portraits. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Test anamorfisk forvrengning og bred komposisjon mot intime portretter. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Tester la distorsion anamorphique et le cadre large face aux portraits intimes. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Testar distorção anamórfica e enquadramento amplo perante retratos íntimos. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. Testing both framing scales reveals how optical distortion, spatial context and intimacy interact; choosing solely from close-ups leaves the wide-image behavior unknown. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Testing av begge utsnittsskalaer viser samspillet mellom optisk forvrengning, romlig kontekst og nærhet; valg bare fra nærbilder sier lite om bredformatets egenskaper. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Tester les deux échelles révèle l’interaction entre distorsion, contexte spatial et intimité ; choisir uniquement sur des gros plans laisse le comportement du cadre large inconnu. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Testar ambas as escalas revela a interação entre distorção, contexto espacial e intimidade; escolher apenas por primeiros planos deixa desconhecido o comportamento do quadro amplo. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3726,10 +4494,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_thelma_2017-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation decision is best supported by this case?",
-          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
-          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
-          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+          "en": "How should a crew prepare an effects sequence that must fit a real location and its lighting?",
+          "nb": "Hvordan bør filmteamet forberede en effektsekvens som skal passe inn på et virkelig opptakssted og dets lys?",
+          "fr": "Comment préparer une séquence d’effets qui doit s’intégrer à un lieu réel et à son éclairage ?",
+          "pt": "Como deve a equipa preparar uma sequência de efeitos que precisa de integrar um local real e a sua iluminação?"
         },
         "options": [
           {
@@ -3748,24 +4516,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Utsett all effektplanlegging til etter opptak på steder med begrenset tilgang.",
               "fr": "Reporter toute préparation des effets après le tournage dans des lieux à accès limité.",
               "pt": "Adiar todo o planeamento de efeitos até depois de filmar em locais de acesso limitado."
+            },
+            "consequence": {
+              "en": "Postponing effects planning can force costly compromises or inaccessible reshoots once a location is no longer available.",
+              "nb": "Å utsette effektplanlegging kan tvinge fram kostbare kompromisser eller umulige nyopptak når stedet ikke lenger er tilgjengelig.",
+              "fr": "Reporter les effets peut imposer des compromis coûteux ou des reprises impossibles lorsque le lieu n’est plus disponible.",
+              "pt": "Adiar efeitos pode impor compromissos dispendiosos ou novas filmagens impossíveis quando o local deixa de estar disponível."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Prepare effects reference images but leave their interaction with location lighting outside the preproduction tests.",
+              "nb": "Forbered referansebilder for effektene, men hold samspillet med lys på opptaksstedet utenfor forarbeidstestene.",
+              "fr": "Préparez des images de référence pour les effets sans tester leur interaction avec la lumière des lieux avant le tournage.",
+              "pt": "Prepare imagens de referência para os efeitos sem testar a interação com a luz dos locais antes da rodagem."
+            },
+            "consequence": {
+              "en": "Reference images guide the design, but untested interaction with real lighting leaves integration risks unresolved.",
+              "nb": "Referansebilder styrer designet, men uprøvd samspill med virkelig lys lar integrasjonsrisikoen stå uløst.",
+              "fr": "Les références guident la conception, mais l’interaction non testée avec la lumière réelle laisse des risques d’intégration.",
+              "pt": "Referências orientam o design, mas a interação não testada com luz real deixa riscos de integração."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. Storyboard effects and coordinate location, lighting and post-production before shooting. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Lag storyboard for effekter og samordne innspillingssted, lys og etterarbeid før opptak. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Storyboarder les effets et coordonner lieux, lumière et postproduction avant le tournage. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Criar storyboards dos efeitos e coordenar locais, luz e pós-produção antes da rodagem. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. A storyboard and coordinated tests expose dependencies among camera, location, lighting and postproduction while changes are still affordable; reference images alone do not test integration. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Storyboard og samordnede tester avdekker avhengigheter mellom kamera, opptakssted, lys og etterarbeid mens endringer fortsatt er rimelige; referansebilder alene tester ikke integrasjonen. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Un storyboard et des essais coordonnés révèlent les dépendances entre caméra, lieu, lumière et postproduction tant que les changements restent abordables ; les références seules ne testent pas l’intégration. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Um storyboard e testes coordenados revelam dependências entre câmara, local, luz e pós-produção enquanto as alterações são viáveis; referências isoladas não testam a integração. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3776,10 +4556,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_thelma_2017-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment is most relevant to the film?",
-          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
-          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
-          "pt": "Que experiência sonora é mais relevante para o filme?"
+          "en": "What sound comparison tests whether a slow zoom becomes unsettling through sustained texture rather than a conventional musical cue?",
+          "nb": "Hvilken lydsammenligning tester om en langsom zoom blir urovekkende gjennom vedvarende lydtekstur fremfor et konvensjonelt musikksignal?",
+          "fr": "Quelle comparaison sonore permet de vérifier si un zoom lent devient inquiétant par une texture continue plutôt que par un signal musical conventionnel ?",
+          "pt": "Que comparação sonora testa se um zoom lento se torna inquietante por uma textura contínua em vez de um sinal musical convencional?"
         },
         "options": [
           {
@@ -3789,15 +4569,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Legg tilfeldige musikalske støt til alle kamerabevegelser.",
               "fr": "Ajouter des accents musicaux sans rapport à chaque mouvement de caméra.",
               "pt": "Adicionar acentos musicais sem relação a cada movimento de câmara."
+            },
+            "consequence": {
+              "en": "Random musical accents turn camera movement into a repeated effect rather than a motivated change in feeling.",
+              "nb": "Tilfeldige musikalske aksenter gjør kamerabevegelsen til en gjentatt effekt fremfor en motivert følelsesendring.",
+              "fr": "Des accents musicaux aléatoires font du mouvement caméra un effet répété plutôt qu’un changement émotionnel motivé.",
+              "pt": "Acentos musicais aleatórios tornam o movimento de câmara um efeito repetido em vez de mudança emocional motivada."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Assign a fixed musical cue to every zoom regardless of the character's changing state.",
+              "nb": "Gi hver zoom et fast musikalsk signal uavhengig av personens skiftende tilstand.",
+              "fr": "Attribuez un signal musical fixe à chaque zoom, indépendamment de l’état changeant du personnage.",
+              "pt": "Atribua um sinal musical fixo a cada zoom, independentemente do estado variável da personagem."
+            },
+            "consequence": {
+              "en": "A fixed cue creates a consistent signature but prevents a comparison of how different sound treatments alter the same image.",
+              "nb": "Et fast signal skaper en konsekvent signatur, men hindrer sammenligning av hvordan ulike lydbehandlinger endrer samme bilde.",
+              "fr": "Un signal fixe crée une signature constante mais empêche de comparer l’effet de traitements sonores sur la même image.",
+              "pt": "Um sinal fixo cria assinatura constante mas impede comparar o efeito de tratamentos sonoros sobre a mesma imagem."
             }
           },
           {
@@ -3812,10 +4604,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. Test a sustained low-frequency texture during a motivated zoom and compare it with silence. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Prøv en vedvarende lavfrekvent lydtekstur under en motivert zoom, og sammenlign med stillhet. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Tester une texture grave soutenue pendant un zoom motivé et la comparer au silence. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Testar uma textura grave sustentada durante um zoom motivado e compará-la com silêncio. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Jakob Ihre describes digital anamorphic photography and naturalistic lighting; Trier explains the increased use of storyboards for effects sequences. Comparing the same movement with a sustained low texture and silence isolates the soundtrack's contribution; a fixed cue supplies a predetermined emotion. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Jakob Ihre beskriver digitalt anamorfisk foto og naturalistisk lys; Trier forklarer den økte bruken av storyboards for effektsekvenser. Å sammenligne samme bevegelse med en vedvarende lav lydtekstur og stillhet isolerer lydsporets bidrag; et fast signal tilfører en forhåndsbestemt følelse. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Jakob Ihre décrit la photographie numérique anamorphique et l’éclairage naturaliste ; Trier explique le recours accru aux storyboards pour les effets. Comparer le même mouvement avec une texture grave continue et le silence isole l’apport du son ; un signal fixe impose une émotion prédéterminée. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Jakob Ihre descreve fotografia digital anamórfica e luz naturalista; Trier explica o maior uso de storyboards para sequências de efeitos. Comparar o mesmo movimento com textura grave contínua e silêncio isola o contributo do som; um sinal fixo impõe uma emoção predeterminada. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3852,10 +4644,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_what_will_people_say_2017-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation decision is best supported by this case?",
-          "nb": "Hvilket forberedelsesvalg er best begrunnet i dette caset?",
-          "fr": "Quelle décision de préparation est la mieux étayée par ce cas ?",
-          "pt": "Que decisão de preparação é mais sustentada por este caso?"
+          "en": "How can casting and rehearsals maintain Nisha's agency while portraying complex family relationships without excusing coercion?",
+          "nb": "Hvordan kan casting og prøver bevare Nishas handlekraft samtidig som komplekse familierelasjoner framstilles uten å unnskylde tvang?",
+          "fr": "Comment le casting et les répétitions peuvent-ils préserver l’autonomie de Nisha tout en représentant des relations familiales complexes sans excuser la contrainte ?",
+          "pt": "Como podem o casting e os ensaios preservar a autonomia de Nisha e representar relações familiares complexas sem desculpar a coerção?"
         },
         "options": [
           {
@@ -3874,24 +4666,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Velg og instruer familien som utskiftbare kulturelle stereotypier.",
               "fr": "Distribuer et diriger la famille comme des stéréotypes culturels interchangeables.",
               "pt": "Selecionar e dirigir a família como estereótipos culturais intercambiáveis."
+            },
+            "consequence": {
+              "en": "Interchangeable stereotypes erase individual motivations and risk reducing the family to a generalized cultural explanation.",
+              "nb": "Utskiftbare stereotypier visker ut individuelle motivasjoner og kan redusere familien til en generalisert kulturforklaring.",
+              "fr": "Des stéréotypes interchangeables effacent les motivations individuelles et risquent de réduire la famille à une explication culturelle générale.",
+              "pt": "Estereótipos intercambiáveis apagam motivações individuais e arriscam reduzir a família a uma explicação cultural generalizada."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Develop the family scenes primarily around a single parent's motivation rather than the relationships within the ensemble.",
+              "nb": "Utvikle familiescenene hovedsakelig rundt én forelders motivasjon fremfor relasjonene i ensemblet.",
+              "fr": "Développez les scènes familiales surtout autour de la motivation d’un seul parent, plutôt que des relations dans l’ensemble.",
+              "pt": "Desenvolva as cenas familiares sobretudo em torno da motivação de um progenitor, em vez das relações no elenco."
+            },
+            "consequence": {
+              "en": "Building scenes around only one parent's motivation can produce clarity but loses the competing relationships that affect Nisha's choices.",
+              "nb": "Å bygge scenene rundt bare én forelders motivasjon kan gi klarhet, men mister de konkurrerende relasjonene som påvirker Nishas valg.",
+              "fr": "Construire les scènes autour d’un seul parent clarifie mais perd les relations concurrentes qui influencent les choix de Nisha.",
+              "pt": "Construir cenas em torno de um só progenitor clarifica mas perde relações concorrentes que afetam as escolhas de Nisha."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Build casting and rehearsal around Nisha's agency and the family's complexity without excusing coercion. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Bygg casting og prøver rundt Nishas handlekraft og familiens kompleksitet uten å unnskylde tvang. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Construire casting et répétitions autour de l’autonomie de Nisha et de la complexité familiale sans excuser la coercition. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Construir seleção e ensaios em torno da autonomia de Nisha e da complexidade familiar sem desculpar a coerção. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Building individual motivations and playing relationships within the ensemble allows complexity without losing the central character's perspective; concentrating on one parent narrows the conflict. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Å utvikle individuelle motivasjoner og spille relasjonene i ensemblet gir kompleksitet uten å miste hovedfigurens perspektiv; vekt på én forelder innsnevrer konflikten. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Construire les motivations individuelles et travailler les relations d’ensemble permet la complexité sans perdre le point de vue central ; se concentrer sur un parent réduit le conflit. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Construir motivações individuais e trabalhar relações de conjunto permite complexidade sem perder a perspetiva central; concentrar-se num progenitor reduz o conflito. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3902,10 +4706,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_what_will_people_say_2017-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual experiment best serves this case?",
-          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
-          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
-          "pt": "Que experiência visual serve melhor este caso?"
+          "en": "How can framing communicate changes in Nisha's freedom when her surroundings change?",
+          "nb": "Hvordan kan utsnitt formidle endringer i Nishas frihet når omgivelsene hennes endres?",
+          "fr": "Comment le cadrage peut-il communiquer les changements de liberté de Nisha lorsque son environnement change ?",
+          "pt": "Como pode o enquadramento comunicar mudanças na liberdade de Nisha quando o seu ambiente muda?"
         },
         "options": [
           {
@@ -3915,15 +4719,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Vis konflikten utelukkende gjennom dem som kontrollerer bevegelsene hennes.",
               "fr": "Montrer le conflit uniquement par ceux qui contrôlent ses déplacements.",
               "pt": "Mostrar o conflito exclusivamente por quem controla os seus movimentos."
+            },
+            "consequence": {
+              "en": "Centering those who restrict Nisha's movements displaces her experience and agency from the visual narrative.",
+              "nb": "Å sentrere dem som begrenser Nishas bevegelser fortrenger hennes erfaring og handlekraft fra den visuelle fortellingen.",
+              "fr": "Centrer ceux qui limitent les mouvements de Nisha déplace son expérience et son autonomie hors du récit visuel.",
+              "pt": "Centrar quem limita os movimentos de Nisha retira a sua experiência e autonomia da narrativa visual."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Emphasize new locations through objective establishing shots, leaving Nisha's changing experience to dialogue.",
+              "nb": "Fremhev nye opptakssteder gjennom objektive oversiktsbilder, og overlat Nishas endrede opplevelse til dialogen.",
+              "fr": "Mettez en valeur les nouveaux lieux par des plans d’ensemble objectifs, en confiant l’expérience changeante de Nisha au dialogue.",
+              "pt": "Realce os novos locais através de planos gerais objetivos, deixando a experiência mutável de Nisha para o diálogo."
+            },
+            "consequence": {
+              "en": "Objective establishing shots orient viewers geographically but leave the changing restrictions on Nisha's freedom largely to exposition.",
+              "nb": "Objektive oversiktsbilder orienterer seeren geografisk, men overlater endringene i Nishas frihet hovedsakelig til forklaring.",
+              "fr": "Des plans généraux objectifs orientent géographiquement mais laissent les restrictions changeantes à l’exposition verbale.",
+              "pt": "Planos gerais objetivos orientam geograficamente mas deixam as restrições variáveis à explicação verbal."
             }
           },
           {
@@ -3938,10 +4754,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Maintain Nisha's perceptual access as her surroundings and freedom change. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Bevar Nishas perspektiv når omgivelser og frihet endres. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Préserver le point de vue perceptif de Nisha quand son environnement et sa liberté changent. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Preservar a perspetiva de Nisha quando o ambiente e a liberdade mudam. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Linking spatial access, eyeline and movement to Nisha's experience makes restrictions visible; detached establishing shots leave this change largely to verbal explanation. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Å knytte romlig tilgang, blikk og bevegelse til Nishas erfaring gjør begrensningene synlige; løsrevne oversiktsbilder overlater endringen til muntlig forklaring. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Relier accès spatial, regard et mouvement à l’expérience de Nisha rend visibles les restrictions ; des plans généraux détachés laissent ce changement à l’explication verbale. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Relacionar acesso espacial, olhar e movimento com a experiência de Nisha torna visíveis as restrições; planos gerais desligados deixam a mudança à explicação verbal. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -3952,19 +4768,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_what_will_people_say_2017-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment is most relevant to the film?",
-          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
-          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
-          "pt": "Que experiência sonora é mais relevante para o filme?"
+          "en": "What dialogue and subtitle approach preserves the dramatic meaning of changes between Norwegian and Urdu?",
+          "nb": "Hvilken dialog- og underteksttilnærming bevarer den dramatiske betydningen av vekslingen mellom norsk og urdu?",
+          "fr": "Quelle approche du dialogue et des sous-titres préserve le sens dramatique des passages entre norvégien et ourdou ?",
+          "pt": "Que abordagem de diálogo e legendagem preserva o sentido dramático das mudanças entre norueguês e urdu?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Translate every exchange into the same neutral register, even where forms of address reveal intimacy or authority.",
+              "nb": "Oversett alle replikkvekslinger til samme nøytrale register, også der tiltaleformer viser nærhet eller autoritet.",
+              "fr": "Traduisez chaque échange dans le même registre neutre, même lorsque les formes d’adresse signalent intimité ou autorité.",
+              "pt": "Traduza cada diálogo no mesmo registo neutro, mesmo quando as formas de tratamento revelam intimidade ou autoridade."
+            },
+            "consequence": {
+              "en": "Uniform subtitle register can improve consistency while masking forms of address that communicate relational differences.",
+              "nb": "Et ensartet undertekstregister kan gi konsistens, men skjule tiltaleformer som formidler forskjeller i relasjonene.",
+              "fr": "Un registre de sous-titres uniforme peut améliorer la cohérence tout en masquant les formes d’adresse qui expriment les différences relationnelles.",
+              "pt": "Um registo uniforme de legendas pode melhorar a consistência mas ocultar formas de tratamento que exprimem diferenças relacionais."
             }
           },
           {
@@ -3983,15 +4805,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fjern skillet mellom norsk og urdu uten å vurdere betydningen.",
               "fr": "Effacer la distinction entre norvégien et ourdou sans considérer le sens.",
               "pt": "Apagar a distinção entre norueguês e urdu sem considerar o significado."
+            },
+            "consequence": {
+              "en": "Erasing the language distinction removes a dramatic resource for expressing intimacy, belonging and power.",
+              "nb": "Å viske ut språkskillet fjerner en dramatisk ressurs for å uttrykke nærhet, tilhørighet og makt.",
+              "fr": "Effacer la distinction linguistique supprime une ressource dramatique pour exprimer intimité, appartenance et pouvoir.",
+              "pt": "Apagar a distinção linguística elimina um recurso dramático para expressar intimidade, pertença e poder."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Preserve language changes and plan subtitles that retain relationship and register. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Bevar språkvekslinger og planlegg undertekster som ivaretar relasjoner og språklig register. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Préserver les changements de langue et prévoir des sous-titres respectant relations et registres. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Preservar mudanças de língua e planear legendas que mantenham relações e registo. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Iram Haq's director statement stresses Nisha's perspective, complex family relationships and an extended casting process; the film uses Norwegian and Urdu. Retaining language changes and testing forms of address helps preserve intimacy, authority and exclusion; a single neutral translation register can erase those relationships. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Iram Haqs reginotat vektlegger Nishas perspektiv, komplekse familierelasjoner og en lang castingprosess; filmen bruker norsk og urdu. Å bevare språkvekslinger og prøve tiltaleformer bidrar til å bevare nærhet, autoritet og utestengelse; ett nøytralt oversettelsesregister kan viske ut relasjonene. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "La note d’Iram Haq privilégie le point de vue de Nisha, la complexité familiale et un long casting ; le film utilise le norvégien et l’ourdou. Conserver les changements de langue et tester les formes d’adresse préserve intimité, autorité et exclusion ; un registre de traduction neutre peut effacer ces relations. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "A nota de Iram Haq privilegia a perspetiva de Nisha, a complexidade familiar e uma seleção prolongada; o filme usa norueguês e urdu. Preservar mudanças de língua e testar formas de tratamento mantém intimidade, autoridade e exclusão; um registo neutro de tradução pode apagar essas relações. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4028,10 +4856,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_beware_of_children_2019-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing plan best develops this narrative?",
-          "nb": "Hvilken klippeplan utvikler denne fortellingen best?",
-          "fr": "Quel plan de montage développe le mieux ce récit ?",
-          "pt": "Que plano de montagem desenvolve melhor esta narrativa?"
+          "en": "How can editing keep competing accounts of a school tragedy open long enough for their consequences to emerge?",
+          "nb": "Hvordan kan klippingen holde konkurrerende forklaringer på en skoletragedie åpne lenge nok til at konsekvensene kommer fram?",
+          "fr": "Comment le montage peut-il laisser ouvertes les versions concurrentes d’une tragédie scolaire assez longtemps pour que leurs conséquences émergent ?",
+          "pt": "Como pode a montagem manter abertas versões concorrentes de uma tragédia escolar até emergirem as suas consequências?"
         },
         "options": [
           {
@@ -4041,15 +4869,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Avslør en autoritativ løsning før samtalene begynner.",
               "fr": "Révéler une solution incontestable avant les conversations.",
               "pt": "Revelar uma solução incontestável antes das conversas."
+            },
+            "consequence": {
+              "en": "A definitive answer in advance turns later conversations into confirmation rather than competing interpretations.",
+              "nb": "Et endelig svar på forhånd gjør senere samtaler til bekreftelse fremfor konkurrerende tolkninger.",
+              "fr": "Une réponse définitive d’avance transforme les conversations en confirmations plutôt qu’en interprétations concurrentes.",
+              "pt": "Uma resposta definitiva antecipada transforma conversas em confirmações em vez de interpretações concorrentes."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Present the school's explanation as the framing account before introducing the other adults' experiences.",
+              "nb": "Presenter skolens forklaring som den overordnede hendelsesversjonen før de andre voksnes erfaringer introduseres.",
+              "fr": "Présentez l’explication de l’école comme récit-cadre avant d’introduire l’expérience des autres adultes.",
+              "pt": "Apresente a explicação da escola como versão enquadradora antes de introduzir as experiências dos restantes adultos."
+            },
+            "consequence": {
+              "en": "The school's initial framing gives viewers a useful anchor but can make other accounts seem secondary before they have been heard.",
+              "nb": "Skolens innledende versjon gir seerne et holdepunkt, men kan gjøre andre forklaringer sekundære før de er hørt.",
+              "fr": "Le cadrage initial de l’école donne un repère mais peut rendre les autres récits secondaires avant leur écoute.",
+              "pt": "O enquadramento inicial da escola dá uma referência mas pode tornar outros relatos secundários antes de serem ouvidos."
             }
           },
           {
@@ -4064,10 +4904,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Distribute information among adults without prematurely declaring one account definitive. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Fordel informasjon mellom de voksne uten for tidlig å erklære én forklaring som endelig. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Distribuer l’information entre adultes sans déclarer trop tôt une version définitive. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Distribuir informação entre adultos sem declarar prematuramente uma versão definitiva. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Distributing information among characters lets later scenes reframe earlier claims; establishing an official version at the outset makes competing experiences subordinate. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Å fordele informasjon mellom figurer lar senere scener endre forståelsen av tidligere påstander; en offisiell versjon etablert først underordner konkurrerende erfaringer. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Répartir l’information entre les personnages permet aux scènes ultérieures de recontextualiser les affirmations ; une version officielle initiale subordonne les expériences concurrentes. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Distribuir informação entre personagens permite que cenas posteriores recontextualizem afirmações anteriores; uma versão oficial inicial subordina experiências concorrentes. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4078,19 +4918,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_beware_of_children_2019-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual experiment best serves this case?",
-          "nb": "Hvilket bildeeksperiment tjener dette filmcaset best?",
-          "fr": "Quelle expérience visuelle sert le mieux ce cas ?",
-          "pt": "Que experiência visual serve melhor este caso?"
+          "en": "How can group framing make conflicting private and professional obligations visible during a meeting?",
+          "nb": "Hvordan kan gruppebilder synliggjøre motstridende private og profesjonelle forpliktelser under et møte?",
+          "fr": "Comment les cadrages de groupe peuvent-ils rendre visibles des obligations privées et professionnelles contradictoires lors d’une réunion ?",
+          "pt": "Como podem enquadramentos de grupo tornar visíveis obrigações privadas e profissionais contraditórias numa reunião?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Use individual speaker coverage with minimal reaction shots during group disagreements.",
+              "nb": "Dekk hver taler enkeltvis med få reaksjonsbilder når gruppen er uenig.",
+              "fr": "Filmez chaque orateur séparément avec peu de plans de réaction lors des désaccords collectifs.",
+              "pt": "Filme cada interlocutor isoladamente com poucos planos de reação durante os desacordos do grupo."
+            },
+            "consequence": {
+              "en": "Separate speaker coverage improves clarity of individual statements but can lose the group's simultaneous reactions and spatial alliances.",
+              "nb": "Enkeltvis talerdekning tydeliggjør utsagn, men kan miste gruppens samtidige reaksjoner og romlige allianser.",
+              "fr": "Des plans individuels clarifient les propos mais peuvent perdre les réactions simultanées et alliances spatiales du groupe.",
+              "pt": "Planos individuais clarificam afirmações mas podem perder reações simultâneas e alianças espaciais do grupo."
             }
           },
           {
@@ -4109,15 +4955,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Vis bare den mektigste taleren og utelat alle lyttere.",
               "fr": "Cadrer uniquement l’orateur le plus puissant et exclure tous les auditeurs.",
               "pt": "Enquadrar apenas o interlocutor mais poderoso e excluir todos os ouvintes."
+            },
+            "consequence": {
+              "en": "Showing only the dominant speaker removes evidence of other characters' doubts and competing loyalties.",
+              "nb": "Å vise bare den dominerende taleren fjerner tegn på andre figurers tvil og konkurrerende lojaliteter.",
+              "fr": "Montrer uniquement l’orateur dominant supprime les signes des doutes et loyautés concurrentes des autres.",
+              "pt": "Mostrar apenas o interlocutor dominante elimina sinais das dúvidas e lealdades concorrentes dos restantes."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Stage group conversations so conflicting obligations appear in reactions and distances. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Iscenesett gruppesamtaler slik at motstridende forpliktelser vises i reaksjoner og avstand. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Mettre en scène les conversations de groupe pour montrer les obligations contradictoires dans les réactions et distances. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Encenar conversas de grupo para mostrar obrigações contraditórias nas reações e distâncias. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Showing listeners, shifting distances and reactions makes power and divided loyalties visible alongside the speaker; single-person coverage loses simultaneous information. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Å vise lyttere, skiftende avstander og reaksjoner gjør makt og delt lojalitet synlig ved siden av taleren; enkeltbilder mister samtidig informasjon. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Montrer les auditeurs, distances changeantes et réactions rend visibles pouvoir et loyautés divisées ; des plans individuels perdent l’information simultanée. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Mostrar ouvintes, distâncias variáveis e reações torna visíveis poder e lealdades divididas; planos individuais perdem informação simultânea. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4128,10 +4980,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_beware_of_children_2019-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound experiment is most relevant to the film?",
-          "nb": "Hvilket lydeksperiment er mest relevant for filmen?",
-          "fr": "Quelle expérience sonore est la plus pertinente pour le film ?",
-          "pt": "Que experiência sonora é mais relevante para o filme?"
+          "en": "How can dialogue rehearsals preserve overlapping perspectives without making the competing statements unintelligible?",
+          "nb": "Hvordan kan dialogprøver bevare overlappende perspektiver uten at de motstridende utsagnene blir uforståelige?",
+          "fr": "Comment répéter les dialogues pour préserver les perspectives qui se chevauchent sans rendre les propos concurrents inintelligibles ?",
+          "pt": "Como ensaiar o diálogo para preservar perspetivas sobrepostas sem tornar ininteligíveis as afirmações concorrentes?"
         },
         "options": [
           {
@@ -4150,24 +5002,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk et musikalsk signal til å fortelle hvem som har moralsk rett i hver samtale.",
               "fr": "Employer un signal musical pour désigner l’adulte moralement juste à chaque échange.",
               "pt": "Usar um sinal musical para indicar qual adulto está moralmente certo em cada diálogo."
+            },
+            "consequence": {
+              "en": "Musical signals of moral correctness impose a judgment instead of allowing the audience to evaluate competing accounts.",
+              "nb": "Musikalske signaler om moralsk rett påtvinger en dom fremfor å la publikum vurdere konkurrerende forklaringer.",
+              "fr": "Des signaux musicaux de justesse morale imposent un jugement au lieu de laisser le public évaluer les récits concurrents.",
+              "pt": "Sinais musicais de correção moral impõem um juízo em vez de permitir ao público avaliar relatos concorrentes."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Select a method solely because it is fashionable, without testing the dramatic effect.",
-              "nb": "Velg metode kun fordi den er på moten, uten å teste den dramatiske virkningen.",
-              "fr": "Choisir une méthode uniquement parce qu’elle est à la mode, sans tester son effet dramatique.",
-              "pt": "Escolher um método apenas por estar na moda, sem testar o efeito dramático."
+              "en": "Record each speaker separately and remove all overlaps to maximize the clarity of individual statements.",
+              "nb": "Spill inn hver taler separat og fjern alle overlapp for å maksimere tydeligheten i enkeltutsagnene.",
+              "fr": "Enregistrez chaque interlocuteur séparément et supprimez tous les chevauchements pour clarifier les propos individuels.",
+              "pt": "Grave cada interlocutor separadamente e elimine todas as sobreposições para maximizar a clareza de cada afirmação."
+            },
+            "consequence": {
+              "en": "Removing every overlap maximizes verbal clarity but eliminates interruptions and pauses that reveal interpersonal tension.",
+              "nb": "Å fjerne all overlapping maksimerer verbal tydelighet, men eliminerer avbrytelser og pauser som viser mellommenneskelig spenning.",
+              "fr": "Supprimer tout chevauchement maximise la clarté verbale mais élimine interruptions et pauses révélant la tension interpersonnelle.",
+              "pt": "Eliminar toda sobreposição maximiza clareza verbal mas elimina interrupções e pausas que revelam tensão interpessoal."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Rehearse overlapping speech and pauses so different interpretations remain audible. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
-          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Øv på overlappende tale og pauser slik at ulike tolkninger forblir hørbare. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
-          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Répéter chevauchements de paroles et pauses pour garder audibles les interprétations divergentes. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
-          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Ensaiar sobreposição de falas e pausas para manter audíveis interpretações divergentes. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
+          "en": "Haugerud follows a school community after a child's death, with conflicting accounts and interwoven private and public relationships. Controlled overlaps and meaningful pauses allow disagreement to remain audible as behavior; removing every interruption can erase the dynamics of the conversation. The proposed exercise is an interpretation, not a claim about undocumented crew methods.",
+          "nb": "Haugerud følger et skolemiljø etter et barns død, med motstridende forklaringer og sammenvevde private og offentlige relasjoner. Kontrollert overlapping og meningsfulle pauser lar uenighet høres som atferd; å fjerne alle avbrytelser kan viske ut samtalens dynamikk. Øvelsen er en tolkning, ikke en påstand om udokumenterte arbeidsmetoder.",
+          "fr": "Haugerud suit une communauté scolaire après la mort d’un enfant, avec des récits contradictoires et des liens privés et publics entremêlés. Des chevauchements maîtrisés et des pauses signifiantes rendent le désaccord audible comme comportement ; supprimer toutes les interruptions peut effacer la dynamique. L’exercice est une interprétation, non une affirmation sur des méthodes non documentées.",
+          "pt": "Haugerud acompanha uma comunidade escolar após a morte de uma criança, com relatos contraditórios e relações privadas e públicas interligadas. Sobreposições controladas e pausas significativas tornam audível a discordância como comportamento; eliminar todas as interrupções pode apagar a dinâmica. O exercício é uma interpretação, não uma afirmação sobre métodos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4204,10 +5068,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_hope_2019-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual test best serves this film case?",
-          "nb": "Hvilken bildetest tjener dette filmcaset best?",
-          "fr": "Quel test visuel sert le mieux ce cas ?",
-          "pt": "Que teste visual serve melhor este caso?"
+          "en": "How can the camera team leave room for an actor's spontaneous movement during a filmed first rehearsal?",
+          "nb": "Hvordan kan fototeamet gi rom for skuespillerens spontane bevegelse under en filmet førsteprøve?",
+          "fr": "Comment l’équipe image peut-elle laisser une place aux mouvements spontanés de l’interprète lors d’une première répétition filmée ?",
+          "pt": "Como pode a equipa de imagem dar espaço aos movimentos espontâneos do intérprete durante um primeiro ensaio filmado?"
         },
         "options": [
           {
@@ -4226,24 +5090,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Lås alle gester før møtet med skuespillerne på settet.",
               "fr": "Figer chaque geste avant de rencontrer les acteurs sur le plateau.",
               "pt": "Fixar todos os gestos antes de encontrar os atores no cenário."
+            },
+            "consequence": {
+              "en": "Predetermining every gesture can make the first rehearsal a reproduction rather than an opportunity to discover behavior.",
+              "nb": "Å bestemme alle gester på forhånd kan gjøre førsteprøven til en gjentakelse fremfor en mulighet til å oppdage atferd.",
+              "fr": "Prédéterminer chaque geste transforme la première répétition en reproduction plutôt qu’en découverte du comportement.",
+              "pt": "Predeterminar cada gesto transforma o primeiro ensaio em reprodução em vez de descoberta do comportamento."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Fix a rigid shot list and ask the actors to adapt their spontaneous movement to it.",
+              "nb": "Lås en rigid bildeliste og be skuespillerne tilpasse spontane bevegelser til den.",
+              "fr": "Fixez un découpage rigide et demandez aux acteurs d’y adapter leurs mouvements spontanés.",
+              "pt": "Fixe uma lista rígida de planos e peça aos atores que adaptem os movimentos espontâneos a ela."
+            },
+            "consequence": {
+              "en": "A rigid shot list simplifies camera coordination but can force spontaneous acting to fit a fixed frame.",
+              "nb": "En rigid bildeliste forenkler kamerakoordineringen, men kan tvinge spontant spill inn i et fast utsnitt.",
+              "fr": "Un découpage rigide facilite la coordination caméra mais peut contraindre le jeu spontané à un cadre fixe.",
+              "pt": "Uma lista rígida de planos facilita a coordenação mas pode obrigar a interpretação espontânea a caber num quadro fixo."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Sødahl describes a detailed autobiographically inspired script, actor autonomy and filming from the first on-set rehearsal. Prepare flexible framing that can respond to the actors' first filmed performance. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Sødahl beskriver et detaljert selvbiografisk inspirert manus, skuespillernes frihet og opptak fra første prøve på settet. Forbered fleksibel komposisjon som kan følge skuespillernes første filmede spill. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Sødahl décrit un scénario autobiographique détaillé, l’autonomie des acteurs et le tournage dès la première répétition sur le plateau. Préparer un cadrage souple qui réagit au premier jeu filmé des acteurs. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Sødahl descreve um guião autobiográfico detalhado, autonomia dos atores e filmagem desde o primeiro ensaio no cenário. Preparar enquadramentos flexíveis que respondam à primeira interpretação filmada. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Sødahl describes a detailed autobiographically inspired script, actor autonomy and filming from the first on-set rehearsal. Flexible coverage preserves the unexpected timing of the performance while maintaining workable framing; a rigid shot list can force the actor to reproduce predetermined gestures. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Sødahl beskriver et detaljert selvbiografisk inspirert manus, skuespillernes frihet og opptak fra første prøve på settet. Fleksible opptak bevarer spillets uventede timing samtidig som utsnittet fungerer; en rigid bildeliste kan tvinge skuespilleren til å gjenta forhåndsbestemte gester. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Sødahl décrit un scénario autobiographique détaillé, l’autonomie des acteurs et le tournage dès la première répétition sur le plateau. Une couverture souple préserve le rythme imprévu du jeu tout en maintenant un cadrage utilisable ; un découpage rigide peut imposer des gestes prédéterminés. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Sødahl descreve um guião autobiográfico detalhado, autonomia dos atores e filmagem desde o primeiro ensaio no cenário. Uma cobertura flexível preserva o ritmo imprevisto da interpretação e mantém um enquadramento utilizável; planos rígidos podem impor gestos predeterminados. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4254,10 +5130,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_hope_2019-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation or research approach fits this case?",
-          "nb": "Hvilken forberedelses- eller researchmetode passer dette caset?",
-          "fr": "Quelle approche de préparation ou recherche convient à ce cas ?",
-          "pt": "Que abordagem de preparação ou pesquisa se adequa a este caso?"
+          "en": "How can actors work with an autobiographically inspired screenplay without being required to impersonate the director's real family?",
+          "nb": "Hvordan kan skuespillere arbeide med et selvbiografisk inspirert manus uten å måtte etterligne regissørens virkelige familie?",
+          "fr": "Comment les interprètes peuvent-ils travailler un scénario d’inspiration autobiographique sans devoir imiter la famille réelle de la réalisatrice ?",
+          "pt": "Como podem os intérpretes trabalhar um argumento de inspiração autobiográfica sem ter de imitar a família real da realizadora?"
         },
         "options": [
           {
@@ -4267,15 +5143,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Krev eksakt etterligning av virkelige familiemedlemmer.",
               "fr": "Exiger l’imitation exacte des membres réels de la famille.",
               "pt": "Exigir imitação exata dos familiares reais."
+            },
+            "consequence": {
+              "en": "Exact imitation can displace the actors' exploration of the fictional relationships and intrude on private experience.",
+              "nb": "Eksakt etterligning kan fortrenge skuespillernes utforskning av de fiktive relasjonene og gripe inn i privat erfaring.",
+              "fr": "L’imitation exacte peut évincer l’exploration des relations fictives et empiéter sur l’expérience privée.",
+              "pt": "Imitação exata pode afastar a exploração das relações ficcionais e invadir a experiência privada."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Use biographical detail as the principal criterion for casting rather than exploring dramatic relationships.",
+              "nb": "Bruk biografiske detaljer som hovedkriterium for rollebesetning fremfor å utforske dramatiske relasjoner.",
+              "fr": "Utilisez les détails biographiques comme principal critère de casting plutôt que d’explorer les relations dramatiques.",
+              "pt": "Use os pormenores biográficos como principal critério de casting em vez de explorar as relações dramáticas."
+            },
+            "consequence": {
+              "en": "Biographical resemblance offers a reference but does not guarantee chemistry or believable reactions between performers.",
+              "nb": "Biografisk likhet gir en referanse, men garanterer ikke kjemi eller troverdige reaksjoner mellom skuespillerne.",
+              "fr": "La ressemblance biographique offre une référence mais ne garantit ni complicité ni réactions crédibles entre interprètes.",
+              "pt": "Semelhança biográfica oferece referência mas não garante química nem reações credíveis entre intérpretes."
             }
           },
           {
@@ -4290,10 +5178,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Sødahl describes a detailed autobiographically inspired script, actor autonomy and filming from the first on-set rehearsal. Let performers build fictional characters rather than impersonate the director's family. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Sødahl beskriver et detaljert selvbiografisk inspirert manus, skuespillernes frihet og opptak fra første prøve på settet. La skuespillerne bygge fiktive personer framfor å etterligne regissørens familie. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Sødahl décrit un scénario autobiographique détaillé, l’autonomie des acteurs et le tournage dès la première répétition sur le plateau. Laisser les acteurs construire des personnages fictifs plutôt qu’imiter la famille de la réalisatrice. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Sødahl descreve um guião autobiográfico detalhado, autonomia dos atores e filmagem desde o primeiro ensaio no cenário. Deixar os atores construir personagens ficcionais em vez de imitar a família da realizadora. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Sødahl describes a detailed autobiographically inspired script, actor autonomy and filming from the first on-set rehearsal. Developing fictional relationships allows performers to discover credible reactions within the script; biographical resemblance alone cannot establish dramatic intimacy. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Sødahl beskriver et detaljert selvbiografisk inspirert manus, skuespillernes frihet og opptak fra første prøve på settet. Å utvikle fiktive relasjoner lar skuespillerne finne troverdige reaksjoner innenfor manuset; biografisk likhet alene etablerer ikke dramatisk nærhet. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Sødahl décrit un scénario autobiographique détaillé, l’autonomie des acteurs et le tournage dès la première répétition sur le plateau. Construire des relations fictives permet de découvrir des réactions crédibles dans le scénario ; la ressemblance biographique seule ne crée pas l’intimité dramatique. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Sødahl descreve um guião autobiográfico detalhado, autonomia dos atores e filmagem desde o primeiro ensaio no cenário. Construir relações ficcionais permite descobrir reações credíveis no argumento; a semelhança biográfica não cria por si só intimidade dramática. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4304,19 +5192,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_hope_2019-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "How should an editor compare alternative performances when small emotional shifts matter more than technical perfection?",
+          "nb": "Hvordan bør klipperen sammenligne ulike tagninger når små følelsesskifter betyr mer enn teknisk perfeksjon?",
+          "fr": "Comment comparer des prises différentes lorsque de subtils changements émotionnels importent davantage que la perfection technique ?",
+          "pt": "Como deve a montagem comparar tomadas alternativas quando pequenas mudanças emocionais importam mais do que a perfeição técnica?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Select the technically cleanest take for every scene before evaluating emotional continuity between scenes.",
+              "nb": "Velg den teknisk reneste tagningen i hver scene før den følelsesmessige kontinuiteten vurderes.",
+              "fr": "Choisissez la prise techniquement la plus propre de chaque scène avant d’évaluer la continuité émotionnelle.",
+              "pt": "Escolha a tomada tecnicamente mais limpa de cada cena antes de avaliar a continuidade emocional."
+            },
+            "consequence": {
+              "en": "Technical neatness can improve continuity of image and sound while overlooking the emotional trajectory between scenes.",
+              "nb": "Teknisk ryddighet kan bedre bilde- og lydkontinuiteten, men overse den følelsesmessige utviklingen mellom scenene.",
+              "fr": "La propreté technique améliore la continuité image-son mais peut négliger l’évolution émotionnelle entre scènes.",
+              "pt": "Limpeza técnica melhora continuidade de imagem e som mas pode ignorar a evolução emocional entre cenas."
             }
           },
           {
@@ -4335,15 +5229,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Velg tagninger bare etter hvor bokstavelig de gjengir regissørens minner.",
               "fr": "Choisir les prises uniquement selon leur fidélité littérale aux souvenirs de la réalisatrice.",
               "pt": "Escolher tomadas apenas pela fidelidade literal às memórias da realizadora."
+            },
+            "consequence": {
+              "en": "Literal resemblance to a remembered event does not establish that a take serves the fictional relationship.",
+              "nb": "Bokstavelig likhet med et minne fastslår ikke at tagningen tjener den fiktive relasjonen.",
+              "fr": "La ressemblance littérale à un souvenir ne garantit pas qu’une prise serve la relation fictive.",
+              "pt": "Semelhança literal com uma memória não garante que a tomada sirva a relação ficcional."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Sødahl describes a detailed autobiographically inspired script, actor autonomy and filming from the first on-set rehearsal. Compare takes for changing emotional relations while preserving the detailed script's structure. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Sødahl beskriver et detaljert selvbiografisk inspirert manus, skuespillernes frihet og opptak fra første prøve på settet. Sammenlign tagninger for skiftende følelsesrelasjoner samtidig som manusstrukturen bevares. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Sødahl décrit un scénario autobiographique détaillé, l’autonomie des acteurs et le tournage dès la première répétition sur le plateau. Comparer les prises selon les relations émotionnelles en préservant la structure du scénario. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Sødahl descreve um guião autobiográfico detalhado, autonomia dos atores e filmagem desde o primeiro ensaio no cenário. Comparar tomadas pelas relações emocionais preservando a estrutura do guião. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Sødahl describes a detailed autobiographically inspired script, actor autonomy and filming from the first on-set rehearsal. Assessing each take within the evolving relationship reveals whether an exchange changes the next scene's emotional meaning; technical neatness is only one consideration. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Sødahl beskriver et detaljert selvbiografisk inspirert manus, skuespillernes frihet og opptak fra første prøve på settet. Å vurdere hver tagning innenfor relasjonens utvikling viser om en replikkveksling endrer neste scenes følelsesmessige mening; teknisk ryddighet er bare ett hensyn. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Sødahl décrit un scénario autobiographique détaillé, l’autonomie des acteurs et le tournage dès la première répétition sur le plateau. Évaluer chaque prise dans l’évolution de la relation révèle si un échange modifie le sens émotionnel de la scène suivante ; la propreté technique n’est qu’un critère. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Sødahl descreve um guião autobiográfico detalhado, autonomia dos atores e filmagem desde o primeiro ensaio no cenário. Avaliar cada tomada na evolução da relação revela se uma troca altera o sentido emocional da cena seguinte; a limpeza técnica é apenas um critério. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4380,10 +5280,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_painter_and_the_thief_2020-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "How can a documentary revisit a shared event to reveal the participants' different experiences without misrepresenting chronology?",
+          "nb": "Hvordan kan en dokumentar vende tilbake til en felles hendelse og vise deltakernes ulike erfaringer uten å forvrenge kronologien?",
+          "fr": "Comment un documentaire peut-il revenir sur un événement partagé pour révéler des expériences différentes sans déformer la chronologie ?",
+          "pt": "Como pode um documentário regressar a um acontecimento partilhado para revelar experiências distintas sem deturpar a cronologia?"
         },
         "options": [
           {
@@ -4393,15 +5293,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Finn på en reaksjon ved å hente et bilde fra en uvedkommende hendelse og framstill det som samtidig.",
               "fr": "Utiliser une réaction d’un événement distinct en la présentant comme simultanée.",
               "pt": "Usar uma reação de outro acontecimento apresentando-a como simultânea."
+            },
+            "consequence": {
+              "en": "An unrelated reaction presented as simultaneous creates a misleading factual connection.",
+              "nb": "En uvedkommende reaksjon framstilt som samtidig skaper en villedende faktisk forbindelse.",
+              "fr": "Une réaction étrangère présentée comme simultanée crée un lien factuel trompeur.",
+              "pt": "Uma reação alheia apresentada como simultânea cria uma ligação factual enganadora."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Retell the shared event only from the first participant's point of view, then advance the chronology.",
+              "nb": "Gjenfortell den felles hendelsen bare fra den første deltakerens perspektiv før kronologien går videre.",
+              "fr": "Racontez l’événement commun uniquement du point de vue du premier participant avant de poursuivre la chronologie.",
+              "pt": "Reconte o acontecimento partilhado apenas do ponto de vista do primeiro participante antes de avançar na cronologia."
+            },
+            "consequence": {
+              "en": "A single viewpoint gives a clear chronology but excludes what the second participant's account might change.",
+              "nb": "Ett perspektiv gir en tydelig kronologi, men utelukker det den andre deltakerens erfaring kan endre.",
+              "fr": "Un point de vue unique clarifie la chronologie mais exclut ce que le récit du second participant pourrait modifier.",
+              "pt": "Uma perspetiva única clarifica a cronologia mas exclui o que o relato do segundo participante poderia alterar."
             }
           },
           {
@@ -4416,10 +5328,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Ree says the overlapping perspectives emerged during editing after years of observation; he regards documentary structure as an ethical choice. Revisit a shared event from the second participant's perspective while keeping its chronology intelligible. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Ree forteller at de overlappende perspektivene oppsto i klippen etter flere års observasjon; han ser dokumentarens struktur som et etisk valg. Gå tilbake til en felles hendelse fra den andre deltakerens perspektiv, med forståelig kronologi. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Ree explique que les perspectives croisées sont nées au montage après des années d’observation ; il considère la structure documentaire comme un choix éthique. Revenir à un événement commun du point de vue du second participant en gardant sa chronologie lisible. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Ree explica que as perspetivas sobrepostas surgiram na montagem após anos de observação; considera a estrutura documental uma escolha ética. Revisitar um acontecimento comum pela perspetiva do segundo participante mantendo a cronologia legível. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Ree says the overlapping perspectives emerged during editing after years of observation; he regards documentary structure as an ethical choice. Returning to the event with clear temporal cues expands the viewer's understanding without inventing causal links; misleading reaction shots undermine factual integrity. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Ree forteller at de overlappende perspektivene oppsto i klippen etter flere års observasjon; han ser dokumentarens struktur som et etisk valg. Å vende tilbake til hendelsen med tydelige tidsmarkører utvider forståelsen uten å finne på årsakssammenhenger; misvisende reaksjonsbilder svekker dokumentarens integritet. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Ree explique que les perspectives croisées sont nées au montage après des années d’observation ; il considère la structure documentaire comme un choix éthique. Revenir à l’événement avec des repères temporels élargit la compréhension sans inventer de liens causaux ; des plans de réaction trompeurs compromettent l’intégrité documentaire. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Ree explica que as perspetivas sobrepostas surgiram na montagem após anos de observação; considera a estrutura documental uma escolha ética. Regressar ao acontecimento com referências temporais amplia a compreensão sem inventar nexos causais; planos de reação enganosos comprometem a integridade documental. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4430,19 +5342,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_painter_and_the_thief_2020-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation or research approach fits this case?",
-          "nb": "Hvilken forberedelses- eller researchmetode passer dette caset?",
-          "fr": "Quelle approche de préparation ou recherche convient à ce cas ?",
-          "pt": "Que abordagem de preparação ou pesquisa se adequa a este caso?"
+          "en": "What ethical review should accompany a documentary edit that changes how two real participants are perceived?",
+          "nb": "Hvilken etisk gjennomgang bør følge en dokumentarklipp som endrer hvordan to virkelige deltakere blir oppfattet?",
+          "fr": "Quel examen éthique doit accompagner un montage documentaire qui modifie la perception de deux participants réels ?",
+          "pt": "Que revisão ética deve acompanhar uma montagem documental que altera a perceção de dois participantes reais?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Assess proposed cuts chiefly by narrative clarity, without consulting participants about sensitive changes in emphasis.",
+              "nb": "Vurder foreslåtte klipp hovedsakelig etter fortellerklarhet, uten å rådføre deg med deltakerne om følsomme endringer i vektlegging.",
+              "fr": "Évaluez les montages surtout selon la clarté narrative, sans consulter les participants sur les changements sensibles d’accent.",
+              "pt": "Avalie as montagens sobretudo pela clareza narrativa, sem consultar os participantes sobre alterações sensíveis de ênfase."
+            },
+            "consequence": {
+              "en": "Narrative clarity alone cannot assess foreseeable harm from a sensitive shift in emphasis.",
+              "nb": "Fortellerklarhet alene kan ikke vurdere mulig skade fra en følsom endring i vektlegging.",
+              "fr": "La clarté narrative seule ne permet pas d’évaluer le préjudice prévisible d’un changement sensible d’accent.",
+              "pt": "Clareza narrativa por si só não permite avaliar dano previsível de uma mudança sensível de ênfase."
             }
           },
           {
@@ -4461,15 +5379,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Reduser én deltaker til skurk uansett motstridende belegg.",
               "fr": "Réduire un participant à un méchant malgré les preuves contraires.",
               "pt": "Reduzir um participante a vilão apesar das provas contrárias."
+            },
+            "consequence": {
+              "en": "Predetermining a villain can distort the evidence and undermine the dignity of a real participant.",
+              "nb": "Å bestemme en skurk på forhånd kan forvrenge dokumentasjonen og undergrave en virkelig deltakers verdighet.",
+              "fr": "Prédéterminer un coupable peut déformer les éléments disponibles et compromettre la dignité d’un participant réel.",
+              "pt": "Predeterminar um vilão pode distorcer os elementos disponíveis e comprometer a dignidade de um participante real."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Ree says the overlapping perspectives emerged during editing after years of observation; he regards documentary structure as an ethical choice. Maintain consent and consider how competing edits affect each real participant's dignity. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Ree forteller at de overlappende perspektivene oppsto i klippen etter flere års observasjon; han ser dokumentarens struktur som et etisk valg. Ivaretak samtykke og vurder hvordan ulike klipp påvirker hver virkelig deltakers verdighet. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Ree explique que les perspectives croisées sont nées au montage après des années d’observation ; il considère la structure documentaire comme un choix éthique. Maintenir le consentement et évaluer l’effet des montages sur la dignité de chaque participant réel. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Ree explica que as perspetivas sobrepostas surgiram na montagem após anos de observação; considera a estrutura documental uma escolha ética. Manter o consentimento e avaliar o efeito das montagens na dignidade de cada participante real. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Ree says the overlapping perspectives emerged during editing after years of observation; he regards documentary structure as an ethical choice. Reviewing consent, context and foreseeable harm alongside narrative clarity helps preserve dignity; a compelling story does not by itself justify a damaging distortion. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Ree forteller at de overlappende perspektivene oppsto i klippen etter flere års observasjon; han ser dokumentarens struktur som et etisk valg. Å vurdere samtykke, kontekst og mulig skade ved siden av fortellerklarhet bidrar til å bevare verdighet; en sterk fortelling rettferdiggjør ikke i seg selv en skadelig forvrengning. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Ree explique que les perspectives croisées sont nées au montage après des années d’observation ; il considère la structure documentaire comme un choix éthique. Examiner consentement, contexte et préjudice prévisible en plus de la clarté narrative préserve la dignité ; un récit captivant ne justifie pas à lui seul une déformation nuisible. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Ree explica que as perspetivas sobrepostas surgiram na montagem após anos de observação; considera a estrutura documental uma escolha ética. Avaliar consentimento, contexto e dano previsível juntamente com clareza narrativa preserva a dignidade; uma narrativa cativante não justifica por si só uma distorção nociva. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4480,10 +5404,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_painter_and_the_thief_2020-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual test best serves this film case?",
-          "nb": "Hvilken bildetest tjener dette filmcaset best?",
-          "fr": "Quel test visuel sert le mieux ce cas ?",
-          "pt": "Que teste visual serve melhor este caso?"
+          "en": "How can an observational documentary preserve the unpredictability of encounters between its participants?",
+          "nb": "Hvordan kan en observerende dokumentar bevare uforutsigbarheten i møtene mellom deltakerne?",
+          "fr": "Comment un documentaire d’observation peut-il préserver l’imprévisibilité des rencontres entre ses participants ?",
+          "pt": "Como pode um documentário de observação preservar a imprevisibilidade dos encontros entre os participantes?"
         },
         "options": [
           {
@@ -4502,24 +5426,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Be dokumentardeltakerne spille overrasket for å få dekkbilder.",
               "fr": "Demander aux participants de feindre la surprise pour obtenir des plans.",
               "pt": "Pedir aos participantes que finjam surpresa para obter planos."
+            },
+            "consequence": {
+              "en": "A staged surprise can misrepresent a participant's actual emotional response if presented as observation.",
+              "nb": "En iscenesatt overraskelse kan forvrenge deltakerens faktiske følelsesreaksjon dersom den presenteres som observasjon.",
+              "fr": "Une surprise jouée peut déformer la réaction émotionnelle réelle si elle est présentée comme observation.",
+              "pt": "Uma surpresa encenada pode deturpar a reação emocional real se apresentada como observação."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Restrict coverage to prearranged interviews, using spontaneous encounters only as incidental illustrations.",
+              "nb": "Begrens opptakene til avtalte intervjuer og bruk spontane møter bare som illustrerende innslag.",
+              "fr": "Limitez les prises de vues aux entretiens prévus, les rencontres spontanées servant seulement d’illustrations.",
+              "pt": "Limite a cobertura a entrevistas agendadas, usando encontros espontâneos apenas como ilustrações."
+            },
+            "consequence": {
+              "en": "Interview-only coverage offers retrospective explanation but may miss spontaneous changes in the relationship.",
+              "nb": "Bare intervjuer gir retrospektiv forklaring, men kan gå glipp av spontane endringer i relasjonen.",
+              "fr": "Des entretiens seuls offrent une explication rétrospective mais peuvent manquer les évolutions spontanées de la relation.",
+              "pt": "Só entrevistas oferecem explicação retrospetiva mas podem perder mudanças espontâneas na relação."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Ree says the overlapping perspectives emerged during editing after years of observation; he regards documentary structure as an ethical choice. Allow time for unplanned exchanges without staging emotional reactions. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Ree forteller at de overlappende perspektivene oppsto i klippen etter flere års observasjon; han ser dokumentarens struktur som et etisk valg. Gi tid til uplanlagte møter uten å iscenesette følelsesreaksjoner. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Ree explique que les perspectives croisées sont nées au montage après des années d’observation ; il considère la structure documentaire comme un choix éthique. Laisser du temps aux échanges imprévus sans mettre en scène les réactions émotionnelles. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Ree explica que as perspetivas sobrepostas surgiram na montagem após anos de observação; considera a estrutura documental uma escolha ética. Dar tempo a encontros imprevistos sem encenar reações emocionais. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Ree says the overlapping perspectives emerged during editing after years of observation; he regards documentary structure as an ethical choice. Allowing time for unscripted interaction can reveal changes in the relationship that interviews cannot anticipate; directing a false reaction compromises the evidence. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Ree forteller at de overlappende perspektivene oppsto i klippen etter flere års observasjon; han ser dokumentarens struktur som et etisk valg. Tid til umanusert samspill kan avdekke endringer i relasjonen som intervjuer ikke kan forutse; å instruere en falsk reaksjon svekker dokumentasjonen. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Ree explique que les perspectives croisées sont nées au montage après des années d’observation ; il considère la structure documentaire comme un choix éthique. Laisser du temps aux interactions non scénarisées peut révéler des évolutions imprévisibles dans les entretiens ; diriger une fausse réaction compromet le témoignage. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Ree explica que as perspetivas sobrepostas surgiram na montagem após anos de observação; considera a estrutura documental uma escolha ética. Dar tempo a interações não encenadas pode revelar mudanças imprevisíveis em entrevistas; dirigir uma reação falsa compromete o testemunho. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4556,19 +5492,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_ninjababy_2021-animation",
         "area": "animation",
         "prompt": {
-          "en": "Which animation workflow best fits this case?",
-          "nb": "Hvilken animasjonsarbeidsflyt passer dette caset best?",
-          "fr": "Quel processus d’animation convient le mieux à ce cas ?",
-          "pt": "Que fluxo de animação se adequa melhor a este caso?"
+          "en": "At what stage should animated interruptions be developed if they are meant to function as Rakel's inner dialogue rather than decoration?",
+          "nb": "På hvilket stadium bør de animerte avbruddene utvikles dersom de skal fungere som Rakels indre dialog fremfor dekorasjon?",
+          "fr": "À quel stade développer les interruptions animées si elles doivent servir de dialogue intérieur à Rakel plutôt que de décoration ?",
+          "pt": "Em que fase devem ser desenvolvidas as interrupções animadas se devem funcionar como diálogo interior de Rakel e não como decoração?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Set the animation timing from the script alone, without testing its relationship to the live performances.",
+              "nb": "Fastsett animasjonstimingen ut fra manuset alene, uten å prøve samspillet med realfilmspillet.",
+              "fr": "Fixez le rythme de l’animation d’après le scénario seul, sans tester son rapport au jeu filmé.",
+              "pt": "Defina o ritmo da animação apenas pelo argumento, sem testar a relação com a interpretação em imagem real."
+            },
+            "consequence": {
+              "en": "Script-only timing can guide planning but may not align with the pauses and reactions discovered during live-action shooting.",
+              "nb": "Timing fra manuset alene kan styre planleggingen, men passer ikke nødvendigvis med pauser og reaksjoner som oppdages under realfilmopptak.",
+              "fr": "Un rythme fondé uniquement sur le scénario aide à planifier mais peut mal correspondre aux pauses et réactions découvertes au tournage.",
+              "pt": "Ritmo baseado apenas no argumento ajuda a planear mas pode não corresponder a pausas e reações descobertas na rodagem."
             }
           },
           {
@@ -4587,15 +5529,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Legg til uvedkommende animert pynt først etter at bildeklippen er låst.",
               "fr": "Ajouter des décorations animées sans rapport après le verrouillage du montage.",
               "pt": "Adicionar decoração animada sem relação apenas após fechar a montagem."
+            },
+            "consequence": {
+              "en": "Adding decoration after picture lock leaves little opportunity for animation to shape Rakel's performance or narrative rhythm.",
+              "nb": "Å legge til dekorasjon etter låst bildeklipp gir liten mulighet for animasjonen til å forme Rakels spill eller fortellerrytme.",
+              "fr": "Ajouter la décoration après verrouillage laisse peu de place à l’animation pour façonner le jeu de Rakel ou le rythme narratif.",
+              "pt": "Adicionar decoração depois de fechar a imagem deixa pouco espaço à animação para moldar a interpretação de Rakel ou o ritmo narrativo."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Flikke describes integrating drawings from development, Inga H. Sætre working alongside editor Karen Gravås, and Mikrofilm assisting compositing. Develop animated interruptions as Rakel's inner dialogue before the live-action edit is locked. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Flikke beskriver tegninger integrert fra utviklingen, Inga H. Sætres samarbeid med klipper Karen Gravås og Mikrofilms hjelp med compositing. Utvikle animerte avbrudd som Rakels indre dialog før realfilmklippen låses. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Flikke décrit l’intégration des dessins dès le développement, la collaboration d’Inga H. Sætre avec Karen Gravås au montage et l’aide de Mikrofilm au compositing. Développer les interventions animées comme dialogue intérieur de Rakel avant de verrouiller le montage réel. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Flikke descreve desenhos integrados desde o desenvolvimento, colaboração de Inga H. Sætre com Karen Gravås na montagem e apoio da Mikrofilm na composição. Desenvolver intervenções animadas como diálogo interior de Rakel antes de fechar a montagem real. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Flikke describes integrating drawings from development, Inga H. Sætre working alongside editor Karen Gravås, and Mikrofilm assisting compositing. Early collaboration allows the animation to influence performance, framing and rhythm; adding decoration after picture lock restricts animation to filling existing gaps. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Flikke beskriver tegninger integrert fra utviklingen, Inga H. Sætres samarbeid med klipper Karen Gravås og Mikrofilms hjelp med compositing. Tidlig samarbeid lar animasjonen påvirke spill, utsnitt og rytme; dekorasjon etter låst bildeklipp begrenser animasjonen til å fylle eksisterende mellomrom. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Flikke décrit l’intégration des dessins dès le développement, la collaboration d’Inga H. Sætre avec Karen Gravås au montage et l’aide de Mikrofilm au compositing. Une collaboration précoce permet à l’animation d’influencer jeu, cadrage et rythme ; l’ajouter après verrouillage de l’image la limite aux espaces disponibles. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Flikke descreve desenhos integrados desde o desenvolvimento, colaboração de Inga H. Sætre com Karen Gravås na montagem e apoio da Mikrofilm na composição. A colaboração precoce permite à animação influenciar interpretação, enquadramento e ritmo; adicioná-la depois de fechar a imagem limita-a aos espaços disponíveis. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4606,10 +5554,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_ninjababy_2021-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "How can the timing of a drawing and a live-action reaction be developed as a single comic beat?",
+          "nb": "Hvordan kan timingen til en tegning og en realfilmreaksjon utvikles som ett komisk poeng?",
+          "fr": "Comment élaborer le rythme d’un dessin et d’une réaction filmée comme un seul temps comique ?",
+          "pt": "Como desenvolver o ritmo de um desenho e de uma reação filmada como um único momento cómico?"
         },
         "options": [
           {
@@ -4628,24 +5576,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Hindre animatøren i å se realfilmsekvensen.",
               "fr": "Empêcher l’animatrice de voir la séquence réelle.",
               "pt": "Impedir a animadora de ver a sequência real."
+            },
+            "consequence": {
+              "en": "Keeping the live-action footage from the animator removes essential reference for the animated response.",
+              "nb": "Å holde realfilmopptakene unna animatøren fjerner en vesentlig referanse for den animerte reaksjonen.",
+              "fr": "Priver l’animateur des prises réelles retire une référence essentielle à la réaction animée.",
+              "pt": "Privar o animador da imagem real retira uma referência essencial à reação animada."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Approve the live-action rhythm first, then require every animated beat to fit the fixed gaps.",
+              "nb": "Godkjenn realfilmrytmen først, og krev deretter at alle animerte innslag passer i de låste mellomrommene.",
+              "fr": "Validez d’abord le rythme des prises de vues réelles, puis imposez aux animations de s’insérer dans les espaces fixés.",
+              "pt": "Aprove primeiro o ritmo da imagem real e obrigue depois os momentos animados a caber nos espaços fixos."
+            },
+            "consequence": {
+              "en": "Fixed gaps simplify handoff but may compromise the timing needed for the drawing and live-action reaction to form one comic beat.",
+              "nb": "Faste mellomrom forenkler overleveringen, men kan svekke timingen som trengs for at tegning og realfilmreaksjon danner ett komisk poeng.",
+              "fr": "Des espaces fixes simplifient le transfert mais peuvent compromettre le rythme nécessaire pour unir dessin et réaction en un temps comique.",
+              "pt": "Espaços fixos simplificam a passagem mas podem comprometer o ritmo necessário para unir desenho e reação num momento cómico."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Flikke describes integrating drawings from development, Inga H. Sætre working alongside editor Karen Gravås, and Mikrofilm assisting compositing. Let animator and editor iterate on the timing of drawings and live performances together. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Flikke beskriver tegninger integrert fra utviklingen, Inga H. Sætres samarbeid med klipper Karen Gravås og Mikrofilms hjelp med compositing. La animatør og klipper prøve ut timingen mellom tegningene og realfilmspillet sammen. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Flikke décrit l’intégration des dessins dès le développement, la collaboration d’Inga H. Sætre avec Karen Gravås au montage et l’aide de Mikrofilm au compositing. Faire itérer ensemble l’animatrice et la monteuse sur le rythme des dessins et du jeu réel. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Flikke descreve desenhos integrados desde o desenvolvimento, colaboração de Inga H. Sætre com Karen Gravås na montagem e apoio da Mikrofilm na composição. Deixar animadora e montadora testar juntas o ritmo dos desenhos e da interpretação real. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Flikke describes integrating drawings from development, Inga H. Sætre working alongside editor Karen Gravås, and Mikrofilm assisting compositing. Joint timing tests let animators and editors adjust both anticipation and reaction; fixing one layer first makes the other subordinate to an arbitrary duration. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Flikke beskriver tegninger integrert fra utviklingen, Inga H. Sætres samarbeid med klipper Karen Gravås og Mikrofilms hjelp med compositing. Felles timingtester lar animatør og klipper justere både forventning og reaksjon; å låse ett nivå først underordner det andre en vilkårlig varighet. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Flikke décrit l’intégration des dessins dès le développement, la collaboration d’Inga H. Sætre avec Karen Gravås au montage et l’aide de Mikrofilm au compositing. Des essais communs permettent d’ajuster anticipation et réaction ; fixer une couche d’abord subordonne l’autre à une durée arbitraire. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Flikke descreve desenhos integrados desde o desenvolvimento, colaboração de Inga H. Sætre com Karen Gravås na montagem e apoio da Mikrofilm na composição. Testes conjuntos permitem ajustar antecipação e reação; fixar primeiro uma camada subordina a outra a uma duração arbitrária. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4656,10 +5616,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_ninjababy_2021-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound decision best develops this case?",
-          "nb": "Hvilket lydvalg utvikler dette caset best?",
-          "fr": "Quelle décision sonore développe le mieux ce cas ?",
-          "pt": "Que decisão sonora desenvolve melhor este caso?"
+          "en": "Which voice rehearsal would best test whether the imaginary character's interruptions work against Rakel's live dialogue?",
+          "nb": "Hvilken stemmeprøve tester best om fantasifigurens avbrudd fungerer mot Rakels realfilmdialog?",
+          "fr": "Quel essai vocal permet de vérifier si les interruptions du personnage imaginaire fonctionnent avec le dialogue filmé de Rakel ?",
+          "pt": "Que ensaio de voz permite verificar se as interrupções da personagem imaginária funcionam com o diálogo filmado de Rakel?"
         },
         "options": [
           {
@@ -4669,15 +5629,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Velg animasjonsstemmen uten å lytte til samspillet med Rakel.",
               "fr": "Choisir la voix animée sans écouter son interaction avec Rakel.",
               "pt": "Escolher a voz animada sem ouvir a interação com Rakel."
+            },
+            "consequence": {
+              "en": "Casting a voice in isolation can miss the contrast in delivery that makes its interruptions work with Rakel.",
+              "nb": "Å velge en stemme isolert kan overse kontrasten i framføring som får avbruddene til å fungere sammen med Rakel.",
+              "fr": "Choisir une voix isolément peut manquer le contraste de jeu qui fait fonctionner ses interruptions avec Rakel.",
+              "pt": "Escolher uma voz isoladamente pode perder o contraste de interpretação que faz funcionar as interrupções com Rakel."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Record the imaginary character's voice with a fixed delivery before rehearsing its exchanges with Rakel.",
+              "nb": "Spill inn fantasifigurens stemme med fast framføring før replikkvekslingene med Rakel prøves.",
+              "fr": "Enregistrez la voix du personnage imaginaire avec un jeu fixe avant de répéter ses échanges avec Rakel.",
+              "pt": "Grave a voz da personagem imaginária com uma interpretação fixa antes de ensaiar as trocas com Rakel."
+            },
+            "consequence": {
+              "en": "A fixed early recording can save studio time but leaves little flexibility to respond to Rakel's actual timing.",
+              "nb": "Et fast, tidlig stemmeopptak kan spare studiotid, men gir liten fleksibilitet til å svare på Rakels faktiske timing.",
+              "fr": "Un enregistrement précoce fixe économise du studio mais laisse peu de souplesse pour répondre au rythme réel de Rakel.",
+              "pt": "Uma gravação inicial fixa poupa estúdio mas deixa pouca flexibilidade para responder ao ritmo real de Rakel."
             }
           },
           {
@@ -4692,10 +5664,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Flikke describes integrating drawings from development, Inga H. Sætre working alongside editor Karen Gravås, and Mikrofilm assisting compositing. Test contrasting voice performances for the imagined character against Rakel's dialogue. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Flikke beskriver tegninger integrert fra utviklingen, Inga H. Sætres samarbeid med klipper Karen Gravås og Mikrofilms hjelp med compositing. Test ulike stemmeframføringer for fantasifiguren mot Rakels dialog. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Flikke décrit l’intégration des dessins dès le développement, la collaboration d’Inga H. Sætre avec Karen Gravås au montage et l’aide de Mikrofilm au compositing. Tester des interprétations vocales contrastées du personnage imaginé face au dialogue de Rakel. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Flikke descreve desenhos integrados desde o desenvolvimento, colaboração de Inga H. Sætre com Karen Gravås na montagem e apoio da Mikrofilm na composição. Testar interpretações vocais contrastantes da personagem imaginada perante o diálogo de Rakel. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Flikke describes integrating drawings from development, Inga H. Sætre working alongside editor Karen Gravås, and Mikrofilm assisting compositing. Comparing different deliveries against Rakel's timing tests interruption, emphasis and comic tension; an isolated voice recording cannot establish that interplay. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Flikke beskriver tegninger integrert fra utviklingen, Inga H. Sætres samarbeid med klipper Karen Gravås og Mikrofilms hjelp med compositing. Sammenligning av ulike framføringer mot Rakels timing tester avbrudd, betoning og komisk spenning; et isolert stemmeopptak kan ikke etablere dette samspillet. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Flikke décrit l’intégration des dessins dès le développement, la collaboration d’Inga H. Sætre avec Karen Gravås au montage et l’aide de Mikrofilm au compositing. Comparer plusieurs interprétations avec le rythme de Rakel teste interruption, accentuation et tension comique ; un enregistrement isolé ne révèle pas cette interaction. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Flikke descreve desenhos integrados desde o desenvolvimento, colaboração de Inga H. Sætre com Karen Gravås na montagem e apoio da Mikrofilm na composição. Comparar interpretações diferentes com o ritmo de Rakel testa interrupção, ênfase e tensão cómica; uma gravação isolada não revela essa interação. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4732,10 +5704,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_innocents_2021-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual test best serves this film case?",
-          "nb": "Hvilken bildetest tjener dette filmcaset best?",
-          "fr": "Quel test visuel sert le mieux ce cas ?",
-          "pt": "Que teste visual serve melhor este caso?"
+          "en": "How can a brightly lit ordinary setting become unsettling through the contrast between a child's sensory detail and the surrounding space?",
+          "nb": "Hvordan kan et lyst, alminnelig miljø bli urovekkende gjennom kontrasten mellom barnets sansedetaljer og rommet rundt?",
+          "fr": "Comment un lieu ordinaire et lumineux peut-il devenir inquiétant par le contraste entre les détails sensoriels d’un enfant et l’espace environnant ?",
+          "pt": "Como pode um ambiente comum e luminoso tornar-se inquietante pelo contraste entre detalhes sensoriais da criança e o espaço envolvente?"
         },
         "options": [
           {
@@ -4754,24 +5726,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Film alle scener i mørke interiører for å unngå dagslys.",
               "fr": "Tourner toutes les scènes dans des intérieurs sombres pour éviter le jour.",
               "pt": "Filmar todas as cenas em interiores escuros para evitar a luz do dia."
+            },
+            "consequence": {
+              "en": "Moving every scene into darkness replaces the challenge of creating unease within an ordinary bright environment.",
+              "nb": "Å flytte alle scener inn i mørket erstatter utfordringen med å skape uro i et alminnelig, lyst miljø.",
+              "fr": "Déplacer toutes les scènes dans l’obscurité élimine le défi de créer l’inquiétude dans un environnement ordinaire lumineux.",
+              "pt": "Transferir todas as cenas para a escuridão elimina o desafio de criar inquietação num ambiente comum luminoso."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Use a consistent adult-height medium shot to make every child's encounter equally observable.",
+              "nb": "Bruk gjennomgående halvnære bilder i voksenhøyde for å gjøre alle barnas møter like observerbare.",
+              "fr": "Utilisez systématiquement des plans moyens à hauteur d’adulte pour rendre chaque rencontre des enfants également observable.",
+              "pt": "Use sistematicamente planos médios à altura de um adulto para tornar todos os encontros das crianças igualmente observáveis."
+            },
+            "consequence": {
+              "en": "Uniform adult-height coverage gives visual consistency but weakens the contrast between a child's sensory world and wider space.",
+              "nb": "Ensartet dekning i voksenhøyde gir visuell konsistens, men svekker kontrasten mellom barnets sanseverden og rommet rundt.",
+              "fr": "Des cadres uniformes à hauteur d’adulte assurent la cohérence mais affaiblissent le contraste entre le monde sensoriel de l’enfant et l’espace.",
+              "pt": "Planos uniformes à altura dos adultos asseguram coerência mas enfraquecem o contraste entre mundo sensorial da criança e espaço."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Vogt and Grøvlen contrast tactile close-ups with expansive exterior views and create unease in bright summer light. Alternate tactile details at child height with wide views that reveal the ordinary surroundings. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Vogt og Grøvlen kontrasterer taktile nærbilder med vide eksteriørbilder og skaper uro i lyst sommervær. Veksle mellom taktile detaljer i barnehøyde og totalbilder som viser de alminnelige omgivelsene. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Vogt et Grøvlen opposent gros plans tactiles et vues extérieures larges pour créer le malaise en pleine lumière estivale. Alterner détails tactiles à hauteur d’enfant et plans larges révélant le cadre ordinaire. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Vogt e Grøvlen contrastam grandes planos táteis com planos exteriores amplos e criam inquietação sob a luz do verão. Alternar detalhes táteis à altura da criança e planos amplos revelando o ambiente comum. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Vogt and Grøvlen contrast tactile close-ups with expansive exterior views and create unease in bright summer light. Child-height details restrict perception while wide shots restore ordinary context; the contrast generates unease without relying on darkness as a conventional horror signal. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Vogt og Grøvlen kontrasterer taktile nærbilder med vide eksteriørbilder og skaper uro i lyst sommervær. Detaljer i barnehøyde begrenser persepsjonen mens totalbilder gjenoppretter den alminnelige konteksten; kontrasten skaper uro uten å bruke mørke som konvensjonelt skrekksignal. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Vogt et Grøvlen opposent gros plans tactiles et vues extérieures larges pour créer le malaise en pleine lumière estivale. Les détails à hauteur d’enfant limitent la perception tandis que les plans larges rétablissent le contexte ordinaire ; ce contraste crée l’inquiétude sans signal horrifique conventionnel. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Vogt e Grøvlen contrastam grandes planos táteis com planos exteriores amplos e criam inquietação sob a luz do verão. Detalhes à altura da criança limitam a perceção enquanto planos amplos restabelecem o contexto comum; o contraste cria inquietação sem recorrer à escuridão convencional. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4782,10 +5766,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_innocents_2021-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation or research approach fits this case?",
-          "nb": "Hvilken forberedelses- eller researchmetode passer dette caset?",
-          "fr": "Quelle approche de préparation ou recherche convient à ce cas ?",
-          "pt": "Que abordagem de preparação ou pesquisa se adequa a este caso?"
+          "en": "How should a team prepare unsettling scenes involving child performers without exposing them to genuine fear or distress?",
+          "nb": "Hvordan bør et filmteam forberede urovekkende scener med barneskuespillere uten å utsette dem for reell frykt eller belastning?",
+          "fr": "Comment préparer des scènes inquiétantes avec des enfants interprètes sans les exposer à une peur ou une détresse réelles ?",
+          "pt": "Como deve uma equipa preparar cenas inquietantes com intérpretes infantis sem os expor a medo ou sofrimento reais?"
         },
         "options": [
           {
@@ -4795,15 +5779,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Anta at troverdig frykt krever å skremme barneskuespillerne på ordentlig.",
               "fr": "Supposer qu’une peur crédible exige d’effrayer réellement les enfants acteurs.",
               "pt": "Supor que medo credível exige assustar realmente os atores infantis."
+            },
+            "consequence": {
+              "en": "Deliberately frightening children is not a safe performance method and must not be used to obtain a reaction.",
+              "nb": "Å skremme barn med vilje er ikke en trygg spillmetode og må ikke brukes for å framkalle en reaksjon.",
+              "fr": "Effrayer délibérément les enfants n’est pas une méthode de jeu sûre et ne doit pas servir à obtenir une réaction.",
+              "pt": "Assustar deliberadamente crianças não é um método seguro e não deve ser usado para obter uma reação."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Focus the rehearsal plan on technical precision, postponing the discussion of emotional boundaries until shooting.",
+              "nb": "Konsentrer prøveplanen om teknisk presisjon og utsett samtalen om følelsesmessige grenser til opptak.",
+              "fr": "Concentrez les répétitions sur la précision technique et reportez la discussion des limites émotionnelles au tournage.",
+              "pt": "Concentre os ensaios na precisão técnica e adie a discussão dos limites emocionais para a rodagem."
+            },
+            "consequence": {
+              "en": "Postponing emotional boundaries until shooting leaves child performers without necessary preparation and safeguards.",
+              "nb": "Å utsette følelsesmessige grenser til opptak lar barneskuespillerne stå uten nødvendig forberedelse og beskyttelse.",
+              "fr": "Reporter les limites émotionnelles au tournage prive les enfants de préparation et de protections nécessaires.",
+              "pt": "Adiar limites emocionais até à rodagem priva crianças de preparação e proteções necessárias."
             }
           },
           {
@@ -4818,10 +5814,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Vogt and Grøvlen contrast tactile close-ups with expansive exterior views and create unease in bright summer light. Prepare age-appropriate fictional scenes and protect child performers from distressing material. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Vogt og Grøvlen kontrasterer taktile nærbilder med vide eksteriørbilder og skaper uro i lyst sommervær. Forbered alderstilpassede fiktive scener og skjerm barneskuespillere mot belastende materiale. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Vogt et Grøvlen opposent gros plans tactiles et vues extérieures larges pour créer le malaise en pleine lumière estivale. Préparer des scènes fictives adaptées à l’âge et protéger les jeunes interprètes des éléments éprouvants. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Vogt e Grøvlen contrastam grandes planos táteis com planos exteriores amplos e criam inquietação sob a luz do verão. Preparar cenas ficcionais adequadas à idade e proteger jovens intérpretes de material perturbador. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Vogt and Grøvlen contrast tactile close-ups with expansive exterior views and create unease in bright summer light. Age-appropriate explanations, agreed boundaries and safe performance methods are prerequisites; frightening children or postponing safeguards until shooting is not a legitimate production shortcut. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Vogt og Grøvlen kontrasterer taktile nærbilder med vide eksteriørbilder og skaper uro i lyst sommervær. Alderstilpassede forklaringer, avtalte grenser og trygge spillmetoder er forutsetninger; å skremme barn eller utsette sikkerhetstiltak til opptak er ingen legitim snarvei. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Vogt et Grøvlen opposent gros plans tactiles et vues extérieures larges pour créer le malaise en pleine lumière estivale. Des explications adaptées à l’âge, des limites convenues et des méthodes sûres sont indispensables ; effrayer les enfants ou reporter les protections au tournage n’est pas acceptable. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Vogt e Grøvlen contrastam grandes planos táteis com planos exteriores amplos e criam inquietação sob a luz do verão. Explicações adequadas à idade, limites acordados e métodos seguros são indispensáveis; assustar crianças ou adiar proteções até à rodagem não é aceitável. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4832,19 +5828,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_innocents_2021-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "Which montage test can compare subtle sensory unease with a more conventional suspense sequence?",
+          "nb": "Hvilken montasjetest kan sammenligne subtil sanselig uro med en mer konvensjonell spenningssekvens?",
+          "fr": "Quel essai de montage peut comparer une inquiétude sensorielle subtile à une séquence de suspense plus conventionnelle ?",
+          "pt": "Que teste de montagem pode comparar inquietação sensorial subtil com uma sequência de suspense mais convencional?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Keep sensory inserts together in a separate montage rather than contrasting them with ordinary surroundings.",
+              "nb": "Samle sansedetaljene i en egen montasje fremfor å kontrastere dem med de alminnelige omgivelsene.",
+              "fr": "Regroupez les inserts sensoriels dans un montage séparé au lieu de les opposer au décor ordinaire.",
+              "pt": "Agrupe os planos sensoriais numa montagem separada em vez de os contrastar com o ambiente comum."
+            },
+            "consequence": {
+              "en": "A separate montage of details may create atmosphere but eliminates the immediate contrast with ordinary surroundings.",
+              "nb": "En separat detaljmontasje kan skape atmosfære, men fjerner den umiddelbare kontrasten til alminnelige omgivelser.",
+              "fr": "Un montage séparé de détails crée une ambiance mais élimine le contraste immédiat avec le décor ordinaire.",
+              "pt": "Uma montagem separada de detalhes cria atmosfera mas elimina o contraste imediato com o ambiente comum."
             }
           },
           {
@@ -4863,15 +5865,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk bare halvnære bilder slik at verken taktile detaljer eller romlig sammenheng vises.",
               "fr": "Employer seulement des plans moyens sans détail tactile ni contexte spatial.",
               "pt": "Usar apenas planos médios sem detalhe tátil nem contexto espacial."
+            },
+            "consequence": {
+              "en": "Using only medium shots removes both sensory specificity and the wider spatial contrast the experiment tests.",
+              "nb": "Å bruke bare halvnære bilder fjerner både sanselig spesifisitet og den større romlige kontrasten eksperimentet tester.",
+              "fr": "N’utiliser que des plans moyens supprime la spécificité sensorielle et le contraste spatial étudiés.",
+              "pt": "Usar apenas planos médios elimina a especificidade sensorial e o contraste espacial estudados."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Vogt and Grøvlen contrast tactile close-ups with expansive exterior views and create unease in bright summer light. Compare a cut from a small sensory detail to an indifferent wide view with conventional suspense coverage. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Vogt og Grøvlen kontrasterer taktile nærbilder med vide eksteriørbilder og skaper uro i lyst sommervær. Sammenlign et klipp fra en liten sansedetalj til et nøytralt totalbilde med konvensjonell spenningsklipping. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Vogt et Grøvlen opposent gros plans tactiles et vues extérieures larges pour créer le malaise en pleine lumière estivale. Comparer un passage du détail sensoriel au plan large indifférent à un montage de suspense classique. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Vogt e Grøvlen contrastam grandes planos táteis com planos exteriores amplos e criam inquietação sob a luz do verão. Comparar a passagem de um detalhe sensorial a um plano amplo indiferente com montagem convencional de suspense. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Vogt and Grøvlen contrast tactile close-ups with expansive exterior views and create unease in bright summer light. Juxtaposing a sensory detail with an ordinary wide view tests whether the cut itself produces uncertainty; separating all details into one montage removes that immediate contrast. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Vogt og Grøvlen kontrasterer taktile nærbilder med vide eksteriørbilder og skaper uro i lyst sommervær. Å sammenstille en sansedetalj med et alminnelig totalbilde tester om selve klippet skaper usikkerhet; å samle alle detaljene i én montasje fjerner den umiddelbare kontrasten. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Vogt et Grøvlen opposent gros plans tactiles et vues extérieures larges pour créer le malaise en pleine lumière estivale. Juxtaposer un détail sensoriel à un plan large ordinaire teste si le raccord crée l’incertitude ; regrouper les détails supprime ce contraste immédiat. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Vogt e Grøvlen contrastam grandes planos táteis com planos exteriores amplos e criam inquietação sob a luz do verão. Justapor um detalhe sensorial a um plano amplo comum testa se o corte cria incerteza; agrupar os detalhes elimina o contraste imediato. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4908,10 +5916,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_gritt_2021-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation or research approach fits this case?",
-          "nb": "Hvilken forberedelses- eller researchmetode passer dette caset?",
-          "fr": "Quelle approche de préparation ou recherche convient à ce cas ?",
-          "pt": "Que abordagem de preparação ou pesquisa se adequa a este caso?"
+          "en": "How can a long experimental production remain responsive to artistic discoveries while protecting the team's working conditions?",
+          "nb": "Hvordan kan en lang eksperimentell produksjon forbli åpen for kunstneriske oppdagelser og samtidig ivareta teamets arbeidsvilkår?",
+          "fr": "Comment une longue production expérimentale peut-elle rester ouverte aux découvertes artistiques tout en protégeant les conditions de travail de l’équipe ?",
+          "pt": "Como pode uma produção experimental prolongada manter-se aberta a descobertas artísticas protegendo as condições de trabalho da equipa?"
         },
         "options": [
           {
@@ -4921,15 +5929,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk langvarig usikkerhet som grunn til å fjerne all planlegging og hvile.",
               "fr": "Prendre l’incertitude prolongée comme raison de supprimer toute planification et repos.",
               "pt": "Usar incerteza prolongada como razão para eliminar todo o planeamento e descanso."
+            },
+            "consequence": {
+              "en": "Removing planning and rest risks exhaustion and makes repeated experiments harder to sustain responsibly.",
+              "nb": "Å fjerne planlegging og hvile risikerer utmattelse og gjør gjentatte forsøk vanskeligere å gjennomføre ansvarlig.",
+              "fr": "Supprimer planification et repos risque l’épuisement et rend les expériences répétées difficiles à soutenir.",
+              "pt": "Eliminar planeamento e descanso arrisca esgotamento e dificulta sustentar experiências repetidas."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Set a single rehearsal schedule at the beginning and assess the material only after the final session.",
+              "nb": "Fastsett én prøveplan ved oppstart og vurder materialet først etter siste prøve.",
+              "fr": "Fixez un seul calendrier de répétition au départ et n’évaluez les matériaux qu’après la dernière séance.",
+              "pt": "Fixe um único calendário de ensaios no início e avalie o material apenas depois da última sessão."
+            },
+            "consequence": {
+              "en": "A single fixed schedule makes logistics predictable but delays feedback until it can no longer shape earlier experiments.",
+              "nb": "Én fast prøveplan gjør logistikken forutsigbar, men utsetter tilbakemeldinger til de ikke lenger kan forme tidligere forsøk.",
+              "fr": "Un calendrier fixe facilite la logistique mais retarde les retours jusqu’à ce qu’ils ne puissent plus orienter les essais précédents.",
+              "pt": "Um calendário fixo facilita logística mas adia o retorno até já não poder orientar experiências anteriores."
             }
           },
           {
@@ -4944,10 +5964,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Guttormsen describes experimenting with production form; the Frilanslivet profile describes years of shooting and editing and collaboration with Birgitte Larsen. Build a sustainable experiment schedule with feedback between performer and director. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Guttormsen beskriver eksperimentering med produksjonsform; Frilanslivet omtaler flere års opptak og klipping og samarbeidet med Birgitte Larsen. Bygg en bærekraftig forsøksplan med tilbakemeldinger mellom skuespiller og regissør. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Guttormsen décrit une expérimentation de la forme de production ; Frilanslivet évoque des années de tournage et montage et la collaboration avec Birgitte Larsen. Établir un calendrier expérimental durable avec retours entre interprète et réalisatrice. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Guttormsen descreve experiências com a forma de produção; Frilanslivet refere anos de filmagem e montagem e a colaboração com Birgitte Larsen. Construir um calendário experimental sustentável com retorno entre intérprete e realizadora. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Guttormsen describes experimenting with production form; the Frilanslivet profile describes years of shooting and editing and collaboration with Birgitte Larsen. Scheduled cycles of rehearsal, review and rest allow discoveries to inform the next experiment; removing all structure or reviewing only at the end limits both learning and sustainability. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Guttormsen beskriver eksperimentering med produksjonsform; Frilanslivet omtaler flere års opptak og klipping og samarbeidet med Birgitte Larsen. Planlagte sykluser med prøver, gjennomgang og hvile lar oppdagelser forme neste forsøk; å fjerne all struktur eller evaluere bare til slutt begrenser både læring og bærekraft. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Guttormsen décrit une expérimentation de la forme de production ; Frilanslivet évoque des années de tournage et montage et la collaboration avec Birgitte Larsen. Des cycles prévus de répétition, bilan et repos permettent aux découvertes d’informer l’essai suivant ; supprimer toute structure ou évaluer seulement à la fin limite apprentissage et durabilité. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Guttormsen descreve experiências com a forma de produção; Frilanslivet refere anos de filmagem e montagem e a colaboração com Birgitte Larsen. Ciclos planeados de ensaio, avaliação e descanso permitem que descobertas orientem a experiência seguinte; eliminar estrutura ou avaliar só no fim limita aprendizagem e sustentabilidade. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -4958,19 +5978,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_gritt_2021-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual test best serves this film case?",
-          "nb": "Hvilken bildetest tjener dette filmcaset best?",
-          "fr": "Quel test visuel sert le mieux ce cas ?",
-          "pt": "Que teste visual serve melhor este caso?"
+          "en": "How can the same performance gesture acquire different meanings in a rehearsal space and a public institution?",
+          "nb": "Hvordan kan den samme performancegesten få ulik betydning i et prøverom og en offentlig institusjon?",
+          "fr": "Comment le même geste performatif peut-il prendre des sens différents dans un espace de répétition et une institution publique ?",
+          "pt": "Como pode o mesmo gesto performativo adquirir sentidos diferentes numa sala de ensaio e numa instituição pública?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Document the performance gesture in identical close-ups at each location, omitting how institutions surround it.",
+              "nb": "Dokumenter performancegesten i identiske nærbilder på hvert sted, uten å vise de institusjonelle omgivelsene.",
+              "fr": "Documentez le geste performatif par des gros plans identiques dans chaque lieu, sans montrer le cadre institutionnel.",
+              "pt": "Documente o gesto performativo com primeiros planos idênticos em cada local, sem mostrar o contexto institucional."
+            },
+            "consequence": {
+              "en": "Matching close-ups make the gesture easy to compare but hide differences in audience, space and social authority.",
+              "nb": "Like nærbilder gjør gesten enkel å sammenligne, men skjuler forskjeller i publikum, rom og sosial autoritet.",
+              "fr": "Des gros plans identiques facilitent la comparaison du geste mais masquent les différences de public, d’espace et d’autorité.",
+              "pt": "Primeiros planos idênticos facilitam comparar o gesto mas ocultam diferenças de público, espaço e autoridade."
             }
           },
           {
@@ -4989,15 +6015,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Film alle miljøer som identiske nøytrale bakgrunner.",
               "fr": "Filmer tous les lieux comme des fonds neutres identiques.",
               "pt": "Filmar todos os ambientes como fundos neutros idênticos."
+            },
+            "consequence": {
+              "en": "Identical neutral backgrounds erase the institutional setting that can change how a gesture is interpreted.",
+              "nb": "Identiske nøytrale bakgrunner visker ut institusjonsmiljøet som kan endre hvordan en gest tolkes.",
+              "fr": "Des fonds neutres identiques effacent le cadre institutionnel qui peut modifier l’interprétation du geste.",
+              "pt": "Fundos neutros idênticos apagam o contexto institucional que pode alterar a interpretação do gesto."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Guttormsen describes experimenting with production form; the Frilanslivet profile describes years of shooting and editing and collaboration with Birgitte Larsen. Explore how a performance-art gesture changes meaning between a rehearsal space and a public institution. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Guttormsen beskriver eksperimentering med produksjonsform; Frilanslivet omtaler flere års opptak og klipping og samarbeidet med Birgitte Larsen. Utforsk hvordan en performancegest endrer mening mellom prøverom og offentlig institusjon. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Guttormsen décrit une expérimentation de la forme de production ; Frilanslivet évoque des années de tournage et montage et la collaboration avec Birgitte Larsen. Explorer comment un geste performatif change de sens entre espace de répétition et institution publique. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Guttormsen descreve experiências com a forma de produção; Frilanslivet refere anos de filmagem e montagem e a colaboração com Birgitte Larsen. Explorar como um gesto performativo muda de sentido entre espaço de ensaio e instituição pública. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Guttormsen describes experimenting with production form; the Frilanslivet profile describes years of shooting and editing and collaboration with Birgitte Larsen. Showing the gesture's spatial and social context makes the audience perceive how institutional surroundings affect its meaning; identical close-ups suppress those relationships. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Guttormsen beskriver eksperimentering med produksjonsform; Frilanslivet omtaler flere års opptak og klipping og samarbeidet med Birgitte Larsen. Å vise gestens romlige og sosiale kontekst gjør det mulig å oppfatte hvordan institusjonelle omgivelser påvirker betydningen; identiske nærbilder skjuler relasjonene. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Guttormsen décrit une expérimentation de la forme de production ; Frilanslivet évoque des années de tournage et montage et la collaboration avec Birgitte Larsen. Montrer le contexte spatial et social du geste révèle comment l’institution affecte son sens ; des gros plans identiques effacent ces relations. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Guttormsen descreve experiências com a forma de produção; Frilanslivet refere anos de filmagem e montagem e a colaboração com Birgitte Larsen. Mostrar o contexto espacial e social do gesto revela como a instituição afeta o seu sentido; primeiros planos idênticos apagam essas relações. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -5008,10 +6040,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_gritt_2021-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "How can editing make creative uncertainty and failed experiments part of an artist's active journey rather than mere setbacks?",
+          "nb": "Hvordan kan klippingen gjøre kreativ usikkerhet og mislykkede forsøk til en del av kunstnerens aktive utvikling fremfor bare tilbakeslag?",
+          "fr": "Comment le montage peut-il intégrer l’incertitude créative et les essais infructueux au parcours actif de l’artiste plutôt qu’en faire de simples revers ?",
+          "pt": "Como pode a montagem integrar a incerteza criativa e experiências falhadas no percurso ativo da artista em vez de as tratar como meros reveses?"
         },
         "options": [
           {
@@ -5030,24 +6062,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fjern alle tegn på kreativt arbeid og usikkerhet.",
               "fr": "Supprimer toute trace de travail créatif et d’incertitude.",
               "pt": "Eliminar todos os sinais de trabalho criativo e incerteza."
+            },
+            "consequence": {
+              "en": "Removing creative labor and uncertainty leaves the artist's decisions without their developmental context.",
+              "nb": "Å fjerne kunstnerisk arbeid og usikkerhet lar kunstnerens beslutninger stå uten utviklingskontekst.",
+              "fr": "Supprimer travail créatif et incertitude prive les décisions de l’artiste de leur contexte de développement.",
+              "pt": "Eliminar trabalho criativo e incerteza priva decisões da artista do contexto de desenvolvimento."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Arrange the material as a linear series of finished performances, leaving failed experiments between scenes unexamined.",
+              "nb": "Ordne materialet som en lineær rekke ferdige performancer, uten å undersøke mislykkede forsøk mellom scenene.",
+              "fr": "Organisez les matériaux en série linéaire de performances achevées, sans examiner les essais infructueux entre les scènes.",
+              "pt": "Organize o material numa série linear de performances concluídas, sem analisar as experiências falhadas entre cenas."
+            },
+            "consequence": {
+              "en": "A sequence of finished performances offers clear milestones but may hide how unsuccessful experiments shaped later discoveries.",
+              "nb": "En rekke ferdige performancer gir tydelige milepæler, men kan skjule hvordan mislykkede forsøk formet senere oppdagelser.",
+              "fr": "Une série de performances achevées offre des repères mais peut masquer comment les échecs ont façonné les découvertes suivantes.",
+              "pt": "Uma série de performances concluídas oferece marcos mas pode ocultar como experiências falhadas moldaram descobertas posteriores."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Guttormsen describes experimenting with production form; the Frilanslivet profile describes years of shooting and editing and collaboration with Birgitte Larsen. Test alternate arrangements of creative setbacks and moments of discovery while retaining the artist's agency. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Guttormsen beskriver eksperimentering med produksjonsform; Frilanslivet omtaler flere års opptak og klipping og samarbeidet med Birgitte Larsen. Prøv ulike plasseringer av kreative tilbakeslag og oppdagelser, samtidig som kunstnerens handlekraft bevares. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Guttormsen décrit une expérimentation de la forme de production ; Frilanslivet évoque des années de tournage et montage et la collaboration avec Birgitte Larsen. Tester divers agencements des revers et découvertes en préservant l’autonomie de l’artiste. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Guttormsen descreve experiências com a forma de produção; Frilanslivet refere anos de filmagem e montagem e a colaboração com Birgitte Larsen. Testar diferentes arranjos de reveses e descobertas preservando a autonomia da artista. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Guttormsen describes experimenting with production form; the Frilanslivet profile describes years of shooting and editing and collaboration with Birgitte Larsen. Testing where setbacks appear in relation to new decisions can reveal their role in the creative process; showing only finished work obscures the artist's agency in development. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Guttormsen beskriver eksperimentering med produksjonsform; Frilanslivet omtaler flere års opptak og klipping og samarbeidet med Birgitte Larsen. Å prøve plasseringen av tilbakeslag i forhold til nye beslutninger kan vise deres rolle i den kreative prosessen; bare ferdige verk skjuler kunstnerens handlekraft i utviklingen. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Guttormsen décrit une expérimentation de la forme de production ; Frilanslivet évoque des années de tournage et montage et la collaboration avec Birgitte Larsen. Tester la place des revers par rapport aux décisions nouvelles révèle leur rôle créatif ; ne montrer que les œuvres achevées masque l’autonomie de l’artiste dans le processus. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Guttormsen descreve experiências com a forma de produção; Frilanslivet refere anos de filmagem e montagem e a colaboração com Birgitte Larsen. Testar a posição dos reveses face a novas decisões revela o seu papel criativo; mostrar só trabalhos concluídos oculta a autonomia da artista no processo. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -5084,19 +6128,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_let_the_river_flow_2023-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation or research approach fits this case?",
-          "nb": "Hvilken forberedelses- eller researchmetode passer dette caset?",
-          "fr": "Quelle approche de préparation ou recherche convient à ce cas ?",
-          "pt": "Que abordagem de preparação ou pesquisa se adequa a este caso?"
+          "en": "What research can distinguish documented history of the Alta conflict from fictional choices while respecting Sámi perspectives?",
+          "nb": "Hvilket forarbeid kan skille dokumentert Altahistorie fra fiktive valg og samtidig ivareta samiske perspektiver?",
+          "fr": "Quelle recherche distingue l’histoire documentée du conflit d’Alta des choix fictionnels tout en respectant les perspectives samies ?",
+          "pt": "Que pesquisa distingue a história documentada do conflito de Alta das escolhas ficcionais respeitando perspetivas sámi?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Use only a general chronology of the protest, leaving language policy and individual cultural experiences outside the research.",
+              "nb": "Bruk bare en generell kronologi over protesten, og hold språkpolitikk og individuelle kulturelle erfaringer utenfor researchen.",
+              "fr": "Utilisez uniquement une chronologie générale de la protestation, sans étudier la politique linguistique ni les expériences culturelles individuelles.",
+              "pt": "Use apenas uma cronologia geral do protesto, sem estudar a política linguística nem as experiências culturais individuais."
+            },
+            "consequence": {
+              "en": "A general protest timeline clarifies events but leaves linguistic policy and different lived experiences outside the research.",
+              "nb": "En generell protesttidslinje tydeliggjør hendelser, men holder språkpolitikk og ulike levde erfaringer utenfor researchen.",
+              "fr": "Une chronologie générale clarifie les événements mais exclut politique linguistique et expériences vécues diverses.",
+              "pt": "Uma cronologia geral clarifica acontecimentos mas exclui política linguística e experiências vividas diversas."
             }
           },
           {
@@ -5115,15 +6165,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Bruk den fiktive hovedpersonen som eneste kilde til historiske påstander.",
               "fr": "Utiliser le protagoniste fictif comme seule source historique.",
               "pt": "Usar a protagonista ficcional como única fonte histórica."
+            },
+            "consequence": {
+              "en": "A fictional character cannot independently substantiate historical claims about the Alta conflict or assimilation.",
+              "nb": "En fiktiv figur kan ikke uavhengig underbygge historiske påstander om Altakonflikten eller fornorskning.",
+              "fr": "Un personnage fictif ne peut pas établir indépendamment des faits historiques sur le conflit d’Alta ou l’assimilation.",
+              "pt": "Uma personagem ficcional não pode estabelecer independentemente factos históricos sobre o conflito de Alta ou a assimilação."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Giæver discusses Sámi identity, assimilation and the use of differently colored English subtitles to distinguish Sámi and Norwegian speech. Consult Sámi expertise and separate documented Alta conflict history from fictional character decisions. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Giæver diskuterer samisk identitet, fornorskning og ulik farge på engelske undertekster for å skille samisk og norsk tale. Rådfør deg med samisk kompetanse og skill dokumentert Altahistorie fra fiktive rollevalg. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Giæver évoque l’identité sámie, l’assimilation et les sous-titres anglais de couleurs différentes pour distinguer les langues. Consulter des spécialistes sámis et distinguer l’histoire documentée d’Alta des choix fictifs. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Giæver aborda identidade sámi, assimilação e legendas inglesas de cores diferentes para distinguir as línguas. Consultar especialistas sámi e distinguir a história documentada de Alta das decisões ficcionais. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Giæver discusses Sámi identity, assimilation and the use of differently colored English subtitles to distinguish Sámi and Norwegian speech. Historical documentation and Sámi expertise provide distinct forms of knowledge; a general protest chronology or fictional protagonist alone cannot account for individual experiences of assimilation. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Giæver diskuterer samisk identitet, fornorskning og ulik farge på engelske undertekster for å skille samisk og norsk tale. Historisk dokumentasjon og samisk kompetanse gir ulike former for kunnskap; en generell protestkronologi eller fiktiv hovedfigur alene kan ikke redegjøre for individuelle erfaringer med fornorskning. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Giæver évoque l’identité sámie, l’assimilation et les sous-titres anglais de couleurs différentes pour distinguer les langues. Les documents historiques et l’expertise samie apportent des connaissances distinctes ; une chronologie générale ou une protagoniste fictive seule ne suffit pas à rendre compte des expériences d’assimilation. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Giæver aborda identidade sámi, assimilação e legendas inglesas de cores diferentes para distinguir as línguas. Documentação histórica e conhecimento sámi oferecem saberes distintos; uma cronologia geral ou uma protagonista ficcional isolada não explica experiências individuais de assimilação. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -5133,10 +6189,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_let_the_river_flow_2023-sound",
         "area": "sound",
         "prompt": {
-          "en": "Which sound decision best develops this case?",
-          "nb": "Hvilket lydvalg utvikler dette caset best?",
-          "fr": "Quelle décision sonore développe le mieux ce cas ?",
-          "pt": "Que decisão sonora desenvolve melhor este caso?"
+          "en": "How can subtitles preserve the significance of language switching while remaining accessible to viewers who cannot distinguish colors?",
+          "nb": "Hvordan kan undertekster bevare betydningen av språkveksling og samtidig være tilgjengelige for seere som ikke skiller farger?",
+          "fr": "Comment les sous-titres peuvent-ils préserver le sens des changements de langue tout en restant accessibles aux personnes qui ne distinguent pas les couleurs ?",
+          "pt": "Como podem as legendas preservar o sentido das mudanças de língua e continuar acessíveis a quem não distingue cores?"
         },
         "options": [
           {
@@ -5155,24 +6211,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Visk ut språkforskjellene fordi all dialog er oversatt.",
               "fr": "Effacer les différences linguistiques parce que tout dialogue est traduit.",
               "pt": "Apagar diferenças linguísticas porque todo o diálogo é traduzido."
+            },
+            "consequence": {
+              "en": "Erasing the distinction between languages removes a narrative resource for expressing identity and belonging.",
+              "nb": "Å viske ut språkskillet fjerner en fortellerressurs for å uttrykke identitet og tilhørighet.",
+              "fr": "Effacer la distinction entre langues supprime une ressource narrative pour exprimer identité et appartenance.",
+              "pt": "Apagar a distinção entre línguas elimina um recurso narrativo para expressar identidade e pertença."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Mark language shifts solely through subtitle color without testing readability for viewers who cannot distinguish the colors.",
+              "nb": "Marker språkveksling utelukkende med undertekstfarge, uten å teste lesbarheten for seere som ikke kan skille fargene.",
+              "fr": "Signalez les changements de langue uniquement par la couleur des sous-titres, sans tester la lisibilité pour les personnes qui ne distinguent pas ces couleurs.",
+              "pt": "Assinale as mudanças de língua apenas pela cor das legendas, sem testar a legibilidade para quem não distingue essas cores."
+            },
+            "consequence": {
+              "en": "Color alone can communicate a distinction to some viewers while leaving others unable to identify the language change.",
+              "nb": "Farge alene kan formidle et skille til noen seere, mens andre ikke kan identifisere språkvekslingen.",
+              "fr": "La couleur seule communique la distinction à certains spectateurs mais empêche d’autres d’identifier le changement de langue.",
+              "pt": "A cor por si só comunica a distinção a alguns espectadores mas impede outros de identificar a mudança de língua."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Giæver discusses Sámi identity, assimilation and the use of differently colored English subtitles to distinguish Sámi and Norwegian speech. Preserve the original language transitions and test accessible subtitle differentiation. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Giæver diskuterer samisk identitet, fornorskning og ulik farge på engelske undertekster for å skille samisk og norsk tale. Bevar språkvekslingene i originalen og test tilgjengelig differensiering av undertekster. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Giæver évoque l’identité sámie, l’assimilation et les sous-titres anglais de couleurs différentes pour distinguer les langues. Préserver les transitions linguistiques originales et tester une différenciation accessible des sous-titres. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Giæver aborda identidade sámi, assimilação e legendas inglesas de cores diferentes para distinguir as línguas. Preservar transições linguísticas originais e testar diferenciação acessível das legendas. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Giæver discusses Sámi identity, assimilation and the use of differently colored English subtitles to distinguish Sámi and Norwegian speech. Keeping the original languages audible and testing supplementary non-color cues preserves the distinction for more viewers; color alone does not guarantee accessibility. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Giæver diskuterer samisk identitet, fornorskning og ulik farge på engelske undertekster for å skille samisk og norsk tale. Å bevare originalspråkene hørbare og teste supplerende markører som ikke er fargeavhengige, bevarer skillet for flere seere; farge alene garanterer ikke tilgjengelighet. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Giæver évoque l’identité sámie, l’assimilation et les sous-titres anglais de couleurs différentes pour distinguer les langues. Garder les langues originales audibles et tester des repères non chromatiques préserve la distinction pour davantage de spectateurs ; la couleur seule ne garantit pas l’accessibilité. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Giæver aborda identidade sámi, assimilação e legendas inglesas de cores diferentes para distinguir as línguas. Manter audíveis as línguas originais e testar sinais não cromáticos preserva a distinção para mais espectadores; a cor por si só não garante acessibilidade. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -5182,10 +6250,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_let_the_river_flow_2023-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "How can a film connect an individual's changing sense of belonging to collective political action without treating her as representative of an entire people?",
+          "nb": "Hvordan kan en film knytte en persons endrede tilhørighet til kollektiv politisk handling uten å gjøre henne til representant for et helt folk?",
+          "fr": "Comment relier l’évolution de l’appartenance d’une personne à l’action politique collective sans en faire la représentante de tout un peuple ?",
+          "pt": "Como ligar a mudança no sentido de pertença de uma pessoa à ação política coletiva sem a tornar representante de todo um povo?"
         },
         "options": [
           {
@@ -5195,15 +6263,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Fjern personperspektivet og framstill hele samfunnet med én identisk erfaring.",
               "fr": "Supprimer le point de vue personnel et attribuer une expérience identique à toute la communauté.",
               "pt": "Eliminar a perspetiva pessoal e atribuir experiência idêntica a toda a comunidade."
+            },
+            "consequence": {
+              "en": "Presenting the community through one uniform experience erases differences and individual agency.",
+              "nb": "Å framstille samfunnet gjennom én ensartet erfaring visker ut forskjeller og individuell handlekraft.",
+              "fr": "Présenter la communauté par une seule expérience uniforme efface les différences et l’autonomie individuelle.",
+              "pt": "Apresentar a comunidade através de uma experiência uniforme apaga diferenças e autonomia individual."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Separate the personal journey from the collective protest into independent blocks with little thematic interaction.",
+              "nb": "Skill den personlige reisen fra den kollektive protesten i selvstendige blokker med lite tematisk samspill.",
+              "fr": "Séparez le parcours personnel de la protestation collective en blocs indépendants interagissant peu sur le plan thématique.",
+              "pt": "Separe o percurso pessoal do protesto coletivo em blocos independentes com pouca interação temática."
+            },
+            "consequence": {
+              "en": "Separate personal and collective blocks make each strand clear but reduce the opportunities to show how they transform one another.",
+              "nb": "Adskilte personlige og kollektive blokker tydeliggjør hver linje, men gir færre muligheter til å vise hvordan de forandrer hverandre.",
+              "fr": "Des blocs personnels et collectifs distincts clarifient chaque fil mais réduisent les occasions de montrer leur transformation mutuelle.",
+              "pt": "Blocos pessoais e coletivos distintos clarificam cada linha mas reduzem oportunidades de mostrar a transformação mútua."
             }
           },
           {
@@ -5218,10 +6298,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Giæver discusses Sámi identity, assimilation and the use of differently colored English subtitles to distinguish Sámi and Norwegian speech. Connect the protagonist's changing sense of belonging with collective action without making her represent all Sámi people. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Giæver diskuterer samisk identitet, fornorskning og ulik farge på engelske undertekster for å skille samisk og norsk tale. Knytt hovedpersonens endrede tilhørighet til kollektiv handling uten å gjøre henne til representant for alle samer. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Giæver évoque l’identité sámie, l’assimilation et les sous-titres anglais de couleurs différentes pour distinguer les langues. Relier le sentiment d’appartenance changeant à l’action collective sans faire du personnage le représentant de tous les Sámis. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Giæver aborda identidade sámi, assimilação e legendas inglesas de cores diferentes para distinguir as línguas. Ligar a mudança de pertença à ação coletiva sem fazer da personagem representante de todos os sámi. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Giæver discusses Sámi identity, assimilation and the use of differently colored English subtitles to distinguish Sámi and Norwegian speech. Interweaving individual decisions with distinct collective perspectives makes belonging dynamic and preserves diversity; separating the two stories weakens their thematic relationship. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Giæver diskuterer samisk identitet, fornorskning og ulik farge på engelske undertekster for å skille samisk og norsk tale. Å flette individuelle beslutninger sammen med ulike kollektive perspektiver gjør tilhørigheten dynamisk og bevarer mangfold; å skille fortellingene svekker deres tematiske forbindelse. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Giæver évoque l’identité sámie, l’assimilation et les sous-titres anglais de couleurs différentes pour distinguer les langues. Entrelacer décisions individuelles et perspectives collectives distinctes rend l’appartenance dynamique et préserve la diversité ; séparer les récits affaiblit leur lien thématique. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Giæver aborda identidade sámi, assimilação e legendas inglesas de cores diferentes para distinguir as línguas. Entrelaçar decisões individuais e perspetivas coletivas distintas torna a pertença dinâmica e preserva a diversidade; separar as histórias enfraquece a ligação temática. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -5257,10 +6337,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_armand_2024-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation or research approach fits this case?",
-          "nb": "Hvilken forberedelses- eller researchmetode passer dette caset?",
-          "fr": "Quelle approche de préparation ou recherche convient à ce cas ?",
-          "pt": "Que abordagem de preparação ou pesquisa se adequa a este caso?"
+          "en": "How should a producer evaluate chronological shooting against location-based scheduling for an escalating ensemble confrontation?",
+          "nb": "Hvordan bør en produsent vurdere kronologisk opptak mot stedsbasert opptaksplanlegging i en eskalerende ensemblekonfrontasjon?",
+          "fr": "Comment évaluer un tournage chronologique par rapport à un plan de travail par lieux dans une confrontation collective qui s’intensifie ?",
+          "pt": "Como deve a produção avaliar a rodagem cronológica face ao planeamento por locais numa confrontação coletiva em escalada?"
         },
         "options": [
           {
@@ -5279,24 +6359,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Planlegg bare etter skuespillernes tilgjengelighet uten å følge følelsesutviklingen.",
               "fr": "Planifier uniquement selon la disponibilité des acteurs sans suivre la progression émotionnelle.",
               "pt": "Planear apenas pela disponibilidade dos atores sem acompanhar a progressão emocional."
+            },
+            "consequence": {
+              "en": "Availability-based scheduling may reduce costs but gives no assurance that emotional escalation can be maintained across nonconsecutive scenes.",
+              "nb": "Planlegging etter tilgjengelighet kan redusere kostnader, men sikrer ikke følelsesmessig eskalering på tvers av scener som filmes ute av rekkefølge.",
+              "fr": "Planifier selon les disponibilités réduit les coûts mais ne garantit pas la continuité de l’escalade émotionnelle entre scènes non successives.",
+              "pt": "Planear segundo disponibilidades reduz custos mas não garante continuidade da escalada emocional entre cenas não consecutivas."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Schedule scenes by location alone, without comparing the emotional continuity of different shooting orders.",
+              "nb": "Planlegg scenene bare etter opptakssted, uten å sammenligne følelsesmessig kontinuitet ved ulike opptaksrekkefølger.",
+              "fr": "Planifiez les scènes uniquement selon les lieux, sans comparer la continuité émotionnelle des différents ordres de tournage.",
+              "pt": "Planeie as cenas apenas por local, sem comparar a continuidade emocional das diferentes ordens de rodagem."
+            },
+            "consequence": {
+              "en": "Grouping by location can reduce moves, but without a continuity comparison the producer cannot evaluate its cost to performance.",
+              "nb": "Gruppering etter sted kan redusere flytting, men uten kontinuitetssammenligning kan produsenten ikke vurdere kostnaden for spillet.",
+              "fr": "Regrouper par lieu réduit les déplacements mais sans comparaison de continuité on ne peut évaluer le coût pour le jeu.",
+              "pt": "Agrupar por local reduz deslocações mas sem comparação de continuidade não permite avaliar o custo para a interpretação."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Tøndel describes advance dialogue rehearsals, chronological filming and a school location selected for its unsettling architecture. Compare the scheduling trade-offs of chronological filming for an escalating ensemble confrontation. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Tøndel beskriver dialogprøver i forkant, kronologisk innspilling og et skolested valgt for sin urovekkende arkitektur. Sammenlign planleggingskostnadene og fordelene ved kronologisk opptak av en eskalerende ensemblekonflikt. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Tøndel décrit des répétitions de dialogue préalables, un tournage chronologique et une école choisie pour son architecture inquiétante. Comparer les compromis de planification d’un tournage chronologique pour une confrontation collective croissante. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Tøndel descreve ensaios prévios de diálogo, filmagem cronológica e uma escola escolhida pela arquitetura inquietante. Comparar compromissos de planeamento da filmagem cronológica para um confronto coletivo crescente. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Tøndel describes advance dialogue rehearsals, chronological filming and a school location selected for its unsettling architecture. Comparing costs, availability and emotional continuity makes the scheduling trade-off explicit; a location-only plan may save time while losing advantages for evolving performances. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Tøndel beskriver dialogprøver i forkant, kronologisk innspilling og et skolested valgt for sin urovekkende arkitektur. Sammenligning av kostnader, tilgjengelighet og følelsesmessig kontinuitet gjør avveiningen eksplisitt; en plan bare etter sted kan spare tid, men miste fordeler for spillets utvikling. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Tøndel décrit des répétitions de dialogue préalables, un tournage chronologique et une école choisie pour son architecture inquiétante. Comparer coûts, disponibilité et continuité émotionnelle explicite le compromis ; un plan par lieux peut gagner du temps tout en perdant des avantages pour l’évolution du jeu. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Tøndel descreve ensaios prévios de diálogo, filmagem cronológica e uma escola escolhida pela arquitetura inquietante. Comparar custos, disponibilidade e continuidade emocional explicita o compromisso; um plano por locais pode poupar tempo mas perder vantagens para a evolução da interpretação. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -5307,10 +6399,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_armand_2024-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual test best serves this film case?",
-          "nb": "Hvilken bildetest tjener dette filmcaset best?",
-          "fr": "Quel test visuel sert le mieux ce cas ?",
-          "pt": "Que teste visual serve melhor este caso?"
+          "en": "What location-scouting test can reveal how a school building might intensify the shifting tension of an ensemble meeting?",
+          "nb": "Hvilken befaringstest kan vise hvordan en skolebygning kan forsterke den skiftende spenningen i et ensemblemøte?",
+          "fr": "Quel repérage permet de voir comment un bâtiment scolaire pourrait intensifier la tension changeante d’une réunion collective ?",
+          "pt": "Que teste de reconhecimento permite perceber como um edifício escolar pode intensificar a tensão mutável de uma reunião coletiva?"
         },
         "options": [
           {
@@ -5320,15 +6412,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Velg opptakssted uten å vurdere konfliktens romlige utvikling.",
               "fr": "Choisir un lieu sans considérer l’évolution spatiale du conflit.",
               "pt": "Escolher local sem considerar a evolução espacial do conflito."
+            },
+            "consequence": {
+              "en": "Ignoring spatial progression during location selection may leave the blocking unable to support the confrontation's escalation.",
+              "nb": "Å overse romlig utvikling ved valg av opptakssted kan gjøre plasseringen ute av stand til å støtte konfrontasjonens eskalering.",
+              "fr": "Ignorer la progression spatiale au repérage peut empêcher la mise en place de soutenir l’escalade de la confrontation.",
+              "pt": "Ignorar progressão espacial na escolha do local pode impedir a disposição de apoiar a escalada da confrontação."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Choose neutral, uniformly lit school interiors that minimize the changing spatial tension.",
+              "nb": "Velg nøytrale, jevnt belyste skoleinteriører som minimerer den skiftende romlige spenningen.",
+              "fr": "Choisissez des intérieurs scolaires neutres et uniformément éclairés qui réduisent les variations de tension spatiale.",
+              "pt": "Escolha interiores escolares neutros e uniformemente iluminados que reduzam as variações da tensão espacial."
+            },
+            "consequence": {
+              "en": "Neutral and uniformly lit interiors simplify coverage but limit the use of depth, shadows and architectural tension.",
+              "nb": "Nøytrale, jevnt belyste interiører forenkler opptakene, men begrenser bruken av dybde, skygger og arkitektonisk spenning.",
+              "fr": "Des intérieurs neutres et uniformément éclairés simplifient les prises mais limitent profondeur, ombres et tension architecturale.",
+              "pt": "Interiores neutros e uniformemente iluminados simplificam planos mas limitam profundidade, sombras e tensão arquitetónica."
             }
           },
           {
@@ -5343,10 +6447,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Tøndel describes advance dialogue rehearsals, chronological filming and a school location selected for its unsettling architecture. Scout corridors and classrooms for shadows, depth and changing interpersonal distance. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Tøndel beskriver dialogprøver i forkant, kronologisk innspilling og et skolested valgt for sin urovekkende arkitektur. Befar korridorer og klasserom for skygger, dybde og skiftende avstand mellom personer. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Tøndel décrit des répétitions de dialogue préalables, un tournage chronologique et une école choisie pour son architecture inquiétante. Repérer couloirs et salles pour les ombres, la profondeur et les distances interpersonnelles variables. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Tøndel descreve ensaios prévios de diálogo, filmagem cronológica e uma escola escolhida pela arquitetura inquietante. Visitar corredores e salas para sombras, profundidade e distâncias interpessoais variáveis. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Tøndel describes advance dialogue rehearsals, chronological filming and a school location selected for its unsettling architecture. Testing blocking, shadows, sightlines and distances in the actual architecture reveals opportunities for spatial conflict; selecting a neutral interior removes those opportunities before rehearsal. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Tøndel beskriver dialogprøver i forkant, kronologisk innspilling og et skolested valgt for sin urovekkende arkitektur. Å teste plassering, skygger, siktlinjer og avstander i den faktiske arkitekturen avdekker muligheter for romlig konflikt; et nøytralt interiør fjerner mulighetene før prøvene. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Tøndel décrit des répétitions de dialogue préalables, un tournage chronologique et une école choisie pour son architecture inquiétante. Tester disposition, ombres, lignes de regard et distances dans l’architecture réelle révèle les possibilités de conflit spatial ; choisir un intérieur neutre les élimine avant les répétitions. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Tøndel descreve ensaios prévios de diálogo, filmagem cronológica e uma escola escolhida pela arquitetura inquietante. Testar disposição, sombras, linhas de visão e distâncias na arquitetura real revela possibilidades de conflito espacial; escolher um interior neutro elimina-as antes dos ensaios. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -5357,19 +6461,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_armand_2024-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "How can a transition from dialogue to choreography express the breakdown of ordinary social behavior during a meeting?",
+          "nb": "Hvordan kan en overgang fra dialog til koreografi uttrykke at vanlig sosial atferd bryter sammen under et møte?",
+          "fr": "Comment une transition du dialogue vers la chorégraphie peut-elle exprimer l’effondrement des comportements sociaux ordinaires lors d’une réunion ?",
+          "pt": "Como pode uma transição do diálogo para a coreografia expressar a rutura do comportamento social habitual durante uma reunião?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Place choreographic passages into separate interludes, irrespective of the changing dynamics of the meeting.",
+              "nb": "Plasser koreografiske partier i egne mellomspill uavhengig av møtets skiftende dynamikk.",
+              "fr": "Placez les passages chorégraphiques dans des intermèdes séparés, indépendamment de la dynamique changeante de la réunion.",
+              "pt": "Coloque as passagens coreográficas em interlúdios separados, independentemente da dinâmica variável da reunião."
+            },
+            "consequence": {
+              "en": "Separate choreographic interludes establish formal contrast but may leave the audience unable to connect that shift to the meeting's escalation.",
+              "nb": "Separate koreografiske mellomspill etablerer formkontrast, men kan gjøre det vanskelig å knytte skiftet til møtets eskalering.",
+              "fr": "Des intermèdes chorégraphiques distincts créent un contraste formel mais peuvent empêcher de le relier à l’escalade de la réunion.",
+              "pt": "Interlúdios coreográficos distintos criam contraste formal mas podem impedir ligá-lo à escalada da reunião."
             }
           },
           {
@@ -5388,15 +6498,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Sett inn en dansesekvens uten forbindelse til den dramatiske eskaleringen.",
               "fr": "Insérer une danse sans rapport avec l’escalade dramatique.",
               "pt": "Inserir uma dança sem relação com a escalada dramática."
+            },
+            "consequence": {
+              "en": "An unrelated dance passage can feel like spectacle rather than a consequence of the dramatic confrontation.",
+              "nb": "En uvedkommende dansesekvens kan oppleves som et skue fremfor en konsekvens av den dramatiske konfrontasjonen.",
+              "fr": "Une danse sans rapport peut sembler un spectacle plutôt qu’une conséquence de la confrontation dramatique.",
+              "pt": "Uma dança desligada pode parecer espetáculo em vez de consequência da confrontação dramática."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Tøndel describes advance dialogue rehearsals, chronological filming and a school location selected for its unsettling architecture. Test a transition from dialogue into choreography as the meeting loses its ordinary social form. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Tøndel beskriver dialogprøver i forkant, kronologisk innspilling og et skolested valgt for sin urovekkende arkitektur. Test en overgang fra dialog til koreografi når møtet mister sin vanlige sosiale form. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Tøndel décrit des répétitions de dialogue préalables, un tournage chronologique et une école choisie pour son architecture inquiétante. Tester une transition du dialogue à la chorégraphie lorsque la réunion perd sa forme sociale ordinaire. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Tøndel descreve ensaios prévios de diálogo, filmagem cronológica e uma escola escolhida pela arquitetura inquietante. Testar transição de diálogo para coreografia quando a reunião perde a forma social habitual. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Tøndel describes advance dialogue rehearsals, chronological filming and a school location selected for its unsettling architecture. Motivating the formal shift through the changing rhythm and emotional pressure of the exchange connects choreography to the conflict; an unrelated interlude separates form from dramatic consequence. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Tøndel beskriver dialogprøver i forkant, kronologisk innspilling og et skolested valgt for sin urovekkende arkitektur. Å motivere formskiftet gjennom samtalens skiftende rytme og følelsespress knytter koreografien til konflikten; et uvedkommende mellomspill skiller form fra dramatisk konsekvens. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Tøndel décrit des répétitions de dialogue préalables, un tournage chronologique et une école choisie pour son architecture inquiétante. Motiver le changement formel par le rythme et la pression émotionnelle de l’échange relie la chorégraphie au conflit ; un intermède sans lien sépare forme et conséquence dramatique. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Tøndel descreve ensaios prévios de diálogo, filmagem cronológica e uma escola escolhida pela arquitetura inquietante. Motivar a mudança formal pelo ritmo e pressão emocional da troca liga a coreografia ao conflito; um interlúdio desligado separa forma e consequência dramática. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0",
@@ -5433,10 +6549,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_ugly_stepsister_2025-research",
         "area": "research",
         "prompt": {
-          "en": "Which preparation or research approach fits this case?",
-          "nb": "Hvilken forberedelses- eller researchmetode passer dette caset?",
-          "fr": "Quelle approche de préparation ou recherche convient à ce cas ?",
-          "pt": "Que abordagem de preparação ou pesquisa se adequa a este caso?"
+          "en": "What preparation is essential before filming an elaborate prosthetic transformation inspired by historical beauty practices?",
+          "nb": "Hvilket forarbeid er avgjørende før en omfattende proteseforvandling inspirert av historiske skjønnhetspraksiser filmes?",
+          "fr": "Quelle préparation est indispensable avant de filmer une transformation prothétique élaborée inspirée de pratiques historiques de beauté ?",
+          "pt": "Que preparação é indispensável antes de filmar uma transformação protética elaborada inspirada em práticas históricas de beleza?"
         },
         "options": [
           {
@@ -5446,15 +6562,27 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Gjenskap smertefulle historiske prosedyrer på skuespillere for autentisitet.",
               "fr": "Reproduire des procédures historiques douloureuses sur les interprètes pour l’authenticité.",
               "pt": "Reproduzir procedimentos históricos dolorosos nos intérpretes em nome da autenticidade."
+            },
+            "consequence": {
+              "en": "Recreating harmful historical practices on performers is unsafe and not justified by visual authenticity.",
+              "nb": "Å gjenskape skadelige historiske praksiser på skuespillere er utrygt og rettferdiggjøres ikke av visuell autentisitet.",
+              "fr": "Reproduire des pratiques historiques nuisibles sur les interprètes est dangereux et ne se justifie pas par l’authenticité visuelle.",
+              "pt": "Reproduzir práticas históricas nocivas em intérpretes é perigoso e não se justifica pela autenticidade visual."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Finalize the prosthetic designs from historical illustrations before scheduling fit and comfort tests with the performer.",
+              "nb": "Lås protesedesignet ut fra historiske illustrasjoner før tilpasning og komforttest med skuespilleren planlegges.",
+              "fr": "Finalisez les prothèses d’après les illustrations historiques avant de planifier les essais d’ajustement et de confort avec l’interprète.",
+              "pt": "Finalize as próteses a partir de ilustrações históricas antes de planear testes de ajuste e conforto com a intérprete."
+            },
+            "consequence": {
+              "en": "Fixing a design before fitting tests may require expensive redesign and puts performer comfort outside the design process.",
+              "nb": "Å låse designet før tilpasningstester kan kreve kostbar omarbeiding og holder skuespillerens komfort utenfor designprosessen.",
+              "fr": "Fixer la conception avant les essais d’ajustement peut exiger une refonte coûteuse et exclut le confort de l’interprète du processus.",
+              "pt": "Fixar o design antes dos testes de ajuste pode exigir alterações dispendiosas e exclui o conforto do intérprete do processo."
             }
           },
           {
@@ -5469,10 +6597,10 @@ export const norwegianCanonSourceWorkshops = [
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Makeup artists Sauerberg and Foldberg describe character prosthetics, effects makeup and stylized designs inspired by historical beauty practices rather than literal reconstruction. Plan safe prosthetic makeup with specialist artists, consent and performer comfort checks. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Sminkekunstnerne Sauerberg og Foldberg beskriver karakterproteser, effektsminke og stilisert design inspirert av historisk skjønnhetspraksis snarere enn bokstavelig rekonstruksjon. Planlegg trygg protesesminke med spesialister, samtykke og kontroll av skuespillerens komfort. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Les maquilleurs Sauerberg et Foldberg décrivent prothèses de personnage, maquillages d’effets et créations stylisées inspirées des pratiques de beauté historiques. Planifier un maquillage prothétique sûr avec spécialistes, consentement et contrôle du confort. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Os maquilhadores Sauerberg e Foldberg descrevem próteses de personagem, maquilhagem de efeitos e designs estilizados inspirados em práticas de beleza históricas. Planear maquilhagem protética segura com especialistas, consentimento e controlo do conforto. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Makeup artists Sauerberg and Foldberg describe character prosthetics, effects makeup and stylized designs inspired by historical beauty practices rather than literal reconstruction. Specialist fitting, performer consent and comfort tests must shape the design from the beginning; historical reference does not justify harmful procedures or delaying safety checks. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Sminkekunstnerne Sauerberg og Foldberg beskriver karakterproteser, effektsminke og stilisert design inspirert av historisk skjønnhetspraksis snarere enn bokstavelig rekonstruksjon. Spesialisttilpasning, skuespillerens samtykke og komforttester må forme designet fra starten; historiske referanser rettferdiggjør verken skadelige prosedyrer eller utsatte sikkerhetskontroller. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Les maquilleurs Sauerberg et Foldberg décrivent prothèses de personnage, maquillages d’effets et créations stylisées inspirées des pratiques de beauté historiques. L’ajustement spécialisé, le consentement et les essais de confort doivent guider la conception dès le début ; la référence historique ne justifie ni procédures nuisibles ni contrôles tardifs. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Os maquilhadores Sauerberg e Foldberg descrevem próteses de personagem, maquilhagem de efeitos e designs estilizados inspirados em práticas de beleza históricas. A adaptação especializada, o consentimento e os testes de conforto devem orientar o design desde o início; referências históricas não justificam procedimentos nocivos nem controlos tardios. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -5482,19 +6610,25 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_ugly_stepsister_2025-camera",
         "area": "camera",
         "prompt": {
-          "en": "Which visual test best serves this film case?",
-          "nb": "Hvilken bildetest tjener dette filmcaset best?",
-          "fr": "Quel test visuel sert le mieux ce cas ?",
-          "pt": "Que teste visual serve melhor este caso?"
+          "en": "Which combined camera test can reveal whether prosthetic texture, costume and stylized lighting support the same visual transformation?",
+          "nb": "Hvilken samlet kameratest kan vise om protesetekstur, kostyme og stilisert lys støtter den samme visuelle forvandlingen?",
+          "fr": "Quel essai caméra combiné peut révéler si texture des prothèses, costume et éclairage stylisé soutiennent la même transformation visuelle ?",
+          "pt": "Que teste de câmara combinado pode revelar se textura protética, figurino e luz estilizada apoiam a mesma transformação visual?"
         },
         "options": [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Approve wardrobe and makeup under separate neutral test lights without assessing their combined appearance.",
+              "nb": "Godkjenn kostyme og sminke under separate nøytrale testlys uten å vurdere det samlede uttrykket.",
+              "fr": "Validez costumes et maquillage sous des éclairages neutres séparés, sans évaluer leur apparence combinée.",
+              "pt": "Aprove figurinos e maquilhagem sob luzes neutras separadas, sem avaliar a sua aparência conjunta."
+            },
+            "consequence": {
+              "en": "Separate department approval can hide conflicts in color, silhouette and material appearance until the combined screen test.",
+              "nb": "Separat godkjenning av fagområdene kan skjule konflikter i farge, silhuett og materialuttrykk fram til den samlede skjermtesten.",
+              "fr": "Valider séparément les départements peut masquer les conflits de couleur, silhouette et matière jusqu’à l’essai combiné.",
+              "pt": "Aprovar departamentos separadamente pode ocultar conflitos de cor, silhueta e matéria até ao teste combinado."
             }
           },
           {
@@ -5513,15 +6647,21 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Godkjenn proteser uten å kontrollere utseendet i planlagt lys.",
               "fr": "Approuver les prothèses sans vérifier leur aspect sous la lumière prévue.",
               "pt": "Aprovar próteses sem verificar o aspeto sob a iluminação prevista."
+            },
+            "consequence": {
+              "en": "Prosthetics that look convincing in a workshop may reveal unwanted edges or texture under the intended camera lighting.",
+              "nb": "Proteser som ser overbevisende ut i verkstedet kan avsløre uønskede kanter eller tekstur i planlagt kamerabelysning.",
+              "fr": "Des prothèses convaincantes en atelier peuvent révéler des bords ou textures indésirables sous l’éclairage prévu.",
+              "pt": "Próteses convincentes em oficina podem revelar bordas ou texturas indesejadas sob a iluminação prevista."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Makeup artists Sauerberg and Foldberg describe character prosthetics, effects makeup and stylized designs inspired by historical beauty practices rather than literal reconstruction. Test costume, prosthetic texture and lighting together to support the fairy-tale transformation. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Sminkekunstnerne Sauerberg og Foldberg beskriver karakterproteser, effektsminke og stilisert design inspirert av historisk skjønnhetspraksis snarere enn bokstavelig rekonstruksjon. Test kostyme, protesetekstur og lys sammen for å støtte eventyrforvandlingen. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Les maquilleurs Sauerberg et Foldberg décrivent prothèses de personnage, maquillages d’effets et créations stylisées inspirées des pratiques de beauté historiques. Tester ensemble costume, texture des prothèses et lumière pour soutenir la transformation féerique. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Os maquilhadores Sauerberg e Foldberg descrevem próteses de personagem, maquilhagem de efeitos e designs estilizados inspirados em práticas de beleza históricas. Testar figurino, textura das próteses e luz em conjunto para apoiar a transformação de conto de fadas. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Makeup artists Sauerberg and Foldberg describe character prosthetics, effects makeup and stylized designs inspired by historical beauty practices rather than literal reconstruction. Testing the complete look under intended lenses and lighting exposes interactions in texture, color and silhouette; approving departments separately leaves those interactions untested. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Sminkekunstnerne Sauerberg og Foldberg beskriver karakterproteser, effektsminke og stilisert design inspirert av historisk skjønnhetspraksis snarere enn bokstavelig rekonstruksjon. Testing av det samlede uttrykket med planlagt optikk og lys avdekker samspill i tekstur, farge og silhuett; separat godkjenning av fagområdene lar samspillet stå uprøvd. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Les maquilleurs Sauerberg et Foldberg décrivent prothèses de personnage, maquillages d’effets et créations stylisées inspirées des pratiques de beauté historiques. Tester l’ensemble sous les optiques et l’éclairage prévus révèle les interactions de texture, couleur et silhouette ; valider séparément laisse ces interactions non testées. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Os maquilhadores Sauerberg e Foldberg descrevem próteses de personagem, maquilhagem de efeitos e designs estilizados inspirados em práticas de beleza históricas. Testar o conjunto com as objetivas e luz previstas revela interações de textura, cor e silhueta; aprovar departamentos separadamente deixa essas interações por testar. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0"
@@ -5531,10 +6671,10 @@ export const norwegianCanonSourceWorkshops = [
         "id": "scenario_the_ugly_stepsister_2025-editing",
         "area": "editing",
         "prompt": {
-          "en": "Which editing experiment best develops the film's form?",
-          "nb": "Hvilket klippeeksperiment utvikler filmens form best?",
-          "fr": "Quelle expérience de montage développe le mieux la forme du film ?",
-          "pt": "Que experiência de montagem desenvolve melhor a forma do filme?"
+          "en": "How can the transformation montage emphasize the consequences of beauty pressure rather than present the final look as a simple reward?",
+          "nb": "Hvordan kan forvandlingsmontasjen understreke konsekvensene av skjønnhetspress fremfor å framstille sluttresultatet som en enkel belønning?",
+          "fr": "Comment le montage de transformation peut-il souligner les conséquences de la pression esthétique plutôt que présenter le résultat comme une simple récompense ?",
+          "pt": "Como pode a montagem da transformação salientar as consequências da pressão estética em vez de apresentar o resultado como simples recompensa?"
         },
         "options": [
           {
@@ -5553,24 +6693,36 @@ export const norwegianCanonSourceWorkshops = [
               "nb": "Gjør hvert effektbilde til et isolert skue uten forbindelse til karakterutviklingen.",
               "fr": "Faire de chaque plan d’effet un spectacle isolé sans lien avec l’évolution du personnage.",
               "pt": "Tornar cada plano de efeito um espetáculo isolado sem relação com a evolução da personagem."
+            },
+            "consequence": {
+              "en": "Isolated effects shots draw attention to spectacle while obscuring how the transformation changes the character's life.",
+              "nb": "Isolerte effektbilder trekker oppmerksomheten mot skuet og skjuler hvordan forvandlingen endrer figurens liv.",
+              "fr": "Des plans d’effets isolés attirent l’attention sur le spectacle et masquent comment la transformation change la vie du personnage.",
+              "pt": "Planos de efeitos isolados atraem atenção ao espetáculo e ocultam como a transformação muda a vida da personagem."
             }
           },
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a technique before defining the dramatic purpose.",
-              "nb": "Velg teknikk før det dramatiske formålet er definert.",
-              "fr": "Choisir une technique avant de définir le but dramatique.",
-              "pt": "Escolher uma técnica antes de definir o objetivo dramático."
+              "en": "Organize the transformation as a conventional makeover montage focused on the completed visual result.",
+              "nb": "Ordne forvandlingen som en konvensjonell makeover-montasje med vekt på det ferdige visuelle resultatet.",
+              "fr": "Organisez la transformation comme un montage de relooking classique centré sur le résultat visuel final.",
+              "pt": "Organize a transformação como uma montagem convencional de mudança de visual centrada no resultado final."
+            },
+            "consequence": {
+              "en": "A conventional makeover montage can imply that the final appearance is a reward, undermining the intended critique of beauty pressure.",
+              "nb": "En konvensjonell makeovermontasje kan antyde at sluttutseendet er en belønning, og dermed svekke den tilsiktede kritikken av skjønnhetspress.",
+              "fr": "Un montage de relooking conventionnel peut faire du résultat une récompense et affaiblir la critique de la pression esthétique.",
+              "pt": "Uma montagem convencional de mudança de visual pode sugerir que o resultado é recompensa, enfraquecendo a crítica da pressão estética."
             }
           }
         ],
         "bestSupportedOptionId": "supported",
         "explanation": {
-          "en": "Makeup artists Sauerberg and Foldberg describe character prosthetics, effects makeup and stylized designs inspired by historical beauty practices rather than literal reconstruction. Build the transformation through recurring visual motifs that connect beauty pressure with its consequences. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
-          "nb": "Sminkekunstnerne Sauerberg og Foldberg beskriver karakterproteser, effektsminke og stilisert design inspirert av historisk skjønnhetspraksis snarere enn bokstavelig rekonstruksjon. Bygg forvandlingen gjennom tilbakevendende bildemotiver som knytter skjønnhetspress til konsekvensene. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
-          "fr": "Les maquilleurs Sauerberg et Foldberg décrivent prothèses de personnage, maquillages d’effets et créations stylisées inspirées des pratiques de beauté historiques. Construire la transformation par des motifs visuels récurrents reliant pression esthétique et conséquences. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
-          "pt": "Os maquilhadores Sauerberg e Foldberg descrevem próteses de personagem, maquilhagem de efeitos e designs estilizados inspirados em práticas de beleza históricas. Construir a transformação por motivos visuais recorrentes que ligam pressão estética às consequências. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
+          "en": "Makeup artists Sauerberg and Foldberg describe character prosthetics, effects makeup and stylized designs inspired by historical beauty practices rather than literal reconstruction. Recurring visual motifs can change meaning as the character faces the consequences of each decision; a conventional makeover montage may frame the result as uncomplicated success. The exercise applies the documented idea in an original production test; it does not establish undocumented historical methods.",
+          "nb": "Sminkekunstnerne Sauerberg og Foldberg beskriver karakterproteser, effektsminke og stilisert design inspirert av historisk skjønnhetspraksis snarere enn bokstavelig rekonstruksjon. Gjentatte bildemotiver kan endre betydning når figuren møter konsekvensene av hvert valg; en konvensjonell makeovermontasje kan framstille resultatet som ukomplisert suksess. Øvelsen anvender den dokumenterte ideen i en egen produksjonstest; den fastslår ikke udokumenterte historiske metoder.",
+          "fr": "Les maquilleurs Sauerberg et Foldberg décrivent prothèses de personnage, maquillages d’effets et créations stylisées inspirées des pratiques de beauté historiques. Des motifs visuels récurrents changent de sens lorsque le personnage affronte les conséquences de ses choix ; un montage de relooking conventionnel peut présenter le résultat comme un succès sans nuance. L’exercice applique l’idée documentée dans un test original ; il n’établit pas de méthodes historiques non documentées.",
+          "pt": "Os maquilhadores Sauerberg e Foldberg descrevem próteses de personagem, maquilhagem de efeitos e designs estilizados inspirados em práticas de beleza históricas. Motivos visuais recorrentes mudam de sentido à medida que a personagem enfrenta consequências das escolhas; uma montagem convencional de mudança de visual pode apresentar o resultado como sucesso sem nuances. O exercício aplica a ideia documentada num teste original; não estabelece métodos históricos não documentados."
         },
         "sourceIds": [
           "s0"
