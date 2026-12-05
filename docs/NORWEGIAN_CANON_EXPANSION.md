@@ -155,3 +155,7 @@ Adds The Corbett-Fitzsimmons Fight, Employees Leaving Brown's Atlas Works, Uncle
 ### International depth (4.2, batch 6)
 
 Adds Histoire d’un crime, Attack on a China Mission, The Lonely Villa, The Story of the Kelly Gang and Queen Elizabeth. The overlay now covers 30 international films with 180 alternative-specific consequences, 30 reflection prompts and 30 integrated reference strategies (960 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review remain pending. Remaining international films: 584.
+
+### International depth (4.2, batch 7)
+
+Adds Traffic in Souls, Fantomas, Cabiria, Afgrunden and Atlantis. The overlay now covers 35 international films with 210 alternative-specific consequences, 35 reflection prompts and 35 integrated reference strategies (1120 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review remain pending. Remaining international films: 579.
