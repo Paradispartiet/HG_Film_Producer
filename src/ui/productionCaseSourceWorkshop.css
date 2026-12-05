@@ -218,3 +218,16 @@
   font-size: .85rem;
   opacity: .8;
 }
+
+.scenario-source-workshop__evaluation-reference-choice {
+  font-weight: 650;
+}
+.scenario-source-workshop__evaluation-source-references a {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-block: .2rem;
+}
+.scenario-source-workshop__evaluation-existing-reason small {
+  display: block;
+  font-weight: 600;
+}
