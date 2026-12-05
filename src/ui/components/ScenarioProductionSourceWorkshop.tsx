@@ -5,6 +5,8 @@ import { NorwegianCanonCameraLab } from "./NorwegianCanonCameraLab";
 import { NorwegianCanonLightLab } from "./NorwegianCanonLightLab";
 import { NorwegianCanonEditingLab } from "./NorwegianCanonEditingLab";
 import { NorwegianCanonSoundLab } from "./NorwegianCanonSoundLab";
+import { NorwegianCanonComparisonLab } from "./NorwegianCanonComparisonLab";
+import { getNorwegianComparisonLab } from "../../core/norwegianCanonComparisonLab";
 import { getNorwegianSoundLab } from "../../core/norwegianCanonSoundLab";
 import { getNorwegianEditingLab } from "../../core/norwegianCanonEditingLab";
 import { getNorwegianLightLab } from "../../core/norwegianCanonLightLab";
@@ -106,6 +108,7 @@ export function ScenarioProductionSourceWorkshop({
   const lightLab = isNorwegianDraft ? getNorwegianLightLab(workshop.scenarioId) : undefined;
   const editingLab = isNorwegianDraft ? getNorwegianEditingLab(workshop.scenarioId) : undefined;
   const soundLab = isNorwegianDraft ? getNorwegianSoundLab(workshop.scenarioId) : undefined;
+  const comparisonLab = isNorwegianDraft ? getNorwegianComparisonLab(workshop.scenarioId) : undefined;
   const feedback = workshopOverride || isNorwegianDraft ? candidateFeedback[language] : ui;
 
   return (
@@ -197,6 +200,7 @@ export function ScenarioProductionSourceWorkshop({
       {lightLab && <NorwegianCanonLightLab key={workshop.scenarioId} kind={lightLab} language={language} />}
       {editingLab && <NorwegianCanonEditingLab key={workshop.scenarioId} kind={editingLab} language={language} />}
       {soundLab && <NorwegianCanonSoundLab key={workshop.scenarioId} kind={soundLab} language={language} />}
+      {comparisonLab && <NorwegianCanonComparisonLab key={workshop.scenarioId} lab={comparisonLab} language={language} />}
       <p className="scenario-source-workshop__caveat">{ui.caveat}</p>
     </section>
   );

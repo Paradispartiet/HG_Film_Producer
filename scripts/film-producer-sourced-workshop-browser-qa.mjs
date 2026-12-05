@@ -33,7 +33,7 @@ async function bundle(path) {
   return import("data:text/javascript;base64," + Buffer.from(result.outputFiles[0].text).toString("base64"));
 }
 
-const [data, scenarios, briefs, norwegian, practical, visual, camera, light, editing, sound] = await Promise.all([
+const [data, scenarios, briefs, norwegian, practical, visual, camera, light, editing, sound, comparison] = await Promise.all([
   bundle("src/ui/data/scenarioProductionSourceWorkshops.ts"),
   bundle("src/ui/data/filmScenarios.ts"),
   bundle("src/ui/data/scenarioProductionBriefs.ts"),
@@ -44,6 +44,7 @@ const [data, scenarios, briefs, norwegian, practical, visual, camera, light, edi
   bundle("src/core/norwegianCanonLightLab.ts"),
   bundle("src/core/norwegianCanonEditingLab.ts"),
   bundle("src/core/norwegianCanonSoundLab.ts"),
+  bundle("src/core/norwegianCanonComparisonLab.ts"),
 ]);
 const catalogue = scenarios.getClassicFilmScenarios();
 const draftIds = new Set(norwegian.norwegianCanonSourceWorkshops.map(w => w.scenarioId));
@@ -273,6 +274,24 @@ async function check(browser, language, item) {
       assert.equal(await status.getAttribute("data-sound-phase"),"ready");
       await soundPanel.locator('[data-sound-variant="a"]').click();
       assert.equal(await status.getAttribute("data-sound-selected"),"a");
+    }
+    const comparisonData = comparison.getNorwegianComparisonLab(item.workshop.scenarioId);
+    const comparisonPanel = panel.locator(".norwegian-comparison-lab");
+    assert.equal(await comparisonPanel.count(), comparisonData ? 1 : 0, label + ": comparison lab scope");
+    if (comparisonData) {
+      await comparisonPanel.locator("summary").click();
+      const strip = comparisonPanel.locator(".norwegian-comparison-lab__strip");
+      const status = comparisonPanel.locator(".norwegian-comparison-lab__status");
+      for (const variant of ["a","b","a"]) {
+        await comparisonPanel.locator('[data-comparison-variant="' + variant + '"]').click();
+        const expected = comparison.comparisonLayout(comparisonData.mode,variant);
+        assert.equal(await status.getAttribute("data-comparison-selected"),variant);
+        assert.equal(await strip.getAttribute("data-comparison-order"),expected.order.join(""));
+        assert.equal(await strip.getAttribute("data-comparison-widths"),expected.widths.join(","));
+        assert.equal(await strip.getAttribute("data-comparison-level"),String(expected.level));
+        assert.deepEqual(await strip.locator("[data-comparison-shot] strong").allTextContents(),expected.order.map(i=>comparisonData.copy[language].shots[i]));
+        assert.ok((await status.textContent()).includes(comparisonData.copy[language].reflection));
+      }
     }
     assert.equal(await page.evaluate(() => JSON.stringify({ ...localStorage })), before, label + ": saved progress unchanged");
     const width = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));

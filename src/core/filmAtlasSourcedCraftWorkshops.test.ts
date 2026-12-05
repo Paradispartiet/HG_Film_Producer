@@ -1,3 +1,4 @@
+import { getNorwegianComparisonLab, comparisonLayout, NORWEGIAN_COMPARISON_LABS } from "./norwegianCanonComparisonLab.js";
 import { getNorwegianSoundLab, soundLabSamples, soundLabWav, soundLabCueStart, SOUND_LAB_RATE, SOUND_LAB_SECONDS } from "./norwegianCanonSoundLab.js";
 import { getNorwegianEditingLab, ORIGINAL_EDIT, moveEditingShot, editingOrderKey } from "./norwegianCanonEditingLab.js";
 import { getNorwegianLightLab, lightLabScene } from "./norwegianCanonLightLab.js";
@@ -2827,4 +2828,24 @@ test("Norwegian sound labs generate bounded deterministic four-second original P
    assert.ok(cue.slice(0,onset).every(n=>n===0));
    assert.ok(cue.slice(onset,onset+SOUND_LAB_RATE).some(n=>n!==0));
  }
+});
+
+test("Every Norwegian workshop has exactly one interactive laboratory and all 21 new comparisons change a visible parameter",()=>{
+ assert.equal(Object.keys(NORWEGIAN_COMPARISON_LABS).length,21);
+ for(const w of norwegianCanonSourceWorkshops){
+   const id=w.scenarioId;
+   const labs=[getNorwegianVisualLab(id),getNorwegianCameraLab(id),getNorwegianLightLab(id),getNorwegianEditingLab(id),getNorwegianSoundLab(id),getNorwegianComparisonLab(id)];
+   assert.equal(labs.filter(Boolean).length,1,id);
+ }
+ assert.equal(getNorwegianComparisonLab("toString"),undefined);
+ for(const [id,lab] of Object.entries(NORWEGIAN_COMPARISON_LABS)){
+   assert.ok(norwegianCanonSourceWorkshops.some(w=>w.scenarioId===id));
+   assert.notDeepEqual(comparisonLayout(lab.mode,"a"),comparisonLayout(lab.mode,"b"),id);
+   for(const lang of FILMWORK_LANGUAGES){
+     assert.equal(lab.copy[lang].shots.length,3);
+     assert.ok(lab.copy[lang].shots.every(s=>s.trim().length>0));
+     assert.ok(lab.copy[lang].reflection.length>40);
+   }
+ }
+ for(const lang of FILMWORK_LANGUAGES)assert.equal(new Set(Object.values(NORWEGIAN_COMPARISON_LABS).map(l=>l.copy[lang].reflection)).size,21);
 });
