@@ -1,0 +1,242 @@
+[
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_perfect_blue_1997",
+    "proposedScenarioId": "scenario_perfect_blue_1997",
+    "routeSlug": "candidate-perfect-blue-1997",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "Perfect Blue",
+      "originalTitle": "Pâfekuto burû",
+      "year": 1997,
+      "directors": [
+        "Satoshi Kon"
+      ],
+      "country": "Japan",
+      "runtimeNote": ""
+    },
+    "article": {
+      "title": "Perfect Blue (1997)",
+      "paragraphs": [
+        {
+          "text": "Trace how a pop singer's move into acting destabilizes her sense of identity.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Structure scenes around Mima's shifting perception of public roles and private experience.",
+      "Image": "Use doubles, screens and repeated compositions to connect performance with self-image.",
+      "Editing": "Compare transitions between acting, memory and everyday life where the cut withholds the change of context.",
+      "Sound": "Track how dialogue and recurring sounds carry across uncertain changes of scene."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "Perfect Blue",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/195157"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_persepolis_2007",
+    "proposedScenarioId": "scenario_persepolis_2007",
+    "routeSlug": "candidate-persepolis-2007",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "Persepolis",
+      "originalTitle": "Persepolis",
+      "year": 2007,
+      "directors": [
+        "Marjane Satrapi",
+        "Vincent Paronnaud"
+      ],
+      "country": "France / United States",
+      "runtimeNote": ""
+    },
+    "article": {
+      "title": "Persepolis (2007)",
+      "paragraphs": [
+        {
+          "text": "Follow Marjane's coming of age through political upheaval in Iran and exile in Europe.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Anchor political change in family conversations, school and ordinary acts of defiance.",
+      "Image": "Study how black-and-white figures and silhouettes convey shifting relations between the individual and the crowd.",
+      "Editing": "Compare how the animated recollections compress years while retaining the perspective of a remembered childhood.",
+      "Sound": "Listen for changes in voice, music and ambient sound as Marjane moves between social settings."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "Persepolis",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/118195"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_mother_2009",
+    "proposedScenarioId": "scenario_mother_2009",
+    "routeSlug": "candidate-mother-2009",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "Mother",
+      "originalTitle": "Madeo",
+      "year": 2009,
+      "directors": [
+        "Bong Joon-ho"
+      ],
+      "country": "South Korea",
+      "runtimeNote": ""
+    },
+    "article": {
+      "title": "Mother (2009)",
+      "paragraphs": [
+        {
+          "text": "Follow a mother investigating a killing after her son is accused.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Restrict much of the investigation to the mother's knowledge and examine where her loyalty shapes interpretation.",
+      "Image": "Compare the distance of open landscapes with tighter framing during the investigation.",
+      "Editing": "Track the order in which clues appear and how later information changes earlier scenes.",
+      "Sound": "Compare silence, ambient sound and music in scenes where the film shifts between tenderness and threat."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "Mother",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/193017"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_tinker_tailor_soldier_spy_2011",
+    "proposedScenarioId": "scenario_tinker_tailor_soldier_spy_2011",
+    "routeSlug": "candidate-tinker-tailor-soldier-spy-2011",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "Tinker Tailor Soldier Spy",
+      "originalTitle": "Tinker Tailor Soldier Spy",
+      "year": 2011,
+      "directors": [
+        "Tomas Alfredson"
+      ],
+      "country": "United Kingdom / France / Germany",
+      "runtimeNote": ""
+    },
+    "aliases": [
+      "Muldvarpen"
+    ],
+    "article": {
+      "title": "Tinker Tailor Soldier Spy (2011)",
+      "paragraphs": [
+        {
+          "text": "Follow a retired intelligence officer asked to trace a leak within his former service.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Build suspense from discrepancies in testimony, professional loyalties and fragmented recollection.",
+      "Image": "Examine office partitions, glass and muted interiors as elements of the film's social geography.",
+      "Editing": "Map how flashbacks reorder the viewer's understanding of the suspects.",
+      "Sound": "Listen for how measured voices and room tone permit pauses and hesitations to register."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "Tinker Tailor Soldier Spy",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/164114"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  }
+]
