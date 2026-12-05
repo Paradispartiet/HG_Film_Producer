@@ -179,3 +179,7 @@ Adds Un Chien Andalou, The Passion of Joan of Arc, Mother, The Fall of the Roman
 ### International depth (4.2, batch 12)
 
 Adds Man with a Movie Camera, Earth, October, The Extraordinary Adventures of Mr. West in the Land of the Bolsheviks and A Page of Madness. The overlay now covers 60 international films with 360 alternative-specific consequences, 60 reflection prompts and 60 integrated reference strategies (1920 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review of this batch remain pending. Remaining international films: 554.
+
+### International depth (4.2, batch 13)
+
+Adds Laborer's Love, A Throw of Dice, Growth of the Soil, Orochi and The Red Heroine. The international atlas overlay now covers 65 films with 390 alternative-specific consequences, 65 reflection prompts and 65 integrated reference strategies (2080 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review pending. Remaining international atlas workshops: 549.
