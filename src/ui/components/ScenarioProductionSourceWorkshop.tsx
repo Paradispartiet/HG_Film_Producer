@@ -1,5 +1,6 @@
 import { norwegianCanonSourceWorkshops } from "../data/scenarioProductionSourceWorkshopsNorwegianCanon";
 import { useState } from "react";
+import { internationalWorkshopDepth } from "../data/internationalWorkshopDepth";
 import { evaluateWorkshopStrategy } from "../data/workshopStrategyEvaluation";
 import { evaluateNorwegianCanonStrategy } from "../data/norwegianCanonStrategyEvaluation";
 import { norwegianCanonStrategyReflection } from "../data/norwegianCanonStrategyReflection";
@@ -121,7 +122,8 @@ export function ScenarioProductionSourceWorkshop({
   const ui = copy[language];
   const isNorwegianDraft = norwegianCanonSourceWorkshops.some(candidate => candidate.scenarioId === workshop.scenarioId);
   const feedback = workshopOverride || isNorwegianDraft ? candidateFeedback[language] : ui;
-  const strategyReflection = isNorwegianDraft ? norwegianCanonStrategyReflection[workshop.scenarioId] : undefined;
+  const authoredDepth = !workshopOverride && !isNorwegianDraft ? internationalWorkshopDepth[workshop.scenarioId] : undefined;
+  const strategyReflection = isNorwegianDraft ? norwegianCanonStrategyReflection[workshop.scenarioId] : authoredDepth?.reflection;
   // Only registered atlas workshops receive the international extension. Studio overrides retain existing behavior.
   const isInternationalAtlas = !isNorwegianDraft && !workshopOverride && workshop.questions.length === 3;
   const norwegianEvaluation = isNorwegianDraft ? evaluateNorwegianCanonStrategy(workshop, selections) : null;
@@ -238,6 +240,12 @@ export function ScenarioProductionSourceWorkshop({
                     </>
                   ) : (
                     <>
+                      {authoredDepth && (
+                        <>
+                          <h6>{evaluationCopy[language].reference}</h6>
+                          <p className="scenario-source-workshop__evaluation-reference">{authoredDepth.reference[language]}</p>
+                        </>
+                      )}
                       <h6>{atlasStrategyCopy[language].reference}</h6>
                       <ol className="scenario-source-workshop__evaluation-source-references">
                         {evaluation.decisions.map(({ question, recommended }) => (
