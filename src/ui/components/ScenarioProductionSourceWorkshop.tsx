@@ -1,3 +1,4 @@
+import { norwegianCanonSourceWorkshops } from "../data/scenarioProductionSourceWorkshopsNorwegianCanon";
 import { useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import {
@@ -49,6 +50,12 @@ const copy: Record<FilmWorkLanguage, {
   },
 };
 
+const draftIntro: Record<FilmWorkLanguage, string> = {
+  en: "Explore an editorial draft exercise inspired by the film. Sources establish context, not necessarily the exact historical production method.",
+  nb: "Utforsk en redaksjonell utkastøvelse inspirert av filmen. Kildene gir kontekst, men dokumenterer ikke nødvendigvis den eksakte historiske produksjonsmetoden.",
+  fr: "Explorez un exercice provisoire inspiré du film. Les sources établissent le contexte, pas nécessairement la méthode historique exacte.",
+  pt: "Explore um exercício provisório inspirado no filme. As fontes estabelecem o contexto, não necessariamente o método histórico exato.",
+};
 const candidateFeedback: Record<FilmWorkLanguage, { readonly supported: string; readonly reconsider: string }> = {
   en: { supported: "Recommended choice in this draft exercise", reconsider: "Consider the recommended choice in this draft exercise" },
   nb: { supported: "Anbefalt valg i denne utkastøvelsen", reconsider: "Vurder det anbefalte valget i denne utkastøvelsen" },
@@ -74,13 +81,14 @@ export function ScenarioProductionSourceWorkshop({
   const selections = savedSelections ?? localSelections;
   if (!workshop) return null;
   const ui = copy[language];
-  const feedback = workshopOverride ? candidateFeedback[language] : ui;
+  const isNorwegianDraft = norwegianCanonSourceWorkshops.some(candidate => candidate.scenarioId === workshop.scenarioId);
+  const feedback = workshopOverride || isNorwegianDraft ? candidateFeedback[language] : ui;
 
   return (
     <section className="scenario-source-workshop" aria-label={ui.title}>
       <div className="scenario-source-workshop__heading">
         <h4>{ui.title}</h4>
-        <p>{ui.intro}</p>
+        <p>{isNorwegianDraft ? draftIntro[language] : ui.intro}</p>
       </div>
       <p className="scenario-source-workshop__intro">{workshop.introduction[language]}</p>
 
@@ -129,6 +137,16 @@ export function ScenarioProductionSourceWorkshop({
           );
         })}
       </div>
+      {isNorwegianDraft && workshop.sources.some(source => !workshop.questions.some(question => question.sourceIds.includes(source.id))) && (
+        <details className="scenario-source-workshop__sources">
+          <summary>{({"en":"Additional film context (not proof of each production recommendation)","nb":"Supplerende filmhistoriske kilder (ikke bevis for hvert produksjonsvalg)","fr":"Sources contextuelles supplémentaires (sans preuve de chaque choix de production)","pt":"Fontes contextuais adicionais (não comprovam cada escolha de produção)"})[language]}</summary>
+          <ul>
+            {workshop.sources.filter(source => !workshop.questions.some(question => question.sourceIds.includes(source.id))).map(source => (
+              <li key={source.id}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a><small>{source.publisher}</small></li>
+            ))}
+          </ul>
+        </details>
+      )}
       <p className="scenario-source-workshop__caveat">{ui.caveat}</p>
     </section>
   );

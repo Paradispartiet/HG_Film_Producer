@@ -5,7 +5,7 @@ import { build } from "esbuild";
 const bundled = await build({
   stdin: {
     contents: `
-      export { getClassicFilmScenarios } from "./src/ui/data/filmScenarios.ts";
+      export { getClassicFilmScenarios, getRepresentationAuditedFilmScenarios } from "./src/ui/data/filmScenarios.ts";
       export { resolveRegisteredScenarioProductionBrief, resolveScenarioProductionBrief, createProductionCaseMissions } from "./src/ui/data/scenarioProductionBriefs.ts";
       export { getVerifiedProductionCaseIds, getProductionCaseVerification } from "./src/ui/data/scenarioProductionVerificationRegistry.ts";
       export { getResolvedFilmHistoryProfile, resolveFullScenarioFilmStudyMap } from "./src/ui/data/scenarioFilmStudyProfileResolver.ts";
@@ -17,7 +17,21 @@ const bundled = await build({
   bundle: true, platform: "node", format: "esm", write: false, logLevel: "warning",
 });
 const runtime = await import("data:text/javascript;base64," + Buffer.from(bundled.outputFiles[0].text).toString("base64"));
-const catalogue = runtime.getClassicFilmScenarios();
+const catalogue = runtime.getRepresentationAuditedFilmScenarios();
+const publicCatalogue = runtime.getClassicFilmScenarios();
+const coreIds = new Set(catalogue.map(s => s.id));
+const provisional = publicCatalogue.filter(s => !coreIds.has(s.id));
+assert.equal(publicCatalogue.length, 646, "public catalogue includes 32 provisional Norwegian cases");
+assert.equal(new Set(publicCatalogue.map(s => s.id)).size, 646, "public catalogue identities must be unique");
+assert.equal(provisional.length, 32);
+for (const scenario of provisional) {
+  assert.equal(scenario.status, "manual_norwegian_canon_case_needs_source_verification");
+  assert.equal(runtime.getProductionCaseVerification(scenario.id), undefined, "provisional case cannot claim historical verification");
+  const brief = runtime.resolveScenarioProductionBrief(scenario);
+  assert.equal(brief.briefType, "production_case");
+  assert.equal(brief.scenarioId, scenario.id);
+  assert.equal(brief.verificationStatus, "needs_research");
+}
 const verifiedIds = runtime.getVerifiedProductionCaseIds();
 const existing = [], bridged = [], unresolved = [], problems = [];
 const seen = new Set();
@@ -64,7 +78,7 @@ if (runtime.resolveScenarioProductionBrief(unknown).briefType !== "seed_fallback
 
 console.log("HG_FILM_PRODUCTION_RUNTIME_AUDIT_START");
 console.log(JSON.stringify({
-  totals: { catalogue: catalogue.length, verificationRecords: verifiedIds.length, existingRegisteredBriefs: existing.length, newlyMappedBriefs: bridged.length, unresolved: unresolved.length, playableBriefs: existing.length + bridged.length },
+  totals: { publicCatalogue: publicCatalogue.length, provisionalNorwegianCases: provisional.length, catalogue: catalogue.length, verificationRecords: verifiedIds.length, existingRegisteredBriefs: existing.length, newlyMappedBriefs: bridged.length, unresolved: unresolved.length, playableBriefs: existing.length + bridged.length },
   newlyMappedIds: bridged.map(row => row.id), unresolved, problems,
 }, null, 2));
 console.log("HG_FILM_PRODUCTION_RUNTIME_AUDIT_END");

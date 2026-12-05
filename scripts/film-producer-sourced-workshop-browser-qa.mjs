@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Targeted browser interaction QA for all 1,842 sourced film-workshop decisions.
+ * Targeted browser interaction QA for all 1,938 film-workshop decisions.
  * No new workflow job; not a substitute for physical iPad or editorial review.
  */
 import assert from "node:assert/strict";
@@ -19,6 +19,12 @@ const statuses = {
   fr: ["Les sources indiquent un autre choix de production", "Choix confirmé par les sources de production"],
   pt: ["As fontes indicam outra escolha de produção", "Escolha sustentada pelas fontes de produção"],
 };
+const draftStatuses = {
+  en: ["Consider the recommended choice in this draft exercise", "Recommended choice in this draft exercise"],
+  nb: ["Vurder det anbefalte valget i denne utkastøvelsen", "Anbefalt valg i denne utkastøvelsen"],
+  fr: ["Examiner le choix recommandé dans cet exercice provisoire", "Choix recommandé dans cet exercice provisoire"],
+  pt: ["Considerar a escolha recomendada neste exercício provisório", "Escolha recomendada neste exercício provisório"],
+};
 const failures = [], passed = [];
 
 async function bundle(path) {
@@ -27,20 +33,23 @@ async function bundle(path) {
   return import("data:text/javascript;base64," + Buffer.from(result.outputFiles[0].text).toString("base64"));
 }
 
-const [data, scenarios, briefs] = await Promise.all([
+const [data, scenarios, briefs, norwegian] = await Promise.all([
   bundle("src/ui/data/scenarioProductionSourceWorkshops.ts"),
   bundle("src/ui/data/filmScenarios.ts"),
   bundle("src/ui/data/scenarioProductionBriefs.ts"),
+  bundle("src/ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.ts"),
 ]);
 const catalogue = scenarios.getClassicFilmScenarios();
+const draftIds = new Set(norwegian.norwegianCanonSourceWorkshops.map(w => w.scenarioId));
 const cases = data.SOURCE_BACKED_CASE_WORKSHOPS.map(workshop => {
   const scenario = catalogue.find(s => s.id === workshop.scenarioId);
   assert.ok(scenario, "Missing case: " + workshop.scenarioId);
   assert.equal(briefs.resolveScenarioProductionBrief(scenario).briefType, "production_case", "Missing playable brief: " + workshop.scenarioId);
-  return { workshop, scenario };
+  return { workshop, scenario, isDraft: draftIds.has(workshop.scenarioId) };
 });
-assert.equal(cases.length, 614);
-assert.equal(cases.reduce((n, c) => n + c.workshop.questions.length, 0), 1842);
+assert.equal(cases.length, 646);
+assert.equal(cases.filter(c => c.isDraft).length, 32);
+assert.equal(cases.reduce((n, c) => n + c.workshop.questions.length, 0), 1938);
 
 // Each CI shard exercises a disjoint subset of the complete language/case matrix.
 // Local runs retain full coverage by default.
@@ -115,11 +124,11 @@ async function check(browser, language, item) {
       await buttons.nth(wrong).click();
       assert.equal(await buttons.nth(wrong).getAttribute("aria-pressed"), "true");
       const feedback = row.locator(".scenario-source-workshop__feedback");
-      assert.equal((await feedback.locator("strong").textContent())?.trim(), statuses[language][0], label + ": wrong feedback");
+      assert.equal((await feedback.locator("strong").textContent())?.trim(), (item.isDraft ? draftStatuses : statuses)[language][0], label + ": wrong feedback");
       assert.equal((await feedback.locator("p").textContent())?.trim(), question.explanation[language], label + ": explanation");
       await buttons.nth(right).click();
       assert.equal(await row.locator('.scenario-source-workshop__choice[aria-pressed="true"]').count(), 1);
-      assert.equal((await feedback.locator("strong").textContent())?.trim(), statuses[language][1], label + ": supported feedback");
+      assert.equal((await feedback.locator("strong").textContent())?.trim(), (item.isDraft ? draftStatuses : statuses)[language][1], label + ": supported feedback");
 
       const sources = row.locator("details.scenario-source-workshop__sources");
       await sources.locator("summary").click();
@@ -153,7 +162,7 @@ try {
   failures.push({ setup: String(error?.stack ?? error) });
 } finally { await browser?.close(); }
 await writeFile(resolve(REPORT_DIR, "sourced-workshop-" + (tablet ? "webkit" : "chromium") + `-shard-${shardIndex + 1}-of-${shardCount}-summary.json`), JSON.stringify({
-  scope: "614 existing films, 1842 decisions, four languages; real UI clicks, source URLs and preserved progress, but not physical iPad or editorial approval",
+  scope: "646 films (614 audited core, 32 editorial drafts), 1938 decisions, four languages; real UI clicks, source URLs and preserved progress, but not physical iPad or editorial approval",
   shardIndex, shardCount, totalExpected: journeys.length,
   expected: selectedJourneys.length, passed, failures,
 }, null, 2) + "\n");

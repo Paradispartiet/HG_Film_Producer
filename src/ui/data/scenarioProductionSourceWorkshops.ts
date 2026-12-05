@@ -1,3 +1,4 @@
+import { norwegianCanonSourceWorkshops } from "./scenarioProductionSourceWorkshopsNorwegianCanon.js";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage.js";
 import { postwarSourceWorkshops } from "./scenarioProductionSourceWorkshopsPostwar.js";
 
@@ -18385,7 +18386,8 @@ const workshops: readonly SourceBackedCaseWorkshop[] = [
       }
     ]
   },
-  ...postwarSourceWorkshops
+  ...postwarSourceWorkshops,
+  ...norwegianCanonSourceWorkshops
 ] as const;
 
 export const SOURCE_BACKED_CASE_WORKSHOPS: readonly SourceBackedCaseWorkshop[] = workshops;

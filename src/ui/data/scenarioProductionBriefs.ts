@@ -1,3 +1,4 @@
+import { getNorwegianCanonExpansionProductionBrief } from "./scenarioProductionBriefsNorwegianCanonExpansion";
 import type { FilmScenarioSeed } from "./filmScenarios";
 import { getEarlyCinemaExpansionProductionBrief } from "./scenarioProductionBriefsEarlyCinemaExpansion";
 import { getRussianArkProductionBrief } from "./scenarioProductionBriefsRussianArk";
@@ -2353,7 +2354,8 @@ export function resolveRegisteredScenarioProductionBrief(scenario: FilmScenarioS
   return getScenarioProductionBrief(scenario.id)
     ?? getRussianArkProductionBrief(scenario)
     ?? getAtanarjuatProductionBrief(scenario)
-    ?? getEarlyCinemaExpansionProductionBrief(scenario);
+    ?? getEarlyCinemaExpansionProductionBrief(scenario)
+    ?? getNorwegianCanonExpansionProductionBrief(scenario);
 }
 
 export function resolveScenarioProductionBrief(scenario: FilmScenarioSeed): ScenarioProductionBrief {
