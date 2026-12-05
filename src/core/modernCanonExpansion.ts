@@ -153,7 +153,7 @@ export const modernCanonExpansionDefinitions = [
     id: "scenario_farewell_my_concubine_1993", title: "Farewell My Concubine", originalTitle: "Ba wang bie ji", aliases: ["Ba wang bie ji"], year: 1993,
     directors: ["Chen Kaige"], genres: ["Drama", "History", "Music", "Romance"], tradition: "Chinese Fifth Generation historical epic and performance melodrama", tone: "Operatic, intimate and historically turbulent",
     premise: "Follow two opera performers across decades as role, desire, loyalty and political upheaval become inseparable.", screenplay: "Use a long historical arc while returning to performance roles and relationships as the film's emotional structure.", image: "Coordinate opera staging, costume, makeup, color, crowds and changing historical environments as one expressive system.", editing: "Move across decades through performance echoes, political ruptures and recurring gestures rather than exhaustive chronology.", sound: "Let opera singing, training, applause, public slogans and private speech chart changes in identity and power.", learning: "Study how performance tradition can organize character, historical scale and production design across decades."
-  }
+  },
 ] as const satisfies readonly ModernCanonExpansionDefinition[];
 
 export function normalizeModernCanonTitle(value: string): string {

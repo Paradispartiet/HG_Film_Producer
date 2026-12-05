@@ -1,28 +1,72 @@
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 
-type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official" | "ad-supported"; readonly reviewedOn?: string; readonly norwegianSubtitlesListed?: boolean };
+type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official" | "ad-supported"; readonly reviewedOn?: string; readonly norwegianSubtitlesListed?: boolean; readonly catalogueOnly?: boolean };
 const films: readonly ArchiveFilm[] = [
-  {"id":"scenario_fant_1937","title":"Fant","year":1937,"provider":"Filmoteket","url":"https://filmoteket.no/film/166850","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_battle_for_heavy_water_1948","title":"Kampen om tungtvannet","year":1948,"provider":"Filmoteket","url":"https://filmoteket.no/film/196137","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_cold_tracks_1962","title":"Kalde spor","year":1962,"provider":"Filmoteket","url":"https://filmoteket.no/film/171253","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_an_magritt_1969","title":"An-Magritt","year":1969,"provider":"Filmoteket","url":"https://filmoteket.no/film/166836","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_wives_1975","title":"Hustruer","year":1975,"provider":"Filmoteket","url":"https://filmoteket.no/film/166830","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_orions_belt_1985","title":"Orions belte","year":1985,"provider":"Filmoteket","url":"https://filmoteket.no/film/195864","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_pathfinder_1987","title":"Veiviseren","year":1987,"provider":"Filmoteket","url":"https://filmoteket.no/film/195377","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_death_at_oslo_central_1990","title":"Døden på Oslo S","year":1990,"provider":"Filmoteket","url":"https://filmoteket.no/film/185932","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_out_of_nature_2014","title":"Mot naturen","year":2014,"provider":"Filmoteket","url":"https://filmoteket.no/film/176511","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_thelma_2017","title":"Thelma","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/184525","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_what_will_people_say_2017","title":"Hva vil folk si","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/185562","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_beware_of_children_2019","title":"Barn","year":2019,"provider":"Filmoteket","url":"https://filmoteket.no/film/191464","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_hope_2019","title":"Håp","year":2019,"provider":"Filmoteket","url":"https://filmoteket.no/film/190422","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_the_painter_and_the_thief_2020","title":"Kunstneren og tyven","year":2020,"provider":"Filmoteket","url":"https://filmoteket.no/film/191394","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_ninjababy_2021","title":"Ninjababy","year":2021,"provider":"Filmoteket","url":"https://filmoteket.no/film/193019","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_the_innocents_2021","title":"De uskyldige","year":2021,"provider":"Filmoteket","url":"https://filmoteket.no/film/195162","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_gritt_2021","title":"Gritt","year":2021,"provider":"Filmoteket","url":"https://filmoteket.no/film/195161","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_let_the_river_flow_2023","title":"Ellos eatnu – La elva leve","year":2023,"provider":"Filmoteket","url":"https://filmoteket.no/film/195486","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_armand_2024","title":"Armand","year":2024,"provider":"Filmoteket","url":"https://filmoteket.no/film/195883","market":"no","kind":"library","reviewedOn":"2026-12-04"},
-  {"id":"scenario_the_ugly_stepsister_2025","title":"Den stygge stesøsteren","year":2025,"provider":"Filmoteket","url":"https://filmoteket.no/film/195961","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_fant_1937","title":"Fant","year":1937,"provider":"Filmoteket","url":"https://filmoteket.no/film/166850","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_battle_for_heavy_water_1948","title":"Kampen om tungtvannet","year":1948,"provider":"Filmoteket","url":"https://filmoteket.no/film/196137","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_cold_tracks_1962","title":"Kalde spor","year":1962,"provider":"Filmoteket","url":"https://filmoteket.no/film/171253","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_an_magritt_1969","title":"An-Magritt","year":1969,"provider":"Filmoteket","url":"https://filmoteket.no/film/166836","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_wives_1975","title":"Hustruer","year":1975,"provider":"Filmoteket","url":"https://filmoteket.no/film/166830","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_orions_belt_1985","title":"Orions belte","year":1985,"provider":"Filmoteket","url":"https://filmoteket.no/film/195864","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_pathfinder_1987","title":"Veiviseren","year":1987,"provider":"Filmoteket","url":"https://filmoteket.no/film/195377","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_death_at_oslo_central_1990","title":"Døden på Oslo S","year":1990,"provider":"Filmoteket","url":"https://filmoteket.no/film/185932","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_out_of_nature_2014","title":"Mot naturen","year":2014,"provider":"Filmoteket","url":"https://filmoteket.no/film/176511","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_thelma_2017","title":"Thelma","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/184525","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_what_will_people_say_2017","title":"Hva vil folk si","year":2017,"provider":"Filmoteket","url":"https://filmoteket.no/film/185562","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_beware_of_children_2019","title":"Barn","year":2019,"provider":"Filmoteket","url":"https://filmoteket.no/film/191464","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_hope_2019","title":"Håp","year":2019,"provider":"Filmoteket","url":"https://filmoteket.no/film/190422","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_the_painter_and_the_thief_2020","title":"Kunstneren og tyven","year":2020,"provider":"Filmoteket","url":"https://filmoteket.no/film/191394","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_ninjababy_2021","title":"Ninjababy","year":2021,"provider":"Filmoteket","url":"https://filmoteket.no/film/193019","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_the_innocents_2021","title":"De uskyldige","year":2021,"provider":"Filmoteket","url":"https://filmoteket.no/film/195162","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_gritt_2021","title":"Gritt","year":2021,"provider":"Filmoteket","url":"https://filmoteket.no/film/195161","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_let_the_river_flow_2023","title":"Ellos eatnu – La elva leve","year":2023,"provider":"Filmoteket","url":"https://filmoteket.no/film/195486","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_armand_2024","title":"Armand","year":2024,"provider":"Filmoteket","url":"https://filmoteket.no/film/195883","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_the_ugly_stepsister_2025","title":"Den stygge stesøsteren","year":2025,"provider":"Filmoteket","url":"https://filmoteket.no/film/195961","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_fish_tank_2009","title":"Fish Tank","year":2009,"provider":"Plex","url":"https://watch.plex.tv/no/movie/fish-tank","edition":"117 min · earlier free listing; current availability uncertain","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_red_rocket_2021","title":"Red Rocket","year":2021,"provider":"Plex","url":"https://watch.plex.tv/no/movie/red-rocket-2021","edition":"130 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_pina_2011","title":"Pina","year":2011,"provider":"Plex","url":"https://watch.plex.tv/no/movie/pina","edition":"103 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_grandmas_reading_glass_1900","title":"Grandma's Reading Glass","year":1900,"provider":"Huntley Film Archives / YouTube","url":"https://www.youtube.com/watch?v=Z0Jliv2fhtE","edition":"Archive study copy · film 1011056","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_rescued_by_rover_1905","title":"Rescued by Rover","year":1905,"provider":"Internet Archive","url":"https://archive.org/details/silent-rescued-by-rover","edition":"Silent-film copy · edition and rights unconfirmed","kind":"unconfirmed","reviewedOn":"2026-12-04"},
+  {"id":"scenario_entr_acte_1924","title":"Entr'acte","year":1924,"provider":"Internet Archive","url":"https://archive.org/details/silent-entracte","edition":"Archive copy · soundtrack and rights unconfirmed","kind":"unconfirmed","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_phantom_carriage_1921","title":"The Phantom Carriage","year":1921,"provider":"Internet Archive","url":"https://archive.org/details/silent-the-phantom-carriage","edition":"Archive copy · soundtrack and rights unconfirmed","kind":"unconfirmed","reviewedOn":"2026-12-04"},
+  {"id":"scenario_black_girl_1966","title":"Black Girl","year":1966,"provider":"Plex","url":"https://watch.plex.tv/no/movie/black-girl-1966","edition":"58 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_apocalypto_2006","title":"Apocalypto","year":2006,"provider":"Plex","url":"https://watch.plex.tv/no/movie/apocalypto","edition":"137 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_broadway_melody_1929","title":"The Broadway Melody","year":1929,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3A1929-02-01_-_The_Broadway_Melody_%281929%29.webm","edition":"100 min 18 s · US public-domain label","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_last_laugh_1924","title":"The Last Laugh","year":1924,"provider":"filmportal.de / Murnau-Stiftung","url":"https://www.filmportal.de/node/36049/video/2000295","edition":"First five minutes · archive introduction","kind":"excerpt","reviewedOn":"2026-12-04"},
+  {"id":"scenario_life_of_an_american_fireman_1903","title":"Life of an American Fireman","year":1903,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3ALife_of_an_American_Fireman_%28original_uncut_version%29.webm","edition":"6 min 58 s · version and catalogue date need verification","kind":"unconfirmed","reviewedOn":"2026-12-04"},
+  {"id":"scenario_a_better_tomorrow_1986","title":"A Better Tomorrow","year":1986,"provider":"Filmoteket","url":"https://filmoteket.no/film/196013","market":"no","kind":"library","catalogueOnly":true,"reviewedOn":"2026-12-04"},
+  {"id":"scenario_mother_1926","title":"Mother","year":1926,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3AMother_%281926%29.webm","edition":"87 min · English intertitles · non-free audio removed","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_laborers_love_1922","title":"Laborer's Love","year":1922,"provider":"Chinese Film Classics / YouTube","url":"https://www.youtube.com/watch?v=0f2hjdLZwOw","edition":"English translation by Christopher Rea","kind":"official","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_red_heroine_1929","title":"Red Heroine","year":1929,"provider":"Chinese Film Classics / YouTube","url":"https://www.youtube.com/watch?v=Yh-DOj0B5To","edition":"95 min · English translation · repeated segment removed","kind":"official","reviewedOn":"2026-12-04"},
+  {"id":"scenario_cabiria_1914","title":"Cabiria","year":1914,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3ACabiria_%281914%29.webm","edition":"123 min 27 s · English edition","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_cheat_1915","title":"The Cheat","year":1915,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3AThe_Cheat_%281915%29.webm","edition":"58 min 54 s · silent film copy","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_it_1927","title":"It","year":1927,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3AIt_%281927%29.webm","edition":"75 min 28 s · silent film copy","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_wings_1927","title":"Wings","year":1927,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3AWings_%281927%29.webm","edition":"138 min 38 s · silent film copy","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_jazz_singer_1927","title":"The Jazz Singer","year":1927,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3AThe_Jazz_Singer_%281927%29.webm","edition":"88 min 56 s · sound film copy","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_applause_1929","title":"Applause","year":1929,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3AApplause_%281929%29.webm","edition":"78 min 32 s · sound film copy","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_story_of_the_kelly_gang_1906","title":"The Story of the Kelly Gang","year":1906,"provider":"Australian Screen / NFSA","url":"https://aso.gov.au/titles/features/story-kelly-gang/","edition":"Three surviving excerpts","kind":"excerpt","reviewedOn":"2026-12-04"},
+  {"id":"scenario_afgrunden_1910","title":"Afgrunden","year":1910,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3AThe_Abyss_%281910%29.webm","edition":"37 min 5 s · silent film copy","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_traffic_in_souls_1913","title":"Traffic in Souls","year":1913,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3ATraffic_in_Souls_%281913%29.webm","edition":"56 min 45 s","kind":"unconfirmed","reviewedOn":"2026-12-04"},
+  {"id":"scenario_haxan_1922","title":"Häxan","year":1922,"provider":"Plex","url":"https://watch.plex.tv/no/movie/haxan","edition":"105 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_october_1928","title":"October","year":1928,"provider":"Plex","url":"https://watch.plex.tv/no/movie/october-ten-days-that-shook-the-world","edition":"102 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_histoire_d_un_crime_1901","title":"Histoire d'un crime","year":1901,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3AHistoire_d%27un_crime.webm","edition":"4 min 35 s · silent film copy","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_smiling_madame_beudet_1923","title":"The Smiling Madame Beudet","year":1923,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3ALa_Souriante_Madame_Beudet_%281923%29.webm","edition":"42 min 5 s · silent film copy","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_fire_1901","title":"Fire!","year":1901,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3AJames_Williamson_Fire%21_%281901%29.webm","edition":"4 min 48 s · silent film copy","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_a_trip_to_the_moon_1902","title":"A Trip to the Moon","year":1902,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File%3ALe_Voyage_dans_la_Lune_%281902%29.webm","edition":"12 min 46 s · black-and-white copy","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_battleship_potemkin_1925","title":"Battleship Potemkin","year":1925,"provider":"Mosfilm / YouTube","url":"https://www.youtube.com/watch?v=a_bkBbrdyyw","kind":"official","reviewedOn":"2026-12-04"},
+  {"id":"scenario_man_with_a_movie_camera_1929","title":"Man with a Movie Camera","year":1929,"provider":"Eye Film Player","url":"https://player.eyefilm.nl/films/man-with-a-movie-camera","edition":"68 min · Eye restoration","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_uncle_josh_at_the_moving_picture_show_1902","title":"Uncle Josh at the Moving Picture Show","year":1902,"provider":"Wikimedia Commons / Library of Congress","url":"https://commons.wikimedia.org/wiki/File:Uncle_Josh_at_the_moving_picture_show.webm","edition":"2 min 22 s · Library of Congress copy","kind":"archive","reviewedOn":"2026-12-04"},
+  {"id":"scenario_aguirre_the_wrath_of_god_1972","title":"Aguirre, the Wrath of God","year":1972,"provider":"Plex","url":"https://watch.plex.tv/no/movie/aguirre-the-wrath-of-god","edition":"93 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_paris_is_burning_1990","title":"Paris Is Burning","year":1990,"provider":"Plex","url":"https://watch.plex.tv/no/movie/paris-is-burning-1990?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1","edition":"77 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_i_am_not_your_negro_2016","title":"I Am Not Your Negro","year":2016,"provider":"Plex","url":"https://watch.plex.tv/no/movie/i-am-not-your-negro","edition":"93 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_gospel_according_to_st_matthew_1964","title":"The Gospel According to St. Matthew","year":1964,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-gospel-according-to-st-matthew-1965?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1","edition":"136 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_blackmail_1929","title":"Blackmail","year":1929,"provider":"Plex","url":"https://watch.plex.tv/no/movie/blackmail","edition":"85 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_ugetsu_1953","title":"Ugetsu","year":1953,"provider":"Plex","url":"https://watch.plex.tv/no/movie/ugetsu","edition":"96 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"candidate_perfect_blue_1997","title":"Perfect Blue","year":1997,"provider":"Filmoteket","url":"https://filmoteket.no/film/195157","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"candidate_persepolis_2007","title":"Persepolis","year":2007,"provider":"Filmoteket","url":"https://filmoteket.no/film/118195","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"candidate_mother_2009","title":"Mother","year":2009,"provider":"Filmoteket","url":"https://filmoteket.no/film/193017","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"candidate_tinker_tailor_soldier_spy_2011","title":"Tinker Tailor Soldier Spy","year":2011,"provider":"Filmoteket","url":"https://filmoteket.no/film/164114","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
   { id: "scenario_blacksmith_scene_1893", title: "Blacksmith Scene", year: 1893, provider: "National Film Preservation Foundation", url: "https://www.m.filmpreservation.org/dvds-and-books/clips/blacksmithing-scene-1893", edition: "MoMA print · music by Martin Marks" },
   { id: "scenario_workers_leaving_lumiere_factory_1895", title: "Workers Leaving the Lumière Factory", year: 1895, provider: "Yanco / Film Fest Gent", url: "https://yanco.be/en/index/workers-leaving-lumiere-factory" },
   { title: "The Kiss", year: 1896, provider: "Library of Congress", url: "https://www.loc.gov/item/00694131/", edition: "May Irwin kiss" },
@@ -151,6 +195,27 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_tangerines_2013","title":"Tangerines","year":2013,"provider":"Plex","url":"https://watch.plex.tv/no/movie/tangerines","edition":"86 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-03"},
   {"id":"scenario_hunger_2008","title":"Hunger","year":2008,"provider":"Plex","url":"https://watch.plex.tv/no/movie/hunger-2008?context.unit=HC","edition":"96 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
   {"id":"scenario_the_florida_project_2017","title":"The Florida Project","year":2017,"provider":"Plex","url":"https://watch.plex.tv/no/movie/the-florida-project","edition":"111 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_psychobitch_2019","title":"Psychobitch","year":2019,"provider":"Filmoteket","url":"https://filmoteket.no/film/196078","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_brief_encounter_1945","title":"Brief Encounter","year":1945,"url":"https://filmoteket.no/film/193079","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_princess_mononoke_1997","title":"Princess Mononoke","year":1997,"url":"https://filmoteket.no/film/195234","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_flow_2024","title":"Flow","year":2024,"url":"https://filmoteket.no/film/195979","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_searching_for_sugar_man_2012","title":"Searching for Sugar Man","year":2012,"url":"https://filmoteket.no/film/170224","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_halloween_1978","title":"Halloween","year":1978,"url":"https://filmoteket.no/film/196012","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_a_monster_calls_2016","title":"A Monster Calls","year":2016,"url":"https://filmoteket.no/film/182333","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_metropolis_1927","title":"Metropolis","year":1927,"provider":"Filmoteket","url":"https://filmoteket.no/film/181524","edition":"153 min","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_good_time_2017","title":"Good Time","year":2017,"url":"https://watch.plex.tv/no/movie/good-time","edition":"101 min","provider":"Plex","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_it_s_a_wonderful_life_1946","title":"It's a Wonderful Life","year":1946,"url":"https://watch.plex.tv/no/movie/its-a-wonderful-life-1946?context.unit=HC","edition":"106 min","provider":"Plex","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_detachment_2011","title":"Detachment","year":2011,"url":"https://watch.plex.tv/no/movie/detachment-2011?context.unit=HC","edition":"97 min","provider":"Plex","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_battle_of_algiers_1966","title":"The Battle of Algiers","year":1966,"url":"https://watch.plex.tv/no/movie/the-battle-of-algiers","edition":"121 min","provider":"Plex","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_brand_new_testament_2015","title":"The Brand New Testament","year":2015,"url":"https://watch.plex.tv/no/movie/the-brand-new-testament-2015","edition":"114 min","provider":"Plex","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_brief_encounter_1945","title":"Brief Encounter","year":1945,"url":"https://watch.plex.tv/no/movie/brief-encounter","edition":"82 min","provider":"Plex","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_blue_is_the_warmest_colour_2013","title":"Blue Is the Warmest Colour","year":2013,"url":"https://watch.plex.tv/no/movie/blue-is-the-warmest-colour","edition":"179 min","provider":"Plex","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_kitchen_stories_2003","title":"Kitchen Stories","year":2003,"provider":"Filmoteket","url":"https://filmoteket.no/film/32168","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_boyhood_2014","title":"Boyhood","year":2014,"provider":"Plex","url":"https://watch.plex.tv/no/movie/boyhood","edition":"165 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_nosferatu_1922","title":"Nosferatu","year":1922,"provider":"Filmoteket","url":"https://filmoteket.no/film/190896","edition":"94 min","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_the_seed_of_the_sacred_fig_2024","title":"The Seed of the Sacred Fig","year":2024,"url":"https://filmoteket.no/film/196158","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_four_daughters_2023","title":"Four Daughters","year":2023,"url":"https://filmoteket.no/film/195913","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"scenario_birds_of_passage_2018","title":"Birds of Passage","year":2018,"url":"https://filmoteket.no/film/193035","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
   {"id":"scenario_moonlight_2016","title":"Moonlight","year":2016,"provider":"Cineast","url":"https://www.cineast.no/no/library/388/title/2657","market":"no","kind":"library","reviewedOn":"2026-12-04","norwegianSubtitlesListed":true},
   {"id":"scenario_the_eight_mountains_2022","title":"The Eight Mountains","year":2022,"provider":"Cineast","url":"https://www.cineast.no/no/library/287/title/4865","market":"no","kind":"library","reviewedOn":"2026-12-04","norwegianSubtitlesListed":true}
 ];
@@ -159,6 +224,7 @@ const copy = {
     "heading": "Se gratis eller lån filmen",
     "note": "Registrerte visningssider, ikke bekreftet avspilling. Biblioteklån krever lånekort hos et deltakende bibliotek og ledig lånekvote. Arkivets vilkår og geografiske begrensninger gjelder.",
     "library": "Gratis med lånekort",
+    "catalogueOnly": "Oppført i katalogen – lån ikke bekreftet",
     "norwegianSubtitlesListed": "Norske undertekster oppgitt",
     "norwegianSubtitlesProviderPolicy": "Norsk tekst ifølge leverandøren",
     "cineastNote": "Velg hjemmebiblioteket ditt hos Cineast. Tilgang avhenger av bibliotekets avtale og lånekvote.",
@@ -172,6 +238,7 @@ const copy = {
     "heading": "Watch free or borrow the film",
     "note": "Registered viewing pages, not confirmed playback. Library loans require a participating library card and remaining loan allowance. Archive terms and regional restrictions apply.",
     "library": "Free with library card",
+    "catalogueOnly": "Listed in catalogue – borrowing unconfirmed",
     "norwegianSubtitlesListed": "Norwegian subtitles listed",
     "norwegianSubtitlesProviderPolicy": "Norwegian subtitles according to provider",
     "cineastNote": "Choose your home library in Cineast. Access depends on the library agreement and loan allowance.",
@@ -185,6 +252,7 @@ const copy = {
     "heading": "Voir gratuitement ou emprunter le film",
     "note": "Pages de visionnage recensées, lecture non confirmée. Le prêt nécessite une carte de bibliothèque participante et un quota disponible. Conditions et restrictions géographiques des archives applicables.",
     "library": "Gratuit avec carte de bibliothèque",
+    "catalogueOnly": "Au catalogue – prêt non confirmé",
     "norwegianSubtitlesListed": "Sous-titres norvégiens indiqués",
     "norwegianSubtitlesProviderPolicy": "Sous-titres norvégiens selon le fournisseur",
     "cineastNote": "Sélectionnez votre bibliothèque de rattachement dans Cineast. L’accès dépend de son abonnement et du quota de prêt.",
@@ -198,6 +266,7 @@ const copy = {
     "heading": "Ver gratuitamente ou requisitar o filme",
     "note": "Páginas de visualização registadas, reprodução não confirmada. O empréstimo exige um cartão de biblioteca participante e quota disponível. Aplicam-se as condições e restrições geográficas do arquivo.",
     "library": "Grátis com cartão de biblioteca",
+    "catalogueOnly": "No catálogo – empréstimo não confirmado",
     "norwegianSubtitlesListed": "Legendas em norueguês indicadas",
     "norwegianSubtitlesProviderPolicy": "Legendas em norueguês segundo o fornecedor",
     "cineastNote": "Selecione a sua biblioteca de origem no Cineast. O acesso depende do acordo da biblioteca e da quota de empréstimos.",
@@ -222,7 +291,7 @@ export function getFilmArchiveEntries(filmId: string, title: string, year: numbe
 }
 
 function isFullFilm(film: ArchiveFilm) {
-  return film.kind !== "excerpt" && film.kind !== "unconfirmed";
+  return !film.catalogueOnly && film.kind !== "excerpt" && film.kind !== "unconfirmed";
 }
 
 export function getFreeFilmEntries(filmId: string, title: string, year: number, market: FilmAffiliateMarket) {
@@ -236,8 +305,8 @@ export function FilmArchivePanel({ filmId, title, year, language, market }: {
   if (!entries.length) return null;
   const ui = copy[language];
   return <div className="film-info-archive">
-    <h4>{entries.some(isFullFilm) ? ui.heading : entries.some(film => film.kind === "unconfirmed") ? ui.unconfirmed : ui.excerpt}</h4>
-    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : film.provider === "Filmoteket" ? " · " + ui.norwegianSubtitlesProviderPolicy : ""} ↗</a>)}</div>
+    <h4>{entries.some(isFullFilm) ? ui.heading : entries.some(film => film.catalogueOnly) ? ui.catalogueOnly : entries.some(film => film.kind === "unconfirmed") ? ui.unconfirmed : ui.excerpt}</h4>
+    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{film.catalogueOnly ? ui.catalogueOnly : ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : film.provider === "Filmoteket" && !film.catalogueOnly ? " · " + ui.norwegianSubtitlesProviderPolicy : ""} ↗</a>)}</div>
     <p className="film-info-note">{ui.note}{entries.some(film => film.provider === "Cineast") ? " " + ui.cineastNote : ""}</p>
   </div>;
 }
