@@ -2087,6 +2087,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Supor versões idênticas ocultaria como condições de exibição e restauração podem alterar a experiência do público."
       }
     }
+  },
+  "scenario_the_crowd_1928": {
+    "reflection": {
+      "nb": "Hvordan kan byens skala, studioplanlegging og ulike avslutninger endre publikums opplevelse av individets plass i samfunnet?",
+      "en": "How can urban scale, studio planning and alternative endings change the audience’s sense of the individual’s place in society?",
+      "fr": "Comment échelle urbaine, préparation en studio et fins alternatives modifient-elles la perception de la place de l’individu dans la société ?",
+      "pt": "Como podem escala urbana, planeamento em estúdio e finais alternativos mudar a perceção do lugar do indivíduo na sociedade?"
+    },
+    "reference": {
+      "nb": "Knytt en tegnet by til et felles arbeidsrom og én figur gjennom gjenkjennelige proporsjoner. Planlegg overgangen mellom sted og studio med samtykkende deltakere, og undersøk hvordan ulike avslutninger kan endre fortellingens sosiale betydning.",
+      "en": "Connect a drawn city to a shared workplace and one character through recognizable proportions. Plan the location-to-studio transition with consenting participants, and examine how alternative endings can change the story’s social meaning.",
+      "fr": "Reliez une ville dessinée à un espace de travail commun et à un personnage par des proportions reconnaissables. Préparez la transition lieu-studio avec des participants consentants et examinez comment les fins alternatives changent le sens social du récit.",
+      "pt": "Ligue uma cidade desenhada a um local de trabalho comum e a uma personagem através de proporções reconhecíveis. Planeie a transição entre local e estúdio com participantes que consentem e examine como finais alternativos mudam o sentido social da narrativa."
+    },
+    "consequences": {
+      "crowd-scale/unrelated": {
+        "nb": "Løsrevne bybilder kan skape storbyatmosfære, men gjør det vanskeligere å oppfatte hvordan institusjonens størrelse påvirker den enkelte figuren.",
+        "en": "Disconnected city images can create urban atmosphere but make it harder to perceive how institutional scale affects the individual character.",
+        "fr": "Des images urbaines disjointes créent une atmosphère mais rendent moins perceptible l’effet de l’échelle institutionnelle sur le personnage.",
+        "pt": "Imagens urbanas desligadas criam atmosfera mas tornam menos percetível o efeito da escala institucional sobre a personagem."
+      },
+      "crowd-scale/claim": {
+        "nb": "En moderne tegning kan demonstrere forholdet mellom målestokker, men kan ikke fastslå hvilken historisk effektmetode som skapte originalbildet.",
+        "en": "A modern drawing can demonstrate relationships of scale but cannot establish which historical effects method created the original image.",
+        "fr": "Un dessin moderne illustre les rapports d’échelle mais ne détermine pas la méthode historique ayant produit l’image originale.",
+        "pt": "Um desenho moderno ilustra relações de escala mas não determina o método histórico que produziu a imagem original."
+      },
+      "crowd-location/hidden": {
+        "nb": "Skjult filming ville krenke deltakernes mulighet til å velge om de vil medvirke, uten å være nødvendig for å studere storbymiljøets visuelle form.",
+        "en": "Secret filming would undermine participants’ ability to choose whether to appear, without being necessary to study the urban setting’s visual form.",
+        "fr": "Filmer en secret compromettrait le choix des participants sans être nécessaire à l’étude de la forme visuelle du milieu urbain.",
+        "pt": "Filmar em segredo comprometeria a escolha dos participantes sem ser necessário para estudar a forma visual do ambiente urbano."
+      },
+      "crowd-location/erase": {
+        "nb": "Uten å skille stedsobservasjon fra studiodesign blir det vanskelig å undersøke hvordan de to materialtypene kan forenes til ett troverdig sosialt rom.",
+        "en": "Failing to distinguish location observation from studio design hinders study of how the two kinds of material can form one credible social space.",
+        "fr": "Ne pas distinguer observation du lieu et décor de studio empêche d’étudier leur combinaison en un espace social crédible.",
+        "pt": "Não distinguir observação do local e cenário de estúdio dificulta estudar a sua combinação num espaço social credível."
+      },
+      "crowd-endings/one": {
+        "nb": "En udokumentert fasit om slutten ville skjule hvordan forskjellige utgivelsesvalg kan påvirke tolkningen av hovedfigurens situasjon.",
+        "en": "An unsupported definitive ending would conceal how different release choices can affect interpretation of the protagonist’s situation.",
+        "fr": "Une fin déclarée définitive sans preuve masquerait l’effet des choix de sortie sur l’interprétation de la situation du protagoniste.",
+        "pt": "Um final declarado definitivo sem prova ocultaria o efeito das escolhas de estreia na interpretação da situação do protagonista."
+      },
+      "crowd-endings/score": {
+        "nb": "Å tilskrive den senere musikken originalutgivelsen ville forveksle restaureringens følelsesmessige og rytmiske valg med stumfilmens historiske presentasjon.",
+        "en": "Attributing the later score to the original release would confuse the restoration’s emotional and rhythmic choices with historical silent-film presentation.",
+        "fr": "Attribuer la musique ultérieure à la sortie originale confondrait les choix affectifs et rythmiques de la restauration avec la présentation historique du muet.",
+        "pt": "Atribuir a música posterior à estreia original confundiria escolhas emocionais e rítmicas da restauração com a apresentação histórica do filme mudo."
+      }
+    }
+  },
+  "scenario_the_cabinet_of_dr_caligari_1920": {
+    "reflection": {
+      "nb": "Hvordan kan grafisk scenografi, fortellerperspektiv og kunnskap om restaurering sammen påvirke opplevelsen av en tvetydig fiktiv verden?",
+      "en": "How can graphic design, narrative perspective and restoration knowledge together shape the experience of an ambiguous fictional world?",
+      "fr": "Comment décor graphique, perspective narrative et connaissance de la restauration façonnent-ils l’expérience d’un monde fictif ambigu ?",
+      "pt": "Como podem cenografia gráfica, perspetiva narrativa e conhecimento da restauração moldar a experiência de um mundo fictício ambíguo?"
+    },
+    "reference": {
+      "nb": "La kantete former og malte skygger uttrykke usikkerhet i et nytt tegnet rom. Sammenlign hvordan ulike fortellerrammer endrer betydningen av rommet, og knytt analysen av farger og mellomtekster til den konkrete bevarte eller restaurerte utgaven.",
+      "en": "Let angular shapes and painted shadows express uncertainty in a new drawn room. Compare how narrative frames change the room’s meaning, and relate analysis of colors and intertitles to the particular surviving or restored edition.",
+      "fr": "Exprimez l’incertitude par des formes anguleuses et des ombres peintes dans un nouvel espace dessiné. Comparez l’effet des cadres narratifs sur son sens et rattachez couleurs et intertitres à l’édition conservée ou restaurée étudiée.",
+      "pt": "Exprima incerteza através de formas angulares e sombras pintadas num novo espaço desenhado. Compare o efeito dos enquadramentos narrativos no seu sentido e associe cores e intertítulos à edição preservada ou restaurada estudada."
+    },
+    "consequences": {
+      "caligari-design/neutral": {
+        "nb": "Å anta at alle romformer virker likt ville skjule hvordan skjeve linjer og grafiske kontraster kan påvirke publikums opplevelse av balanse og trygghet.",
+        "en": "Assuming every spatial form works alike would obscure how oblique lines and graphic contrasts affect viewers’ sense of balance and security.",
+        "fr": "Supposer que toutes les formes spatiales agissent pareil masquerait l’effet des lignes obliques et contrastes graphiques sur l’équilibre et la sécurité ressentis.",
+        "pt": "Supor que todas as formas espaciais atuam igualmente ocultaria o efeito das linhas oblíquas e contrastes gráficos na sensação de equilíbrio e segurança."
+      },
+      "caligari-design/copy": {
+        "nb": "En ny scenografitegning kan undersøke ekspresjonistiske prinsipper, men kan ikke uten arkivbelegg identifiseres som et autentisk historisk sett.",
+        "en": "A new design drawing can explore expressionist principles but cannot be identified as an authentic historical set without archival evidence.",
+        "fr": "Un nouveau dessin de décor explore des principes expressionnistes mais ne peut être identifié comme décor historique authentique sans preuve d’archives.",
+        "pt": "Um novo desenho cenográfico explora princípios expressionistas mas não pode ser identificado como cenário histórico autêntico sem evidência de arquivo."
+      },
+      "caligari-frame/fixed": {
+        "nb": "Å avvise rammefortellingens betydning ville gjøre det vanskelig å forstå hvordan den samme hendelsen kan tolkes ulikt når fortellerens troverdighet endres.",
+        "en": "Dismissing the narrative frame would obscure how the same event can be interpreted differently when the narrator’s credibility changes.",
+        "fr": "Écarter le cadre narratif masquerait comment un même événement peut être interprété autrement lorsque la crédibilité du narrateur change.",
+        "pt": "Desconsiderar o enquadramento narrativo ocultaria como o mesmo acontecimento pode ser interpretado de modo diferente quando muda a credibilidade do narrador."
+      },
+      "caligari-frame/diagnose": {
+        "nb": "Å bruke stilisert scenografi som diagnose ville forveksle kunstnerisk uttrykk med medisinsk vurdering av virkelige mennesker.",
+        "en": "Using stylized design as a diagnosis would confuse artistic expression with medical assessment of real people.",
+        "fr": "Utiliser le décor stylisé comme diagnostic confondrait expression artistique et évaluation médicale de personnes réelles.",
+        "pt": "Usar cenografia estilizada como diagnóstico confundiria expressão artística com avaliação médica de pessoas reais."
+      },
+      "caligari-restoration/untouched": {
+        "nb": "En digital utgave kan bevare verdifulle bilder, men å kalle den urørt ville skjule erstatningsmateriale og dokumenterte restaureringsvalg.",
+        "en": "A digital edition may preserve valuable images, but calling it untouched would conceal replacement material and documented restoration choices.",
+        "fr": "Une édition numérique peut préserver des images précieuses, mais la dire intacte masquerait les matériaux de remplacement et les choix de restauration documentés.",
+        "pt": "Uma edição digital pode preservar imagens valiosas, mas chamá-la intacta ocultaria materiais de substituição e escolhas de restauração documentadas."
+      },
+      "caligari-restoration/erase": {
+        "nb": "Uten informasjon om rekonstruksjon blir det vanskelig å skille fargetoning og mellomtekster med historisk belegg fra senere presentasjonsvalg.",
+        "en": "Without reconstruction information, it becomes difficult to distinguish historically supported tinting and intertitles from later presentation choices.",
+        "fr": "Sans information sur la reconstruction, il devient difficile de distinguer teintes et intertitres attestés des choix de présentation ultérieurs.",
+        "pt": "Sem informação sobre reconstrução, torna-se difícil distinguir viragens de cor e intertítulos documentados de escolhas posteriores de apresentação."
+      }
+    }
+  },
+  "scenario_nosferatu_1922": {
+    "reflection": {
+      "nb": "Hvordan kan virkelighetsnær arkitektur, silhuetter og utgavespesifikk musikk sammen skape en urovekkende atmosfære?",
+      "en": "How can recognizable architecture, silhouettes and edition-specific music together create an unsettling atmosphere?",
+      "fr": "Comment architecture reconnaissable, silhouettes et musique propre à une édition créent-elles ensemble une atmosphère inquiétante ?",
+      "pt": "Como podem arquitetura reconhecível, silhuetas e música específica de uma edição criar uma atmosfera inquietante?"
+    },
+    "reference": {
+      "nb": "Sammenlign utsnitt av en kjent tegnet bygning og legg til papirformer for å undersøke hvordan skyggenes skala endrer stemningen. Vurder deretter hvordan akkompagnementet i den valgte visningsutgaven påvirker rytmen uten å tilskrive det et synkront originallydspor.",
+      "en": "Compare framings of a recognizable drawn building and add paper shapes to explore how shadow scale changes the mood. Then assess how accompaniment in the chosen edition affects rhythm without attributing it to an original synchronized soundtrack.",
+      "fr": "Comparez les cadres d’un bâtiment dessiné reconnaissable et ajoutez des formes en papier pour étudier l’effet de l’échelle des ombres. Évaluez ensuite l’accompagnement de l’édition choisie sans l’attribuer à une bande-son originale synchrone.",
+      "pt": "Compare enquadramentos de um edifício desenhado reconhecível e acrescente formas de papel para estudar o efeito da escala das sombras. Avalie depois o acompanhamento da edição escolhida sem o atribuir a uma banda sonora original síncrona."
+    },
+    "consequences": {
+      "nosferatu-location/paint": {
+        "nb": "Å anta at alle ekspresjonistiske filmer bruker malte kulisser ville skjule hvordan utsnitt kan gjøre virkelige bygninger og landskap fremmede.",
+        "en": "Assuming all expressionist films use painted sets would obscure how framing can make real buildings and landscapes unfamiliar.",
+        "fr": "Supposer que tous les films expressionnistes utilisent des décors peints masquerait la façon dont le cadre rend étranges bâtiments et paysages réels.",
+        "pt": "Supor que todos os filmes expressionistas usam cenários pintados ocultaria como o enquadramento torna estranhos edifícios e paisagens reais."
+      },
+      "nosferatu-location/copy": {
+        "nb": "En egen arkitekturskisse kan illustrere atmosfære, men gir ikke i seg selv belegg for hvor eller hvordan et historisk bilde ble tatt opp.",
+        "en": "An original architectural sketch can illustrate atmosphere but does not itself establish where or how a historical shot was captured.",
+        "fr": "Une esquisse architecturale originale illustre l’atmosphère mais ne prouve pas où ni comment un plan historique a été tourné.",
+        "pt": "Um esboço arquitetónico original ilustra atmosfera mas não prova onde nem como um plano histórico foi filmado."
+      },
+      "nosferatu-silhouette/flat": {
+        "nb": "Identiske konturer ville begrense undersøkelsen av hvordan proporsjoner og bakgrunnskontrast kan skape ulik stemning i samme rom.",
+        "en": "Identical contours would limit exploration of how proportions and background contrast can create different moods in one space.",
+        "fr": "Des contours identiques limiteraient l’étude de la façon dont proportions et contraste du fond créent des atmosphères différentes dans un espace.",
+        "pt": "Contornos idênticos limitariam o estudo de como proporções e contraste do fundo criam atmosferas distintas num espaço."
+      },
+      "nosferatu-silhouette/equipment": {
+        "nb": "Silhuettens utseende gir grunnlag for visuell analyse, men identifiserer ikke alene det eksakte historiske lysutstyret.",
+        "en": "A silhouette’s appearance supports visual analysis but does not alone identify the exact historical lighting equipment.",
+        "fr": "L’apparence d’une silhouette permet une analyse visuelle mais n’identifie pas à elle seule le matériel d’éclairage historique précis.",
+        "pt": "A aparência de uma silhueta permite análise visual mas não identifica por si o equipamento histórico exato de iluminação."
+      },
+      "nosferatu-edition/recorded": {
+        "nb": "Historisk kinomusikk kan gi informasjon om visningen, men er ikke dokumentasjon av innspilt synkron dialog.",
+        "en": "Historical cinema music can inform exhibition history but does not document recorded synchronized dialogue.",
+        "fr": "La musique historique de cinéma renseigne sur la projection mais ne documente pas un dialogue synchrone enregistré.",
+        "pt": "A música histórica de cinema informa sobre exibição mas não documenta diálogo síncrono gravado."
+      },
+      "nosferatu-edition/universal": {
+        "nb": "En antakelse om identiske restaureringer ville skjule hvordan forskjellige bevarte bilder og musikkvalg kan endre atmosfæren.",
+        "en": "Assuming identical restorations would obscure how different surviving images and musical choices can change atmosphere.",
+        "fr": "Supposer des restaurations identiques masquerait l’effet des images conservées et des choix musicaux sur l’atmosphère.",
+        "pt": "Supor restaurações idênticas ocultaria o efeito das imagens preservadas e escolhas musicais sobre a atmosfera."
+      }
+    }
+  },
+  "scenario_the_last_laugh_1924": {
+    "reflection": {
+      "nb": "Hvordan kan motivert kamerabevegelse, visuelt spill og samarbeid mellom fagavdelinger uttrykke en endring i sosial status?",
+      "en": "How can motivated camera movement, visual performance and departmental collaboration express a change in social status?",
+      "fr": "Comment mouvement motivé de caméra, jeu visuel et collaboration des métiers expriment-ils un changement de statut social ?",
+      "pt": "Como podem movimento motivado de câmara, interpretação visual e colaboração entre departamentos expressar uma mudança de estatuto social?"
+    },
+    "reference": {
+      "nb": "Prøv en tegnet scene med både fast utsnitt og en bevegelse som følger figurens opplevelse. La gjenstander og kroppsspråk bære fortellingen, og undersøk hvordan manus, foto, scenografi og regi sammen kan gi bevegelsen en dramatisk funksjon.",
+      "en": "Test a drawn scene with both fixed framing and movement motivated by the character’s experience. Let objects and body language carry the story, and examine how writing, cinematography, design and direction can give movement a dramatic function.",
+      "fr": "Essayez une scène dessinée avec cadre fixe et mouvement motivé par l’expérience du personnage. Laissez objets et gestes porter le récit et examinez comment scénario, photographie, décors et réalisation donnent au mouvement une fonction dramatique.",
+      "pt": "Experimente uma cena desenhada com enquadramento fixo e movimento motivado pela experiência da personagem. Deixe objetos e gestos conduzir a narrativa e examine como argumento, fotografia, cenografia e realização dão ao movimento uma função dramática."
+    },
+    "consequences": {
+      "lastlaugh-motion/random": {
+        "nb": "Tilfeldig kamerabevegelse kan skape visuell energi, men svekker forbindelsen mellom bevegelsen og figurens endrede opplevelse av rommet.",
+        "en": "Random camera movement may create visual energy but weakens the link between movement and the character’s changing experience of space.",
+        "fr": "Un mouvement de caméra aléatoire crée de l’énergie mais affaiblit le lien avec l’expérience changeante de l’espace par le personnage.",
+        "pt": "Movimento aleatório de câmara pode criar energia mas enfraquece a ligação com a experiência variável do espaço pela personagem."
+      },
+      "lastlaugh-motion/first": {
+        "nb": "En absolutt oppfinnerpåstand ville gjøre det systematiske samspillet mellom kamerabevegelse og subjektiv fortelling mindre tydelig som filmens særpreg.",
+        "en": "An absolute invention claim would obscure the film’s distinctive systematic relationship between camera movement and subjective narration.",
+        "fr": "Une revendication absolue d’invention masquerait le rapport systématique distinctif du film entre mouvement de caméra et narration subjective.",
+        "pt": "Uma reivindicação absoluta de invenção ocultaria a relação sistemática própria do filme entre movimento de câmara e narração subjetiva."
+      },
+      "lastlaugh-visual/explain": {
+        "nb": "Tekst som forklarer hver gest ville redusere muligheten til å oppdage statusendringen gjennom skuespillet og gjenstandenes betydning.",
+        "en": "Text explaining every gesture would reduce opportunities to discover the status change through performance and the meaning of objects.",
+        "fr": "Un texte expliquant chaque geste réduirait la possibilité de découvrir le changement de statut par le jeu et le sens des objets.",
+        "pt": "Texto que explica cada gesto reduziria a possibilidade de descobrir a mudança de estatuto através da interpretação e do significado dos objetos."
+      },
+      "lastlaugh-visual/absolute": {
+        "nb": "En påstand om fullstendig fravær av mellomtekster ville skjule det dokumenterte unntaket og epilogens særlige fortellermessige funksjon.",
+        "en": "Claiming a complete absence of intertitles would conceal the documented exception and the epilogue’s distinct narrative function.",
+        "fr": "Affirmer une absence totale d’intertitres masquerait l’exception documentée et la fonction narrative particulière de l’épilogue.",
+        "pt": "Afirmar ausência total de intertítulos ocultaria a exceção documentada e a função narrativa particular do epílogo."
+      },
+      "lastlaugh-team/director": {
+        "nb": "En regissørkreditering alene ville gjøre det vanskeligere å se hvordan fotografens, manusforfatterens og scenografenes valg understøtter kamerabevegelsen.",
+        "en": "A director-only credit would obscure how choices by the cinematographer, writer and designers support camera movement.",
+        "fr": "Créditer seulement le réalisateur masquerait la contribution des choix du chef opérateur, du scénariste et des décorateurs au mouvement de caméra.",
+        "pt": "Creditar apenas o realizador ocultaria como escolhas do diretor de fotografia, argumentista e cenógrafos sustentam o movimento de câmara."
+      },
+      "lastlaugh-team/later": {
+        "nb": "Den senere Hollywood-karrieren gir mottakelseshistorisk kontekst, men beviser ikke konkrete arbeidsmetoder eller arbeidsdeling i UFA-produksjonen.",
+        "en": "The later Hollywood career provides reception context but does not establish specific workflows or divisions of labor in the UFA production.",
+        "fr": "La carrière hollywoodienne ultérieure contextualise la réception mais ne prouve ni méthodes ni répartition du travail dans la production UFA.",
+        "pt": "A carreira posterior em Hollywood contextualiza a receção mas não prova métodos nem divisão de trabalho na produção UFA."
+      }
+    }
+  },
+  "scenario_metropolis_1927": {
+    "reflection": {
+      "nb": "Hvordan kan arkitektonisk hierarki, samarbeid om en konstruert filmverden og restaureringshistorie belyse byens sosiale betydning?",
+      "en": "How can architectural hierarchy, collaboration on a constructed film world and restoration history illuminate the city’s social meaning?",
+      "fr": "Comment hiérarchie architecturale, collaboration sur un univers construit et histoire de la restauration éclairent-elles le sens social de la ville ?",
+      "pt": "Como podem hierarquia arquitetónica, colaboração num universo construído e história da restauração esclarecer o sentido social da cidade?"
+    },
+    "reference": {
+      "nb": "Tegn en egen miniatyrby der nivåer, skala og figurplassering viser ulike sosiale vilkår. Samordne manus, foto og scenografi i planleggingen, og identifiser hvilken filmutgave analysen gjelder før du tolker forbindelsen mellom arkitektur, klipp og musikk.",
+      "en": "Draw an original miniature city where levels, scale and character placement reveal different social conditions. Coordinate writing, cinematography and design, and identify the edition before interpreting links between architecture, editing and music.",
+      "fr": "Dessinez une ville miniature originale où niveaux, échelle et placement des personnages révèlent des conditions sociales différentes. Coordonnez scénario, photographie et décors, puis identifiez l’édition avant d’interpréter architecture, montage et musique.",
+      "pt": "Desenhe uma cidade em miniatura original em que níveis, escala e posição das personagens revelem condições sociais distintas. Coordene argumento, fotografia e cenografia e identifique a edição antes de interpretar arquitetura, montagem e música."
+    },
+    "consequences": {
+      "metropolis-city/decor": {
+        "nb": "Å behandle arkitekturen som ren dekor ville skjule hvordan vertikale nivåer og figurens størrelse i bildet kan synliggjøre sosial rang.",
+        "en": "Treating architecture as mere decoration would conceal how vertical levels and the character’s scale in the image can reveal social rank.",
+        "fr": "Traiter l’architecture comme simple décor masquerait comment niveaux verticaux et échelle du personnage révèlent le rang social.",
+        "pt": "Tratar arquitetura como mera decoração ocultaria como níveis verticais e escala da personagem na imagem revelam posição social."
+      },
+      "metropolis-city/exact": {
+        "nb": "En egen byskisse kan undersøke makt gjennom rom, men fastslår ikke hvilke historiske apparater som ble brukt til å skape originalens miniatyrbilder.",
+        "en": "An original city sketch can explore power through space but cannot establish the historical apparatus used to create the original miniature images.",
+        "fr": "Une esquisse de ville étudie le pouvoir par l’espace mais ne détermine pas l’appareil historique ayant créé les images de maquettes originales.",
+        "pt": "Um esboço de cidade estuda poder através do espaço mas não determina o aparelho histórico que criou as imagens originais de miniaturas."
+      },
+      "metropolis-craft/single": {
+        "nb": "En samlet regissørkreditering ville skjule hvordan scenografer, fotografer og manusarbeid bidrar til den konstruerte byens uttrykk.",
+        "en": "Crediting the director alone would obscure how designers, cinematographers and writing contribute to the constructed city’s expression.",
+        "fr": "Créditer uniquement le réalisateur masquerait les apports des décorateurs, de la photographie et du scénario à l’expression de la ville construite.",
+        "pt": "Creditar apenas o realizador ocultaria os contributos de cenógrafos, fotografia e argumento para a expressão da cidade construída."
+      },
+      "metropolis-craft/guess": {
+        "nb": "Det ferdige bildet viser en felles prestasjon, men udokumenterte antakelser om detaljert arbeidsdeling kan gi feil kreditering av enkelte fagbidrag.",
+        "en": "The finished image shows a collective achievement, but unsupported assumptions about detailed responsibilities can misattribute individual contributions.",
+        "fr": "L’image achevée montre une réussite collective, mais des hypothèses non étayées sur les responsabilités risquent de fausser les crédits individuels.",
+        "pt": "A imagem final mostra uma realização coletiva, mas hipóteses sem suporte sobre responsabilidades podem atribuir incorretamente contributos individuais."
+      },
+      "metropolis-restoration/universal": {
+        "nb": "Å slå sammen alle versjoner ville gjøre det vanskelig å vite hvilke fortellerforbindelser som bygger på gjenfunnet materiale eller tidligere omklipping.",
+        "en": "Combining all editions would obscure which narrative connections depend on recovered footage or earlier re-editing.",
+        "fr": "Fusionner toutes les éditions masquerait les liens narratifs qui dépendent de plans retrouvés ou de remontages antérieurs.",
+        "pt": "Fundir todas as edições ocultaria quais ligações narrativas dependem de imagens recuperadas ou de remontagens anteriores."
+      },
+      "metropolis-restoration/erase": {
+        "nb": "Hvis manglende materiale og rekonstruksjon ignoreres, kan dagens visningsutgave feilaktig behandles som fullstendig direkte belegg for originalens form.",
+        "en": "Ignoring missing material and reconstruction could lead to treating a current exhibition edition as complete direct evidence of the original form.",
+        "fr": "Ignorer les lacunes et la reconstruction pourrait conduire à traiter une édition actuelle comme preuve directe complète de la forme originale.",
+        "pt": "Ignorar material em falta e reconstrução pode levar a tratar uma edição atual como evidência direta completa da forma original."
+      }
+    }
   }
 };
 
