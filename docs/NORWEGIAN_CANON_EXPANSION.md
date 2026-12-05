@@ -150,3 +150,8 @@ Two localized three-shot storyboard exercises: Reprise (chronology and the antic
 ### Interactive sound laboratory (4.3)
 
 Two original, quiet four-second synthetic sound studies: Ni liv (same footsteps with/without stylized breathing) and Thelma (same cue before/after an imagined event at two seconds). Local PCM WAV generation, no music, film soundtrack, recordings, external requests, autoplay or saved state. Playback is explicitly user initiated, stoppable and stopped on closing or switching variant. Timeline diagrams and four localized interfaces explain the comparison. Regression assertions check PCM bounds, deterministic generation, timing and WAV headers. Browser assertions check explicit playback request, no autoplay, switching and storage; audible playback on physical devices and independent editorial review still pending. Stacked separately on 4.2.
+
+
+### Interactive laboratory coverage (4.4)
+
+All 32 provisional Norwegian film workshops now have exactly one interactive lab. The 11 original specialized labs are unchanged. The other 21 use film-specific symbolic storyboard cards, localized labels and interpretations, with six reversible comparison modes: omission, opening order, relative emphasis, overlapping dialogue, visually represented ambient mix and pause duration. The mix and dialogue comparisons are visual representations, not audio playback. Original illustrations are not film stills. No scoring, recording or storage. Data validation checks full disjoint coverage, and regression/browser assertions cover each visible parameter, localization and unchanged storage. Full CI and independent editorial review pending; stacked on 4.3.
