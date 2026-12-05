@@ -32,3 +32,12 @@ Kilder kontrollert 2026-12-04:
 
 ## Neste leveranse
 Kartlegg eksisterende film-ID-er og plakatbruk. Pilot med individuelt verifiserte plakater, deretter integrasjon og tester. Denne dokumentasjonen alene aktiverer ingen bilder og bekrefter ingen individuelle rettigheter.
+
+## Teknisk skille mellom pilot og offentlig visning (2026-12-05)
+
+- Ordinære bygg viser kun kildelenker for hele pilotregisteret. De 62 visningskandidatene er ikke et offentlig klarert register.
+- Et separat, upublisert testbygg kan aktiveres med `VITE_FILMCOVER_PREVIEW=1 npm run build:ui`. Flagget er et byggevalg, ikke innlogging eller adgangskontroll. Ikke publiser et slikt bygg uten rettighetsklarering.
+- PR-nettlesertestene bruker pilotflagget; main-testene bruker standardvisning uten bilder. Full bygg- og Pages-jobb får ikke pilotflagget.
+- En senere eksplisitt klarering må dokumentere plakat, territorium og bruksomfang før offentlig bildefremvisning aktiveres. 
+
+Arkivspor kontrollert i denne runden: https://commons.wikimedia.org/wiki/File:A_Page_of_Madness_-_1926.jpg er et stillbilde, ikke en plakat; https://commons.wikimedia.org/wiki/File:Earth_Dovzhenko_1.jpg er også et stillbilde; https://www.eyefilm.nl/en/whats-on/the-phantom-carriage/811284 viser plakat i forbindelse med en ny musikalsk fremføring, uten klar lisens for gjenbruk; https://www.moma.org/collection/works/301141 er en filmoppføring med egne lisensinstrukser, ikke en frigitt originalplakat. Ingen nye poster registrert.

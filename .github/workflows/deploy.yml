@@ -89,6 +89,8 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     env:
+      # Preview images only in unpublished PR QA builds; production defaults to links.
+      VITE_FILMCOVER_PREVIEW: ${{ github.event_name == 'pull_request' && '1' || '0' }}
       FILMWORK_QA_SHARD_COUNT: "8"
       FILMWORK_QA_SHARD_INDEX: ${{ matrix.shard }}
     runs-on: ubuntu-24.04
@@ -151,6 +153,8 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     env:
+      # Preview images only in unpublished PR QA builds; production defaults to links.
+      VITE_FILMCOVER_PREVIEW: ${{ github.event_name == 'pull_request' && '1' || '0' }}
       FILMWORK_QA_SHARD_COUNT: "8"
       FILMWORK_QA_SHARD_INDEX: ${{ matrix.shard }}
     runs-on: ubuntu-24.04

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
+import { canDisplayFilmCover, canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
   assert.equal(filmCovers.length, 74);
@@ -163,4 +163,12 @@ test("Cœur fidèle preserves the source and does not confuse producer with post
   assert.equal(cover.width, 590);
   assert.equal(cover.height, 801);
   assert.equal(canEmbedCover(cover), true);
+});
+
+test("ordinary builds never embed pilot images; explicit preview still respects source-only holds", () => {
+  for (const cover of filmCovers) {
+    assert.equal(canDisplayFilmCover(cover), false);
+    assert.equal(canDisplayFilmCover(cover, false), false);
+    assert.equal(canDisplayFilmCover(cover, true), canEmbedCover(cover));
+  }
 });

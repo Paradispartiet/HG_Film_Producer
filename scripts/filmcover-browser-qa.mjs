@@ -4,6 +4,7 @@ import { chromium, webkit } from "playwright";
 
 const SITE = process.env.FILMWORK_QA_URL ?? "http://127.0.0.1:4173/HG_Film_Producer/";
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
+const previewEnabled = process.env.VITE_FILMCOVER_PREVIEW === "1";
 const browser = await engine.launch({ headless: true });
 const fixture = '<svg xmlns="http://www.w3.org/2000/svg" width="1902" height="2907"><rect width="1902" height="2907" fill="gray"/></svg>';
 const poster = "**/wiki/Special:FilePath/**";
@@ -34,6 +35,17 @@ try {
         assert.equal(await source.getAttribute("rel"), "noopener noreferrer");
       };
       let figure = await open("12-angry-men-1957", "scenario_12_angry_men_1957");
+      if (!previewEnabled) {
+        assert.equal(await figure.locator("img").count(), 0);
+        await verifySource(figure);
+        figure = await open("tokyo-story-1953", "scenario_tokyo_story_1953");
+        assert.equal(await figure.locator("img").count(), 0);
+        await verifySource(figure);
+        assert.equal(requested, 0, "Ordinary build must not request candidate images");
+        passed++;
+        console.log("PASS FilmCover " + language + " " + engine.name() + " (public source links only)");
+        continue;
+      }
       const image = figure.locator("img");
       await image.scrollIntoViewIfNeeded();
       await page.waitForFunction(() => document.querySelector(".film-cover img")?.naturalWidth > 0);

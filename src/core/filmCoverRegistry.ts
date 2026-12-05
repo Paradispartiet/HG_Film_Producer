@@ -927,3 +927,8 @@ export function coverImage(cover: FilmCover): string {
 export function canEmbedCover(cover: FilmCover): boolean {
   return cover.status === "source-reviewed-public-domain" || cover.status === "public-domain-us" || (cover.status === "cc-by-4.0" && cover.licenseUrl === "https://creativecommons.org/licenses/by/4.0/");
 }
+
+/** Display eligibility is not publication clearance. The pilot requires an explicit build flag. */
+export function canDisplayFilmCover(cover: FilmCover, previewEnabled = false): boolean {
+  return previewEnabled && canEmbedCover(cover);
+}
