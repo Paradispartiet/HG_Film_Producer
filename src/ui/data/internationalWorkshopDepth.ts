@@ -787,6 +787,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Tratar o estúdio como ecrã confundiria a sua função de iluminação na captação com a função posterior de exibição."
       }
     }
+  },
+  "scenario_workers_leaving_lumiere_factory_1895": {
+    "reflection": {
+      "nb": "Hvordan kan en fast ramme, sammenligning av opptaksversjoner og kunnskap om apparatet endre forståelsen av en tilsynelatende enkel aktualitetsfilm?",
+      "en": "How can fixed framing, comparison of versions and knowledge of the apparatus change our understanding of an apparently simple actuality film?",
+      "fr": "Comment cadre fixe, comparaison des versions et connaissance de l’appareil modifient-ils la compréhension d’une actualité apparemment simple ?",
+      "pt": "Como podem enquadramento fixo, comparação de versões e conhecimento do aparelho alterar a compreensão de uma atualidade aparentemente simples?"
+    },
+    "reference": {
+      "nb": "En port gir bevegelsen et synlig holdepunkt innenfor den faste rammen. Sammenligning av kopier viser at innramming og timing kan variere, mens apparatets ulike funksjoner forklarer hvorfor opptak og visning må dokumenteres separat.",
+      "en": "A gateway anchors movement within a fixed frame. Comparing copies reveals variations in framing and timing, while the apparatus’s different functions explain why capture and exhibition must be documented separately.",
+      "fr": "Une porte donne un repère au mouvement dans le cadre fixe. Comparer les copies révèle des variations de cadrage et de rythme, tandis que les fonctions de l’appareil expliquent pourquoi captation et projection doivent être documentées séparément.",
+      "pt": "Um portão dá uma referência ao movimento no quadro fixo. Comparar cópias revela variações de enquadramento e ritmo, enquanto as funções do aparelho explicam por que captação e exibição devem ser documentadas separadamente."
+    },
+    "consequences": {
+      "lumiere-threshold/track": {
+        "nb": "Et kamera som følger hver arbeider ville gjøre porten mindre viktig som felles romlig holdepunkt og endre øvelsen fra fast observasjon til individuell forfølgelse.",
+        "en": "Following each worker with the camera would diminish the gate as a shared spatial anchor and shift the exercise from fixed observation to individual tracking.",
+        "fr": "Suivre chaque ouvrier réduirait le rôle de la porte comme repère spatial commun et déplacerait l’exercice de l’observation fixe vers le suivi individuel.",
+        "pt": "Seguir cada trabalhador reduziria o papel do portão como referência espacial comum e mudaria o exercício de observação fixa para acompanhamento individual."
+      },
+      "lumiere-threshold/reverse": {
+        "nb": "Bilde og motbilde kunne forklare bevegelsesretninger, men ville erstatte samtidige passeringer i én ramme med en konstruert klippestruktur.",
+        "en": "Shot and reverse shot could clarify directions of movement but would replace simultaneous crossings within one frame with a constructed editing structure.",
+        "fr": "Champ et contrechamp pourraient clarifier les directions mais remplaceraient les passages simultanés dans un cadre par une structure montée.",
+        "pt": "Campo e contracampo poderiam clarificar direções mas substituiriam passagens simultâneas num quadro por uma estrutura de montagem."
+      },
+      "lumiere-versions/single": {
+        "nb": "Å slå sammen alle kopiene ville skjule synlige forskjeller som er viktige for å identifisere opptaksversjonene.",
+        "en": "Treating all copies as one would conceal visible differences important for identifying the filmed versions.",
+        "fr": "Confondre toutes les copies masquerait des différences visibles essentielles à l’identification des versions.",
+        "pt": "Tratar todas as cópias como uma ocultaria diferenças visíveis importantes para identificar as versões filmadas."
+      },
+      "lumiere-versions/fiction": {
+        "nb": "Ulike opptak av en gjentatt hendelse kan vise valg av timing og innramming, men forskjellene alene gjør ikke aktualitetsfilmen til ren fiksjon.",
+        "en": "Different recordings of a repeated event can reveal choices of timing and framing, but variation alone does not make actuality film pure fiction.",
+        "fr": "Différentes prises d’un événement répété révèlent des choix de rythme et de cadre, mais leurs différences ne suffisent pas à faire de l’actualité une pure fiction.",
+        "pt": "Diferentes registos de um evento repetido revelam escolhas de ritmo e enquadramento, mas a variação por si não transforma a atualidade em pura ficção."
+      },
+      "lumiere-apparatus/only": {
+        "nb": "Hvis opptak og visning behandles som én hendelse, kan datoen for en fremvisning feilaktig bli brukt som dato for selve opptaket.",
+        "en": "If capture and exhibition are treated as one event, a screening date may be incorrectly attributed to the recording itself.",
+        "fr": "Confondre captation et projection risque d’attribuer à tort la date d’une séance à l’enregistrement lui-même.",
+        "pt": "Confundir captação e exibição pode atribuir incorretamente a data de uma sessão à própria gravação."
+      },
+      "lumiere-apparatus/first": {
+        "nb": "Å avvise tidligere systemer ville skjule hvilke tekniske og kommersielle forutsetninger som gjorde projisert film mulig.",
+        "en": "Dismissing earlier systems would obscure the technical and commercial conditions that made projected cinema possible.",
+        "fr": "Écarter les systèmes antérieurs masquerait les conditions techniques et commerciales qui ont rendu possible le cinéma projeté.",
+        "pt": "Ignorar sistemas anteriores ocultaria as condições técnicas e comerciais que tornaram possível o cinema projetado."
+      }
+    }
+  },
+  "scenario_fire_1901": {
+    "reflection": {
+      "nb": "Hvordan kan en lesbar handlingskjede, sammenhengende fiktivt rom og et ufarlig storyboard skape spenning uten fysisk fare?",
+      "en": "How can a legible chain of actions, coherent fictional space and a safe storyboard create suspense without physical danger?",
+      "fr": "Comment une chaîne d’actions lisible, un espace fictif cohérent et un storyboard sûr créent-ils du suspense sans danger physique ?",
+      "pt": "Como podem uma cadeia de ações legível, um espaço fictício coerente e um storyboard seguro criar suspense sem perigo físico?"
+    },
+    "reference": {
+      "nb": "Et storyboard kan dele en oppdiktet hendelse i varsel, respons og ankomst. Gjenkjennelige romlige forbindelser gjør at publikum forstår årsak og konsekvens, mens tegninger lar eleven teste klippet uten å gjenskape en redningssituasjon.",
+      "en": "A storyboard can divide an invented event into alert, response and arrival. Recognizable spatial connections help viewers understand cause and effect, while drawings allow editing tests without recreating a rescue situation.",
+      "fr": "Un storyboard peut répartir un événement inventé en alerte, réponse et arrivée. Des liens spatiaux reconnaissables rendent lisibles causes et effets, tandis que le dessin permet de tester le montage sans recréer un sauvetage.",
+      "pt": "Um storyboard pode dividir um evento inventado em aviso, resposta e chegada. Ligações espaciais reconhecíveis tornam causa e efeito legíveis, enquanto desenhos permitem testar a montagem sem recriar um salvamento."
+    },
+    "consequences": {
+      "fire-action-chain/random": {
+        "nb": "Urelaterte bilder ville gjøre det vanskelig å forstå hvordan én handling utløser den neste i redningsfortellingen.",
+        "en": "Unrelated shots would make it difficult to understand how one action triggers the next in the rescue narrative.",
+        "fr": "Des plans sans rapport rendraient difficile de comprendre comment une action déclenche la suivante dans le récit de sauvetage.",
+        "pt": "Planos sem relação dificultariam compreender como uma ação desencadeia a seguinte na narrativa de salvamento."
+      },
+      "fire-action-chain/static": {
+        "nb": "Ett udifferensiert bilde kan vise samtidighet, men gir ikke eleven samme mulighet til å studere overgangen mellom ulike fortellingsstadier.",
+        "en": "One undifferentiated shot can show simultaneity but does not give the learner the same opportunity to study transitions between narrative stages.",
+        "fr": "Un plan indifférencié peut montrer la simultanéité mais ne permet pas d’étudier de la même façon les transitions entre étapes du récit.",
+        "pt": "Um plano indiferenciado pode mostrar simultaneidade mas não permite estudar da mesma forma as transições entre etapas narrativas."
+      },
+      "fire-location/document": {
+        "nb": "En virkelig gate kan gi troverdig geografi, men kan ikke alene bevise at den dramatiserte hendelsen fant sted.",
+        "en": "A real street can provide credible geography but cannot alone prove that the dramatized event occurred.",
+        "fr": "Une rue réelle peut donner une géographie crédible mais ne prouve pas à elle seule que l’événement dramatisé a eu lieu.",
+        "pt": "Uma rua real pode dar geografia credível mas não prova por si que o acontecimento dramatizado ocorreu."
+      },
+      "fire-location/ignore": {
+        "nb": "Uten romlig sammenheng vil seeren kunne miste forståelsen av hvordan personer og steder i den oppdiktede fortellingen henger sammen.",
+        "en": "Without spatial coherence, viewers may lose track of how characters and locations in the fictional story relate.",
+        "fr": "Sans cohérence spatiale, le public risque de perdre les liens entre personnages et lieux du récit fictif.",
+        "pt": "Sem coerência espacial, o público pode perder a relação entre personagens e locais da história fictícia."
+      },
+      "fire-safe-storyboard/hazard": {
+        "nb": "En farlig gjenskaping ville påføre unødvendig risiko uten å være nødvendig for å sammenligne bilderekkefølge og klipperytme.",
+        "en": "A hazardous recreation would introduce unnecessary risk without being necessary to compare shot order and editing rhythm.",
+        "fr": "Une reconstitution dangereuse introduirait un risque inutile sans être nécessaire pour comparer ordre des plans et rythme du montage.",
+        "pt": "Uma recriação perigosa introduziria risco desnecessário sem ser necessária para comparar ordem dos planos e ritmo da montagem."
+      },
+      "fire-safe-storyboard/spectacle": {
+        "nb": "Spektakel alene kan fange oppmerksomheten, men skjuler hvilke fortellerforbindelser som gjør en enkel handlingskjede forståelig.",
+        "en": "Spectacle alone may capture attention but obscures the narrative connections that make a simple chain of actions intelligible.",
+        "fr": "Le spectacle seul peut attirer l’attention mais masque les liens narratifs qui rendent une chaîne d’actions intelligible.",
+        "pt": "O espetáculo por si pode captar atenção mas oculta as ligações narrativas que tornam inteligível uma cadeia de ações."
+      }
+    }
+  },
+  "scenario_life_of_an_american_fireman_1903": {
+    "reflection": {
+      "nb": "Hvordan kan versjonsforskning og sammenligning av gjentatt og vekslende handling gi en mer presis forståelse av tidlig klippehistorie?",
+      "en": "How can version research and comparing repeated and alternating actions give a more precise understanding of early editing history?",
+      "fr": "Comment l’étude des versions et la comparaison des actions répétées et alternées affinent-elles la compréhension de l’histoire du montage ?",
+      "pt": "Como podem o estudo das versões e a comparação de ações repetidas e alternadas aprofundar a compreensão da história da montagem?"
+    },
+    "reference": {
+      "nb": "Identifiser først hvilken kopi analysen gjelder. To tegnede perspektiver på samme ufarlige handling kan deretter demonstrere forskjellen mellom tidslig gjentakelse og veksling, uten at demonstrasjonen i seg selv blir bevis for hvem som oppfant en teknikk.",
+      "en": "First identify the copy being analyzed. Two drawn perspectives on the same harmless action can then demonstrate the difference between temporal repetition and alternation, without treating the demonstration as proof of who invented a technique.",
+      "fr": "Identifier d’abord la copie étudiée. Deux perspectives dessinées d’une action sans danger illustrent ensuite la différence entre répétition temporelle et alternance sans prétendre prouver qui a inventé une technique.",
+      "pt": "Identificar primeiro a cópia analisada. Duas perspetivas desenhadas da mesma ação inofensiva ilustram depois a diferença entre repetição temporal e alternância sem pretender provar quem inventou uma técnica."
+    },
+    "consequences": {
+      "fireman-provenance/date": {
+        "nb": "Utgivelsesåret alene kan ikke fastslå at en bevart kopis klipperekkefølge stammer fra den opprinnelige versjonen.",
+        "en": "The release year alone cannot establish that a surviving copy’s shot order comes from the original version.",
+        "fr": "L’année de sortie ne suffit pas à établir que l’ordre des plans d’une copie conservée provient de la version originale.",
+        "pt": "O ano de estreia não basta para estabelecer que a ordem dos planos de uma cópia preservada vem da versão original."
+      },
+      "fireman-provenance/modern": {
+        "nb": "Å foretrekke den mest kjente moderne kopien kan gjøre senere bearbeiding til feilaktig bevis for tidlig filmpraksis.",
+        "en": "Preferring the best-known modern copy may turn later alterations into misleading evidence of early film practice.",
+        "fr": "Privilégier la copie moderne la plus connue risque de transformer des modifications ultérieures en preuves trompeuses de la pratique ancienne.",
+        "pt": "Preferir a cópia moderna mais conhecida pode transformar alterações posteriores em evidência enganadora da prática antiga."
+      },
+      "fireman-temporal/random": {
+        "nb": "Tilfeldig blanding av perspektivene ville gjøre det vanskelig å avgjøre om en opplevd tidsforskjell skyldes klippemetoden eller manglende handlingssammenheng.",
+        "en": "Randomly mixing perspectives would make it difficult to determine whether a perceived time difference comes from editing or a lack of action coherence.",
+        "fr": "Mélanger les perspectives au hasard compliquerait l’identification de la cause d’un écart temporel perçu : montage ou incohérence de l’action.",
+        "pt": "Misturar perspetivas ao acaso dificultaria identificar se uma diferença temporal percebida vem da montagem ou da falta de coerência da ação."
+      },
+      "fireman-temporal/equate": {
+        "nb": "Å likestille gjentakelse og veksling ville skjule hvordan samme hendelse kan oppleves enten på nytt eller som samtidige perspektiver.",
+        "en": "Equating repetition and alternation would obscure how the same event can be experienced again or as simultaneous perspectives.",
+        "fr": "Assimiler répétition et alternance masquerait la manière dont un même événement peut être revécu ou perçu sous des perspectives simultanées.",
+        "pt": "Equiparar repetição e alternância ocultaria como o mesmo evento pode ser revivido ou percebido em perspetivas simultâneas."
+      },
+      "fireman-history/first": {
+        "nb": "En absolutt oppfinnerpåstand ville gjøre et komplekst historisk utviklingsforløp avhengig av én film og overse versjonsbelegget.",
+        "en": "An absolute invention claim would reduce a complex historical development to one film and overlook version evidence.",
+        "fr": "Une revendication absolue d’invention réduirait une évolution historique complexe à un film et négligerait les preuves de version.",
+        "pt": "Uma reivindicação absoluta de invenção reduziria uma evolução histórica complexa a um filme e ignoraria a evidência das versões."
+      },
+      "fireman-history/dismiss": {
+        "nb": "Å avvise originalens betydning fordi den virker uvant i dag ville gjøre senere konvensjoner til eneste målestokk for historisk verdi.",
+        "en": "Dismissing the original because it seems unfamiliar today would make later conventions the sole measure of historical value.",
+        "fr": "Rejeter l’original parce qu’il paraît inhabituel aujourd’hui ferait des conventions ultérieures le seul critère de valeur historique.",
+        "pt": "Rejeitar o original por parecer invulgar hoje faria das convenções posteriores a única medida de valor histórico."
+      }
+    }
+  },
+  "scenario_the_great_train_robbery_1903": {
+    "reflection": {
+      "nb": "Hvordan kan inne- og utebilder, historisk tidsanalyse og dokumentasjon av visningskopien sammen belyse filmens fortellerform?",
+      "en": "How can interior and exterior images, historical analysis of time and documentation of the exhibition copy illuminate the film’s narrative form?",
+      "fr": "Comment plans intérieurs et extérieurs, analyse historique du temps et documentation de la copie éclairent-ils la forme narrative du film ?",
+      "pt": "Como podem planos interiores e exteriores, análise histórica do tempo e documentação da cópia iluminar a forma narrativa do filme?"
+    },
+    "reference": {
+      "nb": "Tegnede inne- og utebilder lar eleven undersøke forbindelser mellom fiktive rom. Sammenligning med samtidens fortellemåter gir et historisk perspektiv på tidsforhold, mens dokumentasjon av visningskopien skiller fortellingens struktur fra presentasjonsvalg.",
+      "en": "Drawn interior and exterior images let learners examine connections between fictional spaces. Comparison with contemporary storytelling practices contextualizes temporal relationships, while documenting the exhibition copy distinguishes narrative structure from presentation choices.",
+      "fr": "Des plans intérieurs et extérieurs dessinés permettent d’étudier les liens entre espaces fictifs. Les pratiques narratives contemporaines contextualisent les rapports temporels, tandis que documenter la copie distingue structure du récit et choix de présentation.",
+      "pt": "Planos interiores e exteriores desenhados permitem estudar ligações entre espaços fictícios. Práticas narrativas contemporâneas contextualizam relações temporais, enquanto documentar a cópia distingue estrutura narrativa e escolhas de apresentação."
+    },
+    "consequences": {
+      "train-space/single": {
+        "nb": "Ett uforanderlig interiør kan gi tydelig lokal handling, men utelater øvelsens overgang mellom forskjellige fiktive rom.",
+        "en": "A single unchanging interior can clarify local action but omits the exercise’s transition between different fictional spaces.",
+        "fr": "Un seul intérieur immuable clarifie l’action locale mais omet la transition entre différents espaces fictifs étudiée dans l’exercice.",
+        "pt": "Um único interior imutável clarifica a ação local mas omite a transição entre diferentes espaços fictícios estudada no exercício."
+      },
+      "train-space/random": {
+        "nb": "Urelaterte bilder ville gjøre det uklart hvordan de ulike rommene inngår i den samme oppdiktede fortellingen.",
+        "en": "Unrelated images would obscure how the different spaces belong to the same fictional narrative.",
+        "fr": "Des images sans rapport masqueraient la manière dont les différents espaces appartiennent au même récit fictif.",
+        "pt": "Imagens sem relação ocultariam como os diferentes espaços pertencem à mesma narrativa fictícia."
+      },
+      "train-time/modern": {
+        "nb": "Å bruke moderne kontinuitetsregler som fasit kan føre til at en tidlig films særegne organisering av tid blir feiltolket.",
+        "en": "Treating modern continuity rules as definitive may lead to misreading an early film’s distinctive organization of time.",
+        "fr": "Prendre les règles modernes de continuité pour référence absolue risque de fausser la lecture de l’organisation temporelle propre au film ancien.",
+        "pt": "Tomar regras modernas de continuidade como definitivas pode levar a interpretar mal a organização temporal própria do filme antigo."
+      },
+      "train-time/inventor": {
+        "nb": "Å tilskrive all fortellende klipping til denne filmen ville utelate samtidige og tidligere eksperimenter som er nødvendige for historisk sammenligning.",
+        "en": "Attributing all narrative editing to this film would omit earlier and contemporary experiments necessary for historical comparison.",
+        "fr": "Attribuer tout le montage narratif à ce film écarterait des expériences antérieures et contemporaines nécessaires à la comparaison historique.",
+        "pt": "Atribuir toda a montagem narrativa a este filme excluiria experiências anteriores e contemporâneas necessárias à comparação histórica."
+      },
+      "train-exhibition/fixed": {
+        "nb": "Å anta én fast avslutning ville gjøre variasjoner i historisk presentasjon usynlige og kunne gi en bestemt kopi ubegrunnet autoritet.",
+        "en": "Assuming a single fixed ending would conceal variations in historical presentation and could give a particular copy unjustified authority.",
+        "fr": "Supposer une fin unique masquerait les variations de présentation historique et pourrait donner à une copie une autorité injustifiée.",
+        "pt": "Supor um único final fixo ocultaria variações de apresentação histórica e poderia dar a uma cópia autoridade injustificada."
+      },
+      "train-exhibition/ignore": {
+        "nb": "Hvis visningshistorien ignoreres, kan kuratoren ikke skille hva som er dokumentert om kopiens presentasjon fra tolkningen av fortellingens oppbygning.",
+        "en": "Ignoring exhibition history prevents the curator from distinguishing documented presentation of the copy from interpretation of narrative structure.",
+        "fr": "Ignorer l’histoire des projections empêche de distinguer la présentation documentée de la copie de l’interprétation de la structure narrative.",
+        "pt": "Ignorar a história da exibição impede distinguir a apresentação documentada da cópia da interpretação da estrutura narrativa."
+      }
+    }
+  },
+  "scenario_rescued_by_rover_1905": {
+    "reflection": {
+      "nb": "Hvordan kan gjentatte landemerker, en trygt planlagt handlingsbærende figur og sammenligning av kopier gjøre filmens romlige fortelling forståelig?",
+      "en": "How can recurring landmarks, a safely planned action-driving character and comparison of copies clarify the film’s spatial storytelling?",
+      "fr": "Comment repères récurrents, personnage moteur de l’action planifié sans risque et comparaison des copies clarifient-ils le récit spatial du film ?",
+      "pt": "Como podem referências recorrentes, uma personagem condutora da ação planeada com segurança e comparação de cópias clarificar a narrativa espacial do filme?"
+    },
+    "reference": {
+      "nb": "Gjenta en tegnet rute slik at figurens bevegelse knytter de samme stedene sammen. En leke kan representere hundens initiativ uten å belaste et dyr, mens arkivopplysninger om versjoner holder øvelsen adskilt fra påstander om et bestemt originalnegativ.",
+      "en": "Repeat a drawn route so the character’s movement connects the same places. A toy can represent the dog’s initiative without stressing an animal, while archival version records distinguish the exercise from claims about a particular original negative.",
+      "fr": "Répéter un trajet dessiné pour que le mouvement du personnage relie les mêmes lieux. Un jouet représente l’initiative du chien sans stresser un animal, tandis que les notices d’archives distinguent l’exercice des affirmations sur un négatif original précis.",
+      "pt": "Repetir um percurso desenhado para que o movimento da personagem ligue os mesmos lugares. Um brinquedo representa a iniciativa do cão sem causar stress a um animal, enquanto registos de arquivo distinguem o exercício de afirmações sobre um negativo original específico."
+    },
+    "consequences": {
+      "rover-route/shuffle": {
+        "nb": "Hvis landemerker og retninger blandes tilfeldig, mister seeren muligheten til å kjenne igjen ruten når handlingen gjentas.",
+        "en": "Randomly shuffling landmarks and directions prevents viewers from recognizing the route when the action repeats.",
+        "fr": "Mélanger au hasard repères et directions empêche de reconnaître le trajet lorsque l’action se répète.",
+        "pt": "Misturar referências e direções ao acaso impede o público de reconhecer o percurso quando a ação se repete."
+      },
+      "rover-route/caption": {
+        "nb": "Tekstplakater kan navngi stedene, men erstatter den visuelle gjenkjennelsen av ruten som selve øvelsen undersøker.",
+        "en": "Intertitles can name locations but replace the visual recognition of the route that the exercise is designed to study.",
+        "fr": "Les intertitres peuvent nommer les lieux mais remplacent la reconnaissance visuelle du trajet étudiée par l’exercice.",
+        "pt": "Intertítulos podem nomear locais mas substituem o reconhecimento visual do percurso que o exercício pretende estudar."
+      },
+      "rover-performance/repeat": {
+        "nb": "Å kreve stressende dyreprestasjoner ville kompromittere dyrevelferden uten å gi nødvendig innsikt i årsakssammenhengen mellom figurens handlinger.",
+        "en": "Demanding stressful animal performances would compromise animal welfare without providing necessary insight into the causal links between the character’s actions.",
+        "fr": "Exiger des performances stressantes compromettrait le bien-être animal sans apporter d’éclairage nécessaire sur les liens de causalité entre les actions du personnage.",
+        "pt": "Exigir atuações stressantes comprometeria o bem-estar animal sem oferecer conhecimento necessário das ligações causais entre as ações da personagem."
+      },
+      "rover-performance/erase": {
+        "nb": "Å fjerne den handlingsbærende figuren ville gjøre det vanskeligere å undersøke hvordan et initiativ skaper reaksjoner og knytter ulike steder sammen.",
+        "en": "Removing the action-driving character would make it harder to examine how an initiative triggers reactions and connects different places.",
+        "fr": "Supprimer le personnage moteur compliquerait l’étude de la manière dont une initiative provoque des réactions et relie des lieux différents.",
+        "pt": "Retirar a personagem condutora dificultaria estudar como uma iniciativa desencadeia reações e liga diferentes lugares."
+      },
+      "rover-versions/same": {
+        "nb": "Å behandle alle bevarte kopier som identiske kan skjule forskjeller som skyldes at filmen ble tatt opp på nytt.",
+        "en": "Treating all surviving copies as identical may conceal differences resulting from the film being shot again.",
+        "fr": "Traiter toutes les copies conservées comme identiques peut masquer des différences dues à de nouveaux tournages.",
+        "pt": "Tratar todas as cópias preservadas como idênticas pode ocultar diferenças resultantes de novas filmagens."
+      },
+      "rover-versions/guess": {
+        "nb": "En oppdiktet eksakt dato kan gi kopien en falsk presisjon og gjøre det vanskeligere for senere forskere å etterprøve opphavet.",
+        "en": "An invented exact date can give the copy false precision and make its provenance harder for later researchers to verify.",
+        "fr": "Une date précise inventée donne à la copie une fausse précision et complique la vérification ultérieure de sa provenance.",
+        "pt": "Uma data exata inventada dá à cópia falsa precisão e dificulta a verificação posterior da sua proveniência."
+      }
+    }
   }
 };
 
