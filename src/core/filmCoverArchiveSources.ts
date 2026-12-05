@@ -539,6 +539,96 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Designer not identified",
     "rights": "unverified",
     "evidence": "Catalogue identifies original British poster, 104 × 69 cm, distinct from the US design. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_gleaners_and_i_2000",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/film/3223/the-gleaners-and-i",
+    "edition": "Multiple national releases; French Grande 2000, US one-sheet 2001",
+    "credit": "Designers not identified",
+    "rights": "unverified",
+    "evidence": "Film-specific poster catalogue distinguishes original French and US posters from handbills and still photographs. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_memories_of_underdevelopment_1968",
+    "provider": "University of Delaware Library",
+    "url": "https://exhibitions.lib.udel.edu/black-with-a-drop-of-red/home/memories-of-the-underdevelopment/",
+    "edition": "1999 Cuban silkscreen for the 1968 film",
+    "credit": "Ingrid Behety / Collection Morrina-Menendez",
+    "rights": "unverified",
+    "evidence": "University exhibition identifies designer, medium, poster date and original film year; not the 1968 first-release artwork. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_perfect_days_2023",
+    "provider": "CineImage / DCM Film Distribution",
+    "url": "https://www.cineimage.ch/film/perfectdays/",
+    "edition": "2023 German and French distributor artwork",
+    "credit": "DCM Film Distribution (provider)",
+    "rights": "unverified",
+    "evidence": "Press archive lists German and French artwork files, each 2827 x 4000 pixels, separately from stills. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_white_balloon_1995",
+    "provider": "Abbas Kiarostami design archive",
+    "url": "https://kiarostami.org/posters",
+    "edition": "1995 poster listed in artist portfolio",
+    "credit": "Abbas Kiarostami",
+    "rights": "unverified",
+    "evidence": "Artist portfolio explicitly lists The White Baloon (catalogue spelling) in 1995 among designs by Kiarostami; not a separate object page. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_double_life_of_veronique_1991",
+    "provider": "Original Film Art",
+    "url": "https://www.originalfilmart.co.uk/collections/romance/products/double-life-of-veronique-1991",
+    "edition": "1991 US one-sheet",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Seller documents an original 27 x 41 inch US theatrical poster, not a reproduction. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_taste_of_cherry_1997",
+    "provider": "Cinema Iranica",
+    "url": "https://cinema.iranicaonline.org/article/ta%CA%BBm-i-gilas-taste-of-cherry-1997/",
+    "edition": "Poster reproduced as figure 1; print edition unverified",
+    "credit": "Cinema Iranica (publication provider); figure artist unverified",
+    "rights": "unverified",
+    "evidence": "Research article identifies a poster in figure 1. Kiarostami's design portfolio independently lists his 1997 poster, but the figure is not assumed to be that same edition. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_ida_2013",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/poland/2013/ida_ver2.html",
+    "edition": "Poster variant 2; catalogue added 2014",
+    "credit": "Frost Foundry",
+    "rights": "unverified",
+    "evidence": "Design gallery identifies Frost Foundry and lists 2024 x 3000 pixel artwork. No original-print provenance or licence inferred. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_amour_2012",
+    "provider": "Les Films du Losange",
+    "url": "https://filmsdulosange.com/film/amour/",
+    "edition": "Distributor HD poster; artwork edition unverified",
+    "credit": "Les Films du Losange (provider)",
+    "rights": "unverified",
+    "evidence": "Official film page explicitly offers Affiche HD separately from press kit and trailer. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_a_separation_2011",
+    "provider": "Film Europe",
+    "url": "https://filmeurope.cz/en/movies/a-separation/",
+    "edition": "Distributor poster package; artwork edition unverified",
+    "credit": "Film Europe (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor lists a Poster and photos download package alongside trailer and marketing materials. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_oldboy_2003",
+    "provider": "MoviePosterDB",
+    "url": "https://movieposterdb.com/oldeuboi/p/0104JRG9SRS176J7MM8VSG4KC7",
+    "edition": "South Korean poster variant; upload approved 2004",
+    "credit": "Designer not identified; user-uploaded scan",
+    "rights": "unverified",
+    "evidence": "Specific catalogue record identifies Park Chan-wook's 2003 film and Korean poster edition, 600 x 861 pixels. Low resolution and secondary provenance. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

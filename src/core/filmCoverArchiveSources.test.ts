@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 59);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 59);
+  assert.equal(filmCoverArchiveSources.length, 69);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 69);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -84,4 +84,14 @@ test("FilmCover 4.7 original editions and reproductions remain source-only", () 
   assert.ok(getFilmCoverArchiveSource("scenario_the_piano_1993")?.edition.includes("2018 reproduction"));
   assert.ok(getFilmCoverArchiveSource("scenario_pulp_fiction_1994")?.edition.includes("final"));
   assert.equal(getFilmCoverArchiveSource("scenario_blade_runner_2049_2017"), undefined);
+});
+
+test("FilmCover 4.8 separates artist portfolios, later editions and distributor artwork", () => {
+  for (const id of ["scenario_the_gleaners_and_i_2000","scenario_memories_of_underdevelopment_1968","scenario_perfect_days_2023","scenario_the_white_balloon_1995","scenario_the_double_life_of_veronique_1991","scenario_taste_of_cherry_1997","scenario_ida_2013","scenario_amour_2012","scenario_a_separation_2011","scenario_oldboy_2003"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_memories_of_underdevelopment_1968")?.edition.includes("1999"));
+  assert.ok(getFilmCoverArchiveSource("scenario_perfect_days_2023")?.evidence.includes("2827 x 4000"));
+  assert.equal(getFilmCoverArchiveSource("scenario_oldboy_2013"), undefined);
 });
