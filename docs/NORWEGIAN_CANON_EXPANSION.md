@@ -143,3 +143,7 @@ Adds Still Life, Platform, Raise the Red Lantern, A City of Sadness and Vive Lâ€
 ### International depth (4.2, batch 3)
 
 Adds Peppermint Candy, All the Beauty and the Bloodshed, Russian Ark, Atanarjuat: The Fast Runner and Blacksmith Scene. The overlay now covers 15 international films with 90 alternative-specific consequences, 15 reflection prompts and 15 integrated reference strategies (480 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review remain pending. Remaining international films: 599.
+
+### International depth (4.2, batch 4)
+
+Adds Workers Leaving the Lumiere Factory, Fire!, Life of an American Fireman, The Great Train Robbery and Rescued by Rover. The overlay now covers 20 international films with 120 alternative-specific consequences, 20 reflection prompts and 20 integrated reference strategies (640 localized texts). Original questions, answers and source records remain unchanged. Exercises use safe fictional storyboards rather than physical reenactments. Runtime and editorial review remain pending. Remaining international films: 594.
