@@ -2740,7 +2740,7 @@ test("Norwegian visual lab preserves endpoints, controls frame bounds and separa
   assert.ok(motionPosition(3,"b") < motionPosition(3,"a"));
   const diffs = (v: "a"|"b") => Array.from({length:11},(_,i)=>motionPosition(i+1,v)-motionPosition(i,v));
   assert.ok(diffs("a").every(d=>Math.abs(d-200/11)<1e-9));
-  assert.ok(diffs("b").every((d,i,a)=>i===0||d>a[i-1]));
+  assert.ok(diffs("b").every((d,i,a)=>i===0||d>a[i-1]!));
   assert.deepEqual(Array.from({length:12},(_,i)=>timingState(i,"a").reaction),Array.from({length:12},(_,i)=>timingState(i,"b").reaction));
   assert.deepEqual(Array.from({length:12},(_,i)=>i).filter(i=>timingState(i,"a").gesture),[3,4]);
   assert.deepEqual(Array.from({length:12},(_,i)=>i).filter(i=>timingState(i,"b").gesture),[8,9]);
