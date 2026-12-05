@@ -40,6 +40,7 @@ const [data, scenarios, briefs, norwegian] = await Promise.all([
   bundle("src/ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.ts"),
 ]);
 const { norwegianCanonStrategyReflection } = await bundle('src/ui/data/norwegianCanonStrategyReflection.ts');
+const { norwegianCanonReferenceStrategies } = await bundle('src/ui/data/norwegianCanonStrategyEvaluation.ts');
 const catalogue = scenarios.getClassicFilmScenarios();
 const draftIds = new Set(norwegian.norwegianCanonSourceWorkshops.map(w => w.scenarioId));
 const cases = data.SOURCE_BACKED_CASE_WORKSHOPS.map(workshop => {
@@ -109,6 +110,8 @@ async function check(browser, language, item) {
     assert.equal(await page.locator("html").getAttribute("lang"), language, label + ": language");
     assert.equal(await panel.locator(".scenario-source-workshop__question").count(), 3, label + ": three questions");
     const strategy = panel.locator(".scenario-source-workshop__strategy");
+    const evaluation = panel.locator(".scenario-source-workshop__evaluation");
+    assert.equal(await evaluation.count(), 0, label + ": evaluation hidden until complete");
     assert.equal(await strategy.count(), item.isDraft ? 1 : 0);
     if (item.isDraft) {
       assert.match(await strategy.locator(".scenario-source-workshop__strategy-progress").textContent(), /0 \/ 3$/);
@@ -183,21 +186,47 @@ async function check(browser, language, item) {
     }
     if (item.isDraft) {
       assert.match(await strategy.locator(".scenario-source-workshop__strategy-progress").textContent(), /3 \/ 3$/);
-      assert.equal(await strategy.locator("li").count(), 3);
+      assert.equal(await strategy.locator(".scenario-source-workshop__strategy-complete > ol > li").count(), 3);
       assert.equal((await strategy.locator(".scenario-source-workshop__strategy-reflection").textContent())?.trim(), norwegianCanonStrategyReflection[item.workshop.scenarioId][language]);
       for (const [index, question] of item.workshop.questions.entries()) {
-        const entry = strategy.locator("li").nth(index);
+        const entry = strategy.locator(".scenario-source-workshop__strategy-complete > ol > li").nth(index);
         assert.equal(await entry.getAttribute("data-question-id"), question.id);
         assert.equal((await entry.locator(".scenario-source-workshop__strategy-choice").textContent())?.trim(), question.options.find(option => option.id === question.bestSupportedOptionId).label[language]);
       }
+      assert.equal(await evaluation.count(), 1);
+      const alignment = evaluation.locator(".scenario-source-workshop__evaluation-alignment");
+      const revisions = evaluation.locator(".scenario-source-workshop__evaluation-revisions li");
+      assert.equal(await alignment.getAttribute("data-alignment"), "aligned");
+      assert.equal(await revisions.count(), 0);
+      assert.equal((await evaluation.locator(".scenario-source-workshop__evaluation-reference").textContent())?.trim(), norwegianCanonReferenceStrategies[item.workshop.scenarioId][language]);
       const first = item.workshop.questions[0];
       const alternate = first.options.findIndex(option => option.id !== first.bestSupportedOptionId);
       await panel.locator(".scenario-source-workshop__question").first().locator(".scenario-source-workshop__choice").nth(alternate).click();
-      assert.equal((await strategy.locator("li").first().locator(".scenario-source-workshop__strategy-choice").textContent())?.trim(), first.options[alternate].label[language]);
-      assert.equal((await strategy.locator("li").first().locator(".scenario-source-workshop__strategy-impact").textContent())?.trim(), first.options[alternate].consequence[language]);
+      assert.equal((await strategy.locator(".scenario-source-workshop__strategy-complete > ol > li").first().locator(".scenario-source-workshop__strategy-choice").textContent())?.trim(), first.options[alternate].label[language]);
+      assert.equal((await strategy.locator(".scenario-source-workshop__strategy-complete > ol > li").first().locator(".scenario-source-workshop__strategy-impact").textContent())?.trim(), first.options[alternate].consequence[language]);
+      assert.equal(await alignment.getAttribute("data-alignment"), "mixed");
+      assert.equal(await revisions.count(), 1);
+      assert.equal(await revisions.first().getAttribute("data-question-id"), first.id);
+      assert.equal((await revisions.first().locator(".scenario-source-workshop__evaluation-impact").textContent())?.trim(), first.options[alternate].consequence[language]);
+      for (let i = 1; i < 3; i++) {
+        const question = item.workshop.questions[i];
+        const other = question.options.findIndex(option => option.id !== question.bestSupportedOptionId);
+        await panel.locator(".scenario-source-workshop__question").nth(i).locator(".scenario-source-workshop__choice").nth(other).click();
+      }
+      assert.equal(await alignment.getAttribute("data-alignment"), "alternative");
+      assert.equal(await revisions.count(), 3);
+      for (let i = 1; i < 3; i++) {
+        const question = item.workshop.questions[i];
+        await panel.locator(".scenario-source-workshop__question").nth(i).locator(".scenario-source-workshop__choice").nth(question.options.findIndex(option => option.id === question.bestSupportedOptionId)).click();
+      }
+      assert.equal(await alignment.getAttribute("data-alignment"), "mixed");
       const recommended = first.options.findIndex(option => option.id === first.bestSupportedOptionId);
       await panel.locator(".scenario-source-workshop__question").first().locator(".scenario-source-workshop__choice").nth(recommended).click();
-      assert.equal(await strategy.locator("li").first().locator(".scenario-source-workshop__strategy-impact").count(), 0);
+      assert.equal(await strategy.locator(".scenario-source-workshop__strategy-complete > ol > li").first().locator(".scenario-source-workshop__strategy-impact").count(), 0);
+      assert.equal(await alignment.getAttribute("data-alignment"), "aligned");
+      assert.equal(await revisions.count(), 0);
+    } else {
+      assert.equal(await evaluation.count(), 0, label + ": audited workshops unchanged");
     }
     assert.equal(await page.evaluate(() => JSON.stringify({ ...localStorage })), before, label + ": saved progress unchanged");
     const width = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
