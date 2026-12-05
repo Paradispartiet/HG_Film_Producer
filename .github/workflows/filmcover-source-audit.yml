@@ -1,0 +1,36 @@
+name: FilmCover source audit
+
+on:
+  pull_request:
+    paths:
+      - 'src/core/filmCoverRegistry.ts'
+      - 'scripts/audit-filmcover-sources.mjs'
+      - '.github/workflows/filmcover-source-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate register without network
+        run: node scripts/audit-filmcover-sources.mjs --offline
+      - name: Check Commons file metadata
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/audit-filmcover-sources.mjs | tee filmcover-source-audit.txt
+      - name: Preserve diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: filmcover-source-audit
+          path: filmcover-source-audit.txt
+          if-no-files-found: ignore

@@ -89,6 +89,8 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     env:
+      # Preview images only in unpublished PR QA builds; production defaults to links.
+      VITE_FILMCOVER_PREVIEW: ${{ github.event_name == 'pull_request' && '1' || '0' }}
       FILMWORK_QA_SHARD_COUNT: "8"
       FILMWORK_QA_SHARD_INDEX: ${{ matrix.shard }}
     runs-on: ubuntu-24.04
@@ -127,6 +129,7 @@ jobs:
           trap 'kill "${preview_pid}" 2>/dev/null || true' EXIT
           if [ "$FILMWORK_QA_SHARD_INDEX" = "0" ]; then
             node scripts/film-producer-four-language-browser-qa.mjs
+            node scripts/filmcover-browser-qa.mjs
             node scripts/studio-career-handoff-browser-qa.mjs
             node scripts/studio-career-fresh-browser-qa.mjs
             node scripts/film-academy-review-browser-smoke.mjs
@@ -152,6 +155,8 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     env:
+      # Preview images only in unpublished PR QA builds; production defaults to links.
+      VITE_FILMCOVER_PREVIEW: ${{ github.event_name == 'pull_request' && '1' || '0' }}
       FILMWORK_QA_SHARD_COUNT: "8"
       FILMWORK_QA_SHARD_INDEX: ${{ matrix.shard }}
     runs-on: ubuntu-24.04
@@ -190,6 +195,7 @@ jobs:
           trap 'kill "${preview_pid}" 2>/dev/null || true' EXIT
           if [ "$FILMWORK_QA_SHARD_INDEX" = "0" ]; then
             node scripts/film-atlas-ipad-webkit-qa.mjs
+            node scripts/filmcover-browser-qa.mjs --webkit
             node scripts/film-academy-review-browser-smoke.mjs --webkit
           fi
           node scripts/film-producer-sourced-workshop-browser-qa.mjs --webkit
