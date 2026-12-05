@@ -125,6 +125,132 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Ragnar Sandgren",
     "rights": "unverified",
     "evidence": "Eye's rotating poster gallery identifies archive object A05860, 100 × 70 cm, designed by Sandgren. Gallery URL may change content; no reuse permission verified."
+  },
+  {
+    "filmId": "scenario_in_the_mood_for_love_2000",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/1021",
+    "edition": "Distributor poster; print edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor lists Poster among downloadable promotional materials. Also lists a Retro Poster; keep variants distinct. No permanent online reuse permission verified."
+  },
+  {
+    "filmId": "scenario_yi_yi_2000",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/1845",
+    "edition": "Distributor poster; print edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor lists Poster among downloadable promotional materials. No permanent online reuse permission verified."
+  },
+  {
+    "filmId": "scenario_happy_together_1997",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/1743",
+    "edition": "Distributor poster; print edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor lists Poster among downloadable promotional materials. No permanent online reuse permission verified."
+  },
+  {
+    "filmId": "scenario_days_of_being_wild_1990",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/1974",
+    "edition": "Distributor poster; print edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor lists Poster among downloadable promotional materials. Also lists a Retro Poster. No permanent online reuse permission verified."
+  },
+  {
+    "filmId": "scenario_cleo_from_5_to_7_1962",
+    "provider": "Wisconsin Center for Film and Theater Research",
+    "url": "https://www.wisconsinhistory.org/record/image/W013ZB3",
+    "edition": "1963 Czechoslovak release poster; WCFTR 7.6.0001",
+    "credit": "Jaroslav Fišer",
+    "rights": "unverified",
+    "evidence": "Catalogue gives dimensions 59 × 82 cm and copyright status undetermined. Not the 1962 French first-release design."
+  },
+  {
+    "filmId": "scenario_pather_panchali_1955",
+    "provider": "Science Museum Group",
+    "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8101816/poster-for-film-pather-panchali",
+    "edition": "Museum poster object 2008-5066; print date unverified",
+    "credit": "Science Museum Group (provider)",
+    "rights": "unverified",
+    "evidence": "Indexed museum catalogue identifies a physical ink-and-paper film poster. Catalogue data licences do not establish artwork reuse. Direct retrieval of full object page failed; scan and edition require further review."
+  },
+  {
+    "filmId": "scenario_still_life_2006",
+    "provider": "Big World Pictures",
+    "url": "https://bigworldpictures.vhx.tv/products/still-life-vod",
+    "edition": "Distributor poster; print edition unverified",
+    "credit": "Big World Pictures (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor identifies Jia Zhang-ke's 2006 film and lists StillLifePoster_B_F1_.jpg (15.3 MB). No permission for permanent catalogue display verified."
+  },
+  {
+    "filmId": "scenario_chungking_express_1994",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/1030",
+    "edition": "Distributor poster; print edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor lists Poster among downloadable promotional materials. Also lists a Retro Poster. No permanent online reuse permission verified."
+  },
+  {
+    "filmId": "scenario_cure_1997",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/1420",
+    "edition": "Distributor poster; print edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor lists Poster among downloadable promotional materials. No permanent online reuse permission verified."
+  },
+  {
+    "filmId": "scenario_daisies_1966",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/1482",
+    "edition": "Distributor poster; print edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor lists Poster among downloadable promotional materials. No permanent online reuse permission verified."
+  },
+  {
+    "filmId": "scenario_the_umbrellas_of_cherbourg_1964",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/1493",
+    "edition": "Distributor poster; print edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor lists Poster among downloadable promotional materials. No permanent online reuse permission verified."
+  },
+  {
+    "filmId": "scenario_the_400_blows_1959",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/1013",
+    "edition": "Distributor poster; print edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor lists Poster among downloadable promotional materials. No permanent online reuse permission verified."
+  },
+  {
+    "filmId": "scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975",
+    "provider": "Miracle Film Distribution",
+    "url": "https://www.miraclefilm.dk/Movies/Details/229",
+    "edition": "Contemporary distributor poster; edition unverified",
+    "credit": "Miracle Film Distribution / NonStop (file label)",
+    "rights": "unverified",
+    "evidence": "Distributor identifies Akerman's 1975 film and lists two poster files at 3000 × 4286 pixels. No reuse licence established."
+  },
+  {
+    "filmId": "scenario_breathless_1960",
+    "provider": "Cinémathèque québécoise",
+    "url": "https://www.cinematheque.qc.ca/en/exhibitions/just-an-image/",
+    "edition": "Roger Frappier collection poster; print date unverified",
+    "credit": "Clément Hurel",
+    "rights": "unverified",
+    "evidence": "Museum exhibition explicitly credits Hurel with the Breathless design from its Godard poster collection. No online reuse permission established; exhibition page is not an individual object record."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

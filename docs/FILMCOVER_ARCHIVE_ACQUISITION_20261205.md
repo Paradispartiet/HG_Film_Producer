@@ -71,3 +71,24 @@ Previously documented leads were rechecked against provider pages and integrated
 - scenario_the_seventh_seal_1957: https://www.eyefilm.nl/en/collection/collections/posters/gallery — 1968 Swedish rerelease; A05860. Eye's rotating poster gallery identifies archive object A05860, 100 × 70 cm, designed by Sandgren. Gallery URL may change content; no reuse permission verified.
 
 Totals: 74 Commons records plus 13 external links = 87 unique films; 62 preview candidates unchanged. Tests updated, execution pending. No changes to PR 994.
+
+## FilmCover 4.2 — 101 unique film source records
+
+Fourteen additional source-only records verified against provider listings and exact Atlas IDs. Pather Panchali is based on indexed museum catalogue text (direct page retrieval failed); Breathless uses the museum exhibition rather than an individual object record. No new rights grants or image downloads.
+
+- scenario_in_the_mood_for_love_2000: https://www.janusfilms.com/films/1021 — Distributor poster; print edition unverified. Distributor lists Poster among downloadable promotional materials. Also lists a Retro Poster; keep variants distinct. No permanent online reuse permission verified.
+- scenario_yi_yi_2000: https://www.janusfilms.com/films/1845 — Distributor poster; print edition unverified. Distributor lists Poster among downloadable promotional materials. No permanent online reuse permission verified.
+- scenario_happy_together_1997: https://www.janusfilms.com/films/1743 — Distributor poster; print edition unverified. Distributor lists Poster among downloadable promotional materials. No permanent online reuse permission verified.
+- scenario_days_of_being_wild_1990: https://www.janusfilms.com/films/1974 — Distributor poster; print edition unverified. Distributor lists Poster among downloadable promotional materials. Also lists a Retro Poster. No permanent online reuse permission verified.
+- scenario_cleo_from_5_to_7_1962: https://www.wisconsinhistory.org/record/image/W013ZB3 — 1963 Czechoslovak release poster; WCFTR 7.6.0001. Catalogue gives dimensions 59 × 82 cm and copyright status undetermined. Not the 1962 French first-release design.
+- scenario_pather_panchali_1955: https://collection.sciencemuseumgroup.org.uk/objects/co8101816/poster-for-film-pather-panchali — Museum poster object 2008-5066; print date unverified. Indexed museum catalogue identifies a physical ink-and-paper film poster. Catalogue data licences do not establish artwork reuse. Direct retrieval of full object page failed; scan and edition require further review.
+- scenario_still_life_2006: https://bigworldpictures.vhx.tv/products/still-life-vod — Distributor poster; print edition unverified. Distributor identifies Jia Zhang-ke's 2006 film and lists StillLifePoster_B_F1_.jpg (15.3 MB). No permission for permanent catalogue display verified.
+- scenario_chungking_express_1994: https://www.janusfilms.com/films/1030 — Distributor poster; print edition unverified. Distributor lists Poster among downloadable promotional materials. Also lists a Retro Poster. No permanent online reuse permission verified.
+- scenario_cure_1997: https://www.janusfilms.com/films/1420 — Distributor poster; print edition unverified. Distributor lists Poster among downloadable promotional materials. No permanent online reuse permission verified.
+- scenario_daisies_1966: https://www.janusfilms.com/films/1482 — Distributor poster; print edition unverified. Distributor lists Poster among downloadable promotional materials. No permanent online reuse permission verified.
+- scenario_the_umbrellas_of_cherbourg_1964: https://www.janusfilms.com/films/1493 — Distributor poster; print edition unverified. Distributor lists Poster among downloadable promotional materials. No permanent online reuse permission verified.
+- scenario_the_400_blows_1959: https://www.janusfilms.com/films/1013 — Distributor poster; print edition unverified. Distributor lists Poster among downloadable promotional materials. No permanent online reuse permission verified.
+- scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975: https://www.miraclefilm.dk/Movies/Details/229 — Contemporary distributor poster; edition unverified. Distributor identifies Akerman's 1975 film and lists two poster files at 3000 × 4286 pixels. No reuse licence established.
+- scenario_breathless_1960: https://www.cinematheque.qc.ca/en/exhibitions/just-an-image/ — Roger Frappier collection poster; print date unverified. Museum exhibition explicitly credits Hurel with the Breathless design from its Godard poster collection. No online reuse permission established; exhibition page is not an individual object record.
+
+74 Commons + 27 external source links = 101 films; 62 preview candidates unchanged. Separate research branch; test execution pending.

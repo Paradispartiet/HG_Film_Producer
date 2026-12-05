@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 13);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 13);
+  assert.equal(filmCoverArchiveSources.length, 27);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 27);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -31,4 +31,16 @@ test("new archive records distinguish editions and restricted reuse", () => {
   assert.equal(getFilmCoverArchiveSource("scenario_the_seventh_seal_1957")?.edition, "1968 Swedish rerelease; A05860");
   assert.equal(getFilmCoverArchiveSource("scenario_sous_les_toits_de_paris_1930")?.edition, "2022 theatrical rerelease poster");
   assert.equal(getFilmCoverArchiveSource("scenario_de_dodes_tjern_2019"), undefined);
+});
+
+test("FilmCover 4.2 preserves new source IDs and prevents variant inheritance", () => {
+  for (const id of ["scenario_in_the_mood_for_love_2000","scenario_yi_yi_2000","scenario_happy_together_1997","scenario_days_of_being_wild_1990","scenario_cleo_from_5_to_7_1962","scenario_pather_panchali_1955","scenario_still_life_2006","scenario_chungking_express_1994","scenario_cure_1997","scenario_daisies_1966","scenario_the_umbrellas_of_cherbourg_1964","scenario_the_400_blows_1959","scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975","scenario_breathless_1960"]) {
+    const source = getFilmCoverArchiveSource(id);
+    assert.ok(source);
+    assert.equal(source.rights, "unverified");
+    assert.equal("imageUrl" in source, false);
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_in_the_mood_for_love_2001"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_breathless_1983"), undefined);
+  assert.ok(getFilmCoverArchiveSource("scenario_cleo_from_5_to_7_1962")?.edition.includes("1963"));
 });
