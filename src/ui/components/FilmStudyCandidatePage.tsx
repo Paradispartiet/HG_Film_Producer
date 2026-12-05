@@ -23,12 +23,18 @@ export function FilmStudyCandidatePage({ candidate, language, onBack, onHistory 
   readonly onHistory: () => void;
 }) {
   const ui = labels[language];
-  const candidateWorkshop = createCandidateWorkshop(candidate);
+  const candidateWorkshop = candidate.questions.length ? createCandidateWorkshop(candidate) : undefined;
+  const catalogueNotice = {
+    en: "Film study with a catalogue link. Borrowing availability is unconfirmed.",
+    nb: "Filmstudie med kataloglenke. Tilgang til lån er foreløpig ubekreftet.",
+    fr: "Étude de film avec lien vers le catalogue. Disponibilité du prêt à confirmer.",
+    pt: "Estudo de filme com ligação ao catálogo. Disponibilidade para empréstimo por confirmar.",
+  }[language];
   return (
     <main className="filmverket-page atlas-page film-study-candidate-page" data-candidate-id={candidate.candidateId}>
       <section className="filmverket-page-heading">
         <div><span className="filmverket-kicker">{ui.badge}</span><h1>{candidate.identity.title} ({candidate.identity.year}){candidate.identity.originalTitle !== candidate.identity.title ? " / " + candidate.identity.originalTitle : ""}</h1></div>
-        <p>{ui.notice}</p>
+        <p>{candidateWorkshop ? ui.notice : catalogueNotice}</p>
       </section>
       <nav className="film-atlas-tabs">
         <button className="film-atlas-tab" type="button" onClick={onBack}>{ui.back}</button>
@@ -47,13 +53,13 @@ export function FilmStudyCandidatePage({ candidate, language, onBack, onHistory 
           ))}
           <h3>{ui.profile}</h3>
           <dl>{Object.entries(candidate.production).map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
-          <p>{candidate.identity.runtimeNote}</p>
+          {candidate.identity.runtimeNote && <p>{candidate.identity.runtimeNote}</p>}
         </section>
-        <section className="candidate-production-phases">
+        {candidate.phases.length > 0 && <section className="candidate-production-phases">
           <h3>{phaseHeading[language]}</h3>
           <ol>{candidate.phases.map(phase => <li key={phase.id}><strong>{phase.title[language]}</strong><p>{phase.deliverable[language]}</p></li>)}</ol>
-        </section>
-        <ScenarioProductionSourceWorkshop key={candidate.candidateId} scenarioId={candidate.candidateId} language={language} workshopOverride={candidateWorkshop} />
+        </section>}
+        {candidateWorkshop && <ScenarioProductionSourceWorkshop key={candidate.candidateId} scenarioId={candidate.candidateId} language={language} workshopOverride={candidateWorkshop} />}
         <details><summary>{ui.sources} ({candidate.sources.length})</summary><ul>{candidate.sources.map(s => <li key={s.id}><a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> — {s.publisher}</li>)}</ul></details>
       </article>
     </main>

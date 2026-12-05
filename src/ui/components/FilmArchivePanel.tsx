@@ -3,6 +3,10 @@ import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 
 type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official" | "ad-supported"; readonly reviewedOn?: string; readonly norwegianSubtitlesListed?: boolean; readonly catalogueOnly?: boolean };
 const films: readonly ArchiveFilm[] = [
+  {"id":"candidate_perfect_blue_1997","title":"Perfect Blue","year":1997,"provider":"Filmoteket","url":"https://filmoteket.no/film/195157","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"candidate_persepolis_2007","title":"Persepolis","year":2007,"provider":"Filmoteket","url":"https://filmoteket.no/film/118195","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"candidate_mother_2009","title":"Mother","year":2009,"provider":"Filmoteket","url":"https://filmoteket.no/film/193017","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"candidate_tinker_tailor_soldier_spy_2011","title":"Tinker Tailor Soldier Spy","year":2011,"provider":"Filmoteket","url":"https://filmoteket.no/film/164114","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
   { id: "scenario_blacksmith_scene_1893", title: "Blacksmith Scene", year: 1893, provider: "National Film Preservation Foundation", url: "https://www.m.filmpreservation.org/dvds-and-books/clips/blacksmithing-scene-1893", edition: "MoMA print · music by Martin Marks" },
   { id: "scenario_workers_leaving_lumiere_factory_1895", title: "Workers Leaving the Lumière Factory", year: 1895, provider: "Yanco / Film Fest Gent", url: "https://yanco.be/en/index/workers-leaving-lumiere-factory" },
   { title: "The Kiss", year: 1896, provider: "Library of Congress", url: "https://www.loc.gov/item/00694131/", edition: "May Irwin kiss" },
@@ -146,6 +150,8 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_the_brand_new_testament_2015","title":"The Brand New Testament","year":2015,"url":"https://watch.plex.tv/no/movie/the-brand-new-testament-2015","edition":"114 min","provider":"Plex","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
   {"id":"scenario_brief_encounter_1945","title":"Brief Encounter","year":1945,"url":"https://watch.plex.tv/no/movie/brief-encounter","edition":"82 min","provider":"Plex","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
   {"id":"scenario_blue_is_the_warmest_colour_2013","title":"Blue Is the Warmest Colour","year":2013,"url":"https://watch.plex.tv/no/movie/blue-is-the-warmest-colour","edition":"179 min","provider":"Plex","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
+  {"id":"scenario_kitchen_stories_2003","title":"Kitchen Stories","year":2003,"provider":"Filmoteket","url":"https://filmoteket.no/film/32168","market":"no","kind":"library","reviewedOn":"2026-12-04"},
+  {"id":"scenario_boyhood_2014","title":"Boyhood","year":2014,"provider":"Plex","url":"https://watch.plex.tv/no/movie/boyhood","edition":"165 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
   {"id":"scenario_nosferatu_1922","title":"Nosferatu","year":1922,"provider":"Filmoteket","url":"https://filmoteket.no/film/190896","edition":"94 min","market":"no","kind":"library","reviewedOn":"2026-12-04"},
   {"id":"scenario_the_seed_of_the_sacred_fig_2024","title":"The Seed of the Sacred Fig","year":2024,"url":"https://filmoteket.no/film/196158","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
   {"id":"scenario_four_daughters_2023","title":"Four Daughters","year":2023,"url":"https://filmoteket.no/film/195913","provider":"Filmoteket","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
