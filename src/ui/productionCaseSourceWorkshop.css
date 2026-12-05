@@ -133,3 +133,32 @@
   padding-top: .65rem;
   border-top: 1px solid var(--border, rgba(130, 143, 157, .25));
 }
+
+.scenario-source-workshop__comparison {
+  margin-top: .8rem;
+  overflow-wrap: anywhere;
+}
+.scenario-source-workshop__comparison summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.scenario-source-workshop__comparison ol {
+  padding-inline-start: 1.25rem;
+  margin: .55rem 0;
+}
+.scenario-source-workshop__comparison li {
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--border, rgba(130, 143, 157, .25));
+}
+.scenario-source-workshop__comparison-label {
+  font-weight: 600;
+  line-height: 1.45;
+}
+.scenario-source-workshop__comparison small {
+  display: block;
+  margin: .2rem 0;
+}
+.scenario-source-workshop__comparison p {
+  margin: .35rem 0;
+  line-height: 1.5;
+}
