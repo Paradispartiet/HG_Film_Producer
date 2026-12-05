@@ -145,3 +145,8 @@ Two localized schematic comparisons: Døden er et kjærtegn (front versus side l
 ### Interactive editing bench (4.2)
 
 Two localized three-shot storyboard exercises: Reprise (chronology and the anticipation of absence) and Kalde spor (clue, expression and landscape). All six permutations are reachable via earlier/later buttons; a reset restores the original order. Drawings are original schematic images, not film footage, and feedback describes the opening and ending without treating interpretation as a single scored answer. Local state only. Existing visual-lab styles are reused; layouts wrap on narrow screens. Model assertions cover permutation completeness and immutability; browser assertions cover actual order, boundary controls, reset and unchanged storage. Full CI and editorial review pending. Stacked separately on 4.1.
+
+
+### Interactive sound laboratory (4.3)
+
+Two original, quiet four-second synthetic sound studies: Ni liv (same footsteps with/without stylized breathing) and Thelma (same cue before/after an imagined event at two seconds). Local PCM WAV generation, no music, film soundtrack, recordings, external requests, autoplay or saved state. Playback is explicitly user initiated, stoppable and stopped on closing or switching variant. Timeline diagrams and four localized interfaces explain the comparison. Regression assertions check PCM bounds, deterministic generation, timing and WAV headers. Browser assertions check explicit playback request, no autoplay, switching and storage; audible playback on physical devices and independent editorial review still pending. Stacked separately on 4.2.
