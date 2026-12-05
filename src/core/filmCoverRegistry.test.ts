@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { canEmbedCover, coverImage, coverSource, filmCovers, getFilmCover } from "./filmCoverRegistry.js";
 
 test("pilot covers use unique canonical IDs and preserve source provenance", () => {
-  assert.equal(filmCovers.length, 73);
-  assert.equal(filmCovers.filter(canEmbedCover).length, 61);
+  assert.equal(filmCovers.length, 74);
+  assert.equal(filmCovers.filter(canEmbedCover).length, 62);
   assert.equal(new Set(filmCovers.map(cover => cover.filmId)).size, filmCovers.length);
   for (const cover of filmCovers) {
     assert.equal(getFilmCover(cover.filmId), cover);
@@ -153,4 +153,14 @@ test("Breakfast at Tiffany's uses the audited original image dimensions", () => 
   assert.ok(cover);
   assert.equal(cover.width, 1904);
   assert.equal(cover.height, 2938);
+});
+
+test("Cœur fidèle preserves the source and does not confuse producer with poster artist", () => {
+  const cover = getFilmCover("scenario_coeur_fidele_1923");
+  assert.ok(cover);
+  assert.equal(cover.file, "Cœur_fidèle_(1923),_affiche.jpg");
+  assert.equal(cover.lastAuthorDeath, null);
+  assert.equal(cover.width, 590);
+  assert.equal(cover.height, 801);
+  assert.equal(canEmbedCover(cover), true);
 });

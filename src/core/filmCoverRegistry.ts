@@ -900,6 +900,18 @@ export const filmCovers: readonly FilmCover[] = [
     "evidence": "Commons file describes movie poster; photograph dated 24 April 2025, not original publication. US no-notice tag lacks established original US publication date and underlying artwork attribution in available metadata. Film release year used provisionally, not verified poster year. Source-only.",
     "reviewedOn": "2026-12-04",
     "status": "rights-unverified-link-only"
+  },
+  {
+    "filmId": "scenario_coeur_fidele_1923",
+    "file": "Cœur_fidèle_(1923),_affiche.jpg",
+    "credit": "Attributed to Jean Epstein (film producer) by Commons; poster artist not independently identified; FilmAffinity scan",
+    "posterYear": 1923,
+    "lastAuthorDeath": null,
+    "width": 590,
+    "height": 801,
+    "evidence": "Commons revision 1157855241 identifies 1923 poster; PD-Art and pre-1931 US publication tags. Jean Epstein (d. 1953) is credited as producer, not established as designer. Origin-country artwork attribution and primary scan provenance remain pending; US preview candidate only.",
+    "reviewedOn": "2026-12-05",
+    "status": "public-domain-us"
   }
 ];
 export function getFilmCover(filmId: string): FilmCover | undefined {

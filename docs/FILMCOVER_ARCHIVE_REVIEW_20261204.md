@@ -41,3 +41,17 @@ Current count: 68 registry records, 59 configured display candidates, nine sourc
 - A Clockwork Orange (1971): https://commons.wikimedia.org/wiki/File:Clockwork_Orange_Trailer_poster.png — 852 × 476 trailer frame with US no-notice tag; not a standalone original one-sheet. Keep separate from cover register.
 
 73 records, 61 configured display candidates, 12 source-only; no new cover added in this batch. Actual image decoding and international rights remain pending. New browser test will check rendering and fallback using a synthetic local response, not claim live source delivery.
+
+## 2026-12-05: French silent cinema and source triage
+
+- Cœur fidèle (1923): https://commons.wikimedia.org/wiki/File:C%C5%93ur_fid%C3%A8le_(1923),_affiche.jpg (revision 1157855241), 590 × 801. The file describes a 1923 poster and uses US-expired and PD-Art tags; credited film producer Jean Epstein is not proof of poster-design authorship. Added to US preview candidates, pending primary scan and territorial review. Prefer a higher resolution archive scan if found.
+- Entr’acte (1924): BnF Gallica btv1b531185420, https://gallica.bnf.fr/ark:/12148/btv1b531185420 — 4,947 × 7,234 Commons reproduction of the 1924 Relâche theatre program/poster, a separate multi-act event featuring the film. No single-film cover count increase.
+- Laborer's Love (1922): https://commons.wikimedia.org/wiki/File:Advertisement_for_King_of_Comedy_and_Labourer%27s_Love,_1922.jpg — original Shenbao advertisement, 5 October 1922, Mingxing Film Company; 850 × 306, shared advertisement for two films; exclude from single-film poster count.
+- The 400 Blows / Jules and Jim: https://commons.wikimedia.org/wiki/File:Three_by_Truffaut_poster.jpg — Janus Films triple-feature poster, not individual cover. Commons US missing-notice and nonregistration claim, territory review pending.
+- The Phantom Carriage (1921): https://www.filminstitutet.se/sv/fa-kunskap-om-film/ta-del-av-filmsamlingarna/utstallningar/ — Swedish Film Institute lists an original poster in its exhibition; digitized artwork and reuse terms not established.
+- Marketa Lazarová (1967): https://www.nfa.cz/en/25847-marketa-lazarova/o-filmu — Czech National Film Archive explicitly requires permission to use its protected visual assets. Czech Post identifies Zdeněk Ziegler as poster artist (https://www.postaonline.cz/eshopfilatelie/detailProduct.html?id=133). No display entry.
+- The Killing of a Chinese Bookie (1976): https://commons.wikimedia.org/wiki/File:The_Killing_of_a_Chinese_Bookie_(1976_poster_-_Style_B).jpg — 1,912 × 2,928, Sam Shaw / Faces Distribution, Commons US missing-notice claim. No matching ID in audited core; candidate only.
+- Halloween, Dog Day Afternoon, Taxi Driver, Mean Streets and Blade Runner: searched Commons, found stills or logos, not a verified full poster. Star Wars Poster.png is a 2007 fan-made prop, not a theatrical release. Do not assign these as covers.
+- Afgrunden: Commons Der Absturz (Ludwig Wolff, DE, 1922).jpg is for a different 1922 film, despite Danish alternative title Afgrunden. Reject for the 1910 film.
+
+Registry after batch: 74 records, 62 configured display candidates, 12 link-only. This is not a territorial clearance or actual image-loading result.
