@@ -147,3 +147,6 @@
 .norwegian-visual-lab__controls button:disabled { opacity: .5; cursor: default; }
 .norwegian-visual-lab__controls button:focus-visible { outline: 2px solid var(--accent, #588bc6); outline-offset: 2px; }
 .norwegian-visual-lab__status { font-variant-numeric: tabular-nums; }
+
+.norwegian-camera-lab { margin-top: 1rem; border-top: 1px solid var(--border, rgba(130,143,157,.25)); padding-top: .8rem; overflow-wrap: anywhere; }
+.norwegian-camera-lab summary { cursor: pointer; font-weight: 650; }

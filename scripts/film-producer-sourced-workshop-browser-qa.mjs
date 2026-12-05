@@ -33,13 +33,14 @@ async function bundle(path) {
   return import("data:text/javascript;base64," + Buffer.from(result.outputFiles[0].text).toString("base64"));
 }
 
-const [data, scenarios, briefs, norwegian, practical, visual] = await Promise.all([
+const [data, scenarios, briefs, norwegian, practical, visual, camera] = await Promise.all([
   bundle("src/ui/data/scenarioProductionSourceWorkshops.ts"),
   bundle("src/ui/data/filmScenarios.ts"),
   bundle("src/ui/data/scenarioProductionBriefs.ts"),
   bundle("src/ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.ts"),
   bundle("src/ui/data/norwegianCanonPracticalExercises.ts"),
   bundle("src/core/norwegianCanonVisualLab.ts"),
+  bundle("src/core/norwegianCanonCameraLab.ts"),
 ]);
 const catalogue = scenarios.getClassicFilmScenarios();
 const draftIds = new Set(norwegian.norwegianCanonSourceWorkshops.map(w => w.scenarioId));
@@ -187,6 +188,26 @@ async function check(browser, language, item) {
       assert.equal(await status.getAttribute("data-frame"), "10");
       await lab.locator('[data-action="reset"]').click();
       assert.equal(await status.getAttribute("data-frame"), "0");
+    }
+    const cameraKind = camera.getNorwegianCameraLab(item.workshop.scenarioId);
+    const cameraPanel = panel.locator(".norwegian-camera-lab");
+    assert.equal(await cameraPanel.count(), cameraKind ? 1 : 0, label + ": camera lab scope");
+    if (cameraKind) {
+      await cameraPanel.locator("summary").click();
+      const svg = cameraPanel.locator("svg");
+      const status = cameraPanel.locator(".norwegian-camera-lab__status");
+      const first = await status.textContent();
+      for (const variant of ["a","b","a"]) {
+        await cameraPanel.locator('[data-camera-variant="' + variant + '"]').click();
+        assert.equal(await cameraPanel.locator('[aria-pressed="true"]').count(),1);
+        assert.equal(await status.getAttribute("data-camera-selected"),variant);
+        const expected = camera.cameraLabScene(cameraKind,variant);
+        assert.equal(await svg.getAttribute("viewBox"),expected.viewBox);
+        assert.equal(await svg.getAttribute("data-camera-horizon"),String(expected.horizon));
+        assert.equal(await svg.getAttribute("data-camera-occluded"),String(expected.occluded));
+        if (variant === "b") assert.notEqual(await status.textContent(),first);
+      }
+      assert.equal(await status.textContent(),first);
     }
     assert.equal(await page.evaluate(() => JSON.stringify({ ...localStorage })), before, label + ": saved progress unchanged");
     const width = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));

@@ -1,3 +1,4 @@
+import { getNorwegianCameraLab, cameraLabScene } from "./norwegianCanonCameraLab.js";
 import { getNorwegianVisualLab, clampVisualLabFrame, motionPosition, timingState, VISUAL_LAB_FRAME_COUNT } from "./norwegianCanonVisualLab.js";
 import { norwegianCanonPracticalExercises, getNorwegianCanonPracticalExercise } from "../ui/data/norwegianCanonPracticalExercises.js";
 import { norwegianCanonSourceWorkshops } from "../ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.js";
@@ -2744,4 +2745,19 @@ test("Norwegian visual lab preserves endpoints, controls frame bounds and separa
   assert.deepEqual(Array.from({length:12},(_,i)=>timingState(i,"a").reaction),Array.from({length:12},(_,i)=>timingState(i,"b").reaction));
   assert.deepEqual(Array.from({length:12},(_,i)=>i).filter(i=>timingState(i,"a").gesture),[3,4]);
   assert.deepEqual(Array.from({length:12},(_,i)=>i).filter(i=>timingState(i,"b").gesture),[8,9]);
+});
+
+test("Norwegian camera labs compare isolated framing variables on three films", () => {
+ assert.equal(getNorwegianCameraLab("scenario_fant_1937"),"framing");
+ assert.equal(getNorwegianCameraLab("scenario_betrayal_1981"),"height");
+ assert.equal(getNorwegianCameraLab("scenario_armand_2024"),"distance");
+ assert.equal(norwegianCanonSourceWorkshops.filter(w=>getNorwegianCameraLab(w.scenarioId)).length,3);
+ assert.equal(getNorwegianCameraLab("toString"),undefined);
+ assert.deepEqual(cameraLabScene("framing","a"),{viewBox:"0 0 320 180",occluded:true,horizon:65});
+ assert.deepEqual(cameraLabScene("framing","b"),{viewBox:"0 0 320 180",occluded:false,horizon:65});
+ assert.equal(cameraLabScene("height","a").horizon,116);
+ assert.equal(cameraLabScene("height","b").horizon,65);
+ assert.equal(cameraLabScene("height","a").viewBox,cameraLabScene("height","b").viewBox);
+ assert.notEqual(cameraLabScene("distance","a").viewBox,cameraLabScene("distance","b").viewBox);
+ assert.equal(cameraLabScene("distance","a").horizon,cameraLabScene("distance","b").horizon);
 });
