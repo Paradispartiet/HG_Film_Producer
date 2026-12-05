@@ -1,0 +1,51 @@
+import { useState } from "react";
+import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
+import { ORIGINAL_EDIT, moveEditingShot, editingOrderKey, type EditingLabKind, type EditingOrder, type EditingShot } from "../../core/norwegianCanonEditingLab";
+
+type ShotText = Readonly<Record<EditingShot,string>>;
+type Copy = {title:string;note:string;earlier:string;later:string;reset:string;position:string;opening:string;ending:string;chronology:ShotText;suspense:ShotText;chronologyFirst:ShotText;suspenseFirst:ShotText};
+const labels: Record<FilmWorkLanguage,Copy> = {
+ en:{title:"Interactive editing bench",note:"Move the three original storyboard shots. The images stay identical; only their order changes. This is an invented exercise, not an edit of the film.",earlier:"Move earlier",later:"Move later",reset:"Restore original order",position:"Shot",opening:"Opening",ending:"Ending",chronology:{a:"A letter is written",b:"A walk to the door",c:"An empty desk"},suspense:{a:"An unexplained footprint",b:"A neutral face",c:"An empty landscape"},chronologyFirst:{a:"Starting with writing establishes an action before its aftermath.",b:"Starting with departure creates a question about what preceded it.",c:"Starting with the empty desk suggests an absence before its possible cause."},suspenseFirst:{a:"The clue appears before a response, inviting the viewer to interpret the face in relation to it.",b:"The face comes first, leaving the viewer to search for what it might be responding to.",c:"The empty landscape establishes a space before the viewer knows what to look for."}},
+ nb:{title:"Interaktivt klippebord",note:"Flytt de tre egne storyboardbildene. Bildene er identiske; bare rekkefølgen endres. Dette er en oppdiktet øvelse, ikke et omklipp av filmen.",earlier:"Flytt tidligere",later:"Flytt senere",reset:"Gjenopprett rekkefølgen",position:"Bilde",opening:"Åpning",ending:"Avslutning",chronology:{a:"Et brev skrives",b:"En person går mot døren",c:"Et tomt skrivebord"},suspense:{a:"Et uforklarlig fotavtrykk",b:"Et nøytralt ansikt",c:"Et tomt landskap"},chronologyFirst:{a:"Å begynne med skrivingen etablerer en handling før ettervirkningen.",b:"Å begynne med avreisen skaper et spørsmål om hva som gikk forut.",c:"Å begynne med det tomme skrivebordet antyder et fravær før en mulig årsak."},suspenseFirst:{a:"Sporet vises før reaksjonen; publikum kan tolke ansiktet i lys av sporet.",b:"Ansiktet vises først, og publikum må lete etter hva personen kan reagere på.",c:"Det tomme landskapet etablerer et rom før publikum vet hva de skal se etter."}},
+ fr:{title:"Table de montage interactive",note:"Déplacez trois images de storyboard originales. Les images restent identiques ; seul leur ordre change. Exercice inventé, sans remontage du film.",earlier:"Déplacer avant",later:"Déplacer après",reset:"Rétablir l’ordre initial",position:"Plan",opening:"Ouverture",ending:"Fin",chronology:{a:"Une lettre est écrite",b:"Une personne va vers la porte",c:"Un bureau vide"},suspense:{a:"Une empreinte inexpliquée",b:"Un visage neutre",c:"Un paysage vide"},chronologyFirst:{a:"Commencer par l’écriture établit une action avant ses suites.",b:"Commencer par le départ pose la question de ce qui le précède.",c:"Commencer par le bureau vide suggère une absence avant sa cause possible."},suspenseFirst:{a:"L’indice précède la réaction et invite à interpréter le visage en fonction de lui.",b:"Le visage vient en premier, invitant à chercher ce qui pourrait provoquer sa réaction.",c:"Le paysage vide établit un espace avant que le public sache quoi chercher."}},
+ pt:{title:"Mesa de montagem interativa",note:"Mova três imagens originais de storyboard. As imagens mantêm-se iguais; só a ordem muda. Exercício inventado, não uma remontagem do filme.",earlier:"Mover para antes",later:"Mover para depois",reset:"Repor ordem inicial",position:"Plano",opening:"Abertura",ending:"Final",chronology:{a:"Uma carta é escrita",b:"Uma pessoa vai até à porta",c:"Uma secretária vazia"},suspense:{a:"Uma pegada inexplicada",b:"Um rosto neutro",c:"Uma paisagem vazia"},chronologyFirst:{a:"Começar pela escrita estabelece uma ação antes das suas consequências.",b:"Começar pela partida levanta a questão do que a precedeu.",c:"Começar pela secretária vazia sugere uma ausência antes da sua possível causa."},suspenseFirst:{a:"A pista precede a reação e convida a interpretar o rosto em função dela.",b:"O rosto vem primeiro, convidando a procurar o que pode provocar a reação.",c:"A paisagem vazia estabelece um espaço antes de o público saber o que procurar."}},
+};
+function ShotDrawing({kind,shot}:{kind:EditingLabKind;shot:EditingShot}) {
+ return <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false">
+  <rect width="160" height="100" fill="#263647"/>
+  {kind==="chronology" ? (shot==="b" ? <>
+   <rect x="105" y="9" width="39" height="83" fill="#806c57" stroke="#c8b397" strokeWidth="3"/><circle cx="136" cy="51" r="2.5" fill="#e6d3a0"/>
+   <circle cx="69" cy="25" r="10" fill="#dbc1a2"/><path d="M69 36V64L54 89M69 64L91 84M69 40L88 51" stroke="#d1a569" strokeWidth="6" strokeLinecap="round" fill="none"/>
+  </> : <>
+   <path d="M0 57H160V100H0Z" fill="#94785f"/>
+   {shot==="a" && <><path d="M47 61L95 51L112 84L62 94Z" fill="#e9e0cc"/><path d="M67 67L94 61M70 73L97 67M73 79L94 74" stroke="#697687" strokeWidth="2"/><path d="M110 53L82 75" stroke="#d6ae83" strokeWidth="9" strokeLinecap="round"/><path d="M98 63L84 76" stroke="#202733" strokeWidth="3"/></>}
+   <rect x="15" y="17" width="42" height="28" fill="#94afc2" stroke="#506878" strokeWidth="3"/>
+  </>) : (shot==="a" ? <>
+   <rect width="160" height="100" fill="#bdc7cb"/>
+   <g transform="translate(80 52) rotate(-25)" fill="#53677a"><ellipse cy="-13" rx="12" ry="20"/><ellipse cy="14" rx="8" ry="10"/></g>
+  </> : shot==="b" ? <>
+   <ellipse cx="80" cy="49" rx="34" ry="40" fill="#d2b39a"/><path d="M49 31Q50 8 80 8Q107 10 112 35L96 22L65 24Z" fill="#51463e"/><path d="M65 45H71M89 45H95M74 65H86" stroke="#39414b" strokeWidth="3" strokeLinecap="round"/>
+  </> : <>
+   <path d="M0 59L41 24L73 52L115 14L160 59V100H0Z" fill="#91a2ae"/><path d="M0 75L65 62L160 71V100H0Z" fill="#d7dfe0"/>
+  </>)}
+ </svg>;
+}
+export function NorwegianCanonEditingLab({kind,language}:{readonly kind:EditingLabKind;readonly language:FilmWorkLanguage}) {
+ const [order,setOrder]=useState<EditingOrder>(ORIGINAL_EDIT);
+ const ui=labels[language], shots=ui[kind], first=kind==="chronology"?ui.chronologyFirst:ui.suspenseFirst;
+ return <details className="norwegian-editing-lab" data-editing-kind={kind}>
+  <summary>{ui.title}</summary><p>{ui.note}</p>
+  <div className="norwegian-editing-lab__strip" data-editing-order={editingOrderKey(order)}>
+   {order.map((shot,index)=><div className="norwegian-editing-lab__shot" key={shot} data-shot={shot}>
+    <ShotDrawing kind={kind} shot={shot}/>
+    <strong>{ui.position} {index+1} · {shots[shot]}</strong>
+    <div className="norwegian-visual-lab__controls">
+     <button type="button" data-move="earlier" disabled={index===0} onClick={()=>setOrder(old=>moveEditingShot(old,index,-1))}>{ui.earlier}</button>
+     <button type="button" data-move="later" disabled={index===2} onClick={()=>setOrder(old=>moveEditingShot(old,index,1))}>{ui.later}</button>
+    </div>
+   </div>)}
+  </div>
+  <div className="norwegian-visual-lab__controls"><button type="button" data-editing-reset onClick={()=>setOrder(ORIGINAL_EDIT)}>{ui.reset}</button></div>
+  <p className="norwegian-editing-lab__status" role="status" aria-live="polite">{ui.opening}: {shots[order[0]]}. {first[order[0]]} {ui.ending}: {shots[order[2]]}.</p>
+ </details>;
+}

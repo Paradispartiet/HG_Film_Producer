@@ -33,7 +33,7 @@ async function bundle(path) {
   return import("data:text/javascript;base64," + Buffer.from(result.outputFiles[0].text).toString("base64"));
 }
 
-const [data, scenarios, briefs, norwegian, practical, visual, camera, light] = await Promise.all([
+const [data, scenarios, briefs, norwegian, practical, visual, camera, light, editing] = await Promise.all([
   bundle("src/ui/data/scenarioProductionSourceWorkshops.ts"),
   bundle("src/ui/data/filmScenarios.ts"),
   bundle("src/ui/data/scenarioProductionBriefs.ts"),
@@ -42,6 +42,7 @@ const [data, scenarios, briefs, norwegian, practical, visual, camera, light] = a
   bundle("src/core/norwegianCanonVisualLab.ts"),
   bundle("src/core/norwegianCanonCameraLab.ts"),
   bundle("src/core/norwegianCanonLightLab.ts"),
+  bundle("src/core/norwegianCanonEditingLab.ts"),
 ]);
 const catalogue = scenarios.getClassicFilmScenarios();
 const draftIds = new Set(norwegian.norwegianCanonSourceWorkshops.map(w => w.scenarioId));
@@ -227,6 +228,29 @@ async function check(browser, language, item) {
         assert.equal(await svg.getAttribute("data-shadow-opacity"),String(expected.shadowOpacity));
         if (variant === "b") assert.notEqual(await status.textContent(),first);
       }
+      assert.equal(await status.textContent(),first);
+    }
+    const editingKind = editing.getNorwegianEditingLab(item.workshop.scenarioId);
+    const editingPanel = panel.locator(".norwegian-editing-lab");
+    assert.equal(await editingPanel.count(), editingKind ? 1 : 0, label + ": editing lab scope");
+    if (editingKind) {
+      await editingPanel.locator("summary").click();
+      const strip = editingPanel.locator(".norwegian-editing-lab__strip");
+      const status = editingPanel.locator(".norwegian-editing-lab__status");
+      const first = await status.textContent();
+      assert.equal(await strip.getAttribute("data-editing-order"),"abc");
+      assert.equal(await strip.locator('[data-shot="a"] [data-move="earlier"]').isDisabled(),true);
+      assert.equal(await strip.locator('[data-shot="c"] [data-move="later"]').isDisabled(),true);
+      await strip.locator('[data-shot="c"] [data-move="earlier"]').click();
+      assert.equal(await strip.getAttribute("data-editing-order"),"acb");
+      await strip.locator('[data-shot="c"] [data-move="earlier"]').click();
+      assert.equal(await strip.getAttribute("data-editing-order"),"cab");
+      assert.notEqual(await status.textContent(),first);
+      assert.deepEqual(await strip.locator("[data-shot]").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-shot"))),["c","a","b"]);
+      await strip.locator('[data-shot="c"] [data-move="later"]').click();
+      assert.equal(await strip.getAttribute("data-editing-order"),"acb");
+      await editingPanel.locator("[data-editing-reset]").click();
+      assert.equal(await strip.getAttribute("data-editing-order"),"abc");
       assert.equal(await status.textContent(),first);
     }
     assert.equal(await page.evaluate(() => JSON.stringify({ ...localStorage })), before, label + ": saved progress unchanged");

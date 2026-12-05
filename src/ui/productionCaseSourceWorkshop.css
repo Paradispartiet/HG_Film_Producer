@@ -153,3 +153,10 @@
 
 .norwegian-light-lab { margin-top: 1rem; border-top: 1px solid var(--border, rgba(130,143,157,.25)); padding-top: .8rem; overflow-wrap: anywhere; }
 .norwegian-light-lab summary { cursor: pointer; font-weight: 650; }
+
+.norwegian-editing-lab { margin-top: 1rem; border-top: 1px solid var(--border, rgba(130,143,157,.25)); padding-top: .8rem; overflow-wrap: anywhere; }
+.norwegian-editing-lab summary { cursor: pointer; font-weight: 650; }
+.norwegian-editing-lab__strip { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .65rem; }
+.norwegian-editing-lab__shot { min-width: 0; padding: .5rem; border: 1px solid var(--border,rgba(130,143,157,.35)); border-radius: .5rem; }
+.norwegian-editing-lab__shot svg { display: block; width: 100%; height: auto; margin-bottom: .5rem; border-radius: .3rem; }
+.norwegian-editing-lab__shot button { flex: 1 1 auto; }

@@ -140,3 +140,8 @@ Three localized schematic A/B comparisons: Fant (foreground obstruction versus o
 ### Interactive lighting laboratory (4.1)
 
 Two localized schematic comparisons: Døden er et kjærtegn (front versus side light with fixed illustrative shadow opacity) and Den stygge stesøsteren (fill amount with fixed key-light direction). Original SVG studies, not reconstructed film stills or calibrated physical lighting. Existing button and image styling reused; no scoring, recording or persistence. Model and browser assertions cover exact scope, isolated parameters, reversible selection and unchanged storage. Full CI and independent editorial review pending; stacked separately on 4.0.
+
+
+### Interactive editing bench (4.2)
+
+Two localized three-shot storyboard exercises: Reprise (chronology and the anticipation of absence) and Kalde spor (clue, expression and landscape). All six permutations are reachable via earlier/later buttons; a reset restores the original order. Drawings are original schematic images, not film footage, and feedback describes the opening and ending without treating interpretation as a single scored answer. Local state only. Existing visual-lab styles are reused; layouts wrap on narrow screens. Model assertions cover permutation completeness and immutability; browser assertions cover actual order, boundary controls, reset and unchanged storage. Full CI and editorial review pending. Stacked separately on 4.1.
