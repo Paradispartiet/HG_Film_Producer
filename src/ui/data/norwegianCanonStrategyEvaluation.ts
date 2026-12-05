@@ -1,4 +1,5 @@
-import type { WorkshopText, SourceBackedCaseWorkshop, WorkshopQuestion, WorkshopOption } from './scenarioProductionSourceWorkshops.js';
+import type { WorkshopText, SourceBackedCaseWorkshop } from './scenarioProductionSourceWorkshops.js';
+import { evaluateWorkshopStrategy } from './workshopStrategyEvaluation.js';
 
 // Integrated reference strategies for hypothetical exercises; not historical production findings.
 export const norwegianCanonReferenceStrategies: Readonly<Partial<Record<string, WorkshopText>>> = {
@@ -196,19 +197,9 @@ export const norwegianCanonReferenceStrategies: Readonly<Partial<Record<string, 
   }
 };
 
-// This evaluates alignment with the exercise's reference goals, not artistic merit.
+// Retain the Norwegian-specific reference text and use the shared evaluator.
 export function evaluateNorwegianCanonStrategy(workshop: SourceBackedCaseWorkshop, selections: Readonly<Record<string, string>>) {
   const reference = norwegianCanonReferenceStrategies[workshop.scenarioId];
-  if (!reference || workshop.questions.length !== 3) return null;
-  const decisions: { question: WorkshopQuestion; selected: WorkshopOption; recommended: WorkshopOption }[] = [];
-  for (const question of workshop.questions) {
-    const selected = question.options.find(option => option.id === selections[question.id]);
-    const recommended = question.options.find(option => option.id === question.bestSupportedOptionId);
-    if (!selected || !recommended) return null;
-    decisions.push({ question, selected, recommended });
-  }
-  const aligned = decisions.filter(d => d.selected.id === d.recommended.id);
-  const revisions = decisions.filter(d => d.selected.id !== d.recommended.id);
-  const alignment = revisions.length === 0 ? "aligned" : aligned.length === 0 ? "alternative" : "mixed";
-  return { reference, alignment, aligned, revisions } as const;
+  const evaluation = evaluateWorkshopStrategy(workshop, selections);
+  return reference && evaluation ? { reference, ...evaluation } : null;
 }

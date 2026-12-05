@@ -1,3 +1,4 @@
+import { evaluateWorkshopStrategy } from "../ui/data/workshopStrategyEvaluation.js";
 import { evaluateNorwegianCanonStrategy, norwegianCanonReferenceStrategies } from "../ui/data/norwegianCanonStrategyEvaluation.js";
 import { norwegianCanonStrategyReflection } from "../ui/data/norwegianCanonStrategyReflection.js";
 import { norwegianCanonSourceWorkshops } from "../ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.js";
@@ -2755,4 +2756,36 @@ test("Norwegian strategy evaluation covers all 864 valid combinations and reject
     });
     assert.equal(new Set(texts).size, 32);
   }
+});
+
+test("Shared strategy evaluator covers all 17,442 combinations across 646 registered workshops", () => {
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 646);
+  let total = 0;
+  for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
+    assert.equal(workshop.questions.length, 3);
+    const [a, b, c] = workshop.questions;
+    assert.equal(evaluateWorkshopStrategy(workshop, {}), null);
+    assert.equal(evaluateWorkshopStrategy(workshop, { [a.id]: a.bestSupportedOptionId, [b.id]: b.bestSupportedOptionId }), null);
+    assert.equal(evaluateWorkshopStrategy(workshop, { [a.id]: "invalid", [b.id]: b.bestSupportedOptionId, [c.id]: c.bestSupportedOptionId }), null);
+    const counts = { aligned: 0, mixed: 0, alternative: 0 };
+    for (const x of a.options) for (const y of b.options) for (const z of c.options) {
+      const choices: Record<string, string> = { [a.id]: x.id, [b.id]: y.id, [c.id]: z.id };
+      const result = evaluateWorkshopStrategy(workshop, choices);
+      assert.ok(result, workshop.scenarioId);
+      assert.equal(result.decisions.length, 3);
+      const mismatches = workshop.questions.filter(q => choices[q.id] !== q.bestSupportedOptionId);
+      assert.deepEqual(result.revisions.map(d => d.question.id), mismatches.map(q => q.id));
+      assert.equal(result.alignment, mismatches.length === 0 ? "aligned" : mismatches.length === 3 ? "alternative" : "mixed");
+      for (const [index, decision] of result.decisions.entries()) {
+        assert.equal(decision.question, workshop.questions[index]);
+        assert.equal(decision.selected.id, choices[decision.question.id]);
+        assert.equal(decision.recommended.id, decision.question.bestSupportedOptionId);
+        for (const sourceId of decision.question.sourceIds) assert.ok(workshop.sources.some(s => s.id === sourceId));
+      }
+      counts[result.alignment]++;
+      total++;
+    }
+    assert.deepEqual(counts, { aligned: 1, mixed: 18, alternative: 8 });
+  }
+  assert.equal(total, 17442);
 });

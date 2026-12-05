@@ -1,5 +1,6 @@
 import { norwegianCanonSourceWorkshops } from "../data/scenarioProductionSourceWorkshopsNorwegianCanon";
 import { useState } from "react";
+import { evaluateWorkshopStrategy } from "../data/workshopStrategyEvaluation";
 import { evaluateNorwegianCanonStrategy } from "../data/norwegianCanonStrategyEvaluation";
 import { norwegianCanonStrategyReflection } from "../data/norwegianCanonStrategyReflection";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
@@ -93,6 +94,13 @@ const evaluationCopy: Record<FilmWorkLanguage, Record<"title" | "aligned" | "mix
   pt: { title: "Avaliação da sua estratégia", aligned: "As três escolhas correspondem aos objetivos do exercício.", mixed: "Algumas escolhas correspondem aos objetivos; examine os compromissos das restantes.", alternative: "As suas escolhas seguem outra abordagem que a proposta pelo exercício; examine os compromissos antes de decidir.", reference: "Como funciona a estratégia de referência", revisions: "Escolhas a reconsiderar", selected: "A sua escolha", recommendation: "Revisão sugerida", caveat: "Este retorno refere-se aos objetivos do exercício, não a uma nota artística nem a uma prova histórica." },
 };
 
+const atlasStrategyCopy: Record<FilmWorkLanguage, Record<"reference" | "reflection" | "missingConsequence" | "reason", string>> = {
+  en: { reference: "Reference choices and existing source-based reasoning", reflection: "How would your three choices work together in a single scene? Which department would you coordinate with first, and what would you test before committing?", missingConsequence: "An individual consequence has not yet been authored for this alternative.", reason: "Existing reasoning for the recommended choice" },
+  nb: { reference: "Anbefalte valg og eksisterende kildebegrunnelser", reflection: "Hvordan ville de tre valgene fungere sammen i én scene? Hvilken fagavdeling ville du samarbeide med først, og hva ville du teste før du bestemmer deg?", missingConsequence: "En individuell konsekvensforklaring er ennå ikke skrevet for dette alternativet.", reason: "Eksisterende begrunnelse for det anbefalte valget" },
+  fr: { reference: "Choix de référence et justifications documentées existantes", reflection: "Comment vos trois choix fonctionneraient-ils dans une même scène ? Avec quel département collaboreriez-vous en premier et que testeriez-vous avant de décider ?", missingConsequence: "Une conséquence individuelle n’a pas encore été rédigée pour cette option.", reason: "Justification existante du choix recommandé" },
+  pt: { reference: "Escolhas de referência e justificações documentadas existentes", reflection: "Como funcionariam as três escolhas numa única cena? Com que departamento colaboraria primeiro e o que testaria antes de decidir?", missingConsequence: "Ainda não foi redigida uma consequência individual para esta alternativa.", reason: "Justificação existente da escolha recomendada" },
+};
+
 export function ScenarioProductionSourceWorkshop({
   scenarioId,
   language,
@@ -114,7 +122,11 @@ export function ScenarioProductionSourceWorkshop({
   const isNorwegianDraft = norwegianCanonSourceWorkshops.some(candidate => candidate.scenarioId === workshop.scenarioId);
   const feedback = workshopOverride || isNorwegianDraft ? candidateFeedback[language] : ui;
   const strategyReflection = isNorwegianDraft ? norwegianCanonStrategyReflection[workshop.scenarioId] : undefined;
-  const evaluation = isNorwegianDraft ? evaluateNorwegianCanonStrategy(workshop, selections) : null;
+  // Only registered atlas workshops receive the international extension. Studio overrides retain existing behavior.
+  const isInternationalAtlas = !isNorwegianDraft && !workshopOverride && workshop.questions.length === 3;
+  const norwegianEvaluation = isNorwegianDraft ? evaluateNorwegianCanonStrategy(workshop, selections) : null;
+  const evaluation = norwegianEvaluation ?? (isInternationalAtlas ? evaluateWorkshopStrategy(workshop, selections) : null);
+  const strategyEnabled = Boolean(strategyReflection) || isInternationalAtlas;
   const strategyDecisions = workshop.questions.map(question => ({ question, option: question.options.find(option => option.id === selections[question.id]) }));
 
   return (
@@ -130,7 +142,7 @@ export function ScenarioProductionSourceWorkshop({
           const selected = selections[question.id];
           const supported = selected ? isBestSupportedWorkshopOption(question, selected) : null;
           const selectedOption = question.options.find(option => option.id === selected);
-          const consequence = isNorwegianDraft ? selectedOption?.consequence?.[language] : undefined;
+          const consequence = strategyEnabled ? selectedOption?.consequence?.[language] : undefined;
           const recommended = question.options.find(option => option.id === question.bestSupportedOptionId);
           const sourceLinks = question.sourceIds.map((id) =>
             workshop.sources.find((source) => source.id === id)
@@ -170,7 +182,7 @@ export function ScenarioProductionSourceWorkshop({
                   <p className="scenario-source-workshop__explanation">{question.explanation[language]}</p>
                 </div>
               ) : null}
-              {isNorwegianDraft && selectedOption && question.options.every(option => option.id === question.bestSupportedOptionId || option.consequence?.[language]) && (
+              {strategyEnabled && selectedOption && (
                 <details className="scenario-source-workshop__comparison">
                   <summary>{comparisonCopy[language].title}</summary>
                   <ol>
@@ -179,7 +191,7 @@ export function ScenarioProductionSourceWorkshop({
                         <div className="scenario-source-workshop__comparison-label">{option.label[language]}</div>
                         {option.id === selected && <small className="scenario-source-workshop__comparison-chosen">{comparisonCopy[language].chosen}</small>}
                         {option.id === question.bestSupportedOptionId && <small className="scenario-source-workshop__comparison-recommended">{comparisonCopy[language].recommended}</small>}
-                        <p>{option.id === question.bestSupportedOptionId ? comparisonCopy[language].rationale : option.consequence?.[language]}</p>
+                        <p>{option.id === question.bestSupportedOptionId ? comparisonCopy[language].rationale : option.consequence?.[language] ?? atlasStrategyCopy[language].missingConsequence}</p>
                       </li>
                     ))}
                   </ol>
@@ -200,7 +212,7 @@ export function ScenarioProductionSourceWorkshop({
           );
         })}
       </div>
-      {strategyReflection && (
+      {strategyEnabled && (
         <section className="scenario-source-workshop__strategy" aria-label={strategyCopy[language].title}>
           <h5>{strategyCopy[language].title}</h5>
           <p className="scenario-source-workshop__strategy-progress" role="status">{strategyCopy[language].progress}: {strategyDecisions.filter(decision => decision.option).length} / {strategyDecisions.length}</p>
@@ -219,8 +231,27 @@ export function ScenarioProductionSourceWorkshop({
                 <section className="scenario-source-workshop__evaluation" aria-label={evaluationCopy[language].title}>
                   <h6>{evaluationCopy[language].title}</h6>
                   <p className="scenario-source-workshop__evaluation-alignment" data-alignment={evaluation.alignment} role="status">{evaluationCopy[language][evaluation.alignment]}</p>
-                  <h6>{evaluationCopy[language].reference}</h6>
-                  <p className="scenario-source-workshop__evaluation-reference">{evaluation.reference[language]}</p>
+                  {norwegianEvaluation ? (
+                    <>
+                      <h6>{evaluationCopy[language].reference}</h6>
+                      <p className="scenario-source-workshop__evaluation-reference">{norwegianEvaluation.reference[language]}</p>
+                    </>
+                  ) : (
+                    <>
+                      <h6>{atlasStrategyCopy[language].reference}</h6>
+                      <ol className="scenario-source-workshop__evaluation-source-references">
+                        {evaluation.decisions.map(({ question, recommended }) => (
+                          <li key={question.id} data-question-id={question.id}>
+                            <p className="scenario-source-workshop__evaluation-reference-choice">{recommended.label[language]}</p>
+                            <p className="scenario-source-workshop__evaluation-reference-reason">{question.explanation[language]}</p>
+                            {question.sourceIds.map(id => workshop.sources.find(source => source.id === id)).filter(source => source !== undefined).map(source => (
+                              <a key={source.id} href={source.url} target="_blank" rel="noreferrer">{source.title}</a>
+                            ))}
+                          </li>
+                        ))}
+                      </ol>
+                    </>
+                  )}
                   {evaluation.revisions.length > 0 && (
                     <>
                       <h6>{evaluationCopy[language].revisions}</h6>
@@ -228,7 +259,7 @@ export function ScenarioProductionSourceWorkshop({
                         {evaluation.revisions.map(({ question, selected, recommended }) => (
                           <li key={question.id} data-question-id={question.id}>
                             <p className="scenario-source-workshop__evaluation-selected">{evaluationCopy[language].selected}: {selected.label[language]}</p>
-                            {selected.consequence && <p className="scenario-source-workshop__evaluation-impact">{selected.consequence[language]}</p>}
+                            {selected.consequence ? <p className="scenario-source-workshop__evaluation-impact">{selected.consequence[language]}</p> : <p className="scenario-source-workshop__evaluation-existing-reason"><small>{atlasStrategyCopy[language].reason}</small> {question.explanation[language]}</p>}
                             <p className="scenario-source-workshop__evaluation-recommendation">{evaluationCopy[language].recommendation}: {recommended.label[language]}</p>
                           </li>
                         ))}
@@ -239,7 +270,7 @@ export function ScenarioProductionSourceWorkshop({
                 </section>
               )}
               <h6>{strategyCopy[language].reflection}</h6>
-              <p className="scenario-source-workshop__strategy-reflection">{strategyReflection[language]}</p>
+              <p className="scenario-source-workshop__strategy-reflection">{strategyReflection?.[language] ?? atlasStrategyCopy[language].reflection}</p>
               <p>{strategyCopy[language].revise}</p>
             </div>
           )}
