@@ -135,3 +135,7 @@ The shared comparison, three-choice summary and goal-relative evaluator are enab
 ### International depth (4.2, batch 1)
 
 Adds an optional overlay for Festen, Waltz with Bashir, Tangerine, Cure and The Host: 30 alternative-specific consequences, five synthesis prompts and five integrated reference strategies in four languages (160 localized texts). The overlay leaves the original source records, questions, labels and answer keys intact. Reference synthesis is pedagogical analysis, not newly established historical evidence; original question-level sources remain visible. Exact alternative identity and multilingual coverage assertions plus browser checks added. Runtime and editorial review remain pending. Remaining international films: 609.
+
+### International depth (4.2, batch 2)
+
+Adds Still Life, Platform, Raise the Red Lantern, A City of Sadness and Vive L’Amour. The overlay now covers ten international films with 60 alternative-specific consequences, ten reflection prompts and ten integrated reference strategies (320 localized texts). The original questions, source records and answer keys remain intact. Fixed strict TypeScript diagnostics reported by run 47492266071 on the preceding branch: explicit ESM import extension, checked question tuple members and typed localized text extraction. Runtime and editorial checks remain pending. Remaining international films: 604.

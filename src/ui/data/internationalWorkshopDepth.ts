@@ -267,6 +267,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Efeitos sem reações familiares enfraqueceriam as referências humanas que dão significado dramático à criatura."
       }
     }
+  },
+  "scenario_still_life_2006": {
+    "reflection": {
+      "nb": "Hvordan kan stedsopptak, dokumentarobservasjon og surrealistiske innslag sammen uttrykke et landskap i rask forandring?",
+      "en": "How can location shooting, documentary observation and surreal elements together express a rapidly changing landscape?",
+      "fr": "Comment tournage sur place, observation documentaire et éléments surréalistes expriment-ils ensemble un paysage en mutation rapide ?",
+      "pt": "Como podem filmagem no local, observação documental e elementos surrealistas expressar uma paisagem em rápida transformação?"
+    },
+    "reference": {
+      "nb": "Fleksible opptak kan registrere faktiske endringer i landskapet. Observasjonene kan inspirere fiktive handlinger, mens et surrealistisk innslag uttrykker fremmedgjøring uten å bli historisk bevis.",
+      "en": "Flexible shooting can capture actual changes in the landscape. Observations can inspire fiction, while a surreal element expresses dislocation without becoming historical evidence.",
+      "fr": "Un tournage souple peut saisir les transformations réelles. L’observation peut inspirer la fiction, tandis qu’un élément surréaliste exprime le désarroi sans devenir une preuve historique.",
+      "pt": "Uma filmagem flexível pode registar mudanças reais. A observação pode inspirar a ficção, enquanto um elemento surrealista exprime estranheza sem constituir prova histórica."
+    },
+    "consequences": {
+      "still-life-location/fixed-studio": {
+        "nb": "En uforanderlig studioby ville gi kontroll, men fjerne muligheten til å registrere pågående riving og nybygging.",
+        "en": "An unchanging studio town would offer control but remove opportunities to record ongoing demolition and construction.",
+        "fr": "Une ville de studio immuable offrirait du contrôle mais empêcherait de saisir démolitions et constructions en cours.",
+        "pt": "Uma cidade de estúdio imutável daria controlo mas impediria registar demolições e construções em curso."
+      },
+      "still-life-location/archive-only": {
+        "nb": "Arkivbilder fra andre byer kan gi historisk kontrast, men kan ikke erstatte de konkrete stedene figurene beveger seg gjennom.",
+        "en": "Archives from other cities can offer historical contrast but cannot replace the specific places the characters move through.",
+        "fr": "Des archives d’autres villes peuvent offrir un contraste historique mais ne remplacent pas les lieux précis traversés par les personnages.",
+        "pt": "Arquivos de outras cidades podem oferecer contraste histórico mas não substituem os lugares concretos percorridos pelas personagens."
+      },
+      "still-life-diptych/literal-proof": {
+        "nb": "Å behandle oppdiktede handlinger som dokumentasjon ville viske ut forskjellen mellom observerte forhold og dramatiserte hendelser.",
+        "en": "Treating invented actions as records would erase the distinction between observed conditions and dramatized events.",
+        "fr": "Traiter les actions inventées comme documents effacerait la distinction entre conditions observées et événements dramatisés.",
+        "pt": "Tratar ações inventadas como registos apagaria a distinção entre condições observadas e acontecimentos dramatizados."
+      },
+      "still-life-diptych/ignore-observation": {
+        "nb": "Å isolere prosjektene helt ville avskjære fiksjonen fra de konkrete miljøene og menneskelige erfaringene som kunne inspirere den.",
+        "en": "Keeping the projects entirely separate would cut fiction off from the settings and human experiences that could inspire it.",
+        "fr": "Isoler entièrement les projets couperait la fiction des milieux et expériences humaines susceptibles de l’inspirer.",
+        "pt": "Isolar totalmente os projetos afastaria a ficção dos ambientes e experiências humanas que a poderiam inspirar."
+      },
+      "still-life-surreal/document-ufo": {
+        "nb": "Å lese den flygende bygningen som faktabevis ville forveksle et subjektivt uttrykk med en dokumentert hendelse.",
+        "en": "Reading the flying building as evidence would confuse subjective expression with a documented event.",
+        "fr": "Lire le bâtiment volant comme preuve confondrait expression subjective et événement documenté.",
+        "pt": "Ler o edifício voador como prova confundiria expressão subjetiva com acontecimento documentado."
+      },
+      "still-life-surreal/replace-realism": {
+        "nb": "Et rent effektspektakel ville fjerne kontrasten mellom hverdagslig observasjon og det uventede fantasibildet.",
+        "en": "An effects showcase would remove the contrast between everyday observation and the unexpected imaginary image.",
+        "fr": "Une démonstration d’effets supprimerait le contraste entre observation quotidienne et image imaginaire inattendue.",
+        "pt": "Uma demonstração de efeitos eliminaria o contraste entre observação quotidiana e imagem imaginária inesperada."
+      }
+    }
+  },
+  "scenario_platform_2000": {
+    "reflection": {
+      "nb": "Hvordan kan kameraavstand, opplevd varighet og styrt improvisasjon gi rom for både miljøet og skuespillernes bidrag?",
+      "en": "How can camera distance, experienced duration and guided improvisation leave room for both environment and performers?",
+      "fr": "Comment distance de caméra, durée vécue et improvisation dirigée laissent-elles place au milieu et aux interprètes ?",
+      "pt": "Como podem distância da câmara, duração vivida e improvisação orientada dar espaço ao ambiente e aos intérpretes?"
+    },
+    "reference": {
+      "nb": "Et vedvarende oversiktsbilde kan la publikum observere personer og omgivelser samtidig. Manusets dramatiske formål gir skuespillerne en ramme for variasjon gjennom pausene og samtalene.",
+      "en": "A sustained wide view lets viewers observe people and surroundings simultaneously. The scripted dramatic purpose gives performers a framework for variation through pauses and conversation.",
+      "fr": "Un plan large prolongé permet d’observer personnages et milieu ensemble. L’intention dramatique écrite donne aux interprètes un cadre pour varier pauses et conversations.",
+      "pt": "Um plano amplo prolongado permite observar pessoas e ambiente em simultâneo. A intenção dramática escrita dá aos intérpretes um quadro para variar pausas e conversas."
+    },
+    "consequences": {
+      "platform-distance/explanatory-closeups": {
+        "nb": "Hyppige nærbilder ville peke ut reaksjoner på forhånd og begrense publikums mulighet til å undersøke omgivelsene selv.",
+        "en": "Frequent close-ups would preselect reactions and limit viewers’ opportunity to explore the surroundings themselves.",
+        "fr": "Des gros plans fréquents présélectionneraient les réactions et limiteraient l’exploration autonome du milieu.",
+        "pt": "Grandes planos frequentes pré-selecionariam reações e limitariam a exploração autónoma do ambiente."
+      },
+      "platform-distance/constant-pov": {
+        "nb": "Én bevegelig synsvinkel ville gjøre miljøet avhengig av hva én person ser, fremfor å la flere liv utspille seg i samme bilde.",
+        "en": "One moving viewpoint would make the setting dependent on what one character sees rather than allowing several lives to unfold within one frame.",
+        "fr": "Un seul point de vue mobile subordonnerait le milieu au regard d’un personnage plutôt que de laisser plusieurs vies se déployer dans le cadre.",
+        "pt": "Um único ponto de vista móvel subordinaria o ambiente ao olhar de uma personagem em vez de deixar várias vidas decorrerem no quadro."
+      },
+      "platform-duration/rapid-montage": {
+        "nb": "En høydepunktsmontasje ville bevare hendelser, men gjøre stagnasjon og venting vanskeligere å erfare kroppslig.",
+        "en": "A highlights montage would preserve events but make stagnation and waiting harder to experience bodily.",
+        "fr": "Un montage de temps forts préserverait les événements mais rendrait stagnation et attente moins sensibles.",
+        "pt": "Uma montagem de destaques preservaria acontecimentos mas tornaria estagnação e espera menos sensíveis."
+      },
+      "platform-duration/time-caption": {
+        "nb": "En tidsplakat kan opplyse hvor lenge de venter, men erstatter erfaringen av samtalens pauser med abstrakt informasjon.",
+        "en": "A time caption can report how long they wait but substitutes abstract information for the experience of conversational pauses.",
+        "fr": "Un carton temporel indique la durée mais substitue une information abstraite à l’expérience des pauses de conversation.",
+        "pt": "Um intertítulo temporal indica a duração mas substitui a experiência das pausas da conversa por informação abstrata."
+      },
+      "platform-performance/no-script-no-purpose": {
+        "nb": "Uten dramatisk formål kan improvisasjonen miste retning, slik at langtagningen ikke utvikler den planlagte relasjonen.",
+        "en": "Without dramatic purpose, improvisation may lose direction and the long take may fail to develop the intended relationship.",
+        "fr": "Sans objectif dramatique, l’improvisation risque de perdre sa direction et le plan long de ne pas développer la relation prévue.",
+        "pt": "Sem objetivo dramático, a improvisação pode perder direção e o plano longo não desenvolver a relação prevista."
+      },
+      "platform-performance/no-variation": {
+        "nb": "Et absolutt krav om identiske ord kan gi kontinuitet, men hindre skuespillernes språklige og rytmiske bidrag.",
+        "en": "An absolute requirement for identical wording can provide continuity but prevent performers’ linguistic and rhythmic contributions.",
+        "fr": "L’exigence absolue de mots identiques peut assurer la continuité mais empêcher les apports linguistiques et rythmiques des interprètes.",
+        "pt": "Exigir palavras idênticas pode assegurar continuidade mas impedir contribuições linguísticas e rítmicas dos intérpretes."
+      }
+    }
+  },
+  "scenario_raise_the_red_lantern_1991": {
+    "reflection": {
+      "nb": "Hvordan kan faste gårdsbilder og selektive røde lanterner synliggjøre maktforhold uten at det filmskapte ritualet fremstilles som universell historie?",
+      "en": "How can fixed courtyard framing and selective red lanterns reveal power without presenting the invented ritual as universal history?",
+      "fr": "Comment cadres fixes de la cour et lanternes rouges sélectives révèlent-ils le pouvoir sans présenter le rituel inventé comme histoire universelle ?",
+      "pt": "Como podem enquadramentos fixos do pátio e lanternas vermelhas seletivas revelar poder sem apresentar o ritual inventado como história universal?"
+    },
+    "reference": {
+      "nb": "Gjentatte arkitektoniske komposisjoner kan gjøre små endringer i rødt lys og personplassering betydningsfulle. Ritualets symbolske funksjon kan analyseres samtidig som historiske skikker undersøkes separat.",
+      "en": "Recurring architectural compositions make small changes in red light and blocking meaningful. The ritual’s symbolic function can be analyzed while historical practices are investigated separately.",
+      "fr": "Les compositions architecturales récurrentes donnent du sens aux variations de lumière rouge et de placement. La fonction symbolique du rituel peut être étudiée séparément des pratiques historiques.",
+      "pt": "Composições arquitetónicas recorrentes dão sentido a mudanças de luz vermelha e marcação. A função simbólica do ritual pode ser analisada separadamente das práticas históricas."
+    },
+    "consequences": {
+      "lantern-architecture/isolated-faces": {
+        "nb": "Tette ansiktsbilder kan uttrykke følelser, men gjør murenes og inngangenes begrensning av bevegelse mindre synlig.",
+        "en": "Tight facial close-ups can express emotion but make walls and entrances less visible as constraints on movement.",
+        "fr": "Les gros plans du visage expriment l’émotion mais rendent moins visibles les murs et entrées comme contraintes du mouvement.",
+        "pt": "Grandes planos faciais exprimem emoção mas tornam menos visíveis muros e entradas como restrições ao movimento."
+      },
+      "lantern-architecture/constant-tracking": {
+        "nb": "Kontinuerlig kamerabevegelse ville gjøre det vanskeligere å sammenligne de samme romlige mønstrene fra scene til scene.",
+        "en": "Continuous camera movement would make it harder to compare the same spatial patterns across scenes.",
+        "fr": "Un mouvement continu compliquerait la comparaison des mêmes motifs spatiaux d’une scène à l’autre.",
+        "pt": "O movimento contínuo da câmara dificultaria comparar os mesmos padrões espaciais entre cenas."
+      },
+      "lantern-color/uniform-red": {
+        "nb": "Hvis alle gårdsrom alltid er røde, mister lanternene mye av evnen til å markere skiftende status.",
+        "en": "If every courtyard is always red, the lanterns lose much of their ability to signal changing status.",
+        "fr": "Si toutes les cours sont toujours rouges, les lanternes perdent une grande part de leur capacité à signaler les changements de statut.",
+        "pt": "Se todos os pátios forem sempre vermelhos, as lanternas perdem grande parte da capacidade de assinalar mudanças de estatuto."
+      },
+      "lantern-color/random-palette": {
+        "nb": "Tilfeldige fargeskifter ville svekke forbindelsen mellom gjentatte komposisjoner og husholdningens maktordning.",
+        "en": "Random color changes would weaken the connection between recurring compositions and the household’s power structure.",
+        "fr": "Des changements aléatoires de couleur affaibliraient le lien entre compositions récurrentes et hiérarchie domestique.",
+        "pt": "Mudanças aleatórias de cor enfraqueceriam a ligação entre composições recorrentes e a hierarquia doméstica."
+      },
+      "lantern-ritual/universal-custom": {
+        "nb": "En udokumentert generalisering ville gjøre filmens dramatiske oppfinnelse til en uriktig historisk leksjon.",
+        "en": "An unsupported generalization would turn the film’s dramatic invention into an inaccurate historical lesson.",
+        "fr": "Une généralisation non documentée transformerait l’invention dramatique en leçon historique inexacte.",
+        "pt": "Uma generalização sem documentação transformaria a invenção dramática numa lição histórica inexata."
+      },
+      "lantern-ritual/building-proves-ritual": {
+        "nb": "Et autentisk opptakssted dokumenterer bygningen, men beviser ikke at de iscenesatte seremoniene faktisk forekom der.",
+        "en": "An authentic filming location documents the building but does not prove that the staged ceremonies occurred there.",
+        "fr": "Un lieu de tournage authentique documente le bâtiment mais ne prouve pas que les cérémonies mises en scène s’y déroulaient.",
+        "pt": "Um local de filmagem autêntico documenta o edifício mas não prova que as cerimónias encenadas ali ocorriam."
+      }
+    }
+  },
+  "scenario_a_city_of_sadness_1989": {
+    "reflection": {
+      "nb": "Hvordan kan dybdekomposisjon, synkronlyd og familiens flerspråklige perspektiv formidle historiske omveltninger uten å gjøre fiksjonen til arkivbevis?",
+      "en": "How can depth staging, synchronized sound and the multilingual family perspective convey historical upheaval without turning fiction into archival evidence?",
+      "fr": "Comment profondeur de mise en scène, son synchrone et perspective familiale multilingue transmettent-ils le bouleversement historique sans transformer la fiction en archive ?",
+      "pt": "Como podem encenação em profundidade, som síncrono e perspetiva familiar multilingue transmitir mudanças históricas sem transformar ficção em arquivo?"
+    },
+    "reference": {
+      "nb": "Handlinger i dybden kan gi familiemedlemmene forskjellige posisjoner i samme rom. Synkronlyd kan bevare deres samtidige stemmer, mens skrift, språk og hendelser utenfor bildet gir historien flere perspektiver.",
+      "en": "Depth staging gives family members distinct positions in a shared room. Synchronized sound can preserve simultaneous voices, while writing, languages and offscreen events provide multiple perspectives.",
+      "fr": "La profondeur donne aux membres de la famille des positions distinctes dans une même pièce. Le son synchrone préserve les voix simultanées, tandis qu’écrit, langues et hors-champ multiplient les perspectives.",
+      "pt": "A profundidade dá aos familiares posições distintas num espaço comum. O som síncrono preserva vozes simultâneas, enquanto escrita, línguas e fora de campo multiplicam perspetivas."
+    },
+    "consequences": {
+      "sadness-depth/fragment-all": {
+        "nb": "Isolerte nærbilder kan tydeliggjøre enkelte reaksjoner, men skjuler hvordan avstand og samtidige handlinger former familierelasjonene.",
+        "en": "Isolated close-ups clarify individual reactions but obscure how distance and simultaneous actions shape family relationships.",
+        "fr": "Les gros plans isolés clarifient certaines réactions mais masquent le rôle des distances et actions simultanées dans les relations familiales.",
+        "pt": "Grandes planos isolados clarificam reações individuais mas ocultam como distâncias e ações simultâneas moldam relações familiares."
+      },
+      "sadness-depth/explain-relationships": {
+        "nb": "En forklarende forteller ville erstatte relasjoner som kan observeres i rommet med ferdig formulerte konklusjoner.",
+        "en": "An explanatory narrator would replace relationships observable within the room with predetermined conclusions.",
+        "fr": "Un narrateur explicatif remplacerait les relations observables dans la pièce par des conclusions prédéfinies.",
+        "pt": "Um narrador explicativo substituiria relações observáveis no espaço por conclusões predefinidas."
+      },
+      "sadness-sync/studio-replace": {
+        "nb": "Fullstendig ettersynkronisering kan gi ren tale, men risikerer å miste den faktiske rytmen i samtidige reaksjoner og romlyd.",
+        "en": "Complete dubbing can produce clean speech but risks losing the actual rhythm of simultaneous reactions and room sound.",
+        "fr": "Un doublage intégral peut clarifier la parole mais risque de perdre le rythme réel des réactions simultanées et du son ambiant.",
+        "pt": "A dobragem integral pode clarificar a fala mas arrisca perder o ritmo real das reações simultâneas e do som ambiente."
+      },
+      "sadness-sync/music-only": {
+        "nb": "Musikk alene ville fjerne språklige forskjeller og stemmenes rytme som bærer viktige deler av familiens samspill.",
+        "en": "Music alone would remove linguistic differences and vocal rhythms that carry important parts of family interaction.",
+        "fr": "La musique seule supprimerait les différences linguistiques et rythmes vocaux qui portent une part des interactions familiales.",
+        "pt": "A música sozinha eliminaria diferenças linguísticas e ritmos vocais que sustentam parte das interações familiares."
+      },
+      "sadness-history/fiction-as-record": {
+        "nb": "En fiktiv replikk behandlet som historisk utskrift ville gi manusets fortolkning en dokumentarisk autoritet den ikke har.",
+        "en": "A fictional line treated as a historical transcript would give the script’s interpretation documentary authority it does not possess.",
+        "fr": "Une réplique fictive traitée comme transcription historique donnerait à l’interprétation du scénario une autorité documentaire injustifiée.",
+        "pt": "Uma fala ficcional tratada como transcrição histórica daria à interpretação do argumento uma autoridade documental injustificada."
+      },
+      "sadness-history/erase-languages": {
+        "nb": "Én forklarende forteller ville gjøre språklige forskjeller og familiens ulike erfaringer mindre tilgjengelige for publikum.",
+        "en": "A single explanatory narrator would make linguistic differences and the family’s diverse experiences less accessible to viewers.",
+        "fr": "Un narrateur explicatif unique rendrait moins accessibles les différences linguistiques et expériences diverses de la famille.",
+        "pt": "Um único narrador explicativo tornaria menos acessíveis as diferenças linguísticas e experiências diversas da família."
+      }
+    }
+  },
+  "scenario_vive_l_amour_1994": {
+    "reflection": {
+      "nb": "Hvordan kan et uferdig opptakssted, sammenhengende skuespillerspill og sparsom omgivelseslyd sammen uttrykke ensomhet?",
+      "en": "How can an unfinished location, sustained performance and sparse environmental sound together express loneliness?",
+      "fr": "Comment un lieu inachevé, un jeu prolongé et un son ambiant discret expriment-ils ensemble la solitude ?",
+      "pt": "Como podem um local inacabado, interpretação prolongada e som ambiente discreto expressar solidão?"
+    },
+    "reference": {
+      "nb": "Et faktisk opptakssted kan endre scenens følelsesmessige retning. Langtagningen gir skuespilleren rom til å utvikle uttrykket, mens bevegelser og miljølyd kan formidle avstand uten forklarende tale.",
+      "en": "An actual location can change the scene’s emotional direction. A sustained take gives the actor room to develop expression, while movement and ambience communicate distance without explanatory speech.",
+      "fr": "Le lieu réel peut modifier la direction émotionnelle. Le plan prolongé laisse évoluer le jeu, tandis que mouvements et ambiance expriment la distance sans paroles explicatives.",
+      "pt": "O local real pode alterar a direção emocional. O plano prolongado permite desenvolver a interpretação, enquanto movimentos e ambiente transmitem distância sem fala explicativa."
+    },
+    "consequences": {
+      "vive-location/force-planned-ending": {
+        "nb": "Å skjule byggearbeidet kunne bevare manusets optimisme, men fjerne stedets mulighet til å endre scenens følelsesmessige retning.",
+        "en": "Hiding construction could preserve the script’s optimism but remove the location’s ability to alter the scene’s emotional direction.",
+        "fr": "Masquer le chantier préserverait l’optimisme du scénario mais supprimerait la capacité du lieu à infléchir l’émotion.",
+        "pt": "Ocultar as obras preservaria o otimismo do argumento mas eliminaria a capacidade do lugar de alterar a emoção."
+      },
+      "vive-location/replace-with-studio": {
+        "nb": "Et generisk studio gir kontroll over opptaket, men mister den konkrete spenningen mellom den uferdige parken og den planlagte avslutningen.",
+        "en": "A generic studio offers control but loses the specific tension between the unfinished park and the planned ending.",
+        "fr": "Un studio générique offre du contrôle mais perd la tension précise entre le parc inachevé et la fin prévue.",
+        "pt": "Um estúdio genérico oferece controlo mas perde a tensão específica entre o parque inacabado e o final previsto."
+      },
+      "vive-duration/reaction-montage": {
+        "nb": "Forhåndsbestemte korte bilder ville begrense muligheten for at følelsesforløpet oppstår gjennom skuespillerens egen timing.",
+        "en": "Predetermined brief shots would limit the emergence of emotional progression through the actor’s own timing.",
+        "fr": "Des plans brefs prédéterminés limiteraient l’émergence de la progression émotionnelle au rythme de l’interprète.",
+        "pt": "Planos breves predeterminados limitariam a emergência da progressão emocional ao ritmo da intérprete."
+      },
+      "vive-duration/narrator-explains": {
+        "nb": "En forteller som varsler følelsene ville gjøre publikums opplevelse av varighet og små endringer mindre åpen.",
+        "en": "Narration announcing feelings would make the audience’s experience of duration and small changes less open.",
+        "fr": "Une narration annonçant les émotions rendrait moins ouverte l’expérience de la durée et des petites variations.",
+        "pt": "Uma narração que anuncia emoções tornaria menos aberta a experiência da duração e das pequenas mudanças."
+      },
+      "vive-space-sound/explain-all": {
+        "nb": "Kontinuerlig dialog ville gjøre ensomheten eksplisitt, men redusere betydningen av gester og nesten-møter i leiligheten.",
+        "en": "Continuous dialogue would make loneliness explicit but diminish the significance of gestures and near-encounters in the apartment.",
+        "fr": "Un dialogue continu expliciterait la solitude mais diminuerait le sens des gestes et rencontres manquées dans l’appartement.",
+        "pt": "O diálogo contínuo tornaria a solidão explícita mas reduziria o sentido dos gestos e encontros falhados no apartamento."
+      },
+      "vive-space-sound/erase-environment": {
+        "nb": "Å erstatte omgivelseslyd med fortellerstemme ville fjerne de hørbare sporene av et felles rom der personene likevel lever atskilt.",
+        "en": "Replacing ambience with narration would remove audible traces of a shared space where the characters nevertheless live apart.",
+        "fr": "Remplacer l’ambiance par une narration supprimerait les traces sonores d’un espace commun où les personnages vivent pourtant séparés.",
+        "pt": "Substituir o ambiente por narração eliminaria os vestígios sonoros de um espaço comum onde as personagens vivem contudo separadas."
+      }
+    }
   }
 };
 
