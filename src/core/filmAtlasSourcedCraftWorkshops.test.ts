@@ -1,3 +1,4 @@
+import { internationalWorkshopDepth, applyInternationalWorkshopDepth } from "../ui/data/internationalWorkshopDepth.js";
 import { evaluateWorkshopStrategy } from "../ui/data/workshopStrategyEvaluation.js";
 import { evaluateNorwegianCanonStrategy, norwegianCanonReferenceStrategies } from "../ui/data/norwegianCanonStrategyEvaluation.js";
 import { norwegianCanonStrategyReflection } from "../ui/data/norwegianCanonStrategyReflection.js";
@@ -2788,4 +2789,34 @@ test("Shared strategy evaluator covers all 17,442 combinations across 646 regist
     assert.deepEqual(counts, { aligned: 1, mixed: 18, alternative: 8 });
   }
   assert.equal(total, 17442);
+});
+
+test("International authored depth covers every alternative for each enriched workshop", () => {
+  const entries = Object.entries(internationalWorkshopDepth);
+  assert.equal(entries.length, 5);
+  for (const [id, depth] of entries) {
+    assert.ok(depth);
+    const workshop = SOURCE_BACKED_CASE_WORKSHOPS.find(w => w.scenarioId === id);
+    assert.ok(workshop);
+    const alternatives = workshop.questions.flatMap(q => q.options.filter(o => o.id !== q.bestSupportedOptionId).map(o => ({ q, o })));
+    assert.equal(alternatives.length, 6);
+    assert.deepEqual(Object.keys(depth.consequences).sort(), alternatives.map(({ q, o }) => q.id + "/" + o.id).sort());
+    for (const language of FILMWORK_LANGUAGES) {
+      assert.ok(depth.reflection[language].trim().endsWith("?"));
+      assert.ok(depth.reference[language].trim().length > 60);
+      const texts = alternatives.map(({ q, o }) => {
+        assert.ok(o.consequence);
+        assert.equal(o.consequence[language], depth.consequences[q.id + "/" + o.id]?.[language]);
+        assert.ok(o.consequence[language].trim().length > 35);
+        return o.consequence[language];
+      });
+      assert.equal(new Set(texts).size, 6);
+    }
+    const bare = { ...workshop, questions: workshop.questions.map(q => {
+      const strip = (o: typeof q.options[number]) => { const { consequence, ...rest } = o; return rest; };
+      return { ...q, options: [strip(q.options[0]), strip(q.options[1]), strip(q.options[2])] as const };
+    }) };
+    assert.deepEqual(applyInternationalWorkshopDepth(bare), workshop);
+    assert.deepEqual(getSourceBackedCaseWorkshop(id), workshop);
+  }
 });
