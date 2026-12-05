@@ -139,3 +139,7 @@ Adds an optional overlay for Festen, Waltz with Bashir, Tangerine, Cure and The 
 ### International depth (4.2, batch 2)
 
 Adds Still Life, Platform, Raise the Red Lantern, A City of Sadness and Vive L’Amour. The overlay now covers ten international films with 60 alternative-specific consequences, ten reflection prompts and ten integrated reference strategies (320 localized texts). The original questions, source records and answer keys remain intact. Fixed strict TypeScript diagnostics reported by run 47492266071 on the preceding branch: explicit ESM import extension, checked question tuple members and typed localized text extraction. Runtime and editorial checks remain pending. Remaining international films: 604.
+
+### International depth (4.2, batch 3)
+
+Adds Peppermint Candy, All the Beauty and the Bloodshed, Russian Ark, Atanarjuat: The Fast Runner and Blacksmith Scene. The overlay now covers 15 international films with 90 alternative-specific consequences, 15 reflection prompts and 15 integrated reference strategies (480 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review remain pending. Remaining international films: 599.

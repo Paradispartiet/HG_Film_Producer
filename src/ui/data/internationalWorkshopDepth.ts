@@ -527,6 +527,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Substituir o ambiente por narração eliminaria os vestígios sonoros de um espaço comum onde as personagens vivem contudo separadas."
       }
     }
+  },
+  "scenario_peppermint_candy_1999": {
+    "reflection": {
+      "nb": "Hvordan kan omvendt opptaksrekkefølge, tilbakevendende overgangsbilder og kildekritikk gi publikum en ny forståelse av tidligere valg?",
+      "en": "How can reverse shooting order, recurring transition images and source criticism give viewers a new understanding of earlier choices?",
+      "fr": "Comment l’ordre inverse de tournage, les transitions récurrentes et la critique des sources renouvellent-ils la compréhension des choix antérieurs ?",
+      "pt": "Como podem a ordem inversa de rodagem, as transições recorrentes e a crítica das fontes renovar a compreensão das escolhas anteriores?"
+    },
+    "reference": {
+      "nb": "Omvendt opptaksrekkefølge kan hjelpe skuespilleren med å utforske gradvis hva figuren har mistet. Gjentatte overgangsbilder gir publikum et tidslig holdepunkt, mens kildekritikken skiller fortellingens årsaker fra dokumentert historie.",
+      "en": "Reverse shooting order can help the performer gradually explore what the character has lost. Recurring transitions orient viewers in time, while source criticism distinguishes narrative causality from documented history.",
+      "fr": "L’ordre inverse peut aider l’acteur à explorer progressivement ce que le personnage a perdu. Les transitions récurrentes orientent le public dans le temps, tandis que la critique des sources distingue causalité narrative et histoire documentée.",
+      "pt": "A ordem inversa pode ajudar o ator a explorar gradualmente o que a personagem perdeu. As transições recorrentes orientam o público no tempo, enquanto a crítica das fontes distingue causalidade narrativa e história documentada."
+    },
+    "consequences": {
+      "peppermint-shooting/chronological-shoot": {
+        "nb": "Kronologiske opptak kan gjøre utviklingen lettere å planlegge, men endrer skuespillerens mulighet til å oppdage tidligere livsfaser gjennom den omvendte arbeidsprosessen.",
+        "en": "Chronological shooting can simplify planning the character arc but changes the performer's opportunity to discover earlier life stages through the reverse workflow.",
+        "fr": "Un tournage chronologique facilite la préparation de l’évolution mais modifie la découverte des étapes antérieures par l’interprète.",
+        "pt": "A rodagem cronológica pode facilitar o planeamento da evolução mas altera a descoberta das fases anteriores pelo intérprete."
+      },
+      "peppermint-shooting/random-shoot": {
+        "nb": "Tilfeldig opptaksrekkefølge kan gi logistisk frihet, men uten en plan blir det vanskeligere å samordne skuespillets endringer med manusets tidsstruktur.",
+        "en": "Random shooting order may provide logistical freedom, but without a plan it becomes harder to coordinate performance changes with the screenplay’s time structure.",
+        "fr": "Un ordre aléatoire peut offrir une liberté logistique, mais sans plan il complique la coordination du jeu avec la structure temporelle.",
+        "pt": "Uma ordem aleatória pode dar liberdade logística mas, sem plano, dificulta coordenar a interpretação com a estrutura temporal."
+      },
+      "peppermint-transitions/unrelated-inserts": {
+        "nb": "Urelaterte landskapsbilder kan gi en visuell pause, men fjerner det gjennomgående motivet som hjelper seeren å forstå tidsretningen.",
+        "en": "Unrelated landscape inserts may offer a visual pause but remove the recurring motif that helps viewers understand the direction of time.",
+        "fr": "Des paysages sans rapport peuvent offrir une pause visuelle mais suppriment le motif récurrent qui rend lisible la direction du temps.",
+        "pt": "Imagens de paisagem sem relação podem dar uma pausa visual mas eliminam o motivo recorrente que torna legível a direção do tempo."
+      },
+      "peppermint-transitions/dates-only": {
+        "nb": "Datoplakater kan orientere seeren presist, men erstatter den sanselige opplevelsen av tidens baklengse bevegelse med informasjon.",
+        "en": "Date cards can orient viewers precisely but replace the sensory experience of backward time with information.",
+        "fr": "Les cartons de date orientent précisément le public mais remplacent l’expérience sensible du temps inversé par une information.",
+        "pt": "Indicações de data orientam com precisão mas substituem a experiência sensorial do tempo inverso por informação."
+      },
+      "peppermint-causality/fiction-proves-history": {
+        "nb": "Fiktive erfaringer kan belyse historiske spørsmål, men å bruke dem som bevis ville gjøre manusets fortolkning til en udokumentert faktapåstand.",
+        "en": "Fictional experiences can illuminate historical questions, but using them as evidence would turn the screenplay’s interpretation into an unsupported factual claim.",
+        "fr": "Les expériences fictives éclairent des questions historiques, mais les prendre pour preuves transformerait l’interprétation du scénario en affirmation non étayée.",
+        "pt": "Experiências ficcionais esclarecem questões históricas, mas usá-las como prova transformaria a interpretação do argumento numa afirmação factual sem suporte."
+      },
+      "peppermint-causality/single-cause": {
+        "nb": "Én uunngåelig årsak ville redusere rommet for å undersøke personlige valg, ansvar og ulike historiske påvirkninger.",
+        "en": "One inevitable cause would reduce the scope for examining individual choices, responsibility and different historical influences.",
+        "fr": "Une cause inévitable unique réduirait l’examen des choix individuels, de la responsabilité et des influences historiques diverses.",
+        "pt": "Uma causa inevitável única reduziria o espaço para examinar escolhas individuais, responsabilidade e influências históricas distintas."
+      }
+    }
+  },
+  "scenario_all_the_beauty_and_the_bloodshed_2022": {
+    "reflection": {
+      "nb": "Hvordan kan fortrolig lyd, fotografienes integritet og tematisk montasje sammen knytte personlig erindring til aktivisme på en ansvarlig måte?",
+      "en": "How can intimate sound, photographic integrity and thematic editing responsibly connect personal recollection with activism?",
+      "fr": "Comment son intime, intégrité photographique et montage thématique relient-ils de façon responsable mémoire personnelle et militantisme ?",
+      "pt": "Como podem som íntimo, integridade fotográfica e montagem temática ligar responsavelmente memória pessoal e ativismo?"
+    },
+    "reference": {
+      "nb": "Avtalte lydsamtaler gir plass til stemmens nyanser. Fotografienes opprinnelige komposisjon og tematisk sammenstilling kan knytte erindring til aktivisme uten å likestille ulike erfaringer eller sette til side samtykke og rettigheter.",
+      "en": "Agreed audio conversations leave room for vocal nuance. Original photographic composition and thematic juxtaposition can connect recollection with activism without equating distinct experiences or setting aside consent and rights.",
+      "fr": "Des entretiens sonores convenus laissent place aux nuances vocales. La composition photographique originale et le rapprochement thématique relient mémoire et militantisme sans confondre les expériences ni négliger consentement et droits.",
+      "pt": "Conversas sonoras acordadas deixam espaço para nuances vocais. A composição fotográfica original e a justaposição temática ligam memória e ativismo sem confundir experiências nem ignorar consentimento e direitos."
+    },
+    "consequences": {
+      "beauty-audio/large-crew": {
+        "nb": "Et større team kan gi flere bildevalg, men kan også endre tryggheten i den fortrolige samtalen og gjøre pauser vanskeligere å bevare.",
+        "en": "A larger crew can provide more image options but may alter the comfort of an intimate conversation and make pauses harder to preserve.",
+        "fr": "Une équipe élargie offre plus de possibilités visuelles mais peut modifier le confort de l’entretien intime et rendre les silences plus difficiles à préserver.",
+        "pt": "Uma equipa maior oferece mais opções visuais mas pode alterar o conforto da conversa íntima e dificultar a preservação das pausas."
+      },
+      "beauty-audio/script-testimony": {
+        "nb": "En annen utøvers manusfestede fortellerstemme ville fjerne den medvirkendes egen rytme og kreve tydelig merking av fortolkningen.",
+        "en": "Another performer's scripted narration would remove the participant's own rhythm and require clear labeling of the interpretation.",
+        "fr": "Une narration écrite interprétée par autrui supprimerait le rythme propre de la participante et exigerait de signaler clairement l’interprétation.",
+        "pt": "Uma narração escrita interpretada por outra pessoa eliminaria o ritmo próprio da participante e exigiria identificação clara da interpretação."
+      },
+      "beauty-archive/crop-for-motion": {
+        "nb": "Systematisk beskjæring og zoom ville endre fotografienes visuelle relasjoner og kunne svekke kunstnerens opprinnelige komposisjon.",
+        "en": "Systematic cropping and zooming would change the photographs’ visual relationships and could weaken the artist’s original composition.",
+        "fr": "Recadrer et agrandir systématiquement modifierait les rapports visuels des photographies et pourrait affaiblir la composition originale.",
+        "pt": "Recortar e ampliar sistematicamente alteraria as relações visuais das fotografias e poderia enfraquecer a composição original."
+      },
+      "beauty-archive/anonymous-archive": {
+        "nb": "Anonymisering av fotografiene som illustrasjoner ville skjule deres opphav og gjøre det vanskeligere å undersøke kontekst, kreditering og brukstillatelse.",
+        "en": "Treating the photographs as anonymous illustrations would obscure their authorship and hinder review of context, attribution and permissions.",
+        "fr": "Traiter les photographies comme illustrations anonymes masquerait leur auteur et compliquerait l’examen du contexte, des crédits et des autorisations.",
+        "pt": "Tratar fotografias como ilustrações anónimas ocultaria a autoria e dificultaria examinar contexto, créditos e autorizações."
+      },
+      "beauty-interweave/chronology-only": {
+        "nb": "Separate kronologiske blokker kan gi oversikt, men ville gjøre forbindelsene mellom tidligere erfaringer og nåtidig aktivisme mindre synlige.",
+        "en": "Separate chronological blocks can clarify events but would make connections between earlier experiences and present activism less visible.",
+        "fr": "Des blocs chronologiques séparés clarifient les événements mais rendent moins visibles les liens entre expériences passées et militantisme actuel.",
+        "pt": "Blocos cronológicos separados clarificam acontecimentos mas tornam menos visíveis as ligações entre experiências anteriores e ativismo atual."
+      },
+      "beauty-interweave/erase-source": {
+        "nb": "Anonyme ekspertkommentarer ville erstatte kunstnerens egne ord og bilder, slik at dokumentarens særegne perspektiv ble svekket.",
+        "en": "Anonymous expert commentary would replace the artist’s own words and images, weakening the documentary’s distinctive perspective.",
+        "fr": "Des commentaires anonymes remplaceraient les paroles et images de l’artiste, affaiblissant la perspective singulière du documentaire.",
+        "pt": "Comentários anónimos substituiriam palavras e imagens da artista, enfraquecendo a perspetiva singular do documentário."
+      }
+    }
+  },
+  "scenario_russian_ark_2002": {
+    "reflection": {
+      "nb": "Hvordan kan sammenhengende opptak, koordinert ensemblearbeid og separat etterarbeid støtte én romlig og tidslig filmopplevelse?",
+      "en": "How can continuous capture, coordinated ensemble work and separate postproduction support one spatial and temporal film experience?",
+      "fr": "Comment captation continue, coordination de l’ensemble et postproduction distincte soutiennent-elles une expérience filmique spatiale et temporelle unifiée ?",
+      "pt": "Como podem captação contínua, coordenação do elenco e pós-produção separada apoiar uma experiência fílmica espacial e temporal unificada?"
+    },
+    "reference": {
+      "nb": "En opptaksløsning med tilstrekkelig kapasitet gjør sammenhengende bildetid mulig. Trygge prøver og avtalte overganger kan samordne skuespill og kamera, mens lydmiks og fargebearbeiding kan finjusteres uten å bryte bildetiden.",
+      "en": "A recording system with sufficient capacity enables continuous image time. Safe rehearsals and agreed transitions can coordinate performance and camera, while sound mixing and color processing refine the result without interrupting image time.",
+      "fr": "Un système d’enregistrement suffisamment capacitaire permet la continuité de l’image. Des répétitions sûres et des transitions convenues coordonnent jeu et caméra, tandis que mixage et étalonnage affinent le résultat sans rompre cette continuité.",
+      "pt": "Um sistema de gravação com capacidade suficiente permite continuidade da imagem. Ensaios seguros e transições combinadas coordenam interpretação e câmara, enquanto mistura e tratamento de cor refinam o resultado sem interromper essa continuidade."
+    },
+    "consequences": {
+      "ark-capture/film-magazine": {
+        "nb": "Magasinskifter ville avbryte den planlagte sammenhengende bildetiden dersom opptakssystemet ikke kunne registrere hele forløpet uten stopp.",
+        "en": "Magazine changes would interrupt planned continuous image time if the recording system could not capture the entire sequence without stopping.",
+        "fr": "Les changements de magasin interrompraient la continuité prévue si le système ne pouvait enregistrer toute la séquence sans arrêt.",
+        "pt": "Mudanças de magazine interromperiam a continuidade prevista se o sistema não pudesse gravar toda a sequência sem parar."
+      },
+      "ark-capture/screening": {
+        "nb": "Å slutte fra visningskopien til opptaksmediet ville skjule forskjellen mellom registrering, bearbeiding og distribusjon.",
+        "en": "Inferring the capture medium from the screening copy would obscure the distinction between recording, processing and distribution.",
+        "fr": "Déduire le support de captation de la copie de projection masquerait la distinction entre enregistrement, traitement et diffusion.",
+        "pt": "Inferir o suporte de captação da cópia de exibição ocultaria a distinção entre gravação, tratamento e distribuição."
+      },
+      "ark-choreography/improvise": {
+        "nb": "Helt uplanlagte overganger ville gjøre det vanskelig å samordne flere rom og skuespillergrupper innenfor en sammenhengende tagning.",
+        "en": "Entirely unplanned transitions would make it difficult to coordinate multiple rooms and groups of performers in one continuous take.",
+        "fr": "Des transitions totalement improvisées compliqueraient la coordination de plusieurs salles et groupes d’interprètes dans un plan continu.",
+        "pt": "Transições totalmente improvisadas dificultariam coordenar várias salas e grupos de intérpretes num plano contínuo."
+      },
+      "ark-choreography/museum": {
+        "nb": "Bruk av museumsgjenstander uten tillatelse ville sette bevaring og tillit i fare, uavhengig av hvor godt kamerabevegelsen fungerer.",
+        "en": "Using museum objects without permission would jeopardize preservation and trust regardless of how well the camera movement works.",
+        "fr": "Employer des objets de musée sans autorisation compromettrait conservation et confiance, quelle que soit la qualité du mouvement de caméra.",
+        "pt": "Usar objetos de museu sem autorização comprometeria conservação e confiança, independentemente da qualidade do movimento da câmara."
+      },
+      "ark-post/untouched": {
+        "nb": "Å anta at ett bildeopptak utelukker etterarbeid ville gjøre lydavdelingens og bildebearbeidingens selvstendige bidrag usynlige.",
+        "en": "Assuming a single take rules out postproduction would conceal the independent contributions of sound and image finishing.",
+        "fr": "Supposer qu’un plan unique exclut la postproduction masquerait les apports distincts du son et de la finition de l’image.",
+        "pt": "Supor que um plano único exclui pós-produção ocultaria as contribuições distintas do som e da finalização da imagem."
+      },
+      "ark-post/runtime": {
+        "nb": "Forskjeller i oppgitt spilletid kan kreve kildekontroll, men gir ikke alene grunnlag for å hevde at et bestemt bildeklipp finnes.",
+        "en": "Discrepancies in reported runtimes may require verification but do not alone establish that a particular cut exists.",
+        "fr": "Des durées divergentes peuvent demander vérification mais ne prouvent pas à elles seules l’existence d’une coupe précise.",
+        "pt": "Divergências de duração podem exigir verificação mas não demonstram por si a existência de um corte específico."
+      }
+    }
+  },
+  "scenario_atanarjuat_the_fast_runner_2001": {
+    "reflection": {
+      "nb": "Hvordan kan godkjent manusforarbeid, lokal kreativ ledelse og presis formatdokumentasjon sammen ivareta fortellingens kulturelle og tekniske egenart?",
+      "en": "How can authorized adaptation research, local creative leadership and precise format documentation preserve the story’s cultural and technical specificity?",
+      "fr": "Comment recherche autorisée pour l’adaptation, direction créative locale et documentation précise des formats préservent-elles la spécificité culturelle et technique du récit ?",
+      "pt": "Como podem pesquisa autorizada para adaptação, liderança criativa local e documentação rigorosa dos formatos preservar a especificidade cultural e técnica da narrativa?"
+    },
+    "reference": {
+      "nb": "Fortellernes godkjenning og lokal kreativ myndighet må forme manus og produksjonsvalg. En presis beskrivelse av digitalt opptak og senere kinooverføring gjør det mulig å lære av arbeidsflyten uten å tilegne seg kulturell kunnskap eller dikte opp tekniske detaljer.",
+      "en": "Storytellers’ authorization and local creative authority should shape writing and production choices. Accurate documentation of digital capture and later theatrical transfer enables workflow study without appropriating cultural knowledge or inventing technical details.",
+      "fr": "L’autorisation des conteurs et l’autorité créative locale doivent orienter écriture et production. Documenter précisément la captation numérique et le transfert en salle permet d’étudier le processus sans s’approprier des savoirs culturels ni inventer des détails techniques.",
+      "pt": "A autorização dos narradores e a autoridade criativa local devem orientar escrita e produção. Documentar a captação digital e a transferência para cinema permite estudar o processo sem apropriar conhecimentos culturais nem inventar detalhes técnicos."
+    },
+    "consequences": {
+      "atanarjuat-oral/universal": {
+        "nb": "Én versjon behandlet som endelig ville skjule variasjoner i den muntlige tradisjonen og sette andre fortelleres kunnskap til side.",
+        "en": "Treating one version as definitive would conceal variation in oral tradition and disregard other storytellers’ knowledge.",
+        "fr": "Considérer une seule version comme définitive masquerait les variations de la tradition orale et négligerait les savoirs d’autres conteurs.",
+        "pt": "Tratar uma versão como definitiva ocultaria variações da tradição oral e ignoraria os conhecimentos de outros narradores."
+      },
+      "atanarjuat-oral/documentary": {
+        "nb": "Å kalle det dramatiserte manuset et eksakt referat ville viske ut forskjellen mellom fortellertradisjon, adaptasjon og verifiserte historiske hendelser.",
+        "en": "Calling the dramatized script an exact record would erase the distinction between storytelling tradition, adaptation and verified historical events.",
+        "fr": "Présenter le scénario dramatisé comme un compte rendu exact effacerait la distinction entre tradition narrative, adaptation et faits historiques vérifiés.",
+        "pt": "Apresentar o argumento dramatizado como registo exato apagaria a distinção entre tradição narrativa, adaptação e acontecimentos históricos verificados."
+      },
+      "atanarjuat-crew/external": {
+        "nb": "Ekstern kreativ kontroll ville redusere lokalsamfunnets innflytelse over språk, representasjon og hvilke produksjonsvalg som er akseptable.",
+        "en": "External creative control would reduce the community’s influence over language, representation and acceptable production choices.",
+        "fr": "Un contrôle créatif extérieur réduirait l’influence de la communauté sur la langue, la représentation et les choix de production acceptables.",
+        "pt": "O controlo criativo externo reduziria a influência da comunidade sobre língua, representação e escolhas de produção aceitáveis."
+      },
+      "atanarjuat-crew/fixed": {
+        "nb": "Kopiering fra fotografier alene kan gi visuell likhet, men overser skapernes kunnskap, brukskontekst og nødvendige tillatelser.",
+        "en": "Copying photographs alone may achieve visual similarity but overlooks makers’ knowledge, context of use and necessary permissions.",
+        "fr": "Copier uniquement des photographies peut donner une ressemblance visuelle mais néglige le savoir des créateurs, le contexte d’usage et les autorisations nécessaires.",
+        "pt": "Copiar apenas fotografias pode dar semelhança visual mas ignora conhecimento dos criadores, contexto de uso e autorizações necessárias."
+      },
+      "atanarjuat-format/film": {
+        "nb": "En 35 mm-visningskopi kan dokumentere en distribusjonsfase, men beviser ikke at de opprinnelige bildene ble fotografert på film.",
+        "en": "A 35 mm exhibition copy can document a distribution stage but does not prove the original images were captured on film.",
+        "fr": "Une copie de projection 35 mm documente une étape de diffusion mais ne prouve pas une captation originale sur pellicule.",
+        "pt": "Uma cópia de exibição em 35 mm documenta uma fase de distribuição mas não prova a captação original em película."
+      },
+      "atanarjuat-format/speculate": {
+        "nb": "Å utlede eksakt utstyr fra det ferdige bildet ville gjøre en visuell antakelse til en teknisk påstand uten produksjonsdokumentasjon.",
+        "en": "Inferring exact equipment from the finished image would turn a visual assumption into a technical claim without production documentation.",
+        "fr": "Déduire le matériel exact de l’image achevée transformerait une hypothèse visuelle en affirmation technique sans documentation de production.",
+        "pt": "Inferir equipamento exato da imagem final transformaria uma hipótese visual numa afirmação técnica sem documentação de produção."
+      }
+    }
+  },
+  "scenario_blacksmith_scene_1893": {
+    "reflection": {
+      "nb": "Hvordan kan iscenesatt arbeid, fast komposisjon og tilgjengelig dagslys sammen gjøre en kort handling lesbar uten kontinuitetsklipp?",
+      "en": "How can staged labor, fixed composition and available daylight make a short action legible without continuity editing?",
+      "fr": "Comment travail mis en scène, composition fixe et lumière du jour rendent-ils une courte action lisible sans montage de continuité ?",
+      "pt": "Como podem trabalho encenado, composição fixa e luz do dia tornar uma ação curta legível sem montagem de continuidade?"
+    },
+    "reference": {
+      "nb": "En enkel avtalt bevegelsessekvens kan organiseres innenfor et fast bilde, der timing og plassering viser arbeid og pause. En trygg dagslysprøve kan gjøre handlingen synlig samtidig som eleven skiller iscenesettelse, opptak og visning.",
+      "en": "A simple agreed movement sequence can be organized in a fixed frame, with timing and placement showing work and pause. A safe daylight test makes the action visible while distinguishing staging, capture and exhibition.",
+      "fr": "Une séquence de mouvements convenue s’organise dans un cadre fixe où rythme et placement montrent travail et pause. Un essai sûr à la lumière du jour rend l’action visible tout en distinguant mise en scène, captation et projection.",
+      "pt": "Uma sequência de movimentos acordada organiza-se num quadro fixo onde ritmo e marcação mostram trabalho e pausa. Um teste seguro à luz do dia torna a ação visível distinguindo encenação, captação e exibição."
+    },
+    "consequences": {
+      "blacksmith-staging/observed": {
+        "nb": "Å beskrive handlingen som uarrangert arbeid ville skjule at gjenkjennelige bevegelser kan være valgt og iscenesatt for kameraet.",
+        "en": "Describing the action as unstaged labor would obscure how recognizable movements can be chosen and arranged for the camera.",
+        "fr": "Décrire l’action comme travail spontané masquerait que des gestes reconnaissables peuvent être choisis et mis en scène pour la caméra.",
+        "pt": "Descrever a ação como trabalho espontâneo ocultaria que gestos reconhecíveis podem ser escolhidos e encenados para a câmara."
+      },
+      "blacksmith-staging/invent": {
+        "nb": "En påstand om bevart dialogmanus ville gi oppdiktet dokumentasjon for en handling som kan analyseres gjennom det synlige spillet.",
+        "en": "Claiming a surviving dialogue script would invent documentation for an action that can be analyzed through visible performance.",
+        "fr": "Affirmer l’existence d’un dialogue écrit conservé inventerait une documentation pour une action analysable par le jeu visible.",
+        "pt": "Afirmar a existência de um guião de diálogo preservado inventaria documentação para uma ação analisável pela interpretação visível."
+      },
+      "blacksmith-frame/coverage": {
+        "nb": "Nærbilder og kontinuitetsklipp kan fremheve detaljer, men ville flytte øvelsens hovedoppgave fra iscenesettelse i ett bilde til montasje.",
+        "en": "Close-up coverage and continuity editing can emphasize details but shift the exercise from staging within one frame to montage.",
+        "fr": "Des gros plans et raccords soulignent les détails mais déplacent l’exercice de la mise en scène dans un cadre vers le montage.",
+        "pt": "Grandes planos e raccords podem destacar detalhes mas deslocam o exercício da encenação num quadro para a montagem."
+      },
+      "blacksmith-frame/moving": {
+        "nb": "Et bevegelig kamera ville endre hvordan utøvernes plassering og bevegelser må organiseres for å være lesbare i den faste rammen.",
+        "en": "A moving camera would change how performers’ positions and movements must be organized to remain legible within the fixed frame.",
+        "fr": "Une caméra mobile modifierait la manière d’organiser positions et mouvements pour qu’ils restent lisibles dans un cadre fixe.",
+        "pt": "Uma câmara móvel alteraria a organização de posições e movimentos necessária à leitura dentro de um quadro fixo."
+      },
+      "blacksmith-light/sound": {
+        "nb": "Et flerspors lydopptak ville rette oppmerksomheten mot et annet teknisk problem enn å gjøre handlingen fotografisk synlig med dagslys.",
+        "en": "Multitrack sound recording would address a different technical problem from making action photographically visible using daylight.",
+        "fr": "Un enregistrement sonore multipiste traiterait un autre problème technique que la visibilité photographique de l’action en lumière du jour.",
+        "pt": "Uma gravação sonora multipista trataria outro problema técnico que não a visibilidade fotográfica da ação à luz do dia."
+      },
+      "blacksmith-light/projection": {
+        "nb": "Å behandle studioet som lerret ville blande sammen arbeidsrommets lysfunksjon under opptak og apparatets senere visningsfunksjon.",
+        "en": "Treating the studio as a screen would confuse its lighting function during capture with the apparatus’s later exhibition function.",
+        "fr": "Prendre le studio pour un écran confondrait sa fonction lumineuse au tournage avec la fonction ultérieure de visionnement.",
+        "pt": "Tratar o estúdio como ecrã confundiria a sua função de iluminação na captação com a função posterior de exibição."
+      }
+    }
   }
 };
 
