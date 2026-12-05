@@ -33,7 +33,7 @@ async function bundle(path) {
   return import("data:text/javascript;base64," + Buffer.from(result.outputFiles[0].text).toString("base64"));
 }
 
-const [data, scenarios, briefs, norwegian, practical, visual, camera] = await Promise.all([
+const [data, scenarios, briefs, norwegian, practical, visual, camera, light] = await Promise.all([
   bundle("src/ui/data/scenarioProductionSourceWorkshops.ts"),
   bundle("src/ui/data/filmScenarios.ts"),
   bundle("src/ui/data/scenarioProductionBriefs.ts"),
@@ -41,6 +41,7 @@ const [data, scenarios, briefs, norwegian, practical, visual, camera] = await Pr
   bundle("src/ui/data/norwegianCanonPracticalExercises.ts"),
   bundle("src/core/norwegianCanonVisualLab.ts"),
   bundle("src/core/norwegianCanonCameraLab.ts"),
+  bundle("src/core/norwegianCanonLightLab.ts"),
 ]);
 const catalogue = scenarios.getClassicFilmScenarios();
 const draftIds = new Set(norwegian.norwegianCanonSourceWorkshops.map(w => w.scenarioId));
@@ -205,6 +206,25 @@ async function check(browser, language, item) {
         assert.equal(await svg.getAttribute("viewBox"),expected.viewBox);
         assert.equal(await svg.getAttribute("data-camera-horizon"),String(expected.horizon));
         assert.equal(await svg.getAttribute("data-camera-occluded"),String(expected.occluded));
+        if (variant === "b") assert.notEqual(await status.textContent(),first);
+      }
+      assert.equal(await status.textContent(),first);
+    }
+    const lightKind = light.getNorwegianLightLab(item.workshop.scenarioId);
+    const lightPanel = panel.locator(".norwegian-light-lab");
+    assert.equal(await lightPanel.count(), lightKind ? 1 : 0, label + ": light lab scope");
+    if (lightKind) {
+      await lightPanel.locator("summary").click();
+      const svg = lightPanel.locator("svg");
+      const status = lightPanel.locator(".norwegian-light-lab__status");
+      const first = await status.textContent();
+      for (const variant of ["a","b","a"]) {
+        await lightPanel.locator('[data-light-variant="' + variant + '"]').click();
+        assert.equal(await lightPanel.locator('[aria-pressed="true"]').count(),1);
+        assert.equal(await status.getAttribute("data-light-selected"),variant);
+        const expected = light.lightLabScene(lightKind,variant);
+        assert.equal(await svg.getAttribute("data-light-direction"),expected.direction);
+        assert.equal(await svg.getAttribute("data-shadow-opacity"),String(expected.shadowOpacity));
         if (variant === "b") assert.notEqual(await status.textContent(),first);
       }
       assert.equal(await status.textContent(),first);
