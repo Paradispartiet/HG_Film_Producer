@@ -1,3 +1,4 @@
+import { getNorwegianEditingLab, ORIGINAL_EDIT, moveEditingShot, editingOrderKey } from "./norwegianCanonEditingLab.js";
 import { getNorwegianLightLab, lightLabScene } from "./norwegianCanonLightLab.js";
 import { getNorwegianCameraLab, cameraLabScene } from "./norwegianCanonCameraLab.js";
 import { getNorwegianVisualLab, clampVisualLabFrame, motionPosition, timingState, VISUAL_LAB_FRAME_COUNT } from "./norwegianCanonVisualLab.js";
@@ -2773,4 +2774,25 @@ test("Norwegian light labs isolate direction and fill in two film workshops", ()
  assert.equal(lightLabScene("direction","a").shadowOpacity,lightLabScene("direction","b").shadowOpacity);
  assert.equal(lightLabScene("contrast","a").direction,lightLabScene("contrast","b").direction);
  assert.ok(lightLabScene("contrast","a").shadowOpacity<lightLabScene("contrast","b").shadowOpacity);
+});
+
+test("Norwegian editing lab preserves shots and permits all six permutations", () => {
+ assert.equal(getNorwegianEditingLab("scenario_reprise_2006"),"chronology");
+ assert.equal(getNorwegianEditingLab("scenario_cold_tracks_1962"),"suspense");
+ assert.equal(norwegianCanonSourceWorkshops.filter(w=>getNorwegianEditingLab(w.scenarioId)).length,2);
+ assert.equal(getNorwegianEditingLab("toString"),undefined);
+ assert.equal(moveEditingShot(ORIGINAL_EDIT,0,-1),ORIGINAL_EDIT);
+ assert.equal(moveEditingShot(ORIGINAL_EDIT,2,1),ORIGINAL_EDIT);
+ assert.equal(moveEditingShot(ORIGINAL_EDIT,NaN,1),ORIGINAL_EDIT);
+ const seen = new Set<string>();
+ const walk = (order: typeof ORIGINAL_EDIT) => {
+   const key=editingOrderKey(order);
+   if(seen.has(key)) return;
+   seen.add(key);
+   assert.deepEqual([...order].sort(),["a","b","c"]);
+   for(let i=0;i<3;i++) for(const dir of [-1,1] as const) walk(moveEditingShot(order,i,dir));
+ };
+ walk(ORIGINAL_EDIT);
+ assert.deepEqual([...seen].sort(),["abc","acb","bac","bca","cab","cba"]);
+ assert.equal(editingOrderKey(ORIGINAL_EDIT),"abc");
 });
