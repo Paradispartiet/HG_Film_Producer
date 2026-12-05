@@ -1047,6 +1047,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Uma data exata inventada dá à cópia falsa precisão e dificulta a verificação posterior da sua proveniência."
       }
     }
+  },
+  "scenario_the_corbett_fitzsimmons_fight_1897": {
+    "reflection": {
+      "nb": "Hvordan kan kronologisk hendelsesdekning, visningsformat og arkivbelegg sammen forklare en tidlig langfilm?",
+      "en": "How can chronological event coverage, exhibition format and archival evidence together explain an early long film?",
+      "fr": "Comment couverture chronologique, format de projection et preuves d’archives éclairent-ils un film ancien de longue durée ?",
+      "pt": "Como podem cobertura cronológica, formato de exibição e evidência de arquivo explicar um filme antigo de longa duração?"
+    },
+    "reference": {
+      "nb": "Planlegg en ufarlig tegnet hendelse med sammenhengende tidsforløp. Skill den registrerte bilderekken fra visningens tekniske krav og levende kommentarer, og identifiser hvilke deler som faktisk er bevart.",
+      "en": "Plan a harmless drawn event with a coherent timeline. Separate the recorded images from exhibition requirements and live commentary, and identify which portions actually survive.",
+      "fr": "Planifiez un événement dessiné sans danger et doté d’une chronologie cohérente. Distinguez les images enregistrées des exigences de projection et du commentaire vivant, et identifiez les fragments conservés.",
+      "pt": "Planeie um evento desenhado inofensivo com cronologia coerente. Distinga as imagens registadas dos requisitos de exibição e comentários ao vivo e identifique as partes preservadas."
+    },
+    "consequences": {
+      "corbett-duration/fiction": {
+        "nb": "Oppdiktede vendepunkter ville endre hendelsens faktiske rytme og gjøre øvelsen mindre egnet til å undersøke langvarig dekning.",
+        "en": "Invented turning points would alter the event’s actual rhythm and make the exercise less useful for studying extended coverage.",
+        "fr": "Des rebondissements inventés modifieraient le rythme réel de l’événement et réduiraient l’intérêt de l’exercice sur la couverture prolongée.",
+        "pt": "Reviravoltas inventadas alterariam o ritmo real do evento e reduziriam a utilidade do exercício sobre cobertura prolongada."
+      },
+      "corbett-duration/fragment": {
+        "nb": "Et fragment kan studeres i detalj, men alene viser det ikke hvordan dekningen organiserte hele hendelsens varighet.",
+        "en": "A fragment can be studied closely, but alone it cannot show how coverage organized the full duration of the event.",
+        "fr": "Un fragment peut être étudié en détail, mais ne révèle pas à lui seul l’organisation de toute la durée de l’événement.",
+        "pt": "Um fragmento pode ser estudado em detalhe, mas não revela sozinho a organização da duração total do evento."
+      },
+      "corbett-exhibition/sync": {
+        "nb": "Å behandle levende kommentarer som synkronlyd ville blande publikums historiske visningsopplevelse med det registrerte filmmaterialet.",
+        "en": "Treating live commentary as synchronized sound would confuse the historical audience’s exhibition experience with the recorded film material.",
+        "fr": "Assimiler le commentaire vivant au son synchrone confondrait l’expérience historique de projection avec le matériau filmé.",
+        "pt": "Tratar comentários ao vivo como som síncrono confundiria a experiência histórica de exibição com o material filmado."
+      },
+      "corbett-exhibition/any": {
+        "nb": "En antakelse om universell projektorkompatibilitet ville skjule sammenhengen mellom filmformat og nødvendig visningsutstyr.",
+        "en": "Assuming universal projector compatibility would obscure the relationship between film format and the necessary exhibition equipment.",
+        "fr": "Supposer une compatibilité universelle des projecteurs masquerait le rapport entre format et équipement de projection nécessaire.",
+        "pt": "Supor compatibilidade universal dos projetores ocultaria a relação entre formato e equipamento de exibição necessário."
+      },
+      "corbett-provenance/combine": {
+        "nb": "En sammenslått oppføring ville gjøre det vanskelig å skille hvilke produksjonsopplysninger som gjelder originalen og hvilke som gjelder faksimilen.",
+        "en": "A merged entry would make it difficult to distinguish production information about the original from information about the facsimile.",
+        "fr": "Une notice fusionnée compliquerait la distinction entre les informations de production de l’original et celles du fac-similé.",
+        "pt": "Um registo fundido dificultaria distinguir informações de produção do original e do fac-símile."
+      },
+      "corbett-provenance/complete": {
+        "nb": "Å kalle fragmentene komplette ville gi et misvisende grunnlag for å vurdere originalens varighet og oppbygning.",
+        "en": "Calling the fragments complete would provide a misleading basis for assessing the original’s duration and structure.",
+        "fr": "Présenter les fragments comme complets fausserait l’évaluation de la durée et de la structure originales.",
+        "pt": "Apresentar os fragmentos como completos falsearia a avaliação da duração e estrutura originais."
+      }
+    }
+  },
+  "scenario_employees_leaving_browns_atlas_works_sheffield_1901": {
+    "reflection": {
+      "nb": "Hvordan kan lokal gjenkjennelse, organisert bevegelse og visningskontekst sammen forklare aktualitetsfilmens appell?",
+      "en": "How can local recognition, organized movement and exhibition context together explain the appeal of actuality film?",
+      "fr": "Comment reconnaissance locale, mouvements organisés et contexte de projection expliquent-ils l’attrait du film d’actualité ?",
+      "pt": "Como podem reconhecimento local, movimento organizado e contexto de exibição explicar o apelo do filme de atualidades?"
+    },
+    "reference": {
+      "nb": "Gjenkjennelige omgivelser og frivillige deltakere kan gi en lokal øvelse et tydelig publikum. Analyser hvordan plassering og bevegelse former bildet, og skill opptaket fra bestillingen og den senere visningssituasjonen.",
+      "en": "Recognizable settings and consenting participants can give a local exercise a clear audience. Analyze how placement and movement shape the image, separating capture from commissioning and subsequent exhibition.",
+      "fr": "Des lieux reconnaissables et des participants consentants donnent un public précis à l’exercice local. Analysez placement et mouvement en distinguant tournage, commande et projection ultérieure.",
+      "pt": "Locais reconhecíveis e participantes que consentem dão um público definido ao exercício local. Analise posição e movimento, distinguindo filmagem, encomenda e exibição posterior."
+    },
+    "consequences": {
+      "browns-recognition/anonymous": {
+        "nb": "Anonyme omgivelser kan beskytte identitet, men vil redusere muligheten til å undersøke lokal gjenkjennelse som visningsattraksjon.",
+        "en": "Anonymous settings can protect identity but reduce the opportunity to study local recognition as an exhibition attraction.",
+        "fr": "Des lieux anonymes protègent l’identité mais réduisent la possibilité d’étudier la reconnaissance locale comme attraction de projection.",
+        "pt": "Locais anónimos protegem a identidade mas reduzem a possibilidade de estudar o reconhecimento local como atração de exibição."
+      },
+      "browns-recognition/secret": {
+        "nb": "Skjult filming ville undergrave samtykke og gjøre gjenkjennelsen til et personvernproblem fremfor en frivillig publikumsopplevelse.",
+        "en": "Secret filming would undermine consent and turn recognition into a privacy problem rather than a voluntary audience experience.",
+        "fr": "Filmer en secret compromettrait le consentement et ferait de la reconnaissance un problème de vie privée plutôt qu’une expérience volontaire.",
+        "pt": "Filmar em segredo comprometeria o consentimento e transformaria o reconhecimento num problema de privacidade, não numa experiência voluntária."
+      },
+      "browns-staging/neutral": {
+        "nb": "Å anta full spontanitet ville skjule at organisering av folkemengden kan påvirke hvem som blir synlig og hvordan gruppen beveger seg.",
+        "en": "Assuming complete spontaneity would obscure how crowd organization can affect who is visible and how the group moves.",
+        "fr": "Supposer une spontanéité totale masquerait l’influence de l’organisation de la foule sur la visibilité et le mouvement des personnes.",
+        "pt": "Supor espontaneidade total ocultaria como a organização da multidão afeta quem é visível e como o grupo se move."
+      },
+      "browns-staging/identify": {
+        "nb": "En sikker identifikasjon uten tilstrekkelig belegg kan føre til feilaktig lokalhistorisk kreditering av bestilleren.",
+        "en": "A definitive identification without sufficient evidence could result in incorrect local-historical attribution of the commissioner.",
+        "fr": "Une identification certaine sans preuve suffisante risquerait une attribution locale erronée de la commande.",
+        "pt": "Uma identificação definitiva sem evidência suficiente poderia atribuir incorretamente a encomenda na história local."
+      },
+      "browns-audience/sync": {
+        "nb": "Å knytte et varierende levende akkompagnement til selve filmopptaket ville gi en udokumentert forestilling om filmens originale lyd.",
+        "en": "Assigning variable live accompaniment to the recording itself would create an unsupported account of the film’s original sound.",
+        "fr": "Attribuer un accompagnement vivant variable au film enregistré créerait une description non étayée de son son original.",
+        "pt": "Atribuir acompanhamento ao vivo variável à própria gravação criaria uma descrição sem suporte do som original do filme."
+      },
+      "browns-audience/ignore": {
+        "nb": "Uten bestillings- og publikumskontekst blir det vanskeligere å forstå hvorfor gjenkjennelige lokale motiver hadde kommersiell verdi.",
+        "en": "Without commissioning and audience context, it becomes harder to understand why recognizable local subjects had commercial value.",
+        "fr": "Sans contexte de commande et de public, il devient difficile de comprendre la valeur commerciale des motifs locaux reconnaissables.",
+        "pt": "Sem contexto da encomenda e do público, torna-se difícil compreender o valor comercial de motivos locais reconhecíveis."
+      }
+    }
+  },
+  "scenario_uncle_josh_at_the_moving_picture_show_1902": {
+    "reflection": {
+      "nb": "Hvordan kan tilskuerens plassering, gradvis komisk opptrapping og kritisk publikumsforskning belyse filmens lek med projiserte bilder?",
+      "en": "How can spectator placement, gradual comic escalation and critical audience research illuminate the film’s play with projected images?",
+      "fr": "Comment placement du spectateur, progression comique et recherche critique sur le public éclairent-ils le jeu avec les images projetées ?",
+      "pt": "Como podem posição do espectador, progressão cómica e pesquisa crítica do público esclarecer o jogo com imagens projetadas?"
+    },
+    "reference": {
+      "nb": "En trygg tegnet modell kan etablere forholdet mellom figur og lerret. Ordne visuelle signaler slik at hver reaksjon bygger videre på den forrige, og behandle den fiktive tilskueren som en komisk konstruksjon fremfor et historisk gjennomsnitt.",
+      "en": "A safe drawn model can establish the relationship between character and screen. Arrange visual cues so each reaction builds on the previous one, and treat the fictional spectator as a comic construction rather than a historical average.",
+      "fr": "Un modèle dessiné sans danger établit le rapport entre personnage et écran. Ordonnez les signaux visuels pour que chaque réaction prolonge la précédente et traitez le spectateur fictif comme construction comique, non comme moyenne historique.",
+      "pt": "Um modelo desenhado seguro estabelece a relação entre personagem e ecrã. Ordene sinais visuais para que cada reação desenvolva a anterior e trate o espectador fictício como construção cómica, não como média histórica."
+    },
+    "consequences": {
+      "josh-space/hide": {
+        "nb": "Urelaterte nærbilder ville gjøre det uklart om figurens reaksjon gjelder bildet på lerretet eller noe annet i rommet.",
+        "en": "Unrelated close-ups would obscure whether the character is reacting to the projected image or something else in the room.",
+        "fr": "Des gros plans sans rapport rendraient incertain si le personnage réagit à l’image projetée ou à autre chose dans la salle.",
+        "pt": "Grandes planos sem relação tornariam incerto se a personagem reage à imagem projetada ou a outra coisa na sala."
+      },
+      "josh-space/destroy": {
+        "nb": "Virkelig ødeleggelse av utstyr ville skape unødvendige kostnader og risiko, mens komikkens romforhold kan undersøkes med en tegning.",
+        "en": "Actual equipment damage would introduce unnecessary costs and risk, while the comedy’s spatial relationships can be studied using a drawing.",
+        "fr": "Endommager réellement le matériel entraînerait coûts et risques inutiles alors qu’un dessin permet d’étudier les rapports spatiaux du comique.",
+        "pt": "Danificar realmente equipamento criaria custos e riscos desnecessários, quando um desenho permite estudar relações espaciais da comédia."
+      },
+      "josh-comedy/unrelated": {
+        "nb": "Løsrevne reaksjoner ville fjerne den komiske opptrappingen som oppstår når nye visuelle signaler endrer figurens atferd.",
+        "en": "Disconnected reactions would remove the comic escalation created when new visual cues alter the character’s behavior.",
+        "fr": "Des réactions isolées supprimeraient la progression comique produite lorsque de nouveaux signaux modifient le comportement du personnage.",
+        "pt": "Reações desligadas eliminariam a progressão cómica criada quando novos sinais visuais alteram o comportamento da personagem."
+      },
+      "josh-comedy/modern": {
+        "nb": "En udokumentert påstand om moderne dekningsklipp ville skjule den historisk særegne måten projiserte attraksjoner organiserer komikken på.",
+        "en": "An unsupported claim about modern coverage editing would obscure the historically distinctive way projected attractions organize the comedy.",
+        "fr": "Une affirmation non étayée sur le découpage moderne masquerait la façon historiquement spécifique dont les attractions projetées structurent le comique.",
+        "pt": "Uma afirmação sem suporte sobre montagem moderna ocultaria a forma historicamente específica como atrações projetadas estruturam a comédia."
+      },
+      "josh-spectators/all": {
+        "nb": "En universell påstand om godtroenhet ville gjøre en komisk stereotypi til en feilaktig generalisering om et mangfoldig publikum.",
+        "en": "A universal claim about credulity would turn a comic stereotype into a misleading generalization about diverse audiences.",
+        "fr": "Une affirmation universelle de crédulité transformerait un stéréotype comique en généralisation trompeuse sur des publics variés.",
+        "pt": "Uma afirmação universal de credulidade transformaria um estereótipo cómico numa generalização enganadora sobre públicos diversos."
+      },
+      "josh-spectators/record": {
+        "nb": "Å bruke den iscenesatte reaksjonen som dokumentarisk belegg ville forveksle en fortellerkonvensjon med observerbar historisk publikumsatferd.",
+        "en": "Using the staged reaction as documentary evidence would confuse a narrative convention with observable historical audience behavior.",
+        "fr": "Prendre la réaction mise en scène pour preuve documentaire confondrait convention narrative et comportement historique observable du public.",
+        "pt": "Usar a reação encenada como prova documental confundiria convenção narrativa com comportamento histórico observável do público."
+      }
+    }
+  },
+  "scenario_a_trip_to_the_moon_1902": {
+    "reflection": {
+      "nb": "Hvordan kan et fantasitablå, en optisk forvandlingsøvelse og kunnskap om restaurering gi forståelse av Méliès' visuelle illusjoner?",
+      "en": "How can a fantasy tableau, an optical transformation exercise and restoration knowledge build understanding of Méliès’s visual illusions?",
+      "fr": "Comment tableau fantastique, exercice de transformation optique et connaissance de la restauration éclairent-ils les illusions visuelles de Méliès ?",
+      "pt": "Como podem um quadro fantástico, um exercício de transformação ótica e conhecimento da restauração esclarecer as ilusões visuais de Méliès?"
+    },
+    "reference": {
+      "nb": "En tegnet dekor med tydelig dybde kan gi fantasiverdenen en sammenhengende form. Et gjenstandsbytte i stabil ramme lar eleven undersøke illusjonens prinsipp, mens restaureringshistorien skiller det opprinnelige verket fra senere farge- og lydpresentasjon.",
+      "en": "A drawn set with clear depth can give the fantasy world a coherent form. Replacing an object within a stable frame lets learners investigate the illusion, while restoration history distinguishes the original work from later color and sound presentation.",
+      "fr": "Un décor dessiné en profondeur donne une forme cohérente au monde fantastique. Remplacer un objet dans un cadre stable permet d’étudier l’illusion, tandis que l’histoire de la restauration distingue l’œuvre originale de ses présentations ultérieures en couleur et en son.",
+      "pt": "Um cenário desenhado em profundidade dá forma coerente ao mundo fantástico. Trocar um objeto num quadro estável permite estudar a ilusão, enquanto a história da restauração distingue a obra original das apresentações posteriores em cor e som."
+    },
+    "consequences": {
+      "moon-tableaux/real": {
+        "nb": "En dokumentarisk tolkning ville skjule at reisens rom, figurer og hendelser er konstruert for å skape en fantasiverden.",
+        "en": "A documentary reading would obscure that the journey’s spaces, characters and events are constructed to create a fantasy world.",
+        "fr": "Une lecture documentaire masquerait que lieux, personnages et événements du voyage sont construits pour créer un univers fantastique.",
+        "pt": "Uma leitura documental ocultaria que espaços, personagens e acontecimentos da viagem são construídos para criar um mundo fantástico."
+      },
+      "moon-tableaux/random": {
+        "nb": "Urelaterte fragmenter ville gjøre det vanskelig å forstå hvordan dekorens ulike plan og innganger organiserer fantasihandlingen.",
+        "en": "Unrelated fragments would make it difficult to understand how different set levels and entrances organize the fantasy action.",
+        "fr": "Des fragments sans rapport compliqueraient la compréhension de la façon dont plans du décor et entrées organisent l’action fantastique.",
+        "pt": "Fragmentos sem relação dificultariam compreender como planos do cenário e entradas organizam a ação fantástica."
+      },
+      "moon-transformation/continuous": {
+        "nb": "Et uendret sammenhengende opptak gir ingen synlig kontrast mellom før og etter, og isolerer derfor ikke forvandlingsprinsippet.",
+        "en": "An unchanged continuous recording provides no visible before-and-after contrast and therefore does not isolate the transformation principle.",
+        "fr": "Une prise continue sans changement ne donne aucun contraste visible avant-après et n’isole donc pas le principe de transformation.",
+        "pt": "Uma gravação contínua sem mudanças não oferece contraste visível entre antes e depois e não isola o princípio de transformação."
+      },
+      "moon-transformation/digital": {
+        "nb": "Å tilskrive verket digitale effekter ville forveksle en moderne produksjonsmulighet med historiske fotografiske illusjonsmetoder.",
+        "en": "Attributing digital effects to the work would confuse a modern production possibility with historical photographic illusion methods.",
+        "fr": "Attribuer des effets numériques à l’œuvre confondrait une possibilité moderne avec les méthodes historiques d’illusion photographique.",
+        "pt": "Atribuir efeitos digitais à obra confundiria uma possibilidade moderna com métodos históricos de ilusão fotográfica."
+      },
+      "moon-restoration/original": {
+        "nb": "Å kalle den nye musikken original synkronlyd ville plassere et senere restaureringsvalg feilaktig i produksjonen fra 1902.",
+        "en": "Calling the new score original synchronized sound would incorrectly place a later restoration choice within the 1902 production.",
+        "fr": "Présenter la nouvelle musique comme son synchrone original attribuerait à tort un choix de restauration ultérieur à la production de 1902.",
+        "pt": "Chamar à nova música som síncrono original atribuiria incorretamente uma escolha posterior de restauração à produção de 1902."
+      },
+      "moon-restoration/identical": {
+        "nb": "Å likestille alle kopier ville skjule hvilke visuelle detaljer og farger som stammer fra bestemte materialer og restaureringsvalg.",
+        "en": "Equating all copies would obscure which visual details and colors derive from particular materials and restoration choices.",
+        "fr": "Assimiler toutes les copies masquerait les détails visuels et couleurs issus de matériaux et de choix de restauration précis.",
+        "pt": "Equiparar todas as cópias ocultaria quais detalhes visuais e cores derivam de materiais e escolhas de restauração específicos."
+      }
+    }
+  },
+  "scenario_grandmas_reading_glass_1900": {
+    "reflection": {
+      "nb": "Hvordan kan et motivert blikk, et sirkelformet detaljbilde og historisk sammenligning forklare fremveksten av filmspråk for synsvinkel?",
+      "en": "How can a motivated gaze, a circular detail image and historical comparison explain the emergence of cinematic language for viewpoint?",
+      "fr": "Comment regard motivé, détail circulaire et comparaison historique expliquent-ils l’émergence d’un langage cinématographique du point de vue ?",
+      "pt": "Como podem olhar motivado, detalhe circular e comparação histórica explicar o surgimento de uma linguagem cinematográfica do ponto de vista?"
+    },
+    "reference": {
+      "nb": "Vis først at figuren retter oppmerksomheten mot en gjenstand, og la deretter en sirkelformet detalj endre publikums tilgang til den. Sammenlign grepet med andre historiske forsøk uten å forutsette at den tidlige filmen følger alle senere synsvinkelregler.",
+      "en": "First show the character directing attention toward an object, then let a circular detail change the viewer’s access to it. Compare the device with other historical experiments without assuming the early film follows every later viewpoint convention.",
+      "fr": "Montrez d’abord le personnage orientant son attention vers un objet, puis utilisez un détail circulaire pour modifier l’accès du public. Comparez ce procédé à d’autres expériences historiques sans supposer toutes les conventions ultérieures du point de vue.",
+      "pt": "Mostre primeiro a personagem a dirigir a atenção para um objeto e use depois um detalhe circular para alterar o acesso do público. Compare o recurso com outras experiências históricas sem pressupor todas as convenções posteriores do ponto de vista."
+    },
+    "consequences": {
+      "glass-gaze/random": {
+        "nb": "En tilfeldig detalj ville gjøre forbindelsen mellom guttens blikk og det forstørrede motivet mindre forståelig.",
+        "en": "A random detail would make the connection between the boy’s gaze and the magnified subject less intelligible.",
+        "fr": "Un détail aléatoire rendrait moins lisible le lien entre le regard du garçon et le sujet agrandi.",
+        "pt": "Um detalhe aleatório tornaria menos legível a ligação entre o olhar do rapaz e o motivo ampliado."
+      },
+      "glass-gaze/caption": {
+        "nb": "Forklarende tekst kan navngi det som ses, men ville erstatte den visuelle forbindelsen mellom blikket og det neste bildet.",
+        "en": "Explanatory text can name what is seen but would replace the visual connection between the gaze and the next image.",
+        "fr": "Un texte explicatif peut nommer ce qui est vu mais remplacerait le lien visuel entre le regard et l’image suivante.",
+        "pt": "Texto explicativo pode nomear o que é visto mas substituiria a ligação visual entre o olhar e a imagem seguinte."
+      },
+      "glass-mask/same": {
+        "nb": "Identisk utsnitt ville fjerne den synlige forskjellen mellom figurens omgivelser og den forstørrede optiske detaljen.",
+        "en": "Identical framing would remove the visible difference between the character’s surroundings and the magnified optical detail.",
+        "fr": "Un cadrage identique supprimerait la différence visible entre l’environnement du personnage et le détail optique agrandi.",
+        "pt": "Um enquadramento idêntico eliminaria a diferença visível entre o ambiente da personagem e o detalhe ótico ampliado."
+      },
+      "glass-mask/claim": {
+        "nb": "En moderne digital forklaring ville erstatte den historiske optiske og fotografiske konteksten med en udokumentert teknisk påstand.",
+        "en": "A modern digital explanation would replace the historical optical and photographic context with an unsupported technical claim.",
+        "fr": "Une explication numérique moderne remplacerait le contexte optique et photographique historique par une affirmation technique non étayée.",
+        "pt": "Uma explicação digital moderna substituiria o contexto ótico e fotográfico histórico por uma afirmação técnica sem suporte."
+      },
+      "glass-history/first": {
+        "nb": "Å gi én filmskaper æren for alle senere synsvinkelgrep ville skjule beslektede eksperimenter og gradvis utvikling av konvensjonene.",
+        "en": "Crediting one filmmaker with all later viewpoint devices would obscure related experiments and the gradual development of conventions.",
+        "fr": "Attribuer à un seul cinéaste tous les procédés ultérieurs de point de vue masquerait les expériences apparentées et l’évolution graduelle des conventions.",
+        "pt": "Atribuir a um único cineasta todos os recursos posteriores de ponto de vista ocultaria experiências relacionadas e a evolução gradual das convenções."
+      },
+      "glass-history/modern": {
+        "nb": "Å behandle tidlige innklipp som identiske med klassisk subjektivt kamera ville gjøre viktige historiske forskjeller i hvordan blikk fremstilles usynlige.",
+        "en": "Treating early inserts as identical to classical subjective camera would conceal important historical differences in the representation of gaze.",
+        "fr": "Assimiler les inserts anciens à la caméra subjective classique masquerait d’importantes différences historiques dans la représentation du regard.",
+        "pt": "Equiparar inserções antigas à câmara subjetiva clássica ocultaria diferenças históricas importantes na representação do olhar."
+      }
+    }
   }
 };
 

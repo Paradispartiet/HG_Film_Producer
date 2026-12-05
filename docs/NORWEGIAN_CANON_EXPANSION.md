@@ -147,3 +147,7 @@ Adds Peppermint Candy, All the Beauty and the Bloodshed, Russian Ark, Atanarjuat
 ### International depth (4.2, batch 4)
 
 Adds Workers Leaving the Lumiere Factory, Fire!, Life of an American Fireman, The Great Train Robbery and Rescued by Rover. The overlay now covers 20 international films with 120 alternative-specific consequences, 20 reflection prompts and 20 integrated reference strategies (640 localized texts). Original questions, answers and source records remain unchanged. Exercises use safe fictional storyboards rather than physical reenactments. Runtime and editorial review remain pending. Remaining international films: 594.
+
+### International depth (4.2, batch 5)
+
+Adds The Corbett-Fitzsimmons Fight, Employees Leaving Brown's Atlas Works, Uncle Josh at the Moving Picture Show, A Trip to the Moon and Grandma's Reading Glass. The overlay now covers 25 international films with 150 alternative-specific consequences, 25 reflection prompts and 25 integrated reference strategies (800 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review remain pending. Remaining international films: 589.
