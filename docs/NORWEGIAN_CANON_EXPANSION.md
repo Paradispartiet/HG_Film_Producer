@@ -130,3 +130,8 @@ Expanded the original eight-film pilot to all 32 Norwegian workshops (128 locali
 ### Interactive visual pilot (3.9)
 
 Two optional original SVG teaching diagrams are attached to the Norwegian workshop panels: frame spacing in Flåklypa Grand Prix and gesture/reaction ordering in Ninjababy. Each offers two variants and twelve manually stepped frames, with preserved frame position when switching variants, previous/next/reset controls, localized accessible status and no autoplay, recording, game answers or persistence. Both motion variants travel the same distance; the timing variants keep reaction frames fixed. No actual film footage or historical crew reconstruction. Model and browser checks cover bounds, variant switching, scope and unchanged storage. Full CI and editorial review pending. Stacked separately on 3.8.
+
+
+### Interactive camera laboratory (4.0)
+
+Three localized schematic A/B comparisons: Fant (foreground obstruction versus open framing), Løperjenten (low versus higher eye line), and Armand (wide shot versus closer crop). The illustrations are original diagrams, not a physical lens model or reconstructed film shots. Existing lab styling and button-based controls are reused. Choices are local, reversible and unscored. Tests cover exact scope, scene variables, switching and unchanged storage. Full build/browser/editorial review pending; stacked separately on 3.9.
