@@ -1,5 +1,6 @@
 import { norwegianCanonSourceWorkshops } from "../data/scenarioProductionSourceWorkshopsNorwegianCanon";
 import { useState } from "react";
+import { evaluateNorwegianCanonStrategy } from "../data/norwegianCanonStrategyEvaluation";
 import { norwegianCanonStrategyReflection } from "../data/norwegianCanonStrategyReflection";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import {
@@ -85,6 +86,13 @@ const strategyCopy: Record<FilmWorkLanguage, { readonly title: string; readonly 
   pt: { title: "A sua estratégia de produção", progress: "Decisões consideradas", reflection: "Relacionar as três escolhas", revise: "Avalie se as escolhas se reforçam ou se contradizem. Altere uma escolha acima para explorar outra estratégia." },
 };
 
+const evaluationCopy: Record<FilmWorkLanguage, Record<"title" | "aligned" | "mixed" | "alternative" | "reference" | "revisions" | "selected" | "recommendation" | "caveat", string>> = {
+  en: { title: "Assessment of your strategy", aligned: "Your three choices align with the exercise goals.", mixed: "Some choices align with the exercise goals; examine the trade-offs in the others.", alternative: "Your choices follow a different approach from the exercise goals; examine the trade-offs before deciding.", reference: "How the reference strategy works together", revisions: "Choices worth reconsidering", selected: "Your choice", recommendation: "Suggested revision", caveat: "This is feedback against the stated exercise goals, not an artistic grade or proof of historical methods." },
+  nb: { title: "Faglig vurdering av strategien din", aligned: "Alle tre valgene samsvarer med øvelsens mål.", mixed: "Noen valg samsvarer med øvelsens mål. Undersøk avveiningene i de øvrige.", alternative: "Du har valgt en annen tilnærming enn øvelsens mål tilsier. Undersøk avveiningene før du bestemmer deg.", reference: "Slik virker den anbefalte strategien sammen", revisions: "Valg det er verdt å revurdere", selected: "Ditt valg", recommendation: "Forslag til endring", caveat: "Dette er tilbakemelding ut fra øvelsens mål, ikke en karakter på kunstnerisk kvalitet eller bevis for historiske metoder." },
+  fr: { title: "Évaluation de votre stratégie", aligned: "Vos trois choix correspondent aux objectifs de l’exercice.", mixed: "Certains choix correspondent aux objectifs ; examinez les compromis des autres.", alternative: "Vos choix suivent une autre approche que celle proposée par l’exercice ; examinez les compromis avant de décider.", reference: "Comment fonctionne la stratégie de référence", revisions: "Choix à reconsidérer", selected: "Votre choix", recommendation: "Révision suggérée", caveat: "Ce retour se réfère aux objectifs de l’exercice, non à une note artistique ni à une preuve historique." },
+  pt: { title: "Avaliação da sua estratégia", aligned: "As três escolhas correspondem aos objetivos do exercício.", mixed: "Algumas escolhas correspondem aos objetivos; examine os compromissos das restantes.", alternative: "As suas escolhas seguem outra abordagem que a proposta pelo exercício; examine os compromissos antes de decidir.", reference: "Como funciona a estratégia de referência", revisions: "Escolhas a reconsiderar", selected: "A sua escolha", recommendation: "Revisão sugerida", caveat: "Este retorno refere-se aos objetivos do exercício, não a uma nota artística nem a uma prova histórica." },
+};
+
 export function ScenarioProductionSourceWorkshop({
   scenarioId,
   language,
@@ -106,6 +114,7 @@ export function ScenarioProductionSourceWorkshop({
   const isNorwegianDraft = norwegianCanonSourceWorkshops.some(candidate => candidate.scenarioId === workshop.scenarioId);
   const feedback = workshopOverride || isNorwegianDraft ? candidateFeedback[language] : ui;
   const strategyReflection = isNorwegianDraft ? norwegianCanonStrategyReflection[workshop.scenarioId] : undefined;
+  const evaluation = isNorwegianDraft ? evaluateNorwegianCanonStrategy(workshop, selections) : null;
   const strategyDecisions = workshop.questions.map(question => ({ question, option: question.options.find(option => option.id === selections[question.id]) }));
 
   return (
@@ -206,6 +215,29 @@ export function ScenarioProductionSourceWorkshop({
                   </li>
                 ))}
               </ol>
+              {evaluation && (
+                <section className="scenario-source-workshop__evaluation" aria-label={evaluationCopy[language].title}>
+                  <h6>{evaluationCopy[language].title}</h6>
+                  <p className="scenario-source-workshop__evaluation-alignment" data-alignment={evaluation.alignment} role="status">{evaluationCopy[language][evaluation.alignment]}</p>
+                  <h6>{evaluationCopy[language].reference}</h6>
+                  <p className="scenario-source-workshop__evaluation-reference">{evaluation.reference[language]}</p>
+                  {evaluation.revisions.length > 0 && (
+                    <>
+                      <h6>{evaluationCopy[language].revisions}</h6>
+                      <ul className="scenario-source-workshop__evaluation-revisions">
+                        {evaluation.revisions.map(({ question, selected, recommended }) => (
+                          <li key={question.id} data-question-id={question.id}>
+                            <p className="scenario-source-workshop__evaluation-selected">{evaluationCopy[language].selected}: {selected.label[language]}</p>
+                            {selected.consequence && <p className="scenario-source-workshop__evaluation-impact">{selected.consequence[language]}</p>}
+                            <p className="scenario-source-workshop__evaluation-recommendation">{evaluationCopy[language].recommendation}: {recommended.label[language]}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  <p className="scenario-source-workshop__evaluation-caveat">{evaluationCopy[language].caveat}</p>
+                </section>
+              )}
               <h6>{strategyCopy[language].reflection}</h6>
               <p className="scenario-source-workshop__strategy-reflection">{strategyReflection[language]}</p>
               <p>{strategyCopy[language].revise}</p>

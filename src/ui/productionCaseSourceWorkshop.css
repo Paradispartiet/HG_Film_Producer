@@ -199,3 +199,22 @@
 .scenario-source-workshop__strategy-reflection {
   font-weight: 600;
 }
+
+.scenario-source-workshop__evaluation {
+  margin-block: 1rem;
+  padding-block: .85rem;
+  border-block: 1px solid var(--border, rgba(130, 143, 157, .25));
+}
+.scenario-source-workshop__evaluation-alignment {
+  font-weight: 650;
+}
+.scenario-source-workshop__evaluation-revisions {
+  padding-inline-start: 1.25rem;
+}
+.scenario-source-workshop__evaluation-recommendation {
+  font-weight: 600;
+}
+.scenario-source-workshop__evaluation-caveat {
+  font-size: .85rem;
+  opacity: .8;
+}
