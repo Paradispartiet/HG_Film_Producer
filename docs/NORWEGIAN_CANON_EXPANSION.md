@@ -163,3 +163,7 @@ Adds Traffic in Souls, Fantomas, Cabiria, Afgrunden and Atlantis. The overlay no
 ### International depth (4.2, batch 8)
 
 Adds The General, The Cheat, The Gold Rush, It and Wings. The overlay now covers 40 international films with 240 alternative-specific consequences, 40 reflection prompts and 40 integrated reference strategies (1280 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review remain pending. Remaining international films: 574.
+
+### International depth (4.2, batch 9)
+
+Adds The Crowd, The Cabinet of Dr. Caligari, Nosferatu, The Last Laugh and Metropolis. The overlay now covers 45 international films with 270 alternative-specific consequences, 45 reflection prompts and 45 integrated reference strategies (1440 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review remain pending. Remaining international films: 569.
