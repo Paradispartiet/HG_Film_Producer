@@ -1,4 +1,4 @@
-import type { FilmWorkLanguage } from '../../core/filmWorkLanguage';
+import type { FilmWorkLanguage } from '../../core/filmWorkLanguage.js';
 
 // Original reflection prompts, not claims about historical production methods.
 export const norwegianCanonStrategyReflection: Readonly<Partial<Record<string, Readonly<Record<FilmWorkLanguage, string>>>>> = {

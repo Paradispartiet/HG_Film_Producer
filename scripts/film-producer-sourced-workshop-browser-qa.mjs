@@ -47,6 +47,7 @@ const [data, scenarios, briefs, norwegian] = await Promise.all([
 ]);
 const { norwegianCanonStrategyReflection } = await bundle('src/ui/data/norwegianCanonStrategyReflection.ts');
 const { norwegianCanonReferenceStrategies } = await bundle('src/ui/data/norwegianCanonStrategyEvaluation.ts');
+const { internationalWorkshopDepth } = await bundle('src/ui/data/internationalWorkshopDepth.ts');
 const catalogue = scenarios.getClassicFilmScenarios();
 const draftIds = new Set(norwegian.norwegianCanonSourceWorkshops.map(w => w.scenarioId));
 const cases = data.SOURCE_BACKED_CASE_WORKSHOPS.map(workshop => {
@@ -189,6 +190,7 @@ async function check(browser, language, item) {
       assert.match(await strategy.locator(".scenario-source-workshop__strategy-progress").textContent(), /3 \/ 3$/);
       assert.equal(await strategy.locator(".scenario-source-workshop__strategy-complete > ol > li").count(), 3);
       if (item.isDraft) assert.equal((await strategy.locator(".scenario-source-workshop__strategy-reflection").textContent())?.trim(), norwegianCanonStrategyReflection[item.workshop.scenarioId][language]);
+      else if (internationalWorkshopDepth[item.workshop.scenarioId]) assert.equal((await strategy.locator(".scenario-source-workshop__strategy-reflection").textContent())?.trim(), internationalWorkshopDepth[item.workshop.scenarioId].reflection[language]);
       else assert.ok((await strategy.locator(".scenario-source-workshop__strategy-reflection").textContent())?.trim());
       for (const [index, question] of item.workshop.questions.entries()) {
         const entry = strategy.locator(".scenario-source-workshop__strategy-complete > ol > li").nth(index);
@@ -203,6 +205,9 @@ async function check(browser, language, item) {
       if (item.isDraft) {
         assert.equal((await evaluation.locator(".scenario-source-workshop__evaluation-reference").textContent())?.trim(), norwegianCanonReferenceStrategies[item.workshop.scenarioId][language]);
       } else {
+        const depth = internationalWorkshopDepth[item.workshop.scenarioId];
+        if (depth) assert.equal((await evaluation.locator(".scenario-source-workshop__evaluation-reference").textContent())?.trim(), depth.reference[language]);
+        else assert.equal(await evaluation.locator(".scenario-source-workshop__evaluation-reference").count(), 0);
         const reference = evaluation.locator(".scenario-source-workshop__evaluation-source-references li");
         assert.equal(await reference.count(), 3);
         for (const [index, question] of item.workshop.questions.entries()) {
