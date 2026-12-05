@@ -125,3 +125,8 @@ Eight films have original optional A/B filmmaking experiments in four languages.
 ### Practical experiment expansion (3.8)
 
 Expanded the original eight-film pilot to all 32 Norwegian workshops (128 localized exercise texts; 96 new). Each original experiment compares two versions of one craft decision using an invented situation, original materials or consent-based performance. No actual film footage or historical crew methods are assumed. Direct data checks require an exact match to all 32 scenario IDs, four nonempty distinct localized texts per film and preservation of all eight pilot entries. The existing disclosure panel and browser checks now apply to every Norwegian workshop without changing the historical verified core, scoring or storage. Build, browser and independent editorial review remain pending.
+
+
+### Interactive visual pilot (3.9)
+
+Two optional original SVG teaching diagrams are attached to the Norwegian workshop panels: frame spacing in Flåklypa Grand Prix and gesture/reaction ordering in Ninjababy. Each offers two variants and twelve manually stepped frames, with preserved frame position when switching variants, previous/next/reset controls, localized accessible status and no autoplay, recording, game answers or persistence. Both motion variants travel the same distance; the timing variants keep reaction frames fixed. No actual film footage or historical crew reconstruction. Model and browser checks cover bounds, variant switching, scope and unchanged storage. Full CI and editorial review pending. Stacked separately on 3.8.

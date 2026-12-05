@@ -33,12 +33,13 @@ async function bundle(path) {
   return import("data:text/javascript;base64," + Buffer.from(result.outputFiles[0].text).toString("base64"));
 }
 
-const [data, scenarios, briefs, norwegian, practical] = await Promise.all([
+const [data, scenarios, briefs, norwegian, practical, visual] = await Promise.all([
   bundle("src/ui/data/scenarioProductionSourceWorkshops.ts"),
   bundle("src/ui/data/filmScenarios.ts"),
   bundle("src/ui/data/scenarioProductionBriefs.ts"),
   bundle("src/ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.ts"),
   bundle("src/ui/data/norwegianCanonPracticalExercises.ts"),
+  bundle("src/core/norwegianCanonVisualLab.ts"),
 ]);
 const catalogue = scenarios.getClassicFilmScenarios();
 const draftIds = new Set(norwegian.norwegianCanonSourceWorkshops.map(w => w.scenarioId));
@@ -160,6 +161,32 @@ async function check(browser, language, item) {
       await practicalPanel.locator("summary").click();
       assert.equal(await practicalPanel.locator("p").isVisible(), true);
       assert.equal((await practicalPanel.locator("p").textContent())?.trim(), experiment[language]);
+    }
+    const kind = visual.getNorwegianVisualLab(item.workshop.scenarioId);
+    const lab = panel.locator(".norwegian-visual-lab");
+    assert.equal(await lab.count(), kind ? 1 : 0, label + ": visual lab scope");
+    if (kind) {
+      await lab.locator("summary").click();
+      const status = lab.locator(".norwegian-visual-lab__status");
+      const previous = lab.locator('[data-action="previous"]');
+      const next = lab.locator('[data-action="next"]');
+      assert.equal(await status.getAttribute("data-frame"), "0");
+      assert.equal(await previous.isDisabled(), true);
+      for (let f=0; f<3; f++) await next.click();
+      assert.equal(await status.getAttribute("data-frame"), "3");
+      if (kind === "motion") assert.equal(Number(await lab.locator("[data-motion-position]").getAttribute("data-motion-position")), visual.motionPosition(3,"a"));
+      else assert.equal(await lab.locator("[data-gesture]").getAttribute("data-gesture"), "true");
+      await lab.locator('[data-variant="b"]').click();
+      assert.equal(await lab.locator('[data-variant="b"]').getAttribute("aria-pressed"), "true");
+      assert.equal(await status.getAttribute("data-frame"), "3");
+      if (kind === "motion") assert.equal(Number(await lab.locator("[data-motion-position]").getAttribute("data-motion-position")), visual.motionPosition(3,"b"));
+      else assert.equal(await lab.locator("[data-gesture]").getAttribute("data-gesture"), "false");
+      for (let f=3; f<11; f++) await next.click();
+      assert.equal(await next.isDisabled(), true);
+      await previous.click();
+      assert.equal(await status.getAttribute("data-frame"), "10");
+      await lab.locator('[data-action="reset"]').click();
+      assert.equal(await status.getAttribute("data-frame"), "0");
     }
     assert.equal(await page.evaluate(() => JSON.stringify({ ...localStorage })), before, label + ": saved progress unchanged");
     const width = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
