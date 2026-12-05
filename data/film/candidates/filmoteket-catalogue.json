@@ -776,5 +776,244 @@
       "bookLinkApproved": false,
       "studyPreview": true
     }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_the_harder_they_come_1972",
+    "proposedScenarioId": "scenario_the_harder_they_come_1972",
+    "routeSlug": "candidate-the-harder-they-come-1972",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "The Harder They Come",
+      "originalTitle": "The Harder They Come",
+      "year": 1972,
+      "directors": [
+        "Perry Henzell"
+      ],
+      "country": "Jamaica",
+      "runtimeNote": "103 min (Filmoteket catalogue edition)"
+    },
+    "article": {
+      "title": "The Harder They Come (1972)",
+      "paragraphs": [
+        {
+          "text": "A young musician arrives in Kingston seeking a career in music and confronts the barriers of the industry.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Explore how the pursuit of a musical career creates dramatic choices and consequences.",
+      "Image": "Compare public performance spaces with everyday Kingston locations.",
+      "Editing": "Examine how musical performances and narrative scenes are interwoven.",
+      "Sound": "Study reggae as a narrative element, distinguishing diegetic performance from soundtrack placement."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "The Harder They Come",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/195955"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_vagabond_1985",
+    "proposedScenarioId": "scenario_vagabond_1985",
+    "routeSlug": "candidate-vagabond-1985",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "Vagabond",
+      "originalTitle": "Sans toit ni loi",
+      "year": 1985,
+      "directors": [
+        "Agnès Varda"
+      ],
+      "country": "France",
+      "runtimeNote": "105 min (Filmoteket catalogue edition)"
+    },
+    "article": {
+      "title": "Vagabond (1985)",
+      "paragraphs": [
+        {
+          "text": "The film traces a young woman living without a fixed home through encounters and fragments of her journey.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Consider how testimony and encounters can reveal partial perspectives rather than define a protagonist conclusively.",
+      "Image": "Examine how winter landscapes and movement through space shape the viewer's understanding of isolation.",
+      "Editing": "Compare the order of encounters with the framing account of her death.",
+      "Sound": "Study environmental sound, pauses and spoken testimony without assuming specific recording equipment."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "Vagabond",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/194093"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_tropa_de_elite_2007",
+    "proposedScenarioId": "scenario_tropa_de_elite_2007",
+    "routeSlug": "candidate-tropa-de-elite-2007",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "Elite Squad",
+      "originalTitle": "Tropa de Elite",
+      "year": 2007,
+      "directors": [
+        "José Padilha"
+      ],
+      "country": "Brazil / United States",
+      "runtimeNote": "110 min (Filmoteket catalogue edition)"
+    },
+    "aliases": [
+      "Tropa de Elite"
+    ],
+    "article": {
+      "title": "Elite Squad (2007)",
+      "paragraphs": [
+        {
+          "text": "The film examines police institutions in Rio de Janeiro through the choices and competing loyalties of recruits and officers.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Compare the narrative's institutional viewpoints and distinguish a character's justification from the film's ethical position.",
+      "Image": "Analyze how framing and viewpoint convey pressure without treating violence as spectacle to imitate.",
+      "Editing": "Examine how the ordering of scenes shapes identification and critical distance.",
+      "Sound": "Compare narration, dialogue and environmental sound as means of establishing subjective viewpoint."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "Tropa de Elite",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/193080"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_the_wild_pear_tree_2018",
+    "proposedScenarioId": "scenario_the_wild_pear_tree_2018",
+    "routeSlug": "candidate-the-wild-pear-tree-2018",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "The Wild Pear Tree",
+      "originalTitle": "Ahlat Ağacı",
+      "year": 2018,
+      "directors": [
+        "Nuri Bilge Ceylan"
+      ],
+      "country": "Turkey",
+      "runtimeNote": "188 min (Filmoteket catalogue edition)"
+    },
+    "article": {
+      "title": "The Wild Pear Tree (2018)",
+      "paragraphs": [
+        {
+          "text": "A prospective teacher returns to his hometown and confronts his literary ambitions and complicated family relationships.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Explore how conversations about work, literature and family gradually transform the stakes of a return-home narrative.",
+      "Image": "Compare the use of rural landscapes and domestic spaces in scenes of conversation.",
+      "Editing": "Examine how sustained scenes and transitions allow arguments and relationships to develop.",
+      "Sound": "Listen to the relationship between dialogue, silence and rural ambience."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "The Wild Pear Tree",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/194760"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
   }
 ]
