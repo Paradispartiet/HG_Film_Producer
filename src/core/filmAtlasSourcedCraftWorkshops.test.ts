@@ -1,3 +1,4 @@
+import { getNorwegianVisualLab, clampVisualLabFrame, motionPosition, timingState, VISUAL_LAB_FRAME_COUNT } from "./norwegianCanonVisualLab.js";
 import { norwegianCanonPracticalExercises, getNorwegianCanonPracticalExercise } from "../ui/data/norwegianCanonPracticalExercises.js";
 import { norwegianCanonSourceWorkshops } from "../ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.js";
 import assert from "node:assert/strict";
@@ -2721,4 +2722,26 @@ test("Practical experiments cover every Norwegian workshop in four languages", (
   for (const language of FILMWORK_LANGUAGES) assert.equal(new Set(entries.map(([, e]) => e[language])).size, 32);
   assert.equal(getNorwegianCanonPracticalExercise("scenario_the_celebration_1998"), undefined);
   assert.equal(getNorwegianCanonPracticalExercise("toString"), undefined);
+});
+
+test("Norwegian visual lab preserves endpoints, controls frame bounds and separates gesture from reaction", () => {
+  assert.equal(VISUAL_LAB_FRAME_COUNT,12);
+  assert.equal(getNorwegianVisualLab("scenario_pinchcliffe_grand_prix_1975"), "motion");
+  assert.equal(getNorwegianVisualLab("scenario_ninjababy_2021"), "timing");
+  assert.equal(norwegianCanonSourceWorkshops.filter(w => getNorwegianVisualLab(w.scenarioId)).length,2);
+  assert.equal(getNorwegianVisualLab("toString"),undefined);
+  assert.equal(clampVisualLabFrame(-1),0);
+  assert.equal(clampVisualLabFrame(12),11);
+  assert.equal(clampVisualLabFrame(NaN),0);
+  for (const v of ["a","b"] as const) {
+    assert.equal(motionPosition(0,v),20);
+    assert.equal(motionPosition(11,v),220);
+  }
+  assert.ok(motionPosition(3,"b") < motionPosition(3,"a"));
+  const diffs = (v: "a"|"b") => Array.from({length:11},(_,i)=>motionPosition(i+1,v)-motionPosition(i,v));
+  assert.ok(diffs("a").every(d=>Math.abs(d-200/11)<1e-9));
+  assert.ok(diffs("b").every((d,i,a)=>i===0||d>a[i-1]));
+  assert.deepEqual(Array.from({length:12},(_,i)=>timingState(i,"a").reaction),Array.from({length:12},(_,i)=>timingState(i,"b").reaction));
+  assert.deepEqual(Array.from({length:12},(_,i)=>i).filter(i=>timingState(i,"a").gesture),[3,4]);
+  assert.deepEqual(Array.from({length:12},(_,i)=>i).filter(i=>timingState(i,"b").gesture),[8,9]);
 });

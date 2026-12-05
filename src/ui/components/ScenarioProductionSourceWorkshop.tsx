@@ -1,5 +1,7 @@
 import { norwegianCanonSourceWorkshops } from "../data/scenarioProductionSourceWorkshopsNorwegianCanon";
 import { useState } from "react";
+import { NorwegianCanonVisualLab } from "./NorwegianCanonVisualLab";
+import { getNorwegianVisualLab } from "../../core/norwegianCanonVisualLab";
 import { getNorwegianCanonPracticalExercise } from "../data/norwegianCanonPracticalExercises";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import {
@@ -91,6 +93,7 @@ export function ScenarioProductionSourceWorkshop({
   const ui = copy[language];
   const isNorwegianDraft = norwegianCanonSourceWorkshops.some(candidate => candidate.scenarioId === workshop.scenarioId);
   const practical = isNorwegianDraft ? getNorwegianCanonPracticalExercise(workshop.scenarioId) : undefined;
+  const visualLab = isNorwegianDraft ? getNorwegianVisualLab(workshop.scenarioId) : undefined;
   const feedback = workshopOverride || isNorwegianDraft ? candidateFeedback[language] : ui;
 
   return (
@@ -177,6 +180,7 @@ export function ScenarioProductionSourceWorkshop({
           <p>{practical[language]}</p>
         </details>
       )}
+      {visualLab && <NorwegianCanonVisualLab key={workshop.scenarioId} kind={visualLab} language={language} />}
       <p className="scenario-source-workshop__caveat">{ui.caveat}</p>
     </section>
   );
