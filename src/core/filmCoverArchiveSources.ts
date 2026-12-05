@@ -62,6 +62,69 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Národní filmový archiv (provider)",
     "rights": "restricted",
     "evidence": "Archive lists one movie poster and explicitly requires permission to use copyrighted visual assets."
+  },
+  {
+    "filmId": "scenario_de_dodes_tjern_1958",
+    "provider": "Nasjonalbiblioteket",
+    "url": "https://www.nb.no/nettbutikk/produkt/de-dodes-tjern-1958/",
+    "edition": "Postcard reproduction of the 1958 film poster",
+    "credit": "Knut Yran / BONO",
+    "rights": "restricted",
+    "evidence": "The National Library identifies Yran as the poster artist and includes a 2017 copyright credit. No web reproduction grant."
+  },
+  {
+    "filmId": "scenario_gategutter_1949",
+    "provider": "Store norske leksikon",
+    "url": "https://snl.no/Gategutter",
+    "edition": "Film poster; print edition not established",
+    "credit": "Norsk Film",
+    "rights": "restricted",
+    "evidence": "The encyclopedia identifies the poster and credits Norsk Film; reuse is expressly limited."
+  },
+  {
+    "filmId": "scenario_fjols_til_fjells_1957",
+    "provider": "Filmweb",
+    "url": "https://www.filmweb.no/film/UAV20202225",
+    "edition": "Poster for the 1957 film; edition unverified",
+    "credit": "Filmweb (provider)",
+    "rights": "unverified",
+    "evidence": "Filmweb displays a poster for Edith Carlmar's 1957 film and lists Norsk Filmdistribusjon as distributor. No artwork reuse permission established."
+  },
+  {
+    "filmId": "scenario_sous_les_toits_de_paris_1930",
+    "provider": "Tamasa Distribution",
+    "url": "https://www.tamasa-cinema.com/film/sous-les-toits-de-paris/",
+    "edition": "2022 theatrical rerelease poster",
+    "credit": "Tamasa Distribution (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor lists a poster among professional materials for the December 2022 rerelease. No permanent online reproduction grant verified."
+  },
+  {
+    "filmId": "scenario_l_atalante_1934",
+    "provider": "Bridgeman Images",
+    "url": "https://www.bridgemanimages.com/fr/noartistknown/l-atalante-the-passing-barge-1934-poster/poster/asset/1739466",
+    "edition": "1934 poster; asset XRD1739466",
+    "credit": "Artist unidentified / Bridgeman Images",
+    "rights": "restricted",
+    "evidence": "Commercial catalogue identifies a 1934 poster and conditions digital access on editorial use; third-party rights require checking."
+  },
+  {
+    "filmId": "scenario_bicycle_thieves_1948",
+    "provider": "Sotheby's",
+    "url": "https://www.sothebys.com/en/buy/pdp/luxury/collectibles/vintage-poster/film/_vintage-ercole-brini-italian-ladri-di-biciclette-bicycle-thieves-movie-poster",
+    "edition": "1948 Italian two-sheet billboard poster",
+    "credit": "Ercole Brini (1913–1989)",
+    "rights": "unverified",
+    "evidence": "Sale listing documents the two-sheet poster from the artist's collection, approximately 201 × 140 cm. Sale of the physical item does not establish image reuse permission."
+  },
+  {
+    "filmId": "scenario_the_seventh_seal_1957",
+    "provider": "Eye Filmmuseum",
+    "url": "https://www.eyefilm.nl/en/collection/collections/posters/gallery",
+    "edition": "1968 Swedish rerelease; A05860",
+    "credit": "Ragnar Sandgren",
+    "rights": "unverified",
+    "evidence": "Eye's rotating poster gallery identifies archive object A05860, 100 × 70 cm, designed by Sandgren. Gallery URL may change content; no reuse permission verified."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

@@ -57,3 +57,17 @@ Six verified catalogue records prepared on the separate research branch. They do
 - scenario_the_firemens_ball_1967: https://nfa.cz/en/25846-firemen-s-ball — Archive lists one movie poster and explicitly requires permission to use copyrighted visual assets.
 
 The new UI renders a plain external source link only when a Commons cover is absent. Four-language status labels; edition and credit preserved in source language. Tests authored, not yet run. PR 994 remains unchanged.
+
+## FilmCover 4.1 — seven additional source-only records
+
+Previously documented leads were rechecked against provider pages and integrated. No image files acquired or rights granted. Eye's gallery is rotating; preserve object ID A05860 for future lookup.
+
+- scenario_de_dodes_tjern_1958: https://www.nb.no/nettbutikk/produkt/de-dodes-tjern-1958/ — Postcard reproduction of the 1958 film poster. The National Library identifies Yran as the poster artist and includes a 2017 copyright credit. No web reproduction grant.
+- scenario_gategutter_1949: https://snl.no/Gategutter — Film poster; print edition not established. The encyclopedia identifies the poster and credits Norsk Film; reuse is expressly limited.
+- scenario_fjols_til_fjells_1957: https://www.filmweb.no/film/UAV20202225 — Poster for the 1957 film; edition unverified. Filmweb displays a poster for Edith Carlmar's 1957 film and lists Norsk Filmdistribusjon as distributor. No artwork reuse permission established.
+- scenario_sous_les_toits_de_paris_1930: https://www.tamasa-cinema.com/film/sous-les-toits-de-paris/ — 2022 theatrical rerelease poster. Distributor lists a poster among professional materials for the December 2022 rerelease. No permanent online reproduction grant verified.
+- scenario_l_atalante_1934: https://www.bridgemanimages.com/fr/noartistknown/l-atalante-the-passing-barge-1934-poster/poster/asset/1739466 — 1934 poster; asset XRD1739466. Commercial catalogue identifies a 1934 poster and conditions digital access on editorial use; third-party rights require checking.
+- scenario_bicycle_thieves_1948: https://www.sothebys.com/en/buy/pdp/luxury/collectibles/vintage-poster/film/_vintage-ercole-brini-italian-ladri-di-biciclette-bicycle-thieves-movie-poster — 1948 Italian two-sheet billboard poster. Sale listing documents the two-sheet poster from the artist's collection, approximately 201 × 140 cm. Sale of the physical item does not establish image reuse permission.
+- scenario_the_seventh_seal_1957: https://www.eyefilm.nl/en/collection/collections/posters/gallery — 1968 Swedish rerelease; A05860. Eye's rotating poster gallery identifies archive object A05860, 100 × 70 cm, designed by Sandgren. Gallery URL may change content; no reuse permission verified.
+
+Totals: 74 Commons records plus 13 external links = 87 unique films; 62 preview candidates unchanged. Tests updated, execution pending. No changes to PR 994.
