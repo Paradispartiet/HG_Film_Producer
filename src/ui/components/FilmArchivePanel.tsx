@@ -71,6 +71,8 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_perfect_days_2023","title":"Perfect Days","year":2023,"provider":"Filmoteket","url":"https://filmoteket.no/film/195642","market":"no","kind":"library","reviewedOn":"2026-12-01"},
   {"id":"scenario_drive_my_car_2021","title":"Drive My Car","year":2021,"provider":"Filmoteket","url":"https://filmoteket.no/film/194981","market":"no","kind":"library","reviewedOn":"2026-12-01"},
   {"id":"scenario_ali_fear_eats_the_soul_1974","title":"Ali: Fear Eats the Soul","year":1974,"provider":"Filmoteket","url":"https://filmoteket.no/film/195099","market":"no","kind":"library","reviewedOn":"2026-12-01"},
+  {"id":"scenario_the_marriage_of_maria_braun_1979","title":"The Marriage of Maria Braun","year":1979,"provider":"Filmoteket","url":"https://filmoteket.no/film/195100","market":"no","kind":"library","reviewedOn":"2026-12-05"},
+  {"id":"scenario_compartment_no_6_2021","title":"Compartment No. 6","year":2021,"provider":"Filmoteket","url":"https://filmoteket.no/film/194850","market":"no","kind":"library","reviewedOn":"2026-12-05"},
   {"id":"scenario_there_is_no_evil_2020","title":"There Is No Evil","year":2020,"provider":"Filmoteket","url":"https://filmoteket.no/film/193479","market":"no","kind":"library","reviewedOn":"2026-12-01"},
   {"id":"scenario_the_eight_mountains_2022","title":"The Eight Mountains","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/196026","market":"no","kind":"library","reviewedOn":"2026-12-01"},
   {"id":"scenario_infernal_affairs_2002","title":"Infernal Affairs","year":2002,"provider":"Filmoteket","url":"https://filmoteket.no/film/195294","market":"no","kind":"library","reviewedOn":"2026-12-01"},
