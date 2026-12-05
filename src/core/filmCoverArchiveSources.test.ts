@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 42);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 42);
+  assert.equal(filmCoverArchiveSources.length, 50);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 50);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -62,4 +62,16 @@ test("museum photographs with noncommercial terms and protected artwork remain s
   }
   assert.ok(getFilmCoverArchiveSource("scenario_2001_a_space_odyssey_1968")?.evidence.includes("CC BY-NC-SA 4.0"));
   assert.equal(getFilmCoverArchiveSource("scenario_2010_the_year_we_make_contact_1984"), undefined);
+});
+
+test("FilmCover 4.6 distributor records remain separate from images and related films", () => {
+  for (const id of ["scenario_three_colours_red_1994","scenario_come_and_see_1985","scenario_police_story_1985","scenario_all_we_imagine_as_light_2024","scenario_eo_2022","scenario_the_eight_mountains_2022","scenario_evil_does_not_exist_2023","scenario_wings_of_desire_1987"]) {
+    const source = getFilmCoverArchiveSource(id);
+    assert.ok(source);
+    assert.equal(source.provider, "Janus Films");
+    assert.equal(source.rights, "unverified");
+    assert.equal(getFilmCover(id), undefined);
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_police_story_2_1988"), undefined);
+  assert.ok(getFilmCoverArchiveSource("scenario_three_colours_red_1994")?.evidence.includes("film-specific poster"));
 });

@@ -386,6 +386,78 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Janus (listed studio); artist unknown",
     "rights": "unverified",
     "evidence": "Archive's Danish-format index explicitly lists one Haxan poster. Individual object page not confirmed; source link is a collection index, not a reusable scan."
+  },
+  {
+    "filmId": "scenario_three_colours_red_1994",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/1439",
+    "edition": "Distributor poster; artwork edition unverified",
+    "credit": "Janus Films (provider; designer not identified)",
+    "rights": "unverified",
+    "evidence": "Separate film and trilogy posters listed; use film-specific poster only. Permanent web catalogue image reuse permission not established."
+  },
+  {
+    "filmId": "scenario_come_and_see_1985",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/1968",
+    "edition": "Distributor poster; artwork edition unverified",
+    "credit": "Janus Films (provider; designer not identified)",
+    "rights": "unverified",
+    "evidence": "Distributor lists a poster separately from stills and press book. Permanent web catalogue image reuse permission not established."
+  },
+  {
+    "filmId": "scenario_police_story_1985",
+    "provider": "Janus Films",
+    "url": "https://prod.janusfilms.com/films/1901",
+    "edition": "Distributor poster; artwork edition unverified",
+    "credit": "Janus Films (provider; designer not identified)",
+    "rights": "unverified",
+    "evidence": "Distributor lists a poster for the 1985 original; sequel has a distinct page. Permanent web catalogue image reuse permission not established."
+  },
+  {
+    "filmId": "scenario_all_we_imagine_as_light_2024",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/2236",
+    "edition": "Distributor poster; artwork edition unverified",
+    "credit": "Janus Films (provider; designer not identified)",
+    "rights": "unverified",
+    "evidence": "Distributor lists a poster alongside stills and trailer. Permanent web catalogue image reuse permission not established."
+  },
+  {
+    "filmId": "scenario_eo_2022",
+    "provider": "Janus Films",
+    "url": "https://prod.janusfilms.com/films/2098",
+    "edition": "Distributor poster; artwork edition unverified",
+    "credit": "Janus Films (provider; designer not identified)",
+    "rights": "unverified",
+    "evidence": "Distributor lists a poster alongside press book and trailer. Permanent web catalogue image reuse permission not established."
+  },
+  {
+    "filmId": "scenario_the_eight_mountains_2022",
+    "provider": "Janus Films",
+    "url": "https://prod.janusfilms.com/films/2119",
+    "edition": "Distributor poster; artwork edition unverified",
+    "credit": "Janus Films (provider; designer not identified)",
+    "rights": "unverified",
+    "evidence": "Distributor lists a poster separately from trailer. Permanent web catalogue image reuse permission not established."
+  },
+  {
+    "filmId": "scenario_evil_does_not_exist_2023",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/2183",
+    "edition": "Distributor poster; artwork edition unverified",
+    "credit": "Janus Films (provider; designer not identified)",
+    "rights": "unverified",
+    "evidence": "Distributor lists a poster separately from trailer. Permanent web catalogue image reuse permission not established."
+  },
+  {
+    "filmId": "scenario_wings_of_desire_1987",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/1022",
+    "edition": "Distributor poster; artwork edition unverified",
+    "credit": "Janus Films (provider; designer not identified)",
+    "rights": "unverified",
+    "evidence": "Distributor lists a poster on its film page describing the 4K restoration; exact artwork edition unconfirmed. Permanent web catalogue image reuse permission not established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

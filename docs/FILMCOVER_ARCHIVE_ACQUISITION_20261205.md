@@ -121,3 +121,18 @@ Verified provider records and canonical Atlas IDs in earlyCinemaExpansion.ts, ch
 - scenario_haxan_1922: https://haarchive.com/archive/format/danish/ — Danish-format poster; print edition unverified. Archive's Danish-format index explicitly lists one Haxan poster. Individual object page not confirmed; source link is a collection index, not a reusable scan.
 
 74 Commons + 42 external sources = 116 unique films. 62 preview candidates unchanged. Tests updated; execution pending. No binary downloads, no rights grants, no merge.
+
+## FilmCover 4.6 — eight additional distributor sources
+
+Provider pages retrieved 2026-12-05: each explicitly lists Poster as a downloadable promotional material. Exact IDs checked in film expansion/study modules. No original-print claims, image reuse grant, or new preview eligibility. Three Colors: Red has separate film/trilogy posters; Police Story is the 1985 original, not the sequel.
+
+- scenario_three_colours_red_1994: https://www.janusfilms.com/films/1439 — Separate film and trilogy posters listed; use film-specific poster only. Permanent web catalogue image reuse permission not established.
+- scenario_come_and_see_1985: https://www.janusfilms.com/films/1968 — Distributor lists a poster separately from stills and press book. Permanent web catalogue image reuse permission not established.
+- scenario_police_story_1985: https://prod.janusfilms.com/films/1901 — Distributor lists a poster for the 1985 original; sequel has a distinct page. Permanent web catalogue image reuse permission not established.
+- scenario_all_we_imagine_as_light_2024: https://www.janusfilms.com/films/2236 — Distributor lists a poster alongside stills and trailer. Permanent web catalogue image reuse permission not established.
+- scenario_eo_2022: https://prod.janusfilms.com/films/2098 — Distributor lists a poster alongside press book and trailer. Permanent web catalogue image reuse permission not established.
+- scenario_the_eight_mountains_2022: https://prod.janusfilms.com/films/2119 — Distributor lists a poster separately from trailer. Permanent web catalogue image reuse permission not established.
+- scenario_evil_does_not_exist_2023: https://www.janusfilms.com/films/2183 — Distributor lists a poster separately from trailer. Permanent web catalogue image reuse permission not established.
+- scenario_wings_of_desire_1987: https://www.janusfilms.com/films/1022 — Distributor lists a poster on its film page describing the 4K restoration; exact artwork edition unconfirmed. Permanent web catalogue image reuse permission not established.
+
+74 Commons + 50 external sources = 124 unique films. 62 preview candidates unchanged. Tests updated; execution pending. Stacked draft PR #1033; no merge.
