@@ -135,3 +135,8 @@ Two optional original SVG teaching diagrams are attached to the Norwegian worksh
 ### Interactive camera laboratory (4.0)
 
 Three localized schematic A/B comparisons: Fant (foreground obstruction versus open framing), Løperjenten (low versus higher eye line), and Armand (wide shot versus closer crop). The illustrations are original diagrams, not a physical lens model or reconstructed film shots. Existing lab styling and button-based controls are reused. Choices are local, reversible and unscored. Tests cover exact scope, scene variables, switching and unchanged storage. Full build/browser/editorial review pending; stacked separately on 3.9.
+
+
+### Interactive lighting laboratory (4.1)
+
+Two localized schematic comparisons: Døden er et kjærtegn (front versus side light with fixed illustrative shadow opacity) and Den stygge stesøsteren (fill amount with fixed key-light direction). Original SVG studies, not reconstructed film stills or calibrated physical lighting. Existing button and image styling reused; no scoring, recording or persistence. Model and browser assertions cover exact scope, isolated parameters, reversible selection and unchanged storage. Full CI and independent editorial review pending; stacked separately on 4.0.

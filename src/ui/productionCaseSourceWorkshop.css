@@ -150,3 +150,6 @@
 
 .norwegian-camera-lab { margin-top: 1rem; border-top: 1px solid var(--border, rgba(130,143,157,.25)); padding-top: .8rem; overflow-wrap: anywhere; }
 .norwegian-camera-lab summary { cursor: pointer; font-weight: 650; }
+
+.norwegian-light-lab { margin-top: 1rem; border-top: 1px solid var(--border, rgba(130,143,157,.25)); padding-top: .8rem; overflow-wrap: anywhere; }
+.norwegian-light-lab summary { cursor: pointer; font-weight: 650; }

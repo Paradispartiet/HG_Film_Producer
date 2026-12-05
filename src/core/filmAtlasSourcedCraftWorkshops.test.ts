@@ -1,3 +1,4 @@
+import { getNorwegianLightLab, lightLabScene } from "./norwegianCanonLightLab.js";
 import { getNorwegianCameraLab, cameraLabScene } from "./norwegianCanonCameraLab.js";
 import { getNorwegianVisualLab, clampVisualLabFrame, motionPosition, timingState, VISUAL_LAB_FRAME_COUNT } from "./norwegianCanonVisualLab.js";
 import { norwegianCanonPracticalExercises, getNorwegianCanonPracticalExercise } from "../ui/data/norwegianCanonPracticalExercises.js";
@@ -2760,4 +2761,16 @@ test("Norwegian camera labs compare isolated framing variables on three films", 
  assert.equal(cameraLabScene("height","a").viewBox,cameraLabScene("height","b").viewBox);
  assert.notEqual(cameraLabScene("distance","a").viewBox,cameraLabScene("distance","b").viewBox);
  assert.equal(cameraLabScene("distance","a").horizon,cameraLabScene("distance","b").horizon);
+});
+
+test("Norwegian light labs isolate direction and fill in two film workshops", () => {
+ assert.equal(getNorwegianLightLab("scenario_death_is_a_caress_1949"),"direction");
+ assert.equal(getNorwegianLightLab("scenario_the_ugly_stepsister_2025"),"contrast");
+ assert.equal(norwegianCanonSourceWorkshops.filter(w=>getNorwegianLightLab(w.scenarioId)).length,2);
+ assert.equal(getNorwegianLightLab("toString"),undefined);
+ assert.equal(lightLabScene("direction","a").direction,"front");
+ assert.equal(lightLabScene("direction","b").direction,"side");
+ assert.equal(lightLabScene("direction","a").shadowOpacity,lightLabScene("direction","b").shadowOpacity);
+ assert.equal(lightLabScene("contrast","a").direction,lightLabScene("contrast","b").direction);
+ assert.ok(lightLabScene("contrast","a").shadowOpacity<lightLabScene("contrast","b").shadowOpacity);
 });
