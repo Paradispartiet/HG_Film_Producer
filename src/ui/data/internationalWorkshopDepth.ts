@@ -3387,6 +3387,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Supor velocidade igual e material idêntico ocultaria possíveis explicações para durações diferentes de um movimento ou sequência nas exibições de arquivo."
       }
     }
+  },
+  "scenario_haxan_1922": {
+    "reflection": {
+      "nb": "Hvordan kan iscenesatte illustrasjoner, kritisk kildevurdering og dokumentert fargetoning sammen belyse filmens essayform?",
+      "en": "How can staged illustrations, critical source evaluation and documented tinting illuminate the film’s essay form?",
+      "fr": "Comment illustrations mises en scène, critique des sources et teintes documentées éclairent-elles la forme essayistique du film ?",
+      "pt": "Como podem ilustrações encenadas, crítica das fontes e tingimento documentado esclarecer a forma ensaística do filme?"
+    },
+    "reference": {
+      "nb": "Skill mellom historiske kilder, filmens forklaringer og iscenesatte illustrasjoner. Undersøk datidens religiøse og medisinske fortolkninger kritisk, og knytt analysen av fargetoning til dokumenterte bevaringselementer fremfor moderne antakelser.",
+      "en": "Distinguish historical sources, the film’s explanations and staged illustrations. Examine period religious and medical interpretations critically, and relate tinting analysis to documented surviving elements rather than modern assumptions.",
+      "fr": "Distinguez sources historiques, explications du film et illustrations mises en scène. Examinez de manière critique les interprétations religieuses et médicales de l’époque, et rattachez les teintes aux éléments conservés documentés plutôt qu’aux suppositions modernes.",
+      "pt": "Distinga fontes históricas, explicações do filme e ilustrações encenadas. Examine criticamente interpretações religiosas e médicas da época e associe o tingimento a elementos preservados documentados, não a suposições modernas."
+    },
+    "consequences": {
+      "haxan-evidence/choice-1": {
+        "nb": "Å presentere iscenesettelsen som direkte dokumentasjon ville skjule hvilke deler av argumentet som bygger på filmens egen visuelle fortolkning.",
+        "en": "Presenting staged material as direct documentation would obscure which parts of the argument depend on the film’s own visual interpretation.",
+        "fr": "Présenter la mise en scène comme document direct masquerait les parties de l’argument qui reposent sur l’interprétation visuelle du film.",
+        "pt": "Apresentar encenação como documentação direta ocultaria as partes do argumento que dependem da interpretação visual do filme."
+      },
+      "haxan-evidence/choice-2": {
+        "nb": "Fortellerens autoritet kan gi en påstand overbevisende form, men erstatter ikke undersøkelse av kildenes opprinnelse og begrensninger.",
+        "en": "A narrator’s authority can make a claim persuasive but cannot replace examination of the sources’ origins and limitations.",
+        "fr": "L’autorité du narrateur peut rendre une affirmation persuasive sans remplacer l’examen de l’origine et des limites des sources.",
+        "pt": "A autoridade do narrador pode tornar uma afirmação convincente mas não substitui o exame da origem e limites das fontes."
+      },
+      "haxan-ethics/choice-0": {
+        "nb": "Å bruke historiske psykiatriske forklaringer som moderne diagnoser ville blande en tidsbundet fortolkning med dagens krav til klinisk vurdering.",
+        "en": "Using period psychiatric explanations as modern diagnoses would confuse historically situated interpretations with present clinical standards.",
+        "fr": "Utiliser des explications psychiatriques anciennes comme diagnostics modernes confondrait interprétations historiques et critères cliniques actuels.",
+        "pt": "Usar explicações psiquiátricas antigas como diagnósticos modernos confundiria interpretações históricas com critérios clínicos atuais."
+      },
+      "haxan-ethics/choice-2": {
+        "nb": "Sjokkpoeng ville redusere historisk forfølgelse til underholdningsverdi fremfor å undersøke hvordan filmen fremstiller og fortolker lidelse.",
+        "en": "Shock points would reduce historical persecution to entertainment value rather than examining how the film represents and interprets suffering.",
+        "fr": "Des points de choc réduiraient les persécutions historiques au divertissement au lieu d’étudier comment le film représente et interprète la souffrance.",
+        "pt": "Pontos de choque reduziriam perseguições históricas a entretenimento em vez de estudar como o filme representa e interpreta sofrimento."
+      },
+      "haxan-colour/choice-0": {
+        "nb": "Et fritt moderne fargevalg kan være interessant som egen øvelse, men gir ikke belegg for hvilke toner den historiske kopien hadde.",
+        "en": "A freely chosen modern color scheme can be useful as an exercise but does not establish the tinting of a historical copy.",
+        "fr": "Une palette moderne librement choisie peut servir d’exercice sans établir les teintes d’une copie historique.",
+        "pt": "Uma paleta moderna livre pode servir de exercício mas não estabelece as tonalidades de uma cópia histórica."
+      },
+      "haxan-colour/choice-1": {
+        "nb": "Å likestille senere klipp ville skjule hvordan forskjeller i bevart materiale og restaurering påvirker filmens billedargument.",
+        "en": "Equating later edits would obscure how differences in surviving material and restoration affect the film’s visual argument.",
+        "fr": "Assimiler les montages ultérieurs masquerait l’influence des éléments conservés et des restaurations sur l’argument visuel du film.",
+        "pt": "Equiparar montagens posteriores ocultaria como diferenças no material preservado e restauração afetam o argumento visual do filme."
+      }
+    }
+  },
+  "scenario_the_phantom_carriage_1921": {
+    "reflection": {
+      "nb": "Hvordan kan gjennomskinnelige billedlag, innvevde minner og et bevisst valg av musikkvisning gjøre fortellingens ulike tidsplan lesbare?",
+      "en": "How can translucent image layers, nested memories and a deliberate choice of musical presentation make the narrative’s different temporal planes legible?",
+      "fr": "Comment couches d’images translucides, souvenirs imbriqués et choix musical éclairent-ils les différents plans temporels du récit ?",
+      "pt": "Como podem camadas translúcidas, memórias encaixadas e escolha musical tornar legíveis os diferentes planos temporais da narrativa?"
+    },
+    "reference": {
+      "nb": "Sammenlign gjennomskinnelige papirfigurer mot kontrasterende bakgrunner, og tegn et kart over fortellingens ramme og innvevde minner. Dokumenter Lagerlöfs, Sjöströms og fagteamets bidrag, og knytt musikkens virkning til den valgte visningsutgaven.",
+      "en": "Compare translucent paper figures against contrasting backgrounds and map the narrative frame and nested memories. Document contributions from Lagerlöf, Sjöström and the craft team, relating musical effects to the chosen exhibition edition.",
+      "fr": "Comparez des silhouettes de papier translucides sur des fonds contrastés et cartographiez le cadre narratif et les souvenirs imbriqués. Documentez les apports de Lagerlöf, Sjöström et de l’équipe technique, puis rattachez les effets musicaux à l’édition projetée.",
+      "pt": "Compare figuras translúcidas de papel sobre fundos contrastantes e mapeie o quadro narrativo e memórias encaixadas. Documente os contributos de Lagerlöf, Sjöström e equipa técnica, associando efeitos musicais à edição exibida."
+    },
+    "consequences": {
+      "phantom-layers/choice-1": {
+        "nb": "En papirkomposisjon kan isolere virkningen av overlappende figurer, men fastslår ikke hvordan Jaenzon utførte de historiske eksponeringene.",
+        "en": "A paper composition can isolate the effect of overlapping figures but does not establish how Jaenzon executed the historical exposures.",
+        "fr": "Une composition en papier isole l’effet des figures superposées sans établir comment Jaenzon a réalisé les expositions historiques.",
+        "pt": "Uma composição em papel isola o efeito de figuras sobrepostas mas não estabelece como Jaenzon realizou as exposições históricas."
+      },
+      "phantom-layers/choice-2": {
+        "nb": "Uten forholdet mellom figur og bakgrunn kan overlappende bilder bli vanskelige å skille, slik at den lagdelte fortellerfunksjonen svekkes.",
+        "en": "Without figure-background relationships, overlapping images may be hard to distinguish, weakening their layered narrative function.",
+        "fr": "Sans rapport entre figure et fond, les images superposées risquent de devenir indiscernables et leur fonction narrative s’affaiblit.",
+        "pt": "Sem relações entre figura e fundo, imagens sobrepostas podem tornar-se difíceis de distinguir, enfraquecendo a função narrativa em camadas."
+      },
+      "phantom-time/choice-0": {
+        "nb": "Å fjerne tidsmarkørene ville gjøre det vanskeligere å forstå når en erindret fortelling begynner og når filmen vender tilbake til rammefortellingen.",
+        "en": "Removing temporal markers would make it harder to understand when a remembered story begins and when the film returns to its narrative frame.",
+        "fr": "Supprimer les repères temporels compliquerait l’identification du début d’un souvenir et du retour au cadre narratif.",
+        "pt": "Eliminar referências temporais dificultaria identificar o início de uma memória e o regresso ao quadro narrativo."
+      },
+      "phantom-time/choice-2": {
+        "nb": "Et filmisk minne kan belyse en fiktiv figurs erfaring, men er ikke i seg selv en verifisert historisk kilde.",
+        "en": "A cinematic memory can illuminate a fictional character’s experience but is not itself a verified historical source.",
+        "fr": "Un souvenir filmique éclaire l’expérience d’un personnage fictif sans constituer une source historique vérifiée.",
+        "pt": "Uma memória cinematográfica esclarece a experiência de uma personagem fictícia mas não constitui uma fonte histórica verificada."
+      },
+      "phantom-scores/choice-0": {
+        "nb": "Å samle alle bidrag under regissørens navn ville skjule litterært opphav, fotografiske eksperimenter og scenografiens betydning for bildeverdener som møtes.",
+        "en": "Combining all contributions under the director’s name would obscure literary origins, photographic experiments and design’s role in intersecting image worlds.",
+        "fr": "Réunir tous les apports sous le nom du réalisateur masquerait l’origine littéraire, les expériences photographiques et le rôle des décors dans les univers visuels superposés.",
+        "pt": "Reunir todos os contributos sob o nome do realizador ocultaria origem literária, experiências fotográficas e papel da cenografia nos universos visuais sobrepostos."
+      },
+      "phantom-scores/choice-1": {
+        "nb": "Moderne musikk kan gi overgangene mellom tidsplan en ny rytme, men dokumenterer ikke opprinnelig synkron dialog i stumfilmen.",
+        "en": "Modern music can give transitions between temporal planes a new rhythm but does not document original synchronized dialogue in the silent film.",
+        "fr": "Une musique moderne peut renouveler le rythme des transitions temporelles sans documenter de dialogue synchrone original du film muet.",
+        "pt": "Música moderna pode renovar o ritmo das transições temporais mas não documenta diálogo síncrono original do filme mudo."
+      }
+    }
+  },
+  "scenario_the_jazz_singer_1927": {
+    "reflection": {
+      "nb": "Hvordan kan delvis synkronisert lyd, kinoenes tekniske omstilling og kritisk representasjonsanalyse forklare filmens historiske gjennomslagskraft?",
+      "en": "How can partial synchronized sound, cinemas’ technical transition and critical representation analysis explain the film’s historical impact?",
+      "fr": "Comment son partiellement synchronisé, transition technique des salles et analyse critique de la représentation éclairent-ils l’impact historique du film ?",
+      "pt": "Como podem som parcialmente sincronizado, transição técnica das salas e análise crítica da representação explicar o impacto histórico do filme?"
+    },
+    "reference": {
+      "nb": "Kartlegg hvilke partier som bruker synkronisert lyd og hvilke som følger stumfilmformen. Beskriv forholdet mellom separate lydmedier og kinoenes utstyr på papir, og analyser både den jødiske kulturkonteksten og rasistiske fremføringskonvensjoner uten å etterligne dem.",
+      "en": "Map which passages use synchronized sound and which retain silent-film form. Describe the relationship between separate sound media and cinema equipment on paper, and analyze Jewish cultural context and racist performance conventions without reenacting them.",
+      "fr": "Repérez les passages sonores synchronisés et ceux qui gardent la forme muette. Décrivez sur papier les rapports entre supports sonores séparés et équipement des salles, puis analysez le contexte culturel juif et les conventions racistes sans les reproduire.",
+      "pt": "Identifique passagens com som sincronizado e as que mantêm a forma muda. Descreva em papel a relação entre suportes sonoros separados e equipamento das salas e analise contexto cultural judaico e convenções racistas sem as reproduzir."
+    },
+    "consequences": {
+      "jazzsinger-format/choice-1": {
+        "nb": "Å klassifisere hele filmen som kontinuerlig dialog ville skjule vekslingen mellom stumfilmens uttrykk og de synkroniserte lydsekvensene.",
+        "en": "Classifying the entire film as continuous dialogue would obscure the alternation between silent-film expression and synchronized sound sequences.",
+        "fr": "Classer tout le film comme dialogue continu masquerait l’alternance entre expression muette et séquences sonores synchronisées.",
+        "pt": "Classificar todo o filme como diálogo contínuo ocultaria a alternância entre expressão muda e sequências sonoras sincronizadas."
+      },
+      "jazzsinger-format/choice-2": {
+        "nb": "En absolutt førstegangspåstand ville gjøre tidligere lydforsøk usynlige og blande teknisk opphav med kommersiell gjennomslagskraft.",
+        "en": "An absolute priority claim would erase earlier sound experiments and confuse technological origins with commercial impact.",
+        "fr": "Une revendication absolue de priorité effacerait les expériences sonores antérieures et confondrait origine technique et impact commercial.",
+        "pt": "Uma reivindicação absoluta de prioridade apagaria experiências sonoras anteriores e confundiria origem tecnológica com impacto comercial."
+      },
+      "jazzsinger-disc/choice-0": {
+        "nb": "Filmstrimmelen alene gir ikke en fullstendig beskrivelse av Vitaphone-visningen, der separat innspilt lyd måtte samordnes med bildet.",
+        "en": "The film strip alone does not fully describe Vitaphone exhibition, in which separately recorded sound had to be coordinated with the image.",
+        "fr": "La pellicule seule ne décrit pas entièrement la projection Vitaphone, où le son enregistré séparément devait être coordonné avec l’image.",
+        "pt": "A película por si não descreve toda a exibição Vitaphone, em que o som gravado separadamente tinha de ser coordenado com a imagem."
+      },
+      "jazzsinger-disc/choice-2": {
+        "nb": "Å likestille lydsystemene ville skjule forskjeller i lagringsmedier og kompatibilitetskrav som påvirket kinoenes overgang til lydfilm.",
+        "en": "Equating sound systems would obscure differences in storage media and compatibility requirements that shaped cinemas’ transition to sound.",
+        "fr": "Assimiler les systèmes sonores masquerait les différences de supports et de compatibilité qui ont marqué le passage des salles au sonore.",
+        "pt": "Equiparar sistemas sonoros ocultaria diferenças de suportes e compatibilidade que moldaram a transição das salas para o cinema sonoro."
+      },
+      "jazzsinger-representation/choice-0": {
+        "nb": "Å belønne etterligning av rasistiske konvensjoner ville videreføre diskriminerende fremstilling fremfor å undersøke dens historiske funksjon og mottakelse.",
+        "en": "Rewarding imitation of racist conventions would perpetuate discriminatory representation rather than examine its historical function and reception.",
+        "fr": "Récompenser l’imitation de conventions racistes perpétuerait une représentation discriminatoire au lieu d’en étudier la fonction historique et la réception.",
+        "pt": "Recompensar imitação de convenções racistas perpetuaria representação discriminatória em vez de estudar a sua função histórica e receção."
+      },
+      "jazzsinger-representation/choice-1": {
+        "nb": "Stereotypiske aksenter og kostymer ville redusere en sammensatt familie- og religionskontekst til ytre kjennetegn og skjule figurens kulturelle konflikter.",
+        "en": "Stereotyped accents and costumes would reduce complex family and religious contexts to outward markers and obscure the character’s cultural conflicts.",
+        "fr": "Des accents et costumes stéréotypés réduiraient un contexte familial et religieux complexe à des signes extérieurs et masqueraient les conflits culturels du personnage.",
+        "pt": "Sotaques e figurinos estereotipados reduziriam contextos familiares e religiosos complexos a sinais exteriores e ocultariam conflitos culturais da personagem."
+      }
+    }
+  },
+  "scenario_blackmail_1929": {
+    "reflection": {
+      "nb": "Hvordan kan forskjeller mellom stum- og lydutgaver, delt stemmearbeid og selektiv lyd endre publikums oppmerksomhet i samme fortelling?",
+      "en": "How can differences between silent and sound editions, divided voice performance and selective sound change audience attention within the same narrative?",
+      "fr": "Comment différences entre versions muette et sonore, partage de l’interprétation vocale et son sélectif modifient-ils l’attention du public dans un même récit ?",
+      "pt": "Como podem diferenças entre versões muda e sonora, interpretação vocal repartida e som seletivo alterar a atenção do público na mesma narrativa?"
+    },
+    "reference": {
+      "nb": "Sammenlign hver utgaves klipp og synlige prestasjon før du vurderer lydens funksjon. Krediter både Ondra og Barry, og prøv to egne lydplaner der samme ufarlige hverdagslyd får ulik fremtreden for å undersøke subjektiv oppmerksomhet.",
+      "en": "Compare each edition’s editing and visible performance before assessing sound’s function. Credit both Ondra and Barry, and test two original sound plans in which the same harmless everyday sound has different prominence to study subjective attention.",
+      "fr": "Comparez montage et jeu visible dans chaque version avant d’évaluer le rôle du son. Créditez Ondra et Barry, puis essayez deux plans sonores où un même bruit quotidien inoffensif occupe des places différentes pour étudier l’attention subjective.",
+      "pt": "Compare montagem e interpretação visível em cada versão antes de avaliar a função do som. Credite Ondra e Barry e experimente dois planos sonoros próprios em que o mesmo som quotidiano inofensivo ganha relevância diferente para estudar atenção subjetiva."
+    },
+    "consequences": {
+      "blackmail-versions/choice-0": {
+        "nb": "Å anta identiske bilder ville skjule hvordan overgangen til lyd også kan påvirke klipperytme, bildevalg og skuespillerens fremføring.",
+        "en": "Assuming identical images would obscure how the transition to sound can also affect editing rhythm, framing and performance.",
+        "fr": "Supposer des images identiques masquerait comment le passage au son peut modifier rythme du montage, cadrage et jeu.",
+        "pt": "Supor imagens idênticas ocultaria como a transição para o som pode alterar ritmo de montagem, enquadramento e interpretação."
+      },
+      "blackmail-versions/choice-2": {
+        "nb": "En gjennomsnittlig varighet ville skape et tall som ikke dokumenterer noen av de to konkrete produksjons- og visningsversjonene.",
+        "en": "An average runtime would create a number that documents neither of the two specific production and exhibition versions.",
+        "fr": "Une durée moyenne créerait un chiffre qui ne documente aucune des deux versions concrètes de production et de projection.",
+        "pt": "Uma duração média criaria um número que não documenta nenhuma das duas versões concretas de produção e exibição."
+      },
+      "blackmail-voice/choice-1": {
+        "nb": "Et synlig ansikt fastslår ikke alene stemmens opphav; antakelsen ville gjøre det dokumenterte samarbeidet om fremføringen usynlig.",
+        "en": "A visible face alone does not establish the voice’s origin; the assumption would conceal documented performance collaboration.",
+        "fr": "Un visage visible ne détermine pas à lui seul l’origine de la voix ; cette hypothèse masquerait la collaboration documentée du jeu.",
+        "pt": "Um rosto visível não determina por si a origem da voz; essa hipótese ocultaria a colaboração documentada na interpretação."
+      },
+      "blackmail-voice/choice-2": {
+        "nb": "Dialogens klang gir grunnlag for å undersøke lyduttrykket, men fastslår ikke et bestemt mikrofonmerke uten selvstendig produksjonsbelegg.",
+        "en": "Dialogue timbre supports analysis of sound expression but cannot establish a microphone brand without independent production evidence.",
+        "fr": "Le timbre du dialogue permet une analyse sonore sans identifier une marque de microphone faute de preuve indépendante de production.",
+        "pt": "O timbre do diálogo permite analisar expressão sonora mas não identifica uma marca de microfone sem evidência independente de produção."
+      },
+      "blackmail-attention/choice-0": {
+        "nb": "Hvis alle lyder får samme fremtreden, blir det vanskeligere å undersøke hvordan selektiv vektlegging styrer publikums oppmerksomhet mot ett motiv.",
+        "en": "If every sound has equal prominence, it becomes harder to examine how selective emphasis directs audience attention toward one motif.",
+        "fr": "Si tous les sons ont la même importance, il devient difficile d’étudier comment l’accentuation sélective dirige l’attention vers un motif.",
+        "pt": "Se todos os sons têm a mesma relevância, torna-se difícil estudar como ênfase seletiva dirige a atenção para um motivo."
+      },
+      "blackmail-attention/choice-1": {
+        "nb": "En subjektiv lydeffekt kan uttrykke en fiktiv opplevelse, men beviser ikke en virkelig persons mentale tilstand.",
+        "en": "A subjective sound effect can express a fictional experience but does not establish a real person’s mental state.",
+        "fr": "Un effet sonore subjectif exprime une expérience fictive sans prouver l’état mental d’une personne réelle.",
+        "pt": "Um efeito sonoro subjetivo expressa uma experiência fictícia mas não prova o estado mental de uma pessoa real."
+      }
+    }
+  },
+  "scenario_applause_1929": {
+    "reflection": {
+      "nb": "Hvordan kan kamerabevegelse, samtidige lydlag og utgavespesifikk lydteknikk belyse de kunstneriske mulighetene i tidlig lydfilm?",
+      "en": "How can camera movement, simultaneous sound layers and edition-specific sound technology illuminate the artistic possibilities of early sound cinema?",
+      "fr": "Comment mouvement de caméra, couches sonores simultanées et technique sonore propre à une édition éclairent-ils les possibilités artistiques du cinéma sonore naissant ?",
+      "pt": "Como podem movimento de câmara, camadas sonoras simultâneas e tecnologia sonora específica de uma edição esclarecer possibilidades artísticas do cinema sonoro inicial?"
+    },
+    "reference": {
+      "nb": "Undersøk kamerastøy som en konkret produksjonsbegrensning fremfor et absolutt forbud mot bevegelse. Sammenlign miljølyd og tale i en egen lydplan, og skill Movietone-utgaven fra stumfilmens tilgjengelighet og fra moderne digitale arbeidsmetoder.",
+      "en": "Examine camera noise as a specific production constraint rather than an absolute ban on movement. Compare ambient sound and speech in an original sound plan, distinguishing the Movietone edition from silent-film availability and modern digital workflows.",
+      "fr": "Étudiez le bruit de caméra comme contrainte de production concrète plutôt qu’interdiction absolue de mouvement. Comparez ambiance et parole dans un plan sonore original, en distinguant édition Movietone, disponibilité muette et méthodes numériques modernes.",
+      "pt": "Examine ruído de câmara como limitação concreta de produção, não como proibição absoluta de movimento. Compare ambiente e fala num plano sonoro próprio, distinguindo edição Movietone, disponibilidade muda e métodos digitais modernos."
+    },
+    "consequences": {
+      "applause-booths/choice-0": {
+        "nb": "Å ignorere kamerastøy ville skjule hvorfor plassering av opptaksutstyr og lydisolering kunne påvirke valg av kamerautsikt og bevegelse.",
+        "en": "Ignoring camera noise would obscure why equipment placement and sound isolation could affect choices of camera viewpoint and movement.",
+        "fr": "Ignorer le bruit de caméra masquerait pourquoi placement du matériel et isolation acoustique pouvaient influencer point de vue et mouvement.",
+        "pt": "Ignorar ruído de câmara ocultaria por que posicionamento do equipamento e isolamento acústico podiam influenciar ponto de vista e movimento."
+      },
+      "applause-booths/choice-1": {
+        "nb": "En påstand om at tidlig lydfilm var helt statisk ville skjule hvordan filmskapere kunne finne kunstneriske løsninger innenfor dokumenterte tekniske begrensninger.",
+        "en": "Claiming early sound cinema was entirely static would obscure how filmmakers could find artistic solutions within documented technical constraints.",
+        "fr": "Prétendre que le cinéma sonore initial était entièrement statique masquerait les solutions artistiques possibles malgré les contraintes techniques documentées.",
+        "pt": "Afirmar que cinema sonoro inicial era inteiramente estático ocultaria soluções artísticas possíveis dentro de limitações técnicas documentadas."
+      },
+      "applause-layers/choice-1": {
+        "nb": "Samtidige lydspor kan dokumentere historisk lydarbeid, men beviser ikke at produksjonen benyttet moderne digital flersporsteknikk.",
+        "en": "Simultaneous sound tracks can document historical sound work but do not prove that production used modern digital multitrack technology.",
+        "fr": "Des pistes simultanées documentent un travail sonore historique sans prouver l’emploi d’une technologie multipiste numérique moderne.",
+        "pt": "Faixas simultâneas documentam trabalho sonoro histórico mas não provam uso de tecnologia digital multipista moderna."
+      },
+      "applause-layers/choice-2": {
+        "nb": "Et fast likt lydnivå ville redusere muligheten til å studere hvordan byens miljølyd og tale kan konkurrere om eller dele publikums oppmerksomhet.",
+        "en": "A fixed equal sound level would reduce opportunities to study how urban ambience and speech can compete for or share audience attention.",
+        "fr": "Un niveau sonore identique et fixe limiterait l’étude de la concurrence ou du partage de l’attention entre ambiance urbaine et parole.",
+        "pt": "Um nível sonoro fixo e igual limitaria o estudo de como ambiente urbano e fala competem ou partilham atenção do público."
+      },
+      "applause-formats/choice-0": {
+        "nb": "Å kalle alle lydsystemer Vitaphone ville skjule forskjellen mellom lyd på film og separate lydplater i filmhistoriens tekniske utvikling.",
+        "en": "Calling all sound systems Vitaphone would obscure the distinction between sound-on-film and separate sound discs in cinema’s technical development.",
+        "fr": "Nommer tous les systèmes Vitaphone masquerait la distinction entre son sur pellicule et disques séparés dans l’évolution technique du cinéma.",
+        "pt": "Chamar todos os sistemas Vitaphone ocultaria a distinção entre som na película e discos separados na evolução técnica do cinema."
+      },
+      "applause-formats/choice-2": {
+        "nb": "Lydkvaliteten kan analyseres som uttrykk, men gir ikke alene tilstrekkelig belegg for å identifisere de historiske mikrofonene.",
+        "en": "Sound quality can be analyzed as expression but alone provides insufficient evidence to identify the historical microphones.",
+        "fr": "La qualité sonore peut être analysée comme expression mais ne suffit pas à identifier les microphones historiques.",
+        "pt": "A qualidade sonora pode ser analisada como expressão mas não basta para identificar microfones históricos."
+      }
+    }
   }
 };
 

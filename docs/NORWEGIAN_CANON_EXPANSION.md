@@ -183,3 +183,7 @@ Adds Man with a Movie Camera, Earth, October, The Extraordinary Adventures of Mr
 ### International depth (4.2, batch 13)
 
 Adds Laborer's Love, A Throw of Dice, Growth of the Soil, Orochi and The Red Heroine. The international atlas overlay now covers 65 films with 390 alternative-specific consequences, 65 reflection prompts and 65 integrated reference strategies (2080 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review pending. Remaining international atlas workshops: 549.
+
+### International depth (4.2, batch 14)
+
+Adds Häxan, The Phantom Carriage, The Jazz Singer, Blackmail and Applause. The international atlas overlay now covers 70 films with 420 alternative-specific consequences, 70 reflection prompts and 70 integrated reference strategies (2240 localized texts). Combined with the 32 Norwegian canon workshops, this reaches 102 enriched workshops. Original questions, answers and source records remain unchanged. Runtime and editorial review pending. Remaining international atlas workshops: 544.
