@@ -169,3 +169,18 @@ Source pages checked on 2026-12-05, exact IDs verified in expansion and study mo
 - scenario_oldboy_2003: https://movieposterdb.com/oldeuboi/p/0104JRG9SRS176J7MM8VSG4KC7 — South Korean poster variant; upload approved 2004. Specific catalogue record identifies Park Chan-wook's 2003 film and Korean poster edition, 600 x 861 pixels. Low resolution and secondary provenance. No permanent online image reproduction permission established.
 
 74 Commons + 69 external records = 143 unique films; 62 preview candidates unchanged. Tests written, execution pending.
+
+## FilmCover 4.9 — 150-source milestone exceeded
+
+Eight provider listings explicitly identify poster downloads or artwork. Canonical IDs checked in the seed and the respective expansion/study modules. Two CineImage entries have 2828 x 4000 pixel artwork; these dimensions are provider metadata, not locally downloaded or independently measured images. The Zone of Interest is later awards artwork; Inland Empire's remaster poster edition is not independently confirmed. No new reuse permissions or preview images.
+
+- scenario_paris_texas_1984: https://www.janusfilms.com/films/1301 — Distributor promotional poster; artwork edition unverified. Distributor lists Poster separately from stills, press notes and trailer; film is presented in a 4K UHD format. No permanent online image reproduction permission established.
+- scenario_beau_travail_1999: https://prod.janusfilms.com/films/2002 — Distributor promotional poster; artwork edition unverified. Distributor explicitly lists Poster alongside trailer and stills. No permanent online image reproduction permission established.
+- scenario_inland_empire_2006: https://www.janusfilms.com/films/2039 — 2022 remaster promotional poster; exact file edition unverified. Distributor lists Poster and remastering note; Posteritati separately documents the 2022 Janus one-sheet. No permanent online image reproduction permission established.
+- scenario_mississippi_masala_1991: https://www.janusfilms.com/films/2041 — Distributor promotional poster; artwork edition unverified. Distributor lists Poster separately from press book, stills and trailer. No permanent online image reproduction permission established.
+- scenario_infernal_affairs_2002: https://prod.janusfilms.com/films/2085 — Distributor promotional poster; artwork edition unverified. Film-specific distributor page lists Poster and press book separately; no trilogy poster substituted. No permanent online image reproduction permission established.
+- scenario_about_dry_grasses_2023: https://www.janusfilms.com/films/2161 — Distributor promotional poster; artwork edition unverified. Distributor explicitly lists Poster among downloads; Posteritati independently lists a 2023 US one-sheet. No permanent online image reproduction permission established.
+- scenario_fallen_leaves_2023: https://www.cineimage.ch/film/kuolleetlehdet/ — German-speaking Swiss promotional artwork dated 2023-06-16. Artwork listing identifies FallenLeaves_DCH_Plakat.jpg, 2828 x 4000 pixels, distinct from film stills. No permanent online image reproduction permission established.
+- scenario_the_zone_of_interest_2023: https://cineimage.ch/film/zoneofinterest/ — German-language awards artwork dated 2025-03-06. Artwork listing identifies OSCARS_ZoneOF_D_A3-artwork_V3_A24a.jpg, 2828 x 4000 pixels; later awards artwork, not assumed to be the 2023 original. No permanent online image reproduction permission established.
+
+74 Commons + 77 external records = 151 unique films; 62 preview candidates unchanged. Tests written, execution pending. No merge or publication.

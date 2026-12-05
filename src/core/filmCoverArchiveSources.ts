@@ -629,6 +629,78 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Designer not identified; user-uploaded scan",
     "rights": "unverified",
     "evidence": "Specific catalogue record identifies Park Chan-wook's 2003 film and Korean poster edition, 600 x 861 pixels. Low resolution and secondary provenance. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_paris_texas_1984",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/1301",
+    "edition": "Distributor promotional poster; artwork edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor lists Poster separately from stills, press notes and trailer; film is presented in a 4K UHD format. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_beau_travail_1999",
+    "provider": "Janus Films",
+    "url": "https://prod.janusfilms.com/films/2002",
+    "edition": "Distributor promotional poster; artwork edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor explicitly lists Poster alongside trailer and stills. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_inland_empire_2006",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/2039",
+    "edition": "2022 remaster promotional poster; exact file edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor lists Poster and remastering note; Posteritati separately documents the 2022 Janus one-sheet. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_mississippi_masala_1991",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/2041",
+    "edition": "Distributor promotional poster; artwork edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor lists Poster separately from press book, stills and trailer. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_infernal_affairs_2002",
+    "provider": "Janus Films",
+    "url": "https://prod.janusfilms.com/films/2085",
+    "edition": "Distributor promotional poster; artwork edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Film-specific distributor page lists Poster and press book separately; no trilogy poster substituted. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_about_dry_grasses_2023",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/2161",
+    "edition": "Distributor promotional poster; artwork edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Distributor explicitly lists Poster among downloads; Posteritati independently lists a 2023 US one-sheet. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_fallen_leaves_2023",
+    "provider": "CineImage",
+    "url": "https://www.cineimage.ch/film/kuolleetlehdet/",
+    "edition": "German-speaking Swiss promotional artwork dated 2023-06-16",
+    "credit": "CineImage (provider; designer not identified)",
+    "rights": "unverified",
+    "evidence": "Artwork listing identifies FallenLeaves_DCH_Plakat.jpg, 2828 x 4000 pixels, distinct from film stills. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_zone_of_interest_2023",
+    "provider": "CineImage",
+    "url": "https://cineimage.ch/film/zoneofinterest/",
+    "edition": "German-language awards artwork dated 2025-03-06",
+    "credit": "CineImage (provider); A24 referenced in filename",
+    "rights": "unverified",
+    "evidence": "Artwork listing identifies OSCARS_ZoneOF_D_A3-artwork_V3_A24a.jpg, 2828 x 4000 pixels; later awards artwork, not assumed to be the 2023 original. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

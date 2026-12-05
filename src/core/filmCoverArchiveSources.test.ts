@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 69);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 69);
+  assert.equal(filmCoverArchiveSources.length, 77);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 77);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -94,4 +94,16 @@ test("FilmCover 4.8 separates artist portfolios, later editions and distributor 
   assert.ok(getFilmCoverArchiveSource("scenario_memories_of_underdevelopment_1968")?.edition.includes("1999"));
   assert.ok(getFilmCoverArchiveSource("scenario_perfect_days_2023")?.evidence.includes("2827 x 4000"));
   assert.equal(getFilmCoverArchiveSource("scenario_oldboy_2013"), undefined);
+});
+
+test("FilmCover 4.9 preserves poster source editions and does not grant embedding rights", () => {
+  for (const id of ["scenario_paris_texas_1984","scenario_beau_travail_1999","scenario_inland_empire_2006","scenario_mississippi_masala_1991","scenario_infernal_affairs_2002","scenario_about_dry_grasses_2023","scenario_fallen_leaves_2023","scenario_the_zone_of_interest_2023"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  for (const id of ["scenario_fallen_leaves_2023", "scenario_the_zone_of_interest_2023"]) {
+    assert.ok(getFilmCoverArchiveSource(id)?.evidence.includes("2828 x 4000"));
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_the_zone_of_interest_2023")?.edition.includes("2025"));
+  assert.equal(getFilmCoverArchiveSource("scenario_infernal_affairs_2_2003"), undefined);
 });
