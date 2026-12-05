@@ -171,3 +171,7 @@ Adds The Crowd, The Cabinet of Dr. Caligari, Nosferatu, The Last Laugh and Metro
 ### International depth (4.2, batch 10)
 
 Adds Pandora's Box, Coeur fidèle, The Smiling Madame Beudet, Entr'acte and Napoleon. The overlay now covers 50 international films with 300 alternative-specific consequences, 50 reflection prompts and 50 integrated reference strategies (1600 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review of this batch remain pending. Earlier run 47496261631 passed verification/build and all eight Chromium shards; eight WebKit shards were cancelled. Remaining international films: 564.
+
+### International depth (4.2, batch 11)
+
+Adds Un Chien Andalou, The Passion of Joan of Arc, Mother, The Fall of the Romanov Dynasty and Battleship Potemkin. The overlay now covers 55 international films with 330 alternative-specific consequences, 55 reflection prompts and 55 integrated reference strategies (1760 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review of this batch remain pending. Remaining international films: 559.
