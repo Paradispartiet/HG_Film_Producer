@@ -33,11 +33,12 @@ async function bundle(path) {
   return import("data:text/javascript;base64," + Buffer.from(result.outputFiles[0].text).toString("base64"));
 }
 
-const [data, scenarios, briefs, norwegian] = await Promise.all([
+const [data, scenarios, briefs, norwegian, practical] = await Promise.all([
   bundle("src/ui/data/scenarioProductionSourceWorkshops.ts"),
   bundle("src/ui/data/filmScenarios.ts"),
   bundle("src/ui/data/scenarioProductionBriefs.ts"),
   bundle("src/ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.ts"),
+  bundle("src/ui/data/norwegianCanonPracticalExercises.ts"),
 ]);
 const catalogue = scenarios.getClassicFilmScenarios();
 const draftIds = new Set(norwegian.norwegianCanonSourceWorkshops.map(w => w.scenarioId));
@@ -151,6 +152,14 @@ async function check(browser, language, item) {
         assert.ok(record);
         assert.equal(await links.nth(k).getAttribute("href"), record.url, label + ": source " + id);
       }
+    }
+    const experiment = practical.getNorwegianCanonPracticalExercise(item.workshop.scenarioId);
+    const practicalPanel = panel.locator(".scenario-source-workshop__practical");
+    assert.equal(await practicalPanel.count(), experiment ? 1 : 0, label + ": practical exercise scope");
+    if (experiment) {
+      await practicalPanel.locator("summary").click();
+      assert.equal(await practicalPanel.locator("p").isVisible(), true);
+      assert.equal((await practicalPanel.locator("p").textContent())?.trim(), experiment[language]);
     }
     assert.equal(await page.evaluate(() => JSON.stringify({ ...localStorage })), before, label + ": saved progress unchanged");
     const width = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
