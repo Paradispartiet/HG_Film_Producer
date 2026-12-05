@@ -2347,6 +2347,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Ignorar material em falta e reconstrução pode levar a tratar uma edição atual como evidência direta completa da forma original."
       }
     }
+  },
+  "scenario_pandoras_box_1929": {
+    "reflection": {
+      "nb": "Hvordan kan skuespillerens gester, skiftende sosiale rom og valg av filmversjon påvirke forståelsen av Lulu?",
+      "en": "How can performance gestures, changing social spaces and the edition studied affect our understanding of Lulu?",
+      "fr": "Comment les gestes, les espaces sociaux changeants et l’édition étudiée modifient-ils la compréhension de Lulu ?",
+      "pt": "Como podem gestos, espaços sociais variáveis e a edição estudada alterar a compreensão de Lulu?"
+    },
+    "reference": {
+      "nb": "Sammenlign små gester i ulike utsnitt og miljøer for å undersøke figurens handlekraft. Skill skuespill, litterært opphav og filmadaptasjon, og kontroller hvilken versjon som ligger til grunn for tolkningen.",
+      "en": "Compare small gestures across framings and settings to examine the character’s agency. Distinguish performance, literary origins and adaptation, and identify the edition underlying the interpretation.",
+      "fr": "Comparez les petits gestes dans différents cadres et milieux pour étudier l’autonomie du personnage. Distinguez jeu, origine littéraire et adaptation, puis identifiez l’édition interprétée.",
+      "pt": "Compare pequenos gestos em diferentes enquadramentos e ambientes para estudar a autonomia da personagem. Distinga interpretação, origem literária e adaptação, e identifique a edição analisada."
+    },
+    "consequences": {
+      "pandora-performance/rating": {
+        "nb": "En utseendepoengsum ville skjule hvordan Lulu tar initiativ og reagerer forskjellig i ulike sosiale situasjoner.",
+        "en": "An appearance score would obscure how Lulu takes initiative and responds differently across social situations.",
+        "fr": "Une note d’apparence masquerait les initiatives de Lulu et ses réactions selon les situations sociales.",
+        "pt": "Uma pontuação de aparência ocultaria as iniciativas de Lulu e as suas reações em diferentes situações sociais."
+      },
+      "pandora-performance/uniform": {
+        "nb": "En ensartet stilmodell ville skjule kontrasten mellom Pabsts naturalistiske spill og andre visuelle uttrykk i Weimar-perioden.",
+        "en": "A uniform stylistic model would obscure the contrast between Pabst’s naturalistic performance style and other visual approaches of the Weimar period.",
+        "fr": "Un modèle stylistique uniforme masquerait le contraste entre le jeu naturaliste chez Pabst et les autres formes visuelles de Weimar.",
+        "pt": "Um modelo estilístico uniforme ocultaria o contraste entre a interpretação naturalista de Pabst e outras formas visuais de Weimar."
+      },
+      "pandora-adaptation/single": {
+        "nb": "Å kreditere bare regissøren ville skjule hvordan litterær bearbeiding, skuespill og foto former Lulus filmiske fremstilling.",
+        "en": "Crediting only the director would conceal how literary adaptation, acting and cinematography shape Lulu’s screen representation.",
+        "fr": "Créditer seulement le réalisateur masquerait les apports de l’adaptation, du jeu et de la photographie à la représentation de Lulu.",
+        "pt": "Creditar apenas o realizador ocultaria como adaptação, interpretação e fotografia moldam a representação de Lulu."
+      },
+      "pandora-adaptation/identity": {
+        "nb": "En fiktiv rolle kan analyseres som representasjon, men gir ikke i seg selv belegg for utøverens private identitet.",
+        "en": "A fictional role can be analyzed as representation but does not itself establish the performer’s private identity.",
+        "fr": "Un rôle fictif s’analyse comme représentation, mais ne prouve pas l’identité privée de l’interprète.",
+        "pt": "Um papel ficcional pode ser analisado como representação, mas não prova a identidade privada da intérprete."
+      },
+      "pandora-versions/same": {
+        "nb": "Å likestille nasjonale versjoner ville skjule hvordan sensur og bearbeiding kan endre publikums forståelse av relasjonene.",
+        "en": "Equating national editions would obscure how censorship and alterations can change viewers’ understanding of relationships.",
+        "fr": "Assimiler les éditions nationales masquerait l’effet de la censure et des modifications sur la compréhension des relations.",
+        "pt": "Equiparar edições nacionais ocultaria como censura e alterações afetam a compreensão das relações."
+      },
+      "pandora-versions/unverified": {
+        "nb": "En moderne hjemmevideovarighet beskriver en bestemt utgave og fastslår ikke alene spilletiden ved den opprinnelige utgivelsen.",
+        "en": "A modern home-video runtime describes a particular edition and cannot alone establish the original release runtime.",
+        "fr": "La durée d’une vidéo domestique moderne décrit une édition particulière sans établir celle de la sortie originale.",
+        "pt": "A duração de um vídeo doméstico moderno descreve uma edição específica sem estabelecer a duração da estreia original."
+      }
+    }
+  },
+  "scenario_coeur_fidele_1923": {
+    "reflection": {
+      "nb": "Hvordan kan klipperytme, synsvinkel og fotografisk forvandling gjøre et hverdagsmiljø til en subjektiv opplevelse?",
+      "en": "How can editing rhythm, viewpoint and photographic transformation turn an everyday setting into a subjective experience?",
+      "fr": "Comment rythme du montage, point de vue et transformation photographique font-ils d’un lieu quotidien une expérience subjective ?",
+      "pt": "Como podem ritmo da montagem, ponto de vista e transformação fotográfica converter um ambiente quotidiano numa experiência subjetiva?"
+    },
+    "reference": {
+      "nb": "Varier varighet og utsnitt i en tegnet tivoliscene for å undersøke figurens persepsjon. Bruk fotogeni som et åpent teoretisk spørsmål om filmisk forvandling, og synliggjør hvordan manus og kamerateam bidrar til uttrykket.",
+      "en": "Vary duration and framing in a drawn fairground scene to explore the character’s perception. Treat photogénie as an open theoretical question about cinematic transformation and acknowledge writing and camera-team contributions.",
+      "fr": "Variez durée et cadre dans une fête foraine dessinée pour étudier la perception du personnage. Abordez la photogénie comme question théorique ouverte sur la transformation filmique et reconnaissez les apports du scénario et de l’équipe image.",
+      "pt": "Varie duração e enquadramento numa feira desenhada para estudar a perceção da personagem. Trate a fotogenia como questão teórica aberta sobre transformação cinematográfica e reconheça os contributos do argumento e da equipa de imagem."
+    },
+    "consequences": {
+      "coeur-rhythm/random": {
+        "nb": "Tilfeldige varigheter gjør det vanskelig å undersøke hvordan en bestemt rytme kan uttrykke figurens endrede oppmerksomhet.",
+        "en": "Random durations make it difficult to study how a particular rhythm can express the character’s changing attention.",
+        "fr": "Des durées aléatoires compliquent l’étude du lien entre rythme précis et attention changeante du personnage.",
+        "pt": "Durações aleatórias dificultam estudar a ligação entre um ritmo específico e a atenção variável da personagem."
+      },
+      "coeur-rhythm/copy": {
+        "nb": "En ny tegnesekvens kan demonstrere rytmiske prinsipper, men dokumenterer ikke den historiske filmens eksakte klipperekkefølge.",
+        "en": "A new drawn sequence can demonstrate rhythmic principles but does not document the historical film’s exact shot order.",
+        "fr": "Une nouvelle séquence dessinée illustre des principes rythmiques sans documenter l’ordre exact des plans historiques.",
+        "pt": "Uma nova sequência desenhada ilustra princípios rítmicos sem documentar a ordem exata dos planos históricos."
+      },
+      "coeur-photogenie/preset": {
+        "nb": "Et fast kamerafilter ville redusere fotogeni til en overflateeffekt og skjule betydningen av bevegelse og filmisk tid.",
+        "en": "A fixed camera filter would reduce photogénie to a surface effect and obscure the role of movement and cinematic time.",
+        "fr": "Un filtre fixe réduirait la photogénie à un effet de surface et masquerait le rôle du mouvement et du temps filmique.",
+        "pt": "Um filtro fixo reduziria a fotogenia a um efeito superficial e ocultaria o papel do movimento e do tempo cinematográfico."
+      },
+      "coeur-photogenie/score": {
+        "nb": "En numerisk fasit ville erstatte den teoretiske undersøkelsen av hvordan et motiv endrer karakter gjennom filmens form.",
+        "en": "A numerical verdict would replace theoretical inquiry into how a subject changes character through film form.",
+        "fr": "Une note chiffrée remplacerait l’enquête théorique sur la transformation du sujet par la forme filmique.",
+        "pt": "Uma nota numérica substituiria a investigação teórica sobre a transformação do motivo pela forma cinematográfica."
+      },
+      "coeur-credits/solo": {
+        "nb": "En solokreditering ville skjule samarbeidet om manus og kamera som gjør de subjektive bildene og rytmeforsøkene mulige.",
+        "en": "A solo credit would conceal the writing and camera collaboration behind subjective imagery and rhythmic experiments.",
+        "fr": "Un crédit solitaire masquerait la collaboration entre scénario et équipe image derrière les images subjectives et expériences rythmiques.",
+        "pt": "Um crédito individual ocultaria a colaboração entre argumento e equipa de imagem nas imagens subjetivas e experiências rítmicas."
+      },
+      "coeur-credits/invent": {
+        "nb": "Å tilskrive filmen alle teknikkenes opphav ville skjule det særpregede samspillet mellom allerede utviklede og nye formgrep.",
+        "en": "Attributing the origin of every technique to the film would obscure its distinctive combination of existing and emerging devices.",
+        "fr": "Attribuer au film l’origine de toutes les techniques masquerait sa combinaison singulière de procédés existants et émergents.",
+        "pt": "Atribuir ao filme a origem de todas as técnicas ocultaria a sua combinação singular de recursos existentes e emergentes."
+      }
+    }
+  },
+  "scenario_the_smiling_madame_beudet_1923": {
+    "reflection": {
+      "nb": "Hvordan kan kontrasten mellom hjemmets rom og forestilt frihet gjøre en figurs begrensede handlekraft synlig?",
+      "en": "How can the contrast between domestic space and imagined freedom make a character’s restricted agency visible?",
+      "fr": "Comment le contraste entre espace domestique et liberté imaginée rend-il visible la capacité d’action limitée du personnage ?",
+      "pt": "Como pode o contraste entre espaço doméstico e liberdade imaginada tornar visível a autonomia limitada da personagem?"
+    },
+    "reference": {
+      "nb": "La en egen tegnet hverdagsscene veksle mellom observerbart rom og assosiative fantasibilder. Undersøk hvem som får definere bildenes perspektiv, og dokumenter hvilken kopi og hvilke kreative bidrag analysen bygger på.",
+      "en": "Let an original drawn everyday scene alternate between observable space and associative fantasy images. Examine whose perspective organizes the images and document the copy and creative contributions underlying the analysis.",
+      "fr": "Faites alterner dans une scène quotidienne dessinée espace observable et images associatives de fantaisie. Examinez quel point de vue organise les images et documentez copie et contributions créatives étudiées.",
+      "pt": "Faça uma cena quotidiana desenhada alternar entre espaço observável e imagens associativas de fantasia. Examine que perspetiva organiza as imagens e documente a cópia e os contributos criativos estudados."
+    },
+    "consequences": {
+      "beudet-inner/literal": {
+        "nb": "En bokstavelig lesning av fantasibildene ville skjule kontrasten mellom det figuren forestiller seg og det hun faktisk kan gjøre.",
+        "en": "A literal reading of fantasy images would obscure the contrast between what the character imagines and what she can actually do.",
+        "fr": "Une lecture littérale des images imaginaires masquerait le contraste entre ce que le personnage imagine et ce qu’elle peut réellement faire.",
+        "pt": "Uma leitura literal das imagens imaginárias ocultaria o contraste entre o que a personagem imagina e o que pode realmente fazer."
+      },
+      "beudet-inner/erase": {
+        "nb": "Uten figurens perspektiv blir de assosiative bildene løsrevet fra erfaringen av hjemmets begrensninger.",
+        "en": "Without the character’s perspective, associative images become detached from her experience of domestic constraints.",
+        "fr": "Sans le point de vue du personnage, les images associatives se détachent de son expérience des contraintes domestiques.",
+        "pt": "Sem a perspetiva da personagem, imagens associativas desligam-se da sua experiência das limitações domésticas."
+      },
+      "beudet-pointofview/stereotype": {
+        "nb": "En fast stereotypi ville gjenta begrensningene filmen undersøker fremfor å la figurens individuelle ønsker forme fortellingen.",
+        "en": "A fixed stereotype would repeat the constraints the film examines instead of allowing the character’s individual desires to shape the narrative.",
+        "fr": "Un stéréotype figé répéterait les contraintes étudiées au lieu de laisser les désirs individuels du personnage façonner le récit.",
+        "pt": "Um estereótipo fixo repetiria as limitações estudadas em vez de deixar os desejos individuais da personagem moldarem a narrativa."
+      },
+      "beudet-pointofview/first": {
+        "nb": "En universell førstegangspåstand ville snevre inn historien om feministiske filmskapere og svekke sammenligningen med beslektede verk.",
+        "en": "A universal priority claim would narrow the history of feminist filmmakers and weaken comparisons with related works.",
+        "fr": "Une revendication universelle de priorité réduirait l’histoire des cinéastes féministes et affaiblirait la comparaison avec des œuvres apparentées.",
+        "pt": "Uma reivindicação universal de prioridade reduziria a história de cineastas feministas e enfraqueceria comparações com obras relacionadas."
+      },
+      "beudet-versions/average": {
+        "nb": "Et gjennomsnitt av to arkivvarigheter gir ikke belegg for varigheten til noen av de konkrete filmkopiene.",
+        "en": "A mean of two archival runtimes does not establish the duration of either specific film copy.",
+        "fr": "La moyenne de deux durées d’archives n’établit la durée d’aucune des deux copies concrètes.",
+        "pt": "A média de duas durações de arquivo não estabelece a duração de nenhuma das duas cópias concretas."
+      },
+      "beudet-versions/solo": {
+        "nb": "Å samle alle kreative roller under Dulacs navn ville skjule hvordan adaptasjon og produksjon også bidrar til filmens form.",
+        "en": "Combining every creative role under Dulac’s name would obscure how adaptation and production also contribute to film form.",
+        "fr": "Réunir tous les rôles créatifs sous le nom de Dulac masquerait les apports de l’adaptation et de la production à la forme du film.",
+        "pt": "Reunir todos os papéis criativos sob o nome de Dulac ocultaria os contributos da adaptação e produção para a forma do filme."
+      }
+    }
+  },
+  "scenario_entr_acte_1924": {
+    "reflection": {
+      "nb": "Hvordan kan visuell forvandling, musikalsk samarbeid og filmens plass i en forestilling påvirke den eksperimentelle rytmen?",
+      "en": "How can visual transformation, musical collaboration and a film’s place within a performance affect experimental rhythm?",
+      "fr": "Comment transformation visuelle, collaboration musicale et place du film dans un spectacle influencent-elles le rythme expérimental ?",
+      "pt": "Como podem transformação visual, colaboração musical e posição do filme num espetáculo influenciar o ritmo experimental?"
+    },
+    "reference": {
+      "nb": "Prøv gjentakelse og ulike bildevarigheter i en enkel papiranimasjon. Planlegg deretter forholdet mellom film, musikk og forestillingsprogram, og skill det historiske arrangementet fra senere klippe- og restaureringsvalg.",
+      "en": "Test repetition and different image durations in a simple paper animation. Then plan the relationship between film, music and the performance programme, distinguishing the historical event from later editing and restoration choices.",
+      "fr": "Testez répétition et durées différentes dans une animation de papier simple. Planifiez ensuite les relations entre film, musique et programme, en distinguant l’événement historique des choix ultérieurs de montage et restauration.",
+      "pt": "Teste repetição e durações diferentes numa animação simples de papel. Planeie depois a relação entre filme, música e programa, distinguindo o evento histórico de escolhas posteriores de montagem e restauração."
+    },
+    "consequences": {
+      "entracte-rhythm/random": {
+        "nb": "Helt tilfeldig klipping ville gjøre det vanskelig å undersøke hvordan gjentakelser og kontraster bygger en lekende komisk rytme.",
+        "en": "Completely random editing would hinder study of how repetitions and contrasts build playful comic rhythm.",
+        "fr": "Un montage totalement aléatoire empêcherait d’étudier comment répétitions et contrastes construisent un rythme comique ludique.",
+        "pt": "Uma montagem totalmente aleatória dificultaria estudar como repetições e contrastes constroem um ritmo cómico lúdico."
+      },
+      "entracte-rhythm/first": {
+        "nb": "Å kreditere Clair for alle trickfilmteknikker ville skjule hvordan filmen videreutvikler eldre eksperimenter gjennom en ny sammenstilling.",
+        "en": "Crediting Clair with every trick-film technique would obscure how the film develops earlier experiments through new combinations.",
+        "fr": "Attribuer à Clair toutes les techniques de trucage masquerait la manière dont le film renouvelle des expériences antérieures par leur combinaison.",
+        "pt": "Creditar Clair por todas as técnicas de trucagem ocultaria como o filme desenvolve experiências anteriores através de novas combinações."
+      },
+      "entracte-commission/ignore": {
+        "nb": "Å overse programmet ville gjøre det vanskelig å forstå hvorfor filmens varighet og rytme må fungere i forhold til andre deler av forestillingen.",
+        "en": "Ignoring the programme would obscure why the film’s duration and rhythm must work in relation to other parts of the performance.",
+        "fr": "Ignorer le programme masquerait pourquoi durée et rythme du film doivent fonctionner avec les autres parties du spectacle.",
+        "pt": "Ignorar o programa ocultaria por que duração e ritmo do filme devem funcionar com as outras partes do espetáculo."
+      },
+      "entracte-commission/solo": {
+        "nb": "En regissørkreditering alene ville gjøre musikkens, scenekunstens og billedkunstens bidrag til arrangementet usynlige.",
+        "en": "A director-only credit would conceal contributions from music, performing arts and visual art to the event.",
+        "fr": "Créditer uniquement le réalisateur masquerait les apports de la musique, des arts de la scène et des arts visuels à l’événement.",
+        "pt": "Creditar apenas o realizador ocultaria os contributos da música, artes performativas e artes visuais para o evento."
+      },
+      "entracte-versions/identical": {
+        "nb": "Å anta identiske utgaver ville skjule hvordan fjernet materiale og restaureringsvalg kan endre den eksperimentelle sekvensens varighet og rytme.",
+        "en": "Assuming identical editions would obscure how removed footage and restoration choices can alter the experimental sequence’s duration and rhythm.",
+        "fr": "Supposer des éditions identiques masquerait l’effet des plans supprimés et des choix de restauration sur la durée et le rythme expérimental.",
+        "pt": "Supor edições idênticas ocultaria o efeito de imagens removidas e escolhas de restauração na duração e ritmo experimental."
+      },
+      "entracte-versions/soundtrack": {
+        "nb": "Et historisk musikkakkompagnement kan belyse forestillingens tidsstruktur, men dokumenterer ikke innspilt synkron dialog.",
+        "en": "Historical musical accompaniment can illuminate the performance’s temporal structure but does not document recorded synchronized dialogue.",
+        "fr": "Un accompagnement musical historique éclaire la structure temporelle du spectacle mais ne documente pas de dialogue synchrone enregistré.",
+        "pt": "Um acompanhamento musical histórico esclarece a estrutura temporal do espetáculo mas não documenta diálogo síncrono gravado."
+      }
+    }
+  },
+  "scenario_napoleon_1927": {
+    "reflection": {
+      "nb": "Hvordan kan et panorama, tre selvstendige billedfelt og koordinert fagarbeid gi forskjellige opplevelser av den samme filmvisningen?",
+      "en": "How can a panorama, three independent image fields and coordinated craft work create different experiences of the same film exhibition?",
+      "fr": "Comment panorama, trois champs d’images autonomes et coordination des métiers créent-ils des expériences différentes d’une même projection ?",
+      "pt": "Como podem panorama, três campos de imagem autónomos e coordenação técnica criar experiências diferentes da mesma exibição?"
+    },
+    "reference": {
+      "nb": "Tegn en ufarlig landskapstriptyk i både sammenhengende og kontrasterende paneler. Undersøk hvilke faglige valg som må samordnes for å få panelene til å fungere, og knytt analysen av historiske visninger til den konkrete klippeversjonen.",
+      "en": "Draw a harmless landscape triptych with both continuous and contrasting panels. Examine the craft choices that must be coordinated for the panels to work, and relate analysis of historical screenings to the specific edited version.",
+      "fr": "Dessinez un triptyque de paysage sans danger en panneaux continus puis contrastés. Examinez les choix techniques à coordonner et rattachez l’analyse des projections historiques à la version montée précise.",
+      "pt": "Desenhe um tríptico de paisagem inofensivo com painéis contínuos e contrastantes. Examine escolhas técnicas a coordenar e associe a análise de sessões históricas à versão montada específica."
+    },
+    "consequences": {
+      "napoleon-triptych/single": {
+        "nb": "Tre identiske paneler ville fjerne muligheten til å undersøke hvordan tilstøtende bilder utvider rommet eller skaper samtidige kontraster.",
+        "en": "Three identical panels would remove the opportunity to examine how adjacent images extend space or create simultaneous contrasts.",
+        "fr": "Trois panneaux identiques empêcheraient d’étudier comment les images voisines élargissent l’espace ou créent des contrastes simultanés.",
+        "pt": "Três painéis idênticos impediriam estudar como imagens adjacentes ampliam o espaço ou criam contrastes simultâneos."
+      },
+      "napoleon-triptych/reconstruct": {
+        "nb": "Et nytt triptyk kan vise et komposisjonsprinsipp, men fastslår ikke hvordan en bestemt historisk visning organiserte bildene.",
+        "en": "A new triptych can demonstrate a compositional principle but does not establish how a particular historical screening arranged its images.",
+        "fr": "Un nouveau triptyque illustre un principe de composition sans établir l’agencement des images lors d’une projection historique précise.",
+        "pt": "Um novo tríptico ilustra um princípio de composição mas não estabelece como uma sessão histórica específica organizou as imagens."
+      },
+      "napoleon-team/solo": {
+        "nb": "En solokreditering ville skjule det omfattende samarbeidet om fotografi, klipp og romlig utforming som flerbildeløsningen krever.",
+        "en": "A solo credit would conceal the extensive collaboration in cinematography, editing and spatial design required by the multi-image form.",
+        "fr": "Un crédit solitaire masquerait la collaboration étendue en photographie, montage et conception spatiale exigée par la forme multi-image.",
+        "pt": "Um crédito individual ocultaria a colaboração extensa em fotografia, montagem e conceção espacial exigida pela forma de múltiplas imagens."
+      },
+      "napoleon-team/invent": {
+        "nb": "Filmens store omfang gir grunn til å undersøke teamet, men fastslår ikke udokumenterte oppgaver for bestemte medarbeidere.",
+        "en": "The film’s scale warrants investigating the team but does not establish undocumented tasks for particular collaborators.",
+        "fr": "L’ampleur du film justifie d’étudier l’équipe mais ne prouve pas des tâches non documentées pour des collaborateurs précis.",
+        "pt": "A escala do filme justifica investigar a equipa mas não prova tarefas não documentadas de colaboradores específicos."
+      },
+      "napoleon-editions/universal": {
+        "nb": "Å omtale den moderne todelte presentasjonen som urørt ville skjule forskjellen mellom historiske visninger og restaureringens sammenstilling.",
+        "en": "Calling the modern two-part presentation untouched would obscure differences between historical screenings and the restoration’s assembly.",
+        "fr": "Qualifier la présentation moderne en deux parties d’intacte masquerait les différences entre projections historiques et assemblage de la restauration.",
+        "pt": "Chamar intacta à apresentação moderna em duas partes ocultaria diferenças entre sessões históricas e a montagem da restauração."
+      },
+      "napoleon-editions/average": {
+        "nb": "Et gjennomsnitt av katalogvarigheter ville skape en kunstig spilletid som ikke dokumenterer noen bestemt visning eller klippeversjon.",
+        "en": "A mean of catalogue runtimes would create an artificial duration that documents no particular screening or edited version.",
+        "fr": "Une moyenne des durées de catalogue créerait une durée artificielle qui ne documente aucune projection ni version montée précise.",
+        "pt": "Uma média das durações de catálogo criaria uma duração artificial que não documenta nenhuma sessão nem versão montada específica."
+      }
+    }
   }
 };
 
