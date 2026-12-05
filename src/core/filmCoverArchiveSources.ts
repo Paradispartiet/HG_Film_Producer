@@ -251,6 +251,51 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Clément Hurel",
     "rights": "unverified",
     "evidence": "Museum exhibition explicitly credits Hurel with the Breathless design from its Godard poster collection. No online reuse permission established; exhibition page is not an individual object record."
+  },
+  {
+    "filmId": "scenario_man_with_a_movie_camera_1929",
+    "provider": "Museum of Modern Art",
+    "url": "https://www.moma.org/collection/works/217943",
+    "edition": "1929 lithograph; object 693.2018",
+    "credit": "Vladimir Stenberg and Georgii Stenberg",
+    "rights": "unverified",
+    "evidence": "MoMA identifies a 110.5 × 71.1 cm lithograph issued by VUFKU and printed by SOVKINO. Public reuse of artwork and digitization is not established."
+  },
+  {
+    "filmId": "scenario_nosferatu_1922",
+    "provider": "Filmposter-Archiv",
+    "url": "https://www.filmposter-archiv.de/filmplakat.php?id=10369",
+    "edition": "German long-format poster; printing date unverified",
+    "credit": "Albin Grau",
+    "rights": "unverified",
+    "evidence": "Catalogue credits Grau and identifies a long-format poster for the 1922 original. Listed scan is 206 × 700 pixels; not suitable as a high-resolution cover. No reproduction permission established."
+  },
+  {
+    "filmId": "scenario_a_page_of_madness_1926",
+    "provider": "Eye Filmmuseum",
+    "url": "https://www.eyefilm.nl/en/whats-on/a-page-of-madness/267896",
+    "edition": "Screening-page poster; design date unverified",
+    "credit": "Eye Filmmuseum (provider)",
+    "rights": "unverified",
+    "evidence": "The film programme identifies the 1926 Kinugasa film and explicitly labels a separate image as a poster. Not evidence of an original 1926 print or reuse permission."
+  },
+  {
+    "filmId": "scenario_persona_1966",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/1611",
+    "edition": "Distributor poster; print edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "The distributor's page for the 1966 Bergman film lists a poster download. No permanent online reuse grant verified."
+  },
+  {
+    "filmId": "scenario_8_1_2_1963",
+    "provider": "Janus Films",
+    "url": "https://prod.janusfilms.com/films/1012",
+    "edition": "Distributor poster; print edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "The distributor's page for Fellini's 1963 film lists a poster download. No permanent online reuse grant verified."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

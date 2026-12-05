@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 27);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 27);
+  assert.equal(filmCoverArchiveSources.length, 32);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 32);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -43,4 +43,14 @@ test("FilmCover 4.2 preserves new source IDs and prevents variant inheritance", 
   assert.equal(getFilmCoverArchiveSource("scenario_in_the_mood_for_love_2001"), undefined);
   assert.equal(getFilmCoverArchiveSource("scenario_breathless_1983"), undefined);
   assert.ok(getFilmCoverArchiveSource("scenario_cleo_from_5_to_7_1962")?.edition.includes("1963"));
+});
+
+test("historical poster research does not unlock image display or attach to remakes", () => {
+  assert.equal(getFilmCoverArchiveSource("scenario_man_with_a_movie_camera_1929")?.edition, "1929 lithograph; object 693.2018");
+  assert.equal(getFilmCoverArchiveSource("scenario_nosferatu_2024"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_nosferatu_1979"), undefined);
+  for (const id of ["scenario_man_with_a_movie_camera_1929","scenario_nosferatu_1922","scenario_a_page_of_madness_1926","scenario_persona_1966","scenario_8_1_2_1963"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
 });
