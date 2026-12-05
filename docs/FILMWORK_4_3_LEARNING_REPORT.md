@@ -1,0 +1,5 @@
+# FilmWork 4.3 — Personal learning report
+
+Dedicated Atlas view, with aggregate current practice, explored film-history decades, craft coverage, archived study plans and personal project/capstone progress. Current and archived totals stay separate; no inferred viewing history, time spent, grades or accreditation. JSON export contains aggregate counts only, never personal text or identifiers. No new storage or game/FilmInfo changes. Four languages, four focused core tests; adapted the existing 4.2 navigation smoke for the appended report tab. Development branch based on 4.2; full tests and release outstanding. No new CI job started.
+
+The existing two-engine, four-language review smoke now also seeds isolated synthetic personal notes, a study reflection and a capstone. It opens the report, verifies valid practice and project aggregates after reloading, downloads the report and asserts no seeded private text or workshop/project identifier appears. This adds no workflow job; browser execution remains outstanding.
