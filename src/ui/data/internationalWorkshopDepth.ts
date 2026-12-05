@@ -1307,6 +1307,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Equiparar inserções antigas à câmara subjetiva clássica ocultaria diferenças históricas importantes na representação do olhar."
       }
     }
+  },
+  "scenario_histoire_d_un_crime_1901": {
+    "reflection": {
+      "nb": "Hvordan kan sceniske plan, rekkefølge av tablåer og produksjonens historiske rammer belyse filmens fremstilling av erindring?",
+      "en": "How can scenic planes, tableau order and historical production context illuminate the film’s representation of memory?",
+      "fr": "Comment les plans scéniques, l’ordre des tableaux et le contexte de production éclairent-ils la représentation du souvenir ?",
+      "pt": "Como podem planos cénicos, ordem dos quadros e contexto de produção esclarecer a representação da memória?"
+    },
+    "reference": {
+      "nb": "Adskilte sceniske plan kan gjøre nåtid og erindring lesbare samtidig. Tablåenes rekkefølge utvikler fortellingen, mens kunnskap om Pathés produksjonssystem setter grepet i en større historisk sammenheng.",
+      "en": "Separate scenic planes can make present experience and memory legible simultaneously. Tableau order develops the narrative, while knowledge of Pathé’s production system places the device in a broader history.",
+      "fr": "Des plans scéniques distincts rendent lisibles simultanément présent et souvenir. L’ordre des tableaux développe le récit, tandis que le système de production Pathé inscrit le procédé dans une histoire plus large.",
+      "pt": "Planos cénicos distintos tornam legíveis simultaneamente presente e memória. A ordem dos quadros desenvolve a narrativa, enquanto o sistema de produção Pathé situa o recurso numa história mais ampla."
+    },
+    "consequences": {
+      "crime-memory/erase": {
+        "nb": "Uten visuelle skiller kan publikum misforstå minnet som en hendelse som foregår samtidig med nåtiden.",
+        "en": "Without visual distinctions, viewers may mistake the memory for an event occurring simultaneously in the present.",
+        "fr": "Sans distinction visuelle, le public risque de prendre le souvenir pour un événement simultané au présent.",
+        "pt": "Sem distinções visuais, o público pode confundir a memória com um acontecimento simultâneo ao presente."
+      },
+      "crime-memory/literal": {
+        "nb": "Å merke en fremstilt erindring som dokumentaropptak ville forveksle figurens subjektive opplevelse med historisk belegg.",
+        "en": "Labeling a represented memory as documentary footage would confuse the character’s subjective experience with historical evidence.",
+        "fr": "Présenter un souvenir mis en scène comme document confondrait l’expérience subjective du personnage avec une preuve historique.",
+        "pt": "Identificar uma memória encenada como documento confundiria a experiência subjetiva da personagem com evidência histórica."
+      },
+      "crime-tableaux/unrelated": {
+        "nb": "Urelaterte tablåer ville gjøre det vanskelig å forstå hvordan en scenes hendelser påvirker den neste.",
+        "en": "Unrelated tableaux would obscure how events in one scene affect the next.",
+        "fr": "Des tableaux sans rapport obscurciraient l’influence des événements d’une scène sur la suivante.",
+        "pt": "Quadros sem relação dificultariam compreender como os acontecimentos de uma cena afetam a seguinte."
+      },
+      "crime-tableaux/single": {
+        "nb": "Én uforanderlig komposisjon kan romme et dramatisk øyeblikk, men gir mindre rom for å utvikle fortellingen gjennom ulike sceniske miljøer.",
+        "en": "One unchanging composition can contain a dramatic moment but offers less scope for developing the narrative through different scenic environments.",
+        "fr": "Une composition immuable peut contenir un moment dramatique mais offre moins de possibilités de développer le récit dans différents décors.",
+        "pt": "Uma composição imutável pode conter um momento dramático mas oferece menos possibilidades de desenvolver a narrativa em cenários distintos."
+      },
+      "crime-context/first": {
+        "nb": "En absolutt førstegangspåstand ville gjøre andre tidlige forsøk med erindring og fortellertid usynlige.",
+        "en": "An absolute priority claim would conceal other early experiments with memory and narrative time.",
+        "fr": "Une revendication absolue de priorité masquerait d’autres expériences anciennes sur le souvenir et le temps narratif.",
+        "pt": "Uma reivindicação absoluta de prioridade ocultaria outras experiências iniciais com memória e tempo narrativo."
+      },
+      "crime-context/isolated": {
+        "nb": "Å ignorere Pathés organisering ville gjøre det vanskeligere å forstå hvordan lengre dramaer kunne bli utviklet som et produksjonsformat.",
+        "en": "Ignoring Pathé’s organization would obscure how longer dramas could develop as a production format.",
+        "fr": "Ignorer l’organisation de Pathé empêcherait de comprendre le développement de drames plus longs comme format de production.",
+        "pt": "Ignorar a organização da Pathé dificultaria compreender o desenvolvimento de dramas mais longos como formato de produção."
+      }
+    }
+  },
+  "scenario_attack_on_a_china_mission_bluejackets_to_the_rescue_1900": {
+    "reflection": {
+      "nb": "Hvordan kan en ufarlig romøvelse, kritisk versjonssammenligning og analyse av imperial representasjon skilles fra påstander om historiske hendelser?",
+      "en": "How can a safe spatial exercise, critical version comparison and analysis of imperial representation be distinguished from claims about historical events?",
+      "fr": "Comment distinguer un exercice spatial sûr, la comparaison critique des versions et l’analyse de la représentation impériale des affirmations historiques ?",
+      "pt": "Como distinguir um exercício espacial seguro, a comparação crítica de versões e a análise da representação imperial de afirmações históricas?"
+    },
+    "reference": {
+      "nb": "Bruk en egen hverdagsfortelling til å undersøke forbindelser mellom tegnede rom. Hold arkivfragmenter, kataloger og rekonstruksjoner adskilt, og analyser filmens imperialistiske perspektiv uten å behandle fiksjonen som autentisk historisk dokumentasjon.",
+      "en": "Use an original everyday story to examine connections between drawn spaces. Distinguish archival fragments, catalogues and reconstructions, and analyze the film’s imperial perspective without treating fiction as authentic historical documentation.",
+      "fr": "Utilisez un récit quotidien original pour étudier les liens entre espaces dessinés. Distinguez fragments, catalogues et reconstructions, et analysez la perspective impériale sans prendre la fiction pour document historique authentique.",
+      "pt": "Use uma narrativa quotidiana original para estudar ligações entre espaços desenhados. Distinga fragmentos, catálogos e reconstruções, e analise a perspetiva imperial sem tomar a ficção como documento histórico autêntico."
+    },
+    "consequences": {
+      "mission-space/unrelated": {
+        "nb": "Urelaterte tegninger ville hindre eleven i å undersøke hvordan to fiktive rom kan bli forstått som deler av samme fortelling.",
+        "en": "Unrelated drawings would prevent learners from examining how two fictional spaces can be understood as parts of one story.",
+        "fr": "Des dessins sans rapport empêcheraient d’étudier comment deux espaces fictifs appartiennent au même récit.",
+        "pt": "Desenhos sem relação impediriam estudar como dois espaços fictícios pertencem à mesma narrativa."
+      },
+      "mission-space/exact": {
+        "nb": "Å presentere den nye tegneøvelsen som autentisk ville gi et oppdiktet bildeoppsett en historisk autoritet det ikke har.",
+        "en": "Presenting the new drawing exercise as authentic would give an invented image arrangement historical authority it does not possess.",
+        "fr": "Présenter le nouvel exercice dessiné comme authentique donnerait à une disposition inventée une autorité historique injustifiée.",
+        "pt": "Apresentar o novo exercício desenhado como autêntico daria a uma disposição inventada autoridade histórica injustificada."
+      },
+      "mission-versions/latest": {
+        "nb": "Den nyeste rekonstruksjonen kan inneholde kvalifiserte valg, men datoen beviser ikke at den gjengir den opprinnelige versjonen.",
+        "en": "The latest reconstruction may contain informed choices, but its date does not prove that it reproduces the original version.",
+        "fr": "La reconstruction récente peut comporter des choix éclairés, mais sa date ne prouve pas qu’elle reproduise la version originale.",
+        "pt": "A reconstrução recente pode conter escolhas fundamentadas, mas a data não prova que reproduza a versão original."
+      },
+      "mission-versions/first": {
+        "nb": "En katalogbeskrivelse alene kan ikke avklare alle forskjeller mellom bevarte bilder og rekonstruerte versjoner eller etablere en universell førstegang.",
+        "en": "A catalogue description alone cannot resolve every difference between surviving images and reconstructed versions or establish universal priority.",
+        "fr": "Une notice de catalogue ne peut à elle seule résoudre les écarts entre images conservées et versions reconstruites ni établir une priorité universelle.",
+        "pt": "Uma descrição de catálogo não resolve por si as diferenças entre imagens preservadas e versões reconstruídas nem estabelece prioridade universal."
+      },
+      "mission-representation/document": {
+        "nb": "Å omtale iscenesettelsen som autentiske opptak ville skjule filmens konstruerte perspektiv og feilinformere om hendelsenes dokumentasjon.",
+        "en": "Calling the staging authentic footage would obscure the film’s constructed perspective and misrepresent the evidence for the events.",
+        "fr": "Qualifier la mise en scène de prises authentiques masquerait la perspective construite du film et déformerait la documentation des événements.",
+        "pt": "Chamar à encenação imagens autênticas ocultaria a perspetiva construída do filme e deturparia a documentação dos acontecimentos."
+      },
+      "mission-representation/repeat": {
+        "nb": "Ukritisk gjentakelse av stereotypier ville videreføre filmens skjeve fremstilling fremfor å undersøke hvordan den ble formet av sin imperialistiske kontekst.",
+        "en": "Uncritical repetition of stereotypes would perpetuate the film’s distorted representation rather than examining how its imperial context shaped it.",
+        "fr": "Répéter les stéréotypes sans critique perpétuerait la représentation biaisée au lieu d’étudier son contexte impérial.",
+        "pt": "Repetir estereótipos sem crítica perpetuaria a representação enviesada em vez de investigar o seu contexto imperial."
+      }
+    }
+  },
+  "scenario_the_lonely_villa_1909": {
+    "reflection": {
+      "nb": "Hvordan kan parallell handling og et visuelt kommunikasjonssignal knytte sammen to ufarlige fiktive rom, og hvordan kan grepet plasseres i filmhistorien?",
+      "en": "How can parallel action and a visual communication cue connect two harmless fictional spaces, and how can the device be situated in film history?",
+      "fr": "Comment action parallèle et signal visuel de communication relient-ils deux espaces fictifs sans danger, et comment situer ce procédé dans l’histoire du cinéma ?",
+      "pt": "Como podem ação paralela e um sinal visual de comunicação ligar dois espaços fictícios inofensivos e situar o recurso na história do cinema?"
+    },
+    "reference": {
+      "nb": "En felles hverdagsoppgave gir vekslende bilder en forståelig tidsramme. Et synlig kommunikasjonssignal kan forbinde rommene, mens sammenligning med tidligere internasjonale eksempler forklarer grepet som en historisk utvikling.",
+      "en": "A shared everyday task gives alternating images an intelligible timeframe. A visible communication cue can connect the spaces, while comparison with earlier international examples explains the device as a historical development.",
+      "fr": "Une tâche quotidienne commune donne aux plans alternés un cadre temporel lisible. Un signal de communication visible relie les espaces, tandis que la comparaison internationale inscrit le procédé dans une évolution historique.",
+      "pt": "Uma tarefa quotidiana comum dá aos planos alternados um quadro temporal legível. Um sinal de comunicação visível liga espaços, enquanto a comparação internacional situa o recurso numa evolução histórica."
+    },
+    "consequences": {
+      "villa-parallel/random": {
+        "nb": "Tilfeldig veksling ville gjøre det vanskelig å forstå at aktivitetene inngår i en felles oppgave.",
+        "en": "Random alternation would obscure that the activities belong to a shared task.",
+        "fr": "Une alternance aléatoire masquerait le fait que les activités relèvent d’une tâche commune.",
+        "pt": "Uma alternância aleatória ocultaria que as atividades fazem parte de uma tarefa comum."
+      },
+      "villa-parallel/one": {
+        "nb": "Uten en felles tidsramme kan bildene oppleves som separate episoder fremfor samtidige handlinger.",
+        "en": "Without a shared timeframe, the images may feel like separate episodes rather than simultaneous actions.",
+        "fr": "Sans cadre temporel commun, les images risquent de paraître comme des épisodes séparés plutôt que des actions simultanées.",
+        "pt": "Sem um quadro temporal comum, as imagens podem parecer episódios separados em vez de ações simultâneas."
+      },
+      "villa-communication/audio": {
+        "nb": "En antakelse om innspilt telefondialog ville tilskrive stumfilmen et udokumentert lydspor i stedet for å analysere den visuelle kommunikasjonen.",
+        "en": "Assuming recorded telephone dialogue would attribute an undocumented soundtrack to the silent film instead of analyzing visual communication.",
+        "fr": "Supposer un dialogue téléphonique enregistré attribuerait un son non documenté au film muet au lieu d’analyser la communication visuelle.",
+        "pt": "Supor diálogo telefónico gravado atribuiria som não documentado ao filme mudo em vez de analisar comunicação visual."
+      },
+      "villa-communication/ignore": {
+        "nb": "Hvis kommunikasjonsmotivet bare blir dekor, mister øvelsen forbindelsen mellom et synlig signal og reaksjonen i det andre rommet.",
+        "en": "If the communication motif becomes mere decoration, the exercise loses the connection between a visible cue and the response in the other space.",
+        "fr": "Si le motif de communication devient décoratif, l’exercice perd le lien entre signal visible et réaction dans l’autre espace.",
+        "pt": "Se o motivo de comunicação se tornar mera decoração, o exercício perde a ligação entre sinal visível e resposta no outro espaço."
+      },
+      "villa-history/inventor": {
+        "nb": "Å tilskrive all kryssklipping til én regissør ville skjule andre filmskaperes samtidige og tidligere bidrag.",
+        "en": "Attributing all crosscutting to one director would conceal earlier and contemporary contributions by other filmmakers.",
+        "fr": "Attribuer tout le montage alterné à un réalisateur masquerait les contributions antérieures et contemporaines d’autres cinéastes.",
+        "pt": "Atribuir toda a montagem alternada a um realizador ocultaria contribuições anteriores e contemporâneas de outros cineastas."
+      },
+      "villa-history/ignore": {
+        "nb": "Uten internasjonal og industriell kontekst blir det vanskelig å forklare hvorfor fortellermåten kunne spre seg og endres.",
+        "en": "Without international and industrial context, it becomes harder to explain why the narrative method could spread and evolve.",
+        "fr": "Sans contexte international et industriel, il devient difficile d’expliquer la diffusion et l’évolution du procédé narratif.",
+        "pt": "Sem contexto internacional e industrial, torna-se difícil explicar a difusão e evolução do recurso narrativo."
+      }
+    }
+  },
+  "scenario_the_story_of_the_kelly_gang_1906": {
+    "reflection": {
+      "nb": "Hvordan kan sammenhengende programdeler, levende visning og åpenhet om manglende materiale belyse tidlig langfilmproduksjon?",
+      "en": "How can connected program sections, live exhibition and transparency about missing material illuminate early feature production?",
+      "fr": "Comment parties de programme liées, projection vivante et transparence sur les lacunes éclairent-elles la production des premiers longs métrages ?",
+      "pt": "Como podem partes ligadas do programa, exibição ao vivo e transparência sobre lacunas esclarecer a produção das primeiras longas-metragens?"
+    },
+    "reference": {
+      "nb": "Planlegg en egen ufarlig fortelling med tydelige overganger mellom programdelene. Skill det fotograferte verket fra den levende presentasjonen, og beskriv bevart materiale uten å fylle arkivets hull med umerkede antakelser.",
+      "en": "Plan an original harmless story with clear transitions between program sections. Distinguish the photographed work from live presentation and describe surviving material without filling archival gaps with unlabeled assumptions.",
+      "fr": "Planifiez un récit original sans danger avec des transitions claires entre les parties. Distinguez l’œuvre photographiée de la présentation vivante et décrivez les éléments conservés sans combler les lacunes par des hypothèses non signalées.",
+      "pt": "Planeie uma narrativa original inofensiva com transições claras entre partes. Distinga a obra fotografada da apresentação ao vivo e descreva materiais preservados sem preencher lacunas com hipóteses não identificadas."
+    },
+    "consequences": {
+      "kelly-reels/short": {
+        "nb": "En løsrevet attraksjon gir lite grunnlag for å undersøke hvordan et lengre program opprettholder fortellingsmessig sammenheng.",
+        "en": "A detached attraction offers little basis for studying how a longer program maintains narrative coherence.",
+        "fr": "Une attraction isolée offre peu de moyens d’étudier la cohérence narrative d’un programme plus long.",
+        "pt": "Uma atração isolada oferece pouca base para estudar a coerência narrativa de um programa mais longo."
+      },
+      "kelly-reels/exact": {
+        "nb": "En oppdiktet rullplan ville skjule forskjellen mellom en moderne planleggingsøvelse og den dokumenterte historiske inndelingen.",
+        "en": "An invented reel plan would obscure the difference between a modern planning exercise and the documented historical division.",
+        "fr": "Un plan de bobines inventé masquerait la différence entre exercice moderne et découpage historique documenté.",
+        "pt": "Um plano de bobinas inventado ocultaria a diferença entre exercício moderno e divisão histórica documentada."
+      },
+      "kelly-exhibition/sync": {
+        "nb": "Å omtale levende fortelling som innspilt lyd ville gi et misvisende bilde av forholdet mellom filmen og den lokale fremføringen.",
+        "en": "Calling live narration recorded sound would misrepresent the relationship between the film and the local performance.",
+        "fr": "Présenter la narration vivante comme son enregistré déformerait le rapport entre film et présentation locale.",
+        "pt": "Apresentar a narração ao vivo como som gravado deturparia a relação entre filme e apresentação local."
+      },
+      "kelly-exhibition/ignore": {
+        "nb": "Å se bort fra visningsvilkårene ville utelate en del av hvordan et tidlig langfilmprogram kunne bli formidlet til publikum.",
+        "en": "Ignoring exhibition conditions would omit part of how an early feature program could be presented to audiences.",
+        "fr": "Ignorer les conditions de projection omettrait une partie de la manière dont un programme long était présenté au public.",
+        "pt": "Ignorar condições de exibição omitiria parte da forma como um programa longo era apresentado ao público."
+      },
+      "kelly-fragments/complete": {
+        "nb": "Hvis fragmentene merkes som komplette, kan publikum feilaktig tro at alle originalens scener og overganger kan analyseres direkte.",
+        "en": "If fragments are labeled complete, viewers may wrongly believe that every original scene and transition can be directly analyzed.",
+        "fr": "Présenter les fragments comme complets laisserait croire à tort que toutes les scènes et transitions originales sont directement analysables.",
+        "pt": "Identificar fragmentos como completos faria crer erradamente que todas as cenas e transições originais são diretamente analisáveis."
+      },
+      "kelly-fragments/invent": {
+        "nb": "Umerkede gjetninger ville gjøre det vanskelig å skille hva arkivet faktisk bevarer fra hva en senere historiker forestiller seg.",
+        "en": "Unlabeled guesses would obscure the distinction between what the archive preserves and what a later historian imagines.",
+        "fr": "Des conjectures non signalées brouilleraient la distinction entre ce que les archives conservent et ce qu’un historien imagine.",
+        "pt": "Conjeturas não identificadas confundiriam a distinção entre o que o arquivo preserva e o que um historiador imagina."
+      }
+    }
+  },
+  "scenario_queen_elizabeth_1912": {
+    "reflection": {
+      "nb": "Hvordan kan kostymets uttrykk, distribusjonens rolle og kildekritikk rundt bevarte kopier forklare stjernefilmens prestisje?",
+      "en": "How can costume expression, distribution and critical study of surviving copies explain the prestige of the star film?",
+      "fr": "Comment expression du costume, distribution et étude critique des copies conservées expliquent-elles le prestige du film de vedette ?",
+      "pt": "Como podem expressão do figurino, distribuição e estudo crítico das cópias preservadas explicar o prestígio do filme de estrela?"
+    },
+    "reference": {
+      "nb": "Kostymeskisser og utsnitt kan gi skuespillerprestasjonen en tydelig visuell ramme. Skill produksjonsarbeidet fra territorielle distribusjonsrettigheter, og knytt oppgitte spilletider og krediteringer til den konkrete kopien som undersøkes.",
+      "en": "Costume sketches and framing can give the performance a clear visual framework. Separate production from territorial distribution rights, and relate reported runtimes and credits to the specific copy being examined.",
+      "fr": "Les esquisses de costumes et le cadrage donnent au jeu un cadre visuel clair. Distinguez production et droits territoriaux de distribution, puis rattachez durées et crédits à la copie étudiée.",
+      "pt": "Esboços de figurino e enquadramento dão à interpretação um quadro visual claro. Distinga produção e direitos territoriais de distribuição e associe durações e créditos à cópia estudada."
+    },
+    "consequences": {
+      "queen-costume/neutral": {
+        "nb": "Å ignorere kostymet ville gjøre det vanskeligere å undersøke hvordan silhuett, stoff og utsnitt kan understøtte en stjerneprestasjon.",
+        "en": "Ignoring costume would make it harder to examine how silhouette, fabric and framing can support a star performance.",
+        "fr": "Ignorer le costume compliquerait l’étude de la silhouette, du tissu et du cadrage dans la mise en valeur d’une vedette.",
+        "pt": "Ignorar o figurino dificultaria estudar como silhueta, tecido e enquadramento valorizam uma interpretação de estrela."
+      },
+      "queen-costume/copy": {
+        "nb": "Å merke en ny skisse som autentisk ville gi en moderne designøvelse en uriktig historisk kreditering.",
+        "en": "Labeling a new sketch authentic would give a modern design exercise a false historical attribution.",
+        "fr": "Présenter une nouvelle esquisse comme authentique attribuerait faussement un exercice moderne à un créateur historique.",
+        "pt": "Identificar um novo esboço como autêntico daria a um exercício moderno uma atribuição histórica falsa."
+      },
+      "queen-rights/same": {
+        "nb": "En rettighetskjøper kan påvirke filmens marked uten å ha utført den opprinnelige produksjonens kreative og tekniske arbeid.",
+        "en": "A rights buyer can influence a film’s market without having performed the original production’s creative and technical work.",
+        "fr": "Un acquéreur de droits peut influencer le marché du film sans avoir réalisé le travail créatif et technique de la production originale.",
+        "pt": "Um comprador de direitos pode influenciar o mercado do filme sem ter realizado o trabalho criativo e técnico da produção original."
+      },
+      "queen-rights/ignore": {
+        "nb": "Uten territorielle rettigheter blir det vanskeligere å forstå hvordan samme produksjon kunne få forskjellige økonomiske vilkår i ulike markeder.",
+        "en": "Without territorial rights, it is harder to understand how the same production could face different economic conditions across markets.",
+        "fr": "Sans les droits territoriaux, il devient difficile de comprendre les conditions économiques différentes d’une même production selon les marchés.",
+        "pt": "Sem direitos territoriais, torna-se difícil compreender como a mesma produção poderia ter condições económicas distintas em diferentes mercados."
+      },
+      "queen-prints/force": {
+        "nb": "Én universell varighet ville skjule mulige forskjeller mellom bevarte kopier og katalogenes målegrunnlag.",
+        "en": "One universal runtime would conceal possible differences between surviving copies and catalogue measurement conventions.",
+        "fr": "Une durée universelle masquerait les différences possibles entre copies conservées et conventions de mesure des catalogues.",
+        "pt": "Uma duração universal ocultaria diferenças possíveis entre cópias preservadas e convenções de medição dos catálogos."
+      },
+      "queen-prints/average": {
+        "nb": "Et gjennomsnitt av sprikende spilletider skaper et nytt tall, men dokumenterer ikke varigheten til noen bestemt historisk kopi.",
+        "en": "Averaging divergent runtimes creates a new number but does not document the duration of any specific historical copy.",
+        "fr": "La moyenne de durées divergentes crée un nouveau chiffre sans documenter la durée d’une copie historique précise.",
+        "pt": "Calcular a média de durações divergentes cria um novo número sem documentar a duração de qualquer cópia histórica específica."
+      }
+    }
   }
 };
 
