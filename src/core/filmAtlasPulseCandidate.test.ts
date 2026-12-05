@@ -70,11 +70,28 @@ test("Pulse admission assessment preserves the existing audited representation g
 test("Candidate preview registration is independent of canonical admission", () => {
   const registry = readFileSync("src/ui/data/filmStudyCandidates.ts", "utf8");
   const page = readFileSync("src/ui/components/FilmStudyCandidatePage.tsx", "utf8");
-  assert.match(registry, /const editorialCandidates: readonly FilmStudyCandidate\[\] = \[pulse, searching, host, unfriended, profile, timecode, vanda, tiexi, waking, scanner\]/);
+  assert.match(registry, /const editorialCandidates: readonly FilmStudyCandidate\[\] = \[pulse, searching, host, unfriended, profile, timecode, vanda, tiexi, waking, scanner, \.\.\.filmoteket\]/);
   assert.match(registry, /!candidate\.review\.runtimeAdmission && !candidate\.review\.bookLinkApproved/);
   assert.match(registry, /candidate\.identity\.year === year/);
   assert.match(registry, /matches\.length === 1/);
   assert.match(page, /key=\{candidate\.candidateId\} scenarioId=/);
   assert.doesNotMatch(page, /candidate-pulse-2001|Kiyoshi Kurosawa/);
   for (const lang of ["en", "nb", "fr", "pt"]) assert.ok(candidate.workshopIntroduction[lang].length > 20);
+});
+
+test("Filmoteket catalogue entries use editorial candidate IDs and stay outside production admission", () => {
+  const candidates = JSON.parse(readFileSync("data/film/candidates/filmoteket-catalogue.json", "utf8"));
+  const archive = readFileSync("src/ui/components/FilmArchivePanel.tsx", "utf8");
+  const core = readFileSync("src/core/modernCanonExpansion.ts", "utf8");
+  assert.equal(candidates.length, 4);
+  assert.equal(new Set(candidates.map((entry: { routeSlug: string }) => entry.routeSlug)).size, 4);
+  for (const entry of candidates) {
+    assert.equal(entry.review.runtimeAdmission, false);
+    assert.equal(entry.review.bookLinkApproved, false);
+    assert.equal(entry.review.studyPreview, true);
+    assert.ok(!core.includes(entry.proposedScenarioId));
+    const link = archive.split("\n").find(line => line.includes(JSON.stringify(entry.candidateId)));
+    assert.ok(link?.includes(entry.sources[0].url));
+    assert.ok(link?.includes('"catalogueOnly":true'));
+  }
 });
