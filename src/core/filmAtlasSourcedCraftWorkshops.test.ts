@@ -1,3 +1,4 @@
+import { evaluateNorwegianCanonStrategy, norwegianCanonReferenceStrategies } from "../ui/data/norwegianCanonStrategyEvaluation.js";
 import { norwegianCanonStrategyReflection } from "../ui/data/norwegianCanonStrategyReflection.js";
 import { norwegianCanonSourceWorkshops } from "../ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.js";
 import assert from "node:assert/strict";
@@ -2716,5 +2717,42 @@ test("Every Norwegian provisional workshop has one distinct cross-decision refle
       return prompt;
     });
     assert.equal(new Set(prompts).size, 32);
+  }
+});
+
+test("Norwegian strategy evaluation covers all 864 valid combinations and rejects incomplete choices", () => {
+  assert.deepEqual(Object.keys(norwegianCanonReferenceStrategies).sort(), norwegianCanonSourceWorkshops.map(w => w.scenarioId).sort());
+  let total = 0;
+  for (const workshop of norwegianCanonSourceWorkshops) {
+    const [a, b, c] = workshop.questions;
+    assert.equal(evaluateNorwegianCanonStrategy(workshop, {}), null);
+    assert.equal(evaluateNorwegianCanonStrategy(workshop, { [a.id]: "invalid", [b.id]: b.bestSupportedOptionId, [c.id]: c.bestSupportedOptionId }), null);
+    const counts = { aligned: 0, mixed: 0, alternative: 0 };
+    for (const x of a.options) for (const y of b.options) for (const z of c.options) {
+      const choices = { [a.id]: x.id, [b.id]: y.id, [c.id]: z.id };
+      const result = evaluateNorwegianCanonStrategy(workshop, choices);
+      assert.ok(result);
+      const mismatches = workshop.questions.filter(q => choices[q.id] !== q.bestSupportedOptionId);
+      assert.deepEqual(result.revisions.map(d => d.question.id), mismatches.map(q => q.id));
+      assert.equal(result.aligned.length + result.revisions.length, 3);
+      for (const revision of result.revisions) {
+        assert.equal(revision.selected.id, choices[revision.question.id]);
+        assert.equal(revision.recommended.id, revision.question.bestSupportedOptionId);
+        assert.ok(revision.selected.consequence);
+      }
+      assert.equal(result.alignment, mismatches.length === 0 ? "aligned" : mismatches.length === 3 ? "alternative" : "mixed");
+      counts[result.alignment]++;
+      total++;
+    }
+    assert.deepEqual(counts, { aligned: 1, mixed: 18, alternative: 8 });
+  }
+  assert.equal(total, 864);
+  for (const language of FILMWORK_LANGUAGES) {
+    const texts = norwegianCanonSourceWorkshops.map(w => {
+      const text = norwegianCanonReferenceStrategies[w.scenarioId]?.[language];
+      assert.ok(text && text.trim().length > 60);
+      return text;
+    });
+    assert.equal(new Set(texts).size, 32);
   }
 });
