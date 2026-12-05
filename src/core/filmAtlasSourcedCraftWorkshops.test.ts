@@ -2816,6 +2816,9 @@ test("Norwegian sound labs generate bounded deterministic four-second original P
    assert.equal(view.getUint32(40,true),samples.length*2);
    assert.equal(view.getInt16(44+SOUND_LAB_RATE*2,true),samples[SOUND_LAB_RATE]);
  }
+ const cueLength=Math.round(0.8*SOUND_LAB_RATE);
+ const cueA=Math.round(soundLabCueStart("a")*SOUND_LAB_RATE),cueB=Math.round(soundLabCueStart("b")*SOUND_LAB_RATE);
+ assert.deepEqual(soundLabSamples("cue","a").slice(cueA,cueA+cueLength),soundLabSamples("cue","b").slice(cueB,cueB+cueLength));
  const a=soundLabSamples("effort","a"),b=soundLabSamples("effort","b");
  assert.notDeepEqual(a,b);
  assert.deepEqual(a.slice(0,SOUND_LAB_RATE/2),b.slice(0,SOUND_LAB_RATE/2));

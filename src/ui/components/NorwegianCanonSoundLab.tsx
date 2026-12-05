@@ -20,8 +20,10 @@ export function NorwegianCanonSoundLab({kind,language}:{readonly kind:SoundLabKi
  const [phase,setPhase]=useState<Phase>("ready");
  const [elapsed,setElapsed]=useState(0);
  const audioRef=useRef<HTMLAudioElement>(null);
+ const playbackRequest=useRef(0);
  const ui=labels[language], pair=ui[kind];
  const stop=()=>{
+   playbackRequest.current++;
    const audio=audioRef.current;
    if(audio){audio.pause();audio.removeAttribute("src");audio.load();}
    setPhase("ready");setElapsed(0);
@@ -34,8 +36,8 @@ export function NorwegianCanonSoundLab({kind,language}:{readonly kind:SoundLabKi
    try{
      audio.src=wavDataUrl(kind,variant);
      setPhase("playing");
-     const source=audio.src;
-     void audio.play().catch(()=>{if(audio.src===source)setPhase("error");});
+     const request=playbackRequest.current;
+     void audio.play().catch(()=>{if(playbackRequest.current===request)setPhase("error");});
    }catch{setPhase("error");}
  };
  const x=(t:number)=>20+70*t;

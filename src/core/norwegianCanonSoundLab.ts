@@ -32,9 +32,9 @@ export function soundLabSamples(kind: SoundLabKind, variant: SoundLabVariant): I
      }
      if(variant==="a") for(const start of [0.65,2.15]) value+=envelope(t,start,0.95)*0.24*smooth;
    } else {
-     const start=soundLabCueStart(variant);
-     const e=envelope(t,start,0.8);
-     value=e*(0.10*Math.sin(2*Math.PI*110*t)+0.12*smooth);
+     const relative=(i-Math.round(soundLabCueStart(variant)*SOUND_LAB_RATE))/SOUND_LAB_RATE;
+     const e=envelope(relative,0,0.8);
+     value=e*(0.10*Math.sin(2*Math.PI*110*relative)+0.028*Math.sin(2*Math.PI*173*relative));
    }
    samples[i]=Math.round(Math.max(-0.22,Math.min(0.22,value))*32767);
  }
