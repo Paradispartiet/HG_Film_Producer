@@ -2607,6 +2607,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Uma média das durações de catálogo criaria uma duração artificial que não documenta nenhuma sessão nem versão montada específica."
       }
     }
+  },
+  "scenario_un_chien_andalou_1929": {
+    "reflection": {
+      "nb": "Hvordan kan billedassosiasjoner, felles forfatterskap og alternativ visningskontekst gi en kortfilm en egen drømmelogikk?",
+      "en": "How can visual associations, shared authorship and an alternative exhibition context give a short film its own dream logic?",
+      "fr": "Comment associations visuelles, écriture collective et contexte de projection alternatif donnent-ils au court métrage sa logique onirique ?",
+      "pt": "Como podem associações visuais, autoria partilhada e contexto alternativo de exibição dar a uma curta-metragem uma lógica onírica própria?"
+    },
+    "reference": {
+      "nb": "Sammenlign egne tegninger som forbindes gjennom form og bevegelse snarere enn vanlig kontinuitet. Dokumenter de ulike kreative bidragene, og vurder hvordan en spesialisert visningskontekst gir rom for et slikt formeksperiment.",
+      "en": "Compare original drawings connected by shape and movement rather than conventional continuity. Document distinct creative contributions and consider how a specialized exhibition context accommodates this formal experiment.",
+      "fr": "Comparez des dessins originaux reliés par la forme et le mouvement plutôt que par la continuité conventionnelle. Documentez les apports créatifs distincts et examinez comment un contexte de projection spécialisé accueille cette expérience formelle.",
+      "pt": "Compare desenhos originais ligados pela forma e movimento em vez da continuidade convencional. Documente os contributos criativos distintos e considere como um contexto especializado de exibição acolhe esta experiência formal."
+    },
+    "consequences": {
+      "andalou-association/random": {
+        "nb": "Tilfeldig rekkefølge kan skape overraskelser, men gjør det vanskelig å undersøke hvordan en bestemt visuell likhet forbinder ellers ulike motiver.",
+        "en": "Random ordering may produce surprises but makes it difficult to study how a particular visual resemblance connects otherwise different motifs.",
+        "fr": "Un ordre aléatoire peut surprendre, mais complique l’étude de la ressemblance visuelle qui relie des motifs différents.",
+        "pt": "Uma ordem aleatória pode surpreender mas dificulta estudar como uma semelhança visual liga motivos distintos."
+      },
+      "andalou-association/harm": {
+        "nb": "Bokstavelig gjenskaping av skadelige bilder tilfører unødvendig risiko; trygge papirformer kan undersøke overraskelse og diskontinuitet uten skade.",
+        "en": "Literal reenactment of harmful imagery adds unnecessary risk; safe paper shapes can explore surprise and discontinuity without harm.",
+        "fr": "Reconstituer littéralement des images dangereuses ajoute un risque inutile ; des formes en papier permettent d’étudier surprise et discontinuité sans dommage.",
+        "pt": "Recriar literalmente imagens nocivas acrescenta risco desnecessário; formas de papel permitem estudar surpresa e descontinuidade sem danos."
+      },
+      "andalou-authorship/solo": {
+        "nb": "Én kunstners navn ville skjule hvordan manussamarbeid, fotografering og produksjonsarbeid bidrar til de surrealistiske billedforbindelsene.",
+        "en": "A single artist’s name would obscure how shared writing, cinematography and production contribute to surreal visual connections.",
+        "fr": "Le nom d’un seul artiste masquerait les apports de l’écriture commune, de la photographie et de la production aux associations surréalistes.",
+        "pt": "O nome de um só artista ocultaria como escrita conjunta, fotografia e produção contribuem para associações surrealistas."
+      },
+      "andalou-authorship/ignore": {
+        "nb": "Et lite budsjett reduserer ikke betydningen av dokumenterte fagbidrag; å utelate dem ville gi et misvisende bilde av arbeidsprosessen.",
+        "en": "A small budget does not diminish documented craft contributions; omitting them would misrepresent the working process.",
+        "fr": "Un petit budget ne diminue pas les apports documentés des métiers ; les omettre donnerait une image trompeuse du travail.",
+        "pt": "Um orçamento pequeno não diminui contributos técnicos documentados; omiti-los deturparia o processo de trabalho."
+      },
+      "andalou-exhibition/universal": {
+        "nb": "En restaurert tilgangskopi kan gjøre verket tilgjengelig uten å gjenskape de opprinnelige visningsvilkårene eller publikums historiske erfaring.",
+        "en": "A restored access copy can make the work available without reproducing original exhibition conditions or the historical audience experience.",
+        "fr": "Une copie restaurée rend l’œuvre accessible sans reproduire les conditions initiales de projection ni l’expérience historique du public.",
+        "pt": "Uma cópia restaurada torna a obra acessível sem reproduzir condições iniciais de exibição ou a experiência histórica do público."
+      },
+      "andalou-exhibition/commercial": {
+        "nb": "Å anta vanlig langfilmdistribusjon ville skjule hvordan spesialkinoer og alternative finansieringsformer kunne støtte korte avantgardeverk.",
+        "en": "Assuming conventional feature distribution would obscure how specialized cinemas and alternative financing could support short avant-garde works.",
+        "fr": "Supposer une distribution classique de long métrage masquerait le rôle des salles spécialisées et des financements alternatifs dans les courts métrages d’avant-garde.",
+        "pt": "Supor distribuição convencional de longas ocultaria como cinemas especializados e financiamento alternativo apoiavam curtas de vanguarda."
+      }
+    }
+  },
+  "scenario_the_passion_of_joan_of_arc_1928": {
+    "reflection": {
+      "nb": "Hvordan kan ansiktsnærhet, diskontinuerlig klipping og kildekritikk skape emosjonell sammenheng uten å gjøre dramaet til dokumentarisk bevis?",
+      "en": "How can facial proximity, discontinuous editing and source criticism create emotional coherence without treating drama as documentary evidence?",
+      "fr": "Comment proximité des visages, montage discontinu et critique des sources créent-ils une cohérence émotionnelle sans faire du drame une preuve documentaire ?",
+      "pt": "Como podem proximidade facial, montagem descontínua e crítica das fontes criar coerência emocional sem tratar o drama como prova documental?"
+    },
+    "reference": {
+      "nb": "Sammenlign utsnitt og uttrykk i en egen samtale, og prøv to klipperekkefølger som gir ulik romlig orientering, men tydelig følelsesmessig utvikling. Skill rettsprotokollene fra filmens dramatiske komprimering og den bevarte utgaven.",
+      "en": "Compare framing and expression in an original conversation, and test two editing orders with different spatial orientation but clear emotional progression. Distinguish trial records from dramatic compression and the surviving edition.",
+      "fr": "Comparez cadres et expressions dans une conversation originale, puis essayez deux montages offrant une orientation spatiale différente mais une progression émotionnelle lisible. Distinguez les procès-verbaux de la compression dramatique et de l’édition conservée.",
+      "pt": "Compare enquadramento e expressão numa conversa original e teste duas montagens com orientação espacial diferente mas progressão emocional clara. Distinga os registos judiciais da compressão dramática e da edição preservada."
+    },
+    "consequences": {
+      "joan-closeup/cost": {
+        "nb": "Et sparsomt utsnitt kan være resultatet av omfattende scenografi og presis lyssetting; bildets enkelhet fastslår ikke produksjonens kostnader.",
+        "en": "Sparse framing can result from extensive set design and precise lighting; visual simplicity does not establish production costs.",
+        "fr": "Un cadre dépouillé peut résulter de décors importants et d’un éclairage précis ; la simplicité visuelle ne détermine pas les coûts.",
+        "pt": "Um enquadramento austero pode resultar de cenografia extensa e iluminação precisa; simplicidade visual não determina custos."
+      },
+      "joan-closeup/rating": {
+        "nb": "En utseendevurdering ville overse hvordan små endringer i blikk og ansiktsuttrykk utvikler skuespillerens emosjonelle fortelling.",
+        "en": "An appearance rating would overlook how small changes in gaze and expression develop the performer’s emotional narrative.",
+        "fr": "Une note d’apparence négligerait la manière dont de petites variations du regard et de l’expression développent le récit émotionnel.",
+        "pt": "Uma avaliação da aparência ignoraria como pequenas mudanças do olhar e expressão desenvolvem a narrativa emocional."
+      },
+      "joan-editing/rule": {
+        "nb": "En ufravikelig kontinuitetsregel ville begrense undersøkelsen av hvordan emosjonell sammenheng kan bestå selv om rommet virker fragmentert.",
+        "en": "An inflexible continuity rule would limit exploration of how emotional coherence can persist even when space feels fragmented.",
+        "fr": "Une règle de continuité inflexible limiterait l’étude d’une cohérence émotionnelle qui subsiste malgré un espace fragmenté.",
+        "pt": "Uma regra inflexível de continuidade limitaria estudar como a coerência emocional subsiste num espaço fragmentado."
+      },
+      "joan-editing/random": {
+        "nb": "Å fjerne alle forbindelser ville gjøre det vanskelig å følge følelsesutviklingen, snarere enn å demonstrere en bevisst diskontinuerlig form.",
+        "en": "Removing every connection would make emotional progression difficult to follow rather than demonstrate deliberate discontinuity.",
+        "fr": "Supprimer tous les liens rendrait la progression émotionnelle difficile à suivre au lieu de démontrer une discontinuité maîtrisée.",
+        "pt": "Eliminar todas as ligações dificultaria acompanhar a progressão emocional em vez de demonstrar uma descontinuidade deliberada."
+      },
+      "joan-history/literal": {
+        "nb": "Selv når replikkene har dokumentariske kilder, er skuespill, bildevalg og tidskomprimering filmatiske fortolkninger.",
+        "en": "Even when dialogue has documentary sources, performance, framing and temporal compression are cinematic interpretations.",
+        "fr": "Même lorsque les répliques ont des sources documentaires, jeu, cadre et compression temporelle restent des interprétations filmiques.",
+        "pt": "Mesmo quando falas têm fontes documentais, interpretação, enquadramento e compressão temporal são interpretações cinematográficas."
+      },
+      "joan-history/same": {
+        "nb": "En antakelse om identiske kopier ville skjule hvordan forkorting og gjenfinning påvirker hvilke billedforbindelser vi faktisk kan analysere.",
+        "en": "Assuming identical copies would obscure how shortening and rediscovery affect which visual relationships can actually be analyzed.",
+        "fr": "Supposer des copies identiques masquerait comment raccourcissement et redécouverte déterminent les relations visuelles analysables.",
+        "pt": "Supor cópias idênticas ocultaria como abreviação e redescoberta afetam as relações visuais que podemos analisar."
+      }
+    }
+  },
+  "scenario_mother_1926": {
+    "reflection": {
+      "nb": "Hvordan kan en gest, en gjenstand og en reaksjon knyttes sammen slik at montasjen utvikler karakteren fremfor bare å illustrere handlingen?",
+      "en": "How can a gesture, an object and a reaction be linked so that montage develops character rather than merely illustrating action?",
+      "fr": "Comment relier geste, objet et réaction pour que le montage développe le personnage plutôt qu’il n’illustre seulement l’action ?",
+      "pt": "Como ligar gesto, objeto e reação para que a montagem desenvolva a personagem em vez de apenas ilustrar a ação?"
+    },
+    "reference": {
+      "nb": "Prøv en kort tegnerekke der en observert gjenstand gir en gest ny betydning og en reaksjon utvikler følelsen videre. Sammenlign dette med alternative montasjeformer, og bevar skillet mellom litterær kilde, filmteamets adaptasjon og den konkrete visningsutgaven.",
+      "en": "Try a short drawn sequence in which an observed object changes the meaning of a gesture and a reaction develops the emotion. Compare alternative montage approaches, distinguishing literary source, collaborative adaptation and specific exhibition edition.",
+      "fr": "Essayez une courte séquence dessinée où un objet observé modifie le sens d’un geste et une réaction développe l’émotion. Comparez d’autres montages en distinguant source littéraire, adaptation collective et édition projetée.",
+      "pt": "Experimente uma sequência desenhada em que um objeto observado altera o sentido de um gesto e uma reação desenvolve a emoção. Compare outras montagens distinguindo fonte literária, adaptação coletiva e edição exibida."
+    },
+    "consequences": {
+      "mother-linkage/arbitrary": {
+        "nb": "Tilfeldig blanding kan gi uventede assosiasjoner, men svekker muligheten til å følge hvordan figurens følelser utvikles mellom bildene.",
+        "en": "Arbitrary mixing can produce unexpected associations but weakens the ability to follow the character’s emotional development between shots.",
+        "fr": "Un mélange arbitraire peut produire des associations inattendues mais affaiblit le suivi de l’évolution émotionnelle entre les plans.",
+        "pt": "Uma mistura arbitrária pode produzir associações inesperadas mas enfraquece o acompanhamento da evolução emocional entre planos."
+      },
+      "mother-linkage/law": {
+        "nb": "Å gjøre sammenkobling til en absolutt regel ville skjule hvordan kontrast og andre montasjeformer kan gi et annet dramatisk uttrykk.",
+        "en": "Making linkage an absolute rule would conceal how contrast and other montage forms can create a different dramatic expression.",
+        "fr": "Faire de la liaison une règle absolue masquerait les expressions dramatiques différentes offertes par le contraste et d’autres formes de montage.",
+        "pt": "Tornar a ligação uma regra absoluta ocultaria como contraste e outras montagens criam expressões dramáticas diferentes."
+      },
+      "mother-adaptation/solo": {
+        "nb": "Å kreditere bare regissøren ville skjule forskjellen mellom romanens forfatterskap, adaptasjonen og de visuelle fagbidragene.",
+        "en": "Crediting only the director would obscure the distinction between the novel’s authorship, adaptation and visual craft contributions.",
+        "fr": "Créditer seulement le réalisateur masquerait la distinction entre auteur du roman, adaptation et apports visuels.",
+        "pt": "Creditar apenas o realizador ocultaria a distinção entre autoria do romance, adaptação e contributos visuais."
+      },
+      "mother-adaptation/literal": {
+        "nb": "En filmatisering konstruerer synlige hendelser fra litterært materiale og er derfor ikke et direkte opptak av romanens verden.",
+        "en": "An adaptation constructs visible events from literary material and is therefore not a direct recording of the novel’s world.",
+        "fr": "Une adaptation construit des événements visibles à partir d’un matériau littéraire et n’est donc pas un enregistrement direct du monde romanesque.",
+        "pt": "Uma adaptação constrói acontecimentos visíveis a partir de material literário e não é uma gravação direta do mundo do romance."
+      },
+      "mother-versions/average": {
+        "nb": "Gjennomsnittlig spilletid kan være en statistisk opplysning, men identifiserer ingen av de faktiske arkivkopienes varighet.",
+        "en": "An average runtime may be statistical information but identifies neither actual archival copy’s duration.",
+        "fr": "Une durée moyenne est une donnée statistique mais n’identifie la durée d’aucune copie d’archives réelle.",
+        "pt": "Uma duração média é um dado estatístico mas não identifica a duração de nenhuma cópia de arquivo real."
+      },
+      "mother-versions/sync": {
+        "nb": "Et senere musikkspor kan påvirke den opplevde montasjerytmen uten å være dokumentasjon av opprinnelig synkron dialog.",
+        "en": "A later music track can affect perceived montage rhythm without documenting original synchronized dialogue.",
+        "fr": "Une musique ultérieure peut modifier le rythme perçu du montage sans documenter un dialogue synchrone original.",
+        "pt": "Uma faixa musical posterior pode alterar o ritmo percebido da montagem sem documentar diálogo síncrono original."
+      }
+    }
+  },
+  "scenario_the_fall_of_the_romanov_dynasty_1927": {
+    "reflection": {
+      "nb": "Hvordan kan dokumentert bildeopphav, merket redaksjonell sammenstilling og bevaring av originaler gjøre arkivmontasje etterprøvbar?",
+      "en": "How can documented image provenance, labeled editorial juxtaposition and preservation of originals make archival montage verifiable?",
+      "fr": "Comment provenance documentée, juxtaposition éditoriale signalée et conservation des originaux rendent-elles le montage d’archives vérifiable ?",
+      "pt": "Como podem proveniência documentada, justaposição editorial identificada e preservação dos originais tornar verificável a montagem de arquivo?"
+    },
+    "reference": {
+      "nb": "Registrer kildeidentiteten før utvelgelsen og behold opplysninger om opprinnelig kontekst. Sammenlign to tydelig merkede sammenstillinger av egne tegninger, og bevar alle originale elementer slik at andre kan undersøke de redaksjonelle valgene.",
+      "en": "Record source identity before selection and retain the original context. Compare two clearly labeled arrangements of original drawings, preserving every original element so others can examine the editorial choices.",
+      "fr": "Enregistrez l’identité des sources avant sélection et conservez leur contexte initial. Comparez deux assemblages clairement signalés de dessins originaux et préservez les éléments pour permettre l’examen des choix éditoriaux.",
+      "pt": "Registe a identidade das fontes antes da seleção e preserve o contexto original. Compare dois arranjos claramente identificados de desenhos originais e preserve os elementos para permitir examinar as escolhas editoriais."
+    },
+    "consequences": {
+      "shub-provenance/strip": {
+        "nb": "En sømløs kompilasjon uten opphavsinformasjon gjør det vanskelig å etterprøve om bildene stammer fra den konteksten klippet antyder.",
+        "en": "A seamless compilation without provenance makes it difficult to verify whether images come from the context implied by the edit.",
+        "fr": "Une compilation fluide sans provenance complique la vérification du contexte que suggère le montage.",
+        "pt": "Uma compilação fluida sem proveniência dificulta verificar se as imagens vêm do contexto sugerido pela montagem."
+      },
+      "shub-provenance/invent": {
+        "nb": "Oppdiktede datoer og steder ville gi uidentifisert materiale falsk presisjon og kunne føre senere forskere på villspor.",
+        "en": "Invented dates and locations would give unidentified material false precision and could mislead later researchers.",
+        "fr": "Des dates et lieux inventés donneraient une fausse précision aux éléments non identifiés et risqueraient d’égarer les chercheurs.",
+        "pt": "Datas e locais inventados dariam falsa precisão a materiais não identificados e poderiam enganar investigadores posteriores."
+      },
+      "shub-context/neutral": {
+        "nb": "Å fremstille klippet som nøytralt ville skjule hvordan rekkefølge, utvalg og mellomtekster påvirker dokumentarens argument.",
+        "en": "Presenting an edit as neutral would obscure how order, selection and intertitles shape the documentary’s argument.",
+        "fr": "Présenter le montage comme neutre masquerait comment ordre, sélection et intertitres façonnent l’argument documentaire.",
+        "pt": "Apresentar a montagem como neutra ocultaria como ordem, seleção e intertítulos moldam o argumento documental."
+      },
+      "shub-context/mislabel": {
+        "nb": "En uriktig bildetekst kan endre publikums forståelse, men skaper falsk evidens fremfor et etterprøvbart redaksjonelt argument.",
+        "en": "An inaccurate caption may change audience understanding but creates false evidence rather than a verifiable editorial argument.",
+        "fr": "Une légende inexacte peut modifier la compréhension du public mais crée une fausse preuve plutôt qu’un argument vérifiable.",
+        "pt": "Uma legenda incorreta pode mudar a compreensão do público mas cria evidência falsa em vez de argumento verificável."
+      },
+      "shub-preservation/discard": {
+        "nb": "Å kassere uvalgte originaler ville fjerne muligheten for ny kildekritikk og andre fremtidige montasjetolkninger.",
+        "en": "Discarding unselected originals would eliminate opportunities for renewed source criticism and future montage interpretations.",
+        "fr": "Jeter les originaux écartés supprimerait la possibilité de nouvelles critiques des sources et interprétations du montage.",
+        "pt": "Descartar originais não selecionados eliminaria oportunidades de nova crítica das fontes e interpretações futuras da montagem."
+      },
+      "shub-preservation/same": {
+        "nb": "Å anta identiske visningskopier ville skjule hvordan forskjellige varigheter og musikalsk akkompagnement påvirker presentasjonen av arkivmaterialet.",
+        "en": "Assuming identical exhibition copies would obscure how different runtimes and musical accompaniment affect presentation of archival material.",
+        "fr": "Supposer des copies identiques masquerait l’effet des durées et accompagnements musicaux différents sur la présentation des archives.",
+        "pt": "Supor cópias idênticas ocultaria o efeito de durações e acompanhamentos musicais distintos na apresentação do arquivo."
+      }
+    }
+  },
+  "scenario_battleship_potemkin_1925": {
+    "reflection": {
+      "nb": "Hvordan kan kontraster og endret filmvarighet forme tolkningen av en nøytral hendelse uten å gjøre montasjen til historisk dokumentasjon?",
+      "en": "How can contrast and altered screen duration shape interpretation of a neutral event without making montage historical evidence?",
+      "fr": "Comment contraste et durée filmique modifiée façonnent-ils l’interprétation d’un événement neutre sans faire du montage une preuve historique ?",
+      "pt": "Como podem contraste e duração fílmica alterada moldar a interpretação de um evento neutro sem tornar a montagem evidência histórica?"
+    },
+    "reference": {
+      "nb": "Sammenlign ulike kombinasjoner av ufarlige hverdagsbilder og prøv å komprimere eller utvide varigheten av samme aktivitet. Undersøk hvordan formgrepene skaper mening, og hold filmens konstruerte politiske argument adskilt fra uavhengig historisk belegg.",
+      "en": "Compare different combinations of harmless everyday images and try compressing or extending the duration of the same activity. Examine how these formal devices produce meaning and distinguish the film’s constructed political argument from independent historical evidence.",
+      "fr": "Comparez différentes combinaisons d’images quotidiennes sans danger et comprimez ou étendez la durée de la même activité. Étudiez comment ces procédés produisent du sens et distinguez l’argument politique construit des preuves historiques indépendantes.",
+      "pt": "Compare combinações de imagens quotidianas inofensivas e comprima ou prolongue a duração da mesma atividade. Estude como estes recursos produzem sentido e distinga o argumento político construído da evidência histórica independente."
+    },
+    "consequences": {
+      "potemkin-contrast/fixed": {
+        "nb": "En antakelse om uforanderlig billedbetydning ville skjule hvordan samme motiv kan tolkes forskjellig avhengig av nabobildene.",
+        "en": "Assuming fixed image meaning would obscure how the same motif can be interpreted differently depending on adjacent images.",
+        "fr": "Supposer un sens fixe masquerait comment un même motif peut être interprété différemment selon les images voisines.",
+        "pt": "Supor sentido fixo ocultaria como o mesmo motivo pode ser interpretado de modo diferente conforme as imagens adjacentes."
+      },
+      "potemkin-contrast/universal": {
+        "nb": "Å forutsi én nødvendig tolkning ville overse at seernes erfaringer og historiske kunnskap kan påvirke hvordan de oppfatter montasjen.",
+        "en": "Predicting one inevitable interpretation would overlook how viewers’ experience and historical knowledge can affect their reading of montage.",
+        "fr": "Prédire une interprétation inévitable négligerait l’influence de l’expérience et des connaissances historiques des spectateurs.",
+        "pt": "Prever uma interpretação inevitável ignoraria como experiência e conhecimento histórico dos espectadores influenciam a leitura da montagem."
+      },
+      "potemkin-duration/literal": {
+        "nb": "Et krav om identisk faktisk og filmisk varighet ville utelukke sammenligningen av komprimert og utvidet tid som øvelsen undersøker.",
+        "en": "Requiring real and screen duration to match would exclude the comparison of compressed and extended time that the exercise studies.",
+        "fr": "Exiger l’identité des durées réelle et filmique exclurait la comparaison entre temps comprimé et dilaté étudiée dans l’exercice.",
+        "pt": "Exigir durações real e fílmica idênticas excluiria a comparação entre tempo comprimido e expandido estudada no exercício."
+      },
+      "potemkin-duration/record": {
+        "nb": "Klippevarigheten er et resultat av formvalg og kan ikke alene brukes til å måle hvor lenge en historisk hendelse faktisk varte.",
+        "en": "Edited duration results from formal choices and cannot alone measure how long a historical event actually lasted.",
+        "fr": "La durée montée résulte de choix formels et ne mesure pas à elle seule la durée réelle d’un événement historique.",
+        "pt": "A duração montada resulta de escolhas formais e não mede por si quanto durou um acontecimento histórico."
+      },
+      "potemkin-evidence/neutral": {
+        "nb": "Å kalle dramatiserte bilder nøytral dokumentasjon ville skjule at iscenesettelse og montasje uttrykker et bestemt politisk perspektiv.",
+        "en": "Calling dramatized images neutral documentation would obscure how staging and montage express a particular political perspective.",
+        "fr": "Qualifier les images dramatisées de documents neutres masquerait le point de vue politique exprimé par mise en scène et montage.",
+        "pt": "Chamar imagens dramatizadas documentação neutra ocultaria como encenação e montagem exprimem uma perspetiva política específica."
+      },
+      "potemkin-evidence/erase": {
+        "nb": "Uten fagkreditering og politisk kontekst blir det vanskeligere å skille filmens kunstneriske konstruksjon fra den historiske hendelsen den fortolker.",
+        "en": "Without craft credits and political context, it becomes harder to distinguish the film’s artistic construction from the historical event it interprets.",
+        "fr": "Sans crédits techniques ni contexte politique, il devient difficile de distinguer la construction artistique de l’événement historique interprété.",
+        "pt": "Sem créditos técnicos nem contexto político torna-se difícil distinguir a construção artística do acontecimento histórico interpretado."
+      }
+    }
   }
 };
 
