@@ -70,6 +70,13 @@ const consequenceCopy: Record<FilmWorkLanguage, { readonly impact: string; reado
   pt: { impact: "Possível consequência da sua escolha", recommended: "Alternativa recomendada para este exercício" },
 };
 
+const comparisonCopy: Record<FilmWorkLanguage, { readonly title: string; readonly chosen: string; readonly recommended: string; readonly rationale: string }> = {
+  en: { title: "Compare all three production choices", chosen: "Your choice", recommended: "Recommended for this goal", rationale: "See the reasoning above for the recommended approach." },
+  nb: { title: "Sammenlign de tre produksjonsvalgene", chosen: "Ditt valg", recommended: "Anbefalt for dette målet", rationale: "Se begrunnelsen ovenfor for det anbefalte grepet." },
+  fr: { title: "Comparer les trois choix de production", chosen: "Votre choix", recommended: "Recommandé pour cet objectif", rationale: "Voir le raisonnement ci-dessus pour l’approche recommandée." },
+  pt: { title: "Comparar as três escolhas de produção", chosen: "A sua escolha", recommended: "Recomendado para este objetivo", rationale: "Consulte a justificação acima para a abordagem recomendada." },
+};
+
 export function ScenarioProductionSourceWorkshop({
   scenarioId,
   language,
@@ -144,6 +151,21 @@ export function ScenarioProductionSourceWorkshop({
                   <p className="scenario-source-workshop__explanation">{question.explanation[language]}</p>
                 </div>
               ) : null}
+              {isNorwegianDraft && selectedOption && question.options.every(option => option.id === question.bestSupportedOptionId || option.consequence?.[language]) && (
+                <details className="scenario-source-workshop__comparison">
+                  <summary>{comparisonCopy[language].title}</summary>
+                  <ol>
+                    {question.options.map(option => (
+                      <li key={option.id} data-option-id={option.id}>
+                        <div className="scenario-source-workshop__comparison-label">{option.label[language]}</div>
+                        {option.id === selected && <small className="scenario-source-workshop__comparison-chosen">{comparisonCopy[language].chosen}</small>}
+                        {option.id === question.bestSupportedOptionId && <small className="scenario-source-workshop__comparison-recommended">{comparisonCopy[language].recommended}</small>}
+                        <p>{option.id === question.bestSupportedOptionId ? comparisonCopy[language].rationale : option.consequence?.[language]}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              )}
               <details className="scenario-source-workshop__sources">
                 <summary>{ui.sources} ({sourceLinks.length})</summary>
                 <ul>
