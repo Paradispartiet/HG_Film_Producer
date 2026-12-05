@@ -3,6 +3,10 @@ import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 
 type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official" | "ad-supported"; readonly reviewedOn?: string; readonly norwegianSubtitlesListed?: boolean; readonly catalogueOnly?: boolean };
 const films: readonly ArchiveFilm[] = [
+  {"id":"candidate_perfect_blue_1997","title":"Perfect Blue","year":1997,"provider":"Filmoteket","url":"https://filmoteket.no/film/195157","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"candidate_persepolis_2007","title":"Persepolis","year":2007,"provider":"Filmoteket","url":"https://filmoteket.no/film/118195","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"candidate_mother_2009","title":"Mother","year":2009,"provider":"Filmoteket","url":"https://filmoteket.no/film/193017","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
+  {"id":"candidate_tinker_tailor_soldier_spy_2011","title":"Tinker Tailor Soldier Spy","year":2011,"provider":"Filmoteket","url":"https://filmoteket.no/film/164114","market":"no","kind":"library","reviewedOn":"2026-12-04","catalogueOnly":true},
   { id: "scenario_blacksmith_scene_1893", title: "Blacksmith Scene", year: 1893, provider: "National Film Preservation Foundation", url: "https://www.m.filmpreservation.org/dvds-and-books/clips/blacksmithing-scene-1893", edition: "MoMA print · music by Martin Marks" },
   { id: "scenario_workers_leaving_lumiere_factory_1895", title: "Workers Leaving the Lumière Factory", year: 1895, provider: "Yanco / Film Fest Gent", url: "https://yanco.be/en/index/workers-leaving-lumiere-factory" },
   { title: "The Kiss", year: 1896, provider: "Library of Congress", url: "https://www.loc.gov/item/00694131/", edition: "May Irwin kiss" },
