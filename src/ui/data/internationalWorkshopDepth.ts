@@ -1567,6 +1567,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Calcular a média de durações divergentes cria um novo número sem documentar a duração de qualquer cópia histórica específica."
       }
     }
+  },
+  "scenario_traffic_in_souls_1913": {
+    "reflection": {
+      "nb": "Hvordan kan økonomiske antakelser, tydelige selskapsroller og kritisk lesning av reklame gi et realistisk bilde av langfilmproduksjon?",
+      "en": "How can economic assumptions, clear company roles and critical reading of publicity yield a realistic picture of feature production?",
+      "fr": "Comment hypothèses économiques, rôles des sociétés et lecture critique de la publicité éclairent-ils la production de longs métrages ?",
+      "pt": "Como podem hipóteses económicas, funções empresariais e leitura crítica da publicidade esclarecer a produção de longas-metragens?"
+    },
+    "reference": {
+      "nb": "Et hypotetisk budsjett bør knytte kostnader til visningsavtaler og publikumsrisiko. Skill produsent, distributør og rettighetshaver, og undersøk reklamens påstander uavhengig av filmens fiktive fortelling.",
+      "en": "A hypothetical budget should connect costs to exhibition agreements and audience risk. Distinguish producer, distributor and rights holder, and investigate publicity claims independently of the fictional narrative.",
+      "fr": "Un budget hypothétique relie coûts, accords de projection et risque de fréquentation. Distinguez producteur, distributeur et titulaire des droits, et examinez les affirmations publicitaires indépendamment du récit fictif.",
+      "pt": "Um orçamento hipotético liga custos, acordos de exibição e risco de público. Distinga produtor, distribuidor e titular dos direitos, e examine afirmações publicitárias independentemente da narrativa ficcional."
+    },
+    "consequences": {
+      "traffic-economics/guarantee": {
+        "nb": "Lengre spilletid kan gi nye inntektsmuligheter, men øker ikke nødvendigvis etterspørselen eller dekker produksjonskostnadene.",
+        "en": "Longer runtime may create new revenue opportunities but does not necessarily increase demand or cover production costs.",
+        "fr": "Une durée accrue peut ouvrir de nouvelles recettes sans garantir la demande ni couvrir les coûts de production.",
+        "pt": "Uma duração maior pode abrir novas receitas sem garantir procura nem cobrir custos de produção."
+      },
+      "traffic-economics/cost": {
+        "nb": "Uten visningsavtaler mangler budsjettet en forbindelse mellom produksjonsutgiftene og muligheten til å tjene dem inn.",
+        "en": "Without exhibition agreements, the budget lacks a link between production expenditure and opportunities to recover it.",
+        "fr": "Sans accords de projection, le budget ne relie pas dépenses de production et possibilités de les récupérer.",
+        "pt": "Sem acordos de exibição, o orçamento não liga despesas de produção às possibilidades de as recuperar."
+      },
+      "traffic-roles/merge": {
+        "nb": "En samlet selskapskreditering ville skjule hvem som finansierte, produserte, distribuerte eller registrerte rettigheter.",
+        "en": "A merged company credit would obscure who financed, produced, distributed or registered rights.",
+        "fr": "Un crédit fusionné masquerait qui finance, produit, distribue ou enregistre les droits.",
+        "pt": "Um crédito fundido ocultaria quem financia, produz, distribui ou regista direitos."
+      },
+      "traffic-roles/infer": {
+        "nb": "En opphavsrettsregistrering viser et juridisk krav, men gir ikke alene en fullstendig oversikt over produksjonsarbeidet.",
+        "en": "A copyright registration records a legal claim but does not alone provide a complete account of production work.",
+        "fr": "Un enregistrement de droits établit une revendication juridique, non un relevé complet du travail de production.",
+        "pt": "Um registo de direitos documenta uma reivindicação jurídica, não um relato completo do trabalho de produção."
+      },
+      "traffic-publicity/endorsement": {
+        "nb": "En annonsert godkjenning kan påvirke publikums tillit, men må etterprøves før den tilskrives institusjonen.",
+        "en": "An advertised endorsement may influence audience trust but requires verification before attribution to the institution.",
+        "fr": "Un soutien annoncé peut influencer la confiance du public mais doit être vérifié avant d’être attribué à l’institution.",
+        "pt": "Um apoio anunciado pode influenciar a confiança do público mas deve ser verificado antes de ser atribuído à instituição."
+      },
+      "traffic-publicity/documentary": {
+        "nb": "Virkelige gater kan gi melodramaet troverdighet, men den iscenesatte handlingen dokumenterer ikke i seg selv sosiale forhold.",
+        "en": "Real streets can lend credibility to melodrama, but staged action does not itself document social conditions.",
+        "fr": "Des rues réelles peuvent crédibiliser le mélodrame, mais l’action mise en scène ne documente pas en soi les conditions sociales.",
+        "pt": "Ruas reais podem dar credibilidade ao melodrama, mas a ação encenada não documenta por si as condições sociais."
+      }
+    }
+  },
+  "scenario_fantomas_1913": {
+    "reflection": {
+      "nb": "Hvordan kan gjennomgående figurer, presise adaptasjonskrediteringer og tydelig versjonsmerking gjøre en filmserie forståelig som både helhet og enkeltverk?",
+      "en": "How can recurring characters, accurate adaptation credits and clear version labels make a film series intelligible as both a whole and individual works?",
+      "fr": "Comment personnages récurrents, crédits d’adaptation précis et identification des versions rendent-ils une série lisible comme ensemble et œuvres distinctes ?",
+      "pt": "Como podem personagens recorrentes, créditos de adaptação rigorosos e identificação de versões tornar uma série legível como conjunto e obras distintas?"
+    },
+    "reference": {
+      "nb": "Bevar gjenkjennelige relasjoner mellom filmene samtidig som hver del får en egen dramatisk form. Dokumenter litterært opphav og filmadaptasjon, og skill den enkelte filmens varighet fra et samlet visningsprogram.",
+      "en": "Maintain recognizable relationships across films while giving each installment a distinct dramatic form. Document literary origins and adaptation, and distinguish individual runtimes from a combined exhibition programme.",
+      "fr": "Conservez des relations reconnaissables tout en donnant à chaque film une forme dramatique propre. Documentez origines littéraires et adaptation, puis distinguez les durées individuelles du programme complet.",
+      "pt": "Mantenha relações reconhecíveis dando a cada filme forma dramática própria. Documente origem literária e adaptação, e distinga durações individuais do programa completo."
+    },
+    "consequences": {
+      "fantomas-cycle/reset": {
+        "nb": "Å nullstille relasjonene ville svekke publikums mulighet til å følge utviklingen av de tilbakevendende figurene.",
+        "en": "Resetting relationships would weaken the audience’s ability to follow the development of recurring characters.",
+        "fr": "Réinitialiser les relations affaiblirait la capacité du public à suivre l’évolution des personnages récurrents.",
+        "pt": "Reiniciar as relações reduziria a capacidade do público de acompanhar a evolução das personagens recorrentes."
+      },
+      "fantomas-cycle/template": {
+        "nb": "En senere TV-formel kan være nyttig som sammenligning, men kan skjule de tidlige enkeltfilmenes selvstendige form.",
+        "en": "A later television formula may be useful for comparison but can conceal the early films’ independent form.",
+        "fr": "Une formule télévisuelle ultérieure peut servir de comparaison mais masquer l’autonomie formelle des premiers films.",
+        "pt": "Uma fórmula televisiva posterior pode servir de comparação mas ocultar a forma autónoma dos primeiros filmes."
+      },
+      "fantomas-adaptation/erase": {
+        "nb": "Uten kildeforfatterne blir det vanskelig å undersøke hvilke figurer og fortellergrep adaptasjonen overtar eller endrer.",
+        "en": "Without the source authors, it becomes harder to examine which characters and narrative devices the adaptation inherits or changes.",
+        "fr": "Sans les auteurs des sources, il devient difficile d’étudier quels personnages et procédés l’adaptation reprend ou transforme.",
+        "pt": "Sem os autores das fontes, torna-se difícil estudar quais personagens e recursos a adaptação retoma ou transforma."
+      },
+      "fantomas-adaptation/invent": {
+        "nb": "Én samlet skaperkreditering ville skjule forskjellen mellom litterær utvikling, filmregi og selskapets produksjonsarbeid.",
+        "en": "A single creator credit would obscure the distinction between literary development, direction and company production work.",
+        "fr": "Un crédit de créateur unique masquerait les différences entre création littéraire, réalisation et travail de la société.",
+        "pt": "Um crédito de criador único ocultaria as diferenças entre criação literária, realização e trabalho da empresa."
+      },
+      "fantomas-programme/universal": {
+        "nb": "Å gi hver film hele programmets varighet ville forvrenge sammenligningen av de enkelte fortellingsdelene.",
+        "en": "Assigning the entire programme runtime to each film would distort comparisons between individual installments.",
+        "fr": "Attribuer à chaque film la durée du programme entier fausserait la comparaison des différentes parties.",
+        "pt": "Atribuir a cada filme a duração do programa inteiro distorceria a comparação das partes individuais."
+      },
+      "fantomas-programme/sound": {
+        "nb": "Moderne akkompagnement kan endre opplevd rytme, men å kalle det originallyd ville plassere et senere visningsvalg i feil tidsperiode.",
+        "en": "Modern accompaniment can change perceived rhythm, but calling it original sound would place a later exhibition choice in the wrong period.",
+        "fr": "Un accompagnement moderne peut modifier le rythme perçu, mais le qualifier de son original attribuerait un choix ultérieur à la mauvaise époque.",
+        "pt": "Acompanhamento moderno pode alterar o ritmo percebido, mas chamá-lo som original colocaria uma escolha posterior na época errada."
+      }
+    }
+  },
+  "scenario_cabiria_1914": {
+    "reflection": {
+      "nb": "Hvordan kan kamerabevegelse, samarbeid mellom fagavdelinger og kritisk skille mellom utgaver forklare filmens visuelle skala?",
+      "en": "How can camera movement, departmental collaboration and critical distinction between editions explain the film’s visual scale?",
+      "fr": "Comment mouvement de caméra, collaboration des départements et distinction critique des éditions éclairent-ils l’ampleur visuelle du film ?",
+      "pt": "Como podem movimento de câmara, colaboração entre departamentos e distinção crítica de edições esclarecer a escala visual do filme?"
+    },
+    "reference": {
+      "nb": "En trygg miniatyrøvelse kan vise hvordan bevegelse avdekker dybde og gjør dekorens skala lesbar. Dokumenter fagavdelingenes bidrag, og skill restaurerte stumfilmversjoner fra senere lydutgaver før du sammenligner uttrykk.",
+      "en": "A safe miniature exercise can reveal how movement exposes depth and makes set scale legible. Document departmental contributions and distinguish restored silent editions from later sound versions before comparing their expression.",
+      "fr": "Un exercice sûr sur maquette montre comment le mouvement révèle la profondeur et l’échelle du décor. Documentez les contributions des départements et distinguez éditions muettes restaurées et versions sonores ultérieures avant de comparer leurs effets.",
+      "pt": "Um exercício seguro com miniatura mostra como o movimento revela profundidade e escala do cenário. Documente contributos dos departamentos e distinga edições mudas restauradas de versões sonoras posteriores antes de comparar efeitos."
+    },
+    "consequences": {
+      "cabiria-space/size": {
+        "nb": "Store dekorasjoner kan gi imponerende bilder, men uten tydelig komposisjon kan størrelsen gjøre handlingen vanskeligere å lese.",
+        "en": "Large sets can produce impressive images, but without clear composition their size may make the action harder to read.",
+        "fr": "De grands décors peuvent impressionner, mais sans composition claire leur taille peut rendre l’action moins lisible.",
+        "pt": "Cenários grandes podem impressionar, mas sem composição clara a escala pode dificultar a leitura da ação."
+      },
+      "cabiria-space/invent": {
+        "nb": "En påstand om oppfinnelsen av all kamerabevegelse ville overskygge det konkrete samspillet mellom rom og bevegelig utsnitt.",
+        "en": "A claim to have invented all camera movement would overshadow the specific interaction between space and moving framing.",
+        "fr": "Une revendication d’invention de tout mouvement de caméra masquerait l’interaction précise entre espace et cadre mobile.",
+        "pt": "Uma reivindicação de invenção de todo movimento de câmara ocultaria a interação específica entre espaço e enquadramento móvel."
+      },
+      "cabiria-team/single": {
+        "nb": "Å kreditere bare regissøren ville gjøre scenografi, fotografering og effektarbeid mindre synlige som selvstendige fagbidrag.",
+        "en": "Crediting only the director would make set design, cinematography and effects less visible as distinct craft contributions.",
+        "fr": "Créditer uniquement le réalisateur rendrait moins visibles décors, image et effets comme contributions distinctes.",
+        "pt": "Creditar apenas o realizador tornaria menos visíveis cenografia, fotografia e efeitos como contributos distintos."
+      },
+      "cabiria-team/guess": {
+        "nb": "Udokumenterte rollefordelinger kan føre til at tekniske prestasjoner blir tilskrevet feil personer.",
+        "en": "Undocumented role assignments can result in technical achievements being attributed to the wrong people.",
+        "fr": "Des rôles attribués sans documentation risquent d’associer les réalisations techniques aux mauvaises personnes.",
+        "pt": "Atribuições de funções sem documentação podem associar realizações técnicas às pessoas erradas."
+      },
+      "cabiria-editions/collapse": {
+        "nb": "Å slå sammen utgavene ville skjule hvilke endringer som tilhører senere lydproduksjon og hvilke som knyttes til stumfilmen.",
+        "en": "Merging the editions would obscure which changes belong to later sound production and which relate to the silent film.",
+        "fr": "Fusionner les éditions masquerait les changements relevant de la production sonore ultérieure ou du film muet.",
+        "pt": "Fundir as edições ocultaria quais alterações pertencem à produção sonora posterior ou ao filme mudo."
+      },
+      "cabiria-editions/sync": {
+        "nb": "Et levende musikkprogram kan forme visningsopplevelsen, men er ikke bevis på at lyden var synkront registrert på filmen.",
+        "en": "Live music can shape the exhibition experience but is not evidence that sound was synchronously recorded on the film.",
+        "fr": "La musique jouée en direct façonne la projection mais ne prouve pas un enregistrement sonore synchrone sur le film.",
+        "pt": "Música ao vivo molda a exibição mas não prova gravação sonora síncrona no filme."
+      }
+    }
+  },
+  "scenario_afgrunden_1910": {
+    "reflection": {
+      "nb": "Hvordan kan subtile gester, konsentrert ressursbruk og presis bevaringshistorie belyse Asta Nielsens filmiske uttrykk og stjernekarriere?",
+      "en": "How can subtle gestures, focused resources and precise preservation history illuminate Asta Nielsen’s cinematic expression and star career?",
+      "fr": "Comment gestes subtils, ressources ciblées et histoire précise de la conservation éclairent-ils le jeu filmique et la carrière d’Asta Nielsen ?",
+      "pt": "Como podem gestos subtis, recursos concentrados e história rigorosa da preservação esclarecer a expressão cinematográfica e carreira de Asta Nielsen?"
+    },
+    "reference": {
+      "nb": "Prøv små variasjoner i kroppsspråk mot ulike utsnitt og prioriter tid til skuespillerarbeidet i en realistisk plan. Skill deretter den bevarte versjonens materiale fra den historiske mottakelsen av Nielsen som stjerne.",
+      "en": "Test small variations in body language against different framings and prioritize performance time in a realistic plan. Then distinguish the surviving version’s material from Nielsen’s historical reception as a star.",
+      "fr": "Testez de petites variations corporelles dans différents cadres et privilégiez le temps de jeu dans un plan réaliste. Distinguez ensuite les matériaux conservés de la réception historique de Nielsen comme vedette.",
+      "pt": "Teste pequenas variações corporais em enquadramentos distintos e privilegie tempo de interpretação num plano realista. Distinga depois o material preservado da receção histórica de Nielsen como estrela."
+    },
+    "consequences": {
+      "afgrunden-performance/exaggerate": {
+        "nb": "Den samme overdrevne gesten for alle følelser ville gjøre nyansene i skuespillerens uttrykk mindre lesbare.",
+        "en": "Using the same exaggerated gesture for every emotion would make nuances in the performer’s expression less legible.",
+        "fr": "Employer le même geste exagéré pour chaque émotion rendrait moins lisibles les nuances du jeu.",
+        "pt": "Usar o mesmo gesto exagerado para todas as emoções tornaria menos legíveis as nuances da interpretação."
+      },
+      "afgrunden-performance/ignore": {
+        "nb": "Kamerastandpunkter valgt uten hensyn til skuespilleren kan skjule små bevegelser som er viktige for scenens følelsesmessige utvikling.",
+        "en": "Camera positions chosen without regard to the performer may conceal small movements important to the scene’s emotional development.",
+        "fr": "Des positions de caméra ignorant le jeu peuvent masquer de petits mouvements essentiels à l’évolution émotionnelle de la scène.",
+        "pt": "Posições de câmara escolhidas sem considerar a interpretação podem ocultar pequenos movimentos essenciais à evolução emocional da cena."
+      },
+      "afgrunden-resources/scale": {
+        "nb": "Dekor uten fortellingsfunksjon ville binde ressurser som ellers kunne brukes til prøver, spill og valg av opptakssteder.",
+        "en": "Sets without narrative function would consume resources otherwise available for rehearsals, performance and location choices.",
+        "fr": "Des décors sans fonction narrative mobiliseraient des ressources disponibles pour répétitions, jeu et choix des lieux.",
+        "pt": "Cenários sem função narrativa consumiriam recursos disponíveis para ensaios, interpretação e escolha de locais."
+      },
+      "afgrunden-resources/copy": {
+        "nb": "Å presentere en ny opptaksplan som historisk logg ville gi hypotetiske ressursvalg et uriktig dokumentarisk grunnlag.",
+        "en": "Presenting a new shooting plan as a historical log would give hypothetical resource choices a false documentary basis.",
+        "fr": "Présenter un nouveau plan de tournage comme registre historique donnerait aux choix hypothétiques un faux fondement documentaire.",
+        "pt": "Apresentar um novo plano de rodagem como registo histórico daria às escolhas hipotéticas uma falsa base documental."
+      },
+      "afgrunden-preservation/untouched": {
+        "nb": "Å kalle en digital visning urørt ville skjule bevaringsinngrep og materialets dokumenterte begrensninger.",
+        "en": "Calling a digital presentation untouched would obscure preservation interventions and the material’s documented limitations.",
+        "fr": "Qualifier une présentation numérique d’intacte masquerait les interventions de conservation et les limites documentées du matériau.",
+        "pt": "Chamar intacta a uma apresentação digital ocultaria intervenções de preservação e limitações documentadas do material."
+      },
+      "afgrunden-preservation/first": {
+        "nb": "En absolutt oppfinnerpåstand ville redusere en sammensatt skuespillerhistorie til én stjernes suksess.",
+        "en": "An absolute invention claim would reduce a complex history of screen acting to one star’s success.",
+        "fr": "Une revendication absolue d’invention réduirait une histoire complexe du jeu filmique au succès d’une vedette.",
+        "pt": "Uma reivindicação absoluta de invenção reduziria uma história complexa da interpretação cinematográfica ao sucesso de uma estrela."
+      }
+    }
+  },
+  "scenario_atlantis_1913": {
+    "reflection": {
+      "nb": "Hvordan kan adaptasjonsarbeid, vurdering av visuell skala og dokumentasjon av ulike avslutninger belyse en eksportrettet langfilm?",
+      "en": "How can adaptation, assessment of visual scale and documentation of different endings illuminate an export-oriented feature?",
+      "fr": "Comment adaptation, évaluation de l’ampleur visuelle et documentation des fins différentes éclairent-elles un long métrage destiné à l’exportation ?",
+      "pt": "Como podem adaptação, avaliação da escala visual e documentação de finais distintos esclarecer uma longa-metragem orientada para exportação?"
+    },
+    "reference": {
+      "nb": "Kartlegg romanens og filmens ulike kreative bidrag, og sammenlign en enkel tegneøvelse med en trygg miniatyr for å vurdere fortellerverdien av skala. Behandle markedsavslutninger og senere visningsmusikk som separate dokumenterte valg.",
+      "en": "Map the novel’s and film’s distinct creative contributions and compare a simple drawing exercise with a safe miniature to assess the narrative value of scale. Treat market-specific endings and later exhibition music as separate documented choices.",
+      "fr": "Recensez les contributions distinctes du roman et du film, puis comparez un dessin simple à une maquette sûre pour évaluer la valeur narrative de l’échelle. Traitez fins destinées aux marchés et musique ultérieure comme choix documentés distincts.",
+      "pt": "Identifique contributos distintos do romance e do filme e compare um desenho simples com uma miniatura segura para avaliar o valor narrativo da escala. Trate finais destinados a mercados e música posterior como escolhas documentadas distintas."
+    },
+    "consequences": {
+      "atlantis-adaptation/collapse": {
+        "nb": "Å kreditere bare studioet ville gjøre det vanskeligere å undersøke hvordan romanen ble omformet gjennom manus og regi.",
+        "en": "Crediting only the studio would make it harder to examine how the novel was transformed through writing and direction.",
+        "fr": "Créditer uniquement le studio compliquerait l’étude de la transformation du roman par scénario et réalisation.",
+        "pt": "Creditar apenas o estúdio dificultaria estudar como o romance foi transformado por argumento e realização."
+      },
+      "atlantis-adaptation/literal": {
+        "nb": "Å anta direkte samsvar mellom alle bilder og romanen ville skjule adaptasjonens valg av perspektiv, utelatelser og visuell form.",
+        "en": "Assuming direct correspondence between every image and the novel would obscure adaptation choices of perspective, omission and visual form.",
+        "fr": "Supposer une correspondance directe entre chaque image et le roman masquerait les choix de perspective, d’omission et de forme visuelle.",
+        "pt": "Supor correspondência direta entre cada imagem e o romance ocultaria escolhas de perspetiva, omissão e forma visual."
+      },
+      "atlantis-scale/unlimited": {
+        "nb": "Større skala kan gi nye visuelle muligheter, men kan også øke kostnader uten å gjøre fortellingen mer engasjerende.",
+        "en": "Greater scale can offer new visual possibilities but may increase costs without making the narrative more engaging.",
+        "fr": "Une plus grande échelle ouvre des possibilités visuelles mais peut augmenter les coûts sans rendre le récit plus captivant.",
+        "pt": "Uma escala maior abre possibilidades visuais mas pode aumentar custos sem tornar a narrativa mais envolvente."
+      },
+      "atlantis-scale/invent": {
+        "nb": "Å tilskrive historisk produksjon en teknikk fra en moderne øvelse ville forveksle en pedagogisk modell med produksjonsbelegg.",
+        "en": "Attributing a modern exercise technique to historical production would confuse a pedagogical model with production evidence.",
+        "fr": "Attribuer une technique d’exercice moderne à la production historique confondrait modèle pédagogique et preuve de production.",
+        "pt": "Atribuir uma técnica de exercício moderno à produção histórica confundiria modelo pedagógico com evidência de produção."
+      },
+      "atlantis-endings/universal": {
+        "nb": "Én universell avslutning ville skjule dokumenterte forskjeller i hvordan fortellingen ble presentert for ulike markeder.",
+        "en": "One universal ending would obscure documented differences in how the narrative was presented to different markets.",
+        "fr": "Une fin universelle masquerait les différences documentées de présentation du récit selon les marchés.",
+        "pt": "Um final universal ocultaria diferenças documentadas na apresentação da narrativa a mercados distintos."
+      },
+      "atlantis-endings/sound": {
+        "nb": "Å kalle senere innspilt musikk originallyd ville gjøre den moderne arkivvisningens lydvalg til en feilaktig påstand om stumfilmproduksjonen.",
+        "en": "Calling later recorded music original sound would turn the modern archival presentation’s audio choice into an inaccurate claim about silent-film production.",
+        "fr": "Qualifier une musique enregistrée ultérieurement de son original transformerait le choix sonore de la présentation d’archives en affirmation inexacte sur la production muette.",
+        "pt": "Chamar música gravada posteriormente de som original transformaria a escolha sonora da apresentação de arquivo numa afirmação incorreta sobre a produção muda."
+      }
+    }
   }
 };
 
