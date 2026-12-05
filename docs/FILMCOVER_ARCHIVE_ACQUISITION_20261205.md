@@ -44,3 +44,16 @@ No new image-display records. Keep the current pilot branch unchanged while its 
 - **Red Heroine (1929)** (scenario_the_red_heroine_1929): China Film Archive's 2K film record https://www.cfa.org.cn/eportal/ui?articleKey=471da3480a7d400284d1544075f31cb7&columnId=dff72cbf756343beaa670f4eb8477d15&pageId=a3e59022b4fa48c9bb2705d88bc19218 confirms identity and restoration edition. No original poster file or reuse licence established. Archive inquiry lead.
 
 These six film identities match the audited 614-film catalogue. Three poster leads have been located (one confirmed artist and rights credit, one explicitly restricted, one with unresolved edition); three further archive leads are not poster findings. No new registry entries or binary uploads. No contact sent. PR 994 unchanged; source audit green, browser jobs still queued.
+
+## Integrated source-only archive links — 2026-12-05
+
+Six verified catalogue records prepared on the separate research branch. They do not add any image-display candidates or change the 74 Commons records. No rights grant implied.
+
+- scenario_rome_open_city_1945: https://peoplesgdarchive.org/item/9640/roma-citta-aperta-posters — Archive identifies 1945 poster designs, 100 × 140 cm, credited to painter Anselmo Ballester. No reuse permission established.
+- scenario_brief_encounter_1945: https://www.wisconsinhistory.org/record/image/W0145XU — WCFTR 7.5.0013; archive identifies a 60 × 84 cm poster and labels copyright undetermined.
+- scenario_m_1931: https://www.filmportal.de/node/20141/material/740346 — Archive marks the poster Urheberrechtsschutz (copyright protected). Exact print date and design attribution not established.
+- scenario_los_olvidados_1950: https://moreliafilmfest.com/en/luis-bunuel-los-olvidados-posters — Festival documents different national release poster designs. Individual rights and original scan provenance require review.
+- scenario_black_girl_1966: https://prod.janusfilms.com/films/1811 — Official distributor provides a poster download alongside press material. No permanent online reuse permission verified; do not assume 1966 first-release artwork.
+- scenario_the_firemens_ball_1967: https://nfa.cz/en/25846-firemen-s-ball — Archive lists one movie poster and explicitly requires permission to use copyrighted visual assets.
+
+The new UI renders a plain external source link only when a Commons cover is absent. Four-language status labels; edition and credit preserved in source language. Tests authored, not yet run. PR 994 remains unchanged.

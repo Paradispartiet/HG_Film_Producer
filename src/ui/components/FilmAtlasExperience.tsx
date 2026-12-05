@@ -1,6 +1,7 @@
 import { FilmWorkshopCatalogue, WORKSHOP_TITLE } from "./FilmWorkshopCatalogue";
 import { FilmInfoPanel } from "./FilmInfoPanel";
 import { canDisplayFilmCover, coverImage, coverSource, getFilmCover } from "../../core/filmCoverRegistry";
+import { getFilmCoverArchiveSource } from "../../core/filmCoverArchiveSources";
 import { FilmInfoCatalogue, FILM_GUIDE_TITLE } from "./FilmInfoCatalogue";
 import { presentFilmCaseContent } from "../../core/productionCaseFilmStatementCopy";
 import { presentFilmGenreLabel } from "../../core/filmGenrePresentation";
@@ -244,6 +245,7 @@ function FilmAnalysisPage({ brief, language, onOpenDirector, onPlayCase, onSelec
   const nextFilm = historicalIndex >= 0 && historicalIndex < sorted.length - 1 ? sorted[historicalIndex + 1] : undefined;
   const [copied, setCopied] = useState(false);
   const cover = getFilmCover(scenario.id);
+  const archiveSource = getFilmCoverArchiveSource(scenario.id);
 
   async function copyFilmLink() {
     try {
@@ -266,6 +268,10 @@ function FilmAnalysisPage({ brief, language, onOpenDirector, onPlayCase, onSelec
         <figcaption style={{ fontSize: "0.8rem" }}>{cover.credit} · {cover.posterYear} · {cover.assetKind === "withdrawn-poster" && <>{({ nb: "Tilbaketrukket originalplakat", en: "Withdrawn original poster", fr: "Affiche originale retirée", pt: "Cartaz original retirado" } as const)[language]} · </>}<a href={coverSource(cover)} target="_blank" rel="noopener noreferrer">Wikimedia Commons · {cover.status === "rights-unverified-link-only" ? "Archive source · rights unverified" : cover.status === "cc-by-4.0" ? "CC BY 4.0" : cover.status === "public-domain-us" ? "Public domain (US)" : cover.status === "public-domain-us-link-only" ? "Public domain (US) · source" : cover.status === "public-domain-origin-link-only" ? `Public domain (${cover.originCountry ?? "Japan"}) · source` : "Public domain"}</a>{cover.licenseUrl && <> · <a href={cover.licenseUrl} target="_blank" rel="noopener noreferrer">CC BY 4.0</a></>}</figcaption>
       </figure>}
       <p className="film-analysis-logline">{presentFilmCaseContent(language, brief.briefType, brief.scenarioId, brief.logline)}</p>
+      {!cover && archiveSource && <aside className="film-cover-archive" data-film-cover-id={archiveSource.filmId} data-cover-status={archiveSource.rights} style={{ margin: "1rem 0" }}>
+        <p><a href={archiveSource.url} target="_blank" rel="noopener noreferrer">{({ nb: "Plakatkilde", en: "Poster source", fr: "Source de l’affiche", pt: "Fonte do cartaz" } as const)[language]} · {archiveSource.provider}</a></p>
+        <p>{archiveSource.edition} · {archiveSource.credit} · {archiveSource.rights === "restricted" ? ({ nb: "Tillatelse kreves", en: "Permission required", fr: "Autorisation requise", pt: "Autorização necessária" } as const)[language] : ({ nb: "Gjenbruksrettigheter uavklart", en: "Reuse rights unverified", fr: "Droits de réutilisation non vérifiés", pt: "Direitos de reutilização não verificados" } as const)[language]}</p>
+      </aside>}
       <FilmInfoPanel filmId={scenario.id} title={scenario.film.title} year={scenario.film.year} language={language} />
       <section className="film-analysis-overview-grid"><AnalysisList title={copy.analysis.genreConstruction} items={brief.genreTargets.map((item) => presentFilmCaseContent(language, brief.briefType, brief.scenarioId, item))} /><AnalysisList title={copy.analysis.toneAndAffect} items={brief.toneTargets.map((item) => presentFilmCaseContent(language, brief.briefType, brief.scenarioId, item))} /></section>
       <section className="film-craft-grid">{craftLenses.map((lens) => <AnalysisList key={lens.id} title={copy.analysis.craftLenses[lens.id]} items={brief[lens.briefKey].map((item) => presentFilmCaseContent(language, brief.briefType, brief.scenarioId, item))} />)}</section>
