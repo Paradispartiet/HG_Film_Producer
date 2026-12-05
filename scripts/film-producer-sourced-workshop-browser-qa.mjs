@@ -39,6 +39,7 @@ const [data, scenarios, briefs, norwegian] = await Promise.all([
   bundle("src/ui/data/scenarioProductionBriefs.ts"),
   bundle("src/ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.ts"),
 ]);
+const { norwegianCanonStrategyReflection } = await bundle('src/ui/data/norwegianCanonStrategyReflection.ts');
 const catalogue = scenarios.getClassicFilmScenarios();
 const draftIds = new Set(norwegian.norwegianCanonSourceWorkshops.map(w => w.scenarioId));
 const cases = data.SOURCE_BACKED_CASE_WORKSHOPS.map(workshop => {
@@ -107,6 +108,12 @@ async function check(browser, language, item) {
     await panel.waitFor({ state: "visible" });
     assert.equal(await page.locator("html").getAttribute("lang"), language, label + ": language");
     assert.equal(await panel.locator(".scenario-source-workshop__question").count(), 3, label + ": three questions");
+    const strategy = panel.locator(".scenario-source-workshop__strategy");
+    assert.equal(await strategy.count(), item.isDraft ? 1 : 0);
+    if (item.isDraft) {
+      assert.match(await strategy.locator(".scenario-source-workshop__strategy-progress").textContent(), /0 \/ 3$/);
+      assert.equal(await strategy.locator(".scenario-source-workshop__strategy-complete").count(), 0);
+    }
     const before = await page.evaluate(() => JSON.stringify({ ...localStorage }));
 
     for (const [i, question] of item.workshop.questions.entries()) {
@@ -173,6 +180,24 @@ async function check(browser, language, item) {
         assert.ok(record);
         assert.equal(await links.nth(k).getAttribute("href"), record.url, label + ": source " + id);
       }
+    }
+    if (item.isDraft) {
+      assert.match(await strategy.locator(".scenario-source-workshop__strategy-progress").textContent(), /3 \/ 3$/);
+      assert.equal(await strategy.locator("li").count(), 3);
+      assert.equal((await strategy.locator(".scenario-source-workshop__strategy-reflection").textContent())?.trim(), norwegianCanonStrategyReflection[item.workshop.scenarioId][language]);
+      for (const [index, question] of item.workshop.questions.entries()) {
+        const entry = strategy.locator("li").nth(index);
+        assert.equal(await entry.getAttribute("data-question-id"), question.id);
+        assert.equal((await entry.locator(".scenario-source-workshop__strategy-choice").textContent())?.trim(), question.options.find(option => option.id === question.bestSupportedOptionId).label[language]);
+      }
+      const first = item.workshop.questions[0];
+      const alternate = first.options.findIndex(option => option.id !== first.bestSupportedOptionId);
+      await panel.locator(".scenario-source-workshop__question").first().locator(".scenario-source-workshop__choice").nth(alternate).click();
+      assert.equal((await strategy.locator("li").first().locator(".scenario-source-workshop__strategy-choice").textContent())?.trim(), first.options[alternate].label[language]);
+      assert.equal((await strategy.locator("li").first().locator(".scenario-source-workshop__strategy-impact").textContent())?.trim(), first.options[alternate].consequence[language]);
+      const recommended = first.options.findIndex(option => option.id === first.bestSupportedOptionId);
+      await panel.locator(".scenario-source-workshop__question").first().locator(".scenario-source-workshop__choice").nth(recommended).click();
+      assert.equal(await strategy.locator("li").first().locator(".scenario-source-workshop__strategy-impact").count(), 0);
     }
     assert.equal(await page.evaluate(() => JSON.stringify({ ...localStorage })), before, label + ": saved progress unchanged");
     const width = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
