@@ -119,3 +119,7 @@ A direct data comparison confirmed that removing only the new consequence field 
 ### Production choice comparison (3.8)
 
 A separate follow-up adds a collapsed, optional comparison of all three choices after an answer in each of the 96 Norwegian draft exercises. It reuses the 192 authored alternative consequences and existing recommendation rationale, marks the selected and recommended choices, and retains option order. Four interface languages are supported. No new historical claims, authored consequence strings, save mutations or scoring changes. Existing audited workshops remain unchanged. Browser assertions cover initial hiding, expansion, localized text, selection changes and closing. Runtime verification and editorial review remain pending; this branch is isolated from the active 3.7 test run.
+
+### Cross-decision production strategy (3.9)
+
+The 32 provisional Norwegian workshops each have an original film-specific synthesis question in four languages (128 localized prompts). The strategy panel shows valid choices completed out of three, and reveals all selected decisions, their existing alternative consequences and the synthesis prompt once complete. It updates on selection changes; no new persistent state, scoring, historical claims or automated judgments of compatibility. Data validation confirms exact workshop identity coverage and unique nonempty prompts per language. Unit and browser assertions added; build, browser and independent editorial verification pending. Audited core workshops are unchanged.

@@ -162,3 +162,40 @@
   margin: .35rem 0;
   line-height: 1.5;
 }
+
+.scenario-source-workshop__strategy {
+  margin-top: 1.2rem;
+  padding: 1rem;
+  border-top: 1px solid var(--border, rgba(130, 143, 157, .3));
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.scenario-source-workshop__strategy h5,
+.scenario-source-workshop__strategy h6 {
+  font-size: 1rem;
+  margin: 0 0 .5rem;
+}
+.scenario-source-workshop__strategy-progress {
+  font-variant-numeric: tabular-nums;
+  opacity: .8;
+}
+.scenario-source-workshop__strategy ol {
+  padding-inline-start: 1.2rem;
+  margin: .8rem 0;
+}
+.scenario-source-workshop__strategy li {
+  padding-block: .5rem;
+  border-bottom: 1px solid var(--border, rgba(130, 143, 157, .2));
+}
+.scenario-source-workshop__strategy li p {
+  margin: .35rem 0;
+}
+.scenario-source-workshop__strategy-choice {
+  font-weight: 650;
+}
+.scenario-source-workshop__strategy-impact {
+  font-size: .92rem;
+}
+.scenario-source-workshop__strategy-reflection {
+  font-weight: 600;
+}
