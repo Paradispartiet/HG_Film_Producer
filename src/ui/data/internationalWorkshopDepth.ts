@@ -2867,6 +2867,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Sem créditos técnicos nem contexto político torna-se difícil distinguir a construção artística do acontecimento histórico interpretado."
       }
     }
+  },
+  "scenario_man_with_a_movie_camera_1929": {
+    "reflection": {
+      "nb": "Hvordan kan en konstruert bydag, synlig klippearbeid og utgavespesifikk musikk gjøre dokumentarens formbevissthet tydelig?",
+      "en": "How can a constructed city day, visible editing and edition-specific music reveal the documentary’s awareness of its own form?",
+      "fr": "Comment journée urbaine construite, montage rendu visible et musique propre à une édition révèlent-ils la conscience formelle du documentaire ?",
+      "pt": "Como podem um dia urbano construído, montagem visível e música específica de uma edição revelar a consciência formal do documentário?"
+    },
+    "reference": {
+      "nb": "Sett sammen egne tegninger av byliv og marker hvor tidsforholdene er konstruert. Synliggjør bidragene fra kamera og klipp, og undersøk hvordan et bestemt akkompagnement former rytmen uten å forveksle rekonstruksjon med originallyd.",
+      "en": "Combine original drawings of urban life and mark where temporal relationships are constructed. Make camera and editing contributions visible, and examine how a particular accompaniment shapes rhythm without confusing reconstruction with original recorded sound.",
+      "fr": "Assemblez des dessins originaux de la vie urbaine et signalez les rapports temporels construits. Rendez visibles les apports de la caméra et du montage, puis examinez le rythme d’un accompagnement précis sans confondre reconstruction et son original enregistré.",
+      "pt": "Combine desenhos originais da vida urbana e assinale relações temporais construídas. Torne visíveis os contributos da câmara e montagem e examine o ritmo de um acompanhamento específico sem confundir reconstrução com som original gravado."
+    },
+    "consequences": {
+      "vertov-city/literal": {
+        "nb": "Å kalle den sammensatte bydagen ett uavbrutt opptak ville skjule hvordan valg av steder og tidspunkt skaper dokumentarens struktur.",
+        "en": "Calling the assembled city day one continuous recording would obscure how choices of locations and times create the documentary’s structure.",
+        "fr": "Présenter la journée urbaine assemblée comme une prise continue masquerait comment les choix de lieux et de moments structurent le documentaire.",
+        "pt": "Chamar ao dia urbano montado uma gravação contínua ocultaria como escolhas de locais e momentos estruturam o documentário."
+      },
+      "vertov-city/covert": {
+        "nb": "Skjult filming ville sette samtykket til side uten å være nødvendig for å undersøke bylivets rytmer gjennom tegninger eller avtalte opptak.",
+        "en": "Covert filming would disregard consent without being necessary to investigate urban rhythms through drawings or agreed recordings.",
+        "fr": "Filmer clandestinement négligerait le consentement sans être nécessaire pour étudier les rythmes urbains par des dessins ou prises convenues.",
+        "pt": "Filmar clandestinamente desrespeitaria o consentimento sem ser necessário para estudar ritmos urbanos através de desenhos ou gravações acordadas."
+      },
+      "vertov-collaboration/solo": {
+        "nb": "En solokreditering ville skjule Kaufmans og Svilovas særskilte bidrag til forbindelsen mellom registrerte bilder og den ferdige montasjen.",
+        "en": "A solo credit would obscure Kaufman’s and Svilova’s distinct contributions to the relationship between recorded images and finished montage.",
+        "fr": "Un crédit solitaire masquerait les contributions distinctes de Kaufman et Svilova au rapport entre images enregistrées et montage achevé.",
+        "pt": "Um crédito individual ocultaria os contributos distintos de Kaufman e Svilova para a relação entre imagens registadas e montagem final."
+      },
+      "vertov-collaboration/invisible": {
+        "nb": "Å overse den synlige filmprosessen ville fjerne et sentralt grunnlag for å undersøke hvordan dokumentaren kommenterer sin egen konstruksjon.",
+        "en": "Ignoring the visible filmmaking process would remove a central basis for examining how the documentary comments on its own construction.",
+        "fr": "Ignorer le processus filmique rendu visible supprimerait une base essentielle pour étudier comment le documentaire commente sa construction.",
+        "pt": "Ignorar o processo cinematográfico visível eliminaria uma base central para estudar como o documentário comenta a própria construção."
+      },
+      "vertov-music/original": {
+        "nb": "En rekonstruksjon fra musikknotater kan belyse en historisk visningsintensjon, men er ikke i seg selv et bevart lydopptak fra premieren.",
+        "en": "A reconstruction from musical notes can illuminate historical exhibition intentions but is not itself a surviving recording of the premiere.",
+        "fr": "Une reconstruction à partir de notes musicales éclaire une intention historique de projection sans être un enregistrement conservé de la première.",
+        "pt": "Uma reconstrução a partir de notas musicais esclarece uma intenção histórica de exibição mas não constitui uma gravação preservada da estreia."
+      },
+      "vertov-music/same": {
+        "nb": "Å anta identisk musikk i alle moderne utgaver ville skjule hvordan ulike akkompagnement kan fremheve forskjellige rytmer i montasjen.",
+        "en": "Assuming identical music across modern editions would obscure how different accompaniments can emphasize different rhythms in the montage.",
+        "fr": "Supposer une musique identique dans les éditions modernes masquerait les rythmes différents que leurs accompagnements peuvent souligner.",
+        "pt": "Supor música idêntica nas edições modernas ocultaria ritmos distintos que os acompanhamentos podem salientar na montagem."
+      }
+    }
+  },
+  "scenario_earth_1930": {
+    "reflection": {
+      "nb": "Hvordan kan lyriske naturmotiver, ukrainsk produksjonskontekst og historisk kronologi gi en nyansert forståelse av filmens forhold til bestillingen?",
+      "en": "How can lyrical natural motifs, Ukrainian production context and historical chronology provide a nuanced understanding of the film’s relationship to its commission?",
+      "fr": "Comment motifs naturels lyriques, contexte de production ukrainien et chronologie historique permettent-ils de nuancer le rapport du film à sa commande ?",
+      "pt": "Como podem motivos naturais líricos, contexto de produção ucraniano e cronologia histórica oferecer uma compreensão matizada da relação do filme com a encomenda?"
+    },
+    "reference": {
+      "nb": "Knytt egne naturtegninger sammen gjennom tekstur og varighet og vurder hvordan assosiasjonene går utover bokstavelig handling. Identifiser VUFKUs rolle, og skill filmens politiske bestilling fra dens poetiske form og senere historisk kunnskap.",
+      "en": "Connect original nature drawings through texture and duration and consider how their associations go beyond literal action. Identify VUFKU’s role and distinguish the political commission from poetic form and later historical knowledge.",
+      "fr": "Reliez des dessins de nature par texture et durée et examinez leurs associations au-delà de l’action littérale. Identifiez le rôle de VUFKU et distinguez commande politique, forme poétique et connaissances historiques ultérieures.",
+      "pt": "Ligue desenhos originais da natureza através de textura e duração e examine associações para além da ação literal. Identifique o papel da VUFKU e distinga encomenda política, forma poética e conhecimento histórico posterior."
+    },
+    "consequences": {
+      "earth-lyric/literal": {
+        "nb": "Et krav om bokstavelig handling ville begrense muligheten til å la landskap og hverdagsgjenstander skape poetisk mening gjennom gjentakelse.",
+        "en": "Requiring literal action would limit opportunities for landscape and everyday objects to produce poetic meaning through repetition.",
+        "fr": "Exiger une action littérale limiterait la possibilité pour paysages et objets quotidiens de produire du sens poétique par répétition.",
+        "pt": "Exigir ação literal limitaria a possibilidade de paisagens e objetos quotidianos produzirem sentido poético por repetição."
+      },
+      "earth-lyric/universal": {
+        "nb": "Én universell montasjeformel ville skjule hvordan varighet og naturmotiver må tilpasses den enkelte filmens uttrykk.",
+        "en": "A universal montage formula would obscure how duration and natural motifs must be adapted to each film’s expression.",
+        "fr": "Une formule universelle de montage masquerait l’adaptation de la durée et des motifs naturels à l’expression de chaque film.",
+        "pt": "Uma fórmula universal de montagem ocultaria a adaptação da duração e motivos naturais à expressão de cada filme."
+      },
+      "earth-ukraine/erase": {
+        "nb": "Å utelate VUFKU ville gjøre den særskilte ukrainske produksjons- og utdanningshistorien vanskeligere å forstå.",
+        "en": "Omitting VUFKU would make the distinctive Ukrainian history of production and training harder to understand.",
+        "fr": "Omettre VUFKU compliquerait la compréhension de l’histoire ukrainienne spécifique de la production et de la formation.",
+        "pt": "Omitir VUFKU dificultaria compreender a história ucraniana específica da produção e formação."
+      },
+      "earth-ukraine/solo": {
+        "nb": "En isolert regissørfortelling ville skjule institusjonelle rammer som påvirket mulighetene for Dovzhenkos filmarbeid.",
+        "en": "An isolated director narrative would conceal the institutional conditions that shaped opportunities for Dovzhenko’s filmmaking.",
+        "fr": "Un récit centré sur le seul réalisateur masquerait les conditions institutionnelles ayant façonné les possibilités de travail de Dovjenko.",
+        "pt": "Uma narrativa centrada apenas no realizador ocultaria as condições institucionais que moldaram as possibilidades de trabalho de Dovjenko."
+      },
+      "earth-hindsight/predict": {
+        "nb": "Å tilskrive produksjonen full kunnskap om senere hendelser ville forvrenge kronologien og gjøre ettertidens perspektiv til en udokumentert samtidsholdning.",
+        "en": "Attributing full knowledge of later events to the production would distort chronology and turn hindsight into an unsupported contemporary position.",
+        "fr": "Attribuer à la production une connaissance complète des événements ultérieurs fausserait la chronologie et transformerait le recul historique en position contemporaine non étayée.",
+        "pt": "Atribuir à produção conhecimento completo de acontecimentos posteriores distorceria a cronologia e converteria a retrospetiva numa posição contemporânea sem suporte."
+      },
+      "earth-hindsight/neutral": {
+        "nb": "Et politisk bestillingsverk kan undersøkes som historisk uttrykk, men dokumenterer ikke i seg selv kollektiviseringens faktiske resultater.",
+        "en": "A politically commissioned work can be examined as historical expression but does not itself document the actual outcomes of collectivization.",
+        "fr": "Une œuvre de commande politique peut être étudiée comme expression historique sans documenter en elle-même les résultats réels de la collectivisation.",
+        "pt": "Uma obra de encomenda política pode ser estudada como expressão histórica mas não documenta por si os resultados reais da coletivização."
+      }
+    }
+  },
+  "scenario_october_1928": {
+    "reflection": {
+      "nb": "Hvordan kan symbolsk sammenstilling, dokumentert jubileumskontekst og versjonskritikk skille filmens ideer fra historiske fakta?",
+      "en": "How can symbolic juxtaposition, documented anniversary context and version criticism distinguish cinematic ideas from historical facts?",
+      "fr": "Comment juxtaposition symbolique, contexte commémoratif documenté et critique des versions distinguent-ils les idées filmiques des faits historiques ?",
+      "pt": "Como podem justaposição simbólica, contexto comemorativo documentado e crítica de versões distinguir ideias cinematográficas de factos históricos?"
+    },
+    "reference": {
+      "nb": "Sammenlign egne par av nøytrale gjenstander og drøft flere mulige tolkninger. Sett filmens iscenesatte bilder i jubileumsbestillingens politiske sammenheng, og dokumenter klippeendringer og den konkrete visningsutgaven før du trekker historiske slutninger.",
+      "en": "Compare original pairs of neutral objects and discuss several possible interpretations. Situate the staged imagery within the political anniversary commission and document editing changes and the specific exhibition edition before drawing historical conclusions.",
+      "fr": "Comparez des paires originales d’objets neutres et discutez plusieurs interprétations. Situez les images mises en scène dans la commande commémorative politique et documentez les remontages et l’édition projetée avant toute conclusion historique.",
+      "pt": "Compare pares originais de objetos neutros e discuta várias interpretações. Situe as imagens encenadas na encomenda comemorativa política e documente alterações de montagem e a edição exibida antes de tirar conclusões históricas."
+    },
+    "consequences": {
+      "october-concept/fixed": {
+        "nb": "En påstand om én uunngåelig tolkning ville skjule hvordan kulturell kunnskap og sammenheng kan påvirke seerens symbolske assosiasjoner.",
+        "en": "Claiming one inevitable interpretation would obscure how cultural knowledge and context can influence symbolic associations.",
+        "fr": "Affirmer une interprétation inévitable masquerait l’influence des connaissances culturelles et du contexte sur les associations symboliques.",
+        "pt": "Afirmar uma interpretação inevitável ocultaria a influência do conhecimento cultural e contexto nas associações simbólicas."
+      },
+      "october-concept/fact": {
+        "nb": "En symbolsk forbindelse kan uttrykke en idé, men den beviser ikke at de sammenstilte motivene har en dokumentert historisk sammenheng.",
+        "en": "A symbolic connection can express an idea but does not prove that the juxtaposed motifs have a documented historical relationship.",
+        "fr": "Une liaison symbolique exprime une idée mais ne prouve pas un rapport historique documenté entre les motifs juxtaposés.",
+        "pt": "Uma ligação simbólica exprime uma ideia mas não prova uma relação histórica documentada entre os motivos justapostos."
+      },
+      "october-reconstruction/news": {
+        "nb": "Å merke iscenesatte bilder som samtidige nyhetsopptak ville gjøre en senere fortolkning til falskt primærkildebelegg.",
+        "en": "Labeling staged images as contemporary news footage would turn a later interpretation into false primary-source evidence.",
+        "fr": "Présenter des images mises en scène comme actualités contemporaines transformerait une interprétation ultérieure en fausse source primaire.",
+        "pt": "Identificar imagens encenadas como atualidades contemporâneas transformaria uma interpretação posterior em falsa fonte primária."
+      },
+      "october-reconstruction/erase": {
+        "nb": "Uten jubileumsbestillingen blir det vanskeligere å vurdere hvorfor bestemte historiske motiver ble valgt og gitt en bestemt politisk betydning.",
+        "en": "Without the anniversary commission, it becomes harder to assess why particular historical motifs were selected and given a specific political meaning.",
+        "fr": "Sans la commande commémorative, il devient difficile d’évaluer pourquoi certains motifs historiques ont reçu un sens politique précis.",
+        "pt": "Sem a encomenda comemorativa, torna-se difícil avaliar por que motivos históricos específicos foram selecionados e receberam um sentido político particular."
+      },
+      "october-cuts/ignore": {
+        "nb": "Å utelate dokumentert politisk omklipping ville skjule hvordan filmens historiske argument kunne forandres etter produksjonsarbeidet.",
+        "en": "Omitting documented political re-editing would obscure how the film’s historical argument could change after production work.",
+        "fr": "Omettre les remontages politiques documentés masquerait comment l’argument historique du film a pu changer après la production.",
+        "pt": "Omitir remontagens políticas documentadas ocultaria como o argumento histórico do filme pôde mudar após a produção."
+      },
+      "october-cuts/same": {
+        "nb": "Å likestille alle utgaver ville gjøre det vanskelig å vite hvilke symbolske forbindelser og historiske referanser som faktisk finnes i den analyserte kopien.",
+        "en": "Equating all editions would make it difficult to know which symbolic connections and historical references actually appear in the analyzed copy.",
+        "fr": "Assimiler toutes les éditions compliquerait l’identification des liens symboliques et références historiques présents dans la copie étudiée.",
+        "pt": "Equiparar todas as edições dificultaria identificar quais ligações simbólicas e referências históricas existem na cópia analisada."
+      }
+    }
+  },
+  "scenario_mr_west_bolsheviks_1924": {
+    "reflection": {
+      "nb": "Hvordan kan konstruert filmgeografi, omformede komiske sjangertrekk og verkstedsamarbeid belyse filmens satire?",
+      "en": "How can constructed screen geography, transformed comic genre conventions and workshop collaboration illuminate the film’s satire?",
+      "fr": "Comment géographie filmique construite, conventions comiques transformées et collaboration d’atelier éclairent-elles la satire du film ?",
+      "pt": "Como podem geografia fílmica construída, convenções cómicas transformadas e colaboração de oficina esclarecer a sátira do filme?"
+    },
+    "reference": {
+      "nb": "Lag to tegninger av adskilte hverdagsrom og test hvordan samsvarende retninger kan få dem til å oppleves som sammenhengende. Undersøk deretter sjangerlån og satire som historiske formvalg, og dokumenter verkstedets samarbeid og den valgte visningsformen separat.",
+      "en": "Draw two separate everyday spaces and test how matching directions can make them feel connected. Examine genre borrowing and satire as historical formal choices, and document workshop collaboration separately from the chosen exhibition format.",
+      "fr": "Dessinez deux espaces quotidiens distincts et testez comment des directions concordantes les font paraître reliés. Étudiez emprunts génériques et satire comme choix formels historiques, et documentez séparément collaboration d’atelier et mode de projection.",
+      "pt": "Desenhe dois espaços quotidianos distintos e teste como direções correspondentes os fazem parecer ligados. Examine empréstimos de género e sátira como escolhas formais históricas e documente separadamente colaboração de oficina e modo de exibição."
+    },
+    "consequences": {
+      "west-geography/actual": {
+        "nb": "En overbevisende romlig overgang kan oppstå gjennom klipping selv om de fotograferte eller tegnede stedene ikke ligger ved siden av hverandre.",
+        "en": "A convincing spatial transition can emerge through editing even when the photographed or drawn locations are not physically adjacent.",
+        "fr": "Une transition spatiale convaincante peut naître du montage même si les lieux photographiés ou dessinés ne sont pas voisins.",
+        "pt": "Uma transição espacial convincente pode surgir da montagem mesmo quando os locais fotografados ou desenhados não são adjacentes."
+      },
+      "west-geography/law": {
+        "nb": "Å anta identiske slutninger hos alle seere ville overse hvordan erfaring og visuelle holdepunkter påvirker forståelsen av konstruert rom.",
+        "en": "Assuming identical inferences by all viewers would overlook how experience and visual cues influence understanding of constructed space.",
+        "fr": "Supposer des déductions identiques chez tous les spectateurs négligerait l’influence de l’expérience et des repères visuels sur l’espace construit.",
+        "pt": "Supor inferências idênticas de todos os espectadores ignoraria como experiência e referências visuais influenciam a compreensão do espaço construído."
+      },
+      "west-genre/copy": {
+        "nb": "Å behandle parodien som en eksakt kopi ville skjule hvordan lånte komiske konvensjoner får ny mening i en annen politisk sammenheng.",
+        "en": "Treating parody as an exact copy would obscure how borrowed comic conventions acquire new meanings in a different political context.",
+        "fr": "Traiter la parodie comme une copie exacte masquerait les nouveaux sens des conventions comiques empruntées dans un autre contexte politique.",
+        "pt": "Tratar a paródia como cópia exata ocultaria como convenções cómicas emprestadas ganham novo sentido noutro contexto político."
+      },
+      "west-genre/literal": {
+        "nb": "En bokstavelig lesning av nasjonale stereotypier ville forveksle satiriske karakterkonstruksjoner med faktiske beskrivelser av befolkninger.",
+        "en": "A literal reading of national stereotypes would confuse satirical character constructions with factual descriptions of populations.",
+        "fr": "Une lecture littérale des stéréotypes nationaux confondrait personnages satiriques et descriptions factuelles de populations.",
+        "pt": "Uma leitura literal de estereótipos nacionais confundiria construções satíricas de personagens com descrições factuais de populações."
+      },
+      "west-workshop/solo": {
+        "nb": "Én udifferensiert skaperkreditering ville skjule hvordan skuespillere og verkstedets praktiske eksperimenter bidrar til filmens komiske uttrykk.",
+        "en": "One undifferentiated creator credit would conceal how performers and workshop experiments contribute to the film’s comic expression.",
+        "fr": "Un crédit unique et indifférencié masquerait les apports des interprètes et expériences d’atelier à l’expression comique du film.",
+        "pt": "Um crédito único indiferenciado ocultaria como intérpretes e experiências de oficina contribuem para a expressão cómica do filme."
+      },
+      "west-workshop/sync": {
+        "nb": "Levende piano ved en senere visning kan påvirke vitsenes rytme, men dokumenterer ikke dialog innspilt under stumfilmproduksjonen.",
+        "en": "Live piano at a later screening can affect comic timing but does not document dialogue recorded during silent-film production.",
+        "fr": "Le piano joué lors d’une projection ultérieure peut influer sur le rythme comique sans documenter un dialogue enregistré au tournage muet.",
+        "pt": "Piano ao vivo numa exibição posterior pode influenciar o ritmo cómico mas não documenta diálogo gravado durante a produção muda."
+      }
+    }
+  },
+  "scenario_a_page_of_madness_1926": {
+    "reflection": {
+      "nb": "Hvordan kan overlappende bilder, skiftende varighet og levende fortellerpraksis forme subjektiv persepsjon uten å gjøre filmstil til en diagnose?",
+      "en": "How can overlapping images, changing durations and live narration shape subjective perception without turning film style into a diagnosis?",
+      "fr": "Comment images superposées, durées variables et narration vivante façonnent-elles la perception subjective sans transformer le style en diagnostic ?",
+      "pt": "Como podem imagens sobrepostas, durações variáveis e narração ao vivo moldar a perceção subjetiva sem transformar o estilo em diagnóstico?"
+    },
+    "reference": {
+      "nb": "Prøv ulike varigheter og overlappende tegninger av et vanlig forestilt øyeblikk. Drøft hvordan rytmen skaper usikkerhet uten å trekke medisinske slutninger, og dokumenter japansk litterært og teknisk samarbeid samt forskjellen mellom benshi-visning og den senere bevarte versjonen.",
+      "en": "Test different durations and overlapping drawings of an ordinary imagined moment. Discuss how rhythm creates uncertainty without drawing medical conclusions, and document Japanese literary and technical collaboration alongside the distinction between benshi exhibition and the later surviving edition.",
+      "fr": "Essayez des durées variées et des dessins superposés d’un instant ordinaire imaginé. Discutez l’incertitude créée par le rythme sans conclusion médicale, et documentez la collaboration littéraire et technique japonaise ainsi que la distinction entre projection avec benshi et version conservée ultérieure.",
+      "pt": "Teste durações variadas e desenhos sobrepostos de um momento quotidiano imaginado. Discuta a incerteza criada pelo ritmo sem conclusões médicas e documente colaboração literária e técnica japonesa e a distinção entre exibição com benshi e versão preservada posterior."
+    },
+    "consequences": {
+      "page-subjectivity/diagnose": {
+        "nb": "Å bruke visuelle formgrep som diagnose ville blande kunstnerisk fremstilling av persepsjon med medisinsk kunnskap om mennesker.",
+        "en": "Using visual devices as diagnosis would confuse artistic representation of perception with medical knowledge about people.",
+        "fr": "Utiliser des procédés visuels comme diagnostic confondrait représentation artistique de la perception et connaissance médicale des personnes.",
+        "pt": "Usar recursos visuais como diagnóstico confundiria representação artística da perceção com conhecimento médico sobre pessoas."
+      },
+      "page-subjectivity/stigma": {
+        "nb": "En poengsum som kobler psykisk sykdom til frykt ville forsterke stereotypier fremfor å undersøke hvordan klipperytme skaper usikkerhet.",
+        "en": "A score linking mental illness to fear would reinforce stereotypes rather than examine how editing rhythm creates uncertainty.",
+        "fr": "Une note associant maladie psychique et peur renforcerait les stéréotypes au lieu d’étudier l’incertitude créée par le rythme du montage.",
+        "pt": "Uma pontuação que liga doença mental ao medo reforçaria estereótipos em vez de estudar a incerteza criada pelo ritmo da montagem."
+      },
+      "page-collaboration/solo": {
+        "nb": "En kreditering av Kinugasa alene ville skjule hvordan litterært samarbeid og visuelle fagbidrag formet den modernistiske fremstillingen.",
+        "en": "Crediting Kinugasa alone would conceal how literary collaboration and visual craft contributions shaped the modernist representation.",
+        "fr": "Créditer uniquement Kinugasa masquerait les apports de la collaboration littéraire et des métiers visuels à la représentation moderniste.",
+        "pt": "Creditar apenas Kinugasa ocultaria como colaboração literária e contributos visuais moldaram a representação modernista."
+      },
+      "page-collaboration/erase": {
+        "nb": "Å fjerne japanske institusjoner ville gjøre filmens modernisme vanskeligere å forstå i forhold til dens egen litteratur- og visningskultur.",
+        "en": "Removing Japanese institutions would make the film’s modernism harder to understand in relation to its own literary and exhibition culture.",
+        "fr": "Effacer les institutions japonaises compliquerait la compréhension du modernisme du film dans sa propre culture littéraire et de projection.",
+        "pt": "Apagar instituições japonesas dificultaria compreender o modernismo do filme em relação à sua própria cultura literária e de exibição."
+      },
+      "page-benshi/sync": {
+        "nb": "Levende benshi-fortelling kunne gi publikum en verbal tolkningsramme, men er ikke det samme som innspilt synkron dialog i filmen.",
+        "en": "Live benshi narration could provide audiences with a verbal interpretive frame but is not the same as synchronized dialogue recorded in the film.",
+        "fr": "La narration vivante du benshi pouvait offrir un cadre interprétatif verbal sans être un dialogue synchrone enregistré dans le film.",
+        "pt": "A narração ao vivo do benshi podia oferecer um quadro interpretativo verbal mas não equivale a diálogo síncrono gravado no filme."
+      },
+      "page-benshi/identical": {
+        "nb": "Å anta identitet mellom original og gjenoppdaget versjon ville skjule usikkerheten om hvilke billedforbindelser det opprinnelige publikummet kunne se.",
+        "en": "Assuming identity between original and rediscovered editions would obscure uncertainty about which visual relationships the original audience could see.",
+        "fr": "Supposer l’identité des versions originale et retrouvée masquerait l’incertitude sur les rapports visuels accessibles au public initial.",
+        "pt": "Supor identidade entre versões original e redescoberta ocultaria a incerteza sobre relações visuais acessíveis ao público inicial."
+      }
+    }
   }
 };
 
