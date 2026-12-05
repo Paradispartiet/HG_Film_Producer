@@ -3127,6 +3127,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Supor identidade entre versões original e redescoberta ocultaria a incerteza sobre relações visuais acessíveis ao público inicial."
       }
     }
+  },
+  "scenario_laborers_love_1922": {
+    "reflection": {
+      "nb": "Hvordan kan visuelle ordspill, tospråklige mellomtekster og dokumentasjon av bevart materiale belyse tidlig studiokomedie i Shanghai?",
+      "en": "How can visual puns, bilingual intertitles and documentation of surviving material illuminate early Shanghai studio comedy?",
+      "fr": "Comment jeux de mots visuels, intertitres bilingues et documentation des éléments conservés éclairent-ils la comédie de studio du Shanghai ancien ?",
+      "pt": "Como podem trocadilhos visuais, intertítulos bilingues e documentação do material preservado esclarecer a comédia de estúdio inicial de Xangai?"
+    },
+    "reference": {
+      "nb": "Tegn en ufarlig vits der en gjenstands uventede endring skaper en reaksjon. Sammenlign deretter de to språksporenes formuleringer, og skill Mingxings produksjonshistorie fra filmens bevaring og moderne restaurering.",
+      "en": "Draw a harmless gag in which an unexpected change to an object creates a reaction. Compare the wording of the two language tracks, then distinguish Mingxing’s production history from the film’s survival and modern restoration.",
+      "fr": "Dessinez un gag sans danger où la transformation inattendue d’un objet provoque une réaction. Comparez ensuite les formulations des deux langues et distinguez l’histoire de Mingxing de la conservation et de la restauration moderne du film.",
+      "pt": "Desenhe uma gag inofensiva em que uma mudança inesperada de um objeto provoca uma reação. Compare as formulações das duas línguas e distinga a história da Mingxing da preservação e restauração moderna do filme."
+    },
+    "consequences": {
+      "labor-comedy/risk": {
+        "nb": "En risikofylt fysisk vits ville utsette utøverne for unødvendig fare når tegnede rekvisitter kan undersøke den samme komiske timingen.",
+        "en": "A risky physical gag would expose performers to unnecessary danger when drawn props can explore the same comic timing.",
+        "fr": "Un gag physique risqué exposerait les interprètes à un danger inutile alors que des accessoires dessinés permettent d’étudier le même rythme comique.",
+        "pt": "Uma gag física arriscada exporia intérpretes a perigo desnecessário quando adereços desenhados permitem estudar o mesmo ritmo cómico."
+      },
+      "labor-comedy/copy": {
+        "nb": "Nye tegninger kan vise hvordan en visuell overraskelse fungerer, men dokumenterer ikke hvilket trickutstyr studioet faktisk brukte.",
+        "en": "New drawings can show how a visual surprise works but do not document which trick equipment the studio actually used.",
+        "fr": "De nouveaux dessins illustrent le fonctionnement d’une surprise visuelle sans documenter le matériel de trucage réellement employé.",
+        "pt": "Novos desenhos ilustram uma surpresa visual mas não documentam o equipamento de trucagem realmente utilizado."
+      },
+      "labor-bilingual/erase": {
+        "nb": "En umerket erstatningstekst ville skjule forskjellene mellom de historiske kinesiske og engelske formuleringene og gjøre oversettelsesvalgene vanskeligere å analysere.",
+        "en": "An unlabeled replacement text would conceal differences between historical Chinese and English wording and make translation choices harder to analyze.",
+        "fr": "Un texte de remplacement non signalé masquerait les différences entre formulations chinoises et anglaises historiques et compliquerait l’analyse des choix de traduction.",
+        "pt": "Um texto de substituição não identificado ocultaria diferenças entre formulações históricas chinesas e inglesas e dificultaria analisar escolhas de tradução."
+      },
+      "labor-bilingual/sync": {
+        "nb": "Tospråklige mellomtekster viser skriftlig formidling til ulike lesere, men beviser ikke at replikker ble innspilt på to språk.",
+        "en": "Bilingual intertitles demonstrate written communication to different readers but do not prove that dialogue was recorded in two languages.",
+        "fr": "Les intertitres bilingues témoignent d’une communication écrite à différents lecteurs mais ne prouvent pas l’enregistrement de dialogues en deux langues.",
+        "pt": "Intertítulos bilingues demonstram comunicação escrita para leitores distintos mas não provam que diálogos foram gravados em duas línguas."
+      },
+      "labor-survival/first": {
+        "nb": "Å forveksle tidligste kjente bevarte komplette film med første produserte film ville gjøre tapte verk usynlige i filmhistorien.",
+        "en": "Confusing the earliest known surviving complete film with the first film produced would erase lost works from film history.",
+        "fr": "Confondre le plus ancien film complet connu conservé avec le premier film produit effacerait les œuvres perdues de l’histoire du cinéma.",
+        "pt": "Confundir o filme completo preservado mais antigo conhecido com o primeiro produzido apagaria obras perdidas da história do cinema."
+      },
+      "labor-survival/master": {
+        "nb": "En moderne restaurering kan gi tydeligere tilgang til materialet, men dokumenterer ikke alene alle forhold ved den opprinnelige kinovisningen.",
+        "en": "A modern restoration can provide clearer access to the material but cannot alone establish every condition of the original theatrical screening.",
+        "fr": "Une restauration moderne facilite l’accès au matériau mais ne documente pas à elle seule toutes les conditions de la projection originale.",
+        "pt": "Uma restauração moderna facilita o acesso ao material mas não documenta por si todas as condições da exibição original."
+      }
+    }
+  },
+  "scenario_a_throw_of_dice_1929": {
+    "reflection": {
+      "nb": "Hvordan kan landskapets skala, internasjonalt produksjonssamarbeid og et senere musikkspor påvirke en adaptasjons visuelle og rytmiske uttrykk?",
+      "en": "How can landscape scale, international production collaboration and a later score influence an adaptation’s visual and rhythmic expression?",
+      "fr": "Comment échelle du paysage, collaboration internationale et musique ultérieure influencent-elles l’expression visuelle et rythmique d’une adaptation ?",
+      "pt": "Como podem escala da paisagem, colaboração internacional e música posterior influenciar a expressão visual e rítmica de uma adaptação?"
+    },
+    "reference": {
+      "nb": "Sammenlign plasseringen av en figur i to egne landskapstegninger. Dokumenter de indiske og internasjonale produksjonsbidragene separat, og drøft hvordan musikken i den valgte visningen endrer opplevd rytme uten å tilskrive den originalopptaket.",
+      "en": "Compare character placement in two original landscape drawings. Document Indian and international production contributions separately, and discuss how music in the chosen screening changes perceived rhythm without attributing it to the original recording.",
+      "fr": "Comparez la place d’un personnage dans deux dessins de paysage. Documentez séparément les apports indiens et internationaux, puis examinez le rythme produit par la musique de la projection choisie sans l’attribuer au tournage original.",
+      "pt": "Compare a posição de uma personagem em dois desenhos de paisagem. Documente separadamente os contributos indianos e internacionais e discuta o ritmo produzido pela música da exibição escolhida sem a atribuir à gravação original."
+    },
+    "consequences": {
+      "dice-landscape/choice-1": {
+        "nb": "Utskiftbare bakgrunner ville skjule hvordan landskapets proporsjoner og avstand til figurene kan gi en dramatisk situasjon særpreg.",
+        "en": "Interchangeable backgrounds would obscure how landscape proportions and distance from characters can give a dramatic situation its character.",
+        "fr": "Des arrière-plans interchangeables masqueraient comment proportions du paysage et distance des personnages singularisent une situation dramatique.",
+        "pt": "Fundos intercambiáveis ocultariam como proporções da paisagem e distância das personagens singularizam uma situação dramática."
+      },
+      "dice-landscape/choice-2": {
+        "nb": "En oppdiktet tegning kan undersøke landskapskomposisjon, men etablerer ikke hvor den historiske filmen ble tatt opp.",
+        "en": "An invented drawing can explore landscape composition but does not establish where the historical film was shot.",
+        "fr": "Un dessin inventé permet d’étudier la composition paysagère sans établir où le film historique a été tourné.",
+        "pt": "Um desenho inventado permite estudar composição paisagística mas não estabelece onde o filme histórico foi rodado."
+      },
+      "dice-coproduction/choice-0": {
+        "nb": "Én nasjonal merkelapp ville skjule hvordan indiske kreative bidrag og internasjonale selskaper inngikk i samme produksjon.",
+        "en": "A single national label would obscure how Indian creative contributions and international companies participated in the same production.",
+        "fr": "Une étiquette nationale unique masquerait les apports créatifs indiens et la participation de sociétés internationales à la même production.",
+        "pt": "Uma etiqueta nacional única ocultaria contributos criativos indianos e participação de empresas internacionais na mesma produção."
+      },
+      "dice-coproduction/choice-2": {
+        "nb": "Uten den lokale konteksten blir det vanskeligere å forstå hvilken rolle indiske produsenter, utøvere og fagarbeidere spilte i filmens tilblivelse.",
+        "en": "Without local context, it becomes harder to understand the role Indian producers, performers and craftspeople played in making the film.",
+        "fr": "Sans contexte local, il devient difficile de comprendre le rôle des producteurs, interprètes et techniciens indiens dans la création du film.",
+        "pt": "Sem contexto local, torna-se difícil compreender o papel de produtores, intérpretes e técnicos indianos na criação do filme."
+      },
+      "dice-score/choice-0": {
+        "nb": "En senere musikkbestilling kan forme den moderne opplevelsen, men dokumenterer ikke synkron dialog fra stumfilmproduksjonen.",
+        "en": "A later commissioned score can shape modern viewing but does not document synchronized dialogue from silent-film production.",
+        "fr": "Une musique commandée ultérieurement façonne la réception moderne sans documenter de dialogue synchrone du tournage muet.",
+        "pt": "Música encomendada posteriormente molda a receção moderna mas não documenta diálogo síncrono da produção muda."
+      },
+      "dice-score/choice-1": {
+        "nb": "Å anta identisk akkompagnement ved alle visninger ville skjule hvordan forskjellige musikalske uttrykk kan endre landskapsbildenes rytme.",
+        "en": "Assuming identical accompaniment at every screening would obscure how different musical approaches can change the rhythm of landscape images.",
+        "fr": "Supposer un accompagnement identique à chaque projection masquerait l’effet de différentes approches musicales sur le rythme des paysages.",
+        "pt": "Supor acompanhamento idêntico em cada exibição ocultaria o efeito de abordagens musicais distintas no ritmo das paisagens."
+      }
+    }
+  },
+  "scenario_growth_of_the_soil_1921": {
+    "reflection": {
+      "nb": "Hvordan kan årstidslys, litterær adaptasjon og dokumentert musikkhistorie belyse forholdet mellom menneske og landskap i Markens grøde?",
+      "en": "How can seasonal light, literary adaptation and documented music history illuminate the relationship between people and landscape in Growth of the Soil?",
+      "fr": "Comment lumière saisonnière, adaptation littéraire et histoire musicale documentée éclairent-elles le rapport entre êtres humains et paysage dans L’Éveil de la glèbe ?",
+      "pt": "Como podem luz sazonal, adaptação literária e história musical documentada esclarecer a relação entre pessoas e paisagem em Growth of the Soil?"
+    },
+    "reference": {
+      "nb": "Prøv to landskapstegninger der årstidslys og figurens størrelse endrer opplevelsen av bygdemiljøet. Skill romanens og filmens kreative valg fra senere mottakelse, og undersøk Halvorsens musikk som et eget historisk lag ved siden av bevarte og rekonstruerte bilder.",
+      "en": "Try two landscape drawings where seasonal light and character scale change the perception of the rural setting. Distinguish creative choices in novel and film from later reception, and examine Halvorsen’s music as a historical layer alongside surviving and reconstructed images.",
+      "fr": "Essayez deux paysages dessinés où lumière saisonnière et taille du personnage modifient la perception du milieu rural. Distinguez les choix créatifs du roman et du film de leur réception ultérieure et étudiez la musique de Halvorsen à côté des images conservées et reconstruites.",
+      "pt": "Experimente dois desenhos de paisagem onde luz sazonal e escala da personagem alterem a perceção do meio rural. Distinga escolhas criativas do romance e filme da receção posterior e examine a música de Halvorsen como camada histórica junto das imagens preservadas e reconstruídas."
+    },
+    "consequences": {
+      "soil-landscape/choice-1": {
+        "nb": "Hvis landskapet bare blir bakgrunn, forsvinner muligheten til å undersøke hvordan årstider og menneskelig skala former fortellingens rom.",
+        "en": "If landscape becomes mere background, the opportunity to study how seasons and human scale shape narrative space disappears.",
+        "fr": "Si le paysage devient un simple fond, on perd la possibilité d’étudier comment saisons et échelle humaine façonnent l’espace narratif.",
+        "pt": "Se a paisagem se tornar mero fundo, perde-se a possibilidade de estudar como estações e escala humana moldam o espaço narrativo."
+      },
+      "soil-landscape/choice-2": {
+        "nb": "Fiktiv landskapsfremstilling er ikke dokumentasjon av alle bygdesamfunn; stereotypier ville skjule variasjoner i virkelige menneskers erfaringer.",
+        "en": "Fictional landscape representation does not document all rural communities; stereotypes would obscure variations in real people’s experiences.",
+        "fr": "La représentation fictive du paysage ne documente pas toutes les communautés rurales ; les stéréotypes masqueraient la diversité des expériences réelles.",
+        "pt": "A representação fictícia da paisagem não documenta todas as comunidades rurais; estereótipos ocultariam a diversidade das experiências reais."
+      },
+      "soil-adaptation/choice-0": {
+        "nb": "Å tilskrive alle filmvalg romanforfatteren ville skjule regissørens, fotografens og produksjonens selvstendige arbeid med adaptasjonen.",
+        "en": "Attributing every film choice to the novelist would conceal the director’s, cinematographer’s and production team’s distinct adaptation work.",
+        "fr": "Attribuer tous les choix filmiques au romancier masquerait le travail propre du réalisateur, de la photographie et de l’équipe de production.",
+        "pt": "Atribuir todas as escolhas cinematográficas ao romancista ocultaria o trabalho próprio do realizador, fotografia e equipa de produção."
+      },
+      "soil-adaptation/choice-2": {
+        "nb": "Senere politisk mottakelse er viktig kontekst, men kan ikke alene fastslå hva hvert medlem av filmteamet mente eller planla i 1921.",
+        "en": "Later political reception is important context but cannot alone establish what every member of the filmmaking team intended in 1921.",
+        "fr": "La réception politique ultérieure est un contexte important mais ne détermine pas à elle seule les intentions de chaque membre de l’équipe en 1921.",
+        "pt": "A receção política posterior é contexto importante mas não estabelece por si as intenções de cada membro da equipa em 1921."
+      },
+      "soil-music/choice-0": {
+        "nb": "En orkesterkomposisjon kan dokumentere et musikalsk verk knyttet til filmen uten å være en innspilt dialog som var synkronisert med bildene.",
+        "en": "An orchestral composition can document a musical work associated with the film without being recorded dialogue synchronized with the images.",
+        "fr": "Une composition orchestrale documente une œuvre musicale liée au film sans constituer un dialogue enregistré et synchronisé aux images.",
+        "pt": "Uma composição orquestral documenta uma obra musical ligada ao filme sem constituir diálogo gravado e sincronizado com imagens."
+      },
+      "soil-music/choice-1": {
+        "nb": "Å kalle rekonstruksjonen uendret ville skjule hvilke bevarte film- og fargeelementer som ligger til grunn for den moderne presentasjonen.",
+        "en": "Calling the reconstruction unchanged would obscure which surviving film and color elements underpin the modern presentation.",
+        "fr": "Qualifier la reconstruction d’inchangée masquerait les éléments filmiques et colorés conservés qui fondent la présentation moderne.",
+        "pt": "Chamar inalterada à reconstrução ocultaria os elementos fílmicos e cromáticos preservados que sustentam a apresentação moderna."
+      }
+    }
+  },
+  "scenario_orochi_1925": {
+    "reflection": {
+      "nb": "Hvordan kan utsnitt, klipperytme og et uavhengig produksjonsteam forme dynamisk bevegelse, og hvordan endres opplevelsen av benshi-fortelling?",
+      "en": "How can framing, editing rhythm and an independent production team shape dynamic movement, and how does benshi narration alter the experience?",
+      "fr": "Comment cadre, rythme du montage et équipe indépendante façonnent-ils le mouvement dynamique, et comment la narration benshi modifie-t-elle l’expérience ?",
+      "pt": "Como podem enquadramento, ritmo de montagem e equipa independente moldar movimento dinâmico, e como a narração benshi altera a experiência?"
+    },
+    "reference": {
+      "nb": "Tegn en egen ufarlig bevegelsessekvens og sammenlign virkningen av ulike utsnitt og varigheter. Skill stjerneprodusentens organisatoriske rolle fra foto og scenografi, og vurder den konkrete visningens fortelling som et eget presentasjonslag.",
+      "en": "Draw an original harmless movement sequence and compare different framings and durations. Distinguish the star-producer’s organizational role from cinematography and design, and consider the narration in the particular screening as a separate presentation layer.",
+      "fr": "Dessinez une séquence de mouvement sans danger et comparez cadres et durées. Distinguez le rôle organisationnel de la vedette-productrice de la photographie et des décors, puis considérez la narration de la projection comme une couche distincte.",
+      "pt": "Desenhe uma sequência de movimento inofensiva e compare enquadramentos e durações. Distinga o papel organizacional da estrela-produtora da fotografia e cenografia e considere a narração da exibição como camada distinta."
+    },
+    "consequences": {
+      "orochi-motion/choice-1": {
+        "nb": "Farlig kamp ville utsette skuespillerne for risiko uten å være nødvendig for å sammenligne hvordan filmisk varighet former opplevd bevegelse.",
+        "en": "Dangerous fighting would expose performers to risk without being necessary to compare how screen duration shapes perceived movement.",
+        "fr": "Un combat dangereux exposerait les interprètes à des risques inutiles pour comparer l’effet de la durée filmique sur le mouvement perçu.",
+        "pt": "Combate perigoso exporia intérpretes a riscos desnecessários para comparar como duração fílmica molda movimento percebido."
+      },
+      "orochi-motion/choice-2": {
+        "nb": "Å overse klippingen ville skjule hvordan forskjeller i varighet og utsnitt kan gjøre samme ufarlige bevegelse rolig eller energisk.",
+        "en": "Ignoring editing would obscure how differences in duration and framing can make the same harmless movement feel calm or energetic.",
+        "fr": "Ignorer le montage masquerait comment les durées et cadres différents rendent un même mouvement inoffensif calme ou énergique.",
+        "pt": "Ignorar a montagem ocultaria como durações e enquadramentos distintos tornam o mesmo movimento inofensivo calmo ou enérgico."
+      },
+      "orochi-company/choice-0": {
+        "nb": "Stjernens produksjonsansvar innebærer ikke at alle fotografiske og scenografiske beslutninger ble utført av stjernen alene.",
+        "en": "The star’s production responsibility does not mean every photographic and design decision was carried out by the star alone.",
+        "fr": "La responsabilité de production de la vedette ne signifie pas qu’elle a exécuté seule tous les choix photographiques et scénographiques.",
+        "pt": "A responsabilidade de produção da estrela não significa que tenha executado sozinha todas as escolhas fotográficas e cenográficas."
+      },
+      "orochi-company/choice-2": {
+        "nb": "Å utelate det uavhengige selskapet ville skjule en viktig organisatorisk forutsetning for Bandos produksjon og kreative handlingsrom.",
+        "en": "Omitting the independent company would conceal an important organizational condition for Bando’s production and creative autonomy.",
+        "fr": "Omettre la société indépendante masquerait une condition organisationnelle importante de la production et de l’autonomie créative de Bando.",
+        "pt": "Omitir a empresa independente ocultaria uma condição organizacional importante da produção e autonomia criativa de Bando."
+      },
+      "orochi-edition/choice-0": {
+        "nb": "Benshi-fortelling kan tolke handlingen for publikum, men en senere innspilling er ikke synkron dialog dokumentert fra 1925.",
+        "en": "Benshi narration can interpret the action for viewers, but a later recording is not synchronized dialogue documented from 1925.",
+        "fr": "La narration benshi interprète l’action pour le public, mais un enregistrement ultérieur n’est pas un dialogue synchrone documenté de 1925.",
+        "pt": "A narração benshi interpreta a ação para o público, mas uma gravação posterior não é diálogo síncrono documentado de 1925."
+      },
+      "orochi-edition/choice-1": {
+        "nb": "Å likestille alle visningskopier ville skjule hvordan bevaringsarbeid, fortellerstemme og restaureringsvalg kan påvirke publikums erfaring.",
+        "en": "Equating all screening copies would obscure how preservation work, narration and restoration choices can affect audience experience.",
+        "fr": "Assimiler toutes les copies de projection masquerait l’effet de la conservation, de la narration et de la restauration sur l’expérience du public.",
+        "pt": "Equiparar todas as cópias de exibição ocultaria o efeito de preservação, narração e restauração na experiência do público."
+      }
+    }
+  },
+  "scenario_the_red_heroine_1929": {
+    "reflection": {
+      "nb": "Hvordan kan en heltinnes synlige valg, serieproduksjonens bevarte fragmenter og ulike visningshastigheter påvirke tolkningen av tidlig wuxia-film?",
+      "en": "How can a heroine’s visible choices, surviving serial fragments and different screening speeds affect interpretation of early wuxia cinema?",
+      "fr": "Comment choix visibles de l’héroïne, fragments conservés du feuilleton et vitesses de projection différentes influencent-ils l’interprétation du wuxia ancien ?",
+      "pt": "Como podem escolhas visíveis da heroína, fragmentos preservados do seriado e velocidades de exibição distintas influenciar a interpretação do wuxia inicial?"
+    },
+    "reference": {
+      "nb": "Bruk en ufarlig tegnet scene til å undersøke hvordan heltinnen tar egne initiativer. Marker hvilke seriedeler som er bevart og hvilke som mangler, og knytt analysen av opplevd rytme til den konkrete arkivutgavens dokumenterte visningshastighet.",
+      "en": "Use a harmless drawn scene to examine how the heroine takes initiative. Mark which serial installments survive and which are missing, and relate analysis of perceived rhythm to the particular archival edition’s documented screening speed.",
+      "fr": "Utilisez une scène dessinée sans danger pour étudier les initiatives de l’héroïne. Signalez les épisodes conservés et manquants, puis rattachez l’analyse du rythme perçu à la vitesse de projection documentée de l’édition d’archives.",
+      "pt": "Use uma cena desenhada inofensiva para estudar as iniciativas da heroína. Assinale episódios preservados e em falta e associe a análise do ritmo percebido à velocidade de exibição documentada da edição de arquivo."
+    },
+    "consequences": {
+      "redheroine-agency/choice-1": {
+        "nb": "Å belønne tvang ville forskyve oppgaven fra heltinnens handlekraft til skade og svekke undersøkelsen av hennes egne beslutninger.",
+        "en": "Rewarding coercion would shift the exercise from the heroine’s agency toward harm and weaken exploration of her own decisions.",
+        "fr": "Récompenser la contrainte déplacerait l’exercice de l’autonomie de l’héroïne vers le dommage et affaiblirait l’étude de ses décisions.",
+        "pt": "Recompensar coerção desviaria o exercício da autonomia da heroína para o dano e enfraqueceria o estudo das suas decisões."
+      },
+      "redheroine-agency/choice-2": {
+        "nb": "Farlige stunt ville tilføre unødvendig risiko når tegnede valg og reaksjoner kan vise heltinnens initiativ uten fysisk fare.",
+        "en": "Dangerous stunts would add unnecessary risk when drawn choices and reactions can show the heroine’s initiative without physical danger.",
+        "fr": "Des cascades dangereuses ajouteraient un risque inutile lorsque des choix et réactions dessinés montrent l’initiative de l’héroïne sans danger physique.",
+        "pt": "Acrobacias perigosas acrescentariam risco desnecessário quando escolhas e reações desenhadas mostram a iniciativa da heroína sem perigo físico."
+      },
+      "redheroine-fragment/choice-0": {
+        "nb": "Oppdiktede episodehandlinger ville gjøre det umulig å skille den bevarte seriens faktiske innhold fra moderne spekulasjon.",
+        "en": "Invented episode plots would make it impossible to distinguish the surviving serial’s actual content from modern speculation.",
+        "fr": "Des intrigues d’épisodes inventées empêcheraient de distinguer le contenu réellement conservé du feuilleton des spéculations modernes.",
+        "pt": "Enredos de episódios inventados impediriam distinguir o conteúdo realmente preservado do seriado de especulação moderna."
+      },
+      "redheroine-fragment/choice-2": {
+        "nb": "Å omtale den bevarte delen som hele serien ville skjule tapet av de øvrige episodene og gi et feilaktig inntrykk av fortellingens fullstendighet.",
+        "en": "Calling the surviving installment the entire serial would conceal the loss of the other episodes and misrepresent the completeness of the narrative.",
+        "fr": "Présenter l’épisode conservé comme le feuilleton entier masquerait la perte des autres épisodes et donnerait une impression trompeuse de complétude.",
+        "pt": "Apresentar o episódio preservado como o seriado inteiro ocultaria a perda dos restantes episódios e falsearia a impressão de completude."
+      },
+      "redheroine-copies/choice-0": {
+        "nb": "Et gjennomsnitt av arkivvarigheter kan ikke fastslå originalens lengde fordi utgavene kan ha ulike visningshastigheter og materialgrunnlag.",
+        "en": "A mean of archival runtimes cannot establish original length because editions may differ in screening speed and source material.",
+        "fr": "Une moyenne des durées d’archives ne détermine pas la longueur originale car les éditions peuvent différer par vitesse de projection et matériaux.",
+        "pt": "Uma média de durações de arquivo não estabelece a duração original porque as edições podem diferir em velocidade de exibição e materiais."
+      },
+      "redheroine-copies/choice-1": {
+        "nb": "Å anta lik hastighet og identisk materiale ville skjule mulige forklaringer på hvorfor en bevegelse eller en sekvens får ulik varighet i arkivvisningene.",
+        "en": "Assuming equal speed and identical material would obscure possible explanations for why a movement or sequence lasts differently in archival screenings.",
+        "fr": "Supposer vitesse égale et matériau identique masquerait les explications possibles des durées différentes d’un mouvement ou d’une séquence selon les projections.",
+        "pt": "Supor velocidade igual e material idêntico ocultaria possíveis explicações para durações diferentes de um movimento ou sequência nas exibições de arquivo."
+      }
+    }
   }
 };
 
