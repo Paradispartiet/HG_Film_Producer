@@ -2765,6 +2765,7 @@ test("Shared strategy evaluator covers all 17,442 combinations across 646 regist
   for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
     assert.equal(workshop.questions.length, 3);
     const [a, b, c] = workshop.questions;
+    assert.ok(a && b && c, workshop.scenarioId + ": expected three questions");
     assert.equal(evaluateWorkshopStrategy(workshop, {}), null);
     assert.equal(evaluateWorkshopStrategy(workshop, { [a.id]: a.bestSupportedOptionId, [b.id]: b.bestSupportedOptionId }), null);
     assert.equal(evaluateWorkshopStrategy(workshop, { [a.id]: "invalid", [b.id]: b.bestSupportedOptionId, [c.id]: c.bestSupportedOptionId }), null);
@@ -2804,11 +2805,11 @@ test("International authored depth covers every alternative for each enriched wo
     for (const language of FILMWORK_LANGUAGES) {
       assert.ok(depth.reflection[language].trim().endsWith("?"));
       assert.ok(depth.reference[language].trim().length > 60);
-      const texts = alternatives.map(({ q, o }) => {
-        assert.ok(o.consequence);
-        assert.equal(o.consequence[language], depth.consequences[q.id + "/" + o.id]?.[language]);
-        assert.ok(o.consequence[language].trim().length > 35);
-        return o.consequence[language];
+      const texts: string[] = alternatives.map(({ q, o }): string => {
+        const consequence = o.consequence?.[language];
+        assert.ok(consequence && consequence.trim().length > 35);
+        assert.equal(consequence, depth.consequences[q.id + "/" + o.id]?.[language]);
+        return consequence;
       });
       assert.equal(new Set(texts).size, 6);
     }
