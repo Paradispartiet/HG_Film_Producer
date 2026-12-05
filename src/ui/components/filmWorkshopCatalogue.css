@@ -121,3 +121,12 @@
 .film-academy-calendar .calendar-days button[aria-pressed=true]{color:#f0cf82;border-color:#f0cf82;}
 .film-academy-calendar article{overflow-wrap:anywhere;min-width:0;}
 .film-academy-calendar .calendar-days small{font-size:.72rem;}
+
+/* Film Academy: chronological reading order, compact tablet-safe timeline. */
+.film-academy-timeline-list{list-style:none;margin:.5rem 0;padding:0 0 0 1.2rem;border-inline-start:1px solid #59616d;display:grid;gap:.65rem;min-width:0;}
+.film-academy-timeline-list>li{position:relative;display:grid;gap:.4rem;min-width:0;padding:.7rem;background:#20252d;border-radius:.4rem;overflow-wrap:anywhere;}
+.film-academy-timeline-list>li::before{content:"";position:absolute;inset-inline-start:-1.48rem;top:1rem;width:.48rem;height:.48rem;border-radius:50%;background:#f0cf82;}
+.film-academy-timeline-list>li small{color:#bec4cf;}
+.film-academy-timeline-list>li button{justify-self:start;max-width:100%;white-space:normal;}
+.film-academy-timeline label{display:grid;gap:.35rem;min-width:0;}
+.film-academy-timeline select{max-width:100%;min-width:0;}

@@ -94,7 +94,8 @@ jobs:
     runs-on: ubuntu-24.04
     # Use the matching Playwright image rather than downloading apt packages.
     container: mcr.microsoft.com/playwright:v1.56.1-noble
-    timeout-minutes: 60
+    # Allow complete four-language browser coverage on slower hosted runners.
+    timeout-minutes: 120
 
     steps:
       - name: Checkout
@@ -128,6 +129,7 @@ jobs:
             node scripts/film-producer-four-language-browser-qa.mjs
             node scripts/studio-career-handoff-browser-qa.mjs
             node scripts/studio-career-fresh-browser-qa.mjs
+            node scripts/film-academy-review-browser-smoke.mjs
           fi
           node scripts/film-producer-sourced-workshop-browser-qa.mjs
 
@@ -157,7 +159,8 @@ jobs:
     # Avoid slow apt mirrors on ephemeral runners; retain all real browser checks.
     container: mcr.microsoft.com/playwright:v1.56.1-noble
     # Shard the complete workshop suite without reducing test coverage.
-    timeout-minutes: 60
+    # Allow complete four-language browser coverage on slower hosted runners.
+    timeout-minutes: 120
 
     steps:
       - name: Checkout
@@ -187,6 +190,7 @@ jobs:
           trap 'kill "${preview_pid}" 2>/dev/null || true' EXIT
           if [ "$FILMWORK_QA_SHARD_INDEX" = "0" ]; then
             node scripts/film-atlas-ipad-webkit-qa.mjs
+            node scripts/film-academy-review-browser-smoke.mjs --webkit
           fi
           node scripts/film-producer-sourced-workshop-browser-qa.mjs --webkit
 
