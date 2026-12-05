@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 50);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 50);
+  assert.equal(filmCoverArchiveSources.length, 59);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 59);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -74,4 +74,14 @@ test("FilmCover 4.6 distributor records remain separate from images and related 
   }
   assert.equal(getFilmCoverArchiveSource("scenario_police_story_2_1988"), undefined);
   assert.ok(getFilmCoverArchiveSource("scenario_three_colours_red_1994")?.evidence.includes("film-specific poster"));
+});
+
+test("FilmCover 4.7 original editions and reproductions remain source-only", () => {
+  for (const id of ["scenario_drive_my_car_2021","scenario_the_piano_1993","scenario_the_matrix_1999","scenario_pulp_fiction_1994","scenario_blade_runner_1982","scenario_star_wars_1977","scenario_et_the_extra_terrestrial_1982","scenario_back_to_the_future_1985","scenario_the_godfather_1972"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_the_piano_1993")?.edition.includes("2018 reproduction"));
+  assert.ok(getFilmCoverArchiveSource("scenario_pulp_fiction_1994")?.edition.includes("final"));
+  assert.equal(getFilmCoverArchiveSource("scenario_blade_runner_2049_2017"), undefined);
 });

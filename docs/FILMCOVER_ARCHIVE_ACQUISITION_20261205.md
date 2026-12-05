@@ -136,3 +136,19 @@ Provider pages retrieved 2026-12-05: each explicitly lists Poster as a downloada
 - scenario_wings_of_desire_1987: https://www.janusfilms.com/films/1022 — Distributor lists a poster on its film page describing the 4K restoration; exact artwork edition unconfirmed. Permanent web catalogue image reuse permission not established.
 
 74 Commons + 50 external sources = 124 unique films. 62 preview candidates unchanged. Tests updated; execution pending. Stacked draft PR #1033; no merge.
+
+## FilmCover 4.7 — nine additional source records
+
+Provider listings checked against film titles and dates; canonical IDs confirmed in film expansion modules. No image licence inferred from a physical poster sale or press download. The Piano is a documented 2018 facsimile; Pulp Fiction uses the final US design, not the withdrawn variant.
+
+- scenario_drive_my_car_2021: https://www.janusfilms.com/films/2040 — Distributor promotional poster; artwork edition unverified. Film page explicitly lists a separate poster download alongside press notes and stills. No permanent online image reproduction permission established.
+- scenario_the_piano_1993: https://www.acmi.net.au/works/107452--poster-from-the-film-the-piano-1993/ — 2018 reproduction of film poster; P174208. Museum records a 1010 × 700 mm exhibition reproduction; original loan object LN174195 returned to lender. No permanent online image reproduction permission established.
+- scenario_the_matrix_1999: https://www.sothebys.com/en/buy/auction/2025/original-film-posters-l25511/the-matrix-1999 — 1999 US international Lightning Strike one-sheet; lot 21. Catalogue records a limited-run design measuring 101.6 × 69 cm. No permanent online image reproduction permission established.
+- scenario_pulp_fiction_1994: https://www.filmonpaper.com/posters/pulp-fiction-one-sheet-final-usa/ — 1994 US final one-sheet. Collector documents final US design; not the withdrawn Lucky Strike advance variant. No permanent online image reproduction permission established.
+- scenario_blade_runner_1982: https://www.sothebys.com/en/buy/auction/2022/original-film-posters/blade-runner-1982-poster-us — 1982 US large-format poster; lot 47. Catalogue identifies 152.5 × 101.5 cm print for special displays. No permanent online image reproduction permission established.
+- scenario_star_wars_1977: https://www.sothebys.com/en/buy/auction/2026/original-film-posters-l26102/star-wars-1977 — 1977 US Style A first printing 77/21-0; lot 138. Catalogue records first-printing one-sheet, 104 × 69 cm. No permanent online image reproduction permission established.
+- scenario_et_the_extra_terrestrial_1982: https://www.sothebys.com/en/buy/auction/2019/original-film-posters-online-2/e-t-the-extra-terrestrial-1982-poster-us — 1982 US bicycle-style one-sheet; lot 123. Catalogue identifies design and dimensions 104 × 69 cm. No permanent online image reproduction permission established.
+- scenario_back_to_the_future_1985: https://www.sothebys.com/en/buy/auction/2026/original-film-posters-l26102/back-to-the-future-1985 — 1985 US studio-style one-sheet; lot 38. Catalogue identifies artist and dimensions 104 × 69 cm. No permanent online image reproduction permission established.
+- scenario_the_godfather_1972: https://www.sothebys.com/en/buy/auction/2019/gentlemens-accessories-online/the-godfather-1972-poster-british — 1972 British poster, Commonwealth display format. Catalogue identifies original British poster, 104 × 69 cm, distinct from the US design. No permanent online image reproduction permission established.
+
+74 Commons + 59 external records = 133 unique film IDs; 62 preview candidates unchanged. Tests written, execution pending.

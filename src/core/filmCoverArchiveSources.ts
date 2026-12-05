@@ -458,6 +458,87 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Janus Films (provider; designer not identified)",
     "rights": "unverified",
     "evidence": "Distributor lists a poster on its film page describing the 4K restoration; exact artwork edition unconfirmed. Permanent web catalogue image reuse permission not established."
+  },
+  {
+    "filmId": "scenario_drive_my_car_2021",
+    "provider": "Janus Films",
+    "url": "https://www.janusfilms.com/films/2040",
+    "edition": "Distributor promotional poster; artwork edition unverified",
+    "credit": "Janus Films (provider)",
+    "rights": "unverified",
+    "evidence": "Film page explicitly lists a separate poster download alongside press notes and stills. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_piano_1993",
+    "provider": "ACMI",
+    "url": "https://www.acmi.net.au/works/107452--poster-from-the-film-the-piano-1993/",
+    "edition": "2018 reproduction of film poster; P174208",
+    "credit": "ACMI (provider); artist not specified",
+    "rights": "unverified",
+    "evidence": "Museum records a 1010 × 700 mm exhibition reproduction; original loan object LN174195 returned to lender. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_matrix_1999",
+    "provider": "Sotheby's",
+    "url": "https://www.sothebys.com/en/buy/auction/2025/original-film-posters-l25511/the-matrix-1999",
+    "edition": "1999 US international Lightning Strike one-sheet; lot 21",
+    "credit": "Creative Domain / Warner Bros.",
+    "rights": "unverified",
+    "evidence": "Catalogue records a limited-run design measuring 101.6 × 69 cm. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_pulp_fiction_1994",
+    "provider": "Film on Paper",
+    "url": "https://www.filmonpaper.com/posters/pulp-fiction-one-sheet-final-usa/",
+    "edition": "1994 US final one-sheet",
+    "credit": "Tarhan Creative (catalogued designer)",
+    "rights": "unverified",
+    "evidence": "Collector documents final US design; not the withdrawn Lucky Strike advance variant. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_blade_runner_1982",
+    "provider": "Sotheby's",
+    "url": "https://www.sothebys.com/en/buy/auction/2022/original-film-posters/blade-runner-1982-poster-us",
+    "edition": "1982 US large-format poster; lot 47",
+    "credit": "John Alvin",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies 152.5 × 101.5 cm print for special displays. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_star_wars_1977",
+    "provider": "Sotheby's",
+    "url": "https://www.sothebys.com/en/buy/auction/2026/original-film-posters-l26102/star-wars-1977",
+    "edition": "1977 US Style A first printing 77/21-0; lot 138",
+    "credit": "Tom Jung",
+    "rights": "unverified",
+    "evidence": "Catalogue records first-printing one-sheet, 104 × 69 cm. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_et_the_extra_terrestrial_1982",
+    "provider": "Sotheby's",
+    "url": "https://www.sothebys.com/en/buy/auction/2019/original-film-posters-online-2/e-t-the-extra-terrestrial-1982-poster-us",
+    "edition": "1982 US bicycle-style one-sheet; lot 123",
+    "credit": "John Alvin",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies design and dimensions 104 × 69 cm. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_back_to_the_future_1985",
+    "provider": "Sotheby's",
+    "url": "https://www.sothebys.com/en/buy/auction/2026/original-film-posters-l26102/back-to-the-future-1985",
+    "edition": "1985 US studio-style one-sheet; lot 38",
+    "credit": "Drew Struzan",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies artist and dimensions 104 × 69 cm. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_godfather_1972",
+    "provider": "Sotheby's",
+    "url": "https://www.sothebys.com/en/buy/auction/2019/gentlemens-accessories-online/the-godfather-1972-poster-british",
+    "edition": "1972 British poster, Commonwealth display format",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies original British poster, 104 × 69 cm, distinct from the US design. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {
