@@ -1,3 +1,4 @@
+import { norwegianCanonPracticalExercises, getNorwegianCanonPracticalExercise } from "../ui/data/norwegianCanonPracticalExercises.js";
 import { norwegianCanonSourceWorkshops } from "../ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -2704,4 +2705,20 @@ test("Every Norwegian alternative has distinct localized choice consequences wit
     assert.equal(consequences.length, 192);
     assert.equal(new Set(consequences).size, 192, language + ": repeated consequence feedback");
   }
+});
+
+
+test("Practical experiments cover every Norwegian workshop in four languages", () => {
+  const entries = Object.entries(norwegianCanonPracticalExercises);
+  assert.equal(entries.length, 32);
+  assert.deepEqual(entries.map(([id]) => id).sort(), norwegianCanonSourceWorkshops.map(w => w.scenarioId).sort());
+  for (const [id, exercise] of entries) {
+    assert.ok(norwegianCanonSourceWorkshops.some(w => w.scenarioId === id));
+    assert.equal(getNorwegianCanonPracticalExercise(id), exercise);
+    assert.deepEqual(Object.keys(exercise).sort(), [...FILMWORK_LANGUAGES].sort());
+    for (const language of FILMWORK_LANGUAGES) assert.ok(exercise[language].length > 80);
+  }
+  for (const language of FILMWORK_LANGUAGES) assert.equal(new Set(entries.map(([, e]) => e[language])).size, 32);
+  assert.equal(getNorwegianCanonPracticalExercise("scenario_the_celebration_1998"), undefined);
+  assert.equal(getNorwegianCanonPracticalExercise("toString"), undefined);
 });

@@ -1,5 +1,6 @@
 import { norwegianCanonSourceWorkshops } from "../data/scenarioProductionSourceWorkshopsNorwegianCanon";
 import { useState } from "react";
+import { getNorwegianCanonPracticalExercise } from "../data/norwegianCanonPracticalExercises";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import {
   getSourceBackedCaseWorkshop,
@@ -89,6 +90,7 @@ export function ScenarioProductionSourceWorkshop({
   if (!workshop) return null;
   const ui = copy[language];
   const isNorwegianDraft = norwegianCanonSourceWorkshops.some(candidate => candidate.scenarioId === workshop.scenarioId);
+  const practical = isNorwegianDraft ? getNorwegianCanonPracticalExercise(workshop.scenarioId) : undefined;
   const feedback = workshopOverride || isNorwegianDraft ? candidateFeedback[language] : ui;
 
   return (
@@ -167,6 +169,12 @@ export function ScenarioProductionSourceWorkshop({
               <li key={source.id}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a><small>{source.publisher}</small></li>
             ))}
           </ul>
+        </details>
+      )}
+      {practical && (
+        <details className="scenario-source-workshop__practical">
+          <summary>{({ en: "Try it yourself · practical experiment", nb: "Prøv selv · praktisk eksperiment", fr: "À vous de jouer · expérience pratique", pt: "Experimente · exercício prático" })[language]}</summary>
+          <p>{practical[language]}</p>
         </details>
       )}
       <p className="scenario-source-workshop__caveat">{ui.caveat}</p>

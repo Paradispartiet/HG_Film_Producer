@@ -133,3 +133,7 @@
   padding-top: .65rem;
   border-top: 1px solid var(--border, rgba(130, 143, 157, .25));
 }
+
+.scenario-source-workshop__practical { margin-top: 1rem; padding: .75rem 0; border-top: 1px solid var(--border, rgba(130, 143, 157, .25)); overflow-wrap: anywhere; }
+.scenario-source-workshop__practical summary { cursor: pointer; font-weight: 600; }
+.scenario-source-workshop__practical p { line-height: 1.55; margin: .6rem 0 0; }
