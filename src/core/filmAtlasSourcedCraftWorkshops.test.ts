@@ -1,3 +1,4 @@
+import { getNorwegianSoundLab, soundLabSamples, soundLabWav, soundLabCueStart, SOUND_LAB_RATE, SOUND_LAB_SECONDS } from "./norwegianCanonSoundLab.js";
 import { getNorwegianEditingLab, ORIGINAL_EDIT, moveEditingShot, editingOrderKey } from "./norwegianCanonEditingLab.js";
 import { getNorwegianLightLab, lightLabScene } from "./norwegianCanonLightLab.js";
 import { getNorwegianCameraLab, cameraLabScene } from "./norwegianCanonCameraLab.js";
@@ -2795,4 +2796,35 @@ test("Norwegian editing lab preserves shots and permits all six permutations", (
  walk(ORIGINAL_EDIT);
  assert.deepEqual([...seen].sort(),["abc","acb","bac","bca","cab","cba"]);
  assert.equal(editingOrderKey(ORIGINAL_EDIT),"abc");
+});
+
+test("Norwegian sound labs generate bounded deterministic four-second original PCM samples", () => {
+ assert.equal(getNorwegianSoundLab("scenario_nine_lives_1957"),"effort");
+ assert.equal(getNorwegianSoundLab("scenario_thelma_2017"),"cue");
+ assert.equal(norwegianCanonSourceWorkshops.filter(w=>getNorwegianSoundLab(w.scenarioId)).length,2);
+ assert.equal(getNorwegianSoundLab("toString"),undefined);
+ for(const kind of ["effort","cue"] as const) for(const v of ["a","b"] as const){
+   const samples=soundLabSamples(kind,v);
+   assert.equal(samples.length,SOUND_LAB_RATE*SOUND_LAB_SECONDS);
+   assert.ok(samples.some(n=>n!==0));
+   assert.ok(samples.every(n=>Math.abs(n)<=7210));
+   assert.deepEqual(samples,soundLabSamples(kind,v));
+   const bytes=soundLabWav(kind,v), view=new DataView(bytes.buffer);
+   assert.equal(String.fromCharCode(...bytes.slice(0,4)),"RIFF");
+   assert.equal(String.fromCharCode(...bytes.slice(8,12)),"WAVE");
+   assert.equal(view.getUint32(24,true),SOUND_LAB_RATE);
+   assert.equal(view.getUint32(40,true),samples.length*2);
+   assert.equal(view.getInt16(44+SOUND_LAB_RATE*2,true),samples[SOUND_LAB_RATE]);
+ }
+ const cueLength=Math.round(0.8*SOUND_LAB_RATE);
+ const cueA=Math.round(soundLabCueStart("a")*SOUND_LAB_RATE),cueB=Math.round(soundLabCueStart("b")*SOUND_LAB_RATE);
+ assert.deepEqual(soundLabSamples("cue","a").slice(cueA,cueA+cueLength),soundLabSamples("cue","b").slice(cueB,cueB+cueLength));
+ const a=soundLabSamples("effort","a"),b=soundLabSamples("effort","b");
+ assert.notDeepEqual(a,b);
+ assert.deepEqual(a.slice(0,SOUND_LAB_RATE/2),b.slice(0,SOUND_LAB_RATE/2));
+ for(const v of ["a","b"] as const){
+   const cue=soundLabSamples("cue",v), onset=Math.round(soundLabCueStart(v)*SOUND_LAB_RATE);
+   assert.ok(cue.slice(0,onset).every(n=>n===0));
+   assert.ok(cue.slice(onset,onset+SOUND_LAB_RATE).some(n=>n!==0));
+ }
 });
