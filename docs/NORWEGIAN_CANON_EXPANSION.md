@@ -175,3 +175,7 @@ Adds Pandora's Box, Coeur fidèle, The Smiling Madame Beudet, Entr'acte and Napo
 ### International depth (4.2, batch 11)
 
 Adds Un Chien Andalou, The Passion of Joan of Arc, Mother, The Fall of the Romanov Dynasty and Battleship Potemkin. The overlay now covers 55 international films with 330 alternative-specific consequences, 55 reflection prompts and 55 integrated reference strategies (1760 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review of this batch remain pending. Remaining international films: 559.
+
+### International depth (4.2, batch 12)
+
+Adds Man with a Movie Camera, Earth, October, The Extraordinary Adventures of Mr. West in the Land of the Bolsheviks and A Page of Madness. The overlay now covers 60 international films with 360 alternative-specific consequences, 60 reflection prompts and 60 integrated reference strategies (1920 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review of this batch remain pending. Remaining international films: 554.
