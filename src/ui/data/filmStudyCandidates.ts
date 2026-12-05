@@ -1,3 +1,4 @@
+import filmoteket from "../../../data/film/candidates/filmoteket-catalogue.json";
 import pulse from "../../../data/film/candidates/pulse-2001.json";
 import searching from "../../../data/film/candidates/searching-2018.json";
 import host from "../../../data/film/candidates/host-2020.json";
@@ -16,6 +17,7 @@ export type FilmStudyCandidate = {
   readonly proposedScenarioId: string;
   readonly routeSlug: string;
   readonly status: string;
+  readonly aliases?: readonly string[];
   readonly book: { readonly chapter: number; readonly decision: string };
   readonly identity: { readonly title: string; readonly originalTitle: string; readonly year: number; readonly directors: readonly string[]; readonly country: string; readonly runtimeNote: string };
   readonly article: { readonly title: string; readonly paragraphs: readonly { readonly text: string; readonly sourceIds: readonly string[] }[] };
@@ -28,7 +30,7 @@ export type FilmStudyCandidate = {
 };
 
 // Explicit imports keep the editorial registry deterministic. Never append these to the playable catalogue.
-const editorialCandidates: readonly FilmStudyCandidate[] = [pulse, searching, host, unfriended, profile, timecode, vanda, tiexi, waking, scanner];
+const editorialCandidates: readonly FilmStudyCandidate[] = [pulse, searching, host, unfriended, profile, timecode, vanda, tiexi, waking, scanner, ...filmoteket];
 
 function normalizeTitle(title: string): string {
   return title.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();

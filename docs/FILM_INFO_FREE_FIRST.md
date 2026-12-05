@@ -323,3 +323,627 @@ Norgesfilm, the operator of Filmoteket, explicitly states that all films have No
 - https://www.sfanytime.com/no/movie/room — canonical 2015; indexed 1 month(s) ago.
 - https://www.sfanytime.com/no/movie/before-sunrise — canonical 1995; indexed 1 month(s) ago.
 - https://www.sfanytime.com/no/movie/the-favourite — canonical 2018; indexed 1 month(s) ago.
+
+## SF Anytime historical subtitle catalogue batch 4 — 2026-12-04
+
+16 additional exact registered Norwegian SF Anytime URLs explicitly list Norsk in the subtitle field of indexed individual film pages. Source observations range from one week to three months old; retrieval date is not observation date. Each existing URL, market, partner and canonical year checked. The Lighthouse (2019) returned a different URL ending in the-lighthouse-2019; the registered URL was not verified, so no metadata added for that film. Other search results without matching exact individual source evidence were excluded. 77/234 SF Anytime rows tagged; 96 earlier free-route subtitle labels retained (173 total). All 505 commercial links preserved. No prices, current availability, affiliate changes or playback claims. Prior aggregate PR #973 merged into main; this batch starts directly from main.
+
+- https://www.sfanytime.com/no/movie/once-upon-a-time-in-hollywood — 2019; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/trainspotting — 1996; indexed 1 week ago.
+- https://www.sfanytime.com/no/movie/the-impossible — 2012; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/the-big-sick — 2017; indexed 4 weeks ago.
+- https://www.sfanytime.com/no/movie/rush — 2013; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/capernaum — 2018; indexed 2 weeks ago.
+- https://www.sfanytime.com/no/movie/the-square — 2017; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/searching-for-sugar-man — 2012; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/moonrise-kingdom — 2012; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/the-florida-project — 2017; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/call-me-by-your-name — 2017; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/it-follows — 2014; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/a-clockwork-orange — 1971; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/shoplifters — 2018; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/hugo-cabret — 2011; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/den-skyldige — 2018; indexed 1 month ago.
+
+## SF Anytime historical subtitle catalogue batch 5 — 2026-12-04
+
+21 additional exact registered Norwegian SF Anytime URLs show Norwegian subtitles (Norsk, Norska, or explicit language.no within subtitle field). Indexed observations one week to ten months old. The Lobster Norwegian URL has Swedish UI labels; Cold War and Raiders use explicit language.no in subtitle field. Nebraska was retrieved but subtitle line unavailable on recheck, so excluded. Inside Out 2, Amour Fou and other mismatches excluded. All 505 commercial links preserved; no live availability, price, affiliate or playback assertion. 98/234 SF Anytime rows tagged; 96 free-route labels retained (194 total). Exact URL, partner, market, year and preservation checks passed. Extended existing PR #974; runtime checks must cover new head.
+
+- https://www.sfanytime.com/no/movie/amy — 2015; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/birdman — 2014; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/the-tree-of-life — 2011; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/crouching-tiger-hidden-dragon — 2000; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/manchester-by-the-sea — 2016; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/one-flew-over-the-cuckoos-nest — 1975; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/a-monster-calls — 2016; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/28-days-later — 2002; indexed 1 week ago.
+- https://www.sfanytime.com/no/movie/inside-out — 2015; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/paris-texas — 1984; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/the-lobster — 2015; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/cold-war — 2018; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/kinds-of-kindness — 2024; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/raiders-of-the-lost-ark — 1981; indexed 10 months ago.
+- https://www.sfanytime.com/no/movie/amour — 2012; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/amelie-fran-montmartre — 2001; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-killing-of-a-sacred-deer — 2017; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/mommy — 2014; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/tangerine — 2015; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/45-years — 2015; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/loveless — 2017; indexed 3 months ago.
+
+## SF Anytime historical subtitle catalogue batch 6 — 2026-12-04
+
+26 additional exact registered Norwegian SF Anytime pages retrieved or indexed with Norwegian explicitly listed in the subtitle field. Evidence ranges from one month to older than one year; older records remain historical, not current confirmation. Norwegian is listed as Norsk, Norska, Norja or language.no. Dogtooth is served with Finnish interface labels on its Norwegian URL; Mad Max 2 with Swedish interface labels. Psychobitch explicitly lists Norwegian both in audio and subtitle fields. Rams was retrieved but its subtitle line was not verified in the returned text, so excluded. 124/234 SF Anytime rows tagged; 96 earlier free-route subtitle labels retained (220 total). All 505 commercial links preserved; no prices, current availability, affiliate changes or playback claims. Exact URL, partner, market, year and preservation checks passed. Extended existing PR #974; runtime checks on new head pending.
+
+- https://www.sfanytime.com/no/movie/a-prophet — 2009; source age 4 months.
+- https://www.sfanytime.com/no/movie/clockers — 1995; source age last year.
+- https://www.sfanytime.com/no/movie/leaving-las-vegas — 1995; source age 9 months.
+- https://www.sfanytime.com/no/movie/happy-as-lazzaro — 2018; source age 10 months.
+- https://www.sfanytime.com/no/movie/eo — 2022; source age 2 months.
+- https://www.sfanytime.com/no/movie/annette — 2021; source age 3 months.
+- https://www.sfanytime.com/no/movie/a-hero — 2021; source age 4 months.
+- https://www.sfanytime.com/no/movie/son-of-saul — 2015; source age 4 months.
+- https://www.sfanytime.com/no/movie/pina — 2011; source age 7 months.
+- https://www.sfanytime.com/no/movie/cafe-society — 2016; source age 3 months.
+- https://www.sfanytime.com/no/movie/anatomie-dun-chute — 2023; source age 4 months.
+- https://www.sfanytime.com/no/movie/le-otto-montagne — 2022; source age 1 month.
+- https://www.sfanytime.com/no/movie/dogtooth- — 2009; source age 5 months.
+- https://www.sfanytime.com/no/movie/mad-max-2-the-road-warrior — 1981; source age 5 months.
+- https://www.sfanytime.com/no/movie/gone-with-the-wind — 1939; source age 4 months.
+- https://www.sfanytime.com/no/movie/princess-mononoke — 1997; source age 4 months.
+- https://www.sfanytime.com/no/movie/spider-man-across-the-spider-verse — 2023; source age 3 months.
+- https://www.sfanytime.com/no/movie/adams-abler — 2005; source age 4 months.
+- https://www.sfanytime.com/no/movie/leviatan — 2014; source age 4 months.
+- https://www.sfanytime.com/no/movie/winters-bone — 2010; source age 9 months.
+- https://www.sfanytime.com/no/movie/jagten — 2012; source age 4 months.
+- https://www.sfanytime.com/no/movie/festen — 1998; source age 4 months.
+- https://www.sfanytime.com/no/movie/i-daniel-blake — 2016; source age 1.1 years.
+- https://www.sfanytime.com/no/movie/the-motorcycle-diaries — 2004; source age 10 months.
+- https://www.sfanytime.com/no/movie/taxi-teheran — 2015; source age 6 months.
+- https://www.sfanytime.com/no/movie/psychobitch — 2019; source age 9 months.
+
+## SF Anytime historical subtitle catalogue batch 7 — 2026-12-04
+
+22 additional exact registered Norwegian SF Anytime URLs explicitly list Norwegian in the subtitle field. Source copies retrieved from search/open, indexed three weeks to eight months ago. Aftersun is catalogued as 2023 (Norwegian release), but Charlotte Wells, Paul Mescal, Frankie Corio and 102-minute duration match canonical 2022 film. Some Norwegian URLs return Swedish, Danish or Finnish UI; explicit Norska/Norja in subtitle field accepted. Holy Spider (https://www.sfanytime.com/no/movie/holy-spider, indexed five months ago) lists only Danish, Finnish and Swedish subtitles, and indicates unavailable in that historical copy; no positive subtitle flag or live unavailability assertion added. 146/234 SF Anytime rows tagged; 96 earlier free-route labels retained (242 total). All 505 commercial links preserved, no price, affiliate or current availability change. Exact URL, market, partner, canonical ID/year and preservation checks passed. No playback test. Extended PR #974; checks pending for new head.
+
+- https://www.sfanytime.com/no/movie/quo-vadis-aida — canonical 2020; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/close — canonical 2022; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/aftersun — canonical 2022; indexed 3 weeks ago.
+- https://www.sfanytime.com/no/movie/cinema-paradiso — canonical 1988; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/triangle-of-sadness — canonical 2022; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/the-godfather — canonical 1972; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/one-battle-after-another — canonical 2025; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/toni-erdmann — canonical 2016; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/return-to-seoul — canonical 2022; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/saint-omer — canonical 2022; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/jaws — canonical 1975; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/casablanca — canonical 1942; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/psycho — canonical 1960; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/reservoir-dogs — canonical 1992; indexed 7 months ago.
+- https://www.sfanytime.com/no/movie/the-wizard-of-oz — canonical 1939; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/the-banshees-of-inisherin — canonical 2022; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/citizen-kane — canonical 1941; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/breakfast-at-tiffanys — canonical 1961; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/lawrence-of-arabia — canonical 1962; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/2001-a-space-odyssey — canonical 1968; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/in-the-name-of-the-father — canonical 1993; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/wheel-of-fortune-and-fantasy — canonical 2021; indexed 5 months ago.
+
+## SF Anytime historical subtitle catalogue batch 8 — 2026-12-04
+
+27 exact registered Norwegian SF Anytime URLs retrieved with explicit Norwegian subtitles (Norsk, Norska, Norja, or language.no in the subtitle field). Source ages range from one month to 1.9 years. Monster (2023) matched only the hyphen-suffixed URL, not the unrelated 2003 film. The Boy and the Heron is listed as unavailable in its four-month-old copy despite listed Norwegian subtitles; historical subtitle metadata only, no current availability assertion. Alcarras and Dahomey individual pages inaccessible in this review; left unmarked. Earlier Holy Spider negative observation retained in batch 7 documentation. 173/234 SF Anytime rows tagged, 96 earlier free-route labels retained (269 total). All 505 commercial links preserved; no price, affiliate, current availability or playback changes. Exact URL, year, market, partner and preservation checks passed. PR #974 extended; runtime checks on new head pending.
+
+- https://www.sfanytime.com/no/movie/affeksjonsverdi — 2025; indexed 2 months ago.
+- https://www.sfanytime.com/no/movie/titane — 2021; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/the-room-next-door — 2024; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/sirat — 2025; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/monster- — 2023; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/trolljegeren — 2010; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/druk — 2020; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/boy-from-heaven — 2022; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/all-we-imagine-as-light — 2024; indexed 10 months ago.
+- https://www.sfanytime.com/no/movie/emilia-perez — 2024; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/nitram — 2021; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/f1-the-movie — 2025; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-boy-and-the-heron — 2023; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/la-passion-de-dodin-bouffant — 2023; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/woman-at-war — 2018; indexed 1.8 years ago.
+- https://www.sfanytime.com/no/movie/burning-2018 — 2018; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/phoenix — 2014; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/there-is-no-evil — 2020; indexed 1.9 years ago.
+- https://www.sfanytime.com/no/movie/the-seed-of-the-sacred-fig — 2024; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/avatar-the-way-of-water — 2022; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/city-of-god — 2002; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/spirited-away — 2001; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/it-was-just-an-accident — 2025; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/o-agente-secreto — 2025; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/in-die-sonne-schauen — 2025; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/evil-does-not-exist — 2023; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/the-rider — 2017; indexed 9 months ago.
+
+## SF Anytime historical subtitle catalogue batch 9 — 2026-12-04
+
+34 exact registered Norwegian SF Anytime pages opened individually with explicit Norsk/Norska/language.no in the subtitle field. Observations are 3 months to 1.6 years old (Raging Bull indexed last year). Nine Norwegian films individually list Norwegian subtitles, not inferred from audio. RoboCop page matches Paul Verhoeven's 1987 film. Brødre matches Aslaug Holm's 2015 documentary. In the Mood for Love has mixed cast/genre metadata, but exact title, 2000 year, 98-minute runtime, plot and Wong Kar-wai credits match. Vera Drake and The Wrestler are marked unavailable in historical copies despite listed subtitles: no present availability assertion. Flow has no subtitle field in retrieved copy; do not label as a negative confirmed subtitle result. Alcarras and Dahomey direct pages remain inaccessible. 207/234 SF Anytime rows tagged, 96 earlier free-route labels retained (303 total). All 505 commercial links preserved byte-for-byte except added metadata. Exact URL, market, partner, year and count checks passed. No live playback, price, affiliate or availability changes. PR #974 extended, checks pending on new head.
+
+- https://www.sfanytime.com/no/movie/gategutter — 1949; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/fjols-till-fjells-1957 — 1957; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/de-dodes-tjern — 1958; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/insomnia-1997 — 1997; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/brodre — 2015; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/de-narmeste — 2015; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/oslo-31-august — 2011; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/den-brysomme-mannen — 2006; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/en-ganske-snill-mann — 2010; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/pelle-erovraren — 1987; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/min-lilla-syster — 2015; indexed 1.1 years ago.
+- https://www.sfanytime.com/no/movie/vera-drake — 2004; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/inland-empire — 2006; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/hunger — 2008; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/the-assassin — 2015; indexed 7 months ago.
+- https://www.sfanytime.com/no/movie/columbus — 2017; indexed 11 months ago.
+- https://www.sfanytime.com/no/movie/infernal-affairs — 2002; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/stars-at-noon — 2022; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/all-the-beauty-and-the-bloodshed — 2022; indexed 11 months ago.
+- https://www.sfanytime.com/no/movie/bad-luck-banging-or-loony-porn — 2021; indexed 7 months ago.
+- https://www.sfanytime.com/no/movie/black-coal-thin-ice — 2014; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/pieta — 2012; indexed 1.6 years ago.
+- https://www.sfanytime.com/no/movie/the-million-dollar-hotel — 2000; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/the-wrestler — 2008; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/chungking-express — 1994; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/in-the-mood-for-love — 2000; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/dheepan — 2015; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/rams — 2015; indexed 1.4 years ago.
+- https://www.sfanytime.com/no/movie/fallen-leaves — 2023; indexed 1.1 years ago.
+- https://www.sfanytime.com/no/movie/flee — 2021; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/gravity — 2013; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/nomadland — 2020; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/robocop — 1987; indexed 10 months ago.
+- https://www.sfanytime.com/no/movie/raging-bull — 1980; indexed last year ago.
+
+## SF Anytime subtitle audit closeout — 2026-12-04
+
+Final 27 previously untagged rows reviewed. 23 positive subtitle observations, including one corrected URL: the original /no/movie/the-lighthouse is the 2016 Chris Crow film; /no/movie/the-lighthouse-2019 is the 2019 Robert Eggers film, with Norska explicitly under Undertexter. Corrected exact URL, retained film ID and legacy registration date. No other existing link changed. Remaining four: Flow (2024) page has no subtitle section, unknown; Holy Spider (2022) historical page lists Danish/Finnish/Swedish only and unavailable, no positive label; Alcarras (2022) and Dahomey (2024) exact pages inaccessible, unknown. Do not infer no subtitles from missing metadata or present availability from historical pages. 230/234 SF Anytime entries now carry positive historical subtitle metadata; all 234 accounted for in the audit, 4 exceptions documented. 96 earlier library-route labels retained (326 total). 505 commercial links preserved in count, with one corrected destination. No live playback, price, affiliate or availability claims. Static checks: exact film ID/year, URL, partner, market, counts and preservation apart from intended metadata and corrected URL. PR #974 extended; runtime checks pending.
+
+- https://www.sfanytime.com/no/movie/brokeback-mountain — 2005; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/requiem-for-a-dream — 2000; indexed 1 month ago.
+- https://www.sfanytime.com/no/movie/mad-max-fury-road — 2015; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/boyhood — 2014; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/the-hateful-eight — 2015; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/before-sunset — 2004; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/vertigo — 1958; indexed 11 months ago.
+- https://www.sfanytime.com/no/movie/blue-jasmine — 2013; indexed 1.3 years ago.
+- https://www.sfanytime.com/no/movie/the-game — 1997; indexed 3 months ago.
+- https://www.sfanytime.com/no/movie/anomalisa — 2015; indexed 4 months ago.
+- https://www.sfanytime.com/no/movie/good-time — 2017; indexed last year ago.
+- https://www.sfanytime.com/no/movie/halloween — 1978; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/wall-e___-2008 — 2008; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/nebraska — 2013; indexed 10 months ago.
+- https://www.sfanytime.com/no/movie/detachment — 2011; indexed 5 months ago.
+- https://www.sfanytime.com/no/movie/sunset-boulevard — 1950; indexed 1.7 years ago.
+- https://www.sfanytime.com/no/movie/its-a-wonderful-life — 1946; indexed 9 months ago.
+- https://www.sfanytime.com/no/movie/the-new-world — 2005; indexed 1.1 years ago.
+- https://www.sfanytime.com/no/movie/manhattan — 1979; indexed 1.1 years ago.
+- https://www.sfanytime.com/no/movie/clerks — 1994; indexed 8 months ago.
+- https://www.sfanytime.com/no/movie/dog-day-afternoon — 1975; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/the-blair-witch-project — 1999; indexed 6 months ago.
+- https://www.sfanytime.com/no/movie/the-lighthouse-2019 — 2019; indexed 5 months ago.
+
+Exceptions: https://www.sfanytime.com/no/movie/flow (3 months); https://www.sfanytime.com/no/movie/holy-spider (5 months); https://www.sfanytime.com/no/movie/alcarras and https://www.sfanytime.com/no/movie/dahomey (not retrievable).
+
+## Apple TV Norwegian subtitle catalogue pilot — 2026-12-04
+
+17 Norwegian storefront pages checked, each with Norwegian explicitly in the subtitle field (not only audio or interface locale). Source copies one week to six months old. The Social Network's older nb view truncates the list; the same Norwegian storefront and Apple content ID at https://tv.apple.com/no/movie/the-social-network/umc.cmc.36jj4rzu3eh9jk7uhicvr4vhb?action=play explicitly lists Norwegian, indexed two months ago. Titanic, Moonlight, Brokeback Mountain and The Hunt have localized release years; film identity matched by title, cast, credits and canonical ID. Blade Runner is specifically Final Cut; no claim about other editions. Toy Story explicitly lists Norwegian audio and subtitles. 17/261 Apple TV, 230/234 SF Anytime, 96 library labels = 343 positive subtitle-information routes. No current availability, prices, subscription inclusion or playback claim. Exact Norwegian content IDs and registry preservation checks passed; all 505 commercial links retained. Extended PR #974 while its previous head was queued. Runtime tests pending.
+
+- https://tv.apple.com/no/movie/pulp-fiction/umc.cmc.1hfvw2p79f9qdeydow8nmrn7t — scenario_pulp_fiction_1994; indexed 4 months ago.
+- https://tv.apple.com/no/movie/titanic/umc.cmc.2xfg89gkgo2469x0985e0eqq7 — scenario_titanic_1997; indexed 4 months ago.
+- https://tv.apple.com/no/movie/oppenheimer/umc.cmc.5gylew9icuhfiifdv3oxwxen8 — scenario_oppenheimer_2023; indexed 4 months ago.
+- https://tv.apple.com/no/movie/dunkirk/umc.cmc.92rtp3fxthxcj84etmv1ymj5 — scenario_dunkirk_2017; indexed 4 months ago.
+- https://tv.apple.com/no/movie/the-social-network/umc.cmc.36jj4rzu3eh9jk7uhicvr4vhb?l=nb — scenario_the_social_network_2010; indexed 2 months ago.
+- https://tv.apple.com/no/movie/moonlight/umc.cmc.p9d5zx37x34vvepbrgtjtfm4 — scenario_moonlight_2016; indexed 4 months ago.
+- https://tv.apple.com/no/movie/blade-runner-the-final-cut/umc.cmc.2f7fxf8y3u7yidd1b24vm65hv — scenario_blade_runner_1982; indexed 3 months ago.
+- https://tv.apple.com/no/movie/forrest-gump/umc.cmc.5ov9f55aw8qvmd5pumhgnwu3e — scenario_forrest_gump_1994; indexed 5 months ago.
+- https://tv.apple.com/no/movie/the-truman-show/umc.cmc.3thpf98o5diknnctdycef69fu?l=nb — scenario_the_truman_show_1998; indexed 3 months ago.
+- https://tv.apple.com/no/movie/the-terminator/umc.cmc.14nmbhqhdyj6b4dfol85fpoou — scenario_the_terminator_1984; indexed 6 months ago.
+- https://tv.apple.com/no/movie/the-piano/umc.cmc.7g5rk9u4tjrkaovu6tbgg2tx — scenario_the_piano_1993; indexed 3 months ago.
+- https://tv.apple.com/no/movie/brokeback-mountain/umc.cmc.rgagpqyoonuqiddm96d66tu2 — scenario_brokeback_mountain_2005; indexed 1 month ago.
+- https://tv.apple.com/no/movie/collateral/umc.cmc.78jh6hepzapdc5t0zq0ozujpl — scenario_collateral_2004; indexed 2 months ago.
+- https://tv.apple.com/no/movie/et-the-extra-terrestrial/umc.cmc.y7sdg83ku22c7qmfh4v16q2e — scenario_et_the_extra_terrestrial_1982; indexed 2 months ago.
+- https://tv.apple.com/no/movie/toy-story/umc.cmc.qrdx9s4xrk47f4taowt4tx82 — scenario_toy_story_1995; indexed 1 month ago.
+- https://tv.apple.com/no/movie/another-round/umc.cmc.3mcqgmi9vb3ifxj9r8knajtzr — scenario_another_round_2020; indexed 1 week ago.
+- https://tv.apple.com/no/movie/the-hunt/umc.cmc.46ha0yistrl29rowoi94t26qq — scenario_the_hunt_2012; indexed 2 months ago.
+
+## Apple TV subtitle catalogue batch 2 — 2026-12-04
+
+26 additional Norwegian storefront records reviewed against exact Apple content IDs. 22 explicitly list Norwegian or Norwegian Bokmal in the subtitle section, source copies two weeks to five months old. Local release years differ on Paris, Texas, Sunset Boulevard, Dog Day Afternoon, There Will Be Blood, 1917, Perfect Days, Poor Things and The Zone of Interest; title, cast/director and/or copyright match the canonical films. Four exceptions remain untagged: Aftersun (subtitle field absent, unknown); GoodFellas, Decision to Leave and Fargo (displayed subtitle lists omit Norwegian; not proof of current absence). No playback, live availability, price or affiliate claims. 39 Apple TV positives, 230 SF Anytime positives and 96 library labels = 365 positive subtitle-information routes. All 505 paid records preserved apart from intended 22 metadata fields. Separate stacked PR to avoid restarting existing #974 checks.
+
+- https://tv.apple.com/no/movie/close/umc.cmc.1ldgkydezahpjwnb60btcr6hl — scenario_close_2022; indexed 3 months ago.
+- https://tv.apple.com/no/movie/amour/umc.cmc.6unhxgooyohjelip1zcsstgsc — scenario_amour_2012; indexed 1 month ago.
+- https://tv.apple.com/no/movie/paris-texas/umc.cmc.2whzw3m7z822nnhncasu2lxq5 — scenario_paris_texas_1984; indexed 1 month ago.
+- https://tv.apple.com/no/movie/city-of-god/umc.cmc.5gm6ep1tkdtkx8nnohlu9of7f — scenario_city_of_god_2002; indexed 3 months ago.
+- https://tv.apple.com/no/movie/triangle-of-sadness/umc.cmc.6oh5rve3nyng22546ojytkc9x — scenario_triangle_of_sadness_2022; indexed 2 months ago.
+- https://tv.apple.com/no/movie/sunset-boulevard/umc.cmc.qi2fx1gye3tajufjsaqqxx2t — scenario_sunset_boulevard_1950; indexed 5 months ago.
+- https://tv.apple.com/no/movie/dog-day-afternoon/umc.cmc.3doaj7qaif83rqhfeuju94xy — scenario_dog_day_afternoon_1975; indexed 1 month ago.
+- https://tv.apple.com/no/movie/min-pappa-toni-erdmann/umc.cmc.2evxe8lo2wgzsaoywoqcrutwf?l=nb — scenario_toni_erdmann_2016; indexed 2 weeks ago.
+- https://tv.apple.com/no/movie/zodiac/umc.cmc.72ndda4xnbbkiggs8mk8ndpfk — scenario_zodiac_2007; indexed 1 month ago.
+- https://tv.apple.com/no/movie/avatar/umc.cmc.1hmaf5hccvdvn71dc5hr7mgcj — scenario_avatar_2009; indexed 2 months ago.
+- https://tv.apple.com/no/movie/dune-part-two/umc.cmc.363aycnv6vy9qgekvew6fveb9 — scenario_dune_part_two_2024; indexed 3 months ago.
+- https://tv.apple.com/no/movie/get-out/umc.cmc.2nh80sbq32nedy9rm09gtv8rb — scenario_get_out_2017; indexed 2 months ago.
+- https://tv.apple.com/no/movie/there-will-be-blood/umc.cmc.45s5e33zqu277lcdym5taili — scenario_there_will_be_blood_2007; indexed 3 weeks ago.
+- https://tv.apple.com/no/movie/nope/umc.cmc.5wgdm57j2x5ikq82v129dvx9k — scenario_nope_2022; indexed 3 months ago.
+- https://tv.apple.com/no/movie/the-revenant/umc.cmc.qxc9i3vdi3e4ly16rh32raak — scenario_the_revenant_2015; indexed 2 months ago.
+- https://tv.apple.com/no/movie/1917/umc.cmc.6obl95cblvxp3q916q1t66w66 — scenario_1917_2019; indexed 2 months ago.
+- https://tv.apple.com/no/movie/the-substance/umc.cmc.3fc032hv09dz1k89a1fa47396 — scenario_the_substance_2024; indexed 2 months ago.
+- https://tv.apple.com/no/movie/perfect-days/umc.cmc.4144icbf4p6lsxokikch0zfzq — scenario_perfect_days_2023; indexed 2 weeks ago.
+- https://tv.apple.com/no/movie/the-zone-of-interest/umc.cmc.7kkyptyet8f8uon4ijegjj1di — scenario_the_zone_of_interest_2023; indexed 2 months ago.
+- https://tv.apple.com/no/movie/poor-things/umc.cmc.3mshuc064vnbpvdq7rl6d3lpf — scenario_poor_things_2023; indexed 2 months ago.
+- https://tv.apple.com/no/movie/the-brutalist/umc.cmc.2n2y70pww3ds8rcdeeu2h6u82 — scenario_the_brutalist_2024; indexed 2 months ago.
+- https://tv.apple.com/no/movie/eyes-wide-shut/umc.cmc.1irw7dm1va90skxgsout422l9 — scenario_eyes_wide_shut_1999; indexed 3 months ago.
+
+Exceptions:
+- https://tv.apple.com/no/movie/aftersun/umc.cmc.5y4yb2dmuaubbfamqzja4pjry — subtitle field absent, indexed last month.
+- https://tv.apple.com/no/movie/goodfellas/umc.cmc.77gvldp7rsv3dl2s6iec16srm — Norwegian omitted, indexed three months ago.
+- https://tv.apple.com/no/movie/decision-to-leave/umc.cmc.7ikt8jklfvyxvrj5i0r0ola8c — Norwegian omitted, indexed last month.
+- https://tv.apple.com/no/movie/fargo/umc.cmc.46zwrnq6440y8iaj43gwm3v2d — Norwegian omitted, indexed last month.
+
+## Apple TV subtitle catalogue batch 3 — 2026-12-04
+
+30 additional registered Norwegian storefront URLs attempted; 27 explicitly list Norwegian in subtitles. Three exact URLs inaccessible; search by exact Apple content ID yielded no result. Source copies four weeks to 1.3 years old, so historical evidence only. Vertigo and Before Sunrise catalogue display release years differ from canonical 1958 and 1995; copyright and title match. Taxi Driver is described as Special Collector's Edition, copyright 1976 despite displayed 1975. Ex Machina, Her, The Lighthouse, Manchester by the Sea, Nebraska and The Hateful Eight have differing catalogue release years; existing exact content IDs retained. No current availability, price, affiliate or playback claims. 66 positive Apple TV routes / 73 attempted, 230 SF Anytime positives and 96 library labels = 392 positive subtitle-information routes. All 505 paid records preserved except 27 new metadata fields. Separate stacked PR to avoid restarting parent CI.
+
+- https://tv.apple.com/no/movie/gravity/umc.cmc.6drvg8zg02248k7sipdbwicgh — scenario_gravity_2013; catalogue crawl 4 weeks ago.
+- https://tv.apple.com/no/movie/children-of-men/umc.cmc.29nj4u6tuaexxtdi0ofkv58rp — scenario_children_of_men_2006; catalogue crawl 3 months ago.
+- https://tv.apple.com/no/movie/ex-machina/umc.cmc.3px5tjkllmjkrluv2ui9m6hbw — scenario_ex_machina_2014; catalogue crawl last month.
+- https://tv.apple.com/no/movie/raging-bull/umc.cmc.1b4fm4n7ysgazalrhn1deyhce — scenario_raging_bull_1980; catalogue crawl last month.
+- https://tv.apple.com/no/movie/tenet/umc.cmc.198i48vdau0mtd8gtsdxjtz9w — scenario_tenet_2020; catalogue crawl 3 months ago.
+- https://tv.apple.com/no/movie/lost-in-translation/umc.cmc.4e1hhenepzwuv36lgkmm8ns84 — scenario_lost_in_translation_2003; catalogue crawl last month.
+- https://tv.apple.com/no/movie/groundhog-day/umc.cmc.1w6jlmh7a3csaxq764zd0b6f0 — scenario_groundhog_day_1993; catalogue crawl last month.
+- https://tv.apple.com/no/movie/boyhood/umc.cmc.4axgvzn6bs6yn40r5z8sn6t2e — scenario_boyhood_2014; catalogue crawl last month.
+- https://tv.apple.com/no/movie/taxi-driver/umc.cmc.3dnsidxjodrqqk4eqg8i5wg8r?l=nb — scenario_taxi_driver_1976; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/before-sunrise/umc.cmc.65m3n3lrca1e6nljfyvhn76u0 — scenario_before_sunrise_1995; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/no-country-for-old-men/umc.cmc.1nrcu9h8nypvl4v3bxohft1j5 — scenario_no_country_for_old_men_2007; catalogue crawl 3 months ago.
+- https://tv.apple.com/no/movie/her/umc.cmc.4ky5qbtddgx232de23d3bqr6i — scenario_her_2013; catalogue crawl 3 months ago.
+- https://tv.apple.com/no/movie/inside-out/umc.cmc.e8rnwzv7klnnt9d5gq9m45nv — scenario_inside_out_2015; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/vertigo/umc.cmc.1iro7q91g96imy1odfx8d7ce0 — scenario_vertigo_1958; catalogue crawl 1.3 years ago.
+- https://tv.apple.com/no/movie/top-gun-maverick/umc.cmc.670544bajp6s4pysx4rvctczz?l=nb — scenario_top_gun_maverick_2022; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/district-9/umc.cmc.3usb8g6i8utbtkm4j3hy70x8c?l=nb — scenario_district_9_2009; catalogue crawl 5 months ago.
+- https://tv.apple.com/no/movie/before-sunset/umc.cmc.6ybvbqfmbxp9upda7hzyvf03z — scenario_before_sunset_2004; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/rush/umc.cmc.2n3ko6yr05rnlyj0pybkrru24 — scenario_rush_2013; catalogue crawl 3 months ago.
+- https://tv.apple.com/no/movie/the-hateful-eight/umc.cmc.1t2k0vp0w0w0ayfvezfym9s1e — scenario_the_hateful_eight_2015; catalogue crawl 5 months ago.
+- https://tv.apple.com/no/movie/call-me-by-your-name/umc.cmc.4qs91ldaqauuwed1v8i1dz1c7 — scenario_call_me_by_your_name_2017; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/moonrise-kingdom/umc.cmc.1vqsgnnt5f0jcvvt0g1wfi8un?l=nb — scenario_moonrise_kingdom_2012; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/manchester-by-the-sea/umc.cmc.2zz8wiwkw06s5lzqbl8lqw69l?l=nb — scenario_manchester_by_the_sea_2016; catalogue crawl last year.
+- https://tv.apple.com/no/movie/a-clockwork-orange/umc.cmc.3ldbiqqnpx3d6bd8eknxioyaf — scenario_a_clockwork_orange_1971; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/the-lighthouse/umc.cmc.2gh13feg8tcy7lr2fzv2q09b7 — scenario_the_lighthouse_2019; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/the-favourite/umc.cmc.5tda5w0sbd5xedwtnmvuqgpji — scenario_the_favourite_2018; catalogue crawl 4 months ago.
+- https://tv.apple.com/no/movie/the-big-sick/umc.cmc.5z80febrs9qjg5u4ig9rjs26i — scenario_the_big_sick_2017; catalogue crawl 6 months ago.
+- https://tv.apple.com/no/movie/nebraska/umc.cmc.720hw4m74cpapl8p8bvhb196l?l=nb — scenario_nebraska_2013; catalogue crawl 6 months ago.
+
+Inconclusive:
+- https://tv.apple.com/no/movie/mad-max-fury-road/umc.cmc.6xerenwn1999cjd2y6421r2ex?ctx_brand=tvs.sbd.4000 — exact page inaccessible and exact-ID search empty; no subtitle assertion.
+- https://tv.apple.com/no/movie/the-shining/umc.cmc.be3gn94hs3l9fjvg34ex9sy1 — exact page inaccessible and exact-ID search empty; no subtitle assertion.
+- https://tv.apple.com/no/movie/anomalisa/umc.cmc.6gxb39imyux6lxdnwuxady2zf — exact page inaccessible and exact-ID search empty; no subtitle assertion.
+
+## Apple TV subtitle catalogue batch 4 — 2026-12-04
+
+30 exact Norwegian storefront content IDs reviewed; 29 explicitly list Norwegian in subtitles. The Game (1997), https://tv.apple.com/no/movie/the-game/umc.cmc.4qsoncn3e1vwwz692g01rqw5d, indexed four months ago, omits Norwegian in its displayed subtitle list; no positive tag or current negative assertion. All 29 positive source pages match Norwegian storefront and registered IDs; source ages two days to ten months. Crouching Tiger, Into the Wild, The Florida Project, The Pianist, Drive My Car, Room, Slumdog Millionaire, It Follows, Nightcrawler, Anatomy of a Fall and The Lobster have localized release years; matched title and director/cast and copyright where present. One Flew Over the Cuckoo's Nest lists 2002 release and 1975 copyright, with original cast and director. Wall-E and Spider-Man additionally list Norwegian audio. No current playback, availability, pricing or affiliate claims. 95 positive Apple TV routes / 103 reviewed, 230 SF Anytime positives and 96 library labels = 421 positive subtitle-information routes. All 505 paid records preserved except 29 intended metadata fields. Separate stacked PR to preserve parent CI.
+
+- https://tv.apple.com/no/movie/the-tree-of-life/umc.cmc.3e2wwm7nu0260c18eh7uh0jv1?l=nb — scenario_tree_of_life_2011; indexed 2 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/hugo/umc.cmc.56uqlfteouwj2u8vljw8wqxz5 — scenario_hugo_2011; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/midnight-in-paris/umc.cmc.2y8vzdbwligazb3681mvrd76j?l=nb — scenario_midnight_in_paris_2011; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/blue-jasmine/umc.cmc.6kb6p2ip9t4e96fdexd0dmp91 — scenario_blue_jasmine_2013; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/crouching-tiger-hidden-dragon/umc.cmc.1qyopok7zvm57lvbxa2oz4ibq?l=nb — scenario_crouching_tiger_hidden_dragon_2000; indexed 3 weeks ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/into-the-wild/umc.cmc.3nuas5m80l7dxppd8iu2n3n2p?l=nb — scenario_into_the_wild_2007; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-florida-project/umc.cmc.xji65u9og5s2mij32svpn5wy — scenario_the_florida_project_2017; indexed 2 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/trainspotting/umc.cmc.7h6dams52clx8k350g3qhw1et?l=nb — scenario_trainspotting_1996; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-pianist/umc.cmc.1btossg2o9wo1q2b0d0qwt913?l=nb — scenario_the_pianist_2002; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/drive-my-car/umc.cmc.yjsrt5pn0yjvl57dyq5t7a6l?l=nb — scenario_drive_my_car_2021; indexed 2 weeks ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-square/umc.cmc.5989jojf9uzt0ro26eb962sag?l=nb — scenario_the_square_2017; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/shoplifters/umc.cmc.3a10g7qwaeclpe5aac406iutq — scenario_shoplifters_2018; indexed 2 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/room/umc.cmc.4qedzhrvrx38fydedbko7xr0l?l=nb — scenario_room_2015; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/searching-for-sugar-man/umc.cmc.1lcngneqdbyigkp42hucqsg8y?l=nb — scenario_searching_for_sugar_man_2012; indexed 2 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/it-follows/umc.cmc.2fbp8olg5q5g8mmdeliqjrs2t?l=nb — scenario_it_follows_2014; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/robocop/umc.cmc.1a8d88y8168wemudh9skn3qje — scenario_robocop_1987; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/anatomy-of-a-fall/umc.cmc.axfjrmbaehi02ae6q3ell0hn — scenario_anatomy_of_a_fall_2023; indexed 2 days ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/slumdog-millionaire/umc.cmc.4z31qtliob8zcfmkqbuf3aka1?l=nb — scenario_slumdog_millionaire_2008; indexed 2 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-big-lebowski/umc.cmc.3ev2yyf8c4chboxiibx165ysv?l=nb — scenario_the_big_lebowski_1998; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/nomadland/umc.cmc.6vwzl6aa6vi63zt7vhblvbeum — scenario_nomadland_2020; indexed 2 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/once-upon-a-time-in-hollywood/umc.cmc.3z4cyiai3b0ui437ekpxou5yd?l=nb — scenario_once_upon_a_time_in_hollywood_2019; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/nightcrawler/umc.cmc.1h8fjzqshxpg22pa0bm7iho27?l=nb — scenario_nightcrawler_2014; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/a-monster-calls/umc.cmc.48jwix00dr2kh0w3n2vm1c7hj?l=nb — scenario_a_monster_calls_2016; indexed 2 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/kinds-of-kindness/umc.cmc.1ckornzoxtbk2kt35y8fxa7r — scenario_kinds_of_kindness_2024; indexed 1 month ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/one-flew-over-the-cuckoos-nest/umc.cmc.4hu7kevesky7vaq64ldw3ebvs — scenario_one_flew_over_the_cuckoo_s_nest_1975; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/wall-e/umc.cmc.4hey5l45tegyvjbr84vuihdqf?l=nb — scenario_walle_2008; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-lobster/umc.cmc.53sd1btc65tto9igfxy3gorya?l=nb — scenario_the_lobster_2015; indexed 10 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/spider-man-across-the-spider-verse/umc.cmc.2zphwshxw2ejh2znevhod0u01 — scenario_spider_man_across_the_spider_verse_2023; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/avatar-the-way-of-water/umc.cmc.5k5xo2espahvd6kcswi2b5oe9 — scenario_avatar_the_way_of_water_2022; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+
+## Apple TV subtitle catalogue batch 5 — 2026-12-04
+
+30 exact Norwegian storefront records attempted, 24 explicitly list Norwegian in their subtitle fields. Positive indexed pages are 3–11 months old. Local release years differ for Gran Torino, The Impossible, Portrait of a Lady on Fire, The Banshees of Inisherin, Pan's Labyrinth, Jaws, The Third Man and 2001: A Space Odyssey; title and copyright and/or director match canonical records. No current playback, pricing, affiliate or availability claims. Six exceptions below. 119 Apple TV positive routes / 133 attempted, 230 SF Anytime positives and 96 library labels = 445 positive subtitle-information routes. Exact content ID and registry preservation checks passed; all 505 commercial records retained. Separate stacked PR to avoid restarting parent checks.
+
+- https://tv.apple.com/no/movie/gran-torino/umc.cmc.15qlx2wxzhn9dp55cub1lb814?l=nb — scenario_gran_torino_2008; indexed 8 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-guilty/umc.cmc.2s1iohtj389dpl6fxy6xb4of1 — scenario_the_guilty_2018; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-impossible/umc.cmc.59377163m39259wbiw9vw8zdn?l=nb — scenario_the_impossible_2012; indexed 6 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-killing-of-a-sacred-deer/umc.cmc.1ulk45au8g7lgv32azv2xccjc — scenario_the_killing_of_a_sacred_deer_2017; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/indiana-jones-and-the-raiders-of-the-lost-ark/umc.cmc.askk2uyh039pu6ik4h8kv4dn — scenario_raiders_of_the_lost_ark_1981; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-worst-person-in-the-world/umc.cmc.2hnkifuob5arwcg23hx1khztd — scenario_the_worst_person_in_the_world_2021; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/portrait-of-a-lady-on-fire/umc.cmc.6vs2ly3786rfgnwhiymmdu8h2 — scenario_portrait_of_a_lady_on_fire_2019; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/everything-everywhere-all-at-once/umc.cmc.5cxq4yswbsp3apykshwrcb890 — scenario_everything_everywhere_all_at_once_2022; indexed 5 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-wizard-of-oz/umc.cmc.3p71qm0cvb8vsh77ii5cukibs — scenario_the_wizard_of_oz_1939; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-banshees-of-inisherin/umc.cmc.1t34y7y40m382avdbrvj28q85 — scenario_the_banshees_of_inisherin_2022; indexed 5 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/pans-labyrinth/umc.cmc.4og9i55k8iyps0m7zadae33lt?l=nb — scenario_pans_labyrinth_2006; indexed 5 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/casablanca/umc.cmc.6i7o1550iyqet6xexqniqyp4k — scenario_casablanca_1942; indexed 11 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/modern-times/umc.cmc.3tcp1o8pfpodim7m9r2bjk3t3 — scenario_modern_times_1936; indexed 7 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/jaws/umc.cmc.2bz6csnv519zyivpg4qb9cgbn — scenario_jaws_1975; indexed 6 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-godfather/umc.cmc.3ew9fykdnpfaq9t2jq5da011c — scenario_the_godfather_1972; indexed 3 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-third-man/umc.cmc.33e6r9d99u94yb2l9zuorhmgr — scenario_the_third_man_1949; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/2001-en-romodysse/umc.cmc.1au04fbnh3q5i2p6sy0ik4rkz?l=nb — scenario_2001_a_space_odyssey_1968; indexed 5 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/it-happened-one-night/umc.cmc.19i0oe02iziz7y5qwnylq1klo — scenario_it_happened_one_night_1934; indexed 6 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-gold-rush/umc.cmc.5qq4q26fkw6e5117h6pq9uc3x — scenario_the_gold_rush_1925; indexed 7 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/city-lights/umc.cmc.6n59ydvc5tp08sgucbaovxogi — scenario_city_lights_1931; indexed 11 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/bonnie-and-clyde/umc.cmc.7kl9ddums5ph3oqt783kmja6q?l=nb — scenario_bonnie_and_clyde_1967; indexed 6 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/a-separation/umc.cmc.6xuqpuk6y220yqqd0p6jne5ip — scenario_a_separation_2011; indexed 4 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-night-of-the-hunter/umc.cmc.2qjprghmb4qrp4oi731s85cf2 — scenario_the_night_of_the_hunter_1955; indexed 6 months ago; Norwegian explicitly listed in subtitles.
+- https://tv.apple.com/no/movie/the-red-shoes/umc.cmc.tnbdzhus37tgju8xp3b2v4u9 — scenario_the_red_shoes_1948; indexed 5 months ago; Norwegian explicitly listed in subtitles.
+
+Exceptions:
+- https://tv.apple.com/no/movie/double-indemnity/umc.cmc.3joointkchb96eldsm3xu0hlo — English only, 5 months; no positive assertion.
+- https://tv.apple.com/no/movie/citizen-kane/umc.cmc.42bh02qjj9pwomt79n7ci0g6e?l=nb — exact page inaccessible; no positive assertion.
+- https://tv.apple.com/no/movie/dracula/umc.cmc.2gvp54wdmqy9xqy41vv94sw87 — exact page inaccessible; no positive assertion.
+- https://tv.apple.com/no/movie/do-the-right-thing/umc.cmc.lcpoq9lw7napkt74kemrkeha?l=nb — Norwegian omitted from displayed subtitles, 6 months; no positive assertion.
+- https://tv.apple.com/no/movie/the-maltese-falcon/umc.cmc.2h6et9ctdvrjoibkhkxqn3c5t — truncated subtitle list, 2 years; no positive assertion.
+- https://tv.apple.com/no/movie/the-lunchbox/umc.cmc.4olwlr963l4i0pc3p8721an1g — subtitle field empty, 1.4 years; no positive assertion.
+
+## Apple TV subtitle catalogue batch 6 — 2026-12-04
+
+10 exact Norwegian storefront pages reviewed; 8 explicitly list Norwegian subtitles, 2 do not. Subtitle-field retrieval reports crawled today. 127 Apple TV positives / 143 attempted; 453 positive routes overall. No playback, pricing or current entitlement verified. Only positive subtitle metadata changed; all existing links retained.
+
+- https://tv.apple.com/no/movie/brazil/umc.cmc.25tn9231aa7mzrvk4y5ssijqj?l=nb — scenario_brazil_1985; Norwegian (Norway).
+- https://tv.apple.com/no/movie/oldboy/umc.cmc.2q0xcgvjxb6i1c5dpkah6s7po?l=nb — scenario_oldboy_2003; No Norwegian in displayed subtitles; English, French, Spanish.
+- https://tv.apple.com/no/movie/coda/umc.cmc.3hqkbis4othcpslua41ljnjqu — scenario_coda_2021; Norwegian (SDH).
+- https://tv.apple.com/no/movie/the-host/umc.cmc.k1e6cehkytpyaw0ksg5l5paa — scenario_the_host_2006; No Norwegian in displayed subtitles; German (SDH).
+- https://tv.apple.com/no/movie/spider-man-into-the-spider-verse/umc.cmc.4a2ypxddplsdsahwxrc5fkz4x — scenario_spider_man_into_the_spider_verse_2018; Norwegian.
+- https://tv.apple.com/no/movie/soul/umc.cmc.6wle5itf2fkzl2gvlw9r14xcx — scenario_soul_2020; Norwegian.
+- https://tv.apple.com/no/movie/victoria/umc.cmc.15xup26lk8rl63custvlegllv — scenario_victoria_2015; Norwegian.
+- https://tv.apple.com/no/movie/the-seventh-seal/umc.cmc.1rovx26v5irut9bpkvqac83uj — scenario_the_seventh_seal_1957; Norwegian; copyright 1957, storefront release 2003.
+- https://tv.apple.com/no/movie/the-400-blows/umc.cmc.2a7t9kl0shxqqfyk1xcuwgwqw — scenario_the_400_blows_1959; Norwegian Bokmal.
+- https://tv.apple.com/no/movie/persona/umc.cmc.75cc4hugsyzg204nw5htn7hki — scenario_persona_1966; Norwegian; copyright 1966, storefront release 2018.
+
+## Apple TV subtitle catalogue batch 7 — 2026-12-04
+
+12 exact Norwegian storefront records reviewed, 10 explicitly list Norwegian subtitles. Subtitle-field retrieval reports crawl today. 137 Apple TV positive routes / 155 attempted; 463 positive routes overall. No current playback, pricing or entitlement verified. All previous links retained; exceptions below.
+
+- https://tv.apple.com/no/movie/nerve/umc.cmc.40bble6int3pkrpbz3l2fpd6j?l=nb — scenario_nerve_2016; Norwegian.
+- https://tv.apple.com/no/movie/true-romance/umc.cmc.3vh47uqbjaogzof2erqy1w27r?l=nb — scenario_true_romance_1993; Unconfirmed: subtitle field missing.
+- https://tv.apple.com/no/movie/dogville/umc.cmc.75dpjitjdklqnnzsi79m7p6st — scenario_dogville_2003; Norwegian.
+- https://tv.apple.com/no/movie/star-wars-stjernekrigen/umc.cmc.2o65qvudvwq1l1rqjlbyfszwn?l=nb — scenario_star_wars_1977; Norwegian.
+- https://tv.apple.com/no/movie/the-savages/umc.cmc.4zu4kjdfr99l3miwosqiq4nyl — scenario_the_savages_2007; Norwegian; copyright 2007, storefront release 2009.
+- https://tv.apple.com/no/movie/snow-white-and-the-seven-dwarfs/umc.cmc.5uuypkuso8d8hpir1y348k5n9 — scenario_snow_white_and_the_seven_dwarfs_1937; Norwegian subtitles and audio; copyright 1937.
+- https://tv.apple.com/no/movie/dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb/umc.cmc.5ljuxkgsnadlgpbjkpyb39zhf — scenario_dr_strangelove_1964; Norwegian; director and cast match, storefront release 2000.
+- https://tv.apple.com/no/movie/the-public-enemy/umc.cmc.47ry0z3iz6w165z2diht54uad — scenario_the_public_enemy_1931; Unconfirmed: Norwegian omitted from subtitle list.
+- https://tv.apple.com/no/movie/42nd-street/umc.cmc.6vxefdc9rpoo3wa59k7oikubs — scenario_42nd_street_1933; Norwegian; copyright 1933, storefront release 2014.
+- https://tv.apple.com/no/movie/smoke/umc.cmc.hvojsv7w2vlrnhzs0p0ix42r?l=nb — scenario_smoke_1995; Norwegian; copyright 1995, storefront release 2004.
+- https://tv.apple.com/no/movie/12-angry-men/umc.cmc.2w9gsodu34xfgr9wjpa4a3llb?l=nb — scenario_12_angry_men_1957; Norwegian.
+- https://tv.apple.com/no/movie/all-about-my-mother/umc.cmc.ttczvysh0yttws9xapvj7rer — scenario_all_about_my_mother_1999; Norwegian.
+
+## Apple TV subtitle catalogue batch 8 — 2026-12-04
+
+18 exact Norwegian storefront records attempted; 12 explicitly list Norwegian in the subtitle field. Indexed evidence 3–10 months old. 149 Apple TV positive routes / 173 attempted; 475 positive routes overall. No current playback, pricing or entitlement verified. All previous links preserved.
+
+- https://tv.apple.com/no/movie/force-majeure/umc.cmc.6mu0k0l7bx79ip9zeg8otoesd — scenario_force_majeure_2014; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/wings-of-desire/umc.cmc.5gbf979hprqpwjav1gclkmbc1 — scenario_wings_of_desire_1987; Norwegian (Norway); indexed 4 months; director and cast match, storefront year 2009.
+- https://tv.apple.com/no/movie/the-lost-weekend/umc.cmc.61xbqy50sm239dna4j2cs3ntq — scenario_the_lost_weekend_1945; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/the-man-who-wasnt-there/umc.cmc.76i5nse4v6pwkmutarnml0uis?l=nb — scenario_the_man_who_wasn_t_there_2001; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/frankenstein/umc.cmc.2lhlymoxsjrqr9phsp74z8op2 — scenario_frankenstein_1931; Norwegian; indexed 7 months.
+- https://tv.apple.com/no/movie/psycho/umc.cmc.4v3c9578iqv2wvizz23izdkx3 — scenario_psycho_1960; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/breakfast-at-tiffanys/umc.cmc.1koujdt79icsqlz8pmpcxx1nq — scenario_breakfast_at_tiffany_s_1961; Norwegian (Norway); indexed 4 months; director and cast match, storefront year 1992.
+- https://tv.apple.com/no/movie/lawrence-of-arabia/umc.cmc.2s4go74gbzljtyng2w5isg0ny?l=nb — scenario_lawrence_of_arabia_1962; Norwegian; indexed 5 months.
+- https://tv.apple.com/no/movie/barton-fink/umc.cmc.12rs5sdwm0ygn620x02dj425x — scenario_barton_fink_1991; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/reservoir-dogs/umc.cmc.7iuglffk5zzbfzcki63wclmdo — scenario_reservoir_dogs_1992; Unconfirmed: only English CC listed; indexed 5 months.
+- https://tv.apple.com/no/movie/i-fars-navn/umc.cmc.27ahnmqrtuxqxc2l47lpnflzw?l=nb — scenario_in_the_name_of_the_father_1993; Norwegian; indexed 4 months; director and cast match, storefront year 1994.
+- https://tv.apple.com/no/movie/apocalypto/umc.cmc.7knt9g5x8piqrp8u6isb8f1vb?l=nb — scenario_apocalypto_2006; Norwegian (Norway); indexed 3 months; copyright 2006.
+- https://tv.apple.com/no/movie/the-broken-circle-breakdown/umc.cmc.7bbg6kv1grjt8z1e6zek2cwiy?l=nb — scenario_the_broken_circle_breakdown_2012; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/the-great-beauty/umc.cmc.4iwwbrb2tskddpq9953tlgln1?l=nb — scenario_the_great_beauty_2013; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/sound-of-metal/umc.cmc.tq9fx7eigyh5vrzx484vbtvf?l=nb — scenario_sound_of_metal_2019; Norwegian; indexed 10 months; director and cast match, storefront year 2021.
+- https://tv.apple.com/no/movie/the-room-next-door/umc.cmc.41piqa7p033aipnykdqq35uaf?l=nb — scenario_the_room_next_door_2024; Norwegian; indexed 5 months.
+- https://tv.apple.com/no/movie/el-mariachi/umc.cmc.7izfmvsg6wc8iorn1xjm43aer — scenario_el_mariachi_1992; Norwegian (Norway); indexed 7 months; director and cast match, storefront year 1993.
+- https://tv.apple.com/no/movie/star-wars-klonene-angriper/umc.cmc.27tj6w4r4fpeziazh0cyza2bq?l=nb — scenario_star_wars_episode_ii_attack_of_the_clones_2002; Norwegian; indexed 4 months.
+
+## Apple TV subtitle catalogue batch 9 — 2026-12-04
+
+20 exact Norwegian storefront records attempted; 15 explicitly list Norwegian in the subtitle field. Positive indexed evidence 3 months to 1.2 years old. 164 Apple TV positive routes / 193 attempted; 490 positive routes overall. No current playback, pricing or entitlement verified. All previous links preserved.
+
+- https://tv.apple.com/no/movie/aliens/umc.cmc.65qmv8mospg448bevgyv8kjgf?l=nb — scenario_aliens_1986; Norwegian (Norway); indexed 4 months.
+- https://tv.apple.com/no/movie/dune/umc.cmc.2l7qj9p33t3jww1roxi8cgiw5?l=nb — scenario_dune_2021; Norwegian; indexed 3 months.
+- https://tv.apple.com/no/movie/sinners/umc.cmc.tl0hc0j1vx7nrrz89gxzxsx9 — scenario_sinners_2025; Norwegian; indexed 3 months.
+- https://tv.apple.com/no/movie/anora/umc.cmc.ka0xf4gk3tckil4x7x14hpcy?l=nb — scenario_anora_2024; Unconfirmed: subtitle field retrieval inaccessible; page indexed 10 months.
+- https://tv.apple.com/no/movie/fallen-leaves/umc.cmc.bcj90ocbylgr9501teozjeox — scenario_fallen_leaves_2023; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/parasite/umc.cmc.5j8t2blurpxgpnxeqtm15n8i1 — scenario_parasite_2019; Norwegian; indexed 3 months; copyright 2019, local release 2020.
+- https://tv.apple.com/no/movie/barbie/umc.cmc.3u6lep5fj0lq4f4lvvrntr9rh — scenario_barbie_2023; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/flow/umc.cmc.22galt2spi1jlic15bdjvf1mz?l=nb — scenario_flow_2024; Unconfirmed: no subtitle field found; indexed 4 months.
+- https://tv.apple.com/no/movie/manhattan/umc.cmc.2rp4a797gvmo1d8mwdn7sgicj?l=nb — scenario_manhattan_1979; Norwegian; indexed 10 months.
+- https://tv.apple.com/no/movie/amy/umc.cmc.2jhzj3f3ic3shrf0gt5450j9z?l=nb — scenario_amy_2015; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/requiem-for-a-dream/umc.cmc.rt99eoiffoybrsxilnrq0s32?l=nb — scenario_requiem_for_a_dream_2000; Norwegian; indexed 4 months; local release 2001, director and cast match.
+- https://tv.apple.com/no/movie/28-days-later/umc.cmc.6o1742rqdwxl2dxav5trdajut — scenario_28_days_later_2002; Norwegian; indexed 3 months; local release 2003, director and cast match.
+- https://tv.apple.com/no/movie/halloween/umc.cmc.3ucmuzhhu97vky5ss9shi57ba?l=nb — scenario_halloween_1978; Unconfirmed: Norwegian omitted; indexed 6 months.
+- https://tv.apple.com/no/movie/gone-with-the-wind/umc.cmc.yrquc45v8733x85h5klgxbeh — scenario_gone_with_the_wind_1939; Norwegian (Norway); indexed 4 months.
+- https://tv.apple.com/no/movie/good-time/umc.cmc.7950weot61ytepv84enkastys?l=nb — scenario_good_time_2017; Unconfirmed: truncated subtitle list; indexed 1.7 years.
+- https://tv.apple.com/no/movie/capernaum/umc.cmc.55s3m8r2p013chcv27tgiy1y2 — scenario_capernaum_2018; Norwegian; indexed 5 months.
+- https://tv.apple.com/no/movie/leaving-las-vegas/umc.cmc.6ra7h775b8guzeey79r5wn83n — scenario_leaving_las_vegas_1995; Norwegian explicitly listed in expanded subtitle field; indexed 1.2 years; copyright 1995, local release 1996.
+- https://tv.apple.com/no/movie/45-years/umc.cmc.1gs3u3qxifl3df42b9f3evt4 — scenario_45_years_2015; Norwegian; indexed 5 months.
+- https://tv.apple.com/no/movie/the-new-world/umc.cmc.6m2gcb5rryhdtk2ggitt6su1c?l=nb — scenario_the_new_world_2005; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/a-prophet/umc.cmc.jberoc7npdsgphgmihtpalkt — scenario_a_prophet_2009; Norwegian; indexed 4 months; local release 2010, matching cast and title.
+
+## Apple TV subtitle catalogue batch 10 — 2026-12-04
+
+20 exact Norwegian storefront records attempted; 14 explicitly list Norwegian in the subtitle field. Positive indexed evidence 3–9 months old. 178 Apple TV positive routes / 213 attempted; 504 positive routes overall. No current playback, pricing or entitlement verified. All previous links preserved.
+
+- https://tv.apple.com/no/movie/cafe-society/umc.cmc.2s8qrcm8jnb3i2l9ggl9noqnt — scenario_cafe_society_2016; Norwegian; indexed 3 months.
+- https://tv.apple.com/no/movie/mommy/umc.cmc.74ovwuq8bljn721votresylqv — scenario_mommy_2014; Norwegian Bokmal; indexed 9 months.
+- https://tv.apple.com/no/movie/somewhere/umc.cmc.5hjc9v8egzz4pye4qw600a1gf — scenario_somewhere_2010; Norwegian Bokmal (Norway); indexed 6 months.
+- https://tv.apple.com/no/movie/back-to-the-future/umc.cmc.1alygfljzpxrofhgpoa6mmjnb — scenario_back_to_the_future_1985; Unconfirmed: Norwegian omitted from subtitle list; indexed 6 months.
+- https://tv.apple.com/no/movie/the-matrix/umc.cmc.af8k9kcq9r1s1qmmdxpq4itn — scenario_the_matrix_1999; Norwegian; indexed 3 months.
+- https://tv.apple.com/no/movie/the-blair-witch-project/umc.cmc.4gek5q98zy7f5kjvm1ju6919f?l=nb — scenario_the_blair_witch_project_1999; Norwegian; indexed 7 months.
+- https://tv.apple.com/no/movie/sentimental-value/umc.cmc.qh7lq4wx36i46l4fwxycwkvz — scenario_sentimental_value_2025; Norwegian (SDH); indexed 3 months.
+- https://tv.apple.com/no/movie/one-battle-after-another/umc.cmc.66y1fmjq8p3jni6jntoj53id7?l=nb — scenario_one_battle_after_another_2025; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/mad-max-2-the-road-warrior/umc.cmc.6eaxo321g6k6dqcgyg00jmrfn — scenario_the_road_warrior_1981; Norwegian; indexed 5 months; copyright 1981, local release 1982.
+- https://tv.apple.com/no/movie/clerks/umc.cmc.3xrzh87m7i7k6p6cdtn04bhyx — scenario_clerks_1994; Norwegian; indexed 3 months; copyright 1994, local release 2012.
+- https://tv.apple.com/no/movie/all-we-imagine-as-light/umc.cmc.mii4ukvzatk6lwmsej6gm38m — scenario_all_we_imagine_as_light_2024; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/the-seed-of-the-sacred-fig/umc.cmc.97e99kk5cta2ni7ctuxk3zm3 — scenario_the_seed_of_the_sacred_fig_2024; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/the-secret-agent/umc.cmc.21554rd2m8oygfzk07s8l2flh?l=nb — scenario_the_secret_agent_2025; Norwegian; indexed 4 months; copyright 2025, local release 2026.
+- https://tv.apple.com/no/movie/the-eight-mountains/umc.cmc.5kq7jyd793nv80g5cif8kn4vx — scenario_the_eight_mountains_2022; Norwegian; indexed 4 months; copyright 2022, local release 2023.
+- https://tv.apple.com/no/movie/sirat/umc.cmc.4t3cxva0dloeyybv1vf786tzl?l=nb — scenario_sirat_2025; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/the-conformist/umc.cmc.2n0oznnii97liggm2zr52mouj — scenario_the_conformist_1970; Unconfirmed: only English subtitles listed; indexed 7 months.
+- https://tv.apple.com/no/movie/king-kong/umc.cmc.12lmiy110dcxushc08uidmnv9?l=nb — scenario_king_kong_1933; Norwegian; indexed 6 months; copyright 1933, local release 2005, Fay Wray cast.
+- https://tv.apple.com/no/movie/the-jazz-singer/umc.cmc.56xf9893yfczbnubvssvgj742?l=nb — scenario_the_jazz_singer_1927; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/flee/umc.cmc.17lcrpl370dsmjgnjzqsdkt4q — scenario_flee_2021; Norwegian; indexed 3 months.
+- https://tv.apple.com/no/movie/trollhunter/umc.cmc.5zz6fiyzy4srouv85jucrzlay — scenario_troll_hunter_2010; Norwegian (SDH); indexed 3 months.
+
+## Apple TV subtitle catalogue batch 11 — 2026-12-04
+
+20 exact Norwegian storefront records attempted; 15 explicitly list Norwegian in the subtitle field. Positive indexed evidence 3 months to 1.1 years old. 193 Apple TV positive routes / 233 attempted; 519 positive routes overall. No current playback, pricing or entitlement verified. All previous links preserved.
+
+- https://tv.apple.com/no/movie/den-fabelaktige-amelie-fra-montmartre/umc.cmc.3bum7tsq7nui4tlour7vsn19i?l=nb — scenario_amelie_2001; Unconfirmed: Norwegian omitted; indexed 4 months.
+- https://tv.apple.com/no/movie/the-motorcycle-diaries/umc.cmc.47805zd1xkgf8viootmuvymo8 — scenario_the_motorcycle_diaries_2004; Norwegian; indexed 5 months; copyright 2004, storefront 2007.
+- https://tv.apple.com/no/movie/the-brand-new-testament/umc.cmc.3krjs8h3on87juf5dzpp2mgp3 — scenario_the_brand_new_testament_2015; Norwegian; indexed 3 months.
+- https://tv.apple.com/no/movie/festen/umc.cmc.6rkhco9k4meqysxgtzo4z0pqz?l=nb — scenario_the_celebration_1998; Norwegian (Norway); indexed 4 months.
+- https://tv.apple.com/no/movie/touch-of-evil/umc.cmc.2pys6q5pfd609zvfinh0k2yab — scenario_touch_of_evil_1958; Unconfirmed: English and Swedish only; indexed 7 months.
+- https://tv.apple.com/no/movie/the-white-ribbon/umc.cmc.4cg8vt9k722l2fgeuvfb6488u — scenario_the_white_ribbon_2009; Norwegian; indexed 8 months; director and cast match, storefront 2022.
+- https://tv.apple.com/no/movie/cache/umc.cmc.7kas2fq0x4b5851hsi4hvu3xx — scenario_cache_2005; Norwegian; indexed 6 months; director and cast match, storefront 2022.
+- https://tv.apple.com/no/movie/ida/umc.cmc.3vkqemk9s5hgjxmftaspjj16l — scenario_ida_2013; Norwegian; indexed 4 months; copyright 2013, storefront 2014.
+- https://tv.apple.com/no/movie/cold-war/umc.cmc.2sbhusqi4r3zhvc80pyodzdv9 — scenario_cold_war_2018; Norwegian; indexed 9 months.
+- https://tv.apple.com/no/movie/the-double-life-of-veronique/umc.cmc.3lfn4gcne030ugfk6vkkot382 — scenario_the_double_life_of_veronique_1991; Norwegian Bokmal; indexed 4 months.
+- https://tv.apple.com/no/movie/three-colors-red/umc.cmc.503y3cu9kbre80e9lcvvp0fg1 — scenario_three_colours_red_1994; Norwegian Bokmal; indexed 1.1 years.
+- https://tv.apple.com/no/movie/elephant/umc.cmc.39q9ehc6lpx0r70oe8iwwmt39?l=nb — scenario_elephant_2003; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/the-rider/umc.cmc.38ccpc3e8z30aixdvkx7gj1mw — scenario_the_rider_2017; Norwegian; indexed 4 months; copyright 2017, storefront 2018.
+- https://tv.apple.com/no/movie/american-splendor/umc.cmc.32t38r974mqggq6824erryiyw?l=nb — scenario_american_splendor_2003; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/blue-is-the-warmest-color/umc.cmc.120heo114onnhkb4u2sbo143i?l=nb — scenario_blue_is_the_warmest_colour_2013; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/the-measure-of-a-man/umc.cmc.exkpmsno64ujzvmn5y86ctsz — scenario_the_measure_of_a_man_2015; Norwegian; indexed 4 months; copyright 2015, storefront 2016.
+- https://tv.apple.com/no/movie/the-man-without-a-past/umc.cmc.5vr8qaj02ae7hvwiaonm9b6ch — scenario_the_man_without_a_past_2002; Norwegian Bokmal; indexed 5 months.
+- https://tv.apple.com/no/movie/annette/umc.cmc.vrikbr8h6mn7q6uwtggjp7ju — scenario_annette_2021; Norwegian; indexed 1.1 years.
+- https://tv.apple.com/no/movie/a-hero/umc.cmc.45eo68vr9ommfkl7w8x0hu3fv?l=nb — scenario_a_hero_2021; Unconfirmed: exact page inaccessible.
+- https://tv.apple.com/no/movie/secrets--lies/umc.cmc.56zgjxlify8ar384x3l0t4bpx?l=nb — scenario_secrets_and_lies_1996; Norwegian Bokmal; indexed 4 months.
+
+## Apple TV subtitle catalogue batch 12 — 2026-12-04
+
+Final 28 exact Norwegian storefront URLs attempted; 13 explicitly list Norwegian subtitles. Positive indexed evidence 3 months to 1.2 years old. 206 Apple TV positives / 261 attempted; 55 without positive confirmation; 532 positive routes overall. All Apple TV URLs attempted, not all readable. No current playback, pricing or entitlement verified. All previous links preserved.
+
+- https://tv.apple.com/no/movie/das-cabinet-des-dr-caligari/umc.cmc.66a8vrjuuwgni43wzc5nsrek4?l=nb — scenario_the_cabinet_of_dr_caligari_1920; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/the-umbrellas-of-cherbourg/umc.cmc.y1npvc8belb4rh1kzzermmwd — scenario_the_umbrellas_of_cherbourg_1964; Norwegian; indexed 1.1 years.
+- https://tv.apple.com/no/movie/generalen/umc.cmc.6de1w3fmaggxhxfpen10h62th?l=nb — scenario_the_general_1926; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/the-passion-of-joan-of-arc/umc.cmc.6mn8qf7mz97nmlbsoa332r0hq — scenario_the_passion_of_joan_of_arc_1928; Norwegian; indexed 6 months.
+- https://tv.apple.com/no/movie/nosferatu-eine-symphonie-des-grauens/umc.cmc.3txkoj5nr5rt0bxk3pofow1by?l=nb — scenario_nosferatu_1922; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/metropolis/umc.cmc.77qb1mzju1ufshb6ztfi51gbu — scenario_metropolis_1927; Norwegian; indexed 6 months.
+- https://tv.apple.com/no/movie/m/umc.cmc.4k3awgjtmwousdfm5fv9xiig7 — scenario_m_1931; Unconfirmed: no subtitle field; indexed 4 months.
+- https://tv.apple.com/no/movie/rashomon/umc.cmc.5ol8tzkoqwrs8amaqlf57plu7 — scenario_rashomon_1950; Norwegian; indexed 5 months; copyright 1950, storefront 2011.
+- https://tv.apple.com/no/movie/tokyo-story/umc.cmc.2uou0pg9gyn4tc895xtxwpmxs?l=nb — scenario_tokyo_story_1953; Norwegian; indexed 6 months; copyright 1953, storefront 2018.
+- https://tv.apple.com/no/movie/seven-samurai/umc.cmc.3j1e4hzd95tf9vtnjot79gwbp — scenario_seven_samurai_1954; Norwegian; indexed 3 months; copyright 1954, storefront 2015.
+- https://tv.apple.com/no/movie/happening/umc.cmc.4ux8qtrlctcr4qwu5vuyml28y — scenario_happening_2021; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/four-daughters/umc.cmc.2w0e69fi3whlh10e4y1q80wl3 — scenario_four_daughters_2023; Norwegian; indexed 3 months; copyright 2023, storefront 2024.
+- https://tv.apple.com/no/movie/my-own-private-idaho/umc.cmc.1l2mq35y11y7yni7dcb9jnqmp?l=nb — scenario_my_own_private_idaho_1991; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/sex-lies-and-videotape/umc.cmc.69ssl29s0kt39dn7yk41h7k60?l=nb — scenario_sex_lies_and_videotape_1989; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/dancer-in-the-dark/umc.cmc.13emt0jncyo7p2ng60v0j93y — scenario_dancer_in_the_dark_2000; Norwegian; indexed 6 months.
+- https://tv.apple.com/no/movie/police-story/umc.cmc.2da13mt8to8420h87it6yi6br — scenario_police_story_1985; Norwegian; indexed 5 months; director and cast match, storefront 2018, copyright 1993.
+- https://tv.apple.com/no/movie/beasts-of-the-southern-wild/umc.cmc.30cflb31h1szx1vpgvs6ff7m8 — scenario_beasts_of_the_southern_wild_2012; Norwegian Bokmal; indexed 9 months.
+- https://tv.apple.com/no/movie/night-of-the-living-dead/umc.cmc.5yxg24w94798nq94xsgd2hisv — scenario_night_of_the_living_dead_1968; Unconfirmed: Norwegian omitted; indexed 4 months.
+- https://tv.apple.com/no/movie/kitchen-stories/umc.cmc.1k8q6vhj7ok984umq7gbcwjuw — scenario_kitchen_stories_2003; Unconfirmed: no subtitle field; indexed 4 months.
+- https://tv.apple.com/no/movie/ga-og-se/umc.cmc.3eb5vzooka0je73d5ru7e6bbt?l=nb — scenario_come_and_see_1985; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/ringu/umc.cmc.17ik6igs9j73uzjdjkkgizgv9?l=nb — scenario_ringu_1998; Norwegian; indexed 3 months; copyright 1998, storefront 2001.
+- https://tv.apple.com/no/movie/the-little-sister/umc.cmc.6uuycav1djq1gssatag6emnqu — scenario_the_little_sister_2025; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/on-the-adamant/umc.cmc.4fl330u15tfbrdb9kvxaeqw16 — scenario_on_the_adamant_2023; Norwegian; indexed 1.2 years; director and title match, storefront 2024.
+- https://tv.apple.com/no/movie/father-mother-sister-brother/umc.cmc.4gc839mlciax6zjcxzovu1hae?l=nb — scenario_father_mother_sister_brother_2025; Unconfirmed: page inaccessible.
+- https://tv.apple.com/no/movie/collective/umc.cmc.iwnl7n111ztb91m0flp0ocd8 — scenario_collective_2020; Unconfirmed: no subtitle field; indexed 4 months.
+- https://tv.apple.com/no/movie/a-pigeon-sat-on-a-branch-reflecting-on-existence/umc.cmc.1uc6ux3mln3k2mfr4qbylh1q7 — scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014; Norwegian; indexed 4 months.
+- https://tv.apple.com/no/movie/pariah/umc.cmc.3gmlq2jx3dt54u489piehcz2y — scenario_pariah_2011; Unconfirmed: English CC and Thai only; indexed 3 months.
+- https://tv.apple.com/no/movie/filmworker/umc.cmc.2ezc7es8zc20a2duxyqacu07n?l=nb — scenario_filmworker_2017; Unconfirmed: page inaccessible.
+
+## Viaplay Store subtitle catalogue — 2026-12-04
+
+All ten registered Norwegian storefront pages explicitly list Norwegian under subtitles. Indexed evidence 4–11 months old. 542 positive routes overall. No current playback, pricing or entitlement verified. All previous links retained.
+
+- https://viaplay.no/store/paterson-2016 — scenario_paterson_2016; Norwegian explicitly listed under subtitles; indexed 8 months ago.
+- https://viaplay.no/store/being-john-malkovich-1999 — scenario_being_john_malkovich_1999; Norwegian explicitly listed under subtitles; indexed 10 months ago.
+- https://viaplay.no/store/under-sanden-2015 — scenario_land_of_mine_2015; Norwegian explicitly listed under subtitles; indexed 7 months ago.
+- https://viaplay.no/store/the-house-that-jack-built-2018 — scenario_the_house_that_jack_built_2018; Norwegian explicitly listed under subtitles; indexed 11 months ago.
+- https://viaplay.no/store/crash-2004 — scenario_crash_2004; Norwegian explicitly listed under subtitles; indexed 5 months ago.
+- https://viaplay.no/store/furiosa-a-mad-max-saga-2024 — scenario_furiosa_a_mad_max_saga_2024; Norwegian explicitly listed under subtitles; indexed 4 months ago.
+- https://viaplay.no/store/killers-of-the-flower-moon-2023 — scenario_killers_of_the_flower_moon_2023; Norwegian explicitly listed under subtitles; indexed 5 months ago.
+- https://viaplay.no/store/boyz-n-the-hood-1991 — scenario_boyz_n_the_hood_1991; Norwegian explicitly listed under subtitles; indexed 5 months ago.
+- https://viaplay.no/store/scarface-1932 — scenario_scarface_1932; Norwegian explicitly listed under subtitles; indexed 8 months ago.
+- https://viaplay.no/store/boys-dont-cry-1999 — scenario_boys_dont_cry_1999; Norwegian explicitly listed under subtitles; indexed 10 months ago.
+
+## Filmoteket curated catalogue cross-check — 2026-12-04
+
+The official Sight and Sound list (https://filmoteket.no/Films/FilmList/53, indexed four months ago) links to Nosferatu (1922), https://filmoteket.no/film/190896. The individual page was retrievable from an indexed copy 1.3 years old; title, year, F.W. Murnau and 94-minute edition match. Added as an additional library route, not a new unique free film ID (Plex already registered). The Filmoteket provider-level subtitle policy applies, not individually verified subtitle tracks. No current playback or library entitlement verified. Prior links preserved; 127 registered no-cost routes under the previous counting convention, 95 Filmoteket routes and 543 routes with positive subtitle information under that convention.
+
+Deferred candidates from official Filmperler list (https://filmoteket.no/Films/FilmList/14, indexed four months ago):
+- scenario_the_seed_of_the_sacred_fig_2024 — https://filmoteket.no/film/196158 (2024).
+- scenario_four_daughters_2023 — https://filmoteket.no/film/195913 (2023).
+- scenario_birds_of_passage_2018 — https://filmoteket.no/film/193035 (2018).
+The list supplied exact direct links and matching titles/years, but individual pages could not be retrieved. Do not count or publish these as free routes until individual catalogue pages can be verified. Full catalogue export was not accessible; this is a curated-list cross-check, not a complete inventory.
+
+## Filmoteket catalogue-only leads — 2026-12-04
+
+The three deferred titles are still listed in the official Filmperler collection (https://filmoteket.no/Films/FilmList/14; search index two weeks old, detailed linked snapshot four months old). Each exact link was retried unsuccessfully. Instead of discarding useful official catalogue links, display these three as explicitly unconfirmed catalogue-only leads in the film panel, in all four languages. Do not count them in free-film filters or positive subtitle totals; suppress individual subtitle labels for these leads. 127 registered no-cost routes and 543 positive subtitle-information routes remain unchanged under the existing convention; three separate catalogue leads. No current borrowing or playback verification. Existing library and archive rows unchanged. Static insertion and label checks passed; runtime checks pending.
+
+## Filmoteket direct title match — 2026-12-04
+
+- Psychobitch (2019), scenario_psychobitch_2019: https://filmoteket.no/film/196078 — official individual film page, indexed last month; director Martin Lund, 109 min, Norwegian spoken language. Matched against the existing commercial registry and scenario seed. First library/free route for this film. Provider-level subtitle policy applies, not an individual track assertion. No playback or library entitlement verified. The three previously deferred catalogue-only links were retried and remain inaccessible; do not promote them. All previous records preserved. Under the existing counting convention: 128 registered no-cost routes, 544 positive subtitle-information routes (including provider-level policy), three separate catalogue-only leads and 636 total registered links including leads. Static insertion check passed; runtime checks pending.
+
+## Filmoteket classics and Ghibli cross-check — 2026-12-04
+
+- Brief Encounter (1945), scenario_brief_encounter_1945: https://filmoteket.no/film/193079 — official individual page, indexed nine months ago; David Lean, 82 min, title/year match the film-history profile. Source collection https://filmoteket.no/Films/FilmList/58.
+- Princess Mononoke (1997), scenario_princess_mononoke_1997: https://filmoteket.no/film/195234 — official individual page, indexed five months ago; Hayao Miyazaki, 137 min, title/year match commercial registry. Source collection https://filmoteket.no/Films/FilmList/54.
+Both individual pages include Norwegian-market library loan interface; no live playback or loan entitlement verified. Provider-level Norwegian subtitle policy, not individual track verification. Three prior catalogue-only leads remain unchanged after unsuccessful retrieval attempts. Other individual film pages lacking a matched academy ID excluded. Exact insertion and ID/URL duplicate checks passed; runtime tests pending. Under the previous counting convention: 130 registered no-cost routes, 546 positive subtitle-information routes, three separate catalogue-only leads, 638 total registered links including leads.
+
+## Filmoteket animation, documentary and horror — 2026-12-04
+
+- Flow (2024), scenario_flow_2024: https://filmoteket.no/film/195979 — individual provider page indexed last month, Gints Zilbalodis, 84 min. No dialogue per https://filmoteket.no/news/426; provider-level subtitle policy is not proof of a subtitle track and subtitles may be unnecessary.
+- Searching for Sugar Man (2012), scenario_searching_for_sugar_man_2012: https://filmoteket.no/film/170224 — individual provider page indexed last month, Malik Bendjelloul, 82 min, English.
+- Halloween (1978), scenario_halloween_1978: https://filmoteket.no/film/196012 — individual provider page indexed two months ago, John Carpenter, 91 min, English; library login form visible.
+All three matched existing commercial registry IDs and had no prior free entries. Pages explicitly indicate Norwegian regional restriction. Provider-level subtitle policy only; playback and individual borrowing entitlement not verified. Other direct pages excluded without confirmed academy identity. Exact insertion and duplicate checks passed. Under existing counting convention: 133 registered no-cost routes, 549 positive subtitle-information routes including provider-level labels (not individual tracks), three separate catalogue-only leads, 641 total registered links including leads. Runtime tests pending.
+
+## Free-first candidate queue — 2026-12-04
+
+No additional direct film pages with both an academy identity and confirmed provider evidence were found in this pass. Do not increment viewing or subtitle totals.
+
+- scenario_evil_does_not_exist_2023: official Filmoteket editorial page https://filmoteket.no/news/506 (published 2026-10-01) and catalogue https://filmoteket.no/Films/FilmList/14 list Hjortestien (2023). Exact title-page URL not retrievable.
+- scenario_the_gleaners_and_i_2000: official Filmoteket homepage https://filmoteket.no/ and new releases https://filmoteket.no/Films/FilmList/2 list the film in recent search snapshots; older linked snapshots do not show it. Await exact individual page.
+- scenario_paterson_2016: https://www.playpilot.com/no/movie/paterson/ lists Cineast, but outbound redirect failed; no direct provider evidence.
+- scenario_the_piano_1993: https://filmsok.no/film/the-piano-1993/ reports Cineasterna and Rakuten TV as free options, observation claimed 2026-11-30. Direct provider URLs not established; do not add.
+
+Plex individual pages for Oldboy, The Host, The Lobster, Mommy, Force Majeure, A Separation, Tangerine and Paterson could not be retrieved; no inference about availability. Official Filmoteket catalogue pages for other films without matched academy IDs were excluded. Existing entries unchanged: 133 registered no-cost routes, 549 positive subtitle-information routes (including provider-level policy), three catalogue-only leads, 641 registered links under existing convention.
+
+## Filmoteket direct catalogue follow-up — 2026-12-04
+
+- A Monster Calls (2016), scenario_a_monster_calls_2016: https://filmoteket.no/film/182333 — indexed individual Filmoteket page crawled last month, J.A. Bayona, 101 minutes, English, Norwegian regional restriction. Existing commercial ID matched; first library route. Provider-level subtitle policy, not individual subtitle track evidence. No live playback or entitlement check. The current Filmoteket front page and recent catalogue search snapshots still list Hjortestien and The Gleaners & I but no exact individual URLs were retrieved. Paterson and The Piano direct library URLs remain unverified. Prior entries retained; 134 registered no-cost routes, 550 positive subtitle-information routes under previous convention, three catalogue-only leads, 642 registered links including leads. Exact insertion and duplicate checks passed, runtime tests pending.
+
+## Filmoteket Metropolis — 2026-12-04
+
+- Metropolis (1927), scenario_metropolis_1927: https://filmoteket.no/film/181524 — individual provider page indexed last month, Fritz Lang, 153 minutes, no spoken dialogue, Norwegian regional restriction. First registered free route for the existing commercial ID. Provider-level subtitle policy only; no individual intertitle/subtitle track or playback verified. Hjortestien and The Gleaners & I remain visible in newer official list search snapshots, but retrievable linked snapshots are older and exact detail URLs remain unconfirmed. Existing records preserved. Under previous counting convention: 135 no-cost routes, 551 routes with positive subtitle information including provider policy, three catalogue-only leads, 643 total including leads. Static ID/URL and insertion checks passed; runtime pending.
+
+## Plex catalogue follow-up — 2026-12-04
+
+- Good Time (2017), scenario_good_time_2017: https://watch.plex.tv/no/movie/good-time — indexed exact Norwegian-language provider page two months old, 101 min, Benny and Josh Safdie, explicitly Se gratis. First registered no-cost route for this ID. Direct open failed, but search-indexed individual page and current Plex on-demand list agree.
+- It's a Wonderful Life (1946), scenario_it_s_a_wonderful_life_1946: https://watch.plex.tv/no/movie/its-a-wonderful-life-1946?context.unit=HC — indexed individual provider page last week, Frank Capra, 106 min, explicitly Se gratis; already has Filmoteket. Additional route, not new unique film.
+Current Plex catalogue https://watch.plex.tv/no/on-demand also lists both as free. Locale does not guarantee Norwegian playback rights. No playback or Norwegian subtitles verified. The Brutalist and True Romance remain deferred pending direct title evidence; no new Filmoteket detail pages verified. Under previous counting convention: 137 registered no-cost routes, 551 positive subtitle-information routes, three catalogue-only leads, 645 links including leads. Exact insertion and duplicate checks passed; runtime checks pending.
+
+## Plex free catalogue — 2026-12-04
+
+- Detachment (2011), scenario_detachment_2011: https://watch.plex.tv/no/movie/detachment-2011?context.unit=HC — Tony Kaye, 97 min, indexed four days ago, explicitly Se gratis.
+- The Battle of Algiers (1966), scenario_the_battle_of_algiers_1966: https://watch.plex.tv/no/movie/the-battle-of-algiers — Gillo Pontecorvo, 121 min, indexed two months ago, explicitly Se gratis; also in https://watch.plex.tv/no/on-demand/category/war (indexed two days ago). Identity matched to existing film history profile.
+- The Brand New Testament (2015), scenario_the_brand_new_testament_2015: https://watch.plex.tv/no/movie/the-brand-new-testament-2015 — Jaco Van Dormael, 114 min, indexed two weeks ago, explicitly Se gratis.
+All three are first registered no-cost routes by existing ID. Norwegian locale does not guarantee regional playback. Norwegian subtitle tracks not verified. The Host (2013) and The Hunt (2016) are wrong-year matches and excluded. Other free catalogue hits without confirmed academy IDs excluded. Prior records unchanged. Under the existing counting convention: 140 no-cost routes, 551 routes with positive subtitle information, three catalogue-only leads, 648 registered links including leads. Static ID/URL and preservation checks passed; runtime checks pending.
+
+## Plex romance catalogue cross-check — 2026-12-04
+
+- Brief Encounter (1945), scenario_brief_encounter_1945: https://watch.plex.tv/no/movie/brief-encounter — indexed individual page two months old, David Lean, 82 min, explicitly Se gratis.
+- Blue Is the Warmest Colour (2013), scenario_blue_is_the_warmest_colour_2013: https://watch.plex.tv/no/movie/blue-is-the-warmest-colour — indexed individual page last month, Abdellatif Kechiche, 179 min, explicitly Se gratis.
+Both also appear in https://watch.plex.tv/no/on-demand/category/romance (indexed today); both already have Filmoteket entries, so these are two additional routes, zero new unique free IDs. Norwegian playback and subtitles not verified. True Romance and The Brutalist appear in today's https://watch.plex.tv/no/on-demand free catalogue, but individual pages could not be opened; keep deferred. Sunrise (1927) and The Piano Teacher (2001) have free individual Plex pages but no matching ID established in inspected registry, seed or named profile; excluded. Hjortestien and The Gleaners & I still have Filmoteket catalogue evidence but no direct URLs established. Prior records preserved; under previous counting convention 142 no-cost routes, 551 positive subtitle-information routes, three separate catalogue-only leads, 650 total registered links including leads. Static duplicate and preservation checks passed; runtime pending.
+
+## Filmoteket Kitchen Stories — 2026-12-04
+
+- Kitchen Stories / Salmer fra kjøkkenet (2003), scenario_kitchen_stories_2003: https://filmoteket.no/film/32168 — indexed individual provider page crawled three months ago, Bent Hamer, 92 minutes, Norwegian and Swedish dialogue, Norwegian regional restriction. First library route for existing Apple TV registry ID. General provider subtitle policy only; individual subtitle tracks and playback unverified. No duplicate URLs or IDs added. Under previous counting convention: 143 no-cost routes, 552 routes with positive subtitle information including provider-level policy, three catalogue-only leads, 651 registered links including leads. Plex free catalogue search results list True Romance and The Brutalist, but opened snapshots are older and one shows Switzerland as the regional context; do not infer Norwegian availability. Existing integrated release candidate unchanged while its CI runs.
+
+## Plex Boyhood — 2026-12-04
+
+- Boyhood (2014), scenario_boyhood_2014: https://watch.plex.tv/no/movie/boyhood — indexed exact Norwegian-language individual page, three months old, Richard Linklater, 165 min, explicitly Se gratis. Also listed as Gratis in the Norwegian-language Plex drama collection https://watch.plex.tv/no/on-demand/category/drama?context.groupID=activityFeed&context.groupIndex=0&context.itemIndex=11&context.page=profileRatingsAndReviews (indexed six days ago). Direct open failed. Third-party https://filmsok.no/film/boyhood-2014/ (claimed observation 2026-11-29) lists paid providers only, so regional playback remains particularly uncertain. Registry entry is catalogue evidence, not verified Norwegian entitlement; no subtitle assertion. First registered no-cost route by existing ID. Winter's Bone remains deferred: Danish individual page and Norwegian mystery collection show free, but exact Norwegian detail pages failed. Filmoteket Hjortestien and The Gleaners & I remain in recent lists without retrievable direct detail URLs. Static duplicate and preservation checks passed. Under previous counting convention: 144 no-cost catalogue routes, 552 positive subtitle-information routes, three separate catalogue-only leads, 652 total links including leads. Integrated PR #992 unchanged; runtime checks pending.
