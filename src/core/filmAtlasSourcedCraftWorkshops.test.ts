@@ -1,3 +1,4 @@
+import { norwegianCanonStrategyReflection } from "../ui/data/norwegianCanonStrategyReflection.js";
 import { norwegianCanonSourceWorkshops } from "../ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -2703,5 +2704,17 @@ test("Every Norwegian alternative has distinct localized choice consequences wit
     }
     assert.equal(consequences.length, 192);
     assert.equal(new Set(consequences).size, 192, language + ": repeated consequence feedback");
+  }
+});
+
+test("Every Norwegian provisional workshop has one distinct cross-decision reflection in each language", () => {
+  assert.deepEqual(Object.keys(norwegianCanonStrategyReflection).sort(), norwegianCanonSourceWorkshops.map(w => w.scenarioId).sort());
+  for (const language of FILMWORK_LANGUAGES) {
+    const prompts = norwegianCanonSourceWorkshops.map(workshop => {
+      const prompt = norwegianCanonStrategyReflection[workshop.scenarioId]?.[language];
+      assert.ok(prompt && prompt.trim().length > 50 && prompt.trim().endsWith("?"), workshop.scenarioId + ":" + language);
+      return prompt;
+    });
+    assert.equal(new Set(prompts).size, 32);
   }
 });
