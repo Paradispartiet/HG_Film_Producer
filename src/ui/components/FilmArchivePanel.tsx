@@ -3,6 +3,9 @@ import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 
 type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official" | "ad-supported"; readonly reviewedOn?: string; readonly norwegianSubtitlesListed?: boolean; readonly catalogueOnly?: boolean };
 const films: readonly ArchiveFilm[] = [
+  {"id":"scenario_evil_does_not_exist_2023","title":"Evil Does Not Exist","year":2023,"provider":"Filmoteket","url":"https://filmoteket.no/news/506","market":"no","kind":"library","catalogueOnly":true,"reviewedOn":"2026-12-05"},
+  {"id":"scenario_the_gleaners_and_i_2000","title":"The Gleaners and I","year":2000,"provider":"Filmoteket","url":"https://filmoteket.no/Films/FilmList/2","market":"no","kind":"library","catalogueOnly":true,"reviewedOn":"2026-12-05"},
+  {"id":"scenario_pather_panchali_1955","title":"Pather Panchali","year":1955,"provider":"Plex","url":"https://watch.plex.tv/movie/pather-panchali-1955","market":"no","kind":"ad-supported","catalogueOnly":true,"reviewedOn":"2026-12-05"},
   {"id":"scenario_orochi_1925","title":"Orochi","year":1925,"provider":"Film Preservation Society / YouTube","url":"https://www.youtube.com/watch?v=ZjrGXlYh_vE","edition":"English subtitles · source claims Japanese public domain; completeness unverified","kind":"unconfirmed","reviewedOn":"2026-12-05"},
   {"id":"scenario_attack_on_a_china_mission_bluejackets_to_the_rescue_1900","title":"Attack on a China Mission","year":1900,"provider":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File:Attack_on_a_China_Mission_(1900).webm","edition":"1 min 9 s · surviving material","kind":"excerpt","reviewedOn":"2026-12-05"},
   {"id":"scenario_fish_tank_2009","title":"Fish Tank","year":2009,"provider":"Plex","url":"https://watch.plex.tv/no/movie/fish-tank","edition":"117 min · earlier free listing; current availability uncertain","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
@@ -207,6 +210,7 @@ const copy = {
     "note": "Registrerte visningssider, ikke bekreftet avspilling. Biblioteklån krever lånekort hos et deltakende bibliotek og ledig lånekvote. Arkivets vilkår og geografiske begrensninger gjelder.",
     "library": "Gratis med lånekort",
     "catalogueOnly": "Oppført i katalogen – lån ikke bekreftet",
+    "catalogueOffer": "Oppført i katalogen – tilgjengelighet ikke bekreftet",
     "norwegianSubtitlesListed": "Norske undertekster oppgitt",
     "norwegianSubtitlesProviderPolicy": "Norsk tekst ifølge leverandøren",
     "cineastNote": "Velg hjemmebiblioteket ditt hos Cineast. Tilgang avhenger av bibliotekets avtale og lånekvote.",
@@ -221,6 +225,7 @@ const copy = {
     "note": "Registered viewing pages, not confirmed playback. Library loans require a participating library card and remaining loan allowance. Archive terms and regional restrictions apply.",
     "library": "Free with library card",
     "catalogueOnly": "Listed in catalogue – borrowing unconfirmed",
+    "catalogueOffer": "Listed in catalogue – availability unconfirmed",
     "norwegianSubtitlesListed": "Norwegian subtitles listed",
     "norwegianSubtitlesProviderPolicy": "Norwegian subtitles according to provider",
     "cineastNote": "Choose your home library in Cineast. Access depends on the library agreement and loan allowance.",
@@ -235,6 +240,7 @@ const copy = {
     "note": "Pages de visionnage recensées, lecture non confirmée. Le prêt nécessite une carte de bibliothèque participante et un quota disponible. Conditions et restrictions géographiques des archives applicables.",
     "library": "Gratuit avec carte de bibliothèque",
     "catalogueOnly": "Au catalogue – prêt non confirmé",
+    "catalogueOffer": "Au catalogue – disponibilité non confirmée",
     "norwegianSubtitlesListed": "Sous-titres norvégiens indiqués",
     "norwegianSubtitlesProviderPolicy": "Sous-titres norvégiens selon le fournisseur",
     "cineastNote": "Sélectionnez votre bibliothèque de rattachement dans Cineast. L’accès dépend de son abonnement et du quota de prêt.",
@@ -249,6 +255,7 @@ const copy = {
     "note": "Páginas de visualização registadas, reprodução não confirmada. O empréstimo exige um cartão de biblioteca participante e quota disponível. Aplicam-se as condições e restrições geográficas do arquivo.",
     "library": "Grátis com cartão de biblioteca",
     "catalogueOnly": "No catálogo – empréstimo não confirmado",
+    "catalogueOffer": "No catálogo – disponibilidade não confirmada",
     "norwegianSubtitlesListed": "Legendas em norueguês indicadas",
     "norwegianSubtitlesProviderPolicy": "Legendas em norueguês segundo o fornecedor",
     "cineastNote": "Selecione a sua biblioteca de origem no Cineast. O acesso depende do acordo da biblioteca e da quota de empréstimos.",
@@ -287,8 +294,8 @@ export function FilmArchivePanel({ filmId, title, year, language, market }: {
   if (!entries.length) return null;
   const ui = copy[language];
   return <div className="film-info-archive">
-    <h4>{entries.some(isFullFilm) ? ui.heading : entries.some(film => film.catalogueOnly) ? ui.catalogueOnly : entries.some(film => film.kind === "unconfirmed") ? ui.unconfirmed : ui.excerpt}</h4>
-    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{film.catalogueOnly ? ui.catalogueOnly : ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : film.provider === "Filmoteket" && !film.catalogueOnly ? " · " + ui.norwegianSubtitlesProviderPolicy : ""} ↗</a>)}</div>
+    <h4>{entries.some(isFullFilm) ? ui.heading : entries.some(film => film.catalogueOnly) ? (entries.some(film => film.catalogueOnly && film.kind !== "library") ? ui.catalogueOffer : ui.catalogueOnly) : entries.some(film => film.kind === "unconfirmed") ? ui.unconfirmed : ui.excerpt}</h4>
+    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{film.catalogueOnly ? (film.kind === "library" ? ui.catalogueOnly : ui.catalogueOffer) : ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : film.provider === "Filmoteket" && !film.catalogueOnly ? " · " + ui.norwegianSubtitlesProviderPolicy : ""} ↗</a>)}</div>
     <p className="film-info-note">{ui.note}{entries.some(film => film.provider === "Cineast") ? " " + ui.cineastNote : ""}</p>
   </div>;
 }
