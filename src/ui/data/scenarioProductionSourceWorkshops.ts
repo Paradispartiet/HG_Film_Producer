@@ -1,3 +1,4 @@
+import { applyInternationalWorkshopDepth } from "./internationalWorkshopDepth.js";
 import { norwegianCanonSourceWorkshops } from "./scenarioProductionSourceWorkshopsNorwegianCanon.js";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage.js";
 import { postwarSourceWorkshops } from "./scenarioProductionSourceWorkshopsPostwar.js";
@@ -18392,7 +18393,7 @@ const workshops: readonly SourceBackedCaseWorkshop[] = [
   ...norwegianCanonSourceWorkshops
 ] as const;
 
-export const SOURCE_BACKED_CASE_WORKSHOPS: readonly SourceBackedCaseWorkshop[] = workshops;
+export const SOURCE_BACKED_CASE_WORKSHOPS: readonly SourceBackedCaseWorkshop[] = workshops.map(applyInternationalWorkshopDepth);
 
 export function getSourceBackedCaseWorkshop(
   scenarioId: string
@@ -18400,7 +18401,7 @@ export function getSourceBackedCaseWorkshop(
   const canonicalId = scenarioId === "scenario_jeanne_dielman_1975"
     ? "scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975"
     : scenarioId;
-  return workshops.find((workshop) => workshop.scenarioId === canonicalId);
+  return SOURCE_BACKED_CASE_WORKSHOPS.find((workshop) => workshop.scenarioId === canonicalId);
 }
 
 export function isBestSupportedWorkshopOption(
