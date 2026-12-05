@@ -155,3 +155,8 @@ Two original, quiet four-second synthetic sound studies: Ni liv (same footsteps 
 ### Interactive laboratory coverage (4.4)
 
 All 32 provisional Norwegian film workshops now have exactly one interactive lab. The 11 original specialized labs are unchanged. The other 21 use film-specific symbolic storyboard cards, localized labels and interpretations, with six reversible comparison modes: omission, opening order, relative emphasis, overlapping dialogue, visually represented ambient mix and pause duration. The mix and dialogue comparisons are visual representations, not audio playback. Original illustrations are not film stills. No scoring, recording or storage. Data validation checks full disjoint coverage, and regression/browser assertions cover each visible parameter, localization and unchanged storage. Full CI and independent editorial review pending; stacked on 4.3.
+
+
+### Film-specific storyboard art (4.5, first batch)
+
+Eight workshop sequences receive 24 original, hand-authored vector compositions: Laila, Sult, An-Magritt, Orions belte, X, Veiviseren, De uskyldige, and Ellos eatnu. Palettes, settings, silhouettes, props and framing differ per film. The drawings are schematic teaching illustrations, not film stills or claims about the original production. Existing comparison modes, copy, storage and question IDs are unchanged; remaining 13 storyboard labs and 11 specialized labs retain their previous art. Regression and browser assertions require exact scope, distinct compositions and identical SVG content when moving or omitting a frame. CI and visual/editorial review pending. Stacked on 4.4.

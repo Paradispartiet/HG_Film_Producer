@@ -1,4 +1,6 @@
 import {useState} from "react";
+import { NorwegianCanonStoryboardArt } from "./NorwegianCanonStoryboardArt";
+import { getNorwegianStoryboardArt } from "../../core/norwegianCanonStoryboardArt";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import { comparisonLayout, type ComparisonLab, type ComparisonVariant } from "../../core/norwegianCanonComparisonLab";
 type Pair=readonly [string,string];
@@ -28,8 +30,9 @@ function Motif({icon,level}:{icon:string;level:number}){
  <><rect x="39" y="26" width="42" height="32" rx="4" fill="#c6a77e"/><path d="M39 26L60 15L81 26" fill="#dac4a1"/></>}
  </svg>;
 }
-export function NorwegianCanonComparisonLab({lab,language}:{readonly lab:ComparisonLab;readonly language:FilmWorkLanguage}){
+export function NorwegianCanonComparisonLab({lab,language,scenarioId}:{readonly lab:ComparisonLab;readonly language:FilmWorkLanguage;readonly scenarioId:string}){
  const [variant,setVariant]=useState<ComparisonVariant>("a");
+ const art=getNorwegianStoryboardArt(scenarioId);
  const ui=labels[language], copy=lab.copy[language], layout=comparisonLayout(lab.mode,variant);
  return <details className="norwegian-comparison-lab" data-comparison-mode={lab.mode}>
   <summary>{ui.title}</summary><p>{ui.note}</p>
@@ -38,7 +41,7 @@ export function NorwegianCanonComparisonLab({lab,language}:{readonly lab:Compari
   </div>
   <div className={"norwegian-comparison-lab__strip"+(layout.overlap?" is-overlap":"")} data-comparison-order={layout.order.join("")} data-comparison-level={layout.level} data-comparison-widths={layout.widths.join(",")}>
    {layout.order.map(i=><div key={i} className="norwegian-comparison-lab__shot" data-comparison-shot={i} style={{flexGrow:layout.widths[i]}}>
-    <Motif icon={lab.icons[i]} level={layout.level}/><strong>{copy.shots[i]}</strong>
+    {art ? <NorwegianCanonStoryboardArt art={art} shot={i} scenarioId={scenarioId}/> : <Motif icon={lab.icons[i]} level={layout.level}/>}<strong>{copy.shots[i]}</strong>
    </div>)}
   </div>
   <p className="norwegian-comparison-lab__status" role="status" aria-live="polite" data-comparison-selected={variant}>{ui[lab.mode][variant==="a"?0:1]}. {copy.reflection}</p>

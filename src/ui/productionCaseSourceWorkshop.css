@@ -171,3 +171,5 @@
 .norwegian-comparison-lab__shot svg { display:block; width:100%; height:auto; margin-bottom:.35rem; }
 .norwegian-comparison-lab__strip.is-overlap { gap:0; }
 .norwegian-comparison-lab__strip.is-overlap .norwegian-comparison-lab__shot + .norwegian-comparison-lab__shot { margin-inline-start:-.7rem; background:var(--panel-bg,#303d4b); position:relative; }
+
+.norwegian-comparison-lab__shot .norwegian-storyboard-art { aspect-ratio:16/9; border-radius:.25rem; background:#20252b; }
