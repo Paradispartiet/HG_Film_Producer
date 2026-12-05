@@ -167,3 +167,7 @@ Adds The General, The Cheat, The Gold Rush, It and Wings. The overlay now covers
 ### International depth (4.2, batch 9)
 
 Adds The Crowd, The Cabinet of Dr. Caligari, Nosferatu, The Last Laugh and Metropolis. The overlay now covers 45 international films with 270 alternative-specific consequences, 45 reflection prompts and 45 integrated reference strategies (1440 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review remain pending. Remaining international films: 569.
+
+### International depth (4.2, batch 10)
+
+Adds Pandora's Box, Coeur fidèle, The Smiling Madame Beudet, Entr'acte and Napoleon. The overlay now covers 50 international films with 300 alternative-specific consequences, 50 reflection prompts and 50 integrated reference strategies (1600 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review of this batch remain pending. Earlier run 47496261631 passed verification/build and all eight Chromium shards; eight WebKit shards were cancelled. Remaining international films: 564.
