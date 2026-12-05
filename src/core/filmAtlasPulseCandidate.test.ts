@@ -83,7 +83,7 @@ test("Filmoteket catalogue entries use editorial candidate IDs and stay outside 
   const candidates = JSON.parse(readFileSync("data/film/candidates/filmoteket-catalogue.json", "utf8"));
   const archive = readFileSync("src/ui/components/FilmArchivePanel.tsx", "utf8");
   const core = readFileSync("src/core/modernCanonExpansion.ts", "utf8");
-  assert.equal(candidates.length, 13);
+  assert.equal(candidates.length, 17);
   assert.equal(new Set(candidates.map((entry: { routeSlug: string }) => entry.routeSlug)).size, candidates.length);
   const coverage = JSON.parse(readFileSync("data/film/film_history_representation_coverage_v1.json", "utf8"));
   const seed = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
