@@ -17,10 +17,8 @@ try {
       const page = await context.newPage();
       page.setDefaultTimeout(20000);
       let requested = 0;
-      let failImage = false;
       await page.route(poster, async route => {
         requested++;
-        if (failImage) return route.abort();
         return route.fulfill({ contentType: "image/svg+xml", body: fixture });
       });
       const open = async (slug, id) => {
@@ -62,12 +60,29 @@ try {
       assert.equal(await figure.getAttribute("data-cover-status"), "public-domain-origin-link-only");
       await verifySource(figure);
       assert.equal(requested, before, "Source-only record must not request its image");
-      failImage = true;
-      figure = await open("12-angry-men-1957", "scenario_12_angry_men_1957");
-      await figure.locator("img").scrollIntoViewIfNeeded().catch(() => {});
-      await page.waitForFunction(() => document.querySelector(".film-cover img")?.hidden === true);
-      await verifySource(figure);
-      assert.ok(requested > before);
+      // Separate context prevents WebKit from reusing the successful decoded image.
+      const failureContext = await browser.newContext({ viewport: { width: 768, height: 1024 }, hasTouch: true });
+      try {
+        await failureContext.addInitScript(lang => localStorage.setItem("hg_filmwork_language_v1", lang), language);
+        const failurePage = await failureContext.newPage();
+        failurePage.setDefaultTimeout(20000);
+        let failedRequests = 0;
+        await failurePage.route(poster, async route => {
+          failedRequests++;
+          await route.abort("failed");
+        });
+        await failurePage.goto(new URL("#/atlas/film/12-angry-men-1957", SITE).href, { waitUntil: "domcontentloaded" });
+        const failureFigure = failurePage.locator('.film-cover[data-film-cover-id="scenario_12_angry_men_1957"]');
+        await failureFigure.waitFor({ state: "visible" });
+        const failureImage = failureFigure.locator("img");
+        // A fast failure can hide the lazy image before the scroll resolves.
+        await failureImage.scrollIntoViewIfNeeded().catch(() => {});
+        await failurePage.waitForFunction(() => document.querySelector(".film-cover img")?.hidden === true);
+        await verifySource(failureFigure);
+        assert.ok(failedRequests > 0, "Failure fallback must exercise a real intercepted request");
+      } finally {
+        await failureContext.close();
+      }
       passed++;
       console.log("PASS FilmCover " + language + " " + engine.name() + " (fixture load, source-only, failure fallback)");
     } finally {
