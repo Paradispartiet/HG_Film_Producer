@@ -1,0 +1,68 @@
+#!/usr/bin/env node
+import assert from "node:assert/strict";
+import { chromium, webkit } from "playwright";
+
+const SITE = process.env.FILMWORK_QA_URL ?? "http://127.0.0.1:4173/HG_Film_Producer/";
+const engine = process.argv.includes("--webkit") ? webkit : chromium;
+const browser = await engine.launch({ headless: true });
+const fixture = '<svg xmlns="http://www.w3.org/2000/svg" width="1902" height="2907"><rect width="1902" height="2907" fill="gray"/></svg>';
+const poster = "**/wiki/Special:FilePath/**";
+let passed = 0;
+try {
+  for (const language of ["nb", "en", "fr", "pt"]) {
+    const context = await browser.newContext({ viewport: { width: 768, height: 1024 }, hasTouch: true });
+    try {
+      await context.addInitScript(lang => localStorage.setItem("hg_filmwork_language_v1", lang), language);
+      const page = await context.newPage();
+      page.setDefaultTimeout(20000);
+      let requested = 0;
+      let failImage = false;
+      await page.route(poster, async route => {
+        requested++;
+        if (failImage) return route.abort();
+        return route.fulfill({ contentType: "image/svg+xml", body: fixture });
+      });
+      const open = async (slug, id) => {
+        await page.goto(new URL("#/atlas/film/" + slug, SITE).href, { waitUntil: "domcontentloaded" });
+        const figure = page.locator('.film-cover[data-film-cover-id="' + id + '"]');
+        await figure.waitFor({ state: "visible" });
+        return figure;
+      };
+      const verifySource = async figure => {
+        const source = figure.locator("figcaption a").first();
+        assert.ok((await source.getAttribute("href"))?.startsWith("https://commons.wikimedia.org/wiki/File:"));
+        assert.equal(await source.getAttribute("rel"), "noopener noreferrer");
+      };
+      let figure = await open("12-angry-men-1957", "scenario_12_angry_men_1957");
+      const image = figure.locator("img");
+      await image.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelector(".film-cover img")?.naturalWidth > 0);
+      assert.equal(await image.getAttribute("width"), "1902");
+      assert.equal(await image.getAttribute("height"), "2907");
+      assert.ok((await image.getAttribute("alt"))?.includes("12 Angry Men"));
+      assert.equal(await figure.getAttribute("data-cover-status"), "public-domain-us");
+      await verifySource(figure);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2));
+      assert.ok(requested > 0);
+      const before = requested;
+      figure = await open("tokyo-story-1953", "scenario_tokyo_story_1953");
+      assert.equal(await figure.locator("img").count(), 0);
+      assert.equal(await figure.getAttribute("data-cover-status"), "public-domain-origin-link-only");
+      await verifySource(figure);
+      assert.equal(requested, before, "Source-only record must not request its image");
+      failImage = true;
+      figure = await open("12-angry-men-1957", "scenario_12_angry_men_1957");
+      await figure.locator("img").scrollIntoViewIfNeeded().catch(() => {});
+      await page.waitForFunction(() => document.querySelector(".film-cover img")?.hidden === true);
+      await verifySource(figure);
+      assert.ok(requested > before);
+      passed++;
+      console.log("PASS FilmCover " + language + " " + engine.name() + " (fixture load, source-only, failure fallback)");
+    } finally {
+      await context.close();
+    }
+  }
+} finally {
+  await browser.close();
+}
+assert.equal(passed, 4);

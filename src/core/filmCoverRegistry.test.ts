@@ -147,3 +147,10 @@ test("Soviet silent-film posters preserve historical edition and rights evidence
     assert.equal(canEmbedCover(cover), false);
   }
 });
+
+test("Breakfast at Tiffany's uses the audited original image dimensions", () => {
+  const cover = getFilmCover("scenario_breakfast_at_tiffany_s_1961");
+  assert.ok(cover);
+  assert.equal(cover.width, 1904);
+  assert.equal(cover.height, 2938);
+});

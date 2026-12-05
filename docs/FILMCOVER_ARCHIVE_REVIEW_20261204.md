@@ -29,3 +29,15 @@ Merged main commit f808ae56ec67f6da3170e929f16112572aec65b3 into the pilot at 2e
 - Nosferatu (1922): https://commons.wikimedia.org/wiki/Category:Nosferatu — category contains stills and logos, not a verified 1922 original poster. Do not use the 2024 poster or AI-generated streaming artwork for the 1922 film.
 
 Current count: 68 registry records, 59 configured display candidates, nine source-only records. No new image-display entries in this round.
+
+## 2026-12-05: source audit result and archive research
+
+- Full system run 47424671824: build and 16 browser shards passed; Pages deploy intentionally skipped on PR.
+- Source audit run 47424671818: 73/73 source files present; 72 exact size matches, one dimension mismatch. Breakfast at Tiffany's (1961) was listed at 718 × 1024; Commons imageinfo reported the original 1904 × 2938 JPEG. Registry corrected, no change to rights status or film ID. The source audit did not check copyright or browser decoding.
+- A Throw of Dice (1929): https://dsource.in/dcontent/design-india/collection/collection-details2.php?id=7 — Design in India Archives identifies a historical printed film poster; artist unknown, reuse terms not established. Lead only.
+- A Man Escaped (1956): https://haarchive.com/archive/?film=man-escaped-1956 — Hershenson-Allen archive lists one US Continental one-sheet; no rights grant established. Lead only.
+- M (1931): https://www.filmportal.de/node/20141/material/740346 explicitly labels the archive poster copyrighted. Do not embed this asset solely on account of age.
+- The Phantom Carriage (1921): https://commons.wikimedia.org/wiki/Category:K%C3%B6rkarlen_(1921_film) contains photographs but no confirmed theatrical poster. Un Chien Andalou and Man with a Movie Camera Commons categories contain logos/stills/video rather than original posters; no cover added.
+- A Clockwork Orange (1971): https://commons.wikimedia.org/wiki/File:Clockwork_Orange_Trailer_poster.png — 852 × 476 trailer frame with US no-notice tag; not a standalone original one-sheet. Keep separate from cover register.
+
+73 records, 61 configured display candidates, 12 source-only; no new cover added in this batch. Actual image decoding and international rights remain pending. New browser test will check rendering and fallback using a synthetic local response, not claim live source delivery.

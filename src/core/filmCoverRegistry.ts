@@ -589,9 +589,9 @@ export const filmCovers: readonly FilmCover[] = [
     "credit": "Robert McGinnis / Paramount Pictures",
     "posterYear": 1961,
     "lastAuthorDeath": null,
-    "width": 718,
-    "height": 1024,
-    "evidence": "Commons US nonrenewal claim for this specific poster; artist and territory review pending",
+    "width": 1904,
+    "height": 2938,
+    "evidence": "Commons US nonrenewal claim for this specific poster; artist and territory review pending; Commons imageinfo audit 2026-12-04 confirmed original file dimensions 1904 × 2938.",
     "reviewedOn": "2026-12-04",
     "status": "public-domain-us"
   },
