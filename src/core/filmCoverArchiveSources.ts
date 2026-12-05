@@ -296,6 +296,96 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Janus Films (provider)",
     "rights": "unverified",
     "evidence": "The distributor's page for Fellini's 1963 film lists a poster download. No permanent online reuse grant verified."
+  },
+  {
+    "filmId": "scenario_hiroshima_mon_amour_1959",
+    "provider": "Bibliothèque nationale de France",
+    "url": "https://catalogue.bnf.fr/ark:/12148/cb395402612",
+    "edition": "1959 French lithograph; FRBNF39540261",
+    "credit": "Boris Grinsson (1907–1999)",
+    "rights": "restricted",
+    "evidence": "BnF records a 159 × 120 cm colour lithograph printed by Affiches Gaillard, accessible digitally on-site; no online reuse grant."
+  },
+  {
+    "filmId": "scenario_jules_and_jim_1962",
+    "provider": "Tuli Research Centre",
+    "url": "https://www.tuliresearchcentre.org/objects/jules-et-jim-1962-cinema-poster-253",
+    "edition": "1962 poster; object 00789716",
+    "credit": "Christian Broutin",
+    "rights": "restricted",
+    "evidence": "Object catalogue identifies designer and film and credits image copyright to producer. Sotheby's separately confirms the French Grande edition."
+  },
+  {
+    "filmId": "scenario_contempt_1963",
+    "provider": "Hershenson-Allen Archive",
+    "url": "https://haarchive.com/archive/film/mepris-1963/",
+    "edition": "Five national poster and lobby-card formats; dates vary",
+    "credit": "Various artists; archive provider",
+    "rights": "unverified",
+    "evidence": "Film-specific gallery indexes five images across Belgian, Danish, French, Italian and US formats. No reuse permission established."
+  },
+  {
+    "filmId": "scenario_band_of_outsiders_1964",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/2399/band-of-outsiders-1964-french-grande-poster",
+    "edition": "1964 French Grande; item 2399",
+    "credit": "Georges Kerfyser",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies a 47 × 63 inch original French poster and designer. No digital reproduction permission established."
+  },
+  {
+    "filmId": "scenario_dr_strangelove_1964",
+    "provider": "Sotheby's",
+    "url": "https://www.sothebys.com/en/buy/auction/2026/original-film-posters-l26101/dr-strangelove-1964",
+    "edition": "1964 one-sheet; 104 × 69 cm",
+    "credit": "Tomi Ungerer",
+    "rights": "unverified",
+    "evidence": "Auction catalogue identifies artist and dimensions. Commons similarly named PNG is a trailer screenshot, not this physical poster."
+  },
+  {
+    "filmId": "scenario_2001_a_space_odyssey_1968",
+    "provider": "Science Museum Group",
+    "url": "https://collection.sciencemuseumgroup.org.uk/objects/co423977/2001-a-space-odyssey-poster",
+    "edition": "1968 lenticular Cinerama display posters; 1997-549",
+    "credit": "Robert McCall / MGM; Science Museum Group image credit",
+    "rights": "restricted",
+    "evidence": "Museum licenses its photographs CC BY-NC-SA 4.0 and offers commercial licensing separately. Underlying poster rights and potential commercial atlas use not cleared."
+  },
+  {
+    "filmId": "scenario_killer_of_sheep_1977",
+    "provider": "Kino Lorber",
+    "url": "https://kinolorber.com/film/killer-of-sheep",
+    "edition": "4K restoration promotional poster; edition unverified",
+    "credit": "Kino Lorber / Milestone (providers)",
+    "rights": "unverified",
+    "evidence": "Film page explicitly supplies high-resolution poster for exhibitors and press. No permanent web-catalogue licence established."
+  },
+  {
+    "filmId": "scenario_a_man_escaped_1956",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/57013/a-man-escaped-1956-us-one-sheet-poster",
+    "edition": "1956 US one-sheet; item 57013",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue documents original 27 × 41 inch US poster. No artwork or scan reuse grant verified."
+  },
+  {
+    "filmId": "scenario_touki_bouki_1973",
+    "provider": "African Design Archive",
+    "url": "https://www.africandesignarchive.com/item/touki-bouki-film-poster",
+    "edition": "Senegalese film poster; print date unknown",
+    "credit": "Designer unknown",
+    "rights": "unverified",
+    "evidence": "Archive describes a specific poster with red and yellow graphic treatment and explicitly records unknown year and designer. No reuse grant."
+  },
+  {
+    "filmId": "scenario_haxan_1922",
+    "provider": "Hershenson-Allen Archive",
+    "url": "https://haarchive.com/archive/format/danish/",
+    "edition": "Danish-format poster; print edition unverified",
+    "credit": "Janus (listed studio); artist unknown",
+    "rights": "unverified",
+    "evidence": "Archive's Danish-format index explicitly lists one Haxan poster. Individual object page not confirmed; source link is a collection index, not a reusable scan."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

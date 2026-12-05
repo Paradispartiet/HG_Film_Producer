@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 32);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 32);
+  assert.equal(filmCoverArchiveSources.length, 42);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 42);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -53,4 +53,13 @@ test("historical poster research does not unlock image display or attach to rema
     assert.equal(getFilmCover(id), undefined);
     assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
   }
+});
+
+test("museum photographs with noncommercial terms and protected artwork remain source only", () => {
+  for (const id of ["scenario_2001_a_space_odyssey_1968", "scenario_jules_and_jim_1962", "scenario_hiroshima_mon_amour_1959"]) {
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "restricted");
+    assert.equal(getFilmCover(id), undefined);
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_2001_a_space_odyssey_1968")?.evidence.includes("CC BY-NC-SA 4.0"));
+  assert.equal(getFilmCoverArchiveSource("scenario_2010_the_year_we_make_contact_1984"), undefined);
 });
