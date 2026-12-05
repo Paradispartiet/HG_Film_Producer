@@ -159,3 +159,7 @@ Adds Histoire d’un crime, Attack on a China Mission, The Lonely Villa, The Sto
 ### International depth (4.2, batch 7)
 
 Adds Traffic in Souls, Fantomas, Cabiria, Afgrunden and Atlantis. The overlay now covers 35 international films with 210 alternative-specific consequences, 35 reflection prompts and 35 integrated reference strategies (1120 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review remain pending. Remaining international films: 579.
+
+### International depth (4.2, batch 8)
+
+Adds The General, The Cheat, The Gold Rush, It and Wings. The overlay now covers 40 international films with 240 alternative-specific consequences, 40 reflection prompts and 40 integrated reference strategies (1280 localized texts). Original questions, answers and source records remain unchanged. Runtime and editorial review remain pending. Remaining international films: 574.

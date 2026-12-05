@@ -1827,6 +1827,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Chamar música gravada posteriormente de som original transformaria a escolha sonora da apresentação de arquivo numa afirmação incorreta sobre a produção muda."
       }
     }
+  },
+  "scenario_the_general_1926": {
+    "reflection": {
+      "nb": "Hvordan kan tydelig fysisk komikk, faglig samarbeid og musikalsk presentasjon understøtte den samme visuelle rytmen?",
+      "en": "How can clear physical comedy, craft collaboration and musical presentation support the same visual rhythm?",
+      "fr": "Comment comique physique lisible, collaboration technique et présentation musicale soutiennent-ils un même rythme visuel ?",
+      "pt": "Como podem comédia física legível, colaboração técnica e apresentação musical apoiar o mesmo ritmo visual?"
+    },
+    "reference": {
+      "nb": "En tegnet hverdagsvits kan gjøre årsak og virkning tydelig i ett rom. Samarbeid mellom regi og foto former rytmen, mens et musikkskjema kan belyse visningspraksisen uten å fastslå ett originallydspor.",
+      "en": "A drawn everyday gag can clarify cause and effect within one space. Direction and cinematography shape rhythm, while a cue sheet illuminates exhibition practice without establishing a single original soundtrack.",
+      "fr": "Un gag quotidien dessiné clarifie cause et effet dans un espace. Réalisation et photographie façonnent le rythme, tandis qu’une feuille musicale éclaire la projection sans établir une bande-son originale unique.",
+      "pt": "Uma gag quotidiana desenhada clarifica causa e efeito num espaço. Realização e fotografia moldam o ritmo, enquanto uma folha musical esclarece a exibição sem estabelecer uma banda sonora original única."
+    },
+    "consequences": {
+      "general-visual-comedy/random": {
+        "nb": "Urelaterte nærbilder kan skjule forbindelsen mellom figurens bevegelse og gjenstandens reaksjon, slik at vitsen mister sin årsakssammenheng.",
+        "en": "Unrelated close-ups can hide the link between the character’s movement and the object’s response, weakening the gag’s causality.",
+        "fr": "Des gros plans sans rapport masquent le lien entre mouvement du personnage et réaction de l’objet, affaiblissant la causalité du gag.",
+        "pt": "Grandes planos sem relação podem ocultar a ligação entre movimento da personagem e reação do objeto, enfraquecendo a causalidade da gag."
+      },
+      "general-visual-comedy/danger": {
+        "nb": "Farlig gjenskaping tilfører risiko uten å være nødvendig for å undersøke komisk timing og romlig klarhet med tegninger.",
+        "en": "Dangerous reenactment adds risk without being necessary to study comic timing and spatial clarity through drawings.",
+        "fr": "Une reconstitution dangereuse ajoute des risques inutiles à l’étude dessinée du rythme comique et de la lisibilité spatiale.",
+        "pt": "Uma recriação perigosa acrescenta risco desnecessário ao estudo desenhado do ritmo cómico e da clareza espacial."
+      },
+      "general-collaboration/solo": {
+        "nb": "Å kreditere stjernen alene ville skjule hvordan foto, teknisk ledelse og samregi bidrar til den fysiske komikkens form.",
+        "en": "Crediting the star alone would obscure how cinematography, technical direction and co-direction shape physical comedy.",
+        "fr": "Créditer uniquement la vedette masquerait le rôle de la photographie, de la direction technique et de la coréalisation dans le comique physique.",
+        "pt": "Creditar apenas a estrela ocultaria como fotografia, direção técnica e correalização moldam a comédia física."
+      },
+      "general-collaboration/guess": {
+        "nb": "Oppdiktede ansvarsområder ville gjøre det vanskelig å skille dokumentert samarbeid fra antakelser om hvem som løste en bestemt oppgave.",
+        "en": "Invented responsibilities would obscure the distinction between documented collaboration and assumptions about who solved a particular task.",
+        "fr": "Des responsabilités inventées brouilleraient la distinction entre collaboration documentée et hypothèses sur l’auteur d’une tâche précise.",
+        "pt": "Responsabilidades inventadas confundiriam colaboração documentada com hipóteses sobre quem resolveu determinada tarefa."
+      },
+      "general-cue-sheet/fixed": {
+        "nb": "Et musikkskjema angir mulige musikalske overganger, men er ikke i seg selv et innspilt synkront lydspor.",
+        "en": "A cue sheet indicates possible musical transitions but is not itself a recorded synchronized soundtrack.",
+        "fr": "Une feuille musicale indique des transitions possibles mais n’est pas une bande sonore synchrone enregistrée.",
+        "pt": "Uma folha musical indica transições possíveis mas não é uma banda sonora síncrona gravada."
+      },
+      "general-cue-sheet/all": {
+        "nb": "Å anta identiske fremføringer ville skjule at lokale musikere og visningsvilkår kunne forme publikums opplevelse av komisk rytme.",
+        "en": "Assuming identical performances would obscure how local musicians and exhibition conditions could shape the audience’s experience of comic rhythm.",
+        "fr": "Supposer des interprétations identiques masquerait l’influence des musiciens locaux et des conditions de projection sur le rythme comique perçu.",
+        "pt": "Supor interpretações idênticas ocultaria a influência dos músicos locais e das condições de exibição no ritmo cómico percebido."
+      }
+    }
+  },
+  "scenario_the_cheat_1915": {
+    "reflection": {
+      "nb": "Hvordan kan selektiv lyssetting undersøkes som håndverk samtidig som samarbeid og filmens rasialiserte fremstilling blir kritisk belyst?",
+      "en": "How can selective lighting be studied as craft while collaboration and the film’s racialized representation are critically examined?",
+      "fr": "Comment étudier l’éclairage sélectif comme savoir-faire tout en examinant collaboration et représentation racialisée du film ?",
+      "pt": "Como estudar a iluminação seletiva como técnica examinando criticamente colaboração e representação racializada do filme?"
+    },
+    "reference": {
+      "nb": "Bruk et nøytralt modellinteriør til å sammenligne hvordan skygger styrer blikket. Dokumenter de visuelle fagbidragene, og hold håndverksanalysen adskilt fra kritikken av stereotypier og senere versjonsendringer.",
+      "en": "Use a neutral model interior to compare how shadows guide attention. Document visual craft contributions and distinguish craft analysis from criticism of stereotypes and later version changes.",
+      "fr": "Comparez l’orientation du regard par les ombres dans une maquette d’intérieur neutre. Documentez les contributions visuelles et distinguez analyse technique, critique des stéréotypes et modifications ultérieures.",
+      "pt": "Use uma miniatura de interior neutro para comparar como sombras orientam o olhar. Documente contributos visuais e distinga análise técnica, crítica de estereótipos e alterações posteriores."
+    },
+    "consequences": {
+      "cheat-light/uniform": {
+        "nb": "Ensartede toner kan gjøre alle detaljer synlige, men fjerner kontrasten som øvelsen bruker for å styre oppmerksomheten.",
+        "en": "Uniform tones can reveal every detail but remove the contrast used to guide attention in the exercise.",
+        "fr": "Des tons uniformes rendent visibles les détails mais suppriment le contraste qui guide l’attention dans l’exercice.",
+        "pt": "Tons uniformes tornam detalhes visíveis mas eliminam o contraste que orienta a atenção no exercício."
+      },
+      "cheat-light/exact": {
+        "nb": "En ny lysskisse kan forklare en virkning, men kan ikke dokumentere historiske lampeplasseringer uten uavhengig belegg.",
+        "en": "A new lighting sketch can explain an effect but cannot document historical lamp positions without independent evidence.",
+        "fr": "Un nouveau schéma lumineux explique un effet mais ne documente pas les positions historiques des lampes sans preuve indépendante.",
+        "pt": "Um novo esquema de luz explica um efeito mas não documenta posições históricas das lâmpadas sem evidência independente."
+      },
+      "cheat-collaboration/solo": {
+        "nb": "En enkelt regikreditering ville gjøre fotografens og scenografens arbeid med tonalitet og rom mindre synlig.",
+        "en": "A sole director credit would obscure the cinematographer’s and designer’s work on tone and space.",
+        "fr": "Un crédit unique de réalisation masquerait le travail de la photographie et des décors sur les tons et l’espace.",
+        "pt": "Um crédito único de realização ocultaria o trabalho da fotografia e cenografia sobre tons e espaço."
+      },
+      "cheat-collaboration/distributor": {
+        "nb": "Distribusjonsansvar forklarer hvordan filmen når publikum, men etablerer ikke i seg selv opphavet til studiobildenes utforming.",
+        "en": "Distribution explains how a film reaches audiences but does not itself establish authorship of studio image design.",
+        "fr": "La distribution explique l’accès au public mais n’établit pas en elle-même la paternité de la conception des images de studio.",
+        "pt": "A distribuição explica o acesso ao público mas não estabelece por si a autoria da conceção das imagens de estúdio."
+      },
+      "cheat-context/neutral": {
+        "nb": "En nøytral lesning av stereotypien ville videreføre filmens fordommer i stedet for å undersøke hvordan fremstillingen ble konstruert.",
+        "en": "Treating the stereotype as neutral would perpetuate the film’s prejudice rather than examine how representation was constructed.",
+        "fr": "Traiter le stéréotype comme neutre perpétuerait le préjugé au lieu d’étudier la construction de la représentation.",
+        "pt": "Tratar o estereótipo como neutro perpetuaria o preconceito em vez de estudar a construção da representação."
+      },
+      "cheat-context/collapse": {
+        "nb": "Å slå sammen utgavene ville skjule hvordan protester, endret figuridentitet og senere musikk påvirker tolkningen av det bevarte materialet.",
+        "en": "Collapsing editions would obscure how protests, changed character identity and later music affect interpretation of the surviving material.",
+        "fr": "Fusionner les éditions masquerait l’influence des protestations, du changement d’identité du personnage et de la musique ultérieure sur l’interprétation.",
+        "pt": "Fundir edições ocultaria a influência dos protestos, da alteração da identidade da personagem e da música posterior na interpretação."
+      }
+    }
+  },
+  "scenario_the_gold_rush_1925": {
+    "reflection": {
+      "nb": "Hvordan kan samsvar mellom opptakssted og dekor, kreativ kontroll og versjonshistorie forklare filmens sammenhengende uttrykk?",
+      "en": "How can matching locations and sets, creative control and version history explain the film’s coherent expression?",
+      "fr": "Comment raccord entre lieux et décors, contrôle créatif et histoire des versions éclairent-ils la cohérence expressive du film ?",
+      "pt": "Como podem correspondência entre locais e cenários, controlo criativo e história das versões explicar a coerência expressiva do filme?"
+    },
+    "reference": {
+      "nb": "Sammenlign landskapstegning og miniatyr for å undersøke skala og utsnitt. Skill stjerneprodusentens kontroll fra fagteamets arbeid, og vurder hvordan endret klipp, musikk og fortellerstemme påvirker hver utgaves rytme.",
+      "en": "Compare landscape drawing and miniature to study scale and framing. Distinguish the star-producer’s control from the craft team’s work, and assess how revised editing, music and narration affect each edition’s rhythm.",
+      "fr": "Comparez dessin de paysage et maquette pour étudier échelle et cadre. Distinguez le contrôle de la vedette-productrice du travail technique et évaluez l’effet du montage, de la musique et de la narration sur chaque édition.",
+      "pt": "Compare desenho de paisagem e miniatura para estudar escala e enquadramento. Distinga o controlo da estrela-produtora do trabalho técnico e avalie o efeito da montagem, música e narração em cada edição."
+    },
+    "consequences": {
+      "goldrush-world/separate": {
+        "nb": "Uten sammenheng i skala og utsnitt kan landskap og konstruert dekor oppleves som to ulike fiktive verdener.",
+        "en": "Without consistent scale and framing, landscape and constructed set may feel like two separate fictional worlds.",
+        "fr": "Sans cohérence d’échelle et de cadre, paysage et décor construit risquent de sembler appartenir à deux mondes fictifs distincts.",
+        "pt": "Sem coerência de escala e enquadramento, paisagem e cenário construído podem parecer dois mundos fictícios distintos."
+      },
+      "goldrush-world/hazard": {
+        "nb": "Farlige historiske forhold er ikke nødvendige for å sammenligne visuell kontinuitet; tegninger og modeller kan isolere samme estetiske spørsmål.",
+        "en": "Dangerous historical conditions are unnecessary for comparing visual continuity; drawings and models can isolate the same aesthetic question.",
+        "fr": "Des conditions historiques dangereuses ne sont pas nécessaires pour comparer la continuité visuelle ; dessins et maquettes isolent la même question esthétique.",
+        "pt": "Condições históricas perigosas são desnecessárias para comparar continuidade visual; desenhos e miniaturas isolam a mesma questão estética."
+      },
+      "goldrush-independence/solo": {
+        "nb": "En solokreditering ville skjule hvordan fotografi og scenografi omsetter den uavhengige produsentens ideer til bilder.",
+        "en": "A solo credit would obscure how cinematography and set design translate the independent producer’s ideas into images.",
+        "fr": "Un crédit solitaire masquerait la traduction des idées du producteur indépendant en images par la photographie et les décors.",
+        "pt": "Um crédito individual ocultaria como fotografia e cenografia traduzem as ideias do produtor independente em imagens."
+      },
+      "goldrush-independence/studio": {
+        "nb": "Å kalle distributøren eneste produsent ville forveksle filmens markedstilgang med dens kreative og organisatoriske tilblivelse.",
+        "en": "Calling the distributor the sole producer would confuse market access with the film’s creative and organizational development.",
+        "fr": "Présenter le distributeur comme seul producteur confondrait accès au marché et élaboration créative et organisationnelle du film.",
+        "pt": "Chamar ao distribuidor único produtor confundiria acesso ao mercado com desenvolvimento criativo e organizacional do filme."
+      },
+      "goldrush-versions/original": {
+        "nb": "Å føre den senere fortellerstemmen tilbake til 1925 ville fordreie stumfilmens opprinnelige presentasjonsform.",
+        "en": "Attributing the later narration to 1925 would distort the silent film’s original mode of presentation.",
+        "fr": "Attribuer la narration ultérieure à 1925 déformerait le mode de présentation original du film muet.",
+        "pt": "Atribuir a narração posterior a 1925 deturparia a forma original de apresentação do filme mudo."
+      },
+      "goldrush-versions/identical": {
+        "nb": "Å behandle utgavene som identiske ville gjøre det vanskelig å undersøke hvordan klippeendringer og ny musikk endrer komisk rytme.",
+        "en": "Treating the editions as identical would hinder study of how editing changes and new music alter comic rhythm.",
+        "fr": "Traiter les éditions comme identiques empêcherait d’étudier comment modifications du montage et nouvelle musique changent le rythme comique.",
+        "pt": "Tratar as edições como idênticas dificultaria estudar como alterações da montagem e música nova mudam o ritmo cómico."
+      }
+    }
+  },
+  "scenario_it_1927": {
+    "reflection": {
+      "nb": "Hvordan kan skuespillerens handlekraft, visuelle valg og studioets markedsføring undersøkes uten å gjøre stjerneidentitet til en skjønnhetsrangering?",
+      "en": "How can the character’s agency, visual choices and studio publicity be studied without reducing star identity to a beauty ranking?",
+      "fr": "Comment étudier l’autonomie du personnage, les choix visuels et la publicité du studio sans réduire la vedette à un classement de beauté ?",
+      "pt": "Como estudar a autonomia da personagem, escolhas visuais e publicidade do estúdio sem reduzir a estrela a uma classificação de beleza?"
+    },
+    "reference": {
+      "nb": "Prøv gester, kostyme og utsnitt som gir figuren egne initiativer. Undersøk hvordan litterært konsept og studioets reklame former stjerneidentiteten, samtidig som ulike kreative krediteringer holdes synlige.",
+      "en": "Test gestures, costume and framing that give the character initiative. Examine how literary concepts and studio publicity shape star identity while keeping distinct creative credits visible.",
+      "fr": "Testez gestes, costumes et cadres qui donnent au personnage de l’initiative. Étudiez comment concept littéraire et publicité façonnent la vedette tout en conservant les crédits créatifs distincts.",
+      "pt": "Teste gestos, figurino e enquadramento que dão iniciativa à personagem. Estude como conceito literário e publicidade moldam a estrela mantendo visíveis os créditos criativos distintos."
+    },
+    "consequences": {
+      "it-performance/rating": {
+        "nb": "En skjønnhetspoengsum ville redusere figurens handlekraft og skuespillerens timing til en vurdering av utseendet.",
+        "en": "A beauty score would reduce the character’s agency and the performer’s timing to an assessment of appearance.",
+        "fr": "Une note de beauté réduirait l’initiative du personnage et le rythme du jeu à une évaluation de l’apparence.",
+        "pt": "Uma pontuação de beleza reduziria a iniciativa da personagem e o ritmo da interpretação a uma avaliação da aparência."
+      },
+      "it-performance/ignore": {
+        "nb": "Hvis spill og utsnitt ignoreres, blir det vanskelig å undersøke hvordan konkrete visuelle handlinger gjør figuren gjenkjennelig.",
+        "en": "Ignoring performance and framing makes it harder to study how specific visual actions make the character recognizable.",
+        "fr": "Ignorer jeu et cadrage complique l’étude des actions visuelles qui rendent le personnage reconnaissable.",
+        "pt": "Ignorar interpretação e enquadramento dificulta estudar como ações visuais tornam a personagem reconhecível."
+      },
+      "it-publicity/fiction": {
+        "nb": "Å behandle reklame som objektiv personbeskrivelse ville skjule at stjernebildet også er et kommersielt konstruert uttrykk.",
+        "en": "Treating advertising as objective description would obscure that the star image is also a commercially constructed expression.",
+        "fr": "Prendre la publicité pour une description objective masquerait la construction commerciale de l’image de la vedette.",
+        "pt": "Tratar publicidade como descrição objetiva ocultaria a construção comercial da imagem da estrela."
+      },
+      "it-publicity/erase": {
+        "nb": "Uten litteratur- og mediekontekst blir det vanskelig å forstå hvordan konseptet kunne utvikles på tvers av publisering og filmreklame.",
+        "en": "Without literary and media context, it becomes harder to understand how the concept developed across publishing and film publicity.",
+        "fr": "Sans contexte littéraire et médiatique, il devient difficile de comprendre le développement du concept entre édition et publicité cinématographique.",
+        "pt": "Sem contexto literário e mediático, torna-se difícil compreender o desenvolvimento do conceito entre publicação e publicidade cinematográfica."
+      },
+      "it-credits/solo": {
+        "nb": "Å samle alle kreative krediteringer under ett navn ville gjøre dokumenterte manus- og regibidrag vanskeligere å etterprøve.",
+        "en": "Combining creative credits under one name would make documented writing and directing contributions harder to verify.",
+        "fr": "Réunir tous les crédits créatifs sous un nom compliquerait la vérification des contributions documentées au scénario et à la réalisation.",
+        "pt": "Reunir créditos criativos sob um nome dificultaria verificar contributos documentados de argumento e realização."
+      },
+      "it-credits/guess": {
+        "nb": "En antatt detaljert arbeidsdeling ville gi en falsk presisjon der de historiske krediteringene ikke avklarer alle oppgavene.",
+        "en": "An assumed detailed division of labor would create false precision where historical credits do not resolve every task.",
+        "fr": "Une répartition détaillée supposée créerait une fausse précision lorsque les crédits historiques ne précisent pas toutes les tâches.",
+        "pt": "Uma divisão detalhada presumida criaria falsa precisão quando os créditos históricos não esclarecem todas as tarefas."
+      }
+    }
+  },
+  "scenario_wings_1927": {
+    "reflection": {
+      "nb": "Hvordan kan romlig klarhet, spesialistsamarbeid og dokumentasjon av visningsutgaver gi innsikt i storproduksjonens formspråk?",
+      "en": "How can spatial clarity, specialist collaboration and documentation of exhibition editions illuminate large-scale production form?",
+      "fr": "Comment lisibilité spatiale, collaboration des spécialistes et documentation des éditions éclairent-elles la forme des grandes productions ?",
+      "pt": "Como podem clareza espacial, colaboração de especialistas e documentação das edições esclarecer a forma das grandes produções?"
+    },
+    "reference": {
+      "nb": "En trygg tegneøvelse kan undersøke skala og orientering med landemerker i et fiktivt hverdagsrom. Kartlegg fagrollene som gjør bildene mulige, og skill den tidlige utgivelsens presentasjon fra senere lyd- og restaureringsvalg.",
+      "en": "A safe drawing exercise can study scale and orientation using landmarks in a fictional everyday space. Map the craft roles that make images possible, and distinguish early release presentation from later sound and restoration choices.",
+      "fr": "Un exercice dessiné sans danger étudie échelle et orientation par des repères dans un espace quotidien fictif. Recensez les métiers de l’image et distinguez la présentation initiale des choix sonores et de restauration ultérieurs.",
+      "pt": "Um exercício desenhado seguro estuda escala e orientação através de referências num espaço quotidiano fictício. Identifique as funções técnicas da imagem e distinga apresentação inicial de escolhas posteriores de som e restauração."
+    },
+    "consequences": {
+      "wings-space/risk": {
+        "nb": "Virkelig stuntaktivitet ville skape risiko uten å være nødvendig for å sammenligne utsnitt og romlig orientering på papiret.",
+        "en": "Actual stunt activity would introduce risk without being necessary to compare framing and spatial orientation on paper.",
+        "fr": "De véritables cascades ajouteraient un risque inutile à la comparaison sur papier des cadres et de l’orientation spatiale.",
+        "pt": "Acrobacias reais acrescentariam risco desnecessário à comparação em papel de enquadramentos e orientação espacial."
+      },
+      "wings-space/confuse": {
+        "nb": "Uten visuelle forbindelser vil den tegnede scenens skala bli vanskelig å tolke, selv om hvert bilde virker tydelig isolert.",
+        "en": "Without visual connections, the drawn scene’s scale becomes difficult to interpret even if each image is clear on its own.",
+        "fr": "Sans liens visuels, l’échelle de la scène dessinée devient difficile à interpréter même si chaque image est claire isolément.",
+        "pt": "Sem ligações visuais, a escala da cena desenhada torna-se difícil de interpretar mesmo que cada imagem seja clara isoladamente."
+      },
+      "wings-team/single": {
+        "nb": "Å tilskrive alle bidrag regissøren ville skjule den spesialiserte kunnskapen som ligger bak filmfoto, scenografi og klipp.",
+        "en": "Attributing every contribution to the director would hide the specialized expertise behind cinematography, design and editing.",
+        "fr": "Attribuer tous les apports au réalisateur masquerait les compétences spécialisées en photographie, décors et montage.",
+        "pt": "Atribuir todos os contributos ao realizador ocultaria competências especializadas em fotografia, cenografia e montagem."
+      },
+      "wings-team/award": {
+        "nb": "En pris dokumenterer en anerkjennelse, men kan ikke erstatte konkrete kilder om hvordan en bestemt fagoppgave ble løst.",
+        "en": "An award documents recognition but cannot substitute for specific sources about how a craft task was performed.",
+        "fr": "Un prix documente une reconnaissance mais ne remplace pas les sources précises sur l’exécution d’une tâche technique.",
+        "pt": "Um prémio documenta reconhecimento mas não substitui fontes específicas sobre a execução de uma tarefa técnica."
+      },
+      "wings-versions/original": {
+        "nb": "Å tilskrive alle senere lyd- og fargeelementer den første utgivelsen ville skape en uriktig tidslinje for filmens visuelle og akustiske presentasjon.",
+        "en": "Attributing later sound and color elements to the initial release would create an inaccurate timeline of the film’s visual and acoustic presentation.",
+        "fr": "Attribuer les éléments sonores et colorés ultérieurs à la première sortie créerait une chronologie erronée de la présentation visuelle et sonore.",
+        "pt": "Atribuir elementos posteriores de som e cor à estreia criaria uma cronologia incorreta da apresentação visual e sonora."
+      },
+      "wings-versions/identical": {
+        "nb": "En antakelse om identiske versjoner ville skjule hvordan visningsvilkår og restaurering kan endre publikums opplevelse av filmen.",
+        "en": "Assuming identical versions would obscure how exhibition conditions and restoration can change the audience’s experience of the film.",
+        "fr": "Supposer des versions identiques masquerait la façon dont projection et restauration peuvent modifier l’expérience du public.",
+        "pt": "Supor versões idênticas ocultaria como condições de exibição e restauração podem alterar a experiência do público."
+      }
+    }
   }
 };
 
