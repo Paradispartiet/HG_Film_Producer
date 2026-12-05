@@ -120,3 +120,8 @@ A direct data comparison confirmed that removing only the new consequence field 
 ### Practical experiment pilot (3.8)
 
 Eight films have original optional A/B filmmaking experiments in four languages. These are offline activities, not in-app recording or verified historical methods. The disclosure panel does not submit answers, award points or persist data. Existing questions, consequences and historical verified core are unchanged. Regression and browser assertions cover scope, localized text and unchanged storage. Build, browser and editorial review pending. Stacked on 3.7 to preserve its test run.
+
+
+### Practical experiment expansion (3.8)
+
+Expanded the original eight-film pilot to all 32 Norwegian workshops (128 localized exercise texts; 96 new). Each original experiment compares two versions of one craft decision using an invented situation, original materials or consent-based performance. No actual film footage or historical crew methods are assumed. Direct data checks require an exact match to all 32 scenario IDs, four nonempty distinct localized texts per film and preservation of all eight pilot entries. The existing disclosure panel and browser checks now apply to every Norwegian workshop without changing the historical verified core, scoring or storage. Build, browser and independent editorial review remain pending.

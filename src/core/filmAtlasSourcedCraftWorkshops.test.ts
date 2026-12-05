@@ -2708,16 +2708,17 @@ test("Every Norwegian alternative has distinct localized choice consequences wit
 });
 
 
-test("Practical pilot covers eight Norwegian workshops in four languages", () => {
+test("Practical experiments cover every Norwegian workshop in four languages", () => {
   const entries = Object.entries(norwegianCanonPracticalExercises);
-  assert.equal(entries.length, 8);
+  assert.equal(entries.length, 32);
+  assert.deepEqual(entries.map(([id]) => id).sort(), norwegianCanonSourceWorkshops.map(w => w.scenarioId).sort());
   for (const [id, exercise] of entries) {
     assert.ok(norwegianCanonSourceWorkshops.some(w => w.scenarioId === id));
     assert.equal(getNorwegianCanonPracticalExercise(id), exercise);
     assert.deepEqual(Object.keys(exercise).sort(), [...FILMWORK_LANGUAGES].sort());
     for (const language of FILMWORK_LANGUAGES) assert.ok(exercise[language].length > 80);
   }
-  for (const language of FILMWORK_LANGUAGES) assert.equal(new Set(entries.map(([, e]) => e[language])).size, 8);
+  for (const language of FILMWORK_LANGUAGES) assert.equal(new Set(entries.map(([, e]) => e[language])).size, 32);
   assert.equal(getNorwegianCanonPracticalExercise("scenario_the_celebration_1998"), undefined);
   assert.equal(getNorwegianCanonPracticalExercise("toString"), undefined);
 });
