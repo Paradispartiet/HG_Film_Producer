@@ -1,5 +1,6 @@
 import { norwegianCanonSourceWorkshops } from "../data/scenarioProductionSourceWorkshopsNorwegianCanon";
 import { useState } from "react";
+import { norwegianCanonStrategyReflection } from "../data/norwegianCanonStrategyReflection";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import {
   getSourceBackedCaseWorkshop,
@@ -77,6 +78,13 @@ const comparisonCopy: Record<FilmWorkLanguage, { readonly title: string; readonl
   pt: { title: "Comparar as três escolhas de produção", chosen: "A sua escolha", recommended: "Recomendado para este objetivo", rationale: "Consulte a justificação acima para a abordagem recomendada." },
 };
 
+const strategyCopy: Record<FilmWorkLanguage, { readonly title: string; readonly progress: string; readonly reflection: string; readonly revise: string }> = {
+  en: { title: "Your production strategy", progress: "Decisions considered", reflection: "Connect your three choices", revise: "Consider whether your choices reinforce or contradict each other. Change any choice above to explore a different strategy." },
+  nb: { title: "Din produksjonsstrategi", progress: "Produksjonsvalg besvart", reflection: "Se de tre valgene i sammenheng", revise: "Vurder om valgene dine forsterker eller motarbeider hverandre. Endre et valg ovenfor for å utforske en annen strategi." },
+  fr: { title: "Votre stratégie de production", progress: "Décisions examinées", reflection: "Relier vos trois choix", revise: "Examinez si vos choix se renforcent ou se contredisent. Modifiez un choix ci-dessus pour explorer une autre stratégie." },
+  pt: { title: "A sua estratégia de produção", progress: "Decisões consideradas", reflection: "Relacionar as três escolhas", revise: "Avalie se as escolhas se reforçam ou se contradizem. Altere uma escolha acima para explorar outra estratégia." },
+};
+
 export function ScenarioProductionSourceWorkshop({
   scenarioId,
   language,
@@ -97,6 +105,8 @@ export function ScenarioProductionSourceWorkshop({
   const ui = copy[language];
   const isNorwegianDraft = norwegianCanonSourceWorkshops.some(candidate => candidate.scenarioId === workshop.scenarioId);
   const feedback = workshopOverride || isNorwegianDraft ? candidateFeedback[language] : ui;
+  const strategyReflection = isNorwegianDraft ? norwegianCanonStrategyReflection[workshop.scenarioId] : undefined;
+  const strategyDecisions = workshop.questions.map(question => ({ question, option: question.options.find(option => option.id === selections[question.id]) }));
 
   return (
     <section className="scenario-source-workshop" aria-label={ui.title}>
@@ -181,6 +191,28 @@ export function ScenarioProductionSourceWorkshop({
           );
         })}
       </div>
+      {strategyReflection && (
+        <section className="scenario-source-workshop__strategy" aria-label={strategyCopy[language].title}>
+          <h5>{strategyCopy[language].title}</h5>
+          <p className="scenario-source-workshop__strategy-progress" role="status">{strategyCopy[language].progress}: {strategyDecisions.filter(decision => decision.option).length} / {strategyDecisions.length}</p>
+          {strategyDecisions.every(decision => decision.option) && (
+            <div className="scenario-source-workshop__strategy-complete">
+              <ol>
+                {strategyDecisions.map(({ question, option }) => (
+                  <li key={question.id} data-question-id={question.id}>
+                    <p className="scenario-source-workshop__strategy-question">{question.prompt[language]}</p>
+                    <p className="scenario-source-workshop__strategy-choice">{option?.label[language]}</p>
+                    {option?.consequence?.[language] && <p className="scenario-source-workshop__strategy-impact">{option.consequence[language]}</p>}
+                  </li>
+                ))}
+              </ol>
+              <h6>{strategyCopy[language].reflection}</h6>
+              <p className="scenario-source-workshop__strategy-reflection">{strategyReflection[language]}</p>
+              <p>{strategyCopy[language].revise}</p>
+            </div>
+          )}
+        </section>
+      )}
       {isNorwegianDraft && workshop.sources.some(source => !workshop.questions.some(question => question.sourceIds.includes(source.id))) && (
         <details className="scenario-source-workshop__sources">
           <summary>{({"en":"Additional film context (not proof of each production recommendation)","nb":"Supplerende filmhistoriske kilder (ikke bevis for hvert produksjonsvalg)","fr":"Sources contextuelles supplémentaires (sans preuve de chaque choix de production)","pt":"Fontes contextuais adicionais (não comprovam cada escolha de produção)"})[language]}</summary>
