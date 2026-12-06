@@ -7835,28 +7835,28 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Um retrato urbano estilizado seleciona motivos e não documenta por si só toda a realidade social da cidade."
       },
       "manhattan-widescreen/alternative-a": {
-        "nb": "Et himmelmotiv kan konstrueres med modeller og optiske elementer; motivet beviser ikke et opptak i verdensrommet.",
-        "en": "Celestial imagery can be constructed using models and optical elements; the subject does not prove photography in space.",
-        "fr": "Une image céleste peut être construite avec maquettes et éléments optiques ; le sujet ne prouve pas une prise de vues dans l’espace.",
-        "pt": "Uma imagem celeste pode ser construída com maquetes e elementos óticos; o motivo não prova filmagem no espaço."
-      },
-      "manhattan-widescreen/alternative-b": {
-        "nb": "En digital effekt kan gi et lignende uttrykk, men er ikke dokumentasjon av den historiske optiske metoden.",
-        "en": "A digital effect may achieve a similar appearance but does not document the historical optical method.",
-        "fr": "Un effet numérique peut donner un aspect similaire sans documenter le procédé optique historique.",
-        "pt": "Um efeito digital pode obter aparência semelhante mas não documenta o método ótico histórico."
-      },
-      "manhattan-planetarium/alternative-a": {
         "nb": "Isolerte nærbilder mister samspillet mellom personene og det tomme rommet rundt dem.",
         "en": "Isolated close-ups lose the interplay between people and surrounding negative space.",
         "fr": "Des gros plans isolés perdent le jeu entre personnages et espace vide environnant.",
         "pt": "Grandes planos isolados perdem a interação entre pessoas e espaço vazio circundante."
       },
-      "manhattan-planetarium/alternative-b": {
+      "manhattan-widescreen/alternative-b": {
         "nb": "Bildeformatet gir kompositoriske muligheter, men skuespillerstil må fortsatt utvikles gjennom regi og prøver.",
         "en": "The aspect ratio offers compositional possibilities, but acting style still requires direction and rehearsal.",
         "fr": "Le format offre des possibilités de composition, mais le jeu exige encore direction et répétitions.",
         "pt": "O formato oferece possibilidades de composição, mas a atuação continua a exigir direção e ensaios."
+      },
+      "manhattan-planetarium/alternative-a": {
+        "nb": "Et himmelmotiv kan konstrueres med modeller og optiske elementer; motivet beviser ikke et opptak i verdensrommet.",
+        "en": "Celestial imagery can be constructed using models and optical elements; the subject does not prove photography in space.",
+        "fr": "Une image céleste peut être construite avec maquettes et éléments optiques ; le sujet ne prouve pas une prise de vues dans l’espace.",
+        "pt": "Uma imagem celeste pode ser construída com maquetes e elementos óticos; o motivo não prova filmagem no espaço."
+      },
+      "manhattan-planetarium/alternative-b": {
+        "nb": "En digital effekt kan gi et lignende uttrykk, men er ikke dokumentasjon av den historiske optiske metoden.",
+        "en": "A digital effect may achieve a similar appearance but does not document the historical optical method.",
+        "fr": "Un effet numérique peut donner un aspect similaire sans documenter le procédé optique historique.",
+        "pt": "Um efeito digital pode obter aparência semelhante mas não documenta o método ótico histórico."
       }
     }
   },
@@ -7875,40 +7875,40 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
     },
     "consequences": {
       "ragingbull-registers/alternative-a": {
-        "nb": "Et krav om synlig lydkilde utelukker subjektive lydaksenter og kontraster med stillhet.",
-        "en": "Requiring visible sound sources excludes subjective accents and contrasts with silence.",
-        "fr": "Exiger des sources sonores visibles exclut les accents subjectifs et les contrastes avec le silence.",
-        "pt": "Exigir fontes sonoras visíveis exclui acentos subjetivos e contrastes com silêncio."
-      },
-      "ragingbull-registers/alternative-b": {
-        "nb": "Utelatte fagkrediteringer skjuler hvordan lydteamet og klipperen sammen former bildenes rytme.",
-        "en": "Omitting craft credits obscures how the sound team and editor jointly shape image rhythm.",
-        "fr": "Omettre les crédits techniques masque comment équipe son et monteur façonnent ensemble le rythme des images.",
-        "pt": "Omitir créditos técnicos oculta como equipa de som e montador moldam juntos o ritmo das imagens."
-      },
-      "ragingbull-editing/alternative-a": {
-        "nb": "Én formatantakelse skjuler den dokumenterte forskjellen mellom svart-hvitt-foto og innslag i farge.",
-        "en": "Assuming one format obscures the documented distinction between monochrome photography and color inserts.",
-        "fr": "Supposer un seul format masque la distinction documentée entre photographie monochrome et inserts en couleur.",
-        "pt": "Presumir um só formato oculta a distinção documentada entre fotografia monocromática e inserções a cores."
-      },
-      "ragingbull-editing/alternative-b": {
-        "nb": "Fiktive hjemmefilmer kan etterligne private minner uten å være familiens faktiske arkiv.",
-        "en": "Fictional home movies can evoke private memories without being the family's actual archive.",
-        "fr": "Des films familiaux fictifs évoquent des souvenirs privés sans être les véritables archives de la famille.",
-        "pt": "Filmes domésticos fictícios podem evocar memórias privadas sem serem o arquivo real da família."
-      },
-      "ragingbull-home_movies/alternative-a": {
         "nb": "Samme kamerastil overalt svekker kontrasten mellom hverdagsobservasjon og subjektivt stiliserte opplevelser.",
         "en": "One camera style throughout weakens contrast between everyday observation and subjectively stylized experience.",
         "fr": "Un seul style de caméra affaiblit le contraste entre observation quotidienne et expérience subjective stylisée.",
         "pt": "Um único estilo de câmara enfraquece o contraste entre observação quotidiana e experiência subjetiva estilizada."
       },
-      "ragingbull-home_movies/alternative-b": {
+      "ragingbull-registers/alternative-b": {
         "nb": "Virkelig fysisk kontakt skaper unødvendig risiko; en kontaktfri studie kan undersøke bevegelsesrytme og komposisjon.",
         "en": "Actual physical contact introduces unnecessary risk; a non-contact study can explore movement rhythm and composition.",
         "fr": "Le contact physique réel crée un risque inutile ; une étude sans contact explore rythme et composition.",
         "pt": "Contacto físico real cria risco desnecessário; um estudo sem contacto pode explorar ritmo e composição."
+      },
+      "ragingbull-editing/alternative-a": {
+        "nb": "Et krav om synlig lydkilde utelukker subjektive lydaksenter og kontraster med stillhet.",
+        "en": "Requiring visible sound sources excludes subjective accents and contrasts with silence.",
+        "fr": "Exiger des sources sonores visibles exclut les accents subjectifs et les contrastes avec le silence.",
+        "pt": "Exigir fontes sonoras visíveis exclui acentos subjetivos e contrastes com silêncio."
+      },
+      "ragingbull-editing/alternative-b": {
+        "nb": "Utelatte fagkrediteringer skjuler hvordan lydteamet og klipperen sammen former bildenes rytme.",
+        "en": "Omitting craft credits obscures how the sound team and editor jointly shape image rhythm.",
+        "fr": "Omettre les crédits techniques masque comment équipe son et monteur façonnent ensemble le rythme des images.",
+        "pt": "Omitir créditos técnicos oculta como equipa de som e montador moldam juntos o ritmo das imagens."
+      },
+      "ragingbull-home_movies/alternative-a": {
+        "nb": "Én formatantakelse skjuler den dokumenterte forskjellen mellom svart-hvitt-foto og innslag i farge.",
+        "en": "Assuming one format obscures the documented distinction between monochrome photography and color inserts.",
+        "fr": "Supposer un seul format masque la distinction documentée entre photographie monochrome et inserts en couleur.",
+        "pt": "Presumir um só formato oculta a distinção documentada entre fotografia monocromática e inserções a cores."
+      },
+      "ragingbull-home_movies/alternative-b": {
+        "nb": "Fiktive hjemmefilmer kan etterligne private minner uten å være familiens faktiske arkiv.",
+        "en": "Fictional home movies can evoke private memories without being the family's actual archive.",
+        "fr": "Des films familiaux fictifs évoquent des souvenirs privés sans être les véritables archives de la famille.",
+        "pt": "Filmes domésticos fictícios podem evocar memórias privadas sem serem o arquivo real da família."
       }
     }
   },
@@ -7927,40 +7927,40 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
     },
     "consequences": {
       "raidersofthelostark-planning/alternative-a": {
-        "nb": "Manglende samsvar i perspektiv og lys kan gjøre sammenføyningen av optiske bildelag synlig.",
-        "en": "Mismatched perspective and lighting can expose the joins between optical image layers.",
-        "fr": "Un désaccord de perspective et de lumière peut révéler les raccords entre couches optiques.",
-        "pt": "Perspetiva e luz incompatíveis podem revelar junções entre camadas óticas."
-      },
-      "raidersofthelostark-planning/alternative-b": {
-        "nb": "En moderne digital kompositt kan illustrere prinsippet, men må skilles fra historisk optisk etterarbeid.",
-        "en": "A modern digital composite can illustrate the principle but must be distinguished from historical optical postproduction.",
-        "fr": "Un composite numérique moderne illustre le principe mais doit être distingué de la postproduction optique historique.",
-        "pt": "Uma composição digital moderna pode ilustrar o princípio mas deve distinguir-se da pós-produção ótica histórica."
-      },
-      "raidersofthelostark-composite/alternative-a": {
-        "nb": "Gjenbruk av gjenkjennelige effektopptak kan kreve tillatelse og gir mindre trening i eget lyddesign.",
-        "en": "Reusing recognizable effects recordings may require permission and offers less practice in original sound design.",
-        "fr": "Réutiliser des effets reconnaissables peut nécessiter une autorisation et offre moins de pratique de création sonore originale.",
-        "pt": "Reutilizar efeitos reconhecíveis pode exigir autorização e oferece menos prática de design sonoro original."
-      },
-      "raidersofthelostark-composite/alternative-b": {
-        "nb": "En felles kreditering skjuler forskjellen mellom komposisjon av musikk og opptak og bearbeiding av lydeffekter.",
-        "en": "A combined credit obscures the distinction between music composition and recording and processing sound effects.",
-        "fr": "Un crédit commun masque la différence entre composition musicale et enregistrement et traitement des effets sonores.",
-        "pt": "Um crédito comum oculta a diferença entre composição musical e gravação e tratamento de efeitos sonoros."
-      },
-      "raidersofthelostark-foley/alternative-a": {
         "nb": "Uavhengige visuelle planer kan gi motstridende referanser for fotografi, scenografi og effekter.",
         "en": "Independent visual plans can create conflicting references for cinematography, design and effects.",
         "fr": "Des plans visuels indépendants peuvent créer des références contradictoires pour photographie, décors et effets.",
         "pt": "Planos visuais independentes podem criar referências contraditórias para fotografia, cenografia e efeitos."
       },
-      "raidersofthelostark-foley/alternative-b": {
+      "raidersofthelostark-planning/alternative-b": {
         "nb": "Et første bildemanus kan vurderes uten fysisk risiko; farlige stunt krever fagfolk og sikkerhetsplanlegging.",
         "en": "An initial storyboard can be evaluated without physical risk; dangerous stunts require professionals and safety planning.",
         "fr": "Un storyboard initial peut être évalué sans risque physique ; les cascades dangereuses exigent professionnels et sécurité.",
         "pt": "Um storyboard inicial pode ser avaliado sem risco físico; acrobacias perigosas exigem profissionais e planeamento de segurança."
+      },
+      "raidersofthelostark-composite/alternative-a": {
+        "nb": "Manglende samsvar i perspektiv og lys kan gjøre sammenføyningen av optiske bildelag synlig.",
+        "en": "Mismatched perspective and lighting can expose the joins between optical image layers.",
+        "fr": "Un désaccord de perspective et de lumière peut révéler les raccords entre couches optiques.",
+        "pt": "Perspetiva e luz incompatíveis podem revelar junções entre camadas óticas."
+      },
+      "raidersofthelostark-composite/alternative-b": {
+        "nb": "En moderne digital kompositt kan illustrere prinsippet, men må skilles fra historisk optisk etterarbeid.",
+        "en": "A modern digital composite can illustrate the principle but must be distinguished from historical optical postproduction.",
+        "fr": "Un composite numérique moderne illustre le principe mais doit être distingué de la postproduction optique historique.",
+        "pt": "Uma composição digital moderna pode ilustrar o princípio mas deve distinguir-se da pós-produção ótica histórica."
+      },
+      "raidersofthelostark-foley/alternative-a": {
+        "nb": "Gjenbruk av gjenkjennelige effektopptak kan kreve tillatelse og gir mindre trening i eget lyddesign.",
+        "en": "Reusing recognizable effects recordings may require permission and offers less practice in original sound design.",
+        "fr": "Réutiliser des effets reconnaissables peut nécessiter une autorisation et offre moins de pratique de création sonore originale.",
+        "pt": "Reutilizar efeitos reconhecíveis pode exigir autorização e oferece menos prática de design sonoro original."
+      },
+      "raidersofthelostark-foley/alternative-b": {
+        "nb": "En felles kreditering skjuler forskjellen mellom komposisjon av musikk og opptak og bearbeiding av lydeffekter.",
+        "en": "A combined credit obscures the distinction between music composition and recording and processing sound effects.",
+        "fr": "Un crédit commun masque la différence entre composition musicale et enregistrement et traitement des effets sonores.",
+        "pt": "Um crédito comum oculta a diferença entre composição musical e gravação e tratamento de efeitos sonoros."
       }
     }
   },
@@ -7979,16 +7979,16 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
     },
     "consequences": {
       "bladerunner-retrofit/alternative-a": {
-        "nb": "Identiske utgivelsesetiketter skjuler mulige dokumenterte forskjeller i klipping og lydspor.",
-        "en": "Treating releases as identical obscures possible documented differences in editing and soundtrack.",
-        "fr": "Assimiler les sorties masque les différences documentées possibles de montage et de bande sonore.",
-        "pt": "Tratar edições como idênticas oculta possíveis diferenças documentadas de montagem e faixa sonora."
+        "nb": "Ensartede nybygg fjerner sporene etter tidligere bruk og ombygging som kan gi byen en visuell historie.",
+        "en": "Uniform new buildings erase traces of earlier use and adaptation that can give a city visual history.",
+        "fr": "Des bâtiments neufs uniformes effacent les traces d’usage et de transformation qui donnent une histoire visuelle à la ville.",
+        "pt": "Edifícios novos uniformes apagam vestígios de uso e adaptação que podem dar história visual à cidade."
       },
       "bladerunner-retrofit/alternative-b": {
-        "nb": "Et reklamebilde kan brukes i flere utgivelser og er derfor ikke nok til å identifisere en bestemt klippversjon.",
-        "en": "A publicity still may be used for multiple releases and is insufficient to identify a particular cut.",
-        "fr": "Une photo promotionnelle peut servir à plusieurs sorties et ne suffit pas à identifier un montage précis.",
-        "pt": "Uma fotografia promocional pode servir várias edições e não basta para identificar uma montagem específica."
+        "nb": "Å kopiere kjente bymotiver gir mindre trening i å utvikle en egen sammenheng mellom form, funksjon og historie.",
+        "en": "Copying familiar city imagery offers less practice in developing original relationships among form, function and history.",
+        "fr": "Copier des motifs urbains connus entraîne moins à créer des rapports originaux entre forme, fonction et histoire.",
+        "pt": "Copiar motivos urbanos conhecidos oferece menos prática em criar relações originais entre forma, função e história."
       },
       "bladerunner-light/alternative-a": {
         "nb": "Flatt lys i alle dybdeplan kan svekke silhuetter, refleksjoner og den romlige lagdelingen.",
@@ -8003,16 +8003,16 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "O contraste de uma imagem fixa mostra um resultado mas não estabelece medições históricas de luz."
       },
       "bladerunner-cuts/alternative-a": {
-        "nb": "Ensartede nybygg fjerner sporene etter tidligere bruk og ombygging som kan gi byen en visuell historie.",
-        "en": "Uniform new buildings erase traces of earlier use and adaptation that can give a city visual history.",
-        "fr": "Des bâtiments neufs uniformes effacent les traces d’usage et de transformation qui donnent une histoire visuelle à la ville.",
-        "pt": "Edifícios novos uniformes apagam vestígios de uso e adaptação que podem dar história visual à cidade."
+        "nb": "Identiske utgivelsesetiketter skjuler mulige dokumenterte forskjeller i klipping og lydspor.",
+        "en": "Treating releases as identical obscures possible documented differences in editing and soundtrack.",
+        "fr": "Assimiler les sorties masque les différences documentées possibles de montage et de bande sonore.",
+        "pt": "Tratar edições como idênticas oculta possíveis diferenças documentadas de montagem e faixa sonora."
       },
       "bladerunner-cuts/alternative-b": {
-        "nb": "Å kopiere kjente bymotiver gir mindre trening i å utvikle en egen sammenheng mellom form, funksjon og historie.",
-        "en": "Copying familiar city imagery offers less practice in developing original relationships among form, function and history.",
-        "fr": "Copier des motifs urbains connus entraîne moins à créer des rapports originaux entre forme, fonction et histoire.",
-        "pt": "Copiar motivos urbanos conhecidos oferece menos prática em criar relações originais entre forma, função e história."
+        "nb": "Et reklamebilde kan brukes i flere utgivelser og er derfor ikke nok til å identifisere en bestemt klippversjon.",
+        "en": "A publicity still may be used for multiple releases and is insufficient to identify a particular cut.",
+        "fr": "Une photo promotionnelle peut servir à plusieurs sorties et ne suffit pas à identifier un montage précis.",
+        "pt": "Uma fotografia promocional pode servir várias edições e não basta para identificar uma montagem específica."
       }
     }
   },
@@ -8031,28 +8031,28 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
     },
     "consequences": {
       "ettheextraterrestrial-height/alternative-a": {
-        "nb": "Designeren former figuren, men bevegelsesutøvere og stemmearbeid bidrar selvstendig til framføringen.",
-        "en": "The designer shapes the character, but movement and voice performers contribute independently to the performance.",
-        "fr": "Le créateur façonne le personnage, mais interprètes du mouvement et de la voix apportent des contributions propres.",
-        "pt": "O designer molda a personagem, mas intérpretes de movimento e voz contribuem de forma independente."
-      },
-      "ettheextraterrestrial-height/alternative-b": {
-        "nb": "Å anta digital animasjon for alle bilder skjuler dokumenterte praktiske figur- og effektbidrag.",
-        "en": "Assuming digital animation for all images obscures documented practical character and effects work.",
-        "fr": "Supposer une animation numérique pour toutes les images masque le travail documenté de personnages et effets pratiques.",
-        "pt": "Presumir animação digital para todas as imagens oculta trabalho documentado de personagens e efeitos práticos."
-      },
-      "ettheextraterrestrial-character/alternative-a": {
         "nb": "Et gjennomgående høyt perspektiv kan skjule hvordan møbler og voksne framstår fra et barns høyde.",
         "en": "A consistently high viewpoint may obscure how furniture and adults appear from a child's height.",
         "fr": "Un point de vue constamment haut peut masquer l’apparence des meubles et adultes à hauteur d’enfant.",
         "pt": "Uma perspetiva sempre alta pode ocultar como móveis e adultos aparecem à altura de uma criança."
       },
-      "ettheextraterrestrial-character/alternative-b": {
+      "ettheextraterrestrial-height/alternative-b": {
         "nb": "Lav kamerahøyde alene sikrer ikke innlevelse; reaksjoner, blikk og fortellerinformasjon er også viktige.",
         "en": "Low camera height alone does not ensure identification; reactions, eyelines and narrative information also matter.",
         "fr": "La caméra basse ne garantit pas l’identification ; réactions, regards et informations narratives comptent aussi.",
         "pt": "Câmara baixa por si só não garante identificação; reações, olhares e informação narrativa também importam."
+      },
+      "ettheextraterrestrial-character/alternative-a": {
+        "nb": "Designeren former figuren, men bevegelsesutøvere og stemmearbeid bidrar selvstendig til framføringen.",
+        "en": "The designer shapes the character, but movement and voice performers contribute independently to the performance.",
+        "fr": "Le créateur façonne le personnage, mais interprètes du mouvement et de la voix apportent des contributions propres.",
+        "pt": "O designer molda a personagem, mas intérpretes de movimento e voz contribuem de forma independente."
+      },
+      "ettheextraterrestrial-character/alternative-b": {
+        "nb": "Å anta digital animasjon for alle bilder skjuler dokumenterte praktiske figur- og effektbidrag.",
+        "en": "Assuming digital animation for all images obscures documented practical character and effects work.",
+        "fr": "Supposer une animation numérique pour toutes les images masque le travail documenté de personnages et effets pratiques.",
+        "pt": "Presumir animação digital para todas as imagens oculta trabalho documentado de personagens e efeitos práticos."
       },
       "ettheextraterrestrial-previsualization/alternative-a": {
         "nb": "Like omfattende bildemanus for alle samtaler kan bruke ressurser som heller trengs til kompliserte effektbilder.",
@@ -8187,40 +8187,40 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
     },
     "consequences": {
       "missing-research/alternative-a": {
-        "nb": "Musikk kan påvirke publikums følelser, men gjør ikke en historisk påstand sann.",
-        "en": "Music can influence viewers' emotions but does not make a historical claim true.",
-        "fr": "La musique influence les émotions du public mais ne rend pas une affirmation historique vraie.",
-        "pt": "Música pode influenciar emoções do público mas não torna verdadeira uma afirmação histórica."
-      },
-      "missing-research/alternative-b": {
-        "nb": "Kopiering av lydsporet erstatter ikke en selvstendig undersøkelse av hvordan musikk og stillhet påvirker fortolkningen.",
-        "en": "Copying the soundtrack does not replace an independent study of how music and silence affect interpretation.",
-        "fr": "Copier la bande sonore ne remplace pas une étude autonome de l’effet de la musique et du silence sur l’interprétation.",
-        "pt": "Copiar a faixa sonora não substitui estudo autónomo de como música e silêncio afetam interpretação."
-      },
-      "missing-substitution/alternative-a": {
         "nb": "Dramatiserte replikker er ikke verifiserte sitater uten en dokumentert kilde til de faktiske ordene.",
         "en": "Dramatized lines are not verified quotations without a documented source for the actual words.",
         "fr": "Des répliques dramatisées ne sont pas des citations vérifiées sans source documentant les paroles réelles.",
         "pt": "Falas dramatizadas não são citações verificadas sem fonte documentada das palavras reais."
       },
-      "missing-substitution/alternative-b": {
+      "missing-research/alternative-b": {
         "nb": "En pris anerkjenner filmen eller et fagbidrag, men bekrefter ikke alle historiske påstander i fortellingen.",
         "en": "An award recognizes a film or craft contribution but does not verify every historical claim in the narrative.",
         "fr": "Un prix reconnaît un film ou un métier mais ne vérifie pas toutes les affirmations historiques du récit.",
         "pt": "Um prémio reconhece um filme ou contributo técnico mas não confirma todas as afirmações históricas da narrativa."
       },
-      "missing-music/alternative-a": {
+      "missing-substitution/alternative-a": {
         "nb": "Et sted brukt som erstatning er dokumentasjon av produksjonen, ikke bevis på hvor den historiske hendelsen fant sted.",
         "en": "A substitute location documents production, not where the historical event occurred.",
         "fr": "Un lieu de substitution documente la production, non le lieu de l’événement historique.",
         "pt": "Um local substituto documenta a produção, não onde ocorreu o acontecimento histórico."
       },
-      "missing-music/alternative-b": {
+      "missing-substitution/alternative-b": {
         "nb": "Manglende kontinuitet kan gjøre overgangen mellom eksteriør og studio synlig og svekke fortellingens romlige sammenheng.",
         "en": "Missing continuity can expose transitions between exterior and studio and weaken spatial coherence.",
         "fr": "Un manque de continuité peut rendre visibles les passages entre extérieur et studio et affaiblir la cohérence spatiale.",
         "pt": "Falta de continuidade pode revelar transições entre exterior e estúdio e enfraquecer coerência espacial."
+      },
+      "missing-music/alternative-a": {
+        "nb": "Musikk kan påvirke publikums følelser, men gjør ikke en historisk påstand sann.",
+        "en": "Music can influence viewers' emotions but does not make a historical claim true.",
+        "fr": "La musique influence les émotions du public mais ne rend pas une affirmation historique vraie.",
+        "pt": "Música pode influenciar emoções do público mas não torna verdadeira uma afirmação histórica."
+      },
+      "missing-music/alternative-b": {
+        "nb": "Kopiering av lydsporet erstatter ikke en selvstendig undersøkelse av hvordan musikk og stillhet påvirker fortolkningen.",
+        "en": "Copying the soundtrack does not replace an independent study of how music and silence affect interpretation.",
+        "fr": "Copier la bande sonore ne remplace pas une étude autonome de l’effet de la musique et du silence sur l’interprétation.",
+        "pt": "Copiar a faixa sonora não substitui estudo autónomo de como música e silêncio afetam interpretação."
       }
     }
   },
@@ -8239,40 +8239,40 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
     },
     "consequences": {
       "theofficialstory-testimony/alternative-a": {
-        "nb": "Forklarende tale ved hvert vendepunkt kan overskygge gradvise endringer i blikk, reaksjoner og oppmerksomhet.",
-        "en": "Explanatory speech at every turning point can overshadow gradual changes in gaze, reactions and attention.",
-        "fr": "Des paroles explicatives à chaque tournant peuvent éclipser l’évolution progressive des regards, réactions et attention.",
-        "pt": "Fala explicativa em cada viragem pode ofuscar mudanças graduais de olhar, reações e atenção."
-      },
-      "theofficialstory-testimony/alternative-b": {
-        "nb": "En regissørkreditering alene skjuler fotografens og klipperens bidrag til perspektiv og rytme.",
-        "en": "Crediting the director alone obscures cinematography and editing contributions to perspective and rhythm.",
-        "fr": "Créditer seulement le réalisateur masque les apports de la photographie et du montage au point de vue et au rythme.",
-        "pt": "Creditar apenas o realizador oculta contributos da fotografia e montagem para perspetiva e ritmo."
-      },
-      "theofficialstory-interior/alternative-a": {
-        "nb": "En digital visningskopi er et senere presentasjonselement og ikke selve det opprinnelige kameranegativet.",
-        "en": "A digital exhibition copy is a later presentation element, not the original camera negative itself.",
-        "fr": "Une copie numérique de projection est un élément ultérieur, non le négatif caméra original lui-même.",
-        "pt": "Uma cópia digital de exibição é um elemento posterior, não o próprio negativo original da câmara."
-      },
-      "theofficialstory-interior/alternative-b": {
-        "nb": "Forskjellig spilletid kan ha flere tekniske eller redaksjonelle årsaker; manglende scener må bekreftes gjennom sammenligning.",
-        "en": "Different runtimes may have several technical or editorial causes; missing scenes require confirmation through comparison.",
-        "fr": "Des durées différentes peuvent avoir plusieurs causes techniques ou éditoriales ; les scènes manquantes doivent être confirmées par comparaison.",
-        "pt": "Durações diferentes podem ter várias causas técnicas ou editoriais; cenas em falta exigem confirmação por comparação."
-      },
-      "theofficialstory-preservation/alternative-a": {
         "nb": "Private minner kan inneholde sensitive opplysninger; tilgang og publisering krever en egen etisk vurdering og samtykke der det er nødvendig.",
         "en": "Private memories may contain sensitive information; access and publication require separate ethical assessment and consent where necessary.",
         "fr": "Les souvenirs privés peuvent contenir des informations sensibles ; accès et publication exigent une évaluation éthique et le consentement si nécessaire.",
         "pt": "Memórias privadas podem conter informação sensível; acesso e publicação exigem avaliação ética e consentimento quando necessário."
       },
-      "theofficialstory-preservation/alternative-b": {
+      "theofficialstory-testimony/alternative-b": {
         "nb": "En dramatisert scene kan ikke brukes som bevis for en virkelig persons identitet uten uavhengig dokumentasjon.",
         "en": "A dramatized scene cannot establish a real person's identity without independent evidence.",
         "fr": "Une scène dramatisée ne peut établir l’identité d’une personne réelle sans preuve indépendante.",
         "pt": "Uma cena dramatizada não pode estabelecer identidade de pessoa real sem prova independente."
+      },
+      "theofficialstory-interior/alternative-a": {
+        "nb": "Forklarende tale ved hvert vendepunkt kan overskygge gradvise endringer i blikk, reaksjoner og oppmerksomhet.",
+        "en": "Explanatory speech at every turning point can overshadow gradual changes in gaze, reactions and attention.",
+        "fr": "Des paroles explicatives à chaque tournant peuvent éclipser l’évolution progressive des regards, réactions et attention.",
+        "pt": "Fala explicativa em cada viragem pode ofuscar mudanças graduais de olhar, reações e atenção."
+      },
+      "theofficialstory-interior/alternative-b": {
+        "nb": "En regissørkreditering alene skjuler fotografens og klipperens bidrag til perspektiv og rytme.",
+        "en": "Crediting the director alone obscures cinematography and editing contributions to perspective and rhythm.",
+        "fr": "Créditer seulement le réalisateur masque les apports de la photographie et du montage au point de vue et au rythme.",
+        "pt": "Creditar apenas o realizador oculta contributos da fotografia e montagem para perspetiva e ritmo."
+      },
+      "theofficialstory-preservation/alternative-a": {
+        "nb": "En digital visningskopi er et senere presentasjonselement og ikke selve det opprinnelige kameranegativet.",
+        "en": "A digital exhibition copy is a later presentation element, not the original camera negative itself.",
+        "fr": "Une copie numérique de projection est un élément ultérieur, non le négatif caméra original lui-même.",
+        "pt": "Uma cópia digital de exibição é um elemento posterior, não o próprio negativo original da câmara."
+      },
+      "theofficialstory-preservation/alternative-b": {
+        "nb": "Forskjellig spilletid kan ha flere tekniske eller redaksjonelle årsaker; manglende scener må bekreftes gjennom sammenligning.",
+        "en": "Different runtimes may have several technical or editorial causes; missing scenes require confirmation through comparison.",
+        "fr": "Des durées différentes peuvent avoir plusieurs causes techniques ou éditoriales ; les scènes manquantes doivent être confirmées par comparaison.",
+        "pt": "Durações diferentes podem ter várias causas técnicas ou editoriais; cenas em falta exigem confirmação por comparação."
       }
     }
   }
