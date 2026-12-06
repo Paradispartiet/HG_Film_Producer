@@ -231,3 +231,7 @@ Adds Dog Day Afternoon, Taxi Driver, Star Wars, Amarcord, Manila in the Claws of
 ### International depth (4.2, batch 25)
 
 Adds Manhattan, Raging Bull, Raiders of the Lost Ark, Blade Runner, E.T. the Extra-Terrestrial, Aliens, Mephisto, Missing and The Official Story. The international overlay covers 159 films, 954 alternative-specific consequences, 159 reflection prompts and 159 reference strategies (5088 localized texts). Combined with 32 Norwegian canon workshops, this reaches 191 enriched workshops. All 54 new alternative IDs validated against existing postwar workshops. Original questions, answer keys and sources preserved. Runtime and editorial review pending. Remaining international workshops: 455.
+
+### International depth (4.2, batch 26 — 200-workshop milestone)
+
+Adds Come and See, Yellow Earth, Police Story, My Beautiful Laundrette, Yeelen, Sugar Cane Alley, The Terminator, Back to the Future and She's Gotta Have It. The international overlay covers 168 films, 1008 alternative-specific consequences, 168 reflection prompts and 168 integrated reference strategies (5376 localized texts). Combined with 32 Norwegian canon workshops, this reaches 200 enriched workshops. All 54 new alternative IDs validated against existing postwar workshops; original questions, answer keys and sources preserved. Runtime and editorial review pending. Remaining international workshops: 446.
