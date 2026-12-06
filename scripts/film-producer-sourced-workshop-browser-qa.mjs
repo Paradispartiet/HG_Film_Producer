@@ -10,6 +10,8 @@ import { build } from "esbuild";
 import { chromium, webkit } from "playwright";
 
 const tablet = process.argv.includes("--webkit");
+const norwegianOnly = process.argv.includes("--norwegian-only");
+const engine = tablet ? "webkit" : "chromium";
 const SITE = process.env.FILMWORK_QA_URL ?? "http://127.0.0.1:4173/HG_Film_Producer/";
 const REPORT_DIR = resolve(tablet ? "ipad-webkit-qa-artifacts" : "browser-qa-artifacts");
 const languages = ["en", "nb", "fr", "pt"];
@@ -65,9 +67,17 @@ const shardCount = Number(process.env.FILMWORK_QA_SHARD_COUNT ?? "1");
 const shardIndex = Number(process.env.FILMWORK_QA_SHARD_INDEX ?? "0");
 assert.ok(Number.isInteger(shardCount) && shardCount > 0);
 assert.ok(Number.isInteger(shardIndex) && shardIndex >= 0 && shardIndex < shardCount);
-const journeys = languages.flatMap(language => cases.map(item => ({ language, item })));
+const fullJourneys = languages.flatMap(language => cases.map(item => ({ language, item })));
+const journeys = norwegianOnly ? fullJourneys.filter(j => j.item.isDraft) : fullJourneys;
+assert.equal(journeys.length, norwegianOnly ? 128 : 2584);
 assert.ok(shardCount <= journeys.length);
-const selectedJourneys = journeys.filter((_, index) => index % shardCount === shardIndex);
+// Keep the existing shard assignment; only move Norwegian cases to the front within each shard.
+const assignedJourneys = journeys.filter((_, index) => index % shardCount === shardIndex);
+const selectedJourneys = [...assignedJourneys.filter(j => j.item.isDraft), ...assignedJourneys.filter(j => !j.item.isDraft)];
+assert.equal(selectedJourneys.length, assignedJourneys.length);
+assert.equal(new Set(selectedJourneys).size, assignedJourneys.length);
+const norwegianExpected = selectedJourneys.filter(j => j.item.isDraft).length;
+const norwegianPassed = [], norwegianFailures = [];
 assert.ok(selectedJourneys.length > 0);
 console.log(`Workshop shard ${shardIndex + 1}/${shardCount}: ${selectedJourneys.length}/${journeys.length} journeys`);
 
@@ -325,25 +335,48 @@ async function check(browser, language, item) {
     const width = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
     assert.ok(width.scroll <= width.client + 2, label + ": horizontal overflow " + JSON.stringify(width));
     assert.deepEqual(pageErrors, [], label + ": no browser errors");
+    if (item.isDraft && language === "nb") {
+      const lab = panel.locator("details.norwegian-visual-lab, details.norwegian-camera-lab, details.norwegian-light-lab, details.norwegian-editing-lab, details.norwegian-sound-lab, details.norwegian-comparison-lab");
+      assert.equal(await lab.count(), 1, label + ": one visual review panel");
+      assert.equal(await lab.evaluate(node => node.open), true, label + ": opened lab");
+      await lab.screenshot({ path: resolve(REPORT_DIR, label + "-lab-review.png"), timeout: 10000, animations: "disabled" });
+    }
     passed.push(label);
+    if (item.isDraft) norwegianPassed.push(label);
     console.log("PASS " + label);
   } catch (error) {
-    failures.push({ label, error: String(error?.stack ?? error), pageErrors });
+    const failure = { label, error: String(error?.stack ?? error), pageErrors };
+    failures.push(failure);
+    if (item.isDraft) norwegianFailures.push(failure);
     console.error("FAIL " + label + ": " + String(error?.message ?? error));
     try { await page.screenshot({ path: resolve(REPORT_DIR, label + "-failure.png"), fullPage: true, timeout: 10000 }); } catch {}
   } finally { await context.close(); }
 }
 
 await mkdir(REPORT_DIR, { recursive: true });
+const reportPrefix = "sourced-workshop-" + engine + (norwegianOnly ? "-norwegian-only" : "") + `-shard-${shardIndex + 1}-of-${shardCount}`;
+async function writeNorwegianReport(complete) {
+  await writeFile(resolve(REPORT_DIR, reportPrefix + "-norwegian-summary.json"), JSON.stringify({
+    scope: "32 Norwegian editorial drafts, four languages, browser interactions and Norwegian-language lab screenshots",
+    engine, shardIndex, shardCount, norwegianOnly, expected: norwegianExpected,
+    passed: norwegianPassed, failures: norwegianFailures, complete,
+    verified: complete && norwegianPassed.length === norwegianExpected && norwegianFailures.length === 0,
+  }, null, 2) + "\n");
+}
 let browser;
 try {
   browser = await (tablet ? webkit : chromium).launch({ headless: true });
-  for (const { language, item } of selectedJourneys) await check(browser, language, item);
+  for (const { language, item } of selectedJourneys) {
+    await check(browser, language, item);
+    if (item.isDraft) await writeNorwegianReport(norwegianPassed.length + norwegianFailures.length === norwegianExpected);
+  }
 } catch (error) {
   failures.push({ setup: String(error?.stack ?? error) });
 } finally { await browser?.close(); }
-await writeFile(resolve(REPORT_DIR, "sourced-workshop-" + (tablet ? "webkit" : "chromium") + `-shard-${shardIndex + 1}-of-${shardCount}-summary.json`), JSON.stringify({
-  scope: "646 films (614 audited core, 32 editorial drafts), 1938 decisions, four languages; real UI clicks, source URLs and preserved progress, but not physical iPad or editorial approval",
+await writeNorwegianReport(norwegianPassed.length + norwegianFailures.length === norwegianExpected && norwegianExpected > 0);
+await writeFile(resolve(REPORT_DIR, reportPrefix + "-summary.json"), JSON.stringify({
+  scope: norwegianOnly ? "32 Norwegian editorial drafts, 96 decisions, four languages; real UI clicks and preserved progress" : "646 films (614 audited core, 32 editorial drafts), 1938 decisions, four languages; real UI clicks, source URLs and preserved progress, but not physical iPad or editorial approval",
+  norwegianOnly, fullMatrixExpected: fullJourneys.length,
   shardIndex, shardCount, totalExpected: journeys.length,
   expected: selectedJourneys.length, passed, failures,
 }, null, 2) + "\n");
