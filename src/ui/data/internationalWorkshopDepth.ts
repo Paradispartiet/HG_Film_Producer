@@ -8275,6 +8275,474 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Durações diferentes podem ter várias causas técnicas ou editoriais; cenas em falta exigem confirmação por comparação."
       }
     }
+  },
+  "scenario_come_and_see_1985": {
+    "reflection": {
+      "nb": "Hvordan former subjektivt foto og lyd en fortelling basert på vitnesbyrd?",
+      "en": "How do subjective cinematography and sound shape a testimony-based narrative?",
+      "fr": "Comment photographie subjective et son façonnent-ils un récit fondé sur des témoignages ?",
+      "pt": "Como moldam fotografia subjetiva e som uma narrativa baseada em testemunhos?"
+    },
+    "reference": {
+      "nb": "Tegn en ikke-voldelig scene der en figur misforstår en lyd. Sammenlign nøytral og subjektiv lyd ved behagelig volum; før litterære og historiske kilder separat.",
+      "en": "Storyboard a nonviolent scene where a character misunderstands a sound. Compare neutral and subjective sound at comfortable volume; log literary and historical sources separately.",
+      "fr": "Dessinez une scène non violente où un personnage interprète mal un son. Comparez son neutre et subjectif à volume confortable ; notez séparément sources littéraires et historiques.",
+      "pt": "Desenhe uma cena não violenta em que uma personagem interpreta mal um som. Compare som neutro e subjetivo a volume confortável; registe fontes literárias e históricas separadamente."
+    },
+    "consequences": {
+      "comeandsee-literature/alternative-a": {
+        "nb": "Dramatisering bearbeider vitnesbyrd; en fiktiv scene kan ikke uten videre brukes som øyenvitnebevis.",
+        "en": "Dramatization transforms testimony; a fictional scene cannot automatically serve as eyewitness evidence.",
+        "fr": "La dramatisation transforme les témoignages ; une scène fictive ne constitue pas automatiquement une preuve oculaire.",
+        "pt": "A dramatização transforma testemunhos; uma cena fictícia não constitui automaticamente prova ocular."
+      },
+      "comeandsee-literature/alternative-b": {
+        "nb": "Uten historisk kontekst blir det vanskeligere å forstå hvilke erfaringer litteraturen bearbeider.",
+        "en": "Without historical context, the experiences transformed by the literature become harder to understand.",
+        "fr": "Sans contexte historique, les expériences transformées par la littérature deviennent plus difficiles à comprendre.",
+        "pt": "Sem contexto histórico, torna-se mais difícil compreender as experiências transformadas pela literatura."
+      },
+      "comeandsee-viewpoint/alternative-a": {
+        "nb": "Nærbildet avgrenser informasjonen til ett utsnitt og kan formidle en begrenset eller subjektiv opplevelse.",
+        "en": "A close-up restricts information to one frame and may convey a limited or subjective experience.",
+        "fr": "Un gros plan limite l’information à un cadre et peut transmettre une expérience restreinte ou subjective.",
+        "pt": "Um grande plano limita informação a um enquadramento e pode transmitir experiência limitada ou subjetiva."
+      },
+      "comeandsee-viewpoint/alternative-b": {
+        "nb": "Reell fare er uakseptabel i øvelsen; trygg iscenesettelse kan undersøke perspektiv uten å skade deltakerne.",
+        "en": "Actual danger is unacceptable in the exercise; safe staging can explore viewpoint without harming participants.",
+        "fr": "Le danger réel est inacceptable dans cet exercice ; une mise en scène sûre permet d’étudier le point de vue sans nuire aux participants.",
+        "pt": "Perigo real é inaceitável no exercício; encenação segura permite estudar perspetiva sem prejudicar participantes."
+      },
+      "comeandsee-sound/alternative-a": {
+        "nb": "Skadelig lydstyrke er unødvendig; kontrast, rytme og filtrering kan undersøkes på komfortabelt nivå.",
+        "en": "Harmful volume is unnecessary; contrast, rhythm and filtering can be explored at comfortable levels.",
+        "fr": "Un volume nocif est inutile ; contraste, rythme et filtrage peuvent être étudiés à un niveau confortable.",
+        "pt": "Volume nocivo é desnecessário; contraste, ritmo e filtragem podem ser estudados a níveis confortáveis."
+      },
+      "comeandsee-sound/alternative-b": {
+        "nb": "Ekspressiv lyd formidler opplevelse, ikke nødvendigvis den faktiske lyden ved en historisk hendelse.",
+        "en": "Expressive sound conveys experience, not necessarily the actual sound of a historical event.",
+        "fr": "Le son expressif transmet une expérience, pas nécessairement le son réel d’un événement historique.",
+        "pt": "Som expressivo transmite experiência, não necessariamente o som real de um acontecimento histórico."
+      }
+    }
+  },
+  "scenario_yellow_earth_1984": {
+    "reflection": {
+      "nb": "Hvordan kan horisont, begrenset fargepalett og regional musikk forme et stedsspesifikt uttrykk?",
+      "en": "How can horizon, restrained color and regional music shape a place-specific expression?",
+      "fr": "Comment horizon, couleur restreinte et musique régionale façonnent-ils une expression liée au lieu ?",
+      "pt": "Como podem horizonte, cor contida e música regional moldar uma expressão ligada ao lugar?"
+    },
+    "reference": {
+      "nb": "Tegn samme fiktive landskap med høy og lav horisont. Begrunn fargene, kartlegg fagroller og lag en musikkplan med kilder og tillatelser.",
+      "en": "Draw the same fictional landscape with high and low horizons. Explain colors, map craft roles and prepare a music plan with sources and permissions.",
+      "fr": "Dessinez le même paysage fictif avec horizons haut et bas. Justifiez les couleurs, cartographiez les métiers et préparez un plan musical avec sources et autorisations.",
+      "pt": "Desenhe a mesma paisagem fictícia com horizontes alto e baixo. Justifique cores, mapeie funções e prepare um plano musical com fontes e autorizações."
+    },
+    "consequences": {
+      "yellowearth-landscape/alternative-a": {
+        "nb": "For mange dekorative detaljer kan skjule forholdet mellom menneskenes størrelse, horisonten og det store tomrommet.",
+        "en": "Excess decorative detail can obscure the relationship between human scale, horizon and empty space.",
+        "fr": "Un excès de détails décoratifs peut masquer le rapport entre échelle humaine, horizon et vide.",
+        "pt": "Detalhes decorativos excessivos podem ocultar a relação entre escala humana, horizonte e vazio."
+      },
+      "yellowearth-landscape/alternative-b": {
+        "nb": "Å likestille landskap skjuler lokale kulturhistorier og geografiske forhold som gir bildene mening.",
+        "en": "Treating landscapes as interchangeable obscures local cultural histories and geographical conditions that give images meaning.",
+        "fr": "Assimiler les paysages masque les histoires culturelles locales et conditions géographiques donnant sens aux images.",
+        "pt": "Equiparar paisagens oculta histórias culturais locais e condições geográficas que dão sentido às imagens."
+      },
+      "yellowearth-studio/alternative-a": {
+        "nb": "Én film kan være innflytelsesrik uten å forklare hele bevegelsens kollektive utvikling.",
+        "en": "One film can be influential without explaining an entire movement's collective development.",
+        "fr": "Un film peut être influent sans expliquer le développement collectif de tout un mouvement.",
+        "pt": "Um filme pode ser influente sem explicar o desenvolvimento coletivo de todo um movimento."
+      },
+      "yellowearth-studio/alternative-b": {
+        "nb": "Institusjonell støtte gir rammer og muligheter, men avgjør ikke automatisk hvert kunstnerisk valg.",
+        "en": "Institutional support creates conditions and opportunities but does not automatically determine every artistic choice.",
+        "fr": "Le soutien institutionnel crée conditions et possibilités sans déterminer automatiquement chaque choix artistique.",
+        "pt": "Apoio institucional cria condições e oportunidades mas não determina automaticamente cada escolha artística."
+      },
+      "yellowearth-music/alternative-a": {
+        "nb": "Generisk folkemusikk kan viske ut forskjeller i språk, tradisjon og lokal musikalsk funksjon.",
+        "en": "Generic folk music can erase distinctions in language, tradition and local musical function.",
+        "fr": "Une musique folklorique générique peut effacer les différences de langue, tradition et fonction musicale locale.",
+        "pt": "Música popular genérica pode apagar diferenças de língua, tradição e função musical local."
+      },
+      "yellowearth-music/alternative-b": {
+        "nb": "Research gir kunnskap om et opptak, men ikke automatisk rett til å bruke det i en ny film.",
+        "en": "Research provides knowledge about a recording, not automatic permission to use it in a new film.",
+        "fr": "La recherche renseigne sur un enregistrement sans donner automatiquement le droit de l’utiliser dans un nouveau film.",
+        "pt": "Investigação fornece conhecimento sobre uma gravação, não autorização automática para a usar num novo filme."
+      }
+    }
+  },
+  "scenario_police_story_1985": {
+    "reflection": {
+      "nb": "Hvordan kan romlig kontinuitet og samarbeid mellom filmfag gjøre bevegelse lesbar?",
+      "en": "How can spatial continuity and craft collaboration make movement legible?",
+      "fr": "Comment continuité spatiale et collaboration des métiers rendent-elles le mouvement lisible ?",
+      "pt": "Como podem continuidade espacial e colaboração técnica tornar movimento legível?"
+    },
+    "reference": {
+      "nb": "Tegn en trygg sekvens med to personer som flytter papirfigurer mellom bord. Match retning og reaksjoner, og lag et ansvarskart for regi, foto og klipp.",
+      "en": "Storyboard a safe sequence of two people moving paper figures between tables. Match direction and reactions and map direction, cinematography and editing responsibilities.",
+      "fr": "Dessinez une séquence sûre de deux personnes déplaçant des figurines en papier entre tables. Raccordez directions et réactions et cartographiez réalisation, photographie et montage.",
+      "pt": "Desenhe uma sequência segura de duas pessoas movendo figuras de papel entre mesas. Combine direção e reações e mapeie responsabilidades de realização, fotografia e montagem."
+    },
+    "consequences": {
+      "policestory-space/alternative-a": {
+        "nb": "Tilfeldige klipp kan bryte forbindelsen mellom rommene og gjøre bevegelsens retning uklar.",
+        "en": "Random cuts can break connections between spaces and obscure movement direction.",
+        "fr": "Des raccords aléatoires peuvent rompre les liens entre espaces et brouiller la direction du mouvement.",
+        "pt": "Cortes aleatórios podem romper ligações entre espaços e obscurecer a direção do movimento."
+      },
+      "policestory-space/alternative-b": {
+        "nb": "Historiske stunt innebærer risiko og er ikke nødvendige for å studere kontinuitet i et trygt bildemanus.",
+        "en": "Historical stunts involve risk and are unnecessary for studying continuity in a safe storyboard.",
+        "fr": "Les cascades historiques comportent des risques et sont inutiles pour étudier la continuité dans un storyboard sûr.",
+        "pt": "Acrobacias históricas envolvem risco e são desnecessárias para estudar continuidade num storyboard seguro."
+      },
+      "policestory-roles/alternative-a": {
+        "nb": "Å kreditere hovedrolleinnehaveren alene skjuler manusarbeid, spesialistteam og klippere.",
+        "en": "Crediting only the lead performer obscures writing, specialist teams and editors.",
+        "fr": "Créditer seulement l’interprète principal masque scénaristes, équipes spécialisées et monteurs.",
+        "pt": "Creditar apenas o protagonista oculta argumentistas, equipas especializadas e montadores."
+      },
+      "policestory-roles/alternative-b": {
+        "nb": "Restaurering gjelder senere bevaring og presentasjon, ikke koreografiens opprinnelige utforming.",
+        "en": "Restoration concerns later preservation and presentation, not the original development of choreography.",
+        "fr": "La restauration concerne conservation et présentation ultérieures, non la création originale de la chorégraphie.",
+        "pt": "Restauro diz respeito a preservação e apresentação posteriores, não à criação original da coreografia."
+      },
+      "policestory-continuity/alternative-a": {
+        "nb": "Uten samsvar mellom gester og klipperytme kan en sammenhengende handling virke hakkete eller uforståelig.",
+        "en": "Without matching gestures and editing rhythm, continuous action may appear fragmented or unintelligible.",
+        "fr": "Sans raccord des gestes et du rythme, une action continue peut sembler fragmentée ou incompréhensible.",
+        "pt": "Sem correspondência entre gestos e ritmo de montagem, ação contínua pode parecer fragmentada ou incompreensível."
+      },
+      "policestory-continuity/alternative-b": {
+        "nb": "God bevegelsesdramaturgi avhenger av lesbarhet og koordinering, ikke av at deltakerne utsettes for fare.",
+        "en": "Effective movement staging depends on legibility and coordination, not exposing participants to danger.",
+        "fr": "Une mise en scène efficace du mouvement dépend de lisibilité et coordination, non de la mise en danger des participants.",
+        "pt": "Encenação eficaz do movimento depende de legibilidade e coordenação, não de expor participantes a perigo."
+      }
+    }
+  },
+  "scenario_my_beautiful_laundrette_1985": {
+    "reflection": {
+      "nb": "Hvordan kan små produksjonsrammer og et konkret arbeidsmiljø forme en fortelling om relasjoner?",
+      "en": "How can modest production resources and a specific workplace shape a story about relationships?",
+      "fr": "Comment moyens de production modestes et lieu de travail précis façonnent-ils un récit de relations ?",
+      "pt": "Como podem recursos modestos de produção e um local de trabalho específico moldar uma narrativa de relações?"
+    },
+    "reference": {
+      "nb": "Planlegg en egen scene i et fiktivt vaskeri. Prioriter lokasjon og prøvetid i et øvingsbudsjett og skill opptaksformat fra visningsformat i utgaveloggen.",
+      "en": "Plan an original scene in a fictional laundrette. Prioritize location and rehearsal time in an exercise budget and distinguish capture from exhibition in an edition log.",
+      "fr": "Planifiez une scène originale dans une laverie fictive. Priorisez lieu et répétitions dans un budget d’exercice et distinguez prise de vues et projection dans le registre des éditions.",
+      "pt": "Planeie uma cena original numa lavandaria fictícia. Priorize local e ensaios num orçamento de exercício e distinga captação de exibição no registo de edições."
+    },
+    "consequences": {
+      "mybeautifullaundrette-finance/alternative-a": {
+        "nb": "En forventet kinosuksess kan ikke finansiere opptak før inntektene faktisk er sikret.",
+        "en": "Anticipated theatrical success cannot finance filming before revenue is actually secured.",
+        "fr": "Un succès en salles anticipé ne finance pas le tournage avant que les recettes soient assurées.",
+        "pt": "Sucesso de cinema antecipado não financia filmagens antes de receitas estarem garantidas."
+      },
+      "mybeautifullaundrette-finance/alternative-b": {
+        "nb": "Utelatte produsent- og kringkasterroller skjuler hvordan TV-prosjektet fikk finansiering og produksjonsrammer.",
+        "en": "Omitting producer and broadcaster roles obscures how the television project obtained funding and production conditions.",
+        "fr": "Omettre producteurs et diffuseur masque comment le projet télévisuel a obtenu financement et moyens de production.",
+        "pt": "Omitir produtores e emissora oculta como o projeto televisivo obteve financiamento e condições de produção."
+      },
+      "mybeautifullaundrette-location/alternative-a": {
+        "nb": "Et generisk miljø kan fjerne forbindelsen mellom arbeid, nærmiljø og karakterenes konkrete relasjoner.",
+        "en": "A generic setting can remove the link between work, neighborhood and specific character relationships.",
+        "fr": "Un décor générique peut supprimer le lien entre travail, quartier et relations précises des personnages.",
+        "pt": "Um ambiente genérico pode eliminar a ligação entre trabalho, bairro e relações específicas das personagens."
+      },
+      "mybeautifullaundrette-location/alternative-b": {
+        "nb": "Fiktive figurer representerer utvalgte perspektiver, ikke alle innbyggernes erfaringer.",
+        "en": "Fictional characters represent selected perspectives, not every resident's experience.",
+        "fr": "Les personnages fictifs représentent des perspectives choisies, non l’expérience de tous les habitants.",
+        "pt": "Personagens fictícias representam perspetivas selecionadas, não a experiência de todos os moradores."
+      },
+      "mybeautifullaundrette-format/alternative-a": {
+        "nb": "En 35 mm visningskopi kan være fremstilt fra et annet opptaksformat og beviser ikke originalformatet alene.",
+        "en": "A 35 mm exhibition print may derive from another capture format and cannot establish the original format alone.",
+        "fr": "Une copie de projection 35 mm peut provenir d’un autre format et ne prouve pas seule le format original.",
+        "pt": "Uma cópia de exibição de 35 mm pode derivar de outro formato e não comprova sozinha o formato original."
+      },
+      "mybeautifullaundrette-format/alternative-b": {
+        "nb": "Senere visninger dokumenterer distribusjon og resepsjon, ikke nødvendigvis vilkårene under innspillingen.",
+        "en": "Later screenings document distribution and reception, not necessarily the conditions during filming.",
+        "fr": "Les projections ultérieures documentent diffusion et réception, pas nécessairement les conditions du tournage.",
+        "pt": "Exibições posteriores documentam distribuição e receção, não necessariamente as condições durante filmagens."
+      }
+    }
+  },
+  "scenario_yeelen_1987": {
+    "reflection": {
+      "nb": "Hvordan påvirker naturlig lys og respekt for kulturell kunnskap en films visuelle og praktiske valg?",
+      "en": "How do natural light and respect for cultural knowledge shape a film's visual and practical choices?",
+      "fr": "Comment lumière naturelle et respect des savoirs culturels façonnent-ils les choix visuels et pratiques d’un film ?",
+      "pt": "Como moldam luz natural e respeito pelo conhecimento cultural escolhas visuais e práticas de um filme?"
+    },
+    "reference": {
+      "nb": "Lag et fiktivt landskapsbildemanus med to lysperioder og reservedager. Registrer fagkrediteringer med kilder og begrens analysen til det filmen faktisk viser.",
+      "en": "Create a fictional landscape storyboard with two lighting periods and contingency days. Record craft credits with sources and limit analysis to what the film actually presents.",
+      "fr": "Créez un storyboard de paysage fictif avec deux périodes lumineuses et jours de réserve. Notez les crédits avec sources et limitez l’analyse à ce que le film présente.",
+      "pt": "Crie um storyboard de paisagem fictícia com dois períodos de luz e dias de reserva. Registe créditos com fontes e limite análise ao que o filme apresenta."
+    },
+    "consequences": {
+      "yeelen-light/alternative-a": {
+        "nb": "Solens posisjon og vær endrer kontrast og farge; samme plan kan derfor gi ulike bilder gjennom dagen.",
+        "en": "Sun position and weather change contrast and color; the same framing may therefore yield different images throughout the day.",
+        "fr": "Position du soleil et météo modifient contraste et couleur ; le même cadre peut donc varier au fil du jour.",
+        "pt": "Posição solar e clima alteram contraste e cor; o mesmo enquadramento pode variar ao longo do dia."
+      },
+      "yeelen-light/alternative-b": {
+        "nb": "Uten reserve for skiftende lys kan produksjonen miste kontinuitet eller måtte utsette planlagte bilder.",
+        "en": "Without contingency for changing light, production may lose continuity or need to postpone planned shots.",
+        "fr": "Sans réserve pour la lumière changeante, la production peut perdre la continuité ou reporter des plans.",
+        "pt": "Sem reserva para luz variável, a produção pode perder continuidade ou adiar planos previstos."
+      },
+      "yeelen-collaboration/alternative-a": {
+        "nb": "En kreditering viser et bidrag, men fastslår ikke at personen var til stede gjennom hele innspillingen.",
+        "en": "A credit identifies a contribution but does not establish presence throughout the entire shoot.",
+        "fr": "Un crédit identifie une contribution sans établir une présence pendant tout le tournage.",
+        "pt": "Um crédito identifica uma contribuição mas não estabelece presença durante toda a filmagem."
+      },
+      "yeelen-collaboration/alternative-b": {
+        "nb": "Å gjette datoer gjør kildeuenighet til falsk presisjon; ulike oppføringer bør dokumenteres hver for seg.",
+        "en": "Guessing dates turns source disagreement into false precision; conflicting records should be documented separately.",
+        "fr": "Deviner les dates transforme les divergences en fausse précision ; les notices doivent être documentées séparément.",
+        "pt": "Adivinhar datas transforma divergências em falsa precisão; registos distintos devem ser documentados separadamente."
+      },
+      "yeelen-representation/alternative-a": {
+        "nb": "En kunstnerisk framstilling viser et utvalg og gir ikke full tilgang til levende eller avgrensede tradisjoner.",
+        "en": "An artistic representation presents a selection and does not grant full access to living or restricted traditions.",
+        "fr": "Une représentation artistique présente une sélection et ne donne pas accès intégral aux traditions vivantes ou réservées.",
+        "pt": "Uma representação artística apresenta uma seleção e não concede acesso integral a tradições vivas ou reservadas."
+      },
+      "yeelen-representation/alternative-b": {
+        "nb": "Eksotiserende dekor kan viske ut kulturell betydning og gjøre ulike tradisjoner feilaktig utskiftbare.",
+        "en": "Exoticizing decoration can erase cultural meaning and falsely render distinct traditions interchangeable.",
+        "fr": "Un décor exotisant peut effacer le sens culturel et rendre à tort des traditions distinctes interchangeables.",
+        "pt": "Decoração exotizante pode apagar significado cultural e tornar incorretamente tradições distintas intercambiáveis."
+      }
+    }
+  },
+  "scenario_sugar_cane_alley_1983": {
+    "reflection": {
+      "nb": "Hvordan kan materialresearch, casting og sangtradisjoner forme et historisk miljø uten å forenkle det?",
+      "en": "How can material research, casting and song traditions shape a historical setting without simplifying it?",
+      "fr": "Comment recherche matérielle, casting et traditions chantées façonnent-ils un milieu historique sans le simplifier ?",
+      "pt": "Como podem investigação material, elenco e tradições de canto moldar um ambiente histórico sem o simplificar?"
+    },
+    "reference": {
+      "nb": "Lag en original tidsinspirert palett med tre materialprøver. Planlegg samtykkebaserte rolleprøver og skill komponert musikk fra tradisjonelle sanger i en kildelogg.",
+      "en": "Create an original period-inspired palette with three material samples. Plan consent-based auditions and distinguish composed music from traditional songs in a source log.",
+      "fr": "Créez une palette originale d’inspiration historique avec trois échantillons. Prévoyez des essais consentis et distinguez musique composée et chants traditionnels dans un registre.",
+      "pt": "Crie uma paleta original de inspiração histórica com três amostras. Planeie audições consentidas e distinga música composta de cantos tradicionais num registo."
+    },
+    "consequences": {
+      "sugarcanealley-palette/alternative-a": {
+        "nb": "Et ensartet sepiafilter kan skjule materialenes fargeforskjeller og redusere perioden til en nostalgisk klisjé.",
+        "en": "A uniform sepia filter can obscure material color differences and reduce the period to a nostalgic cliché.",
+        "fr": "Un filtre sépia uniforme peut masquer les couleurs des matériaux et réduire l’époque à un cliché nostalgique.",
+        "pt": "Um filtro sépia uniforme pode ocultar diferenças cromáticas dos materiais e reduzir a época a um cliché nostálgico."
+      },
+      "sugarcanealley-palette/alternative-b": {
+        "nb": "Uten materialresearch kan kostymer og overflater miste historisk troverdighet og sammenheng med lysplanen.",
+        "en": "Without material research, costumes and surfaces may lose period credibility and coherence with lighting.",
+        "fr": "Sans recherche matérielle, costumes et surfaces peuvent perdre crédibilité historique et cohérence avec la lumière.",
+        "pt": "Sem investigação material, figurinos e superfícies podem perder credibilidade histórica e coerência com iluminação."
+      },
+      "sugarcanealley-casting/alternative-a": {
+        "nb": "Stereotyp casting begrenser karakterenes individualitet og kan gjenta fordommer som fortellingen undersøker.",
+        "en": "Stereotyped casting limits individuality and may reproduce prejudices the narrative examines.",
+        "fr": "Un casting stéréotypé limite l’individualité et peut reproduire les préjugés étudiés par le récit.",
+        "pt": "Elenco estereotipado limita individualidade e pode reproduzir preconceitos examinados pela narrativa."
+      },
+      "sugarcanealley-casting/alternative-b": {
+        "nb": "En skuespillerframføring er iscenesatt, selv når den bygger på research; den er ikke et direkte historisk vitnesbyrd.",
+        "en": "A performance is staged even when informed by research; it is not direct historical testimony.",
+        "fr": "Un jeu est mis en scène même s’il s’appuie sur la recherche ; ce n’est pas un témoignage historique direct.",
+        "pt": "Uma atuação é encenada mesmo quando informada por investigação; não é testemunho histórico direto."
+      },
+      "sugarcanealley-songs/alternative-a": {
+        "nb": "Utskiftbar bakgrunnsmusikk kan fjerne sangenes forbindelse til arbeid, fellesskap og lokal historie.",
+        "en": "Interchangeable background music can sever songs' connections to work, community and local history.",
+        "fr": "Une musique de fond interchangeable peut couper les chants de leur lien au travail, à la communauté et à l’histoire locale.",
+        "pt": "Música de fundo intercambiável pode romper ligações dos cantos ao trabalho, comunidade e história local."
+      },
+      "sugarcanealley-songs/alternative-b": {
+        "nb": "Tradisjonelle sanger kan ha eksistert før filmen; å kreditere alt som nykomponert skjuler deres opphav.",
+        "en": "Traditional songs may predate the film; crediting everything as newly composed obscures their origins.",
+        "fr": "Des chants traditionnels peuvent précéder le film ; tout créditer comme composition nouvelle masque leur origine.",
+        "pt": "Cantos tradicionais podem anteceder o filme; creditar tudo como composição nova oculta as origens."
+      }
+    }
+  },
+  "scenario_the_terminator_1984": {
+    "reflection": {
+      "nb": "Hvordan kan kontrast, modellvalg og manusrevisjoner samordnes under begrensede ressurser?",
+      "en": "How can contrast, model selection and script revisions be coordinated under limited resources?",
+      "fr": "Comment contraste, choix de maquettes et révisions du scénario se coordonnent-ils avec des moyens limités ?",
+      "pt": "Como podem contraste, escolha de maquetes e revisões do argumento coordenar-se com recursos limitados?"
+    },
+    "reference": {
+      "nb": "Tegn en trygg miniatyrscene med en egen mekanisk figur i papir. Prøv to lysretninger og to utsnitt, og før et ansvarskart og en revisjonslogg.",
+      "en": "Storyboard a safe miniature scene with an original paper mechanical character. Test two light directions and two framings, and keep a responsibility map and revision log.",
+      "fr": "Dessinez une scène miniature sûre avec un personnage mécanique original en papier. Testez deux directions lumineuses et deux cadres, puis tenez un tableau des responsabilités et révisions.",
+      "pt": "Desenhe uma cena segura em miniatura com uma figura mecânica original em papel. Teste duas direções de luz e dois enquadramentos e mantenha mapa de responsabilidades e revisões."
+    },
+    "consequences": {
+      "theterminator-night/alternative-a": {
+        "nb": "Flatt lys overalt kan svekke silhuetter og det motiverte skillet mellom belyste og mørke partier.",
+        "en": "Flat light everywhere can weaken silhouettes and motivated distinctions between lit and dark areas.",
+        "fr": "Une lumière plate partout peut affaiblir silhouettes et séparation motivée entre zones claires et sombres.",
+        "pt": "Luz plana em toda parte pode enfraquecer silhuetas e distinção motivada entre áreas claras e escuras."
+      },
+      "theterminator-night/alternative-b": {
+        "nb": "Mørke kan skjule ønskede detaljer; eksponeringstester hjelper å bevare lesbarhet i skyggepartier.",
+        "en": "Darkness may conceal intended details; exposure tests help preserve legibility in shadows.",
+        "fr": "L’obscurité peut masquer des détails voulus ; les essais d’exposition préservent la lisibilité des ombres.",
+        "pt": "Escuridão pode ocultar detalhes pretendidos; testes de exposição ajudam a preservar legibilidade nas sombras."
+      },
+      "theterminator-models/alternative-a": {
+        "nb": "Én modell kan være uegnet for både detaljerte nærbilder og helfigursbevegelse; utsnittet styrer valget.",
+        "en": "One model may be unsuitable for both detailed close-ups and full-body movement; framing guides selection.",
+        "fr": "Une seule maquette peut être inadaptée aux gros plans détaillés et au mouvement en pied ; le cadrage guide le choix.",
+        "pt": "Uma única maquete pode ser inadequada para grandes planos detalhados e movimento de corpo inteiro; o enquadramento guia a escolha."
+      },
+      "theterminator-models/alternative-b": {
+        "nb": "En ufarlig papirmodell viser komposisjon og leddbevegelse uten risiko fra mekanisk utstyr.",
+        "en": "A harmless paper model demonstrates composition and articulation without risks from mechanical equipment.",
+        "fr": "Une maquette en papier inoffensive illustre composition et articulation sans risques mécaniques.",
+        "pt": "Uma maquete inofensiva de papel demonstra composição e articulação sem riscos de equipamento mecânico."
+      },
+      "theterminator-development/alternative-a": {
+        "nb": "En enkelt kreditering skjuler det særskilte arbeidet med manus, modeller, foto og effekter.",
+        "en": "A single credit obscures the distinct work of writing, models, cinematography and effects.",
+        "fr": "Un crédit unique masque les apports distincts du scénario, des maquettes, de la photographie et des effets.",
+        "pt": "Um crédito único oculta trabalhos distintos de argumento, maquetes, fotografia e efeitos."
+      },
+      "theterminator-development/alternative-b": {
+        "nb": "Senere kommersiell suksess var ikke en sikker finansieringskilde da den første filmen ble utviklet.",
+        "en": "Later commercial success was not a secured funding source when the first film was developed.",
+        "fr": "Le succès commercial ultérieur n’était pas une source de financement garantie lors du développement du premier film.",
+        "pt": "Sucesso comercial posterior não era fonte de financiamento garantida durante desenvolvimento do primeiro filme."
+      }
+    }
+  },
+  "scenario_back_to_the_future_1985": {
+    "reflection": {
+      "nb": "Hvordan påvirker rollebytte, tidsperiodedesign og visuelle effekter kontinuiteten i en film?",
+      "en": "How do recasting, period design and visual effects affect film continuity?",
+      "fr": "Comment changement d’interprète, décors d’époque et effets visuels influencent-ils la continuité ?",
+      "pt": "Como afetam substituição de elenco, design de época e efeitos visuais a continuidade de um filme?"
+    },
+    "reference": {
+      "nb": "Lag en fiktiv opptaksplan der en rolle må besettes på nytt. Tegn samme torg i to tidsperioder og et ufarlig miniatyrbilde med felles lys- og perspektivreferanser.",
+      "en": "Create a fictional shooting plan requiring a recast. Draw one square in two periods and a harmless miniature shot with shared lighting and perspective references.",
+      "fr": "Créez un planning fictif nécessitant un changement d’interprète. Dessinez une place à deux époques et un plan miniature anodin avec références communes de lumière et perspective.",
+      "pt": "Crie um plano fictício de filmagem que exige substituição de elenco. Desenhe uma praça em duas épocas e um plano seguro em miniatura com referências comuns de luz e perspetiva."
+    },
+    "consequences": {
+      "backtothefuture-recast/alternative-a": {
+        "nb": "Tidligere bilder kan inneholde den opprinnelige skuespilleren eller reaksjoner som ikke matcher den nye framføringen.",
+        "en": "Earlier footage may contain the original actor or reactions that do not match the replacement performance.",
+        "fr": "Les images antérieures peuvent contenir l’interprète initial ou des réactions incompatibles avec le nouveau jeu.",
+        "pt": "Imagens anteriores podem conter o intérprete original ou reações incompatíveis com a nova atuação."
+      },
+      "backtothefuture-recast/alternative-b": {
+        "nb": "Å ignorere andre arbeidsavtaler kan skape kollisjoner i planen og urimelig belastning for skuespiller og team.",
+        "en": "Ignoring other work commitments can create schedule conflicts and unreasonable burdens for performer and crew.",
+        "fr": "Ignorer les autres engagements peut créer des conflits de planning et une charge excessive pour interprète et équipe.",
+        "pt": "Ignorar outros compromissos pode criar conflitos de horários e carga excessiva para intérprete e equipa."
+      },
+      "backtothefuture-periods/alternative-a": {
+        "nb": "Hvis alle landemerker forsvinner, mister publikum holdepunkter for å gjenkjenne samme sted i en annen tid.",
+        "en": "Replacing every landmark removes viewers' reference points for recognizing the same place in another era.",
+        "fr": "Remplacer tous les repères prive le public des indices permettant de reconnaître le même lieu à une autre époque.",
+        "pt": "Substituir todos os marcos retira referências para reconhecer o mesmo lugar noutra época."
+      },
+      "backtothefuture-periods/alternative-b": {
+        "nb": "Identiske rekvisitter og klær kan svekke den synlige forskjellen mellom periodenes teknologi, mote og hverdagsliv.",
+        "en": "Identical props and costumes can weaken visible distinctions in technology, fashion and everyday life between periods.",
+        "fr": "Des accessoires et costumes identiques peuvent atténuer les différences visibles de technologie, mode et vie quotidienne entre époques.",
+        "pt": "Adereços e figurinos idênticos podem enfraquecer diferenças visíveis de tecnologia, moda e quotidiano entre épocas."
+      },
+      "backtothefuture-effects/alternative-a": {
+        "nb": "Uforenlig perspektiv og lys i opptakene kan kreve kostbare korrigeringer og begrense komposittmulighetene.",
+        "en": "Mismatched perspective and lighting in footage can require costly corrections and limit composite options.",
+        "fr": "Une perspective et une lumière incompatibles peuvent nécessiter des corrections coûteuses et limiter les composites.",
+        "pt": "Perspetiva e luz incompatíveis nas imagens podem exigir correções dispendiosas e limitar opções de composição."
+      },
+      "backtothefuture-effects/alternative-b": {
+        "nb": "Å planlegge effekter i hvert bilde sløser med ressurser når mange scener kan realiseres direkte foran kamera.",
+        "en": "Planning effects for every shot wastes resources when many scenes can be realized directly in camera.",
+        "fr": "Prévoir des effets pour chaque plan gaspille des ressources lorsque de nombreuses scènes peuvent être réalisées directement devant la caméra.",
+        "pt": "Planear efeitos em cada plano desperdiça recursos quando muitas cenas podem ser realizadas diretamente perante a câmara."
+      }
+    }
+  },
+  "scenario_shes_gotta_have_it_1986": {
+    "reflection": {
+      "nb": "Hvordan kan et lite budsjett, et bevisst fargebrudd og et valgt opptaksformat støtte en selvstendig filmstemme?",
+      "en": "How can a small budget, deliberate color transition and capture format support an independent film voice?",
+      "fr": "Comment petit budget, transition chromatique voulue et format de prise de vues soutiennent-ils une voix cinématographique indépendante ?",
+      "pt": "Como podem orçamento pequeno, transição cromática deliberada e formato de captação apoiar uma voz cinematográfica independente?"
+    },
+    "reference": {
+      "nb": "Planlegg en original kortfilm med et realistisk øvingsbudsjett, tillatelser og arbeidsvern. Tegn et svart-hvitt-forløp med én motivert fargeovergang og før formatlogg.",
+      "en": "Plan an original short film with a realistic exercise budget, permissions and worker protection. Draw a monochrome sequence with one motivated color transition and keep a format log.",
+      "fr": "Planifiez un court métrage original avec budget d’exercice réaliste, autorisations et protection des travailleurs. Dessinez une séquence monochrome avec une transition chromatique motivée et tenez un registre des formats.",
+      "pt": "Planeie uma curta original com orçamento de exercício realista, autorizações e proteção laboral. Desenhe uma sequência monocromática com uma transição cromática motivada e mantenha registo de formatos."
+    },
+    "consequences": {
+      "shesgottahaveit-budget/alternative-a": {
+        "nb": "Å utelate tillatelser og forsikring flytter risiko til deltakere og kan stanse opptak eller distribusjon.",
+        "en": "Omitting permissions and insurance transfers risk to participants and may halt filming or distribution.",
+        "fr": "Omettre autorisations et assurance transfère le risque aux participants et peut interrompre tournage ou distribution.",
+        "pt": "Omitir autorizações e seguro transfere risco para participantes e pode interromper filmagem ou distribuição."
+      },
+      "shesgottahaveit-budget/alternative-b": {
+        "nb": "Framtidige distribusjonsinntekter er usikre og kan ikke behandles som disponibel kapital før opptak.",
+        "en": "Future distribution revenue is uncertain and cannot be treated as available capital before filming.",
+        "fr": "Les recettes futures de distribution sont incertaines et ne constituent pas un capital disponible avant tournage.",
+        "pt": "Receitas futuras de distribuição são incertas e não podem ser tratadas como capital disponível antes da filmagem."
+      },
+      "shesgottahaveit-color/alternative-a": {
+        "nb": "Tilfeldig fargebruk kan svekke kontrasten til svart-hvitt og gjøre overgangen dramaturgisk utydelig.",
+        "en": "Random color use can weaken contrast with monochrome and make the transition narratively unclear.",
+        "fr": "Un usage aléatoire de la couleur peut affaiblir le contraste avec le monochrome et brouiller la transition narrative.",
+        "pt": "Uso aleatório da cor pode enfraquecer contraste com monocromia e tornar a transição narrativa pouco clara."
+      },
+      "shesgottahaveit-color/alternative-b": {
+        "nb": "Å anta fargeopptak gjennom hele filmen skjuler den dokumenterte forskjellen mellom hoveduttrykket og fargedansen.",
+        "en": "Assuming color capture throughout obscures the documented distinction between the main visual register and the color dance.",
+        "fr": "Supposer une prise de vues en couleur intégrale masque la distinction documentée entre registre principal et danse en couleur.",
+        "pt": "Presumir captação integral a cores oculta a distinção documentada entre registo principal e dança a cores."
+      },
+      "shesgottahaveit-format/alternative-a": {
+        "nb": "En senere kinokopi kan ha et annet format enn kameramaterialet; originalformatet krever produksjonskilder.",
+        "en": "A later theatrical print may differ in format from the camera material; original capture requires production evidence.",
+        "fr": "Une copie cinéma ultérieure peut différer du format caméra ; le format original exige des sources de production.",
+        "pt": "Uma cópia de cinema posterior pode diferir do material de câmara; o formato original exige fontes de produção."
+      },
+      "shesgottahaveit-format/alternative-b": {
+        "nb": "Senere bevaringsanerkjennelse viser filmens kulturhistoriske betydning, ikke den tekniske arbeidsflyten under opptak.",
+        "en": "Later preservation recognition reflects cultural significance, not the technical workflow during filming.",
+        "fr": "Une reconnaissance patrimoniale ultérieure reflète l’importance culturelle, non le processus technique du tournage.",
+        "pt": "Reconhecimento patrimonial posterior reflete importância cultural, não fluxo técnico durante filmagens."
+      }
+    }
   }
 };
 
