@@ -223,3 +223,18 @@ Source catalogue pages independently retrieved in this round; exact canonical ID
 - scenario_the_terminator_1984: https://www.impawards.com/1984/terminator.html — 1984 promotional artwork; variant 1 of 8. Catalogue identifies film and a 1997 x 2960 pixel version. No permanent online image reproduction permission established.
 
 74 Commons + 95 external records = 169 unique films; 62 preview candidates unchanged. Tests updated, execution pending. No public image uploads or merge.
+
+## FilmCover 5.3 — eight poster catalogue records (2026-12-06)
+
+Direct IMP Awards pages confirmed all eight records, their variants and metadata. Canonical IDs checked in Chapter Eighteen expansion modules. Chose Moonlight's portrait variant 2, not the landscape variant. Spirited Away uses a 2002 poster for the 2001 film. Five files have heights of 2900–3000 pixels according to catalogue metadata. No downloads or reuse rights. Separate branch filmcover/poster-sources-next avoids cancelling the active PR #1033 verification for 169 films.
+
+- scenario_parasite_2019: https://www.impawards.com/intl/south_korea/2019/parasite.html — 2019 Korean poster; variant 1 of 8. Catalogue lists 2105 x 3000 pixel artwork, added April 8, 2019. No permanent online image reproduction permission established.
+- scenario_moonlight_2016: https://www.impawards.com/2016/moonlight_ver2.html — 2016 portrait poster; variant 2 of 4. Catalogue identifies 2072 x 3000 pixel portrait artwork and design credit; distinct from the landscape variant 1. No permanent online image reproduction permission established.
+- scenario_children_of_men_2006: https://www.impawards.com/2006/children_of_men_ver3.html — 2006 film poster; variant 3 of 8, catalogue entry 2009. Catalogue lists 1014 x 1500 pixels and design credit. No permanent online image reproduction permission established.
+- scenario_pans_labyrinth_2006: https://www.impawards.com/2006/pans_labyrinth_ver12.html — Poster variant 12; catalogue added 2008. Catalogue lists 2115 x 3000 pixel artwork; first-release print provenance not established. No permanent online image reproduction permission established.
+- scenario_spirited_away_2001: https://www.impawards.com/2002/spirited_away.html — 2002 release poster; variant 1 of 9. Catalogue dates entry July 26, 2002 and lists 1956 x 2900 pixels; film's Japanese release was 2001. No permanent online image reproduction permission established.
+- scenario_get_out_2017: https://www.impawards.com/2017/get_out.html — 2017 film promotional poster; variant 1 of 5, listed 2016. Catalogue lists 1293 x 2048 pixels and entry dated October 5, 2016. No permanent online image reproduction permission established.
+- scenario_the_social_network_2010: https://www.impawards.com/2010/social_network.html — 2010 promotional poster; variant 1 of 2. Catalogue lists 1905 x 3000 pixels and both design and photography credits. No permanent online image reproduction permission established.
+- scenario_there_will_be_blood_2007: https://www.impawards.com/2007/there_will_be_blood.html — 2007 promotional poster; variant 1 of 5. Catalogue lists 1011 x 1500 pixels and design credit; entry dated September 7, 2007. No permanent online image reproduction permission established.
+
+74 Commons + 103 external records = 177 unique films. 62 preview candidates unchanged. Tests written, not executed. No merge.

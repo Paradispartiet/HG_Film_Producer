@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 95);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 95);
+  assert.equal(filmCoverArchiveSources.length, 103);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 103);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -133,4 +133,14 @@ test("FilmCover 5.2 distinguishes advance posters, later national editions and h
   assert.ok(getFilmCoverArchiveSource("scenario_raging_bull_1980")?.edition.includes("advance"));
   assert.ok(getFilmCoverArchiveSource("scenario_do_the_right_thing_1989")?.evidence.includes("2030 x 3000"));
   assert.equal(getFilmCoverArchiveSource("scenario_terminator_2_judgment_day_1991"), undefined);
+});
+
+test("FilmCover 5.3 records portrait variants and international release dates without image permission", () => {
+  for (const id of ["scenario_parasite_2019","scenario_moonlight_2016","scenario_children_of_men_2006","scenario_pans_labyrinth_2006","scenario_spirited_away_2001","scenario_get_out_2017","scenario_the_social_network_2010","scenario_there_will_be_blood_2007"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_moonlight_2016")?.evidence.includes("2072 x 3000"));
+  assert.ok(getFilmCoverArchiveSource("scenario_spirited_away_2001")?.edition.includes("2002"));
+  assert.equal(getFilmCoverArchiveSource("scenario_spirited_away_2002"), undefined);
 });

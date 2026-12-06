@@ -863,6 +863,78 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Designer not identified",
     "rights": "unverified",
     "evidence": "Catalogue identifies film and a 1997 x 2960 pixel version. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_parasite_2019",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/south_korea/2019/parasite.html",
+    "edition": "2019 Korean poster; variant 1 of 8",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 2105 x 3000 pixel artwork, added April 8, 2019. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_moonlight_2016",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2016/moonlight_ver2.html",
+    "edition": "2016 portrait poster; variant 2 of 4",
+    "credit": "InSync Plus",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies 2072 x 3000 pixel portrait artwork and design credit; distinct from the landscape variant 1. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_children_of_men_2006",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2006/children_of_men_ver3.html",
+    "edition": "2006 film poster; variant 3 of 8, catalogue entry 2009",
+    "credit": "Petrol",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1014 x 1500 pixels and design credit. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_pans_labyrinth_2006",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2006/pans_labyrinth_ver12.html",
+    "edition": "Poster variant 12; catalogue added 2008",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 2115 x 3000 pixel artwork; first-release print provenance not established. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_spirited_away_2001",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2002/spirited_away.html",
+    "edition": "2002 release poster; variant 1 of 9",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue dates entry July 26, 2002 and lists 1956 x 2900 pixels; film's Japanese release was 2001. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_get_out_2017",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2017/get_out.html",
+    "edition": "2017 film promotional poster; variant 1 of 5, listed 2016",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1293 x 2048 pixels and entry dated October 5, 2016. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_social_network_2010",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2010/social_network.html",
+    "edition": "2010 promotional poster; variant 1 of 2",
+    "credit": "Kellerhouse, Inc.; photography Frank Ockenfels",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1905 x 3000 pixels and both design and photography credits. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_there_will_be_blood_2007",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2007/there_will_be_blood.html",
+    "edition": "2007 promotional poster; variant 1 of 5",
+    "credit": "Concept Arts",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1011 x 1500 pixels and design credit; entry dated September 7, 2007. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {
