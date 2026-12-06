@@ -9,7 +9,10 @@ import { STUDY_PLAN_KEY,parseStudyPlan,createStudyPlan,type StudyPlan,type Study
 import { FilmAcademyCompetence } from "./FilmAcademyCompetence";
 import { FilmAcademyReview } from "./FilmAcademyReview";
 import { FilmAcademyReport } from "./FilmAcademyReport";
+import { buildLearningReport } from "../../core/filmAcademyReport";
 import { FilmAcademyTimeline } from "./FilmAcademyTimeline";
+import { FilmAcademyGoals } from "./FilmAcademyGoals";
+import { GOALS_KEY,parseLearningGoals,type LearningGoals } from "../../core/filmAcademyGoals";
 import { FilmAcademySpecialization } from "./FilmAcademySpecialization";
 import { buildSpecializations,parseSpecialization,SPECIALIZATION_KEY } from "../../core/filmAcademySpecialization";
 import { FilmAcademyJourney } from "./FilmAcademyJourney";
@@ -105,6 +108,9 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const [handbookFailed,setHandbookFailed]=useState(false);
   const [filmLibrary,setFilmLibrary]=useState<readonly FilmLibraryEntry[]>(()=>{try{return enableNotebook?parseFilmLibrary(window.localStorage.getItem(FILM_LIBRARY_KEY)):[];}catch{return [];}});
   const [filmLibraryFailed,setFilmLibraryFailed]=useState(false);
+  const [goals,setGoals]=useState<LearningGoals>(()=>{try{return enableNotebook?parseLearningGoals(window.localStorage.getItem(GOALS_KEY)):{};}catch{return {};}});
+  const [goalsFailed,setGoalsFailed]=useState(false);
+  function changeGoals(next:LearningGoals){setGoals(next);try{window.localStorage.setItem(GOALS_KEY,JSON.stringify(next));setGoalsFailed(false);}catch{setGoalsFailed(true);}}
   const [filmCalendar,setFilmCalendar]=useState<readonly FilmCalendarEvent[]>(()=>{try{return enableNotebook?parseFilmCalendar(window.localStorage.getItem(CALENDAR_KEY)):[];}catch{return [];}});
   const [filmCalendarFailed,setFilmCalendarFailed]=useState(false);
   function changeFilmCalendar(next:readonly FilmCalendarEvent[]){setFilmCalendar(next);try{window.localStorage.setItem(CALENDAR_KEY,JSON.stringify(next));setFilmCalendarFailed(false);}catch{setFilmCalendarFailed(true);}}
@@ -157,6 +163,8 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   }
   const learningRows = useMemo(() => rows.map(row => ({ ...row, questions: row.workshop.questions, answers: saved.data[row.workshop.scenarioId] })), [rows, saved.data]);
   const studyPlanRows = useMemo(()=>learningRows.map(row=>({...row,workshopId:row.workshop.scenarioId})),[learningRows]);
+  // Both the report and goal cards must use the same aggregate; skip it in game/workshop mode.
+  const learningReport = useMemo(()=>enableNotebook && selectedId===null ? buildLearningReport(studyPlanRows,notes,studyJournal,projects) : null,[enableNotebook,selectedId,studyPlanRows,notes,studyJournal,projects]);
   function persistStudy(plan:StudyPlan,journal:StudyJournal){
     setStudyPlan(plan);setStudyJournal(journal);
     try{window.localStorage.setItem(STUDY_PLAN_KEY,JSON.stringify({...plan,journal}));setStudyPlanFailed(false);}catch{setStudyPlanFailed(true);}
@@ -244,8 +252,9 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     {enableNotebook && <FilmAcademyHandbook rows={studyRows} language={language} entries={handbook} onChange={changeHandbook} onOpen={openWorkshop} areaLabel={areaLabel} failed={handbookFailed}/>}
     <FilmStudyWorkspace rows={studyRows} notes={notes} language={language} onOpen={openWorkshop} enableNotebook={enableNotebook} />
     </div>
+    {learningReport && <div className="film-academy-module" hidden={!show("goals")}><FilmAcademyGoals language={language} report={learningReport} goals={goals} onChange={changeGoals} failed={goalsFailed}/></div>}
     {enableNotebook && <div className="film-academy-module" hidden={!show("timeline")}><FilmAcademyTimeline language={language} rows={studyPlanRows} notes={notes} journal={studyJournal} projects={projects} onOpen={openWorkshop}/></div>}
-    {enableNotebook && <div className="film-academy-module" hidden={!show("report")}><FilmAcademyReport language={language} rows={studyPlanRows} notes={notes} journal={studyJournal} projects={projects} areaLabel={areaLabel}/></div>}
+    {learningReport && <div className="film-academy-module" hidden={!show("report")}><FilmAcademyReport language={language} report={learningReport} areaLabel={areaLabel}/></div>}
     {enableNotebook && <div className="film-academy-module" hidden={!show("review")}><FilmAcademyReview language={language} rows={studyPlanRows} areaLabel={areaLabel} onOpen={openWorkshop}/></div>}
     <div className="film-academy-module" hidden={!show("learning")}>
     {enableNotebook && <FilmAcademyCompetence language={language} rows={studyPlanRows} journal={studyJournal} areaLabel={areaLabel} onOpen={openWorkshop} onBrowse={area=>{setFilters({...initialFilters,area});setProgressFilter("all");setLimit(PAGE_SIZE);revealCatalogue();}}/>}
