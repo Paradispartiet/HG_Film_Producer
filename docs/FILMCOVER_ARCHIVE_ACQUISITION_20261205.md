@@ -194,3 +194,15 @@ December 6: previous head 9136ab8 passed all 17 verification jobs, including all
 - scenario_reservoir_dogs_1992: https://posteritati.com/poster/55888/reservoir-dogs-original-1992-us-one-sheet-movie-poster — 1992 Cannes one-sheet, item 55888. Dealer identifies the Cannes design, 27 x 40 inches; corroborated by Original Film Art's 1992 Cannes catalogue record. Online reproduction permission not established.
 
 74 Commons + 80 external records = 154 films; 62 preview candidates unchanged. No public image rights grants or merge.
+
+## FilmCover 5.1 — five verified catalogue entries (2026-12-06)
+
+Direct web results confirmed each title, poster listing and any recorded dimensions/credits. Exact scenario IDs verified in expansion/study modules. Commons searches for Haxan, Afgrunden, Earth, Mr West, Un Chien Andalou and Entr'acte returned stills, films, logos or unrelated artwork rather than verified reusable theatrical posters. No new preview candidates. The 5.0 browser test run 47625017907 was queued at start of this round.
+
+- scenario_entr_acte_1924: https://www.pathefilms.com/en/movies/entracte/ — Distributor artwork; print date unverified. Official film page explicitly labels a movie poster and describes the 2018 restoration. The original artwork date and separate poster reuse permission are not established.
+- scenario_tree_of_life_2011: https://www.impawards.com/2011/tree_of_life_ver5.html — 2011 promotional design, variant 5 of 7. Poster catalogue credits Proof, dates the listing June 12, 2011 and offers a 1448 x 2048 pixel version. No reproduction permission established.
+- scenario_the_power_of_the_dog_2021: https://www.impawards.com/2021/power_of_the_dog.html — 2021 promotional design, variant 1 of 6. Poster catalogue credits Empire Design, dates the listing August 26, 2021 and offers a 1500 x 2222 pixel version. No reproduction permission established.
+- scenario_the_seed_of_the_sacred_fig_2024: https://www.filmposter-archiv.de/filmplakat.php?id=39374 — 2024 German poster, first of two catalogue variants. Catalogue identifies the German design and credits Isaraufwärts; the available scan is 495 x 700 pixels, too small for high-quality cover display. No reproduction permission established.
+- scenario_the_white_ribbon_2009: https://www.impawards.com/2009/white_ribbon.html — 2009 promotional design, variant 1 of 3. Film-specific poster catalogue identifies Haneke's 2009 film, listing dated August 19, 2009, and a 1000 x 1414 pixel version. No reproduction permission established.
+
+74 Commons + 85 external records = 159 unique films; 62 preview candidates unchanged. Tests updated, not executed. No image uploads or publication.

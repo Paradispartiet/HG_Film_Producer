@@ -728,6 +728,51 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Marc Zaref",
     "rights": "unverified",
     "evidence": "Dealer identifies the Cannes design, 27 x 40 inches; corroborated by Original Film Art's 1992 Cannes catalogue record. Online reproduction permission not established."
+  },
+  {
+    "filmId": "scenario_entr_acte_1924",
+    "provider": "Pathé Films",
+    "url": "https://www.pathefilms.com/en/movies/entracte/",
+    "edition": "Distributor artwork; print date unverified",
+    "credit": "Pathé Films (provider); artist unknown",
+    "rights": "unverified",
+    "evidence": "Official film page explicitly labels a movie poster and describes the 2018 restoration. The original artwork date and separate poster reuse permission are not established."
+  },
+  {
+    "filmId": "scenario_tree_of_life_2011",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2011/tree_of_life_ver5.html",
+    "edition": "2011 promotional design, variant 5 of 7",
+    "credit": "Proof",
+    "rights": "unverified",
+    "evidence": "Poster catalogue credits Proof, dates the listing June 12, 2011 and offers a 1448 x 2048 pixel version. No reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_power_of_the_dog_2021",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2021/power_of_the_dog.html",
+    "edition": "2021 promotional design, variant 1 of 6",
+    "credit": "Empire Design",
+    "rights": "unverified",
+    "evidence": "Poster catalogue credits Empire Design, dates the listing August 26, 2021 and offers a 1500 x 2222 pixel version. No reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_seed_of_the_sacred_fig_2024",
+    "provider": "Filmposter-Archiv",
+    "url": "https://www.filmposter-archiv.de/filmplakat.php?id=39374",
+    "edition": "2024 German poster, first of two catalogue variants",
+    "credit": "Isaraufwärts",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies the German design and credits Isaraufwärts; the available scan is 495 x 700 pixels, too small for high-quality cover display. No reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_white_ribbon_2009",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2009/white_ribbon.html",
+    "edition": "2009 promotional design, variant 1 of 3",
+    "credit": "Designer not identified; IMP Awards (provider)",
+    "rights": "unverified",
+    "evidence": "Film-specific poster catalogue identifies Haneke's 2009 film, listing dated August 19, 2009, and a 1000 x 1414 pixel version. No reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 80);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 80);
+  assert.equal(filmCoverArchiveSources.length, 85);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 85);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -113,4 +113,13 @@ test("FilmCover 5.0 distinguishes the Spanish original, reissue and festival art
   assert.equal(getFilmCoverArchiveSource("scenario_tampopo_1985")?.credit, "Ping Zhu");
   assert.equal(getFilmCoverArchiveSource("scenario_reservoir_dogs_1992")?.credit, "Marc Zaref");
   assert.equal(getFilmCoverArchiveSource("scenario_tampopo_2016"), undefined);
+});
+
+test("FilmCover 5.1 records actual poster catalogue variants without granting image rights", () => {
+  for (const id of ["scenario_entr_acte_1924","scenario_tree_of_life_2011","scenario_the_power_of_the_dog_2021","scenario_the_seed_of_the_sacred_fig_2024","scenario_the_white_ribbon_2009"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_tree_of_life_2011")?.credit, "Proof");
+  assert.ok(getFilmCoverArchiveSource("scenario_the_power_of_the_dog_2021")?.evidence.includes("1500 x 2222"));
 });
