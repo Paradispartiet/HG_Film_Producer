@@ -1484,6 +1484,114 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Designer not identified",
     "rights": "unverified",
     "evidence": "Catalogue identifies Zacharias Kunuk's film and uses 2002 release year. Canonical film year is 2001; pixel dimensions not documented. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_boyz_n_the_hood_1991",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1991/boyz_n_the_hood.html",
+    "edition": "1991 film poster; catalogue added September 2006",
+    "credit": "Dan Chapman",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1013 x 1500 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_boys_dont_cry_1999",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1999/boys_dont_cry_ver1.html",
+    "edition": "1999 film poster; catalogue added December 2005",
+    "credit": "The Cimarron Group",
+    "rights": "unverified",
+    "evidence": "Catalogue confirms designer and Kimberly Peirce's film; dimensions not supplied in retrieved record. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_eves_bayou_1997",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1997/eves_bayou_ver1.html",
+    "edition": "Variant 1 of 2; catalogue added September 2008",
+    "credit": "Intralink Film Graphic Design",
+    "rights": "unverified",
+    "evidence": "Catalogue confirms designer and Kasi Lemmons's 1997 film; dimensions not supplied. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_ringu_1998",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/japan/1998/ringu.html",
+    "edition": "Variant 1 of 4; catalogue added March 2022",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Japanese film catalogue identifies 1998 Ringu; dimensions not supplied; not the 2002 remake. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_bandit_queen_1994",
+    "provider": "Tuli Research Centre for India Studies",
+    "url": "https://www.tuliresearchcentre.org/generic/seema-biswas/research-centre/all/bandit-queen-1994-cinema-poster-580",
+    "edition": "1994 Indian full-sheet poster; archive object 00767961",
+    "credit": "S. S. Bedi (producer); designer not identified",
+    "rights": "restricted",
+    "evidence": "Archive explicitly identifies copyright as held by producer; full-sheet poster distinguished from lobby cards. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_my_beautiful_laundrette_1985",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/39594/my-beautiful-laundrette-1985-japanese-due-fogli-poster",
+    "edition": "1985 Italian Due Foglio; item 39594",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue title and country metadata identify Italian 39 x 55 inch poster despite Japanese wording in URL slug; no pixel dimensions supplied. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_shes_gotta_have_it_1986",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1986/shes_gotta_have_it.html",
+    "edition": "1986 film poster; catalogue added December 2005",
+    "credit": "Concept Arts",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1968 x 2972 pixels; not 2017 television adaptation. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_salaam_bombay_1988",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1988/salaam_bombay.html",
+    "edition": "Variant 1 of 2; catalogue added March 2003",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies Mira Nair's 1988 film; dimensions not supplied. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_missing_1982",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1982/missing_ver2.html",
+    "edition": "Variant 2 of 2; catalogue added November 2005",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1980 x 3000 pixels; identifies Costa-Gavras film. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_official_story_1985",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1985/official_story_ver3.html",
+    "edition": "Variant 3 of 3; catalogue added August 2017",
+    "credit": "The Boland Design Company",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1980 x 2880 pixels; confirms Luis Puenzo's film. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_a_better_tomorrow_1986",
+    "provider": "Korean Film Archive / Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/a-better-tomorrow-poster/ZQEWCod6oaUU_A",
+    "edition": "1986 Korean poster",
+    "credit": "Korean Film Archive (collection); designer not identified",
+    "rights": "unverified",
+    "evidence": "Museum metadata identifies John Woo film and paper poster measuring 49 x 72 cm; digital pixel dimensions not supplied. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_star_wars_episode_ii_attack_of_the_clones_2002",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2002/star_wars_episode_two_attack_of_the_clones_ver1.html",
+    "edition": "Variant 1 of 3; catalogue added June 2003",
+    "credit": "New Wave Creative",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1959 x 2906 pixels; distinct from 1977 Star Wars. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

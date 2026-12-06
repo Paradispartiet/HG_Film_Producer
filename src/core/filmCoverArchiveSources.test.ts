@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 164);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 164);
+  assert.equal(filmCoverArchiveSources.length, 176);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 176);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -206,4 +206,16 @@ test("FilmCover 5.9 preserves explicit archive restrictions and international re
   assert.equal(getFilmCoverArchiveSource("scenario_i_am_not_your_negro_2017"), undefined);
   assert.equal(getFilmCoverArchiveSource("scenario_atanarjuat_the_fast_runner_2002"), undefined);
   assert.ok(getFilmCoverArchiveSource("scenario_pina_2011")?.evidence.includes("2120 x 3000"));
+});
+
+test("FilmCover 6.0 preserves archive copyright, catalogue provenance and film identity", () => {
+  for (const id of ["scenario_boyz_n_the_hood_1991","scenario_boys_dont_cry_1999","scenario_eves_bayou_1997","scenario_ringu_1998","scenario_bandit_queen_1994","scenario_my_beautiful_laundrette_1985","scenario_shes_gotta_have_it_1986","scenario_salaam_bombay_1988","scenario_missing_1982","scenario_the_official_story_1985","scenario_a_better_tomorrow_1986","scenario_star_wars_episode_ii_attack_of_the_clones_2002"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.ok(getFilmCoverArchiveSource(id));
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_bandit_queen_1994")?.rights, "restricted");
+  assert.ok(getFilmCoverArchiveSource("scenario_a_better_tomorrow_1986")?.edition.includes("Korean"));
+  assert.ok(getFilmCoverArchiveSource("scenario_my_beautiful_laundrette_1985")?.edition.includes("Italian"));
+  assert.equal(getFilmCoverArchiveSource("scenario_shes_gotta_have_it_2017"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_missing_2023"), undefined);
 });
