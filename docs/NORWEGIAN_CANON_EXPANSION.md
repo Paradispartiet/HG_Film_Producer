@@ -215,3 +215,7 @@ Adds Touch of Evil, Vertigo, Paisan, The Red Shoes, Sunset Boulevard, Los Olvida
 ### International depth (4.2, batch 21)
 
 Adds L’Avventura, Jules and Jim, Persona, 8½, Contempt, The Leopard, Last Year at Marienbad and The Umbrellas of Cherbourg. The international overlay covers 126 films, 756 alternative-specific consequences, 126 reflection prompts and 126 reference strategies (4032 localized texts). Combined with 32 Norwegian canon workshops, this reaches 158 enriched workshops. All 48 new alternative IDs validated against existing postwar workshops. Original questions, answer keys and sources preserved. Runtime and editorial review pending. Remaining international workshops: 488.
+
+### International depth (4.2, batch 22)
+
+Adds Dr. Strangelove, Daisies, The Battle of Algiers, Black Girl, Bonnie and Clyde, Playtime, Memories of Underdevelopment and Night of the Living Dead. The international overlay covers 134 films, 804 alternative-specific consequences, 134 reflection prompts and 134 reference strategies (4288 localized texts). Combined with 32 Norwegian canon workshops, this reaches 166 enriched workshops. All 48 new alternative IDs validated against existing postwar workshops. Original questions, answer keys and sources preserved. Runtime and editorial review pending. Remaining international workshops: 480.
