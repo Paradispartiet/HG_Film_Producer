@@ -17,3 +17,7 @@ Three additional automated tests use 614 synthetic canonical workshops, 1,842 qu
 ## Shared aggregate and goal accessibility
 
 The Atlas catalogue now computes one memoized learning report for both the report view and goals, instead of running the same catalogue-wide aggregation twice. It skips the aggregate entirely outside notebook mode or while a workshop is open. Goal selectors have distinct localized accessible names. Browser regression coverage additionally checks that goal changes leave weekly-plan, project and notes storage unchanged, and verifies that the exported report agrees with goal progress after real workshop completion. Full UI typecheck and browser execution remain pending.
+
+## Release CI correction
+
+Run 47542402194: 15 verification jobs passed; Chromium and WebKit shard zero failed before the focused academy smoke could execute because `values` was declared twice in one scope. The earlier ordinary browser journeys reported 48/48 Chromium and 56/56 WebKit passes. Renamed the goal helper to `goalValues`, reproduced the duplicate declaration in a JavaScript parser and verified the corrected script body parses. Added a Node syntax check to the initial verification job before any browser shard starts. All browser assertions and release gates remain intact. A new CI run must verify the corrected release.
