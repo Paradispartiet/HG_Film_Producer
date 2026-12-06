@@ -1,3 +1,4 @@
+import { getNorwegianCanonChapterStudies } from "../../core/norwegianCanonHistoryStudies";
 import { useMemo, useRef, useState } from "react";
 
 import {
@@ -35,6 +36,7 @@ export function FilmHistoryBook({
 
   if (!activeChapter) return null;
 
+  const norwegianStudies = getNorwegianCanonChapterStudies(activeChapter.number, scenarios);
   const sourceLookup = new Map(activeChapter.sources.map((source) => [source.id, source] as const));
 
   return (
@@ -150,6 +152,25 @@ export function FilmHistoryBook({
                           <p>{reference.note}</p>
                           {scenario ? <button onClick={() => onOpenFilm(scenario)} type="button">Open Film Atlas analysis →</button> : <small>No standalone Production Case is linked yet.</small>}
                           {studyCandidate && onOpenStudyCandidate && <button className="film-study-book-candidate-link" data-candidate-id={studyCandidate.candidateId} type="button" onClick={() => onOpenStudyCandidate(studyCandidate.routeSlug)}>Open candidate article &amp; workshop →</button>}
+                        </article>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {norwegianStudies.length > 0 && (
+                <section className="film-history-atlas-links" aria-label="Norwegian cinema comparative studies">
+                  <div><span className="filmverket-card-kicker">Norwegian film canon</span><h3>Norwegian cinema — comparative studies</h3><p>Film-specific study guides connect Norwegian films to this chapter's themes. Retrospective and cross-national comparisons do not change the chapter's historical scope.</p></div>
+                  <div>
+                    {norwegianStudies.map((study) => {
+                      const scenario = study.scenario;
+                      return (
+                        <article key={study.scenarioId}>
+                          <span>{study.year} · Comparative study</span>
+                          <strong>{study.title}</strong>
+                          <p>{study.note}</p>
+                          {scenario ? <button onClick={() => onOpenFilm(scenario)} type="button">Open Film Atlas analysis →</button> : <small>Atlas case not resolved.</small>}
                         </article>
                       );
                     })}

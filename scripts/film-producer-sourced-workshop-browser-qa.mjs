@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Targeted browser interaction QA for all 1,842 sourced film-workshop decisions.
+ * Targeted browser interaction QA for all 1,938 film-workshop decisions.
  * No new workflow job; not a substitute for physical iPad or editorial review.
  */
 import assert from "node:assert/strict";
@@ -19,6 +19,12 @@ const statuses = {
   fr: ["Les sources indiquent un autre choix de production", "Choix confirmé par les sources de production"],
   pt: ["As fontes indicam outra escolha de produção", "Escolha sustentada pelas fontes de produção"],
 };
+const draftStatuses = {
+  en: ["Consider the recommended choice in this draft exercise", "Recommended choice in this draft exercise"],
+  nb: ["Vurder det anbefalte valget i denne utkastøvelsen", "Anbefalt valg i denne utkastøvelsen"],
+  fr: ["Examiner le choix recommandé dans cet exercice provisoire", "Choix recommandé dans cet exercice provisoire"],
+  pt: ["Considerar a escolha recomendada neste exercício provisório", "Escolha recomendada neste exercício provisório"],
+};
 const failures = [], passed = [];
 
 async function bundle(path) {
@@ -27,20 +33,31 @@ async function bundle(path) {
   return import("data:text/javascript;base64," + Buffer.from(result.outputFiles[0].text).toString("base64"));
 }
 
-const [data, scenarios, briefs] = await Promise.all([
+const [data, scenarios, briefs, norwegian, practical, visual, camera, light, editing, sound, comparison, storyboardArt] = await Promise.all([
   bundle("src/ui/data/scenarioProductionSourceWorkshops.ts"),
   bundle("src/ui/data/filmScenarios.ts"),
   bundle("src/ui/data/scenarioProductionBriefs.ts"),
+  bundle("src/ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.ts"),
+  bundle("src/ui/data/norwegianCanonPracticalExercises.ts"),
+  bundle("src/core/norwegianCanonVisualLab.ts"),
+  bundle("src/core/norwegianCanonCameraLab.ts"),
+  bundle("src/core/norwegianCanonLightLab.ts"),
+  bundle("src/core/norwegianCanonEditingLab.ts"),
+  bundle("src/core/norwegianCanonSoundLab.ts"),
+  bundle("src/core/norwegianCanonComparisonLab.ts"),
+  bundle("src/core/norwegianCanonStoryboardArt.ts"),
 ]);
 const catalogue = scenarios.getClassicFilmScenarios();
+const draftIds = new Set(norwegian.norwegianCanonSourceWorkshops.map(w => w.scenarioId));
 const cases = data.SOURCE_BACKED_CASE_WORKSHOPS.map(workshop => {
   const scenario = catalogue.find(s => s.id === workshop.scenarioId);
   assert.ok(scenario, "Missing case: " + workshop.scenarioId);
   assert.equal(briefs.resolveScenarioProductionBrief(scenario).briefType, "production_case", "Missing playable brief: " + workshop.scenarioId);
-  return { workshop, scenario };
+  return { workshop, scenario, isDraft: draftIds.has(workshop.scenarioId) };
 });
-assert.equal(cases.length, 614);
-assert.equal(cases.reduce((n, c) => n + c.workshop.questions.length, 0), 1842);
+assert.equal(cases.length, 646);
+assert.equal(cases.filter(c => c.isDraft).length, 32);
+assert.equal(cases.reduce((n, c) => n + c.workshop.questions.length, 0), 1938);
 
 // Each CI shard exercises a disjoint subset of the complete language/case matrix.
 // Local runs retain full coverage by default.
@@ -115,11 +132,23 @@ async function check(browser, language, item) {
       await buttons.nth(wrong).click();
       assert.equal(await buttons.nth(wrong).getAttribute("aria-pressed"), "true");
       const feedback = row.locator(".scenario-source-workshop__feedback");
-      assert.equal((await feedback.locator("strong").textContent())?.trim(), statuses[language][0], label + ": wrong feedback");
-      assert.equal((await feedback.locator("p").textContent())?.trim(), question.explanation[language], label + ": explanation");
+      assert.equal((await feedback.locator("strong").textContent())?.trim(), (item.isDraft ? draftStatuses : statuses)[language][0], label + ": wrong feedback");
+      assert.equal((await feedback.locator(".scenario-source-workshop__explanation").textContent())?.trim(), question.explanation[language], label + ": explanation");
+      if (item.isDraft) {
+        for (const [index, option] of question.options.entries()) {
+          if (!option.consequence) continue;
+          await buttons.nth(index).click();
+          assert.equal(await row.locator('.scenario-source-workshop__choice[aria-pressed="true"]').count(), 1);
+          const impact = feedback.locator(".scenario-source-workshop__choice-impact");
+          assert.equal(await impact.count(), 1, label + ": choice-specific consequence");
+          assert.equal((await impact.locator(":scope > p").textContent())?.trim(), option.consequence[language], label + ": selected consequence");
+          assert.equal((await impact.locator(".scenario-source-workshop__recommended p").textContent())?.trim(), question.options[right].label[language], label + ": recommendation");
+        }
+      }
       await buttons.nth(right).click();
       assert.equal(await row.locator('.scenario-source-workshop__choice[aria-pressed="true"]').count(), 1);
-      assert.equal((await feedback.locator("strong").textContent())?.trim(), statuses[language][1], label + ": supported feedback");
+      assert.equal((await feedback.locator("strong").textContent())?.trim(), (item.isDraft ? draftStatuses : statuses)[language][1], label + ": supported feedback");
+      assert.equal(await feedback.locator(".scenario-source-workshop__choice-impact").count(), 0, label + ": previous alternative consequence cleared");
 
       const sources = row.locator("details.scenario-source-workshop__sources");
       await sources.locator("summary").click();
@@ -130,6 +159,167 @@ async function check(browser, language, item) {
         assert.ok(record);
         assert.equal(await links.nth(k).getAttribute("href"), record.url, label + ": source " + id);
       }
+    }
+    const experiment = practical.getNorwegianCanonPracticalExercise(item.workshop.scenarioId);
+    const practicalPanel = panel.locator(".scenario-source-workshop__practical");
+    assert.equal(await practicalPanel.count(), experiment ? 1 : 0, label + ": practical exercise scope");
+    if (experiment) {
+      await practicalPanel.locator("summary").click();
+      assert.equal(await practicalPanel.locator("p").isVisible(), true);
+      assert.equal((await practicalPanel.locator("p").textContent())?.trim(), experiment[language]);
+    }
+    const kind = visual.getNorwegianVisualLab(item.workshop.scenarioId);
+    const lab = panel.locator(".norwegian-visual-lab");
+    assert.equal(await lab.count(), kind ? 1 : 0, label + ": visual lab scope");
+    if (kind) {
+      await lab.locator("summary").click();
+      const status = lab.locator(".norwegian-visual-lab__status");
+      const previous = lab.locator('[data-action="previous"]');
+      const next = lab.locator('[data-action="next"]');
+      assert.equal(await status.getAttribute("data-frame"), "0");
+      assert.equal(await previous.isDisabled(), true);
+      for (let f=0; f<3; f++) await next.click();
+      assert.equal(await status.getAttribute("data-frame"), "3");
+      if (kind === "motion") assert.equal(Number(await lab.locator("[data-motion-position]").getAttribute("data-motion-position")), visual.motionPosition(3,"a"));
+      else assert.equal(await lab.locator("[data-gesture]").getAttribute("data-gesture"), "true");
+      await lab.locator('[data-variant="b"]').click();
+      assert.equal(await lab.locator('[data-variant="b"]').getAttribute("aria-pressed"), "true");
+      assert.equal(await status.getAttribute("data-frame"), "3");
+      if (kind === "motion") assert.equal(Number(await lab.locator("[data-motion-position]").getAttribute("data-motion-position")), visual.motionPosition(3,"b"));
+      else assert.equal(await lab.locator("[data-gesture]").getAttribute("data-gesture"), "false");
+      for (let f=3; f<11; f++) await next.click();
+      assert.equal(await next.isDisabled(), true);
+      await previous.click();
+      assert.equal(await status.getAttribute("data-frame"), "10");
+      await lab.locator('[data-action="reset"]').click();
+      assert.equal(await status.getAttribute("data-frame"), "0");
+    }
+    const cameraKind = camera.getNorwegianCameraLab(item.workshop.scenarioId);
+    const cameraPanel = panel.locator(".norwegian-camera-lab");
+    assert.equal(await cameraPanel.count(), cameraKind ? 1 : 0, label + ": camera lab scope");
+    if (cameraKind) {
+      await cameraPanel.locator("summary").click();
+      const svg = cameraPanel.locator("svg");
+      const status = cameraPanel.locator(".norwegian-camera-lab__status");
+      const first = await status.textContent();
+      for (const variant of ["a","b","a"]) {
+        await cameraPanel.locator('[data-camera-variant="' + variant + '"]').click();
+        assert.equal(await cameraPanel.locator('[aria-pressed="true"]').count(),1);
+        assert.equal(await status.getAttribute("data-camera-selected"),variant);
+        const expected = camera.cameraLabScene(cameraKind,variant);
+        assert.equal(await svg.getAttribute("viewBox"),expected.viewBox);
+        assert.equal(await svg.getAttribute("data-camera-horizon"),String(expected.horizon));
+        assert.equal(await svg.getAttribute("data-camera-occluded"),String(expected.occluded));
+        if (variant === "b") assert.notEqual(await status.textContent(),first);
+      }
+      assert.equal(await status.textContent(),first);
+    }
+    const lightKind = light.getNorwegianLightLab(item.workshop.scenarioId);
+    const lightPanel = panel.locator(".norwegian-light-lab");
+    assert.equal(await lightPanel.count(), lightKind ? 1 : 0, label + ": light lab scope");
+    if (lightKind) {
+      await lightPanel.locator("summary").click();
+      const svg = lightPanel.locator("svg");
+      const status = lightPanel.locator(".norwegian-light-lab__status");
+      const first = await status.textContent();
+      for (const variant of ["a","b","a"]) {
+        await lightPanel.locator('[data-light-variant="' + variant + '"]').click();
+        assert.equal(await lightPanel.locator('[aria-pressed="true"]').count(),1);
+        assert.equal(await status.getAttribute("data-light-selected"),variant);
+        const expected = light.lightLabScene(lightKind,variant);
+        assert.equal(await svg.getAttribute("data-light-direction"),expected.direction);
+        assert.equal(await svg.getAttribute("data-shadow-opacity"),String(expected.shadowOpacity));
+        if (variant === "b") assert.notEqual(await status.textContent(),first);
+      }
+      assert.equal(await status.textContent(),first);
+    }
+    const editingKind = editing.getNorwegianEditingLab(item.workshop.scenarioId);
+    const editingPanel = panel.locator(".norwegian-editing-lab");
+    assert.equal(await editingPanel.count(), editingKind ? 1 : 0, label + ": editing lab scope");
+    if (editingKind) {
+      await editingPanel.locator("summary").click();
+      const strip = editingPanel.locator(".norwegian-editing-lab__strip");
+      const status = editingPanel.locator(".norwegian-editing-lab__status");
+      const first = await status.textContent();
+      assert.equal(await strip.getAttribute("data-editing-order"),"abc");
+      assert.equal(await strip.locator('[data-shot="a"] [data-move="earlier"]').isDisabled(),true);
+      assert.equal(await strip.locator('[data-shot="c"] [data-move="later"]').isDisabled(),true);
+      await strip.locator('[data-shot="c"] [data-move="earlier"]').click();
+      assert.equal(await strip.getAttribute("data-editing-order"),"acb");
+      await strip.locator('[data-shot="c"] [data-move="earlier"]').click();
+      assert.equal(await strip.getAttribute("data-editing-order"),"cab");
+      assert.notEqual(await status.textContent(),first);
+      assert.deepEqual(await strip.locator("[data-shot]").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-shot"))),["c","a","b"]);
+      await strip.locator('[data-shot="c"] [data-move="later"]').click();
+      assert.equal(await strip.getAttribute("data-editing-order"),"acb");
+      await editingPanel.locator("[data-editing-reset]").click();
+      assert.equal(await strip.getAttribute("data-editing-order"),"abc");
+      assert.equal(await status.textContent(),first);
+    }
+    const soundKind = sound.getNorwegianSoundLab(item.workshop.scenarioId);
+    const soundPanel = panel.locator(".norwegian-sound-lab");
+    assert.equal(await soundPanel.count(), soundKind ? 1 : 0, label + ": sound lab scope");
+    if (soundKind) {
+      await soundPanel.locator("summary").click();
+      const audio = soundPanel.locator("audio");
+      const status = soundPanel.locator(".norwegian-sound-lab__status");
+      assert.equal(await audio.getAttribute("src"),null);
+      assert.equal(await status.getAttribute("data-sound-phase"),"ready");
+      await soundPanel.locator('[data-sound-variant="b"]').click();
+      assert.equal(await status.getAttribute("data-sound-selected"),"b");
+      assert.equal(await audio.getAttribute("src"),null);
+      await soundPanel.locator("[data-sound-play]").click();
+      assert.ok((await audio.getAttribute("src"))?.startsWith("data:audio/wav;base64,"));
+      await soundPanel.locator("[data-sound-stop]").click();
+      assert.equal(await audio.getAttribute("src"),null);
+      assert.equal(await status.getAttribute("data-sound-phase"),"ready");
+      await soundPanel.locator('[data-sound-variant="a"]').click();
+      assert.equal(await status.getAttribute("data-sound-selected"),"a");
+    }
+    const comparisonData = comparison.getNorwegianComparisonLab(item.workshop.scenarioId);
+    const comparisonPanel = panel.locator(".norwegian-comparison-lab");
+    assert.equal(await comparisonPanel.count(), comparisonData ? 1 : 0, label + ": comparison lab scope");
+    if (comparisonData) {
+      await comparisonPanel.locator("summary").click();
+      const strip = comparisonPanel.locator(".norwegian-comparison-lab__strip");
+      const status = comparisonPanel.locator(".norwegian-comparison-lab__status");
+      const customArt=storyboardArt.getNorwegianStoryboardArt(item.workshop.scenarioId);
+      const initialArt=await strip.locator("[data-art-frame]").evaluateAll(nodes=>nodes.map(node=>[node.getAttribute("data-art-frame"),node.querySelector("[data-art-static]")?.innerHTML]));
+      for (const variant of ["a","b","a"]) {
+        await comparisonPanel.locator('[data-comparison-variant="' + variant + '"]').click();
+        const expected = comparison.comparisonLayout(comparisonData.mode,variant);
+        assert.equal(await status.getAttribute("data-comparison-selected"),variant);
+        assert.equal(await strip.getAttribute("data-comparison-order"),expected.order.join(""));
+        assert.equal(await strip.getAttribute("data-comparison-widths"),expected.widths.join(","));
+        assert.equal(await strip.getAttribute("data-comparison-level"),String(expected.level));
+        assert.deepEqual(await strip.locator("[data-comparison-shot] strong").allTextContents(),expected.order.map(i=>comparisonData.copy[language].shots[i]));
+        assert.ok((await status.textContent()).includes(comparisonData.copy[language].reflection));
+        const artNodes=await strip.locator("[data-art-frame]").evaluateAll(nodes=>nodes.map(node=>[node.getAttribute("data-art-frame"),node.querySelector("[data-art-static]")?.innerHTML]));
+        assert.equal(artNodes.length,customArt?expected.order.length:0);
+        if(customArt){
+          assert.deepEqual(artNodes.map(n=>n[0]),expected.order.map(i=>item.workshop.scenarioId+":"+i));
+          for(const artNode of artNodes) assert.deepEqual(artNode,initialArt.find(n=>n[0]===artNode[0]));
+          const wave=strip.locator("[data-art-wave]");
+          assert.equal(await wave.count(),comparisonData.mode==="mix"?1:0);
+          if(comparisonData.mode==="mix") assert.equal(await wave.getAttribute("data-art-wave"),String(expected.level));
+        }
+      }
+    }
+    const specialArt=panel.locator("[data-special-art]");
+    if(kind || cameraKind || lightKind || editingKind || soundKind){
+      assert.equal(await specialArt.count(),editingKind?3:1,label+": specialized illustration scope");
+      assert.ok((await specialArt.first().getAttribute("data-special-art"))?.length,label+": specialized art identity");
+    }else assert.equal(await specialArt.count(),0,label+": no specialized art in storyboard-only lab");
+    if(soundKind){
+      const wave=panel.locator("[data-audio-waveform]");
+      assert.equal(await wave.count(),1);
+      assert.equal(await wave.locator("path").count(),140);
+      const firstWave=await wave.innerHTML();
+      await soundPanel.locator('[data-sound-variant="b"]').click();
+      assert.equal(await wave.getAttribute("data-audio-waveform"),"b");
+      assert.notEqual(await wave.innerHTML(),firstWave,label+": waveform changes with actual PCM");
+      await soundPanel.locator('[data-sound-variant="a"]').click();
+      assert.equal(await wave.innerHTML(),firstWave);
     }
     assert.equal(await page.evaluate(() => JSON.stringify({ ...localStorage })), before, label + ": saved progress unchanged");
     const width = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
@@ -153,7 +343,7 @@ try {
   failures.push({ setup: String(error?.stack ?? error) });
 } finally { await browser?.close(); }
 await writeFile(resolve(REPORT_DIR, "sourced-workshop-" + (tablet ? "webkit" : "chromium") + `-shard-${shardIndex + 1}-of-${shardCount}-summary.json`), JSON.stringify({
-  scope: "614 existing films, 1842 decisions, four languages; real UI clicks, source URLs and preserved progress, but not physical iPad or editorial approval",
+  scope: "646 films (614 audited core, 32 editorial drafts), 1938 decisions, four languages; real UI clicks, source URLs and preserved progress, but not physical iPad or editorial approval",
   shardIndex, shardCount, totalExpected: journeys.length,
   expected: selectedJourneys.length, passed, failures,
 }, null, 2) + "\n");
