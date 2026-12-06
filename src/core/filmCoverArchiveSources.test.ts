@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 154);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 154);
+  assert.equal(filmCoverArchiveSources.length, 164);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 164);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -195,4 +195,15 @@ test("FilmCover 5.8 preserves international release years and selected illustrat
   assert.equal(getFilmCoverArchiveSource("scenario_city_of_god_2003"), undefined);
   assert.equal(getFilmCoverArchiveSource("scenario_the_lives_of_others_2007"), undefined);
   assert.equal(getFilmCoverArchiveSource("scenario_raiders_of_the_lost_ark_1981")?.credit, "Illustration: Richard Amsel");
+});
+
+test("FilmCover 5.9 preserves explicit archive restrictions and international release years", () => {
+  for (const id of ["scenario_holy_motors_2012","scenario_cache_2005","scenario_russian_ark_2002","scenario_uncle_boonmee_2010","scenario_pina_2011","scenario_i_am_not_your_negro_2016","scenario_atlantics_2019","scenario_collateral_2004","scenario_apocalypto_2006","scenario_atanarjuat_the_fast_runner_2001"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.ok(getFilmCoverArchiveSource(id));
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_russian_ark_2002")?.rights, "restricted");
+  assert.equal(getFilmCoverArchiveSource("scenario_i_am_not_your_negro_2017"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_atanarjuat_the_fast_runner_2002"), undefined);
+  assert.ok(getFilmCoverArchiveSource("scenario_pina_2011")?.evidence.includes("2120 x 3000"));
 });

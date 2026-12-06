@@ -324,3 +324,20 @@ All ten source records verified against indexed IMP Awards film-specific pages, 
 - scenario_robocop_1987: https://www.impawards.com/1987/robocop.html — Variant 1 of 3; catalogue added February 2007. Catalogue metadata: 1969 x 2971 pixels. No permanent online image reproduction permission established.
 
 74 Commons + 154 external records = 228 unique films; 62 preview candidates unchanged. Tests written, not executed. No downloaded images, clearance or merge.
+
+## FilmCover 5.9 — ten additional poster references (2026-12-06)
+
+Retrieved indexed source pages from IMP Awards, filmportal.de, Strand Releasing and CineImage. Canonical IDs verified in the ten Chapter Eighteen expansion modules. Russian Ark uses an explicitly copyright-protected German archive record, not an inferred free licence. Pina uses CineImage's artwork listing rather than film stills. Dimensions, where available, are source metadata; no image downloads or independent measurement. PR #1033 is testing 228 records in run 47651679984, queued at check; keep next batch separate.
+
+- scenario_holy_motors_2012: https://www.impawards.com/intl/misc/2012/holy_motors_ver2.html — Variant 2 of 6; catalogue July 2012. Catalogue lists 2070 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_cache_2005: https://www.impawards.com/2005/cache_ver3.html — Variant 3 of 4; catalogue May 2008. Catalogue lists 1061 x 1500 pixels and identifies Michael Haneke's film. No permanent online image reproduction permission established.
+- scenario_russian_ark_2002: https://www.filmportal.de/en/node/4039/material/763031 — German film poster for 2001/02 production. Archive explicitly marks the poster Urheberrechtsschutz. Pixel dimensions not documented. No permanent online image reproduction permission established.
+- scenario_uncle_boonmee_2010: https://strandreleasing.com/films/uncle-boonmee-can-recall-past-lives/ — Distributor poster download; edition unverified. Official distributor lists Download Poster separately from press notes and photographs; dimensions not documented. No permanent online image reproduction permission established.
+- scenario_pina_2011: https://cineimage.ch/film/pina/?lan=en — OV artwork, archive upload dated October 2016. Artwork file 3970_21_0x29_7cm_300dpi.jpg is listed at 2120 x 3000 pixels; separate French artwork is 2208 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_i_am_not_your_negro_2016: https://www.impawards.com/2017/i_am_not_your_negro.html — Variant 1 of 5; listed November 2016. Catalogue lists 1425 x 2111 pixels; catalogue release year 2017, canonical film year 2016. No permanent online image reproduction permission established.
+- scenario_atlantics_2019: https://www.impawards.com/intl/france/2019/atlantique.html — 2019 catalogue poster; October 2019. Catalogue lists 1500 x 2222 pixels and alternate title Atlantique. No permanent online image reproduction permission established.
+- scenario_collateral_2004: https://www.impawards.com/2004/collateral.html — Variant 1 of 4; May 2004. Catalogue lists 1382 x 2048 pixels. No permanent online image reproduction permission established.
+- scenario_apocalypto_2006: https://www.impawards.com/2006/apocalypto.html — Variant 1 of 2; May 2006. Catalogue lists 1012 x 1500 pixels. No permanent online image reproduction permission established.
+- scenario_atanarjuat_the_fast_runner_2001: https://www.impawards.com/2002/atanarjuat_the_fast_runner.html — Variant 1 of 3; catalogue January 2003. Catalogue identifies Zacharias Kunuk's film and uses 2002 release year. Canonical film year is 2001; pixel dimensions not documented. No permanent online image reproduction permission established.
+
+74 Commons + 164 external records = 238 unique films; 62 preview candidates unchanged. Tests written, not executed. No publication or merge.

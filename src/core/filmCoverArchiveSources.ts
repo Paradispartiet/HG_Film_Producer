@@ -1394,6 +1394,96 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "B.D. Fox & Friends Advertising; illustration Mike Bryan",
     "rights": "unverified",
     "evidence": "Catalogue metadata: 1969 x 2971 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_holy_motors_2012",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/misc/2012/holy_motors_ver2.html",
+    "edition": "Variant 2 of 6; catalogue July 2012",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 2070 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_cache_2005",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2005/cache_ver3.html",
+    "edition": "Variant 3 of 4; catalogue May 2008",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1061 x 1500 pixels and identifies Michael Haneke's film. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_russian_ark_2002",
+    "provider": "filmportal.de / Deutsches Filminstitut",
+    "url": "https://www.filmportal.de/en/node/4039/material/763031",
+    "edition": "German film poster for 2001/02 production",
+    "credit": "DIF (source); designer not identified",
+    "rights": "restricted",
+    "evidence": "Archive explicitly marks the poster Urheberrechtsschutz. Pixel dimensions not documented. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_uncle_boonmee_2010",
+    "provider": "Strand Releasing",
+    "url": "https://strandreleasing.com/films/uncle-boonmee-can-recall-past-lives/",
+    "edition": "Distributor poster download; edition unverified",
+    "credit": "Strand Releasing (provider)",
+    "rights": "unverified",
+    "evidence": "Official distributor lists Download Poster separately from press notes and photographs; dimensions not documented. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_pina_2011",
+    "provider": "CineImage",
+    "url": "https://cineimage.ch/film/pina/?lan=en",
+    "edition": "OV artwork, archive upload dated October 2016",
+    "credit": "CineImage (provider); designer not identified",
+    "rights": "unverified",
+    "evidence": "Artwork file 3970_21_0x29_7cm_300dpi.jpg is listed at 2120 x 3000 pixels; separate French artwork is 2208 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_i_am_not_your_negro_2016",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2017/i_am_not_your_negro.html",
+    "edition": "Variant 1 of 5; listed November 2016",
+    "credit": "GRAVILLIS",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1425 x 2111 pixels; catalogue release year 2017, canonical film year 2016. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_atlantics_2019",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/france/2019/atlantique.html",
+    "edition": "2019 catalogue poster; October 2019",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1500 x 2222 pixels and alternate title Atlantique. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_collateral_2004",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2004/collateral.html",
+    "edition": "Variant 1 of 4; May 2004",
+    "credit": "The Cimarron Group",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1382 x 2048 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_apocalypto_2006",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2006/apocalypto.html",
+    "edition": "Variant 1 of 2; May 2006",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1012 x 1500 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_atanarjuat_the_fast_runner_2001",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2002/atanarjuat_the_fast_runner.html",
+    "edition": "Variant 1 of 3; catalogue January 2003",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies Zacharias Kunuk's film and uses 2002 release year. Canonical film year is 2001; pixel dimensions not documented. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {
