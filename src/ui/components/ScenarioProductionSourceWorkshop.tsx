@@ -200,7 +200,7 @@ export function ScenarioProductionSourceWorkshop({
       {lightLab && <NorwegianCanonLightLab key={workshop.scenarioId} kind={lightLab} language={language} />}
       {editingLab && <NorwegianCanonEditingLab key={workshop.scenarioId} kind={editingLab} language={language} />}
       {soundLab && <NorwegianCanonSoundLab key={workshop.scenarioId} kind={soundLab} language={language} />}
-      {comparisonLab && <NorwegianCanonComparisonLab key={workshop.scenarioId} lab={comparisonLab} language={language} />}
+      {comparisonLab && <NorwegianCanonComparisonLab key={workshop.scenarioId} scenarioId={workshop.scenarioId} lab={comparisonLab} language={language} />}
       <p className="scenario-source-workshop__caveat">{ui.caveat}</p>
     </section>
   );

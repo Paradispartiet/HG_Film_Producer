@@ -33,7 +33,7 @@ async function bundle(path) {
   return import("data:text/javascript;base64," + Buffer.from(result.outputFiles[0].text).toString("base64"));
 }
 
-const [data, scenarios, briefs, norwegian, practical, visual, camera, light, editing, sound, comparison] = await Promise.all([
+const [data, scenarios, briefs, norwegian, practical, visual, camera, light, editing, sound, comparison, storyboardArt] = await Promise.all([
   bundle("src/ui/data/scenarioProductionSourceWorkshops.ts"),
   bundle("src/ui/data/filmScenarios.ts"),
   bundle("src/ui/data/scenarioProductionBriefs.ts"),
@@ -45,6 +45,7 @@ const [data, scenarios, briefs, norwegian, practical, visual, camera, light, edi
   bundle("src/core/norwegianCanonEditingLab.ts"),
   bundle("src/core/norwegianCanonSoundLab.ts"),
   bundle("src/core/norwegianCanonComparisonLab.ts"),
+  bundle("src/core/norwegianCanonStoryboardArt.ts"),
 ]);
 const catalogue = scenarios.getClassicFilmScenarios();
 const draftIds = new Set(norwegian.norwegianCanonSourceWorkshops.map(w => w.scenarioId));
@@ -282,6 +283,8 @@ async function check(browser, language, item) {
       await comparisonPanel.locator("summary").click();
       const strip = comparisonPanel.locator(".norwegian-comparison-lab__strip");
       const status = comparisonPanel.locator(".norwegian-comparison-lab__status");
+      const customArt=storyboardArt.getNorwegianStoryboardArt(item.workshop.scenarioId);
+      const initialArt=await strip.locator("[data-art-frame]").evaluateAll(nodes=>nodes.map(node=>[node.getAttribute("data-art-frame"),node.querySelector("[data-art-static]")?.innerHTML]));
       for (const variant of ["a","b","a"]) {
         await comparisonPanel.locator('[data-comparison-variant="' + variant + '"]').click();
         const expected = comparison.comparisonLayout(comparisonData.mode,variant);
@@ -291,7 +294,32 @@ async function check(browser, language, item) {
         assert.equal(await strip.getAttribute("data-comparison-level"),String(expected.level));
         assert.deepEqual(await strip.locator("[data-comparison-shot] strong").allTextContents(),expected.order.map(i=>comparisonData.copy[language].shots[i]));
         assert.ok((await status.textContent()).includes(comparisonData.copy[language].reflection));
+        const artNodes=await strip.locator("[data-art-frame]").evaluateAll(nodes=>nodes.map(node=>[node.getAttribute("data-art-frame"),node.querySelector("[data-art-static]")?.innerHTML]));
+        assert.equal(artNodes.length,customArt?expected.order.length:0);
+        if(customArt){
+          assert.deepEqual(artNodes.map(n=>n[0]),expected.order.map(i=>item.workshop.scenarioId+":"+i));
+          for(const artNode of artNodes) assert.deepEqual(artNode,initialArt.find(n=>n[0]===artNode[0]));
+          const wave=strip.locator("[data-art-wave]");
+          assert.equal(await wave.count(),comparisonData.mode==="mix"?1:0);
+          if(comparisonData.mode==="mix") assert.equal(await wave.getAttribute("data-art-wave"),String(expected.level));
+        }
       }
+    }
+    const specialArt=panel.locator("[data-special-art]");
+    if(kind || cameraKind || lightKind || editingKind || soundKind){
+      assert.equal(await specialArt.count(),editingKind?3:1,label+": specialized illustration scope");
+      assert.ok((await specialArt.first().getAttribute("data-special-art"))?.length,label+": specialized art identity");
+    }else assert.equal(await specialArt.count(),0,label+": no specialized art in storyboard-only lab");
+    if(soundKind){
+      const wave=panel.locator("[data-audio-waveform]");
+      assert.equal(await wave.count(),1);
+      assert.equal(await wave.locator("path").count(),140);
+      const firstWave=await wave.innerHTML();
+      await soundPanel.locator('[data-sound-variant="b"]').click();
+      assert.equal(await wave.getAttribute("data-audio-waveform"),"b");
+      assert.notEqual(await wave.innerHTML(),firstWave,label+": waveform changes with actual PCM");
+      await soundPanel.locator('[data-sound-variant="a"]').click();
+      assert.equal(await wave.innerHTML(),firstWave);
     }
     assert.equal(await page.evaluate(() => JSON.stringify({ ...localStorage })), before, label + ": saved progress unchanged");
     const width = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));

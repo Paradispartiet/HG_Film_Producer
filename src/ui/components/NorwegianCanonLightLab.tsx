@@ -19,19 +19,24 @@ export function NorwegianCanonLightLab({kind,language}:{readonly kind:LightLabKi
     <button type="button" data-light-variant="a" aria-pressed={variant==="a"} onClick={()=>setVariant("a")}>{pair[0]}</button>
     <button type="button" data-light-variant="b" aria-pressed={variant==="b"} onClick={()=>setVariant("b")}>{pair[1]}</button>
    </div>
-   <svg viewBox="0 0 320 180" className="norwegian-visual-lab__image" aria-hidden="true" focusable="false" data-light-direction={scene.direction} data-shadow-opacity={scene.shadowOpacity}>
-    <rect width="320" height="180" fill="#666c73"/>
-    <path d="M0 120H320V180H0Z" fill="#96918a"/>
+   <svg viewBox="0 0 320 180" data-special-art={kind} className="norwegian-visual-lab__image" aria-hidden="true" focusable="false" data-light-direction={scene.direction} data-shadow-opacity={scene.shadowOpacity}>
+    <rect width="320" height="180" fill={kind==="direction"?"#777671":"#57434f"}/>
+    <ellipse cx="160" cy="85" rx="132" ry="78" fill={kind==="direction"?"#a7a59c":"#8e687a"} opacity=".35"/>
+    <path d="M0 120H320V180H0Z" fill={kind==="direction"?"#98968b":"#8d7470"}/>
+    <path d="M0 120H320M0 152H320" stroke="#5c5350" opacity=".45"/>
     {side ? <path d="M143 133L175 136L278 166L225 173Z" fill="#171b22" opacity={scene.shadowOpacity}/> : <ellipse cx="160" cy="136" rx="39" ry="11" fill="#171b22" opacity={scene.shadowOpacity}/>}
     {kind==="direction" ? <>
-     <path d="M133 60H181V102H133Z" fill="#d4b28b"/>
+     <path d="M133 60H181V102H133Z" fill="#c5b9a6" stroke="#6d665c" strokeWidth="1"/><path d="M140 65V98M151 65V98M162 65V98M174 65V98" stroke="#8f8270" strokeWidth="1.4"/>
      <path d="M133 102H181L193 116H121Z" fill="#c29b75"/>
      <path d="M127 115V151M185 115V151M137 101V132M177 101V132" stroke="#b08c67" strokeWidth="6"/>
      {side && <><path d="M157 60H181V102H157Z M157 102H181L193 116H157Z" fill="#171b22" opacity={scene.shadowOpacity}/><path d="M185 115V151M177 101V132" stroke="#171b22" strokeWidth="6" opacity={scene.shadowOpacity}/></>}
     </> : <>
-     <rect x="102" y="23" width="116" height="113" rx="53" fill="#a2a8a9" stroke="#d2b991" strokeWidth="5"/>
+     <rect x="102" y="23" width="116" height="113" rx="53" fill="#969096" stroke="#bca081" strokeWidth="5"/>
+     <rect x="108" y="29" width="104" height="101" rx="47" fill="none" stroke="#dac09b" strokeWidth="1.4"/>
+     <path d="M120 136H200L215 151H105Z" fill="#9e7776"/>
+     <path d="M118 132H202" stroke="#d6b4a1" strokeWidth="2"/>
      <path d="M127 120Q160 92 193 120L201 130H119Z" fill="#b99492"/>
-     <ellipse cx="160" cy="77" rx="29" ry="36" fill="#e4c3a7"/>
+     <ellipse cx="160" cy="77" rx="29" ry="36" fill="#e4c3a7"/><path d="M132 74Q119 41 160 36Q197 36 190 73L171 51L147 58Z" fill="#65464b"/>
      <path d="M160 41A29 36 0 0 1 160 113Z" fill="#25232e" opacity={scene.shadowOpacity}/>
      <path d="M148 75H152M168 75H172M154 92H166" stroke="#463d3b" strokeWidth="2.5" strokeLinecap="round"/>
     </>}

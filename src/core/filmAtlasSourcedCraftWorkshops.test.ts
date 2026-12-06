@@ -1,3 +1,4 @@
+import { NORWEGIAN_STORYBOARD_ART, getNorwegianStoryboardArt } from "./norwegianCanonStoryboardArt.js";
 import { getNorwegianComparisonLab, comparisonLayout, NORWEGIAN_COMPARISON_LABS } from "./norwegianCanonComparisonLab.js";
 import { getNorwegianSoundLab, soundLabSamples, soundLabWav, soundLabCueStart, SOUND_LAB_RATE, SOUND_LAB_SECONDS } from "./norwegianCanonSoundLab.js";
 import { getNorwegianEditingLab, ORIGINAL_EDIT, moveEditingShot, editingOrderKey } from "./norwegianCanonEditingLab.js";
@@ -2848,4 +2849,26 @@ test("Every Norwegian workshop has exactly one interactive laboratory and all 21
    }
  }
  for(const lang of FILMWORK_LANGUAGES)assert.equal(new Set(Object.values(NORWEGIAN_COMPARISON_LABS).map(l=>l.copy[lang].reflection)).size,21);
+});
+
+test("All 21 comparison labs have 63 distinct stable frame compositions",()=>{
+ const entries=Object.entries(NORWEGIAN_STORYBOARD_ART);
+ assert.equal(entries.length,21);
+ assert.deepEqual(entries.map(([id])=>id).sort(),Object.keys(NORWEGIAN_COMPARISON_LABS).sort());
+ const seen=new Set<string>();
+ for(const [id,art] of entries){
+   const lab=getNorwegianComparisonLab(id);
+   assert.ok(lab,id);
+   assert.ok(["hide","order","focus","overlap","mix","pause"].includes(lab.mode));
+   assert.equal(getNorwegianStoryboardArt(id),art);
+   assert.equal(art.palette.length,4);
+   assert.ok(art.palette.every(c=>/^#[0-9a-f]{6}$/i.test(c)));
+   assert.equal(art.frames.length,3);
+   for(const frame of art.frames){
+     for(const path of Object.values(frame))assert.ok(path.length>4 && path.startsWith("M"));
+     seen.add(JSON.stringify(frame));
+   }
+ }
+ assert.equal(seen.size,63);
+ assert.equal(getNorwegianStoryboardArt("toString"),undefined);
 });

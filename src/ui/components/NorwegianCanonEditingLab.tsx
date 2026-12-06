@@ -11,22 +11,22 @@ const labels: Record<FilmWorkLanguage,Copy> = {
  pt:{title:"Mesa de montagem interativa",note:"Mova três imagens originais de storyboard. As imagens mantêm-se iguais; só a ordem muda. Exercício inventado, não uma remontagem do filme.",earlier:"Mover para antes",later:"Mover para depois",reset:"Repor ordem inicial",position:"Plano",opening:"Abertura",ending:"Final",chronology:{a:"Uma carta é escrita",b:"Uma pessoa vai até à porta",c:"Uma secretária vazia"},suspense:{a:"Uma pegada inexplicada",b:"Um rosto neutro",c:"Uma paisagem vazia"},chronologyFirst:{a:"Começar pela escrita estabelece uma ação antes das suas consequências.",b:"Começar pela partida levanta a questão do que a precedeu.",c:"Começar pela secretária vazia sugere uma ausência antes da sua possível causa."},suspenseFirst:{a:"A pista precede a reação e convida a interpretar o rosto em função dela.",b:"O rosto vem primeiro, convidando a procurar o que pode provocar a reação.",c:"A paisagem vazia estabelece um espaço antes de o público saber o que procurar."}},
 };
 function ShotDrawing({kind,shot}:{kind:EditingLabKind;shot:EditingShot}) {
- return <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false">
-  <rect width="160" height="100" fill="#263647"/>
+ return <svg viewBox="0 0 160 100" data-special-art={kind+":"+shot} aria-hidden="true" focusable="false">
+  <rect width="160" height="100" fill={kind==="chronology"?"#52635f":"#474f56"}/><path d="M0 0H160V7H0ZM0 93H160V100H0Z" fill="#242b2c"/>
   {kind==="chronology" ? (shot==="b" ? <>
-   <rect x="105" y="9" width="39" height="83" fill="#806c57" stroke="#c8b397" strokeWidth="3"/><circle cx="136" cy="51" r="2.5" fill="#e6d3a0"/>
+   <path d="M0 100L57 66H110L160 100Z" fill="#a2957d"/><rect x="14" y="15" width="35" height="48" fill="#a8b6ad" stroke="#384947" strokeWidth="2"/><rect x="105" y="9" width="39" height="83" fill="#806c57" stroke="#c8b397" strokeWidth="3"/><circle cx="136" cy="51" r="2.5" fill="#e6d3a0"/>
    <circle cx="69" cy="25" r="10" fill="#dbc1a2"/><path d="M69 36V64L54 89M69 64L91 84M69 40L88 51" stroke="#d1a569" strokeWidth="6" strokeLinecap="round" fill="none"/>
   </> : <>
    <path d="M0 57H160V100H0Z" fill="#94785f"/>
    {shot==="a" && <><path d="M47 61L95 51L112 84L62 94Z" fill="#e9e0cc"/><path d="M67 67L94 61M70 73L97 67M73 79L94 74" stroke="#697687" strokeWidth="2"/><path d="M110 53L82 75" stroke="#d6ae83" strokeWidth="9" strokeLinecap="round"/><path d="M98 63L84 76" stroke="#202733" strokeWidth="3"/></>}
-   <rect x="15" y="17" width="42" height="28" fill="#94afc2" stroke="#506878" strokeWidth="3"/>
+   <rect x="15" y="17" width="42" height="28" fill="#94afc2" stroke="#506878" strokeWidth="3"/><path d="M36 17V45M15 31H57" stroke="#506878" strokeWidth="1.5"/><path d="M0 85H160" stroke="#53483c" strokeWidth="1"/>
   </>) : (shot==="a" ? <>
-   <rect width="160" height="100" fill="#bdc7cb"/>
+   <rect width="160" height="100" fill="#bdc7cb"/><path d="M5 15L45 7M113 10L150 27M5 83L38 71M118 83L151 73" stroke="#8b9699" strokeWidth="1" opacity=".6"/>
    <g transform="translate(80 52) rotate(-25)" fill="#53677a"><ellipse cy="-13" rx="12" ry="20"/><ellipse cy="14" rx="8" ry="10"/></g>
   </> : shot==="b" ? <>
    <ellipse cx="80" cy="49" rx="34" ry="40" fill="#d2b39a"/><path d="M49 31Q50 8 80 8Q107 10 112 35L96 22L65 24Z" fill="#51463e"/><path d="M65 45H71M89 45H95M74 65H86" stroke="#39414b" strokeWidth="3" strokeLinecap="round"/>
   </> : <>
-   <path d="M0 59L41 24L73 52L115 14L160 59V100H0Z" fill="#91a2ae"/><path d="M0 75L65 62L160 71V100H0Z" fill="#d7dfe0"/>
+   <path d="M0 59L41 24L73 52L115 14L160 59V100H0Z" fill="#91a2ae"/><path d="M41 24L54 43L42 37L31 45ZM115 14L133 35L115 30L105 39Z" fill="#e1e5e3"/><path d="M0 75L65 62L160 71V100H0Z" fill="#d7dfe0"/><path d="M0 86L34 79M112 78L160 83" stroke="#b0b9bd" fill="none"/>
   </>)}
  </svg>;
 }
