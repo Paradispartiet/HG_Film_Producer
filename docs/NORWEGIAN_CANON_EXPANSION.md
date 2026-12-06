@@ -199,3 +199,7 @@ Adds M, City Lights, The Public Enemy, Dracula, 42nd Street, Scarface, It Happen
 ### International depth (4.2, batch 17)
 
 Adds Gone with the Wind, King Kong, Modern Times, Snow White and the Seven Dwarfs, The Rules of the Game, Stagecoach, The Wizard of Oz and Citizen Kane. The international atlas overlay covers 91 films with 546 alternative-specific consequences, 91 reflection prompts and 91 integrated reference strategies (2912 localized texts). Combined with 32 Norwegian canon workshops, this reaches 123 enriched workshops. Original questions, answers and source records remain unchanged. All 48 new alternative IDs validated directly against existing workshops; runtime and editorial review pending. Remaining international atlas workshops: 523.
+
+### International depth (4.2, batch 18)
+
+Adds Casablanca, Rome Open City, Double Indemnity, Brief Encounter, The Third Man, The Maltese Falcon, Bicycle Thieves and Rashomon. The international atlas overlay covers 99 films with 594 alternative-specific consequences, 99 reflection prompts and 99 integrated reference strategies (3168 localized texts). Combined with 32 Norwegian canon workshops, this reaches 131 enriched workshops. Original questions, answers and source records remain unchanged. All 48 new alternative IDs validated directly against existing workshops; runtime and editorial review pending. Remaining international atlas workshops: 515.
