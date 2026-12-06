@@ -1304,6 +1304,96 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Designer not identified",
     "rights": "unverified",
     "evidence": "Catalogue metadata: 1610 x 2404 pixels. Portrait design selected over landscape variants 2 and 3. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_city_of_god_2002",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2003/city_of_god.html",
+    "edition": "Variant 1 of 8; catalogue added January 2003",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2001 x 2970 pixels. Catalogue uses 2003 release; canonical Brazilian film year 2002. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_amelie_2001",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2001/amelie_ver1.html",
+    "edition": "Variant 1 of 4; catalogue added November 2005",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1944 x 2895 pixels. Original print date not independently established. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_lost_in_translation_2003",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2003/lost_in_translation_ver2.html",
+    "edition": "Variant 2 of 5; August 2003",
+    "credit": "Crew Creative Advertising",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2037 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_lives_of_others_2006",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2007/lives_of_others.html",
+    "edition": "Variant 1 of 5; listed November 2006",
+    "credit": "Cardinal Communications USA",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 968 x 1452 pixels. Catalogue uses 2007 release; canonical German film year 2006. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_princess_mononoke_1997",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/japan/1997/mononokehime.html",
+    "edition": "Variant 1 of 4; catalogue added August 2023",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1997 x 2975 pixels. Original print date not independently established. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_toy_story_1995",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1995/toy_story_ver2.html",
+    "edition": "Variant 2 of 9; catalogue added June 2002",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2004 x 2969 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_titanic_1997",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1997/titanic_ver2.html",
+    "edition": "Variant 2 of 10; catalogue added June 2008",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2015 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_aliens_1986",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1986/aliens_ver1.html",
+    "edition": "Variant 1 of 4; catalogue added May 2008",
+    "credit": "Illustration: Terry Lamb",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1921 x 2914 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_raiders_of_the_lost_ark_1981",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1981/raiders_of_the_lost_ark_ver2.html",
+    "edition": "Variant 2 of 9; catalogue added November 2005",
+    "credit": "Illustration: Richard Amsel",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1946 x 2961 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_robocop_1987",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1987/robocop.html",
+    "edition": "Variant 1 of 3; catalogue added February 2007",
+    "credit": "B.D. Fox & Friends Advertising; illustration Mike Bryan",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1969 x 2971 pixels. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 144);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 144);
+  assert.equal(filmCoverArchiveSources.length, 154);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 154);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -185,4 +185,14 @@ test("FilmCover 5.7 preserves canonical film years and improves Roma source reso
   assert.equal(getFilmCoverArchiveSource("scenario_nomadland_2021"), undefined);
   assert.equal(getFilmCoverArchiveSource("scenario_28_days_later_2003"), undefined);
   assert.equal(getFilmCoverArchiveSource("scenario_roma_2018")?.credit, "Concept Arts");
+});
+
+test("FilmCover 5.8 preserves international release years and selected illustrator credits", () => {
+  for (const id of ["scenario_city_of_god_2002","scenario_amelie_2001","scenario_lost_in_translation_2003","scenario_the_lives_of_others_2006","scenario_princess_mononoke_1997","scenario_toy_story_1995","scenario_titanic_1997","scenario_aliens_1986","scenario_raiders_of_the_lost_ark_1981","scenario_robocop_1987"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_city_of_god_2003"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_the_lives_of_others_2007"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_raiders_of_the_lost_ark_1981")?.credit, "Illustration: Richard Amsel");
 });

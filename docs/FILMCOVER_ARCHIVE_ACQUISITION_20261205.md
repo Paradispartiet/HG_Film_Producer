@@ -307,3 +307,20 @@ IMP Awards indexed film-specific pages verified; canonical IDs checked against c
 - scenario_goodfellas_1990: https://www.impawards.com/1990/goodfellas.html — Variant 1 of 3; catalogue entry March 2011. Catalogue metadata: 1610 x 2404 pixels. Portrait design selected over landscape variants 2 and 3. No permanent online image reproduction permission established.
 
 74 Commons + 144 external records = 218 unique films; 62 preview candidates unchanged. Tests written, not executed. No image downloads, permissions or merge.
+
+## FilmCover 5.8 — ten catalogue references (2026-12-06)
+
+All ten source records verified against indexed IMP Awards film-specific pages, with dimensions and credits as stated in those results. Canonical IDs verified in expansion modules, the Amelie study and scenario seed. Nine images report heights above 2800 pixels. The Lives of Others remains a lower-resolution source. Catalogue entry dates are not original print dates. Run 47625255871 for version 5.2 completed 17 successful verification jobs and skipped deployment; this does not validate the new branch.
+
+- scenario_city_of_god_2002: https://www.impawards.com/2003/city_of_god.html — Variant 1 of 8; catalogue added January 2003. Catalogue metadata: 2001 x 2970 pixels. Catalogue uses 2003 release; canonical Brazilian film year 2002. No permanent online image reproduction permission established.
+- scenario_amelie_2001: https://www.impawards.com/2001/amelie_ver1.html — Variant 1 of 4; catalogue added November 2005. Catalogue metadata: 1944 x 2895 pixels. Original print date not independently established. No permanent online image reproduction permission established.
+- scenario_lost_in_translation_2003: https://www.impawards.com/2003/lost_in_translation_ver2.html — Variant 2 of 5; August 2003. Catalogue metadata: 2037 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_the_lives_of_others_2006: https://www.impawards.com/2007/lives_of_others.html — Variant 1 of 5; listed November 2006. Catalogue metadata: 968 x 1452 pixels. Catalogue uses 2007 release; canonical German film year 2006. No permanent online image reproduction permission established.
+- scenario_princess_mononoke_1997: https://www.impawards.com/intl/japan/1997/mononokehime.html — Variant 1 of 4; catalogue added August 2023. Catalogue metadata: 1997 x 2975 pixels. Original print date not independently established. No permanent online image reproduction permission established.
+- scenario_toy_story_1995: https://www.impawards.com/1995/toy_story_ver2.html — Variant 2 of 9; catalogue added June 2002. Catalogue metadata: 2004 x 2969 pixels. No permanent online image reproduction permission established.
+- scenario_titanic_1997: https://www.impawards.com/1997/titanic_ver2.html — Variant 2 of 10; catalogue added June 2008. Catalogue metadata: 2015 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_aliens_1986: https://www.impawards.com/1986/aliens_ver1.html — Variant 1 of 4; catalogue added May 2008. Catalogue metadata: 1921 x 2914 pixels. No permanent online image reproduction permission established.
+- scenario_raiders_of_the_lost_ark_1981: https://www.impawards.com/1981/raiders_of_the_lost_ark_ver2.html — Variant 2 of 9; catalogue added November 2005. Catalogue metadata: 1946 x 2961 pixels. No permanent online image reproduction permission established.
+- scenario_robocop_1987: https://www.impawards.com/1987/robocop.html — Variant 1 of 3; catalogue added February 2007. Catalogue metadata: 1969 x 2971 pixels. No permanent online image reproduction permission established.
+
+74 Commons + 154 external records = 228 unique films; 62 preview candidates unchanged. Tests written, not executed. No downloaded images, clearance or merge.
