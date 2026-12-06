@@ -1,11 +1,11 @@
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 
-type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official" | "ad-supported"; readonly reviewedOn?: string; readonly norwegianSubtitlesListed?: boolean; readonly catalogueOnly?: boolean };
+type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official" | "ad-supported"; readonly reviewedOn?: string; readonly norwegianSubtitlesListed?: boolean; readonly catalogueOnly?: boolean; readonly access?: "paid" | "institution" | "screening" | "cinema" };
 const films: readonly ArchiveFilm[] = [
-  {"id":"scenario_hunger_1966","title":"Sult","year":1966,"provider":"Norsk filmklubbforbund","url":"https://filmklubb.no/film/sult/","edition":"110 min · paid film-club screening licence; Danish Filmstriben streaming restricted to Denmark","kind":"official","market":"no","catalogueOnly":true,"reviewedOn":"2026-12-06"},
-  {"id":"scenario_pinchcliffe_grand_prix_1975","title":"Flåklypa Grand Prix","year":1975,"provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/flaklypa-grand-prix","edition":"88 min · paid rental or purchase, not free","kind":"official","market":"no","catalogueOnly":true,"reviewedOn":"2026-12-06"},
-  {"id":"scenario_farewell_solidarity_1985","title":"Adjø solidaritet","year":1985,"provider":"Cinemateket","url":"https://www.cinemateket.no/filmer/adjo-solidaritet","edition":"141 min · cinema catalogue, DCP; no online viewing confirmed","kind":"official","market":"no","catalogueOnly":true,"reviewedOn":"2026-12-06"},
+  {"id":"scenario_hunger_1966","title":"Sult","year":1966,"provider":"Norsk filmklubbforbund","url":"https://filmklubb.no/film/sult/","edition":"110 min · paid film-club screening licence; Danish Filmstriben streaming restricted to Denmark","kind":"official","market":"no","catalogueOnly":true,"reviewedOn":"2026-12-06","access":"screening"},
+  {"id":"scenario_pinchcliffe_grand_prix_1975","title":"Flåklypa Grand Prix","year":1975,"provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/flaklypa-grand-prix","edition":"88 min · paid rental or purchase, not free","kind":"official","market":"no","catalogueOnly":true,"reviewedOn":"2026-12-06","access":"paid"},
+  {"id":"scenario_farewell_solidarity_1985","title":"Adjø solidaritet","year":1985,"provider":"Cinemateket","url":"https://www.cinemateket.no/filmer/adjo-solidaritet","edition":"141 min · cinema catalogue, DCP; no online viewing confirmed","kind":"official","market":"no","catalogueOnly":true,"reviewedOn":"2026-12-06","access":"cinema"},
   {"id":"scenario_uno_2004","title":"Uno","year":2004,"provider":"Filmoteket","url":"https://filmoteket.no/Films/FilmList/13","edition":"103 min · Norwegian category lists Uno; direct title URL and loan unverified","kind":"library","catalogueOnly":true,"market":"no","reviewedOn":"2026-12-05"},
   {"id":"scenario_laila_1929","title":"Laila","year":1929,"provider":"Archive Watch","url":"https://archivewatch.org/item/laila_1929/","edition":"165 min listed · player inaccessible during review; edition and score rights unverified","kind":"unconfirmed","reviewedOn":"2026-12-05"},
   {"id":"scenario_death_is_a_caress_1949","title":"Døden er et kjærtegn","year":1949,"provider":"Filmarkivet","url":"https://filmarkivet.no/film/details.aspx?filmid=40049","edition":"120 s preview; full film requires rental","kind":"excerpt","reviewedOn":"2026-12-05"},
@@ -13,8 +13,8 @@ const films: readonly ArchiveFilm[] = [
   {"id":"scenario_the_hunt_1959","title":"Jakten","year":1959,"provider":"Filmarkivet","url":"https://filmarkivet.no/film/details.aspx?filmid=400140","edition":"120 s preview; full film access unverified","kind":"excerpt","reviewedOn":"2026-12-05"},
   {"id":"scenario_remonstrance_1972","title":"Motforestilling","year":1972,"provider":"Filmarkivet","url":"https://filmarkivet.no/film/details.aspx?filmid=400071","edition":"120 s preview of theatrical edition; full film access unverified","kind":"excerpt","reviewedOn":"2026-12-05"},
   {"id":"scenario_betrayal_1981","title":"Løperjenten","year":1981,"provider":"Nasjonalbiblioteket","url":"https://www.nb.no/historier-fra-samlingen/loperjenten-1981/","edition":"Official excerpt from restored film; rights Ås Film AS","kind":"excerpt","reviewedOn":"2026-12-05"},
-  {"id":"scenario_x_1986","title":"X","year":1986,"provider":"Filmrommet","url":"https://filmrommet.no/x","edition":"95 min · institutional subscription required; not free personal viewing","kind":"official","catalogueOnly":true,"market":"no","reviewedOn":"2026-12-05"},
-  {"id":"scenario_reprise_2006","title":"Reprise","year":2006,"provider":"Filmrommet","url":"https://filmrommet.no/fil/home/reprise","edition":"106 min · institutional subscription required; not free personal viewing","kind":"official","catalogueOnly":true,"market":"no","reviewedOn":"2026-12-05"},
+  {"id":"scenario_x_1986","title":"X","year":1986,"provider":"Filmrommet","url":"https://filmrommet.no/x","edition":"95 min · institutional subscription required; not free personal viewing","kind":"official","catalogueOnly":true,"market":"no","reviewedOn":"2026-12-05","access":"institution"},
+  {"id":"scenario_reprise_2006","title":"Reprise","year":2006,"provider":"Filmrommet","url":"https://filmrommet.no/fil/home/reprise","edition":"106 min · institutional subscription required; not free personal viewing","kind":"official","catalogueOnly":true,"market":"no","reviewedOn":"2026-12-05","access":"institution"},
   {"id":"scenario_fant_1937","title":"Fant","year":1937,"provider":"Filmoteket","url":"https://filmoteket.no/film/166850","market":"no","edition":"95 min","kind":"library","reviewedOn":"2026-12-06"},
   {"id":"scenario_wives_1975","title":"Hustruer","year":1975,"provider":"Filmoteket","url":"https://filmoteket.no/film/166830","market":"no","edition":"84 min","kind":"library","reviewedOn":"2026-12-06"},
   {"id":"scenario_out_of_nature_2014","title":"Mot naturen","year":2014,"provider":"Filmoteket","url":"https://filmoteket.no/film/176511","market":"no","edition":"80 min","kind":"library","reviewedOn":"2026-12-06"},
@@ -261,6 +261,12 @@ const films: readonly ArchiveFilm[] = [
 ];
 const copy = {
   "nb": {
+    "otherSources": "Andre visningskilder",
+    "paid": "Leie eller kjøp (betalt)",
+    "institution": "Institusjonsabonnement",
+    "screening": "Visningslisens (betalt)",
+    "cinema": "Kinokatalog – ingen nettvisning bekreftet",
+    "subtitlesUnchecked": "Norsk undertekst ikke kontrollert",
     "heading": "Se gratis eller lån filmen",
     "note": "Registrerte visningssider, ikke bekreftet avspilling. Biblioteklån krever lånekort hos et deltakende bibliotek og ledig lånekvote. Arkivets vilkår og geografiske begrensninger gjelder.",
     "library": "Gratis med lånekort",
@@ -276,6 +282,12 @@ const copy = {
     "unconfirmed": "Arkivkopi (fullstendighet ikke bekreftet)"
   },
   "en": {
+    "otherSources": "Other viewing sources",
+    "paid": "Paid rental or purchase",
+    "institution": "Institutional subscription",
+    "screening": "Paid screening licence",
+    "cinema": "Cinema catalogue – online viewing unconfirmed",
+    "subtitlesUnchecked": "Norwegian subtitles not checked",
     "heading": "Watch free or borrow the film",
     "note": "Registered viewing pages, not confirmed playback. Library loans require a participating library card and remaining loan allowance. Archive terms and regional restrictions apply.",
     "library": "Free with library card",
@@ -291,6 +303,12 @@ const copy = {
     "unconfirmed": "Archive copy (completeness unconfirmed)"
   },
   "fr": {
+    "otherSources": "Autres sources de visionnage",
+    "paid": "Location ou achat payant",
+    "institution": "Abonnement institutionnel",
+    "screening": "Licence de projection payante",
+    "cinema": "Catalogue cinéma – visionnage en ligne non confirmé",
+    "subtitlesUnchecked": "Sous-titres norvégiens non vérifiés",
     "heading": "Voir gratuitement ou emprunter le film",
     "note": "Pages de visionnage recensées, lecture non confirmée. Le prêt nécessite une carte de bibliothèque participante et un quota disponible. Conditions et restrictions géographiques des archives applicables.",
     "library": "Gratuit avec carte de bibliothèque",
@@ -306,6 +324,12 @@ const copy = {
     "unconfirmed": "Copie d’archive (intégralité non confirmée)"
   },
   "pt": {
+    "otherSources": "Outras fontes de visualização",
+    "paid": "Aluguer ou compra pagos",
+    "institution": "Assinatura institucional",
+    "screening": "Licença de exibição paga",
+    "cinema": "Catálogo de cinema – visualização online não confirmada",
+    "subtitlesUnchecked": "Legendas em norueguês não verificadas",
     "heading": "Ver gratuitamente ou requisitar o filme",
     "note": "Páginas de visualização registadas, reprodução não confirmada. O empréstimo exige um cartão de biblioteca participante e quota disponível. Aplicam-se as condições e restrições geográficas do arquivo.",
     "library": "Grátis com cartão de biblioteca",
@@ -335,7 +359,7 @@ export function getFilmArchiveEntries(filmId: string, title: string, year: numbe
 }
 
 function isFullFilm(film: ArchiveFilm) {
-  return !film.catalogueOnly && film.kind !== "excerpt" && film.kind !== "unconfirmed";
+  return !film.access && !film.catalogueOnly && film.kind !== "excerpt" && film.kind !== "unconfirmed";
 }
 
 export function getFreeFilmEntries(filmId: string, title: string, year: number, market: FilmAffiliateMarket) {
@@ -349,8 +373,8 @@ export function FilmArchivePanel({ filmId, title, year, language, market }: {
   if (!entries.length) return null;
   const ui = copy[language];
   return <div className="film-info-archive">
-    <h4>{entries.some(isFullFilm) ? ui.heading : entries.some(film => film.catalogueOnly) ? (entries.some(film => film.catalogueOnly && film.kind !== "library") ? ui.catalogueOffer : ui.catalogueOnly) : entries.some(film => film.kind === "unconfirmed") ? ui.unconfirmed : ui.excerpt}</h4>
-    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{film.catalogueOnly ? (film.kind === "library" ? ui.catalogueOnly : ui.catalogueOffer) : ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : film.provider === "Filmoteket" && !film.catalogueOnly ? " · " + ui.norwegianSubtitlesProviderPolicy : ""} ↗</a>)}</div>
+    <h4>{entries.some(isFullFilm) ? ui.heading : entries.some(film => film.access) ? ui.otherSources : entries.some(film => film.catalogueOnly) ? (entries.some(film => film.catalogueOnly && film.kind !== "library") ? ui.catalogueOffer : ui.catalogueOnly) : entries.some(film => film.kind === "unconfirmed") ? ui.unconfirmed : ui.excerpt}</h4>
+    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{film.access ? ui[film.access] : film.catalogueOnly ? (film.kind === "library" ? ui.catalogueOnly : ui.catalogueOffer) : ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : film.provider === "Filmoteket" && !film.catalogueOnly ? " · " + ui.subtitlesUnchecked : ""} ↗</a>)}</div>
     <p className="film-info-note">{ui.note}{entries.some(film => film.provider === "Cineast") ? " " + ui.cineastNote : ""}</p>
   </div>;
 }
