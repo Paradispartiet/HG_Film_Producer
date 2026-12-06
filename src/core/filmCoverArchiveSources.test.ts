@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 111);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 111);
+  assert.equal(filmCoverArchiveSources.length, 126);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 126);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -153,4 +153,15 @@ test("FilmCover 5.4 distinguishes Dune editions and later high-resolution poster
   assert.notEqual(getFilmCoverArchiveSource("scenario_dune_2021")?.url, getFilmCoverArchiveSource("scenario_dune_part_two_2024")?.url);
   assert.ok(getFilmCoverArchiveSource("scenario_the_brutalist_2024")?.evidence.includes("2025 x 3000"));
   assert.equal(getFilmCoverArchiveSource("scenario_dune_1984"), undefined);
+});
+
+test("FilmCover 5.5 reaches 200 sources with separate film identities and no new embedding permission", () => {
+  for (const id of ["scenario_flow_2024","scenario_anatomy_of_a_fall_2023","scenario_decision_to_leave_2022","scenario_killers_of_the_flower_moon_2023","scenario_the_boy_and_the_heron_2023","scenario_furiosa_a_mad_max_saga_2024","scenario_godzilla_minus_one_2023","scenario_flee_2021","scenario_guillermo_del_toros_pinocchio_2022","scenario_all_quiet_on_the_western_front_2022","scenario_the_substance_2024","scenario_aftersun_2022","scenario_avatar_the_way_of_water_2022","scenario_top_gun_maverick_2022","scenario_spider_man_across_the_spider_verse_2023"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_godzilla_minus_one_2023")?.edition.includes("award winner"));
+  assert.ok(getFilmCoverArchiveSource("scenario_top_gun_maverick_2022")?.edition.includes("2019"));
+  assert.equal(getFilmCoverArchiveSource("scenario_top_gun_1986"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_all_quiet_on_the_western_front_1930"), undefined);
 });

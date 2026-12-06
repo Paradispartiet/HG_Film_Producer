@@ -253,3 +253,25 @@ IMP Awards search results confirmed exact catalogue variants, dimensions, dates 
 - scenario_barbie_2023: https://www.impawards.com/2023/barbie.html — Variant 1 of 34; listed December 2022. Catalogue metadata: 1382 x 2048 pixels. No permanent online image reproduction permission established.
 
 74 Commons + 111 external records = 185 unique films. 62 preview candidates unchanged. Tests written, not executed. No merge.
+
+## FilmCover 5.5 — 200-source milestone (2026-12-06)
+
+Fifteen new IMP Awards catalogue references confirmed from indexed results, including its Godzilla Minus One award page. Exact canonical IDs checked in Chapter Nineteen expansion modules and Aftersun's study module. Eight listings report 3000 pixel height; Flow reports 2880. No live image downloads, independent measurements or reuse permission. Past Lives, Banshees and Worst Person in the World excluded because canonical IDs were not confirmed in checked paths. The 5.2 run had one success and 16 queued jobs, so the next-batch branch remains separate.
+
+- scenario_flow_2024: https://www.impawards.com/intl/misc/2024/straume.html — Variant 1 of 2; August 2024. Catalogue metadata: 1944 x 2880 pixels. Also identified on the catalogue's 2024 animation poster award page. No permanent online image reproduction permission established.
+- scenario_anatomy_of_a_fall_2023: https://www.impawards.com/intl/france/2023/anatomie_dune_chute_ver3.html — Variant 3 of 7; August 2023. Catalogue metadata: 2045 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_decision_to_leave_2022: https://www.impawards.com/intl/south_korea/2022/decision_to_leave.html — Variant 1 of 5; April 2022. Catalogue metadata: 1047 x 1500 pixels. No permanent online image reproduction permission established.
+- scenario_killers_of_the_flower_moon_2023: https://www.impawards.com/2023/killers_of_the_flower_moon.html — Variant 1 of 7; August 2023. Catalogue metadata: 2000 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_the_boy_and_the_heron_2023: https://www.impawards.com/intl/japan/2023/kimitachi_wa_do_ikiru_ka.html — Variant 1 of 9; September 2023. Catalogue metadata: 2120 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_furiosa_a_mad_max_saga_2024: https://www.impawards.com/2024/furiosa.html — Variant 1 of 17; listed December 2023. Catalogue metadata: 2024 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_godzilla_minus_one_2023: https://www.impawards.com/2023/winner_action.html — 2023 action poster award winner; variant number unconfirmed. Catalogue metadata: 2025 x 3000 pixels. Award page specifically identifies this film's winning poster. No permanent online image reproduction permission established.
+- scenario_flee_2021: https://www.impawards.com/2021/flee.html — Variant 1 of 3; July 2021. Catalogue metadata: 1433 x 2048 pixels. No permanent online image reproduction permission established.
+- scenario_guillermo_del_toros_pinocchio_2022: https://www.impawards.com/2022/guillermo_del_toros_pinocchio.html — Variant 1 of 3; July 2022. Catalogue metadata: 1500 x 2223 pixels. No permanent online image reproduction permission established.
+- scenario_all_quiet_on_the_western_front_2022: https://www.impawards.com/2022/all_quiet_on_the_western_front.html — Promotional poster; September 2022. Catalogue metadata: 1000 x 1500 pixels. 2022 adaptation, not the 1930 or 1979 film. No permanent online image reproduction permission established.
+- scenario_the_substance_2024: https://www.impawards.com/2024/substance.html — Variant 1 of 6; July 2024. Catalogue metadata: 1382 x 2048 pixels. No permanent online image reproduction permission established.
+- scenario_aftersun_2022: https://www.impawards.com/2022/aftersun.html — Variant 1 of 2; September 2022. Catalogue metadata: 2025 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_avatar_the_way_of_water_2022: https://www.impawards.com/2022/avatar_the_way_of_water.html — Variant 1 of 26; May 2022. Catalogue metadata: 1688 x 2500 pixels. No permanent online image reproduction permission established.
+- scenario_top_gun_maverick_2022: https://www.impawards.com/2022/top_gun_maverick.html — Variant 1 of 21; listed July 2019. Catalogue metadata: 2037 x 3000 pixels. Early promotional artwork preceding the film's 2022 release. No permanent online image reproduction permission established.
+- scenario_spider_man_across_the_spider_verse_2023: https://www.impawards.com/2023/spiderman_across_the_spiderverse.html — Variant 1 of 38; listed December 2022. Catalogue metadata: 2085 x 3000 pixels. No permanent online image reproduction permission established.
+
+74 Commons + 126 external records = 200 unique films. 62 preview candidates unchanged. Tests written, not executed. No merge or publication.
