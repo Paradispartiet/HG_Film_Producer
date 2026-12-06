@@ -187,3 +187,7 @@ Adds Laborer's Love, A Throw of Dice, Growth of the Soil, Orochi and The Red Her
 ### International depth (4.2, batch 14)
 
 Adds Häxan, The Phantom Carriage, The Jazz Singer, Blackmail and Applause. The international atlas overlay now covers 70 films with 420 alternative-specific consequences, 70 reflection prompts and 70 integrated reference strategies (2240 localized texts). Combined with the 32 Norwegian canon workshops, this reaches 102 enriched workshops. Original questions, answers and source records remain unchanged. Runtime and editorial review pending. Remaining international atlas workshops: 544.
+
+### International depth (4.2, batch 15)
+
+Adds The Neighbor's Wife and Mine, The Broadway Melody, Under the Roofs of Paris, Enthusiasm and The Blue Angel. The international atlas overlay now covers 75 films with 450 alternative-specific consequences, 75 reflection prompts and 75 integrated reference strategies (2400 localized texts). Combined with the 32 Norwegian canon workshops, this reaches 107 enriched workshops. Original questions, answers and source records remain unchanged. Direct validation of new entries against existing alternative IDs completed; runtime and editorial review pending. Remaining international atlas workshops: 539.
