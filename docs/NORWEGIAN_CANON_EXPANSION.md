@@ -219,3 +219,7 @@ Adds L’Avventura, Jules and Jim, Persona, 8½, Contempt, The Leopard, Last Yea
 ### International depth (4.2, batch 22)
 
 Adds Dr. Strangelove, Daisies, The Battle of Algiers, Black Girl, Bonnie and Clyde, Playtime, Memories of Underdevelopment and Night of the Living Dead. The international overlay covers 134 films, 804 alternative-specific consequences, 134 reflection prompts and 134 reference strategies (4288 localized texts). Combined with 32 Norwegian canon workshops, this reaches 166 enriched workshops. All 48 new alternative IDs validated against existing postwar workshops. Original questions, answer keys and sources preserved. Runtime and editorial review pending. Remaining international workshops: 480.
+
+### International depth (4.2, batch 23)
+
+Adds 2001: A Space Odyssey, The Godfather, Touki Bouki, Aguirre the Wrath of God, Mean Streets, The Spirit of the Beehive, Ali: Fear Eats the Soul and Jaws. The international overlay covers 142 films, 852 alternative-specific consequences, 142 reflection prompts and 142 reference strategies (4544 localized texts). Combined with 32 Norwegian canon workshops, this reaches 174 enriched workshops. All 48 new alternative IDs validated against existing postwar workshops. Original questions, answer keys and sources preserved. Runtime and editorial review pending. Remaining international workshops: 472.
