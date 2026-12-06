@@ -3907,6 +3907,422 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "A fama posterior esclarece a receção mas não substitui fontes contemporâneas da produção."
       }
     }
+  },
+  "scenario_m_1931": {
+    "reflection": {
+      "nb": "Hvordan kan en tilbakevendende lyd, lydbru og stillhet styre publikums oppmerksomhet uten å vise lydkilden?",
+      "en": "How can a recurring sound, sound bridge and silence guide attention without showing the source?",
+      "fr": "Comment un son récurrent, un pont sonore et le silence guident-ils l’attention sans montrer la source ?",
+      "pt": "Como podem um som recorrente, uma ponte sonora e o silêncio orientar a atenção sem mostrar a fonte?"
+    },
+    "reference": {
+      "nb": "Tegn en ufarlig scene med en klokke utenfor bildet. Sammenlign synlig og usynlig kilde, lydbru og avbrudd; skill øvelsen fra dokumenterte produksjonskrediteringer.",
+      "en": "Storyboard a benign scene with an offscreen clock. Compare visible and unseen sources, sound bridges and breaks; separate the exercise from documented production credits.",
+      "fr": "Dessinez une scène anodine avec une horloge hors champ. Comparez source visible ou non, pont sonore et interruption ; distinguez l’exercice des crédits documentés.",
+      "pt": "Desenhe uma cena inofensiva com um relógio fora de campo. Compare fonte visível ou não, ponte sonora e interrupção; distinga o exercício dos créditos documentados."
+    },
+    "consequences": {
+      "m-offscreen/choice-0": {
+        "nb": "Å vise kilden først fjerner muligheten til å la lyden vekke en forventning før bildet gir svar.",
+        "en": "Showing the source first removes the opportunity for sound to create anticipation before the image answers.",
+        "fr": "Montrer d’abord la source empêche le son de créer une attente avant la réponse visuelle.",
+        "pt": "Mostrar primeiro a fonte elimina a possibilidade de o som criar expectativa antes da resposta visual."
+      },
+      "m-offscreen/choice-2": {
+        "nb": "En lydassosiasjon i en fiktiv fortelling er ikke bevis på en virkelig persons skyld.",
+        "en": "A sound association in fiction is not evidence of a real person's guilt.",
+        "fr": "Une association sonore fictive ne prouve pas la culpabilité d’une personne réelle.",
+        "pt": "Uma associação sonora ficcional não prova a culpa de uma pessoa real."
+      },
+      "m-bridge/choice-1": {
+        "nb": "Et obligatorisk lydbrudd ved hvert klipp hindrer lyden i å knytte sammen forskjellige bilder og rom.",
+        "en": "Mandatory sound breaks at every cut prevent sound from connecting different images and spaces.",
+        "fr": "Une coupure sonore obligatoire à chaque raccord empêche de relier images et espaces.",
+        "pt": "Interrupções obrigatórias a cada corte impedem o som de ligar imagens e espaços."
+      },
+      "m-bridge/choice-2": {
+        "nb": "Å avvise stillheten ville fjerne et middel til å skape kontrast og rette oppmerksomheten mot små lyder.",
+        "en": "Rejecting silence would remove a means of creating contrast and directing attention to small sounds.",
+        "fr": "Écarter le silence supprimerait un moyen de créer du contraste et d’attirer l’attention sur de petits sons.",
+        "pt": "Rejeitar o silêncio eliminaria um meio de criar contraste e destacar pequenos sons."
+      },
+      "m-production/choice-0": {
+        "nb": "Lydkvaliteten kan beskrives, men identifiserer ikke alene den historiske mikrofonen.",
+        "en": "Sound quality can be described but cannot independently identify the historical microphone.",
+        "fr": "La qualité sonore peut être décrite sans identifier à elle seule le microphone historique.",
+        "pt": "A qualidade sonora pode ser descrita mas não identifica por si só o microfone histórico."
+      },
+      "m-production/choice-1": {
+        "nb": "Bare å kreditere Lang ville skjule manusarbeidet og lydteamets bidrag.",
+        "en": "Crediting Lang alone would obscure screenwriting and sound-team contributions.",
+        "fr": "Créditer seulement Lang masquerait les apports du scénario et de l’équipe sonore.",
+        "pt": "Creditar apenas Lang ocultaria os contributos do argumento e da equipa sonora."
+      }
+    }
+  },
+  "scenario_city_lights_1931": {
+    "reflection": {
+      "nb": "Hvordan kan kroppsspråk, musikalske signaler og gjentatt bearbeiding formidle en relasjon uten forklarende dialog?",
+      "en": "How can gesture, musical cues and revision communicate a relationship without explanatory dialogue?",
+      "fr": "Comment geste, repères musicaux et révisions expriment-ils une relation sans dialogue explicatif ?",
+      "pt": "Como podem gestos, deixas musicais e revisão comunicar uma relação sem diálogo explicativo?"
+    },
+    "reference": {
+      "nb": "Lag to bildemanus for et vennlig møte, med ulik plassering av gjenstander og reaksjoner. Noter lydsignaler og begrunn endringene uten å gjøre funksjonsnedsettelse til en stereotypi.",
+      "en": "Create two storyboards for a friendly encounter, varying objects and reactions. Note sound cues and explain revisions without stereotyping disability.",
+      "fr": "Créez deux storyboards d’une rencontre amicale, en variant objets et réactions. Notez les repères sonores et justifiez les révisions sans stéréotyper le handicap.",
+      "pt": "Crie dois storyboards de um encontro amigável, variando objetos e reações. Anote deixas sonoras e justifique revisões sem estereotipar a deficiência."
+    },
+    "consequences": {
+      "citylights-gesture/choice-1": {
+        "nb": "Forklarende tale kan gjøre følelsen tydelig, men også gjøre et lesbart blikk eller en gest overflødig.",
+        "en": "Explanatory speech can clarify emotion but render an already legible glance or gesture redundant.",
+        "fr": "Une parole explicative peut clarifier l’émotion mais rendre superflu un regard ou un geste lisible.",
+        "pt": "A fala explicativa pode clarificar a emoção mas tornar redundante um olhar ou gesto legível."
+      },
+      "citylights-gesture/choice-2": {
+        "nb": "Å knytte følelsespoeng automatisk til funksjonsnedsettelse reduserer figuren til en stereotypi fremfor en person med egne valg.",
+        "en": "Automatically scoring disability for emotion reduces the character to a stereotype rather than a person with agency.",
+        "fr": "Associer automatiquement handicap et émotion réduit le personnage à un stéréotype plutôt qu’à une personne autonome.",
+        "pt": "Associar automaticamente deficiência e emoção reduz a personagem a um estereótipo em vez de uma pessoa com autonomia."
+      },
+      "citylights-format/choice-0": {
+        "nb": "Å kalle filmen helt lydløs ville utelate det synkroniserte musikk- og effektsporet.",
+        "en": "Calling the film entirely silent would omit its synchronized music and effects track.",
+        "fr": "Dire le film entièrement muet occulterait sa piste synchronisée de musique et d’effets.",
+        "pt": "Chamar ao filme totalmente mudo omitiria a faixa sincronizada de música e efeitos."
+      },
+      "citylights-format/choice-2": {
+        "nb": "Å kreve dialog på grunn av årstallet ville skjule Chaplins bevisste videreføring av pantomimen.",
+        "en": "Requiring dialogue because of the year would obscure Chaplin's deliberate use of pantomime.",
+        "fr": "Exiger du dialogue en raison de l’année masquerait le recours délibéré de Chaplin à la pantomime.",
+        "pt": "Exigir diálogo por causa do ano ocultaria o uso deliberado da pantomima por Chaplin."
+      },
+      "citylights-rehearsal/choice-0": {
+        "nb": "Ett bevart opptak viser et resultat, men ikke alle forkastede bevegelser eller øvingsvalg.",
+        "en": "One surviving take shows an outcome, not every discarded movement or rehearsal decision.",
+        "fr": "Une prise conservée montre un résultat, non tous les gestes abandonnés ou choix de répétition.",
+        "pt": "Uma tomada preservada mostra um resultado, não todos os movimentos abandonados ou decisões de ensaio."
+      },
+      "citylights-rehearsal/choice-1": {
+        "nb": "Senere anerkjennelse sier noe om resepsjonen, ikke hvorfor bestemte bevegelser ble revidert.",
+        "en": "Later acclaim tells us about reception, not why particular movements were revised.",
+        "fr": "La reconnaissance ultérieure renseigne sur la réception, non sur les raisons de modifier certains gestes.",
+        "pt": "O reconhecimento posterior informa sobre a receção, não sobre as razões para rever certos movimentos."
+      }
+    }
+  },
+  "scenario_the_public_enemy_1931": {
+    "reflection": {
+      "nb": "Hvordan former pauser og stemmebruk en rolle, og hvordan skiller vi skuespillerens bidrag fra studioets og samtidens rammer?",
+      "en": "How do pauses and vocal delivery shape a role, and how do we distinguish performance from studio and period constraints?",
+      "fr": "Comment pauses et débit façonnent-ils un rôle, et comment distinguer le jeu des contraintes du studio et de l’époque ?",
+      "pt": "Como moldam pausas e emissão vocal um papel, e como distinguimos a atuação das condições do estúdio e da época?"
+    },
+    "reference": {
+      "nb": "Skriv en ufarlig dialog om en misforståelse og prøv to ulike lesninger. Registrer manus-, regi- og lydroller, og plasser sensurreglene på en separat tidslinje.",
+      "en": "Write a benign dialogue about a misunderstanding and try two readings. Record writing, direction and sound roles, and place censorship rules on a separate timeline.",
+      "fr": "Écrivez un dialogue anodin sur un malentendu et essayez deux lectures. Notez scénario, réalisation et son, puis situez la censure sur une chronologie distincte.",
+      "pt": "Escreva um diálogo inofensivo sobre um mal-entendido e experimente duas leituras. Registe argumento, realização e som, e situe a censura numa cronologia separada."
+    },
+    "consequences": {
+      "publicenemy-studio/alternative-a": {
+        "nb": "En stjernesentrert kreditering gjør manus, regi og fagavdelingenes bidrag usynlige.",
+        "en": "Star-centered attribution obscures writing, direction and specialist departments.",
+        "fr": "Une attribution centrée sur la vedette masque scénario, réalisation et métiers spécialisés.",
+        "pt": "Uma atribuição centrada na estrela oculta argumento, realização e departamentos especializados."
+      },
+      "publicenemy-studio/alternative-b": {
+        "nb": "En omstridt castingfortelling må undersøkes mot produksjonskilder, ikke gjentas som sikker historie.",
+        "en": "A disputed casting story must be checked against production records, not repeated as established history.",
+        "fr": "Un récit contesté de casting doit être confronté aux sources de production, non répété comme un fait établi.",
+        "pt": "Uma história de elenco contestada deve ser confrontada com fontes de produção, não repetida como facto estabelecido."
+      },
+      "publicenemy-voice/alternative-a": {
+        "nb": "Å likestille alle lesninger skjuler hvordan trykk, tempo og pauser endrer relasjonen mellom figurene.",
+        "en": "Treating all readings as equivalent obscures how emphasis, tempo and pauses change character relationships.",
+        "fr": "Assimiler toutes les lectures masque l’effet de l’accent, du débit et des pauses sur les relations.",
+        "pt": "Equiparar todas as leituras oculta como ênfase, ritmo e pausas alteram as relações entre personagens."
+      },
+      "publicenemy-voice/alternative-b": {
+        "nb": "En gjenkjennelig stemme dokumenterer framføring, men fastslår ikke mikrofonmodellen.",
+        "en": "A recognizable voice documents performance but does not establish the microphone model.",
+        "fr": "Une voix reconnaissable documente le jeu sans établir le modèle du microphone.",
+        "pt": "Uma voz reconhecível documenta a atuação mas não estabelece o modelo do microfone."
+      },
+      "publicenemy-code/alternative-a": {
+        "nb": "Å plassere 1934-ordningen i 1931 gir produksjonen krav som ennå ikke gjaldt i den formen.",
+        "en": "Applying the 1934 regime to 1931 imposes requirements not yet in force in that form.",
+        "fr": "Appliquer le régime de 1934 à 1931 impose des exigences qui n’existaient pas encore sous cette forme.",
+        "pt": "Aplicar o regime de 1934 a 1931 impõe exigências ainda não vigentes daquela forma."
+      },
+      "publicenemy-code/alternative-b": {
+        "nb": "Å se bort fra tidligere regulering skjuler at sensur og forhandlinger fantes før sentral håndheving.",
+        "en": "Ignoring earlier regulation obscures censorship and negotiations before centralized enforcement.",
+        "fr": "Ignorer la réglementation antérieure masque censure et négociations avant l’application centralisée.",
+        "pt": "Ignorar a regulação anterior oculta censura e negociações antes da aplicação centralizada."
+      }
+    }
+  },
+  "scenario_dracula_1931": {
+    "reflection": {
+      "nb": "Hvordan kan samme scenografi få forskjellig uttrykk gjennom framføring, bildekomposisjon og ulike språkversjoner?",
+      "en": "How can the same set acquire different expressive qualities through performance, framing and language versions?",
+      "fr": "Comment un même décor change-t-il d’expression selon le jeu, le cadrage et les versions linguistiques ?",
+      "pt": "Como pode o mesmo cenário ganhar expressões diferentes através da atuação, enquadramento e versões linguísticas?"
+    },
+    "reference": {
+      "nb": "Tegn et tomt rom med to ulike komposisjoner og skyggefordelinger. Lag separate kreditt- og versjonsark for de to filmene, uten å gjette opptaksrekkefølgen.",
+      "en": "Draw an empty room with two different compositions and shadow patterns. Create separate credit and version sheets for both films without guessing the shooting order.",
+      "fr": "Dessinez une pièce vide avec deux compositions et répartitions d’ombres. Créez des fiches distinctes de crédits et de versions sans deviner l’ordre des prises.",
+      "pt": "Desenhe uma sala vazia com duas composições e distribuições de sombras. Crie fichas separadas de créditos e versões sem adivinhar a ordem das filmagens."
+    },
+    "consequences": {
+      "dracula-versions/alternative-a": {
+        "nb": "En dubbingetikett ville skjule den spanskspråklige filmens egne opptak, framføringer og krediteringer.",
+        "en": "A dubbing label would obscure the Spanish-language film's own footage, performances and credits.",
+        "fr": "L’étiquette de doublage masquerait les prises, jeux et crédits propres au film hispanophone.",
+        "pt": "Uma etiqueta de dobragem ocultaria imagens, atuações e créditos próprios do filme em espanhol."
+      },
+      "dracula-versions/alternative-b": {
+        "nb": "Å gi begge fotografkrediteringene til Freund ville gjøre den spanskspråklige versjonens fotografarbeid usynlig.",
+        "en": "Assigning both cinematography credits to Freund would erase the Spanish-language version's cinematography contribution.",
+        "fr": "Attribuer les deux crédits photo à Freund effacerait le travail photographique de la version espagnole.",
+        "pt": "Atribuir ambos os créditos de fotografia a Freund apagaria o contributo fotográfico da versão espanhola."
+      },
+      "dracula-sets/alternative-a": {
+        "nb": "Felles dekor sikrer ikke identisk rytme, skuespill eller kamerakomposisjon.",
+        "en": "Shared sets do not guarantee identical rhythm, acting or composition.",
+        "fr": "Des décors communs ne garantissent ni rythme, ni jeu, ni composition identiques.",
+        "pt": "Cenários partilhados não garantem ritmo, atuação ou composição idênticos."
+      },
+      "dracula-sets/alternative-b": {
+        "nb": "En tenkt arbeidsplan kan illustrere koordinering, men dokumenterer ikke den nøyaktige historiske rekkefølgen.",
+        "en": "An invented work plan can illustrate coordination but cannot document the exact historical order.",
+        "fr": "Un planning fictif illustre la coordination sans documenter l’ordre historique exact.",
+        "pt": "Um plano fictício ilustra a coordenação mas não documenta a ordem histórica exata."
+      },
+      "dracula-atmosphere/alternative-a": {
+        "nb": "En tegnet skygge viser et visuelt forhold, ikke hvilken lyskilde som faktisk ble brukt.",
+        "en": "A drawn shadow demonstrates a visual relationship, not which light source was actually used.",
+        "fr": "Une ombre dessinée illustre un rapport visuel, non la source lumineuse réellement utilisée.",
+        "pt": "Uma sombra desenhada demonstra uma relação visual, não a fonte de luz realmente usada."
+      },
+      "dracula-atmosphere/alternative-b": {
+        "nb": "Å likestille hele sjangeren skjuler variasjoner i scenografi, komposisjon og rytme mellom filmene.",
+        "en": "Equating the entire genre obscures variations in design, composition and rhythm among films.",
+        "fr": "Assimiler tout le genre masque les variations de décor, composition et rythme entre les films.",
+        "pt": "Equiparar todo o género oculta variações de cenografia, composição e ritmo entre filmes."
+      }
+    }
+  },
+  "scenario_42nd_street_1933": {
+    "reflection": {
+      "nb": "Hvordan kan kameraet omforme en koreografisk figur, og hvordan påvirker lydreferanser koordineringen av bevegelsen?",
+      "en": "How can the camera transform a choreographic pattern, and how do sound references affect movement coordination?",
+      "fr": "Comment la caméra transforme-t-elle une figure chorégraphique et comment les repères sonores coordonnent-ils le mouvement ?",
+      "pt": "Como pode a câmara transformar um padrão coreográfico e como afetam referências sonoras a coordenação do movimento?"
+    },
+    "reference": {
+      "nb": "Tegn seks papirfigurer sett forfra og ovenfra. Merk taktslag og bevegelsespunkter, og skill denne øvelsen fra dokumenterte roller og opptaksplaner.",
+      "en": "Draw six paper figures from the front and overhead. Mark beats and movement points, distinguishing this exercise from documented roles and schedules.",
+      "fr": "Dessinez six silhouettes de face et en plongée verticale. Marquez pulsations et mouvements, en distinguant l’exercice des rôles et plannings documentés.",
+      "pt": "Desenhe seis figuras de frente e de cima. Marque batidas e movimentos, distinguindo o exercício de funções e horários documentados."
+    },
+    "consequences": {
+      "42ndstreet-choreography/alternative-a": {
+        "nb": "Et fast frontalt bilde kan bevare sceneperspektivet, men skjule mønstre som blir lesbare ovenfra.",
+        "en": "A fixed frontal view can preserve the stage perspective but hide patterns legible from overhead.",
+        "fr": "Un plan frontal fixe conserve la perspective scénique mais peut masquer des motifs lisibles d’en haut.",
+        "pt": "Um plano frontal fixo preserva a perspetiva do palco mas pode ocultar padrões legíveis de cima."
+      },
+      "42ndstreet-choreography/alternative-b": {
+        "nb": "En tegning demonstrerer synsvinkel, men fastslår ikke historisk oppheng eller kamerarigg.",
+        "en": "A drawing demonstrates viewpoint but does not establish historical camera rigging.",
+        "fr": "Un dessin illustre un point de vue sans établir le dispositif historique de caméra.",
+        "pt": "Um desenho demonstra o ponto de vista mas não estabelece a montagem histórica da câmara."
+      },
+      "42ndstreet-playback/alternative-a": {
+        "nb": "Å anta én felles live-metode skjuler den dokumenterte muligheten for forhåndsinnspilte spor.",
+        "en": "Assuming a single live method obscures the documented possibility of prerecorded tracks.",
+        "fr": "Supposer une seule méthode en direct masque la possibilité documentée de pistes préenregistrées.",
+        "pt": "Presumir um único método ao vivo oculta a possibilidade documentada de faixas pré-gravadas."
+      },
+      "42ndstreet-playback/alternative-b": {
+        "nb": "Dansemønsteret kan vise rytmisk koordinering, men gir ikke bevis for mikrofontype.",
+        "en": "A dance pattern may demonstrate rhythmic coordination but provides no evidence of microphone type.",
+        "fr": "Une figure dansée peut montrer la coordination rythmique sans prouver le type de microphone.",
+        "pt": "Um padrão de dança pode mostrar coordenação rítmica mas não prova o tipo de microfone."
+      },
+      "42ndstreet-labor/alternative-a": {
+        "nb": "Å kreditere koreografen alene skjuler regi, lyd og andre fag som realiserer nummeret.",
+        "en": "Crediting the choreographer alone obscures direction, sound and other crafts realizing the number.",
+        "fr": "Créditer le seul chorégraphe masque réalisation, son et autres métiers du numéro.",
+        "pt": "Creditar apenas o coreógrafo oculta realização, som e outras funções que concretizam o número."
+      },
+      "42ndstreet-labor/alternative-b": {
+        "nb": "En nominasjon dokumenterer anerkjennelse, ikke detaljene i arbeidsdelingen eller opptaksmetoden.",
+        "en": "A nomination documents recognition, not details of division of labor or recording method.",
+        "fr": "Une nomination atteste une reconnaissance, non les détails de la répartition du travail ou de l’enregistrement.",
+        "pt": "Uma nomeação documenta reconhecimento, não detalhes da divisão do trabalho ou da gravação."
+      }
+    }
+  },
+  "scenario_scarface_1932": {
+    "reflection": {
+      "nb": "Hvordan kan ulike versjoner og sensurforhandlinger endre en films form, og hva betyr uavhengig produksjon for krediteringen?",
+      "en": "How can alternate versions and censorship negotiations change a film’s form, and what does independent production mean for attribution?",
+      "fr": "Comment versions et négociations avec la censure modifient-elles la forme d’un film, et que change la production indépendante dans les crédits ?",
+      "pt": "Como podem versões e negociações de censura alterar a forma de um filme, e o que significa produção independente para os créditos?"
+    },
+    "reference": {
+      "nb": "Lag en versjonslogg med dokumenterte endringer og usikkerheter. Plasser produksjon, distribusjon og regulering i separate kolonner; ikke rekonstruer manglende materiale som fakta.",
+      "en": "Create a version log of documented changes and uncertainties. Place production, distribution and regulation in separate columns; do not reconstruct missing material as fact.",
+      "fr": "Créez un registre des versions, modifications documentées et incertitudes. Séparez production, distribution et réglementation ; ne présentez pas de reconstitution comme un fait.",
+      "pt": "Crie um registo de versões, alterações documentadas e incertezas. Separe produção, distribuição e regulação; não apresente reconstruções como factos."
+    },
+    "consequences": {
+      "scarface-versions/alternative-a": {
+        "nb": "Lengst spilletid fastslår ikke alene hvilken utgave som stammer fra en bestemt produksjons- eller distribusjonsfase.",
+        "en": "The longest running time alone cannot establish which edition belongs to a particular production or distribution phase.",
+        "fr": "La durée maximale ne suffit pas à identifier l’édition issue d’une phase précise de production ou de distribution.",
+        "pt": "A maior duração não basta para identificar a edição de determinada fase de produção ou distribuição."
+      },
+      "scarface-versions/alternative-b": {
+        "nb": "Et gjennomsnitt av spilletider konstruerer en verdi uten å dokumentere en faktisk utgave.",
+        "en": "Averaging running times creates a value without documenting an actual edition.",
+        "fr": "Faire la moyenne des durées crée une valeur sans documenter une édition réelle.",
+        "pt": "Calcular a média das durações cria um valor sem documentar uma edição real."
+      },
+      "scarface-regulation/alternative-a": {
+        "nb": "Å tilbakeføre det senere obligatoriske seglet til opptakene forveksler ulike regulatoriske perioder.",
+        "en": "Applying the later mandatory seal retroactively confuses distinct regulatory periods.",
+        "fr": "Appliquer rétroactivement le visa obligatoire ultérieur confond des périodes réglementaires distinctes.",
+        "pt": "Aplicar retroativamente o selo obrigatório posterior confunde períodos regulatórios distintos."
+      },
+      "scarface-regulation/alternative-b": {
+        "nb": "Å ignorere sensurforhandlingene skjuler hvorfor flere utgaver og endringer ble dokumentert.",
+        "en": "Ignoring censorship negotiations obscures why multiple editions and alterations were documented.",
+        "fr": "Ignorer les négociations avec la censure masque les raisons des éditions et modifications documentées.",
+        "pt": "Ignorar negociações de censura oculta as razões de versões e alterações documentadas."
+      },
+      "scarface-package/alternative-a": {
+        "nb": "En felles studioetikett ville skjule forskjellen mellom uavhengig produsent og distributør.",
+        "en": "A single studio label would obscure the distinction between independent producer and distributor.",
+        "fr": "Une étiquette de studio unique masquerait la distinction entre producteur indépendant et distributeur.",
+        "pt": "Uma etiqueta única de estúdio ocultaria a distinção entre produtor independente e distribuidor."
+      },
+      "scarface-package/alternative-b": {
+        "nb": "Et ferdig bilde kan gi grunnlag for formanalyse, men bekrefter ikke en udokumentert effektmetode.",
+        "en": "A finished image supports formal analysis but does not confirm an undocumented effects method.",
+        "fr": "Une image finale permet une analyse formelle sans confirmer une méthode d’effets non documentée.",
+        "pt": "Uma imagem final permite análise formal mas não confirma um método de efeitos não documentado."
+      }
+    }
+  },
+  "scenario_it_happened_one_night_1934": {
+    "reflection": {
+      "nb": "Hvordan påvirker komisk timing og avtaler mellom studioer den praktiske utviklingen av en romantisk komedie?",
+      "en": "How do comic timing and interstudio agreements affect the practical development of a romantic comedy?",
+      "fr": "Comment le rythme comique et les accords entre studios influencent-ils le développement pratique d’une comédie romantique ?",
+      "pt": "Como afetam o ritmo cómico e os acordos entre estúdios o desenvolvimento prático de uma comédia romântica?"
+    },
+    "reference": {
+      "nb": "Skriv en kort original dialog med to ulike pauselengder og sammenlign reaksjonene. Lag en separat tidslinje for rolleavtaler, opptak, omopptak og priser.",
+      "en": "Write a short original dialogue with two different pause lengths and compare reactions. Create a separate timeline for casting agreements, filming, retakes and awards.",
+      "fr": "Écrivez un bref dialogue original avec deux durées de pause et comparez les réactions. Créez une chronologie distincte des contrats, tournage, reprises et prix.",
+      "pt": "Escreva um diálogo original breve com duas durações de pausa e compare reações. Crie uma cronologia separada de contratos, filmagens, novas tomadas e prémios."
+    },
+    "consequences": {
+      "ithappenedonenight-stars/alternative-a": {
+        "nb": "En antatt felles kontrakt skjuler låneavtalene som påvirket tilgjengelighet og planlegging.",
+        "en": "Assuming one shared contract obscures loan agreements affecting availability and scheduling.",
+        "fr": "Supposer un contrat commun masque les accords de prêt affectant disponibilités et planning.",
+        "pt": "Presumir um contrato comum oculta acordos de empréstimo que afetam disponibilidade e planeamento."
+      },
+      "ithappenedonenight-stars/alternative-b": {
+        "nb": "Senere priser var ikke sikre ressurser produksjonen kunne disponere under innspillingen.",
+        "en": "Later awards were not guaranteed resources available to the production during filming.",
+        "fr": "Les prix ultérieurs n’étaient pas des ressources garanties pendant le tournage.",
+        "pt": "Prémios posteriores não eram recursos garantidos durante as filmagens."
+      },
+      "ithappenedonenight-dialogue/alternative-a": {
+        "nb": "Identisk taletempo kan fjerne kontrasten mellom nøling, raske svar og komiske pauser.",
+        "en": "Identical delivery speed can erase contrasts between hesitation, quick replies and comic pauses.",
+        "fr": "Un débit identique peut effacer les contrastes entre hésitations, réponses rapides et pauses comiques.",
+        "pt": "Um ritmo idêntico pode apagar contrastes entre hesitação, respostas rápidas e pausas cómicas."
+      },
+      "ithappenedonenight-dialogue/alternative-b": {
+        "nb": "Dialogrytmen viser framføring og klipping, men identifiserer ikke opptaksutstyret.",
+        "en": "Dialogue rhythm reveals performance and editing but does not identify recording equipment.",
+        "fr": "Le rythme du dialogue révèle jeu et montage sans identifier le matériel d’enregistrement.",
+        "pt": "O ritmo do diálogo revela atuação e montagem mas não identifica equipamento de gravação."
+      },
+      "ithappenedonenight-reception/alternative-a": {
+        "nb": "Prisene kan forklare resepsjonen, men dokumenterer ikke begrunnelsen for hvert valg under opptak.",
+        "en": "Awards can illuminate reception but do not document the reasoning behind every filming decision.",
+        "fr": "Les prix éclairent la réception sans documenter les raisons de chaque décision de tournage.",
+        "pt": "Prémios esclarecem a receção mas não documentam a razão de cada decisão de filmagem."
+      },
+      "ithappenedonenight-reception/alternative-b": {
+        "nb": "Å plassere juli 1934-seglet i opptaksperioden 1933 skaper en uriktig kronologi.",
+        "en": "Placing the July 1934 seal in the 1933 shooting period creates a false chronology.",
+        "fr": "Situer le visa de juillet 1934 durant le tournage de 1933 crée une chronologie erronée.",
+        "pt": "Colocar o selo de julho de 1934 no período de filmagem de 1933 cria uma cronologia incorreta."
+      }
+    }
+  },
+  "scenario_top_hat_1935": {
+    "reflection": {
+      "nb": "Hvordan kan bildeutsnitt, kostymebevegelse og faglig samarbeid gjøre dansens rytme og romlige forhold lesbare?",
+      "en": "How can framing, costume movement and craft collaboration make dance rhythm and spatial relationships legible?",
+      "fr": "Comment cadrage, mouvement du costume et collaboration rendent-ils lisibles rythme et relations spatiales de la danse ?",
+      "pt": "Como podem enquadramento, movimento do figurino e colaboração tornar legíveis ritmo e relações espaciais da dança?"
+    },
+    "reference": {
+      "nb": "Tegn en enkel original dans i helfigur og i fragmenterte bilder. Sammenlign lesbarheten og planlegg et papirforsøk med kostymets bevegelse; registrer versjoner og fagroller separat.",
+      "en": "Draw a simple original dance in full-body framing and fragmented shots. Compare legibility and plan a paper test of costume movement; record versions and craft roles separately.",
+      "fr": "Dessinez une danse originale simple en pied puis en plans fragmentés. Comparez la lisibilité et prévoyez un essai sur papier du mouvement du costume ; séparez versions et métiers.",
+      "pt": "Desenhe uma dança original simples de corpo inteiro e em planos fragmentados. Compare legibilidade e planeie um ensaio em papel do movimento do figurino; registe versões e funções separadamente."
+    },
+    "consequences": {
+      "tophat-framing/alternative-a": {
+        "nb": "Å anta identisk dekning skjuler variasjoner i hvordan bildeutsnitt framhever bevegelse og samspill.",
+        "en": "Assuming identical coverage obscures variations in how framing emphasizes movement and interaction.",
+        "fr": "Supposer une couverture identique masque les variations du cadrage mettant en valeur mouvement et interaction.",
+        "pt": "Presumir cobertura idêntica oculta variações de enquadramento que destacam movimento e interação."
+      },
+      "tophat-framing/alternative-b": {
+        "nb": "Utseende alene sier ikke noe sikkert om rytmisk presisjon, samspill eller koreografisk lesbarhet.",
+        "en": "Appearance alone does not establish rhythmic precision, coordination or choreographic legibility.",
+        "fr": "L’apparence seule ne permet pas d’établir précision rythmique, coordination ou lisibilité chorégraphique.",
+        "pt": "A aparência por si só não estabelece precisão rítmica, coordenação ou legibilidade coreográfica."
+      },
+      "tophat-rehearsal/alternative-a": {
+        "nb": "Kostymets volum og bevegelse kan påvirke silhuett og samspill; å ignorere dette kan svekke lesbarheten.",
+        "en": "Costume volume and movement can affect silhouette and interaction; ignoring them can reduce legibility.",
+        "fr": "Volume et mouvement du costume influencent silhouette et interaction ; les ignorer peut réduire la lisibilité.",
+        "pt": "Volume e movimento do figurino podem afetar silhueta e interação; ignorá-los pode reduzir a legibilidade."
+      },
+      "tophat-rehearsal/alternative-b": {
+        "nb": "En egen øvingsplan illustrerer samarbeid, men kan ikke dokumentere alle historiske prøvetider.",
+        "en": "An original rehearsal plan illustrates collaboration but cannot document every historical rehearsal time.",
+        "fr": "Un planning de répétition original illustre la collaboration sans documenter chaque horaire historique.",
+        "pt": "Um plano original de ensaio ilustra colaboração mas não documenta todos os horários históricos."
+      },
+      "tophat-credits/alternative-a": {
+        "nb": "Å kreditere stjerneparet alene skjuler sangskriving, scenografi og dansespesialistenes arbeid.",
+        "en": "Crediting the star pair alone obscures songwriting, design and dance specialists’ contributions.",
+        "fr": "Créditer seulement le couple vedette masque les apports des chansons, décors et spécialistes de danse.",
+        "pt": "Creditar apenas o par de estrelas oculta contributos de composição musical, cenografia e especialistas de dança."
+      },
+      "tophat-credits/alternative-b": {
+        "nb": "Å behandle nyutgivelser som identiske skjuler dokumenterte endringer i versjonshistorien.",
+        "en": "Treating reissues as identical obscures documented changes in version history.",
+        "fr": "Traiter les ressorties comme identiques masque les modifications documentées dans l’histoire des versions.",
+        "pt": "Tratar relançamentos como idênticos oculta alterações documentadas na história das versões."
+      }
+    }
   }
 };
 
