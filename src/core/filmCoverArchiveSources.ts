@@ -1142,6 +1142,78 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "BLT Communications, LLC",
     "rights": "unverified",
     "evidence": "Catalogue metadata: 2085 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_zodiac_2007",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2007/zodiac_ver2.html",
+    "edition": "Variant 2 of 3; April 2007",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2089 x 3000 pixels. Fincher's 2007 film, not the 2006 film The Zodiac. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_gravity_2013",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2013/gravity.html",
+    "edition": "Variant 1 of 8; May 2013",
+    "credit": "The Refinery",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2032 x 3000 pixels. Portrait variant, unlike landscape variants 2–6. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_roma_2018",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/mexico/2018/roma.html",
+    "edition": "Variant 1 of 3; August 2018",
+    "credit": "P+A",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 778 x 1080 pixels. Low-resolution catalogue version; higher quality source still needed. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_avatar_2009",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2009/avatar.html",
+    "edition": "Variant 1 of 11; August 2009",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2031 x 3000 pixels. Original film, not 2022 sequel or rerelease. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_brokeback_mountain_2005",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2005/brokeback_mountain.html",
+    "edition": "Variant 1 of 4; September 2005",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2000 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_revenant_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2015/revenant.html",
+    "edition": "Variant 1 of 8; October 2015",
+    "credit": "Kellerhouse, Inc.; photography Jason Bell",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1320 x 2048 pixels. Iñárritu's film, not the unrelated 2012 film. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_dunkirk_2017",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2017/dunkirk.html",
+    "edition": "Variant 1 of 12; listed December 2016",
+    "credit": "Concept Arts",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2024 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_1917_2019",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2019/nineteen_seventeen.html",
+    "edition": "Variant 1 of 6; August 2019",
+    "credit": "Concept Arts",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 800 x 1267 pixels. Catalogue reports a modest resolution; higher quality source still needed. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

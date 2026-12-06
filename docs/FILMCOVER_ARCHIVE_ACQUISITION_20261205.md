@@ -275,3 +275,18 @@ Fifteen new IMP Awards catalogue references confirmed from indexed results, incl
 - scenario_spider_man_across_the_spider_verse_2023: https://www.impawards.com/2023/spiderman_across_the_spiderverse.html — Variant 1 of 38; listed December 2022. Catalogue metadata: 2085 x 3000 pixels. No permanent online image reproduction permission established.
 
 74 Commons + 126 external records = 200 unique films. 62 preview candidates unchanged. Tests written, not executed. No merge or publication.
+
+## FilmCover 5.6 — eight additional verified catalogue references (2026-12-06)
+
+Eight film-specific IMP Awards indexed pages inspected; exact IDs verified in Chapter Eighteen modules. Five catalogue variants report 3000-pixel heights. Roma and 1917 need higher-resolution replacements. Commons searches identified stills rather than posters for Earth and Körkarlen, and copyright-deletion records for Stenberg designs (https://commons.wikimedia.org/wiki/Category:Copyright_deletion_requests_-_Vladimir_Stenberg). Do not infer cleared rights from a film's age or a deleted file. Nosferatu logo and 2024 poster are not the 1922 original. No additional preview eligibility. PR #1033 verification still has one success and 16 queued jobs; leave that branch untouched.
+
+- scenario_zodiac_2007: https://www.impawards.com/2007/zodiac_ver2.html — Variant 2 of 3; April 2007. Catalogue metadata: 2089 x 3000 pixels. Fincher's 2007 film, not the 2006 film The Zodiac. No permanent online image reproduction permission established.
+- scenario_gravity_2013: https://www.impawards.com/2013/gravity.html — Variant 1 of 8; May 2013. Catalogue metadata: 2032 x 3000 pixels. Portrait variant, unlike landscape variants 2–6. No permanent online image reproduction permission established.
+- scenario_roma_2018: https://www.impawards.com/intl/mexico/2018/roma.html — Variant 1 of 3; August 2018. Catalogue metadata: 778 x 1080 pixels. Low-resolution catalogue version; higher quality source still needed. No permanent online image reproduction permission established.
+- scenario_avatar_2009: https://www.impawards.com/2009/avatar.html — Variant 1 of 11; August 2009. Catalogue metadata: 2031 x 3000 pixels. Original film, not 2022 sequel or rerelease. No permanent online image reproduction permission established.
+- scenario_brokeback_mountain_2005: https://www.impawards.com/2005/brokeback_mountain.html — Variant 1 of 4; September 2005. Catalogue metadata: 2000 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_the_revenant_2015: https://www.impawards.com/2015/revenant.html — Variant 1 of 8; October 2015. Catalogue metadata: 1320 x 2048 pixels. Iñárritu's film, not the unrelated 2012 film. No permanent online image reproduction permission established.
+- scenario_dunkirk_2017: https://www.impawards.com/2017/dunkirk.html — Variant 1 of 12; listed December 2016. Catalogue metadata: 2024 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_1917_2019: https://www.impawards.com/2019/nineteen_seventeen.html — Variant 1 of 6; August 2019. Catalogue metadata: 800 x 1267 pixels. Catalogue reports a modest resolution; higher quality source still needed. No permanent online image reproduction permission established.
+
+74 Commons + 134 external records = 208 unique films. 62 preview candidates unchanged. Tests written, not executed. No merge, image download or publication.

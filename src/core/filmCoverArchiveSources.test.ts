@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 126);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 126);
+  assert.equal(filmCoverArchiveSources.length, 134);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 134);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -164,4 +164,15 @@ test("FilmCover 5.5 reaches 200 sources with separate film identities and no new
   assert.ok(getFilmCoverArchiveSource("scenario_top_gun_maverick_2022")?.edition.includes("2019"));
   assert.equal(getFilmCoverArchiveSource("scenario_top_gun_1986"), undefined);
   assert.equal(getFilmCoverArchiveSource("scenario_all_quiet_on_the_western_front_1930"), undefined);
+});
+
+test("FilmCover 5.6 retains distinct titles and original film release identities", () => {
+  for (const id of ["scenario_zodiac_2007","scenario_gravity_2013","scenario_roma_2018","scenario_avatar_2009","scenario_brokeback_mountain_2005","scenario_the_revenant_2015","scenario_dunkirk_2017","scenario_1917_2019"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.notEqual(getFilmCoverArchiveSource("scenario_avatar_2009")?.url, getFilmCoverArchiveSource("scenario_avatar_the_way_of_water_2022")?.url);
+  assert.equal(getFilmCoverArchiveSource("scenario_the_zodiac_2006"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_the_revenant_2012"), undefined);
+  assert.ok(getFilmCoverArchiveSource("scenario_roma_2018")?.evidence.includes("higher quality source"));
 });
