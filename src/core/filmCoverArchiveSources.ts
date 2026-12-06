@@ -773,6 +773,96 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Designer not identified; IMP Awards (provider)",
     "rights": "unverified",
     "evidence": "Film-specific poster catalogue identifies Haneke's 2009 film, listing dated August 19, 2009, and a 1000 x 1414 pixel version. No reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_match_factory_girl_1990",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/film/1078/the-match-factory-girl",
+    "edition": "1990 Italian locandina",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Film-specific catalogue distinguishes Italian poster from Japanese chirashi handbill. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_irishman_2019",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2019/irishman.html",
+    "edition": "2019 promotional artwork",
+    "credit": "Concept Arts",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies design credit and a 2000 x 2929 pixel version. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_my_own_private_idaho_1991",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1991/my_own_private_idaho_ver1.html",
+    "edition": "1991 promotional artwork; variant 1 of 3",
+    "credit": "Pulse Advertising",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies design credit and a 1919 x 2915 pixel version. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_living_end_1992",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/16912/the-living-end-original-1992-us-one-sheet-movie-poster",
+    "edition": "1992 US one-sheet; item 16912",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Dealer identifies original 27 x 41 inch US poster. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_hoop_dreams_1994",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/13541/hoop-dreams-1994-us-one-sheet-poster",
+    "edition": "1994 US one-sheet; item 13541",
+    "credit": "James Verdesoto",
+    "rights": "unverified",
+    "evidence": "Dealer identifies artist and original 27 x 41 inch poster. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_sugar_cane_alley_1983",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/27570/sugar-cane-alley-original-1984-us-one-sheet-movie-poster",
+    "edition": "1984 US one-sheet; item 27570",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Dealer identifies original 27 x 41 inch US poster for Euzhan Palcy's 1983 film. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_unknown_pleasures_2002",
+    "provider": "Eye Filmmuseum",
+    "url": "https://www.eyefilm.nl/en/whats-on/unknown-pleasures/91853",
+    "edition": "Screening-page poster; print date unverified",
+    "credit": "Eye Filmmuseum (provider)",
+    "rights": "unverified",
+    "evidence": "Museum explicitly labels poster separately from stills and identifies Jia Zhang-ke's 2002 film. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_raging_bull_1980",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/41876/raging-bull-original-1980-us-one-sheet-movie-poster",
+    "edition": "1980 US advance one-sheet; item 41876",
+    "credit": "Kunio Hagio",
+    "rights": "unverified",
+    "evidence": "Dealer identifies rare advance design titled RAGING, 27 x 41 inches; not final release variant. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_do_the_right_thing_1989",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1989/do_the_right_thing.html",
+    "edition": "1989 promotional artwork",
+    "credit": "11:24 Design Advertising / Tom Martin",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies design credits and a 2030 x 3000 pixel version. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_terminator_1984",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1984/terminator.html",
+    "edition": "1984 promotional artwork; variant 1 of 8",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies film and a 1997 x 2960 pixel version. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

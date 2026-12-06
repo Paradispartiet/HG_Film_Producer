@@ -206,3 +206,20 @@ Direct web results confirmed each title, poster listing and any recorded dimensi
 - scenario_the_white_ribbon_2009: https://www.impawards.com/2009/white_ribbon.html — 2009 promotional design, variant 1 of 3. Film-specific poster catalogue identifies Haneke's 2009 film, listing dated August 19, 2009, and a 1000 x 1414 pixel version. No reproduction permission established.
 
 74 Commons + 85 external records = 159 unique films; 62 preview candidates unchanged. Tests updated, not executed. No image uploads or publication.
+
+## FilmCover 5.2 — ten documented poster sources (2026-12-06)
+
+Source catalogue pages independently retrieved in this round; exact canonical IDs checked in the corresponding study/expansion modules. Four IMP Awards records offer about 3000 pixels in height, according to provider metadata; no downloads or independent dimension measurement. Match Factory Girl's Italian locandina is distinct from the Japanese handbill. Unknown Pleasures uses a museum programme page with explicitly labelled poster, not a verified historical print. The 5.0 run was cancelled on branch update; the 5.1 run was pending at check. No reuse licence inferred.
+
+- scenario_the_match_factory_girl_1990: https://posteritati.com/film/1078/the-match-factory-girl — 1990 Italian locandina. Film-specific catalogue distinguishes Italian poster from Japanese chirashi handbill. No permanent online image reproduction permission established.
+- scenario_the_irishman_2019: https://www.impawards.com/2019/irishman.html — 2019 promotional artwork. Catalogue identifies design credit and a 2000 x 2929 pixel version. No permanent online image reproduction permission established.
+- scenario_my_own_private_idaho_1991: https://www.impawards.com/1991/my_own_private_idaho_ver1.html — 1991 promotional artwork; variant 1 of 3. Catalogue identifies design credit and a 1919 x 2915 pixel version. No permanent online image reproduction permission established.
+- scenario_the_living_end_1992: https://posteritati.com/poster/16912/the-living-end-original-1992-us-one-sheet-movie-poster — 1992 US one-sheet; item 16912. Dealer identifies original 27 x 41 inch US poster. No permanent online image reproduction permission established.
+- scenario_hoop_dreams_1994: https://posteritati.com/poster/13541/hoop-dreams-1994-us-one-sheet-poster — 1994 US one-sheet; item 13541. Dealer identifies artist and original 27 x 41 inch poster. No permanent online image reproduction permission established.
+- scenario_sugar_cane_alley_1983: https://posteritati.com/poster/27570/sugar-cane-alley-original-1984-us-one-sheet-movie-poster — 1984 US one-sheet; item 27570. Dealer identifies original 27 x 41 inch US poster for Euzhan Palcy's 1983 film. No permanent online image reproduction permission established.
+- scenario_unknown_pleasures_2002: https://www.eyefilm.nl/en/whats-on/unknown-pleasures/91853 — Screening-page poster; print date unverified. Museum explicitly labels poster separately from stills and identifies Jia Zhang-ke's 2002 film. No permanent online image reproduction permission established.
+- scenario_raging_bull_1980: https://posteritati.com/poster/41876/raging-bull-original-1980-us-one-sheet-movie-poster — 1980 US advance one-sheet; item 41876. Dealer identifies rare advance design titled RAGING, 27 x 41 inches; not final release variant. No permanent online image reproduction permission established.
+- scenario_do_the_right_thing_1989: https://www.impawards.com/1989/do_the_right_thing.html — 1989 promotional artwork. Catalogue identifies design credits and a 2030 x 3000 pixel version. No permanent online image reproduction permission established.
+- scenario_the_terminator_1984: https://www.impawards.com/1984/terminator.html — 1984 promotional artwork; variant 1 of 8. Catalogue identifies film and a 1997 x 2960 pixel version. No permanent online image reproduction permission established.
+
+74 Commons + 95 external records = 169 unique films; 62 preview candidates unchanged. Tests updated, execution pending. No public image uploads or merge.

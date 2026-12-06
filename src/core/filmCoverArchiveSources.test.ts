@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 85);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 85);
+  assert.equal(filmCoverArchiveSources.length, 95);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 95);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -122,4 +122,15 @@ test("FilmCover 5.1 records actual poster catalogue variants without granting im
   }
   assert.equal(getFilmCoverArchiveSource("scenario_tree_of_life_2011")?.credit, "Proof");
   assert.ok(getFilmCoverArchiveSource("scenario_the_power_of_the_dog_2021")?.evidence.includes("1500 x 2222"));
+});
+
+test("FilmCover 5.2 distinguishes advance posters, later national editions and high-resolution source metadata", () => {
+  for (const id of ["scenario_the_match_factory_girl_1990","scenario_the_irishman_2019","scenario_my_own_private_idaho_1991","scenario_the_living_end_1992","scenario_hoop_dreams_1994","scenario_sugar_cane_alley_1983","scenario_unknown_pleasures_2002","scenario_raging_bull_1980","scenario_do_the_right_thing_1989","scenario_the_terminator_1984"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_sugar_cane_alley_1983")?.edition.includes("1984"));
+  assert.ok(getFilmCoverArchiveSource("scenario_raging_bull_1980")?.edition.includes("advance"));
+  assert.ok(getFilmCoverArchiveSource("scenario_do_the_right_thing_1989")?.evidence.includes("2030 x 3000"));
+  assert.equal(getFilmCoverArchiveSource("scenario_terminator_2_judgment_day_1991"), undefined);
 });
