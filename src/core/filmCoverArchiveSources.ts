@@ -935,6 +935,78 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Concept Arts",
     "rights": "unverified",
     "evidence": "Catalogue lists 1011 x 1500 pixels and design credit; entry dated September 7, 2007. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_oppenheimer_2023",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2023/oppenheimer.html",
+    "edition": "Teaser variant 1 of 5; listed July 2022",
+    "credit": "B O N D",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1895 x 3000 pixels; 2023 IMP teaser award. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_dune_part_two_2024",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2024/dune_part_two_ver14.html",
+    "edition": "Variant 14 of 31; January 2024",
+    "credit": "B O N D; photography Jason Bell",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2057 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_anora_2024",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2024/anora.html",
+    "edition": "Variant 1 of 11; July 2024",
+    "credit": "GrandSon",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2025 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_brutalist_2024",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2024/brutalist_ver3.html",
+    "edition": "Variant 3 of 6; December 2024",
+    "credit": "AllCity",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2025 x 3000 pixels; higher resolution than variant 1. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_dune_2021",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2021/dune.html",
+    "edition": "Variant 1 of 23; July 2021",
+    "credit": "Concept Arts; photography Jason Bell",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2024 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_poor_things_2023",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2023/poor_things.html",
+    "edition": "Variant 1 of 3; May 2023",
+    "credit": "Vasilis Marmatakis",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2100 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_everything_everywhere_all_at_once_2022",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2022/everything_everywhere_all_at_once_ver2.html",
+    "edition": "Illustrated variant 2 of 8; February 2022",
+    "credit": "AV Print; design and illustration James Jean",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2026 x 3000 pixels; 2022 IMP overall poster award. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_barbie_2023",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2023/barbie.html",
+    "edition": "Variant 1 of 34; listed December 2022",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1382 x 2048 pixels. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

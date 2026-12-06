@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 103);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 103);
+  assert.equal(filmCoverArchiveSources.length, 111);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 111);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -143,4 +143,14 @@ test("FilmCover 5.3 records portrait variants and international release dates wi
   assert.ok(getFilmCoverArchiveSource("scenario_moonlight_2016")?.evidence.includes("2072 x 3000"));
   assert.ok(getFilmCoverArchiveSource("scenario_spirited_away_2001")?.edition.includes("2002"));
   assert.equal(getFilmCoverArchiveSource("scenario_spirited_away_2002"), undefined);
+});
+
+test("FilmCover 5.4 distinguishes Dune editions and later high-resolution poster variants", () => {
+  for (const id of ["scenario_oppenheimer_2023","scenario_dune_part_two_2024","scenario_anora_2024","scenario_the_brutalist_2024","scenario_dune_2021","scenario_poor_things_2023","scenario_everything_everywhere_all_at_once_2022","scenario_barbie_2023"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.notEqual(getFilmCoverArchiveSource("scenario_dune_2021")?.url, getFilmCoverArchiveSource("scenario_dune_part_two_2024")?.url);
+  assert.ok(getFilmCoverArchiveSource("scenario_the_brutalist_2024")?.evidence.includes("2025 x 3000"));
+  assert.equal(getFilmCoverArchiveSource("scenario_dune_1984"), undefined);
 });
