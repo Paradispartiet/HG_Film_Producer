@@ -5155,6 +5155,422 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "A música pode influenciar a avaliação de um relato mas não estabelece se é verdadeiro."
       }
     }
+  },
+  "scenario_tokyo_story_1953": {
+    "reflection": {
+      "nb": "Hvordan kan lav kamerahøyde, hverdagslige gester og pauser uttrykke avstanden mellom generasjoner?",
+      "en": "How can a low viewpoint, everyday gestures and pauses express distance between generations?",
+      "fr": "Comment un point de vue bas, des gestes quotidiens et des pauses expriment-ils la distance entre générations ?",
+      "pt": "Como podem um ponto de vista baixo, gestos quotidianos e pausas expressar distância entre gerações?"
+    },
+    "reference": {
+      "nb": "Tegn en familiesamtale med to stabile utsnitt og en overgang til et tomt rom. Varier pausene og noter hvordan plasseringen av figurene endrer relasjonen.",
+      "en": "Storyboard a family conversation with two stable frames and a transition to an empty room. Vary pauses and note how character placement changes the relationship.",
+      "fr": "Dessinez une conversation familiale avec deux cadres stables et une transition vers une pièce vide. Variez les pauses et notez l’effet des positions sur la relation.",
+      "pt": "Desenhe uma conversa familiar com dois enquadramentos estáveis e uma transição para uma sala vazia. Varie pausas e observe como as posições alteram a relação."
+    },
+    "consequences": {
+      "tokyostory-camera/alternative-a": {
+        "nb": "Ubegrunnet kamerabevegelse kan flytte oppmerksomheten fra små endringer i blikk og kroppsholdning.",
+        "en": "Unmotivated camera movement can divert attention from small changes in gaze and posture.",
+        "fr": "Un mouvement de caméra non motivé détourne l’attention des changements subtils de regard et de posture.",
+        "pt": "Movimento de câmara sem motivação pode desviar atenção de pequenas mudanças de olhar e postura."
+      },
+      "tokyostory-camera/alternative-b": {
+        "nb": "Kamerahøyden alene forklarer ikke hvordan romkomposisjon, klipping og framføring virker sammen.",
+        "en": "Camera height alone does not explain how spatial composition, editing and performance work together.",
+        "fr": "La hauteur de caméra seule n’explique pas l’articulation entre composition, montage et jeu.",
+        "pt": "A altura da câmara por si só não explica como composição espacial, montagem e atuação funcionam em conjunto."
+      },
+      "tokyostory-performance/alternative-b": {
+        "nb": "Konstant konflikt kan overskygge de små hverdagslige handlingene som gradvis uttrykker avstand.",
+        "en": "Constant conflict can overshadow everyday actions that gradually express distance.",
+        "fr": "Un conflit constant peut éclipser les gestes quotidiens qui expriment progressivement la distance.",
+        "pt": "Conflito constante pode ofuscar ações quotidianas que expressam gradualmente distância."
+      },
+      "tokyostory-performance/alternative-a": {
+        "nb": "Direkte følelsesforklaring kan gjøre en meningsbærende pause eller rutinegest overflødig.",
+        "en": "Direct emotional explanation can render a meaningful pause or routine gesture redundant.",
+        "fr": "Une explication émotionnelle directe peut rendre superflu un silence ou un geste significatif.",
+        "pt": "Explicação emocional direta pode tornar redundante uma pausa ou gesto significativo."
+      },
+      "tokyostory-rhythm/alternative-a": {
+        "nb": "Rask montasje i alle stille øyeblikk reduserer tiden publikum har til å observere relasjonene.",
+        "en": "Rapid montage in every quiet moment reduces the time viewers have to observe relationships.",
+        "fr": "Un montage rapide à chaque moment calme réduit le temps d’observation des relations.",
+        "pt": "Montagem rápida em todos os momentos tranquilos reduz o tempo para observar relações."
+      },
+      "tokyostory-rhythm/alternative-b": {
+        "nb": "Å avvise overgangsbilder som fyll skjuler deres mulighet til å markere tid, fravær og endrede relasjoner.",
+        "en": "Dismissing transitions as filler obscures their ability to mark time, absence and changing relationships.",
+        "fr": "Considérer les transitions comme remplissage masque leur capacité à marquer temps, absence et évolution des relations.",
+        "pt": "Considerar transições mero preenchimento oculta a sua capacidade de marcar tempo, ausência e mudanças de relações."
+      }
+    }
+  },
+  "scenario_seven_samurai_1954": {
+    "reflection": {
+      "nb": "Hvordan kan tydelige roller, komplementære kameravinkler og versjonsbevissthet styrke analysen av en gruppefortelling?",
+      "en": "How can distinct roles, complementary viewpoints and edition awareness strengthen analysis of an ensemble narrative?",
+      "fr": "Comment rôles distincts, points de vue complémentaires et attention aux éditions renforcent-ils l’analyse d’un récit collectif ?",
+      "pt": "Como podem papéis distintos, pontos de vista complementares e atenção às edições reforçar a análise de uma narrativa coletiva?"
+    },
+    "reference": {
+      "nb": "Planlegg en ufarlig gruppeøvelse der hver figur har en egen oppgave. Tegn komplementære utsnitt av bevegelsen og registrer spilletid og opphav for filmutgaven du analyserer.",
+      "en": "Plan a safe group exercise in which each character has a distinct task. Draw complementary views of the movement and record the runtime and provenance of the edition analyzed.",
+      "fr": "Planifiez un exercice collectif sans danger où chaque personnage a une tâche distincte. Dessinez des vues complémentaires du mouvement et notez durée et provenance de l’édition étudiée.",
+      "pt": "Planeie um exercício de grupo seguro em que cada personagem tem uma tarefa distinta. Desenhe vistas complementares do movimento e registe duração e proveniência da edição analisada."
+    },
+    "consequences": {
+      "sevensamurai-ensemble/alternative-b": {
+        "nb": "Introduksjoner uten innbyrdes forhold gjør det vanskelig å forstå hvordan gruppen dannes og utvikles.",
+        "en": "Introductions without relationships make it difficult to understand how the group forms and develops.",
+        "fr": "Des présentations sans relations rendent difficile la compréhension de la formation et de l’évolution du groupe.",
+        "pt": "Apresentações sem relações dificultam compreender como o grupo se forma e desenvolve."
+      },
+      "sevensamurai-ensemble/alternative-a": {
+        "nb": "Identiske motiver og gester gjør det vanskeligere å skille rollene og følge individuelle utviklinger.",
+        "en": "Identical motivations and gestures make roles and individual developments harder to distinguish.",
+        "fr": "Des motivations et gestes identiques rendent rôles et évolutions individuelles moins distincts.",
+        "pt": "Motivações e gestos idênticos dificultam distinguir papéis e evoluções individuais."
+      },
+      "sevensamurai-coverage/alternative-a": {
+        "nb": "Uten kontinuitetsplan kan komplementære utsnitt bli motstridende i stedet for å klargjøre bevegelsen.",
+        "en": "Without a continuity plan, complementary views may conflict instead of clarifying movement.",
+        "fr": "Sans plan de continuité, les vues complémentaires peuvent se contredire au lieu de clarifier le mouvement.",
+        "pt": "Sem plano de continuidade, vistas complementares podem contradizer-se em vez de clarificar o movimento."
+      },
+      "sevensamurai-coverage/alternative-b": {
+        "nb": "Farlige stunt er unødvendige for å undersøke romlig kontinuitet; en trygg papirøvelse viser prinsippet uten risiko.",
+        "en": "Dangerous stunts are unnecessary for examining spatial continuity; a safe paper exercise demonstrates the principle without risk.",
+        "fr": "Des cascades dangereuses sont inutiles pour étudier la continuité spatiale ; un exercice sur papier illustre le principe sans risque.",
+        "pt": "Acrobacias perigosas são desnecessárias para estudar continuidade espacial; um exercício seguro em papel demonstra o princípio sem risco."
+      },
+      "sevensamurai-editions/alternative-a": {
+        "nb": "Å likestille internasjonale utgaver kan skjule dokumenterte forkortelser som påvirker karakterutvikling og rytme.",
+        "en": "Equating international editions can obscure documented cuts affecting character development and rhythm.",
+        "fr": "Assimiler les éditions internationales peut masquer des coupes documentées affectant personnages et rythme.",
+        "pt": "Equiparar edições internacionais pode ocultar cortes documentados que afetam personagens e ritmo."
+      },
+      "sevensamurai-editions/alternative-b": {
+        "nb": "Et kort utdrag kan analyseres lokalt, men fastslår ikke den fullstendige historiske klippestrukturen.",
+        "en": "A short excerpt can be analyzed locally but cannot establish the complete historical editing structure.",
+        "fr": "Un bref extrait peut être analysé localement sans établir la structure historique complète du montage.",
+        "pt": "Um excerto curto pode ser analisado localmente mas não estabelece a estrutura histórica completa da montagem."
+      }
+    }
+  },
+  "scenario_la_strada_1954": {
+    "reflection": {
+      "nb": "Hvordan kan gester, skiftende reisemiljøer og tilbakevendende musikk forme en poetisk fortelling?",
+      "en": "How can gestures, changing journey settings and recurring music shape a poetic narrative?",
+      "fr": "Comment gestes, lieux changeants du voyage et musique récurrente façonnent-ils un récit poétique ?",
+      "pt": "Como podem gestos, ambientes variáveis de viagem e música recorrente moldar uma narrativa poética?"
+    },
+    "reference": {
+      "nb": "Tegn tre stopp på en fiktiv reise. La en original gest og et eget lydmotiv vende tilbake i forskjellige sammenhenger, og noter hvordan betydningen endres.",
+      "en": "Draw three stops on a fictional journey. Let an original gesture and sound motif recur in different contexts and note how their meaning changes.",
+      "fr": "Dessinez trois étapes d’un voyage fictif. Faites revenir un geste et un motif sonore originaux dans différents contextes et notez les changements de sens.",
+      "pt": "Desenhe três paragens de uma viagem fictícia. Faça regressar um gesto e um motivo sonoro originais em contextos diferentes e anote mudanças de significado."
+    },
+    "consequences": {
+      "lastrada-gesture/alternative-a": {
+        "nb": "Lang følelsesforklaring kan overskygge kroppsspråk og reaksjonstid som bærer scenens betydning.",
+        "en": "Lengthy emotional exposition can overshadow body language and reaction timing that carry the scene's meaning.",
+        "fr": "Une longue explication émotionnelle peut éclipser langage corporel et temps de réaction qui portent le sens de la scène.",
+        "pt": "Exposição emocional longa pode ofuscar linguagem corporal e tempo de reação que sustentam o sentido da cena."
+      },
+      "lastrada-gesture/alternative-b": {
+        "nb": "Å kopiere Masinas gester uten å undersøke konteksten gir mindre forståelse av hvordan en egen framføring kan utvikles.",
+        "en": "Copying Masina's gestures without examining context offers less understanding of how an original performance can develop.",
+        "fr": "Copier les gestes de Masina sans étudier leur contexte aide moins à comprendre comment élaborer un jeu original.",
+        "pt": "Copiar gestos de Masina sem estudar o contexto ajuda menos a compreender como desenvolver uma atuação original."
+      },
+      "lastrada-road/alternative-a": {
+        "nb": "Urelaterte postkortmotiver gir omgivelser, men svekker forbindelsen mellom reisens stopp og figurenes utvikling.",
+        "en": "Unrelated postcard images provide scenery but weaken links between journey stops and character development.",
+        "fr": "Des images de carte postale sans lien offrent des décors mais affaiblissent le rapport entre étapes et évolution des personnages.",
+        "pt": "Imagens de postal sem ligação oferecem cenários mas enfraquecem relações entre etapas e evolução das personagens."
+      },
+      "lastrada-road/alternative-b": {
+        "nb": "Den fiktive reisen organiserer stedene etter fortellingens behov og er ikke en nøytral reiseskildring.",
+        "en": "The fictional journey organizes locations according to narrative needs and is not a neutral travel record.",
+        "fr": "Le voyage fictif organise les lieux selon les besoins du récit et n’est pas un reportage de voyage neutre.",
+        "pt": "A viagem fictícia organiza lugares segundo necessidades narrativas e não é um relato de viagem neutro."
+      },
+      "lastrada-music/alternative-b": {
+        "nb": "Musikk kan farge en handling følelsesmessig, men erstatter ikke analysen av figurens valg og situasjon.",
+        "en": "Music can color an action emotionally but cannot replace analysis of the character's choices and situation.",
+        "fr": "La musique colore émotionnellement une action sans remplacer l’analyse des choix et de la situation du personnage.",
+        "pt": "Música pode colorir emocionalmente uma ação mas não substitui análise das escolhas e situação da personagem."
+      },
+      "lastrada-music/alternative-a": {
+        "nb": "Et uendret motiv over alle scener mister muligheten til å få ny betydning gjennom kontrast og tilbakekomst.",
+        "en": "An unchanged cue across every scene loses opportunities to gain new meaning through contrast and recurrence.",
+        "fr": "Un motif inchangé dans toutes les scènes perd la possibilité d’acquérir un nouveau sens par contraste et retour.",
+        "pt": "Um motivo inalterado em todas as cenas perde oportunidades de ganhar novo sentido por contraste e regresso."
+      }
+    }
+  },
+  "scenario_pather_panchali_1955": {
+    "reflection": {
+      "nb": "Hvordan kan oppmerksom observasjon, etappevis finansiering og miljølyd gi rom for en fortelling om hverdagsliv?",
+      "en": "How can attentive observation, staged financing and environmental sound support an everyday-life narrative?",
+      "fr": "Comment observation attentive, financement par étapes et sons ambiants soutiennent-ils un récit de vie quotidienne ?",
+      "pt": "Como podem observação atenta, financiamento por etapas e som ambiental sustentar uma narrativa do quotidiano?"
+    },
+    "reference": {
+      "nb": "Tegn et eget hverdagsøyeblikk fra et barns synsvinkel, med gjenstander og omgivelser som har betydning for handlingen. Lag en fiktiv finansieringsplan i etapper og en lydplan med musikk og miljølyd.",
+      "en": "Storyboard an original everyday moment from a child's viewpoint, with objects and surroundings relevant to the action. Create a fictional staged funding plan and a cue sheet balancing music and ambience.",
+      "fr": "Dessinez un moment quotidien original du point de vue d’un enfant, avec objets et environnement utiles à l’action. Créez un financement fictif par étapes et un plan équilibrant musique et ambiance.",
+      "pt": "Desenhe um momento quotidiano original da perspetiva de uma criança, com objetos e ambiente relevantes à ação. Crie um financiamento fictício por etapas e um plano equilibrando música e ambiente."
+    },
+    "consequences": {
+      "patherpanchali-observation/alternative-a": {
+        "nb": "Å redusere mennesker til pittoreske detaljer skjuler deres handlekraft og materielle livsvilkår.",
+        "en": "Reducing people to picturesque details obscures their agency and material living conditions.",
+        "fr": "Réduire les personnes à des détails pittoresques masque leur autonomie et leurs conditions matérielles.",
+        "pt": "Reduzir pessoas a detalhes pitorescos oculta a sua autonomia e condições materiais."
+      },
+      "patherpanchali-observation/alternative-b": {
+        "nb": "Iscenesatt fiksjon kan formidle en sosial erfaring, men kan ikke alene dokumentere et samfunn etnografisk.",
+        "en": "Staged fiction can communicate social experience but cannot independently document a community ethnographically.",
+        "fr": "Une fiction mise en scène transmet une expérience sociale sans constituer à elle seule une preuve ethnographique.",
+        "pt": "Ficção encenada pode comunicar experiência social mas não documenta por si só uma comunidade etnograficamente."
+      },
+      "patherpanchali-finance/alternative-b": {
+        "nb": "En regissørkreditering alene skjuler støtten og fagbidragene som gjorde ferdigstillelsen mulig.",
+        "en": "Crediting the director alone obscures institutional support and craft contributions that enabled completion.",
+        "fr": "Créditer seulement le réalisateur masque les soutiens et apports techniques ayant permis l’achèvement.",
+        "pt": "Creditar apenas o realizador oculta apoios e contributos técnicos que permitiram a conclusão."
+      },
+      "patherpanchali-finance/alternative-a": {
+        "nb": "Å anta full finansiering fra starten skjuler hvorfor produksjonen måtte håndtere avbrudd og kontinuitet over tid.",
+        "en": "Assuming full funding from the start obscures why production had to manage interruptions and continuity over time.",
+        "fr": "Supposer un financement intégral initial masque pourquoi la production a dû gérer interruptions et continuité dans le temps.",
+        "pt": "Presumir financiamento integral inicial oculta por que a produção teve de gerir interrupções e continuidade ao longo do tempo."
+      },
+      "patherpanchali-sound/alternative-a": {
+        "nb": "Uavbrutt musikk kan maskere små miljølyder som forankrer situasjonen i et bestemt sted.",
+        "en": "Continuous music can mask subtle environmental sounds that ground the situation in a specific place.",
+        "fr": "Une musique continue peut masquer les sons subtils qui ancrent la situation dans un lieu précis.",
+        "pt": "Música contínua pode mascarar sons ambientais subtis que situam a ação num lugar concreto."
+      },
+      "patherpanchali-sound/alternative-b": {
+        "nb": "Å tilskrive hele lydsporet komponisten skjuler forskjellen mellom musikalsk arbeid og lydopptak.",
+        "en": "Assigning the entire soundtrack to the composer obscures the distinction between music and sound recording.",
+        "fr": "Attribuer toute la bande sonore au compositeur masque la distinction entre musique et prise de son.",
+        "pt": "Atribuir toda a faixa sonora ao compositor oculta a distinção entre música e gravação de som."
+      }
+    }
+  },
+  "scenario_ordet_1955": {
+    "reflection": {
+      "nb": "Hvordan kan langsom omramming, interiørets geometri og stillhet flytte oppmerksomheten mellom mennesker i en lang tagning?",
+      "en": "How can slow reframing, interior geometry and silence shift attention among people within a long take?",
+      "fr": "Comment recadrage lent, géométrie intérieure et silence déplacent-ils l’attention entre personnages dans un plan long ?",
+      "pt": "Como podem reenquadramento lento, geometria interior e silêncio deslocar atenção entre pessoas num plano longo?"
+    },
+    "reference": {
+      "nb": "Tegn et eget rom med dør, bord og tre figurer. Planlegg en lang tagning med to motiverte endringer i utsnittet, pauser i dialogen og sparsom miljølyd.",
+      "en": "Draw an original room with a door, table and three characters. Plan a long take with two motivated reframings, dialogue pauses and sparse environmental sound.",
+      "fr": "Dessinez une pièce originale avec porte, table et trois personnages. Prévoyez un plan long avec deux recadrages motivés, pauses de dialogue et sons ambiants rares.",
+      "pt": "Desenhe uma sala original com porta, mesa e três personagens. Planeie um plano longo com dois reenquadramentos motivados, pausas no diálogo e som ambiental discreto."
+    },
+    "consequences": {
+      "ordet-duration/alternative-b": {
+        "nb": "Fullstendig statiske figurer kan svekke de små romlige endringene som flytter publikums oppmerksomhet.",
+        "en": "Completely static performers may weaken small spatial changes that redirect viewers’ attention.",
+        "fr": "Des interprètes entièrement immobiles peuvent atténuer les petits changements spatiaux qui déplacent l’attention.",
+        "pt": "Intérpretes totalmente imóveis podem enfraquecer pequenas mudanças espaciais que redirecionam a atenção."
+      },
+      "ordet-duration/alternative-a": {
+        "nb": "Klipp etter hver replikk kan avbryte den sammenhengende spenningen i rommet og gjøre pauser mindre virkningsfulle.",
+        "en": "Cutting after every line can interrupt continuous spatial tension and diminish the effect of pauses.",
+        "fr": "Couper après chaque réplique peut interrompre la tension continue dans l’espace et réduire l’effet des pauses.",
+        "pt": "Cortar após cada fala pode interromper tensão espacial contínua e diminuir o efeito das pausas."
+      },
+      "ordet-interior/alternative-a": {
+        "nb": "Overflødig dekor kan konkurrere med dører, møbler og avstander som har en dramatisk funksjon.",
+        "en": "Excess decoration can compete with doors, furniture and distances that serve dramatic functions.",
+        "fr": "Une décoration excessive peut concurrencer portes, meubles et distances à fonction dramatique.",
+        "pt": "Decoração excessiva pode competir com portas, móveis e distâncias com função dramática."
+      },
+      "ordet-interior/alternative-b": {
+        "nb": "En dramatisk adaptasjon er en fortolkning, ikke et bokstavelig historisk hendelsesreferat.",
+        "en": "A dramatic adaptation is an interpretation, not a literal historical record of events.",
+        "fr": "Une adaptation dramatique est une interprétation, non un compte rendu historique littéral.",
+        "pt": "Uma adaptação dramática é uma interpretação, não um relato histórico literal de acontecimentos."
+      },
+      "ordet-quiet/alternative-a": {
+        "nb": "Høy musikk over alle følelsesmessige vendinger kan maskere replikkens nyanser og stillhetens egen virkning.",
+        "en": "Loud music over every emotional turn can mask vocal nuance and the effect of silence itself.",
+        "fr": "Une musique forte à chaque tournant émotionnel peut masquer les nuances vocales et l’effet du silence.",
+        "pt": "Música alta em cada mudança emocional pode mascarar nuances vocais e o próprio efeito do silêncio."
+      },
+      "ordet-quiet/alternative-b": {
+        "nb": "Uten planlagte pauser og replikkvekslinger mister ensemblet et viktig grunnlag for felles rytme.",
+        "en": "Without planned pauses and exchanges, the ensemble loses an important basis for shared rhythm.",
+        "fr": "Sans pauses et échanges prévus, l’ensemble perd un fondement important du rythme commun.",
+        "pt": "Sem pausas e trocas planeadas, o conjunto perde uma base importante de ritmo partilhado."
+      }
+    }
+  },
+  "scenario_the_night_of_the_hunter_1955": {
+    "reflection": {
+      "nb": "Hvordan kan silhuett, målestokk og barnets synsvinkel gjøre et landskap til et subjektivt fabelrom?",
+      "en": "How can silhouette, scale and a child's viewpoint transform a landscape into a subjective fable space?",
+      "fr": "Comment silhouette, échelle et point de vue enfantin transforment-ils un paysage en espace de fable subjectif ?",
+      "pt": "Como podem silhueta, escala e perspetiva infantil transformar uma paisagem num espaço subjetivo de fábula?"
+    },
+    "reference": {
+      "nb": "Tegn en trygg fiktiv naturvandring med store og små silhuetter, og sammenlign jevnt lys med kontrollert kontrast. Skill original produksjon fra senere restaurering.",
+      "en": "Storyboard a safe fictional nature walk with large and small silhouettes, comparing even light with controlled contrast. Distinguish original production from later restoration.",
+      "fr": "Dessinez une promenade fictive sans danger dans la nature avec grandes et petites silhouettes, en comparant lumière uniforme et contraste contrôlé. Distinguez production originale et restauration ultérieure.",
+      "pt": "Desenhe um passeio fictício seguro na natureza com silhuetas grandes e pequenas, comparando luz uniforme e contraste controlado. Distinga produção original e restauro posterior."
+    },
+    "consequences": {
+      "thenightofthehunter-silhouette/alternative-a": {
+        "nb": "Jevnt lys kan bevare detaljer, men reduserer muligheten til å skille figurer og miljø gjennom skarpe silhuetter.",
+        "en": "Even light may preserve detail but reduces opportunities to separate figures and setting through stark silhouettes.",
+        "fr": "Une lumière uniforme préserve les détails mais réduit les possibilités de séparer figures et décor par des silhouettes nettes.",
+        "pt": "Luz uniforme pode preservar detalhes mas reduz oportunidades de separar figuras e ambiente através de silhuetas marcadas."
+      },
+      "thenightofthehunter-silhouette/alternative-b": {
+        "nb": "Stiliserte skygger er konstruerte uttrykk og skal ikke behandles som uformidlet dokumentarisk virkelighet.",
+        "en": "Stylized shadows are constructed expressions and should not be treated as unmediated documentary reality.",
+        "fr": "Les ombres stylisées sont des expressions construites et non une réalité documentaire immédiate.",
+        "pt": "Sombras estilizadas são expressões construídas e não realidade documental imediata."
+      },
+      "thenightofthehunter-viewpoint/alternative-b": {
+        "nb": "En bokstavelig historisk lesning skjuler hvordan landskap og størrelse kan formes av figurens opplevelse.",
+        "en": "A literal historical reading obscures how landscape and scale can be shaped by a character's experience.",
+        "fr": "Une lecture historique littérale masque comment paysage et échelle peuvent être façonnés par l’expérience du personnage.",
+        "pt": "Uma leitura histórica literal oculta como paisagem e escala podem ser moldadas pela experiência da personagem."
+      },
+      "thenightofthehunter-viewpoint/alternative-a": {
+        "nb": "Spektakel uten forbindelse til synsvinkelen kan svekke fortellingens følelsesmessige forankring i barnet.",
+        "en": "Spectacle unrelated to viewpoint can weaken the narrative's emotional grounding in the child.",
+        "fr": "Un spectacle sans lien avec le point de vue peut affaiblir l’ancrage émotionnel du récit dans l’enfant.",
+        "pt": "Espetáculo sem ligação à perspetiva pode enfraquecer a ligação emocional da narrativa à criança."
+      },
+      "thenightofthehunter-credits/alternative-a": {
+        "nb": "En regissørkreditering alene skjuler fotografens, manusforfatterens og scenografens bidrag til bildeuttrykket.",
+        "en": "Crediting the director alone obscures the cinematographer's, writer's and designer's contributions to the imagery.",
+        "fr": "Créditer le seul réalisateur masque les apports du chef opérateur, du scénariste et du décorateur aux images.",
+        "pt": "Creditar apenas o realizador oculta contributos do diretor de fotografia, argumentista e cenógrafo para as imagens."
+      },
+      "thenightofthehunter-credits/alternative-b": {
+        "nb": "Restaureringens beslutninger gjelder bevaring og presentasjon av eksisterende materiale, ikke den opprinnelige innspillingen.",
+        "en": "Restoration decisions concern preservation and presentation of existing material, not the original shoot.",
+        "fr": "Les décisions de restauration concernent conservation et présentation des matériaux existants, non le tournage original.",
+        "pt": "Decisões de restauro dizem respeito à preservação e apresentação do material existente, não à filmagem original."
+      }
+    }
+  },
+  "scenario_the_seventh_seal_1957": {
+    "reflection": {
+      "nb": "Hvordan kan billedkunst, teateradaptasjon og begrensede ressurser samles i et filmisk tablå med egen rytme?",
+      "en": "How can visual art, theatrical adaptation and limited resources come together in a cinematic tableau with its own rhythm?",
+      "fr": "Comment arts visuels, adaptation théâtrale et ressources limitées se rejoignent-ils dans un tableau cinématographique au rythme propre ?",
+      "pt": "Como podem artes visuais, adaptação teatral e recursos limitados reunir-se num tableau cinematográfico com ritmo próprio?"
+    },
+    "reference": {
+      "nb": "Velg en egen symbolsk gruppesammensetning og tegn den både som stillbilde og som tre filmiske øyeblikk. Prioriter prøver og felles visuelle referanser i en fiktiv opptaksplan.",
+      "en": "Choose an original symbolic group arrangement and draw it as both a still image and three cinematic moments. Prioritize rehearsals and shared visual references in a fictional shooting plan.",
+      "fr": "Choisissez une composition de groupe symbolique originale et dessinez-la en image fixe puis en trois moments filmiques. Priorisez répétitions et références communes dans un planning fictif.",
+      "pt": "Escolha uma composição simbólica de grupo original e desenhe-a como imagem fixa e três momentos fílmicos. Priorize ensaios e referências comuns num plano fictício de filmagem."
+    },
+    "consequences": {
+      "theseventhseal-tableau/alternative-b": {
+        "nb": "Allegori bruker middelaldermotiver til å uttrykke ideer og er ikke i seg selv historisk dokumentasjon.",
+        "en": "Allegory uses medieval motifs to express ideas and is not historical documentation in itself.",
+        "fr": "L’allégorie utilise des motifs médiévaux pour exprimer des idées et n’est pas en soi une documentation historique.",
+        "pt": "A alegoria usa motivos medievais para expressar ideias e não é por si só documentação histórica."
+      },
+      "theseventhseal-tableau/alternative-a": {
+        "nb": "Et kopiert maleri kan bevare komposisjonen, men tar ikke automatisk hensyn til filmens varighet og bevegelse.",
+        "en": "A copied painting may preserve composition but does not automatically account for cinematic duration and movement.",
+        "fr": "Un tableau copié peut conserver la composition sans prendre automatiquement en compte durée et mouvement filmiques.",
+        "pt": "Uma pintura copiada pode preservar composição mas não considera automaticamente duração e movimento cinematográficos."
+      },
+      "theseventhseal-adapt/alternative-a": {
+        "nb": "Uendret scenisk framføring kan overse hvordan utsnitt, avstand og klipp påvirker publikums opplevelse på film.",
+        "en": "Unchanged stage performance may overlook how framing, distance and editing affect the film audience.",
+        "fr": "Un jeu scénique inchangé peut négliger l’effet du cadrage, de la distance et du montage sur le public du film.",
+        "pt": "Atuação teatral inalterada pode ignorar como enquadramento, distância e montagem afetam o público cinematográfico."
+      },
+      "theseventhseal-adapt/alternative-b": {
+        "nb": "En fiktiv fortelling i middelaldermiljø gir ikke grunnlag for å behandle alle hendelsene som historiske fakta.",
+        "en": "A fictional story in a medieval setting does not justify treating all events as historical facts.",
+        "fr": "Un récit fictif en milieu médiéval ne permet pas de traiter tous ses événements comme des faits historiques.",
+        "pt": "Uma história fictícia em ambiente medieval não justifica tratar todos os acontecimentos como factos históricos."
+      },
+      "theseventhseal-budget/alternative-a": {
+        "nb": "En plan uten ressursgrenser skjuler behovet for å prioritere scener, prøver og koordinering.",
+        "en": "A plan without resource limits obscures the need to prioritize scenes, rehearsals and coordination.",
+        "fr": "Un plan sans limites de ressources masque la nécessité de prioriser scènes, répétitions et coordination.",
+        "pt": "Um plano sem limites de recursos oculta a necessidade de priorizar cenas, ensaios e coordenação."
+      },
+      "theseventhseal-budget/alternative-b": {
+        "nb": "Oppdiktede kostnadstall gir falsk presisjon; et tydelig merket øvingsbudsjett kan derimot vise prioriteringene.",
+        "en": "Invented cost figures create false precision; a clearly labeled exercise budget can demonstrate priorities instead.",
+        "fr": "Des coûts inventés donnent une fausse précision ; un budget d’exercice clairement identifié peut illustrer les priorités.",
+        "pt": "Custos inventados criam falsa precisão; um orçamento de exercício claramente identificado pode demonstrar prioridades."
+      }
+    }
+  },
+  "scenario_ashes_and_diamonds_1958": {
+    "reflection": {
+      "nb": "Hvordan kan komprimert fortellingstid, tilbakevendende gjenstander og historisk kontekst skape et flertydig politisk drama?",
+      "en": "How can compressed narrative time, recurring objects and historical context create a politically nuanced drama?",
+      "fr": "Comment temps narratif condensé, objets récurrents et contexte historique créent-ils un drame politique nuancé ?",
+      "pt": "Como podem tempo narrativo condensado, objetos recorrentes e contexto histórico criar um drama político matizado?"
+    },
+    "reference": {
+      "nb": "Tegn en fiktiv dagsfortelling der samme hverdagsgjenstand får ulik betydning i to møter. Registrer fortellingstid, designvalg og historisk kildegrunnlag hver for seg.",
+      "en": "Storyboard a fictional one-day narrative in which the same ordinary object gains different meanings in two encounters. Record narrative time, design choices and historical evidence separately.",
+      "fr": "Dessinez un récit fictif d’une journée où le même objet ordinaire prend des sens différents dans deux rencontres. Notez séparément temps narratif, design et sources historiques.",
+      "pt": "Desenhe uma narrativa fictícia de um dia em que o mesmo objeto quotidiano ganha sentidos diferentes em dois encontros. Registe separadamente tempo narrativo, design e fontes históricas."
+    },
+    "consequences": {
+      "ashesanddiamonds-time/alternative-a": {
+        "nb": "Uten tidsforbindelser blir det vanskelig å forstå hvordan de enkelte møtene bygger opp presset i den komprimerte fortellingen.",
+        "en": "Without temporal links, it becomes difficult to understand how individual encounters build pressure within the compressed narrative.",
+        "fr": "Sans liens temporels, il devient difficile de comprendre comment les rencontres construisent la pression du récit condensé.",
+        "pt": "Sem ligações temporais, torna-se difícil compreender como os encontros constroem pressão na narrativa condensada."
+      },
+      "ashesanddiamonds-time/alternative-b": {
+        "nb": "En fiktiv dagsfortelling velger ut perspektiver og hendelser; den kan ikke erstatte en bred historisk redegjørelse.",
+        "en": "A fictional one-day narrative selects perspectives and events; it cannot replace a broad historical account.",
+        "fr": "Un récit fictif d’une journée sélectionne perspectives et événements ; il ne remplace pas un récit historique étendu.",
+        "pt": "Uma narrativa fictícia de um dia seleciona perspetivas e acontecimentos; não substitui um relato histórico amplo."
+      },
+      "ashesanddiamonds-image/alternative-a": {
+        "nb": "En universell symbolforklaring overser hvordan samme gjenstand kan endre betydning mellom ulike scener.",
+        "en": "A universal symbolic explanation overlooks how the same object may change meaning across scenes.",
+        "fr": "Une explication symbolique universelle néglige comment un même objet peut changer de sens entre les scènes.",
+        "pt": "Uma explicação simbólica universal ignora como o mesmo objeto pode mudar de sentido entre cenas."
+      },
+      "ashesanddiamonds-image/alternative-b": {
+        "nb": "Uten samordning av scenografi og foto kan viktige gjenstander miste synlighet eller kompositorisk sammenheng.",
+        "en": "Without coordination between design and photography, important objects may lose visibility or compositional coherence.",
+        "fr": "Sans coordination entre décors et photographie, des objets importants peuvent perdre visibilité ou cohérence de composition.",
+        "pt": "Sem coordenação entre cenografia e fotografia, objetos importantes podem perder visibilidade ou coerência compositiva."
+      },
+      "ashesanddiamonds-context/alternative-b": {
+        "nb": "Å anta én felles politisk holdning skjuler forskjeller mellom filmskapere, institusjoner og historiske omstendigheter.",
+        "en": "Assuming one shared political stance obscures differences among filmmakers, institutions and historical circumstances.",
+        "fr": "Supposer une position politique commune masque les différences entre cinéastes, institutions et circonstances historiques.",
+        "pt": "Presumir uma posição política comum oculta diferenças entre cineastas, instituições e circunstâncias históricas."
+      },
+      "ashesanddiamonds-context/alternative-a": {
+        "nb": "Festivalanerkjennelse dokumenterer resepsjon, men kan ikke alene forklare konkrete valg i foto, klipping eller scenografi.",
+        "en": "Festival recognition documents reception but cannot independently explain specific cinematography, editing or design choices.",
+        "fr": "La reconnaissance en festival documente la réception sans expliquer à elle seule des choix précis de photographie, montage ou décors.",
+        "pt": "Reconhecimento em festivais documenta receção mas não explica por si só escolhas concretas de fotografia, montagem ou cenografia."
+      }
+    }
   }
 };
 

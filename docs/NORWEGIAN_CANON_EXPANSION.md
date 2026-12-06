@@ -203,3 +203,7 @@ Adds Gone with the Wind, King Kong, Modern Times, Snow White and the Seven Dwarf
 ### International depth (4.2, batch 18)
 
 Adds Casablanca, Rome Open City, Double Indemnity, Brief Encounter, The Third Man, The Maltese Falcon, Bicycle Thieves and Rashomon. The international atlas overlay covers 99 films with 594 alternative-specific consequences, 99 reflection prompts and 99 integrated reference strategies (3168 localized texts). Combined with 32 Norwegian canon workshops, this reaches 131 enriched workshops. Original questions, answers and source records remain unchanged. All 48 new alternative IDs validated directly against existing workshops; runtime and editorial review pending. Remaining international atlas workshops: 515.
+
+### International depth (4.2, batch 19)
+
+Adds Tokyo Story, Seven Samurai, La Strada, Pather Panchali, Ordet, The Night of the Hunter, The Seventh Seal and Ashes and Diamonds. The international atlas overlay covers 107 films with 642 alternative-specific consequences, 107 reflection prompts and 107 integrated reference strategies (3424 localized texts). Combined with 32 Norwegian canon workshops, this reaches 139 enriched workshops. Original questions, answers and source records remain unchanged. All 48 new alternative IDs validated directly against existing workshops in both source modules; runtime and editorial review pending. Remaining international atlas workshops: 507.
