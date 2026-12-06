@@ -207,3 +207,7 @@ Adds Casablanca, Rome Open City, Double Indemnity, Brief Encounter, The Third Ma
 ### International depth (4.2, batch 19)
 
 Adds Tokyo Story, Seven Samurai, La Strada, Pather Panchali, Ordet, The Night of the Hunter, The Seventh Seal and Ashes and Diamonds. The international atlas overlay covers 107 films with 642 alternative-specific consequences, 107 reflection prompts and 107 integrated reference strategies (3424 localized texts). Combined with 32 Norwegian canon workshops, this reaches 139 enriched workshops. Original questions, answers and source records remain unchanged. All 48 new alternative IDs validated directly against existing workshops in both source modules; runtime and editorial review pending. Remaining international atlas workshops: 507.
+
+### International depth (4.2, batch 20 — 150-workshop milestone)
+
+Adds Touch of Evil, Vertigo, Paisan, The Red Shoes, Sunset Boulevard, Los Olvidados, Ugetsu, A Man Escaped, The 400 Blows, Breathless and Hiroshima mon amour. The international overlay covers 118 films, 708 alternative-specific consequences, 118 reflection prompts and 118 reference strategies (3776 localized texts). Combined with 32 Norwegian canon workshops, this reaches 150 enriched workshops. All 66 new alternative IDs validated against existing postwar workshops. Original questions, answer keys and sources preserved. Runtime and editorial review pending. Remaining international workshops: 496.

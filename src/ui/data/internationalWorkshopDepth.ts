@@ -5571,6 +5571,578 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Reconhecimento em festivais documenta receção mas não explica por si só escolhas concretas de fotografia, montagem ou cenografia."
       }
     }
+  },
+  "scenario_touch_of_evil_1958": {
+    "reflection": {
+      "nb": "Hvordan virker koordinert kamerabevegelse og romlig musikk sammen?",
+      "en": "How do coordinated camera movement and spatial music interact?",
+      "fr": "Comment mouvement de caméra coordonné et musique spatiale interagissent-ils ?",
+      "pt": "Como interagem movimento coordenado da câmara e música espacial?"
+    },
+    "reference": {
+      "nb": "Tegn en ufarlig kaféscene med bevegelse i tre etapper og egne lydsignaler fra ulike rom. Sammenlign filmutgavenes lydvalg separat.",
+      "en": "Storyboard a benign café scene with three movement beats and original cues from different rooms. Compare the editions' sound choices separately.",
+      "fr": "Dessinez une scène anodine de café en trois mouvements et des sons originaux venant de différentes pièces. Comparez séparément les choix sonores des éditions.",
+      "pt": "Desenhe uma cena inofensiva de café com três movimentos e sons originais de várias salas. Compare separadamente as escolhas sonoras das edições."
+    },
+    "consequences": {
+      "touchofevil-movement/alternative-a": {
+        "nb": "Uavhengig kamerabevegelse kan miste skuespillernes viktige reaksjoner og romlige forbindelser.",
+        "en": "Independent camera movement can miss important reactions and spatial relationships.",
+        "fr": "Un mouvement indépendant de caméra peut manquer des réactions et relations spatiales importantes.",
+        "pt": "Movimento independente da câmara pode perder reações e relações espaciais importantes."
+      },
+      "touchofevil-movement/alternative-b": {
+        "nb": "Én berømt tagning viser ikke hele filmens variasjon i komposisjon og klipping.",
+        "en": "One celebrated take does not establish the film's entire range of composition and editing.",
+        "fr": "Un plan célèbre ne définit pas toute la variété du cadrage et du montage du film.",
+        "pt": "Um plano célebre não define toda a variedade de composição e montagem do filme."
+      },
+      "touchofevil-music/alternative-b": {
+        "nb": "Å blande kildemusikk og filmmusikk skjuler forskjellen mellom det figurene hører og det publikum hører.",
+        "en": "Conflating source music and score obscures the distinction between what characters and viewers hear.",
+        "fr": "Confondre musique diégétique et partition masque la différence entre ce qu’entendent personnages et spectateurs.",
+        "pt": "Confundir música diegética e partitura oculta a diferença entre o que ouvem personagens e espectadores."
+      },
+      "touchofevil-music/alternative-a": {
+        "nb": "Samme lydstyrke overalt svekker opplevelsen av avstand og skiftende rom.",
+        "en": "Identical loudness everywhere weakens the perception of distance and changing spaces.",
+        "fr": "Un volume identique partout affaiblit la perception des distances et des changements d’espace.",
+        "pt": "Volume idêntico em todo o lado enfraquece a perceção de distância e mudanças de espaço."
+      },
+      "touchofevil-versions/alternative-a": {
+        "nb": "Å likestille utgivelsene skjuler dokumenterte endringer i åpningssekvensens lyd.",
+        "en": "Equating releases obscures documented changes to the opening sequence's sound.",
+        "fr": "Assimiler les éditions masque les modifications documentées du son de l’ouverture.",
+        "pt": "Equiparar edições oculta alterações documentadas ao som da abertura."
+      },
+      "touchofevil-versions/alternative-b": {
+        "nb": "En restaurert versjon kan bygge på tidligere intensjoner uten å være identisk med den opprinnelige kinoutgaven.",
+        "en": "A restoration may draw on earlier intentions without being identical to the original theatrical release.",
+        "fr": "Une restauration peut suivre des intentions antérieures sans être identique à la sortie originale.",
+        "pt": "Um restauro pode seguir intenções anteriores sem ser idêntico à estreia original."
+      }
+    }
+  },
+  "scenario_vertigo_1958": {
+    "reflection": {
+      "nb": "Hvordan kan perspektiv, fargemotiver og ulik kunnskap hos figur og publikum endre opplevelsen av en scene?",
+      "en": "How can perspective, color motifs and unequal character and audience knowledge change a scene's effect?",
+      "fr": "Comment perspective, motifs chromatiques et savoir inégal des personnages et du public modifient-ils l’effet d’une scène ?",
+      "pt": "Como podem perspetiva, motivos cromáticos e conhecimento desigual entre personagens e público alterar o efeito de uma cena?"
+    },
+    "reference": {
+      "nb": "Tegn to perspektivstudier på papir med en figur i samme bildestørrelse. Gjenta en farge i ulike sammenhenger og tegn to tidslinjer for hvem som vet hva.",
+      "en": "Draw two paper perspective studies with a figure at the same image size. Repeat a color in different contexts and map two timelines of who knows what.",
+      "fr": "Dessinez deux études de perspective sur papier avec un personnage de même taille à l’image. Répétez une couleur dans différents contextes et tracez deux chronologies du savoir.",
+      "pt": "Desenhe dois estudos de perspetiva em papel com uma figura do mesmo tamanho na imagem. Repita uma cor em contextos diferentes e trace duas cronologias de quem sabe o quê."
+    },
+    "consequences": {
+      "vertigo-perspective/alternative-b": {
+        "nb": "En høydeutfordring tilfører unødig risiko; perspektivvirkningen kan studeres trygt på papir.",
+        "en": "An elevated test adds unnecessary risk; perspective can be studied safely on paper.",
+        "fr": "Un essai en hauteur ajoute un risque inutile ; la perspective peut être étudiée sur papier.",
+        "pt": "Um teste em altura acrescenta risco desnecessário; a perspetiva pode ser estudada em papel."
+      },
+      "vertigo-perspective/alternative-a": {
+        "nb": "Ulike bevegelser endrer forholdet mellom figur og bakgrunn forskjellig og kan derfor gi ulik følelsesvirkning.",
+        "en": "Different movements change figure-background relationships differently and can therefore have different emotional effects.",
+        "fr": "Des mouvements différents modifient différemment le rapport figure-fond et peuvent produire des effets émotionnels distincts.",
+        "pt": "Movimentos diferentes alteram de modo distinto a relação figura-fundo e podem produzir efeitos emocionais diferentes."
+      },
+      "vertigo-motifs/alternative-a": {
+        "nb": "En mekanisk fargebruk fjerner muligheten til å bygge kontrast mellom scener.",
+        "en": "Mechanical color use removes opportunities to build contrast between scenes.",
+        "fr": "Un usage mécanique de la couleur supprime la possibilité de créer des contrastes entre scènes.",
+        "pt": "Uso mecânico da cor elimina oportunidades de criar contraste entre cenas."
+      },
+      "vertigo-motifs/alternative-b": {
+        "nb": "En fast symbolbetydning overser hvordan gjentakelser kan endre mening med fortellingens kontekst.",
+        "en": "A fixed symbolic meaning overlooks how repetitions can change meaning with narrative context.",
+        "fr": "Un sens symbolique fixe néglige les changements de sens liés au contexte narratif.",
+        "pt": "Um significado simbólico fixo ignora mudanças de sentido ligadas ao contexto narrativo."
+      },
+      "vertigo-revelation/alternative-a": {
+        "nb": "Å holde tilbake alt utelukker spenningen som kan oppstå når publikum vet mer enn figuren.",
+        "en": "Withholding everything excludes suspense arising when viewers know more than a character.",
+        "fr": "Tout dissimuler exclut le suspense qui naît lorsque le public en sait plus qu’un personnage.",
+        "pt": "Ocultar tudo exclui suspense criado quando o público sabe mais do que uma personagem."
+      },
+      "vertigo-revelation/alternative-b": {
+        "nb": "Samtidig avsløring fjerner forskjeller i kunnskap som kan endre publikums forventninger til en samtale.",
+        "en": "Simultaneous revelation removes knowledge differences that can change viewers' expectations of a conversation.",
+        "fr": "Une révélation simultanée supprime les écarts de savoir qui modifient les attentes du public face à une conversation.",
+        "pt": "Revelação simultânea elimina diferenças de conhecimento que podem alterar expectativas do público perante uma conversa."
+      }
+    }
+  },
+  "scenario_paisan_1946": {
+    "reflection": {
+      "nb": "Hvordan kan selvstendige episoder, skiftende steder og ulike språk danne en helhet uten å bli ensartede?",
+      "en": "How can independent episodes, changing locations and different languages form a whole without becoming uniform?",
+      "fr": "Comment épisodes autonomes, lieux changeants et langues diverses forment-ils un ensemble sans devenir uniformes ?",
+      "pt": "Como podem episódios autónomos, locais variáveis e línguas distintas formar um todo sem se tornarem uniformes?"
+    },
+    "reference": {
+      "nb": "Planlegg tre fiktive møter med et felles tema. Registrer fortellingssted, opptakssted og språkarbeid hver for seg, med en logg for manusendringer.",
+      "en": "Plan three fictional encounters sharing a theme. Record story location, filming location and language work separately, with a script revision log.",
+      "fr": "Planifiez trois rencontres fictives partageant un thème. Notez séparément lieu narratif, lieu de tournage et travail linguistique, avec un registre des révisions.",
+      "pt": "Planeie três encontros fictícios com um tema comum. Registe separadamente local narrativo, local de filmagem e trabalho linguístico, com um registo de revisões."
+    },
+    "consequences": {
+      "paisan-episodes/alternative-a": {
+        "nb": "Én felles karakterbue ville svekke de ulike møtenes selvstendige perspektiver.",
+        "en": "A single character arc would weaken the independent perspectives of the different encounters.",
+        "fr": "Un seul arc de personnage affaiblirait les perspectives propres aux différentes rencontres.",
+        "pt": "Um único arco de personagem enfraqueceria as perspetivas próprias dos diferentes encontros."
+      },
+      "paisan-episodes/alternative-b": {
+        "nb": "Å kalle episodene uredigert aktualitetsfilm skjuler manus, iscenesettelse og klipping.",
+        "en": "Calling the episodes unedited newsreels obscures writing, staging and editing.",
+        "fr": "Présenter les épisodes comme actualités non montées masque scénario, mise en scène et montage.",
+        "pt": "Chamar aos episódios atualidades não montadas oculta argumento, encenação e montagem."
+      },
+      "paisan-location/alternative-a": {
+        "nb": "Å likestille fiktivt sted og opptakssted kan gi uriktige geografiske produksjonsopplysninger.",
+        "en": "Equating fictional setting and filming location can create inaccurate geographical production records.",
+        "fr": "Assimiler lieu fictif et lieu de tournage peut produire des données géographiques erronées.",
+        "pt": "Equiparar local fictício e local de filmagem pode produzir registos geográficos incorretos."
+      },
+      "paisan-location/alternative-b": {
+        "nb": "Stedsskifte kan endre tilgjengelige miljøer og handling; uten revisjonslogg blir forbindelsen uklar.",
+        "en": "A location change can alter available settings and action; without a revision log the connection becomes unclear.",
+        "fr": "Un changement de lieu peut modifier décors disponibles et action ; sans registre de révisions, le lien devient flou.",
+        "pt": "Uma mudança de local pode alterar ambientes disponíveis e ação; sem registo de revisões, a ligação torna-se incerta."
+      },
+      "paisan-dubbing/alternative-b": {
+        "nb": "Å utelate språkforskjeller skjuler hvordan dialekt og erstattede stemmer bidrar til framføringen.",
+        "en": "Erasing language distinctions obscures how dialect and replacement voices contribute to performance.",
+        "fr": "Effacer les distinctions linguistiques masque les apports du dialecte et des voix de remplacement au jeu.",
+        "pt": "Apagar distinções linguísticas oculta contributos de dialeto e vozes substitutas para a atuação."
+      },
+      "paisan-dubbing/alternative-a": {
+        "nb": "Å anta synkronlyd for alle scener utelater dokumenterte eksempler på ettersynkronisering.",
+        "en": "Assuming synchronous sound for every scene omits documented examples of dubbing.",
+        "fr": "Supposer le son synchrone dans chaque scène omet les exemples documentés de postsynchronisation.",
+        "pt": "Presumir som síncrono em todas as cenas omite exemplos documentados de dobragem."
+      }
+    }
+  },
+  "scenario_the_red_shoes_1948": {
+    "reflection": {
+      "nb": "Hvordan kan farge, koreografi og musikalsk timing samordnes før opptak?",
+      "en": "How can color, choreography and musical timing be coordinated before filming?",
+      "fr": "Comment coordonner couleur, chorégraphie et rythme musical avant le tournage ?",
+      "pt": "Como coordenar cor, coreografia e ritmo musical antes das filmagens?"
+    },
+    "reference": {
+      "nb": "Lag et originalt fargebildemanus for en kort dans, merk egne taktslag og planlegg overganger mellom utsnitt i samarbeid mellom tenkte fagroller.",
+      "en": "Create an original color storyboard for a short dance, mark original beats and plan framing transitions with fictional craft roles.",
+      "fr": "Créez un storyboard chromatique original pour une courte danse, marquez des pulsations originales et planifiez les transitions de cadrage entre métiers fictifs.",
+      "pt": "Crie um storyboard cromático original para uma dança curta, marque batidas originais e planeie transições de enquadramento entre funções fictícias."
+    },
+    "consequences": {
+      "theredshoes-color/alternative-a": {
+        "nb": "Fargevalg etter opptak alene kan ikke fullt ut styre forholdet mellom kostymer, lys og scenografi under innspillingen.",
+        "en": "Color choices made only after filming cannot fully guide costume, lighting and set relationships during shooting.",
+        "fr": "Des choix chromatiques uniquement après tournage ne peuvent guider entièrement costumes, lumière et décors pendant les prises.",
+        "pt": "Escolhas cromáticas apenas após filmagem não orientam plenamente relações entre figurinos, luz e cenários durante as tomadas."
+      },
+      "theredshoes-color/alternative-b": {
+        "nb": "Digital fargebehandling kan illustrere et uttrykk, men er ikke den historiske Technicolor-prosessen.",
+        "en": "Digital grading can illustrate an expressive effect but is not the historical Technicolor process.",
+        "fr": "L’étalonnage numérique illustre un effet expressif mais n’est pas le procédé Technicolor historique.",
+        "pt": "Gradação digital pode ilustrar expressão mas não é o processo Technicolor histórico."
+      },
+      "theredshoes-dance/alternative-b": {
+        "nb": "Regissørens navn alene skjuler koreografenes, fotografens og klipperens egne bidrag.",
+        "en": "Crediting the director alone obscures the distinct contributions of choreographers, cinematographer and editor.",
+        "fr": "Créditer seulement le réalisateur masque les apports des chorégraphes, du chef opérateur et du monteur.",
+        "pt": "Creditar apenas o realizador oculta contributos de coreógrafos, diretor de fotografia e montador."
+      },
+      "theredshoes-dance/alternative-a": {
+        "nb": "Kameravalg uten forbindelse til dansen kan skjule bevegelsens retning og rytmiske høydepunkter.",
+        "en": "Camera choices unrelated to dance can obscure movement direction and rhythmic accents.",
+        "fr": "Des choix de caméra sans lien avec la danse peuvent masquer direction du mouvement et accents rythmiques.",
+        "pt": "Escolhas de câmara sem ligação à dança podem ocultar direção do movimento e acentos rítmicos."
+      },
+      "theredshoes-score/alternative-a": {
+        "nb": "Én antatt playback-metode for hele filmen går lenger enn det dokumenterte grunnlaget.",
+        "en": "Assuming a single playback method for the entire film exceeds the documented evidence.",
+        "fr": "Supposer une méthode de playback unique pour tout le film dépasse les preuves documentées.",
+        "pt": "Presumir um método único de playback para todo o filme excede a documentação."
+      },
+      "theredshoes-score/alternative-b": {
+        "nb": "Sen koordinering av musikken kan kreve omarbeiding når frasering og koreografi ikke samsvarer.",
+        "en": "Late music coordination may require revisions when phrasing and choreography do not align.",
+        "fr": "Une coordination musicale tardive peut nécessiter des révisions si phrasé et chorégraphie divergent.",
+        "pt": "Coordenação musical tardia pode exigir revisões quando fraseado e coreografia não coincidem."
+      }
+    }
+  },
+  "scenario_sunset_boulevard_1950": {
+    "reflection": {
+      "nb": "Hvordan kan arkivbilder, konstruerte rom og publikumsreaksjoner påvirke en film om filmhistorie?",
+      "en": "How can archival images, constructed spaces and audience responses shape a film about cinema history?",
+      "fr": "Comment images d’archives, espaces construits et réactions du public façonnent-ils un film sur l’histoire du cinéma ?",
+      "pt": "Como podem imagens de arquivo, espaços construídos e reações do público moldar um filme sobre história do cinema?"
+    },
+    "reference": {
+      "nb": "Lag en original scene om en tidligere skuespiller med en oppdiktet arkivreferanse, et romkart for interiør og eksteriør og en logg over to prøvevisningsversjoner.",
+      "en": "Create an original scene about a former performer with a fictional archival reference, an interior-exterior space map and a log of two preview versions.",
+      "fr": "Créez une scène originale sur un ancien interprète avec une référence d’archive fictive, un plan intérieur-extérieur et un registre de deux versions de projection test.",
+      "pt": "Crie uma cena original sobre um antigo intérprete com referência de arquivo fictícia, mapa interior-exterior e registo de duas versões de pré-estreia."
+    },
+    "consequences": {
+      "sunsetboulevard-memory/alternative-b": {
+        "nb": "Ukjent opphav til gjenbrukt materiale gjør det vanskelig å skille historiske bilder fra ny fiksjon.",
+        "en": "Unknown provenance of reused footage makes historical images harder to distinguish from new fiction.",
+        "fr": "Une provenance inconnue des images réutilisées rend difficile la distinction entre archives historiques et fiction nouvelle.",
+        "pt": "Proveniência desconhecida de imagens reutilizadas dificulta distinguir arquivo histórico de nova ficção."
+      },
+      "sunsetboulevard-memory/alternative-a": {
+        "nb": "Å gjøre figuren identisk med en virkelig skuespiller forveksler biografiske erfaringer med manusets konstruksjon.",
+        "en": "Equating a character with a real performer confuses biographical experience with scripted construction.",
+        "fr": "Assimiler personnage et interprète réel confond expérience biographique et construction scénaristique.",
+        "pt": "Equiparar personagem e intérprete real confunde experiência biográfica e construção do argumento."
+      },
+      "sunsetboulevard-space/alternative-a": {
+        "nb": "Én antatt adresse skjuler hvordan forskjellige steder og studiobygg kan representere samme fiktive rom.",
+        "en": "Assuming one address obscures how different locations and sets can represent one fictional space.",
+        "fr": "Supposer une seule adresse masque comment lieux et décors différents représentent un même espace fictif.",
+        "pt": "Presumir um endereço único oculta como locais e cenários distintos representam um espaço fictício."
+      },
+      "sunsetboulevard-space/alternative-b": {
+        "nb": "Uten matchende romreferanser kan innganger, blikkretninger og bevegelser bli inkonsekvente.",
+        "en": "Without matching spatial references, entrances, eyelines and movements may become inconsistent.",
+        "fr": "Sans références spatiales concordantes, entrées, regards et mouvements peuvent devenir incohérents.",
+        "pt": "Sem referências espaciais correspondentes, entradas, olhares e movimentos podem tornar-se incoerentes."
+      },
+      "sunsetboulevard-preview/alternative-a": {
+        "nb": "En fjernet sekvens kan være filmet og prøvevist selv om den ikke finnes i kinoutgaven.",
+        "en": "A removed sequence may have been filmed and previewed even if absent from the theatrical release.",
+        "fr": "Une séquence supprimée peut avoir été tournée et projetée en test même si elle manque à la sortie.",
+        "pt": "Uma sequência removida pode ter sido filmada e exibida em teste mesmo que falte na estreia."
+      },
+      "sunsetboulevard-preview/alternative-b": {
+        "nb": "Spilletid alene kan ikke fastslå at alle registrerte versjoner har identisk innhold.",
+        "en": "Runtime alone cannot establish that every catalogued version has identical content.",
+        "fr": "La durée seule ne permet pas d’établir que toutes les versions cataloguées ont un contenu identique.",
+        "pt": "A duração por si só não estabelece que todas as versões catalogadas têm conteúdo idêntico."
+      }
+    }
+  },
+  "scenario_los_olvidados_1950": {
+    "reflection": {
+      "nb": "Hvordan kan sosial research, samordnet scenografi og dokumenterte alternative avslutninger inngå i kritisk filmanalyse?",
+      "en": "How can social research, coordinated design and documented alternate endings inform critical film analysis?",
+      "fr": "Comment recherche sociale, décors coordonnés et fins alternatives documentées nourrissent-ils l’analyse critique ?",
+      "pt": "Como podem investigação social, cenografia coordenada e finais alternativos documentados informar análise crítica?"
+    },
+    "reference": {
+      "nb": "Planlegg en egen fiktiv hverdagsscene med respektfull research og tydelig skille mellom kilder og manus. Tegn gate og studiodel, og registrer to mulige avslutninger separat.",
+      "en": "Plan an original fictional everyday scene with respectful research and a clear boundary between evidence and script. Draw street and studio elements and record two possible endings separately.",
+      "fr": "Planifiez une scène quotidienne fictive avec recherche respectueuse et distinction claire entre sources et scénario. Dessinez rue et studio, puis notez séparément deux fins possibles.",
+      "pt": "Planeie uma cena quotidiana fictícia com investigação respeitosa e distinção clara entre fontes e argumento. Desenhe rua e estúdio e registe separadamente dois finais possíveis."
+    },
+    "consequences": {
+      "losolvidados-research/alternative-a": {
+        "nb": "En fiktiv hendelse kan formidle et sosialt problem, men må ikke erstatte dokumentasjon av faktiske forhold.",
+        "en": "A fictional event can communicate a social problem but must not replace evidence about actual conditions.",
+        "fr": "Un événement fictif peut exprimer un problème social sans remplacer les preuves des conditions réelles.",
+        "pt": "Um acontecimento fictício pode comunicar um problema social mas não substituir provas das condições reais."
+      },
+      "losolvidados-research/alternative-b": {
+        "nb": "Stereotypier skjuler individuelle erfaringer og gjør sårbare mennesker til dekor fremfor handlende personer.",
+        "en": "Stereotypes obscure individual experiences and reduce vulnerable people to scenery rather than agents.",
+        "fr": "Les stéréotypes masquent les expériences individuelles et réduisent les personnes vulnérables à des éléments de décor plutôt qu’à des acteurs.",
+        "pt": "Estereótipos ocultam experiências individuais e reduzem pessoas vulneráveis a cenário em vez de agentes."
+      },
+      "losolvidados-locations/alternative-a": {
+        "nb": "Å anta gateopptak overalt skjuler dokumentert studioarbeid og samordning av visuelle miljøer.",
+        "en": "Assuming all shots were on location obscures documented studio work and coordination of visual environments.",
+        "fr": "Supposer tous les plans tournés en rue masque le travail en studio et la coordination des décors documentés.",
+        "pt": "Presumir todas as tomadas na rua oculta trabalho de estúdio e coordenação visual documentados."
+      },
+      "losolvidados-locations/alternative-b": {
+        "nb": "Utelatte foto- og scenografikrediteringer skjuler samarbeidet som gjør de to opptaksmetodene sammenhengende.",
+        "en": "Omitting cinematography and design credits obscures collaboration making the two filming methods coherent.",
+        "fr": "Omettre les crédits de photographie et de décor masque la collaboration assurant la cohérence des deux méthodes.",
+        "pt": "Omitir créditos de fotografia e cenografia oculta colaboração que torna coerentes os dois métodos."
+      },
+      "losolvidados-ending/alternative-b": {
+        "nb": "Ulike spilletider kan skyldes flere forhold og identifiserer ikke alene en bestemt avslutning.",
+        "en": "Runtime differences may have several causes and cannot independently identify a particular ending.",
+        "fr": "Les écarts de durée peuvent avoir plusieurs causes et ne suffisent pas à identifier une fin précise.",
+        "pt": "Diferenças de duração podem ter várias causas e não identificam por si só um final específico."
+      },
+      "losolvidados-ending/alternative-a": {
+        "nb": "At en alternativ avslutning finnes betyr ikke at den erstattet den opprinnelig distribuerte avslutningen.",
+        "en": "The existence of an alternate ending does not mean it replaced the originally distributed ending.",
+        "fr": "L’existence d’une fin alternative ne signifie pas qu’elle a remplacé la fin distribuée initialement.",
+        "pt": "A existência de um final alternativo não significa que substituiu o final originalmente distribuído."
+      }
+    }
+  },
+  "scenario_ugetsu_1953": {
+    "reflection": {
+      "nb": "Hvordan kan litterære motiver, flytende iscenesettelse og sivilt perspektiv skape en fortelling om krigens følger?",
+      "en": "How can literary motifs, fluid staging and civilian perspective create a narrative about the consequences of war?",
+      "fr": "Comment motifs littéraires, mise en scène fluide et perspective civile créent-ils un récit sur les conséquences de la guerre ?",
+      "pt": "Como podem motivos literários, encenação fluida e perspetiva civil criar uma narrativa sobre consequências da guerra?"
+    },
+    "reference": {
+      "nb": "Kombiner motiver fra to egne korte tekster om en families hverdag. Tegn overganger i samme bilde og noter separat utgavens spilletid og restaureringsopplysninger.",
+      "en": "Combine motifs from two original short texts about a family's daily life. Draw transitions within one frame and record the edition's runtime and restoration information separately.",
+      "fr": "Combinez des motifs de deux courts textes personnels sur le quotidien d’une famille. Dessinez des transitions dans un même cadre et notez séparément durée et restauration.",
+      "pt": "Combine motivos de dois textos breves próprios sobre o quotidiano de uma família. Desenhe transições dentro do mesmo enquadramento e registe separadamente duração e restauro."
+    },
+    "consequences": {
+      "ugetsu-adapt/alternative-a": {
+        "nb": "Ordrett adaptasjon av bare én tekst mister muligheten til å la ulike litterære motiver belyse samme tema.",
+        "en": "A word-for-word adaptation of only one text loses the opportunity for different literary motifs to illuminate one theme.",
+        "fr": "Adapter mot à mot un seul texte perd la possibilité d’éclairer un thème par différents motifs littéraires.",
+        "pt": "Adaptar palavra por palavra apenas um texto perde a oportunidade de iluminar um tema com motivos literários diferentes."
+      },
+      "ugetsu-adapt/alternative-b": {
+        "nb": "Å utelate det sivile perspektivet skjuler hvordan krig påvirker hverdagsliv og familier.",
+        "en": "Erasing civilian perspectives obscures how war affects everyday life and families.",
+        "fr": "Effacer la perspective civile masque les effets de la guerre sur le quotidien et les familles.",
+        "pt": "Apagar a perspetiva civil oculta os efeitos da guerra no quotidiano e nas famílias."
+      },
+      "ugetsu-movement/alternative-a": {
+        "nb": "Urelaterte innklipp kan bryte forbindelsene mellom figurer og miljø som en sammenhengende iscenesettelse etablerer.",
+        "en": "Unrelated inserts may break relationships between characters and environment established by continuous staging.",
+        "fr": "Des inserts sans lien peuvent briser les rapports entre personnages et environnement établis par une mise en scène continue.",
+        "pt": "Inserções sem ligação podem romper relações entre personagens e ambiente estabelecidas por encenação contínua."
+      },
+      "ugetsu-movement/alternative-b": {
+        "nb": "Dokumentert bruk av kran identifiserer ikke nødvendigvis den konkrete modellen i en bestemt tagning.",
+        "en": "Documented crane use does not necessarily identify the exact model in a particular take.",
+        "fr": "L’usage documenté d’une grue n’identifie pas nécessairement le modèle précis d’une prise.",
+        "pt": "Uso documentado de grua não identifica necessariamente o modelo exato numa tomada."
+      },
+      "ugetsu-edition/alternative-b": {
+        "nb": "Restaurering behandler bevart materiale og må krediteres separat fra originalt fotografarbeid.",
+        "en": "Restoration treats surviving materials and must be credited separately from original cinematography.",
+        "fr": "La restauration traite les matériaux conservés et doit être créditée séparément de la photographie originale.",
+        "pt": "Restauro trata materiais preservados e deve ser creditado separadamente da fotografia original."
+      },
+      "ugetsu-edition/alternative-a": {
+        "nb": "Ulik registrert varighet er ikke tilstrekkelig dokumentasjon på en alternativ klippversjon.",
+        "en": "Different recorded durations are insufficient evidence of an alternate cut.",
+        "fr": "Des durées enregistrées différentes ne suffisent pas à prouver un montage alternatif.",
+        "pt": "Durações registadas diferentes não bastam para provar uma montagem alternativa."
+      }
+    }
+  },
+  "scenario_a_man_escaped_1956": {
+    "reflection": {
+      "nb": "Hvordan kan begrenset synsvinkel, hverdagsgjenstander og usynlige lyder forme en tilskuers forståelse av et rom?",
+      "en": "How can restricted viewpoint, everyday objects and unseen sounds shape a viewer's understanding of a room?",
+      "fr": "Comment point de vue restreint, objets quotidiens et sons invisibles façonnent-ils la compréhension d’une pièce ?",
+      "pt": "Como podem perspetiva restrita, objetos quotidianos e sons invisíveis moldar a compreensão de uma sala?"
+    },
+    "reference": {
+      "nb": "Tegn en ufarlig scene der en person ordner bøker ved et bord. Bruk egne lydsignaler fra et annet rom, dokumenter gjenstandenes kontinuitet og behold en konsekvent utsnittsregel.",
+      "en": "Storyboard a benign scene of someone arranging books at a table. Use original sounds from another room, document object continuity and maintain a consistent framing rule.",
+      "fr": "Dessinez une scène anodine où une personne range des livres sur une table. Utilisez des sons originaux d’une autre pièce, documentez la continuité des objets et gardez une règle de cadrage cohérente.",
+      "pt": "Desenhe uma cena inofensiva de alguém a organizar livros numa mesa. Use sons originais de outra sala, documente continuidade dos objetos e mantenha uma regra de enquadramento coerente."
+    },
+    "consequences": {
+      "amanescaped-sound/alternative-a": {
+        "nb": "Å vise hver lydkilde straks fjerner muligheten til å undersøke hvordan publikum forestiller seg rom utenfor bildet.",
+        "en": "Showing every sound source immediately removes the opportunity to examine how viewers imagine offscreen space.",
+        "fr": "Montrer immédiatement chaque source sonore supprime la possibilité d’étudier comment le public imagine le hors-champ.",
+        "pt": "Mostrar imediatamente cada fonte sonora elimina a possibilidade de estudar como o público imagina o espaço fora de campo."
+      },
+      "amanescaped-sound/alternative-b": {
+        "nb": "Kontinuerlig musikk kan maskere små lydforskjeller som gir romlig informasjon.",
+        "en": "Continuous music may mask subtle sound differences that convey spatial information.",
+        "fr": "Une musique continue peut masquer des différences sonores subtiles qui renseignent sur l’espace.",
+        "pt": "Música contínua pode mascarar diferenças sonoras subtis que transmitem informação espacial."
+      },
+      "amanescaped-objects/alternative-b": {
+        "nb": "Forklarende dialog kan gjøre taktile detaljer og små gester overflødige i fortellingen.",
+        "en": "Expository dialogue can render tactile details and small gestures redundant in the narrative.",
+        "fr": "Un dialogue explicatif peut rendre superflus détails tactiles et petits gestes dans le récit.",
+        "pt": "Diálogo explicativo pode tornar redundantes detalhes táteis e pequenos gestos na narrativa."
+      },
+      "amanescaped-objects/alternative-a": {
+        "nb": "Oppdiktede mål og spesifikasjoner gir falsk presisjon fremfor kildebelegg.",
+        "en": "Invented dimensions and specifications create false precision rather than documentary evidence.",
+        "fr": "Des dimensions et spécifications inventées donnent une fausse précision plutôt qu’une preuve documentaire.",
+        "pt": "Dimensões e especificações inventadas criam falsa precisão em vez de prova documental."
+      },
+      "amanescaped-framing/alternative-a": {
+        "nb": "Tilfeldige skifter i synsvinkel kan svekke den konsekvente romopplevelsen i en begrenset fortelling.",
+        "en": "Random viewpoint changes can weaken the consistent spatial experience of a restricted narrative.",
+        "fr": "Des changements aléatoires de point de vue peuvent affaiblir la cohérence spatiale d’un récit restreint.",
+        "pt": "Mudanças aleatórias de perspetiva podem enfraquecer a experiência espacial coerente de uma narrativa restrita."
+      },
+      "amanescaped-framing/alternative-b": {
+        "nb": "Dokumentert brennvidde gir ikke alene belegg for å identifisere kamerahuset.",
+        "en": "A documented focal length is not sufficient evidence to identify the camera body.",
+        "fr": "Une focale documentée ne suffit pas à identifier le boîtier de caméra.",
+        "pt": "Uma distância focal documentada não basta para identificar o corpo da câmara."
+      }
+    }
+  },
+  "scenario_the_400_blows_1959": {
+    "reflection": {
+      "nb": "Hvordan kan personlig erindring, observerende gatefoto og en åpen avslutning skape et selvstendig ungdomsperspektiv?",
+      "en": "How can personal memory, observational street photography and an open ending create an independent youthful viewpoint?",
+      "fr": "Comment souvenir personnel, photographie de rue et fin ouverte créent-ils un point de vue autonome de la jeunesse ?",
+      "pt": "Como podem memória pessoal, fotografia de rua e final aberto criar uma perspetiva juvenil autónoma?"
+    },
+    "reference": {
+      "nb": "Skriv et fiktivt hverdagsminne fra ungdomstiden, tegn en trygg gåtur og sammenlign en avslutning i bevegelse med et holdt bilde. Marker hvor fiksjonen avviker fra minnet.",
+      "en": "Write a fictional everyday memory of adolescence, storyboard a safe walk and compare a moving ending with a held image. Mark where fiction departs from memory.",
+      "fr": "Écrivez un souvenir quotidien fictif de l’adolescence, dessinez une promenade sans danger et comparez une fin en mouvement à une image tenue. Marquez les écarts entre fiction et souvenir.",
+      "pt": "Escreva uma memória quotidiana fictícia da adolescência, desenhe um passeio seguro e compare um final em movimento com uma imagem mantida. Marque diferenças entre ficção e memória."
+    },
+    "consequences": {
+      "the400blows-youth/alternative-b": {
+        "nb": "En ren morallære begrenser muligheten til å vise ungdommens egne erfaringer, tvil og valg.",
+        "en": "A purely moral lesson limits the opportunity to show a young person's experiences, doubts and choices.",
+        "fr": "Une simple leçon morale limite la possibilité de montrer expériences, doutes et choix du jeune personnage.",
+        "pt": "Uma mera lição moral limita a possibilidade de mostrar experiências, dúvidas e escolhas do jovem."
+      },
+      "the400blows-youth/alternative-a": {
+        "nb": "Selvbiografisk inspirasjon betyr ikke at hver scene er et bokstavelig minne fra filmskaperens liv.",
+        "en": "Autobiographical inspiration does not mean every scene is a literal memory from the filmmaker's life.",
+        "fr": "L’inspiration autobiographique ne signifie pas que chaque scène est un souvenir littéral du cinéaste.",
+        "pt": "Inspiração autobiográfica não significa que cada cena seja uma memória literal do cineasta."
+      },
+      "the400blows-street/alternative-a": {
+        "nb": "En stor studioforutsetning skjuler hvordan små team kan tilpasse observasjon og dekning til virkelige gater.",
+        "en": "Assuming large studio infrastructure obscures how small crews can adapt observation and coverage to real streets.",
+        "fr": "Supposer une grande infrastructure de studio masque comment une petite équipe adapte observation et couverture aux rues réelles.",
+        "pt": "Presumir grande infraestrutura de estúdio oculta como equipas pequenas adaptam observação e cobertura a ruas reais."
+      },
+      "the400blows-street/alternative-b": {
+        "nb": "Uten geografisk forståelse kan klipp miste forbindelsen mellom stedene og figurens bevegelse.",
+        "en": "Without geographical understanding, edits may lose the connection between locations and character movement.",
+        "fr": "Sans compréhension géographique, le montage peut perdre le lien entre lieux et déplacement du personnage.",
+        "pt": "Sem compreensão geográfica, a montagem pode perder a ligação entre locais e deslocação da personagem."
+      },
+      "the400blows-ending/alternative-a": {
+        "nb": "Forklarende titler kan lukke spørsmål som et holdt sluttbilde lar publikum tenke videre over.",
+        "en": "Explanatory titles may close questions that a held final image leaves viewers to consider.",
+        "fr": "Des titres explicatifs peuvent clore les questions qu’une image finale tenue laisse au public.",
+        "pt": "Títulos explicativos podem encerrar questões que uma imagem final mantida deixa o público considerar."
+      },
+      "the400blows-ending/alternative-b": {
+        "nb": "Å klippe bort før vendepunktet mister kontrasten mellom bevegelsens energi og sluttbildets varighet.",
+        "en": "Cutting away before the turning point loses the contrast between movement energy and the duration of the final image.",
+        "fr": "Couper avant le tournant fait perdre le contraste entre énergie du mouvement et durée de l’image finale.",
+        "pt": "Cortar antes da viragem perde o contraste entre energia do movimento e duração da imagem final."
+      }
+    }
+  },
+  "scenario_breathless_1960": {
+    "reflection": {
+      "nb": "Hvordan kan mobil fotografering, bevisste hoppklipp og manus under utvikling påvirke en films rytme?",
+      "en": "How can mobile cinematography, deliberate jump cuts and a developing script shape a film's rhythm?",
+      "fr": "Comment caméra mobile, faux raccords délibérés et scénario en développement façonnent-ils le rythme d’un film ?",
+      "pt": "Como podem fotografia móvel, cortes descontínuos deliberados e argumento em desenvolvimento moldar o ritmo de um filme?"
+    },
+    "reference": {
+      "nb": "Tegn en original gatesamtale med et lite team. Sammenlign jevn klipping med en versjon som bevisst hopper over tid, og dater endringer i dialogen.",
+      "en": "Storyboard an original street conversation for a small crew. Compare smooth editing with a version that deliberately skips time, and date dialogue revisions.",
+      "fr": "Dessinez une conversation originale dans la rue pour une petite équipe. Comparez montage fluide et version aux ellipses délibérées, puis datez les révisions du dialogue.",
+      "pt": "Desenhe uma conversa original na rua para uma equipa pequena. Compare montagem fluida com uma versão que omite tempo deliberadamente e date revisões do diálogo."
+    },
+    "consequences": {
+      "breathless-street/alternative-a": {
+        "nb": "Å gjenskape alle steder i studio ville endre de praktiske vilkårene for en lett, observerende gateproduksjon.",
+        "en": "Rebuilding every location in a studio would change the practical conditions of lightweight observational street filming.",
+        "fr": "Reconstruire tous les lieux en studio modifierait les conditions pratiques d’un tournage de rue léger et observateur.",
+        "pt": "Reconstruir todos os locais em estúdio alteraria condições práticas de uma filmagem de rua leve e observacional."
+      },
+      "breathless-street/alternative-b": {
+        "nb": "Identisk klassisk dekning av alle scener kan begrense muligheten til å reagere på stedets lys, bevegelse og rytme.",
+        "en": "Identical classical coverage of every scene can limit responsiveness to location light, movement and rhythm.",
+        "fr": "Une couverture classique identique pour chaque scène limite la réponse à la lumière, au mouvement et au rythme des lieux.",
+        "pt": "Cobertura clássica idêntica em cada cena pode limitar resposta à luz, movimento e ritmo do local."
+      },
+      "breathless-cuts/alternative-a": {
+        "nb": "Å skjule alle utelatelser med innklipp fjerner den synlige tidskomprimeringen som et bevisst hoppklipp kan gi.",
+        "en": "Hiding every omission with inserts removes the visible compression of time that a deliberate jump cut can provide.",
+        "fr": "Masquer chaque omission par un insert supprime la compression visible du temps qu’un faux raccord délibéré peut créer.",
+        "pt": "Ocultar todas as omissões com inserções elimina a compressão visível do tempo que um corte descontínuo deliberado pode criar."
+      },
+      "breathless-cuts/alternative-b": {
+        "nb": "Uten sammenligning er det vanskelig å vite om bruddet skaper ønsket rytme eller bare forvirrer.",
+        "en": "Without comparison, it is difficult to know whether discontinuity creates the intended rhythm or simply confuses.",
+        "fr": "Sans comparaison, il est difficile de savoir si la rupture crée le rythme voulu ou seulement de la confusion.",
+        "pt": "Sem comparação, é difícil saber se a descontinuidade cria o ritmo pretendido ou apenas confusão."
+      },
+      "breathless-dialogue/alternative-b": {
+        "nb": "Manglende revisjonsnotater gjør det vanskeligere å bevare sammenhengen mellom scener når dialogen endres.",
+        "en": "Missing revision notes make it harder to preserve continuity between scenes as dialogue changes.",
+        "fr": "L’absence de notes de révision complique la continuité entre scènes lorsque le dialogue change.",
+        "pt": "Ausência de notas de revisão dificulta preservar continuidade entre cenas quando o diálogo muda."
+      },
+      "breathless-dialogue/alternative-a": {
+        "nb": "Å anta fastlåste replikker før opptak skjuler det dokumenterte arbeidet med dialog under produksjonen.",
+        "en": "Assuming fixed lines before filming obscures documented dialogue development during production.",
+        "fr": "Supposer des répliques fixées avant tournage masque le travail documenté du dialogue pendant la production.",
+        "pt": "Presumir falas fixas antes de filmar oculta o desenvolvimento documentado do diálogo durante a produção."
+      }
+    }
+  },
+  "scenario_hiroshima_mon_amour_1959": {
+    "reflection": {
+      "nb": "Hvordan kan fragmentert erindring, samarbeid mellom filmenheter og lydbruer skape forbindelser mellom personlig og historisk tid?",
+      "en": "How can fragmented memory, collaboration between units and sound bridges connect personal and historical time?",
+      "fr": "Comment mémoire fragmentée, collaboration entre équipes et ponts sonores relient-ils temps personnel et historique ?",
+      "pt": "Como podem memória fragmentada, colaboração entre equipas e pontes sonoras ligar tempo pessoal e histórico?"
+    },
+    "reference": {
+      "nb": "Lag en original, ufarlig erindringssekvens med to steder og dialog som fortsetter over bildebrudd. Merk fiktive minner, historiske kilder og fagkrediteringer separat.",
+      "en": "Create an original benign memory sequence with two locations and dialogue continuing across image breaks. Label fictional memories, historical sources and craft credits separately.",
+      "fr": "Créez une séquence de mémoire originale et anodine avec deux lieux et un dialogue traversant les ruptures d’images. Identifiez séparément souvenirs fictifs, sources historiques et crédits.",
+      "pt": "Crie uma sequência de memória original e inofensiva com dois lugares e diálogo que continua sobre ruturas de imagem. Identifique separadamente memórias fictícias, fontes históricas e créditos."
+    },
+    "consequences": {
+      "hiroshimamonamour-memory/alternative-a": {
+        "nb": "Fiktiv dialog kan uttrykke en subjektiv erfaring, men er ikke selv et arkivvitnesbyrd.",
+        "en": "Fictional dialogue may express subjective experience but is not itself archival testimony.",
+        "fr": "Un dialogue fictif exprime une expérience subjective sans constituer un témoignage d’archive.",
+        "pt": "Diálogo fictício pode expressar experiência subjetiva mas não constitui testemunho de arquivo."
+      },
+      "hiroshimamonamour-memory/alternative-b": {
+        "nb": "Uten historisk kontekst kan sammenstillingen miste skillet mellom personlig erindring og dokumenterte hendelser.",
+        "en": "Without historical context, juxtaposition may lose the distinction between personal recollection and documented events.",
+        "fr": "Sans contexte historique, la juxtaposition peut perdre la distinction entre souvenir personnel et événements documentés.",
+        "pt": "Sem contexto histórico, a justaposição pode perder a distinção entre recordação pessoal e acontecimentos documentados."
+      },
+      "hiroshimamonamour-teams/alternative-b": {
+        "nb": "Manglende koordinering kan gjøre lys, komposisjon og klippeforbindelser uforenlige mellom filmenhetene.",
+        "en": "Lack of coordination may make lighting, composition and editing connections inconsistent between units.",
+        "fr": "Le manque de coordination peut rendre lumière, composition et raccords incohérents entre équipes.",
+        "pt": "Falta de coordenação pode tornar luz, composição e ligações de montagem incoerentes entre equipas."
+      },
+      "hiroshimamonamour-teams/alternative-a": {
+        "nb": "Én fotografkreditering skjuler det dokumenterte samarbeidet mellom de franske og japanske fagteamene.",
+        "en": "A single cinematography credit obscures documented collaboration between French and Japanese craft teams.",
+        "fr": "Un seul crédit de photographie masque la collaboration documentée des équipes françaises et japonaises.",
+        "pt": "Um único crédito de fotografia oculta colaboração documentada entre equipas francesas e japonesas."
+      },
+      "hiroshimamonamour-rhythm/alternative-a": {
+        "nb": "Å kreve at stemmen alltid forklarer bildet fjerner muligheten for kontrast og forskjøvet erindring.",
+        "en": "Requiring voices always to explain images removes opportunities for contrast and displaced recollection.",
+        "fr": "Exiger que la voix explique toujours l’image supprime les possibilités de contraste et de souvenir décalé.",
+        "pt": "Exigir que a voz explique sempre a imagem elimina oportunidades de contraste e recordação deslocada."
+      },
+      "hiroshimamonamour-rhythm/alternative-b": {
+        "nb": "En restaurert lydpresentasjon dokumenterer ikke i seg selv at musikken er komponert på nytt.",
+        "en": "A restored sound presentation does not independently establish that music was newly composed.",
+        "fr": "Une présentation sonore restaurée ne prouve pas à elle seule que la musique a été recomposée.",
+        "pt": "Uma apresentação sonora restaurada não prova por si só que a música foi composta de novo."
+      }
+    }
   }
 };
 
