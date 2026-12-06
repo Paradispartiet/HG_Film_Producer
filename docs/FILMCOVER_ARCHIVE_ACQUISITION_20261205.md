@@ -290,3 +290,20 @@ Eight film-specific IMP Awards indexed pages inspected; exact IDs verified in Ch
 - scenario_1917_2019: https://www.impawards.com/2019/nineteen_seventeen.html — Variant 1 of 6; August 2019. Catalogue metadata: 800 x 1267 pixels. Catalogue reports a modest resolution; higher quality source still needed. No permanent online image reproduction permission established.
 
 74 Commons + 134 external records = 208 unique films. 62 preview candidates unchanged. Tests written, not executed. No merge, image download or publication.
+
+## FilmCover 5.7 — ten new catalogue entries and Roma source upgrade (2026-12-06)
+
+IMP Awards indexed film-specific pages verified; canonical IDs checked against corresponding expansion modules. Nomadland and 28 Days Later retain Atlas film years (2020 and 2002), not catalogue release years. Cold War uses the portrait variant. Roma replaces the 778 x 1080 source with a 1500 x 2222 Concept Arts variant: https://www.impawards.com/intl/mexico/2018/roma_ver2.html. Dimensions are catalogue metadata, not locally measured. PR #1033 had 15 successful and 2 running jobs at initial check; separate branch preserved.
+
+- scenario_nope_2022: https://www.impawards.com/2022/nope_ver2.html — Variant 2 of 16; March 2022. Catalogue metadata: 1895 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_nomadland_2020: https://www.impawards.com/2021/nomadland.html — Variant 1 of 9; listed August 2020. Catalogue metadata: 1342 x 2000 pixels. Catalogue uses 2021 release year; retain canonical 2020 film ID. No permanent online image reproduction permission established.
+- scenario_cold_war_2018: https://www.impawards.com/intl/poland/2018/zimna_wojna_ver2.html — Variant 2 of 2; November 2018. Catalogue metadata: 1000 x 1450 pixels. Portrait design selected over landscape variant 1. No permanent online image reproduction permission established.
+- scenario_son_of_saul_2015: https://www.impawards.com/intl/hungary/2015/saul_fia.html — Variant 1 of 4; October 2015. Catalogue metadata: 1125 x 1500 pixels. No permanent online image reproduction permission established.
+- scenario_the_new_world_2005: https://www.impawards.com/2005/new_world_ver2.html — Variant 2 of 10; October 2005. Catalogue metadata: 1013 x 1500 pixels. No permanent online image reproduction permission established.
+- scenario_crouching_tiger_hidden_dragon_2000: https://www.impawards.com/2000/crouching_tiger_hidden_dragon_ver1.html — Variant 1 of 5; catalogue entry January 2010. Catalogue metadata: 2018 x 3000 pixels. Original print date not independently established. No permanent online image reproduction permission established.
+- scenario_28_days_later_2002: https://www.impawards.com/2003/twenty_eight_days_later.html — Variant 1 of 3; listed February 2003. Catalogue metadata: 1961 x 2912 pixels. Catalogue uses 2003 release year; retain canonical 2002 film ID. No permanent online image reproduction permission established.
+- scenario_slumdog_millionaire_2008: https://www.impawards.com/2008/slumdog_millionaire.html — Variant 1 of 9; October 2008. Catalogue metadata: 1404 x 2048 pixels. No permanent online image reproduction permission established.
+- scenario_the_blair_witch_project_1999: https://www.impawards.com/1999/blair_witch_project_ver1.html — Variant 1 of 3; catalogue entry October 2005. Catalogue metadata: 1996 x 2967 pixels. Original print date not independently established. No permanent online image reproduction permission established.
+- scenario_goodfellas_1990: https://www.impawards.com/1990/goodfellas.html — Variant 1 of 3; catalogue entry March 2011. Catalogue metadata: 1610 x 2404 pixels. Portrait design selected over landscape variants 2 and 3. No permanent online image reproduction permission established.
+
+74 Commons + 144 external records = 218 unique films; 62 preview candidates unchanged. Tests written, not executed. No image downloads, permissions or merge.

@@ -1164,11 +1164,11 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
   {
     "filmId": "scenario_roma_2018",
     "provider": "IMP Awards",
-    "url": "https://www.impawards.com/intl/mexico/2018/roma.html",
-    "edition": "Variant 1 of 3; August 2018",
-    "credit": "P+A",
+    "url": "https://www.impawards.com/intl/mexico/2018/roma_ver2.html",
+    "edition": "Variant 2 of 3; October 2018",
+    "credit": "Concept Arts",
     "rights": "unverified",
-    "evidence": "Catalogue metadata: 778 x 1080 pixels. Low-resolution catalogue version; higher quality source still needed. No permanent online image reproduction permission established."
+    "evidence": "Catalogue metadata: 1500 x 2222 pixels. Replaces 778 x 1080 portrait variant 1. No permanent online image reproduction permission established."
   },
   {
     "filmId": "scenario_avatar_2009",
@@ -1214,6 +1214,96 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Concept Arts",
     "rights": "unverified",
     "evidence": "Catalogue metadata: 800 x 1267 pixels. Catalogue reports a modest resolution; higher quality source still needed. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_nope_2022",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2022/nope_ver2.html",
+    "edition": "Variant 2 of 16; March 2022",
+    "credit": "LA; photography Kwaku Alston",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1895 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_nomadland_2020",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2021/nomadland.html",
+    "edition": "Variant 1 of 9; listed August 2020",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1342 x 2000 pixels. Catalogue uses 2021 release year; retain canonical 2020 film ID. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_cold_war_2018",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/poland/2018/zimna_wojna_ver2.html",
+    "edition": "Variant 2 of 2; November 2018",
+    "credit": "Time Tomorrow",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1000 x 1450 pixels. Portrait design selected over landscape variant 1. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_son_of_saul_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/hungary/2015/saul_fia.html",
+    "edition": "Variant 1 of 4; October 2015",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1125 x 1500 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_new_world_2005",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2005/new_world_ver2.html",
+    "edition": "Variant 2 of 10; October 2005",
+    "credit": "The Ant Farm",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1013 x 1500 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_crouching_tiger_hidden_dragon_2000",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2000/crouching_tiger_hidden_dragon_ver1.html",
+    "edition": "Variant 1 of 5; catalogue entry January 2010",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2018 x 3000 pixels. Original print date not independently established. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_28_days_later_2002",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2003/twenty_eight_days_later.html",
+    "edition": "Variant 1 of 3; listed February 2003",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1961 x 2912 pixels. Catalogue uses 2003 release year; retain canonical 2002 film ID. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_slumdog_millionaire_2008",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2008/slumdog_millionaire.html",
+    "edition": "Variant 1 of 9; October 2008",
+    "credit": "InSync Plus",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1404 x 2048 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_blair_witch_project_1999",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1999/blair_witch_project_ver1.html",
+    "edition": "Variant 1 of 3; catalogue entry October 2005",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1996 x 2967 pixels. Original print date not independently established. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_goodfellas_1990",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1990/goodfellas.html",
+    "edition": "Variant 1 of 3; catalogue entry March 2011",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1610 x 2404 pixels. Portrait design selected over landscape variants 2 and 3. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

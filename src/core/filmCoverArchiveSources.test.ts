@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 134);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 134);
+  assert.equal(filmCoverArchiveSources.length, 144);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 144);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -174,5 +174,15 @@ test("FilmCover 5.6 retains distinct titles and original film release identities
   assert.notEqual(getFilmCoverArchiveSource("scenario_avatar_2009")?.url, getFilmCoverArchiveSource("scenario_avatar_the_way_of_water_2022")?.url);
   assert.equal(getFilmCoverArchiveSource("scenario_the_zodiac_2006"), undefined);
   assert.equal(getFilmCoverArchiveSource("scenario_the_revenant_2012"), undefined);
-  assert.ok(getFilmCoverArchiveSource("scenario_roma_2018")?.evidence.includes("higher quality source"));
+  assert.ok(getFilmCoverArchiveSource("scenario_roma_2018")?.evidence.includes("1500 x 2222"));
+});
+
+test("FilmCover 5.7 preserves canonical film years and improves Roma source resolution", () => {
+  for (const id of ["scenario_nope_2022","scenario_nomadland_2020","scenario_cold_war_2018","scenario_son_of_saul_2015","scenario_the_new_world_2005","scenario_crouching_tiger_hidden_dragon_2000","scenario_28_days_later_2002","scenario_slumdog_millionaire_2008","scenario_the_blair_witch_project_1999","scenario_goodfellas_1990"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_nomadland_2021"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_28_days_later_2003"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_roma_2018")?.credit, "Concept Arts");
 });
