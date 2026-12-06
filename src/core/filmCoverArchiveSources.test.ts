@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 77);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 77);
+  assert.equal(filmCoverArchiveSources.length, 80);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 80);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -106,4 +106,11 @@ test("FilmCover 4.9 preserves poster source editions and does not grant embeddin
   }
   assert.ok(getFilmCoverArchiveSource("scenario_the_zone_of_interest_2023")?.edition.includes("2025"));
   assert.equal(getFilmCoverArchiveSource("scenario_infernal_affairs_2_2003"), undefined);
+});
+
+test("FilmCover 5.0 distinguishes the Spanish original, reissue and festival artwork", () => {
+  assert.equal(getFilmCoverArchiveSource("scenario_the_spirit_of_the_beehive_1973")?.edition, "1973 Spanish B1, item 59104");
+  assert.equal(getFilmCoverArchiveSource("scenario_tampopo_1985")?.credit, "Ping Zhu");
+  assert.equal(getFilmCoverArchiveSource("scenario_reservoir_dogs_1992")?.credit, "Marc Zaref");
+  assert.equal(getFilmCoverArchiveSource("scenario_tampopo_2016"), undefined);
 });

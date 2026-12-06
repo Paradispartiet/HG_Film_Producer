@@ -701,6 +701,33 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "CineImage (provider); A24 referenced in filename",
     "rights": "unverified",
     "evidence": "Artwork listing identifies OSCARS_ZoneOF_D_A3-artwork_V3_A24a.jpg, 2828 x 4000 pixels; later awards artwork, not assumed to be the 2023 original. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_spirit_of_the_beehive_1973",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/59104/the-spirit-of-the-beehive-original-1973-spanish-b1-movie-poster",
+    "edition": "1973 Spanish B1, item 59104",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Dealer documents a Spanish original, 27 x 39 inches; distinct from the 2004 reissue and 1973 screening program. Online reproduction permission not established."
+  },
+  {
+    "filmId": "scenario_tampopo_1985",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/55537/tampopo-original-r2016-us-one-sheet-movie-poster",
+    "edition": "2016 US re-release one-sheet, item 55537",
+    "credit": "Ping Zhu",
+    "rights": "unverified",
+    "evidence": "Dealer identifies the Janus restoration poster by Ping Zhu, 27 x 40 inches; not the 1985 first release. Online reproduction permission not established."
+  },
+  {
+    "filmId": "scenario_reservoir_dogs_1992",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/55888/reservoir-dogs-original-1992-us-one-sheet-movie-poster",
+    "edition": "1992 Cannes one-sheet, item 55888",
+    "credit": "Marc Zaref",
+    "rights": "unverified",
+    "evidence": "Dealer identifies the Cannes design, 27 x 40 inches; corroborated by Original Film Art's 1992 Cannes catalogue record. Online reproduction permission not established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {
