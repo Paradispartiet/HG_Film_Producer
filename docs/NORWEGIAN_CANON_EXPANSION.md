@@ -223,3 +223,7 @@ Adds Dr. Strangelove, Daisies, The Battle of Algiers, Black Girl, Bonnie and Cly
 ### International depth (4.2, batch 23)
 
 Adds 2001: A Space Odyssey, The Godfather, Touki Bouki, Aguirre the Wrath of God, Mean Streets, The Spirit of the Beehive, Ali: Fear Eats the Soul and Jaws. The international overlay covers 142 films, 852 alternative-specific consequences, 142 reflection prompts and 142 reference strategies (4544 localized texts). Combined with 32 Norwegian canon workshops, this reaches 174 enriched workshops. All 48 new alternative IDs validated against existing postwar workshops. Original questions, answer keys and sources preserved. Runtime and editorial review pending. Remaining international workshops: 472.
+
+### International depth (4.2, batch 24)
+
+Adds Dog Day Afternoon, Taxi Driver, Star Wars, Amarcord, Manila in the Claws of Light, The Battle of Chile Part I, A Clockwork Orange and Scenes from a Marriage. The international overlay covers 150 films, 900 alternative-specific consequences, 150 reflection prompts and 150 reference strategies (4800 localized texts). Combined with 32 Norwegian canon workshops, this reaches 182 enriched workshops. All 48 new alternative IDs validated against existing postwar workshops. Original questions, answer keys and sources preserved. Runtime and editorial review pending. Remaining international workshops: 464.

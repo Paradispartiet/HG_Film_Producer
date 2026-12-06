@@ -7391,6 +7391,422 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Música de suspense constante pode enfraquecer contraste com silêncio e reduzir variações rítmicas."
       }
     }
+  },
+  "scenario_dog_day_afternoon_1975": {
+    "reflection": {
+      "nb": "Hvordan kan lyttende skuespill, skiftende dagslys og medieperspektiv endre en scene i ett rom?",
+      "en": "How can attentive acting, changing daylight and media perspective transform a scene in one room?",
+      "fr": "Comment jeu à l’écoute, lumière changeante et perspective médiatique transforment-ils une scène dans une pièce ?",
+      "pt": "Como podem atuação atenta, luz variável e perspetiva mediática transformar uma cena numa sala?"
+    },
+    "reference": {
+      "nb": "Lag en fiktiv diskusjon om et bibliotekmøte. Øv reaksjoner sammen, tegn to lysstadier og sammenlign privat dialog med en tydelig fiktiv offentlig melding.",
+      "en": "Create a fictional discussion about a library meeting. Rehearse reactions together, draw two lighting states and compare private dialogue with a clearly fictional public bulletin.",
+      "fr": "Créez une discussion fictive sur une réunion de bibliothèque. Répétez les réactions ensemble, dessinez deux états lumineux et comparez dialogue privé et bulletin public clairement fictif.",
+      "pt": "Crie uma discussão fictícia sobre uma reunião de biblioteca. Ensaie reações em conjunto, desenhe dois estados de luz e compare diálogo privado com boletim público claramente fictício."
+    },
+    "consequences": {
+      "dogdayafternoon-rehearsal/alternative-b": {
+        "nb": "Uten observasjon av prøvene kan fotografen gå glipp av reaksjoner og komposisjoner som oppstår i samspillet.",
+        "en": "Without observing rehearsals, the cinematographer may miss reactions and compositions emerging from interaction.",
+        "fr": "Sans observer les répétitions, le chef opérateur peut manquer des réactions et compositions issues du jeu collectif.",
+        "pt": "Sem observar ensaios, o diretor de fotografia pode perder reações e composições surgidas da interação."
+      },
+      "dogdayafternoon-rehearsal/alternative-a": {
+        "nb": "Isolerte prøver gir mindre grunnlag for å utvikle lytting, avbrytelser og felles rytme.",
+        "en": "Isolated rehearsals provide less basis for listening, interruptions and shared rhythm.",
+        "fr": "Des répétitions isolées offrent moins de possibilités de développer écoute, interruptions et rythme commun.",
+        "pt": "Ensaios isolados oferecem menos oportunidades de desenvolver escuta, interrupções e ritmo comum."
+      },
+      "dogdayafternoon-daylight/alternative-a": {
+        "nb": "Uendret lys kan svekke opplevelsen av at tiden går i et sammenhengende drama.",
+        "en": "Unchanging light can weaken the sense of time passing in a continuous drama.",
+        "fr": "Une lumière inchangée peut affaiblir la sensation du temps qui passe dans un drame continu.",
+        "pt": "Luz inalterada pode enfraquecer a sensação de passagem do tempo num drama contínuo."
+      },
+      "dogdayafternoon-daylight/alternative-b": {
+        "nb": "Et stillbilde kan vise kontrast, men fastslår ikke alene historisk eksponering.",
+        "en": "A still can show contrast but cannot independently establish historical exposure.",
+        "fr": "Une image fixe montre le contraste sans établir à elle seule l’exposition historique.",
+        "pt": "Uma imagem fixa pode mostrar contraste mas não estabelece por si só exposição histórica."
+      },
+      "dogdayafternoon-media/alternative-a": {
+        "nb": "En oppdiktet melding kan undersøke medienes rolle, men må ikke feilmerkes som virkelig reportasje.",
+        "en": "An invented bulletin can examine media's role but must not be mislabeled as actual reporting.",
+        "fr": "Un bulletin inventé peut étudier le rôle des médias mais ne doit pas être présenté comme reportage réel.",
+        "pt": "Um boletim inventado pode estudar o papel dos meios de comunicação mas não deve ser apresentado como reportagem real."
+      },
+      "dogdayafternoon-media/alternative-b": {
+        "nb": "Offentlig oppfatning kan være selektiv og motstridende; den erstatter ikke uavhengig dokumentasjon.",
+        "en": "Public perception can be selective and contradictory; it does not replace independent evidence.",
+        "fr": "La perception publique peut être sélective et contradictoire ; elle ne remplace pas les preuves indépendantes.",
+        "pt": "A perceção pública pode ser seletiva e contraditória; não substitui provas independentes."
+      }
+    }
+  },
+  "scenario_taxi_driver_1976": {
+    "reflection": {
+      "nb": "Hvordan kan bilde og musikk skape kritisk avstand til en upålitelig forteller?",
+      "en": "How can image and music create critical distance from an unreliable narrator?",
+      "fr": "Comment image et musique créent-elles une distance critique envers un narrateur peu fiable ?",
+      "pt": "Como podem imagem e música criar distância crítica face a um narrador pouco fiável?"
+    },
+    "reference": {
+      "nb": "Tegn en ufarlig byscene med en subjektiv kommentar som ikke stemmer helt med bildet. Sammenlign reflektert lys og to originale musikalske stemninger.",
+      "en": "Storyboard a benign urban scene with subjective commentary that does not entirely match the image. Compare reflected light and two original musical moods.",
+      "fr": "Dessinez une scène urbaine anodine avec un commentaire subjectif qui ne correspond pas entièrement à l’image. Comparez lumière réfléchie et deux ambiances musicales originales.",
+      "pt": "Desenhe uma cena urbana inofensiva com comentário subjetivo que não corresponde totalmente à imagem. Compare luz refletida e dois ambientes musicais originais."
+    },
+    "consequences": {
+      "taxidriver-viewpoint/alternative-a": {
+        "nb": "En fiktiv fortellers vurderinger kan være fordreide og må ikke forveksles med objektiv kunnskap om mennesker eller byen.",
+        "en": "A fictional narrator's judgments may be distorted and must not be confused with objective knowledge about people or the city.",
+        "fr": "Les jugements d’un narrateur fictif peuvent être déformés et ne doivent pas être confondus avec un savoir objectif sur les personnes ou la ville.",
+        "pt": "Juízos de um narrador fictício podem ser distorcidos e não devem ser confundidos com conhecimento objetivo sobre pessoas ou a cidade."
+      },
+      "taxidriver-viewpoint/alternative-b": {
+        "nb": "Uten motstridende visuelle holdepunkter blir det vanskeligere å oppfatte begrensningene i fortellerens perspektiv.",
+        "en": "Without contrasting visual evidence, limitations in the narrator's perspective become harder to recognize.",
+        "fr": "Sans indices visuels contradictoires, les limites du point de vue narratif deviennent moins perceptibles.",
+        "pt": "Sem indícios visuais contraditórios, torna-se mais difícil reconhecer limites da perspetiva narrativa."
+      },
+      "taxidriver-city/alternative-a": {
+        "nb": "Ekspresjonistisk byfoto former en opplevelse av byen og er ikke nøytral dokumentasjon av dens befolkning.",
+        "en": "Expressionistic city photography shapes an experience of the city and is not neutral evidence about its population.",
+        "fr": "La photographie urbaine expressionniste façonne une expérience de la ville et ne constitue pas une preuve neutre sur sa population.",
+        "pt": "Fotografia urbana expressionista molda uma experiência da cidade e não constitui prova neutra sobre a população."
+      },
+      "taxidriver-city/alternative-b": {
+        "nb": "Fargen i en filmkopi påvirkes av flere ledd og identifiserer ikke alene kamerainnstillingene ved opptak.",
+        "en": "Color in a film print is shaped by several stages and cannot independently identify original camera settings.",
+        "fr": "La couleur d’une copie dépend de plusieurs étapes et n’identifie pas à elle seule les réglages originaux de la caméra.",
+        "pt": "A cor de uma cópia depende de várias etapas e não identifica por si só configurações originais da câmara."
+      },
+      "taxidriver-music/alternative-b": {
+        "nb": "Å gi klipperen hele musikkrediteringen skjuler komponistens selvstendige arbeid og samspillet mellom fagene.",
+        "en": "Crediting the editor for all music obscures the composer's distinct work and the interaction between crafts.",
+        "fr": "Attribuer toute la musique au monteur masque le travail du compositeur et l’interaction des métiers.",
+        "pt": "Creditar toda a música ao montador oculta o trabalho distinto do compositor e a interação entre funções."
+      },
+      "taxidriver-music/alternative-a": {
+        "nb": "Musikk kan uttrykke ømhet, uro eller motsetning uten å bekrefte fortellerens vurderinger.",
+        "en": "Music may express tenderness, unease or contradiction without endorsing the narrator's judgments.",
+        "fr": "La musique peut exprimer tendresse, inquiétude ou contradiction sans confirmer les jugements du narrateur.",
+        "pt": "A música pode expressar ternura, inquietação ou contradição sem confirmar juízos do narrador."
+      }
+    }
+  },
+  "scenario_star_wars_1977": {
+    "reflection": {
+      "nb": "Hvordan kan slitasje i design, samordnet effektarbeid og originale lyder gi en oppdiktet verden en troverdig historie?",
+      "en": "How can wear in design, coordinated effects and original sounds give an invented world a credible history?",
+      "fr": "Comment usure des décors, effets coordonnés et sons originaux donnent-ils une histoire crédible à un monde inventé ?",
+      "pt": "Como podem desgaste no design, efeitos coordenados e sons originais dar uma história credível a um mundo inventado?"
+    },
+    "reference": {
+      "nb": "Design en egen fiktiv hverdagsgjenstand med tegn på bruk. Tegn et effektbilde med felles referanser og lag tre originale lydvarianter for gjenstanden.",
+      "en": "Design an original fictional everyday object showing use. Draw an effects shot with shared references and create three original sound variants for the object.",
+      "fr": "Concevez un objet quotidien fictif original portant des traces d’usage. Dessinez un plan à effets avec références communes et créez trois variantes sonores originales.",
+      "pt": "Crie um objeto quotidiano fictício original com marcas de uso. Desenhe um plano com efeitos e referências comuns e crie três variantes sonoras originais."
+    },
+    "consequences": {
+      "starwars-design/alternative-a": {
+        "nb": "Helt nye overflater kan skjule forskjeller i alder, vedlikehold og bruk som gir en verden visuell historie.",
+        "en": "Entirely pristine surfaces may conceal differences in age, maintenance and use that give a world visual history.",
+        "fr": "Des surfaces toutes neuves peuvent masquer différences d’âge, d’entretien et d’usage qui donnent une histoire visuelle au monde.",
+        "pt": "Superfícies inteiramente novas podem ocultar diferenças de idade, manutenção e uso que dão história visual ao mundo."
+      },
+      "starwars-design/alternative-b": {
+        "nb": "Kopiering av kjente rekvisitter gir mindre læring om hvordan form og slitasje kan fortelle en egen historie.",
+        "en": "Copying recognizable props offers less learning about how form and wear can tell an original story.",
+        "fr": "Copier des accessoires reconnaissables apprend moins sur la façon dont forme et usure racontent une histoire originale.",
+        "pt": "Copiar adereços reconhecíveis ensina menos sobre como forma e desgaste contam uma história original."
+      },
+      "starwars-pipeline/alternative-b": {
+        "nb": "Effekter alene sikrer ikke sammenheng dersom komposisjon og fortellingsrytme ikke er samordnet.",
+        "en": "Effects alone cannot ensure continuity if composition and narrative rhythm are not coordinated.",
+        "fr": "Les effets seuls ne garantissent pas la continuité si composition et rythme narratif ne sont pas coordonnés.",
+        "pt": "Efeitos por si só não garantem continuidade se composição e ritmo narrativo não estiverem coordenados."
+      },
+      "starwars-pipeline/alternative-a": {
+        "nb": "Uavhengige effektbilder kan gi uforenlige målestokker og bevegelsesretninger når scenen klippes sammen.",
+        "en": "Independent effects shots can create incompatible scales and movement directions when edited into a scene.",
+        "fr": "Des plans à effets indépendants peuvent produire des échelles et directions incompatibles au montage.",
+        "pt": "Planos com efeitos independentes podem criar escalas e direções incompatíveis ao montar a cena."
+      },
+      "starwars-soundworld/alternative-a": {
+        "nb": "Én uvedkommende lyd for alle objekter svekker muligheten til å skille materialer og funksjoner auditivt.",
+        "en": "One unrelated sound for every object weakens auditory distinctions between materials and functions.",
+        "fr": "Un même son sans rapport pour tous les objets affaiblit les distinctions auditives entre matières et fonctions.",
+        "pt": "Um som sem relação para todos os objetos enfraquece distinções auditivas entre materiais e funções."
+      },
+      "starwars-soundworld/alternative-b": {
+        "nb": "Kopiering av særegne innspillinger kan kreve tillatelse og erstatter ikke utvikling av et eget lydbibliotek.",
+        "en": "Copying distinctive recordings may require permission and does not replace developing an original sound library.",
+        "fr": "Copier des enregistrements distinctifs peut nécessiter une autorisation et ne remplace pas la création d’une sonothèque originale.",
+        "pt": "Copiar gravações distintivas pode exigir autorização e não substitui criar uma biblioteca sonora original."
+      }
+    }
+  },
+  "scenario_amarcord_1973": {
+    "reflection": {
+      "nb": "Hvordan kan sesonger, tilbakevendende figurer og stiliserte miljøer forme et kollektivt minne?",
+      "en": "How can seasons, recurring characters and stylized settings shape collective memory?",
+      "fr": "Comment saisons, personnages récurrents et décors stylisés façonnent-ils une mémoire collective ?",
+      "pt": "Como podem estações, personagens recorrentes e ambientes estilizados moldar memória coletiva?"
+    },
+    "reference": {
+      "nb": "Tegn tre fiktive årstidsbilder fra samme småby. Gjenta en figur og et fargemotiv; skill oppdiktet satire fra undersøkte historiske forhold.",
+      "en": "Draw three fictional seasonal images of the same small town. Repeat a character and color motif; distinguish invented satire from researched historical conditions.",
+      "fr": "Dessinez trois images saisonnières fictives de la même petite ville. Répétez un personnage et un motif chromatique ; distinguez satire inventée et contexte historique étudié.",
+      "pt": "Desenhe três imagens sazonais fictícias da mesma vila. Repita uma personagem e um motivo cromático; distinga sátira inventada e contexto histórico investigado."
+    },
+    "consequences": {
+      "amarcord-memory/alternative-a": {
+        "nb": "Personlig inspirasjon og oppdiktede minner må skilles fra dokumenterte biografiske hendelser.",
+        "en": "Personal inspiration and invented memories must be distinguished from documented biographical events.",
+        "fr": "L’inspiration personnelle et les souvenirs inventés doivent être distingués des événements biographiques documentés.",
+        "pt": "Inspiração pessoal e memórias inventadas devem distinguir-se de acontecimentos biográficos documentados."
+      },
+      "amarcord-memory/alternative-b": {
+        "nb": "Urelaterte episoder mister forbindelsene som kan skapes gjennom tilbakevendende steder, figurer og årstider.",
+        "en": "Unrelated episodes lose connections created by recurring places, characters and seasons.",
+        "fr": "Des épisodes sans lien perdent les connexions créées par lieux, personnages et saisons récurrents.",
+        "pt": "Episódios sem ligação perdem conexões criadas por lugares, personagens e estações recorrentes."
+      },
+      "amarcord-sets/alternative-b": {
+        "nb": "Uavhengige design- og fotovalg kan gi konflikter mellom kostymer, lys og stiliserte bakgrunner.",
+        "en": "Independent design and photography choices may create conflicts between costumes, light and stylized backgrounds.",
+        "fr": "Des choix indépendants de décor et photographie peuvent créer des conflits entre costumes, lumière et fonds stylisés.",
+        "pt": "Escolhas independentes de cenografia e fotografia podem criar conflitos entre figurinos, luz e fundos estilizados."
+      },
+      "amarcord-sets/alternative-a": {
+        "nb": "Å anta opptak på virkelige steder overalt skjuler studioets dokumenterte rekonstruksjon av byen.",
+        "en": "Assuming location shooting throughout obscures the studio's documented reconstruction of the town.",
+        "fr": "Supposer un tournage entièrement en décors naturels masque la reconstruction documentée de la ville en studio.",
+        "pt": "Presumir filmagem inteiramente em locais reais oculta a reconstrução documentada da vila em estúdio."
+      },
+      "amarcord-history/alternative-a": {
+        "nb": "Karikatur forstørrer trekk for et satirisk formål og kan ikke brukes som nøytral dokumentasjon.",
+        "en": "Caricature exaggerates features for satire and cannot be used as neutral evidence.",
+        "fr": "La caricature amplifie des traits à des fins satiriques et ne constitue pas une preuve neutre.",
+        "pt": "Caricatura exagera traços para fins satíricos e não pode servir como prova neutra."
+      },
+      "amarcord-history/alternative-b": {
+        "nb": "Uten politisk kontekst blir det vanskeligere å forstå hvilke sosiale forestillinger og autoriteter satiren retter seg mot.",
+        "en": "Without political context, it becomes harder to understand which social assumptions and authorities the satire addresses.",
+        "fr": "Sans contexte politique, il devient difficile de comprendre les idées sociales et autorités visées par la satire.",
+        "pt": "Sem contexto político, torna-se difícil compreender pressupostos sociais e autoridades visados pela sátira."
+      }
+    }
+  },
+  "scenario_manila_in_the_claws_of_light_1975": {
+    "reflection": {
+      "nb": "Hvordan kan byens rom, materielle vilkår og samarbeid med skuespillere gi en sosialrealistisk fortelling dybde?",
+      "en": "How can urban space, material conditions and collaboration with performers deepen a social realist narrative?",
+      "fr": "Comment espace urbain, conditions matérielles et collaboration avec les interprètes approfondissent-ils un récit réaliste social ?",
+      "pt": "Como podem espaço urbano, condições materiais e colaboração com intérpretes aprofundar uma narrativa realista social?"
+    },
+    "reference": {
+      "nb": "Tegn en original hverdagsscene med bolig, arbeidsmiljø og en tydelig handlende figur. Planlegg samtykkebasert regi og før en egen logg over utgave og restaurering.",
+      "en": "Storyboard an original everyday scene with housing, work environment and a character with agency. Plan consent-based direction and keep a separate edition and restoration log.",
+      "fr": "Dessinez une scène quotidienne originale avec logement, milieu de travail et personnage autonome. Prévoyez une direction fondée sur le consentement et un registre distinct des éditions et restaurations.",
+      "pt": "Desenhe uma cena quotidiana original com habitação, ambiente de trabalho e personagem com autonomia. Planeie direção baseada em consentimento e registo separado de edições e restauros."
+    },
+    "consequences": {
+      "manilaintheclawsoflight-city/alternative-b": {
+        "nb": "En iscenesatt scene kan formidle sosial erfaring, men dokumenterer ikke alene en virkelig hendelse.",
+        "en": "A staged scene can convey social experience but does not independently document an actual event.",
+        "fr": "Une scène mise en scène peut transmettre une expérience sociale sans documenter à elle seule un événement réel.",
+        "pt": "Uma cena encenada pode transmitir experiência social mas não documenta por si só um acontecimento real."
+      },
+      "manilaintheclawsoflight-city/alternative-a": {
+        "nb": "Pittoresk bakgrunn alene skjuler forholdet mellom byens infrastruktur, arbeid og figurens handlingsrom.",
+        "en": "Picturesque scenery alone obscures relationships between urban infrastructure, work and the character's agency.",
+        "fr": "Un décor pittoresque seul masque les rapports entre infrastructures urbaines, travail et marge d’action du personnage.",
+        "pt": "Cenário pitoresco por si só oculta relações entre infraestrutura urbana, trabalho e autonomia da personagem."
+      },
+      "manilaintheclawsoflight-casting/alternative-a": {
+        "nb": "Deltakere uten profesjonell erfaring kan fortsatt trenge tydelig veiledning og felles forståelse av scenen.",
+        "en": "Participants without professional experience may still need clear direction and shared understanding of the scene.",
+        "fr": "Les participants non professionnels peuvent néanmoins avoir besoin d’indications claires et d’une compréhension commune de la scène.",
+        "pt": "Participantes sem experiência profissional podem precisar de orientação clara e compreensão comum da cena."
+      },
+      "manilaintheclawsoflight-casting/alternative-b": {
+        "nb": "Manglende samtykke undergraver deltakernes autonomi og gjør produksjonen etisk uforsvarlig.",
+        "en": "Lack of consent undermines participant agency and makes production ethically unacceptable.",
+        "fr": "L’absence de consentement compromet l’autonomie des participants et rend la production éthiquement inacceptable.",
+        "pt": "Falta de consentimento compromete autonomia dos participantes e torna a produção eticamente inaceitável."
+      },
+      "manilaintheclawsoflight-versions/alternative-a": {
+        "nb": "Spilletidsforskjeller kan ha flere årsaker; sensur må dokumenteres særskilt før den brukes som forklaring.",
+        "en": "Runtime differences can have several causes; censorship must be documented separately before being used as an explanation.",
+        "fr": "Les écarts de durée peuvent avoir plusieurs causes ; la censure doit être documentée séparément avant de servir d’explication.",
+        "pt": "Diferenças de duração podem ter várias causas; censura deve ser documentada separadamente antes de servir de explicação."
+      },
+      "manilaintheclawsoflight-versions/alternative-b": {
+        "nb": "Restaurering er arbeid med bevarte elementer og må krediteres separat fra den opprinnelige fotograferingen.",
+        "en": "Restoration works with surviving elements and must be credited separately from original cinematography.",
+        "fr": "La restauration travaille sur les éléments conservés et doit être créditée séparément de la photographie originale.",
+        "pt": "Restauro trabalha com elementos preservados e deve ser creditado separadamente da fotografia original."
+      }
+    }
+  },
+  "scenario_the_battle_of_chile_part_i_1975": {
+    "reflection": {
+      "nb": "Hvordan kan kildeproveniens, feltopptak og klipping belyse et historisk dokument uten å skjule usikkerhet?",
+      "en": "How can source provenance, field recording and editing illuminate a historical document without concealing uncertainty?",
+      "fr": "Comment provenance, prises de vues de terrain et montage éclairent-ils un document historique sans masquer l’incertitude ?",
+      "pt": "Como podem proveniência, registo de campo e montagem esclarecer um documento histórico sem ocultar incerteza?"
+    },
+    "reference": {
+      "nb": "Lag en kildelogg for et kort historisk utdrag med opphav, dato, kontekst og ukjente opplysninger. Skill opprinnelig lyd, fortellerkommentar og klipperens sammenstilling.",
+      "en": "Create a source log for a brief historical excerpt with origin, date, context and unknown details. Distinguish original sound, narration and editorial juxtaposition.",
+      "fr": "Créez un registre de sources pour un bref extrait historique avec origine, date, contexte et inconnues. Distinguez son original, commentaire et juxtaposition au montage.",
+      "pt": "Crie um registo de fontes para um breve excerto histórico com origem, data, contexto e incógnitas. Distinga som original, narração e justaposição na montagem."
+    },
+    "consequences": {
+      "thebattleofchileparti-evidence/alternative-a": {
+        "nb": "Et opptak viser et avgrenset utsnitt og kan ikke alene forklare alle historiske årsaker.",
+        "en": "Footage shows a limited view and cannot independently explain all historical causes.",
+        "fr": "Une prise de vues montre un fragment et ne peut expliquer à elle seule toutes les causes historiques.",
+        "pt": "Um registo mostra um recorte limitado e não explica por si só todas as causas históricas."
+      },
+      "thebattleofchileparti-evidence/alternative-b": {
+        "nb": "Uten kontekst kan et arkivutdrag få en betydning som ikke støttes av den opprinnelige situasjonen.",
+        "en": "Without context, an archival excerpt may acquire a meaning unsupported by its original situation.",
+        "fr": "Sans contexte, un extrait d’archive peut acquérir un sens non étayé par la situation originale.",
+        "pt": "Sem contexto, um excerto de arquivo pode ganhar significado não sustentado pela situação original."
+      },
+      "thebattleofchileparti-crew/alternative-a": {
+        "nb": "En regissørkreditering alene skjuler arbeidet med feltopptak, lyd og dokumentarens senere klipping.",
+        "en": "Crediting the director alone obscures field recording, sound and the documentary's later editing.",
+        "fr": "Créditer le seul réalisateur masque prises de vues de terrain, son et montage ultérieur du documentaire.",
+        "pt": "Creditar apenas o realizador oculta registo de campo, som e montagem posterior do documentário."
+      },
+      "thebattleofchileparti-crew/alternative-b": {
+        "nb": "Restaurering bevarer og bearbeider opptak i ettertid; den er ikke en del av den opprinnelige feltregistreringen.",
+        "en": "Restoration preserves and treats footage later; it is not part of the original field capture.",
+        "fr": "La restauration conserve et traite les images ultérieurement ; elle ne fait pas partie de la prise de vues originale.",
+        "pt": "Restauro preserva e trata imagens posteriormente; não faz parte do registo de campo original."
+      },
+      "thebattleofchileparti-sound/alternative-b": {
+        "nb": "En fortellerstemme som skjuler usikkerhet kan gjøre redaksjonelle slutninger til tilsynelatende sikre fakta.",
+        "en": "Narration that erases uncertainty may turn editorial inferences into apparently certain facts.",
+        "fr": "Une narration effaçant l’incertitude peut transformer des déductions éditoriales en faits apparemment certains.",
+        "pt": "Narração que apaga incerteza pode transformar inferências editoriais em factos aparentemente certos."
+      },
+      "thebattleofchileparti-sound/alternative-a": {
+        "nb": "Lyd og bilde fra ulike kilder må ikke framstilles som samtidige uten belegg; det kan skape en uriktig historisk forbindelse.",
+        "en": "Sound and image from different sources must not be presented as simultaneous without evidence; that may create a false historical connection.",
+        "fr": "Son et image de sources différentes ne doivent pas être présentés comme simultanés sans preuve ; cela peut créer un faux lien historique.",
+        "pt": "Som e imagem de fontes diferentes não devem ser apresentados como simultâneos sem prova; isso pode criar uma falsa ligação histórica."
+      }
+    }
+  },
+  "scenario_a_clockwork_orange_1971": {
+    "reflection": {
+      "nb": "Hvordan kan arkitektur, visuell progresjon og musikalsk kontrapunkt forme en kritisk tolkning av filmens uttrykk?",
+      "en": "How can architecture, visual progression and musical counterpoint shape a critical interpretation of cinematic expression?",
+      "fr": "Comment architecture, progression visuelle et contrepoint musical façonnent-ils une interprétation critique de l’expression filmique ?",
+      "pt": "Como podem arquitetura, progressão visual e contraponto musical moldar interpretação crítica da expressão cinematográfica?"
+    },
+    "reference": {
+      "nb": "Tegn en original ufarlig scene i et modernistisk venterom. Prøv tre ulike paletter og sammenlign en rolig og en leken egen lydsekvens; diskuter hvordan uttrykket påvirker tolkningen.",
+      "en": "Storyboard an original benign scene in a modernist waiting room. Try three palettes and compare calm and playful original cues; discuss how expression affects interpretation.",
+      "fr": "Dessinez une scène originale anodine dans une salle d’attente moderniste. Essayez trois palettes et comparez des sons originaux calmes et ludiques ; discutez leur effet sur l’interprétation.",
+      "pt": "Desenhe uma cena original inofensiva numa sala de espera modernista. Experimente três paletas e compare sons originais calmos e lúdicos; discuta o efeito na interpretação."
+    },
+    "consequences": {
+      "aclockworkorange-architecture/alternative-a": {
+        "nb": "Å anta at alle bygninger var studiokonstruksjoner skjuler filmens dokumenterte bruk av eksisterende arkitektur.",
+        "en": "Assuming all buildings were constructed sets obscures the film's documented use of existing architecture.",
+        "fr": "Supposer tous les bâtiments construits en studio masque l’usage documenté de l’architecture existante.",
+        "pt": "Presumir todos os edifícios construídos em estúdio oculta uso documentado de arquitetura existente."
+      },
+      "aclockworkorange-architecture/alternative-b": {
+        "nb": "Uten felles form- og fargereferanser kan forskjellige steder miste sin visuelle forbindelse i fiksjonen.",
+        "en": "Without shared references for form and color, different locations may lose their visual connection in fiction.",
+        "fr": "Sans références communes de forme et de couleur, différents lieux peuvent perdre leur lien visuel dans la fiction.",
+        "pt": "Sem referências comuns de forma e cor, locais diferentes podem perder ligação visual na ficção."
+      },
+      "aclockworkorange-progression/alternative-b": {
+        "nb": "En moderne kopi fastslår ikke alene eksponeringsmålingene eller bearbeidingen ved historiske opptak.",
+        "en": "A modern copy cannot independently establish exposure measurements or processing during historical filming.",
+        "fr": "Une copie moderne n’établit pas à elle seule les mesures d’exposition ou le traitement du tournage historique.",
+        "pt": "Uma cópia moderna não estabelece por si só medições de exposição ou processamento da filmagem histórica."
+      },
+      "aclockworkorange-progression/alternative-a": {
+        "nb": "Uendret visuelt uttrykk reduserer kontrasten mellom fortellingens ulike faser og deres betydning.",
+        "en": "Unchanging visual treatment reduces contrast between narrative phases and their meanings.",
+        "fr": "Un traitement visuel inchangé réduit le contraste entre les phases narratives et leurs significations.",
+        "pt": "Tratamento visual inalterado reduz contraste entre fases narrativas e seus significados."
+      },
+      "aclockworkorange-counterpoint/alternative-a": {
+        "nb": "Musikk som alltid gjentar bildets stemning fjerner muligheten til å skape kritisk avstand gjennom kontrast.",
+        "en": "Music that always duplicates the image's mood removes opportunities for critical distance through contrast.",
+        "fr": "Une musique qui reproduit toujours l’ambiance de l’image supprime la possibilité de distance critique par contraste.",
+        "pt": "Música que sempre duplica ambiente da imagem elimina oportunidades de distância crítica por contraste."
+      },
+      "aclockworkorange-counterpoint/alternative-b": {
+        "nb": "Kopiering av eksisterende innspillinger kan kreve tillatelse og erstatter ikke en selvstendig undersøkelse av musikalsk kontrapunkt.",
+        "en": "Copying existing recordings may require permission and does not replace an independent exploration of musical counterpoint.",
+        "fr": "Copier des enregistrements existants peut nécessiter une autorisation et ne remplace pas une exploration autonome du contrepoint musical.",
+        "pt": "Copiar gravações existentes pode exigir autorização e não substitui exploração autónoma do contraponto musical."
+      }
+    }
+  },
+  "scenario_scenes_from_a_marriage_1974": {
+    "reflection": {
+      "nb": "Hvordan kan episodeform, intimt skuespill og komprimering endre opplevelsen av en relasjon over tid?",
+      "en": "How can episodic form, intimate acting and compression change the experience of a relationship over time?",
+      "fr": "Comment forme épisodique, jeu intime et compression modifient-ils l’expérience d’une relation dans le temps ?",
+      "pt": "Como podem forma episódica, atuação íntima e compressão alterar a experiência de uma relação ao longo do tempo?"
+    },
+    "reference": {
+      "nb": "Skriv tre korte originale samtaler mellom to voksne. Planlegg episodiske vendepunkter og prøv ulike avstander og pauser; tegn en separat komprimert kinoversjon.",
+      "en": "Write three short original conversations between two adults. Plan episodic turning points and test distances and pauses; outline a separate compressed theatrical version.",
+      "fr": "Écrivez trois courtes conversations originales entre deux adultes. Prévoyez les tournants épisodiques et testez distances et pauses ; esquissez une version cinéma condensée distincte.",
+      "pt": "Escreva três conversas originais breves entre dois adultos. Planeie viragens episódicas e teste distâncias e pausas; esboce uma versão de cinema condensada separada."
+    },
+    "consequences": {
+      "scenesfromamarriage-format/alternative-b": {
+        "nb": "En antakelse om stort kinobudsjett skjuler muligheten for en mindre, konsentrert TV-produksjon.",
+        "en": "Assuming a large theatrical budget obscures the possibility of a smaller, concentrated television production.",
+        "fr": "Supposer un grand budget de cinéma masque la possibilité d’une production télévisuelle plus modeste et concentrée.",
+        "pt": "Presumir um grande orçamento cinematográfico oculta a possibilidade de produção televisiva menor e concentrada."
+      },
+      "scenesfromamarriage-format/alternative-a": {
+        "nb": "Urelaterte episoder mister den gradvise utviklingen av forholdet og forbindelsene mellom tidligere og senere samtaler.",
+        "en": "Unrelated episodes lose the gradual development of the relationship and connections between earlier and later conversations.",
+        "fr": "Des épisodes indépendants perdent l’évolution progressive de la relation et les liens entre conversations antérieures et ultérieures.",
+        "pt": "Episódios sem ligação perdem evolução gradual da relação e conexões entre conversas anteriores e posteriores."
+      },
+      "scenesfromamarriage-intimacy/alternative-a": {
+        "nb": "Ekstreme nærbilder som standard kan skjule avstand og kroppslig samspill når scenen trenger et bredere utsnitt.",
+        "en": "Default extreme close-ups may obscure distance and physical interaction when the scene needs wider framing.",
+        "fr": "Des très gros plans systématiques peuvent masquer distance et interaction corporelle lorsque la scène exige un cadre plus large.",
+        "pt": "Grandes planos extremos por defeito podem ocultar distância e interação corporal quando a cena precisa de enquadramento mais amplo."
+      },
+      "scenesfromamarriage-intimacy/alternative-b": {
+        "nb": "Kamerabevegelse erstatter ikke prøver av lytting, pauser og reaksjoner mellom utøverne.",
+        "en": "Camera movement cannot replace rehearsing listening, pauses and reactions between performers.",
+        "fr": "Le mouvement de caméra ne remplace pas la répétition de l’écoute, des pauses et réactions entre interprètes.",
+        "pt": "Movimento de câmara não substitui ensaios de escuta, pausas e reações entre intérpretes."
+      },
+      "scenesfromamarriage-editions/alternative-a": {
+        "nb": "Å likestille TV- og kinoutgaven skjuler hvordan komprimering kan endre utvikling, pauser og rytme.",
+        "en": "Equating television and theatrical editions obscures how compression can alter development, pauses and rhythm.",
+        "fr": "Assimiler versions télévisuelle et cinéma masque comment la compression peut modifier évolution, pauses et rythme.",
+        "pt": "Equiparar edições de televisão e cinema oculta como compressão pode alterar evolução, pausas e ritmo."
+      },
+      "scenesfromamarriage-editions/alternative-b": {
+        "nb": "Materiale utelatt i en kortere utgave er ikke nødvendigvis tapt; det kan være bevart i den lengre serien.",
+        "en": "Material omitted in a shorter edition is not necessarily lost; it may survive in the longer series.",
+        "fr": "Un matériau omis dans une version courte n’est pas nécessairement perdu ; il peut subsister dans la série longue.",
+        "pt": "Material omitido numa edição curta não está necessariamente perdido; pode sobreviver na série longa."
+      }
+    }
   }
 };
 
