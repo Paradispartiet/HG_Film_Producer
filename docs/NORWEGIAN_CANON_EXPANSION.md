@@ -211,3 +211,7 @@ Adds Tokyo Story, Seven Samurai, La Strada, Pather Panchali, Ordet, The Night of
 ### International depth (4.2, batch 20 — 150-workshop milestone)
 
 Adds Touch of Evil, Vertigo, Paisan, The Red Shoes, Sunset Boulevard, Los Olvidados, Ugetsu, A Man Escaped, The 400 Blows, Breathless and Hiroshima mon amour. The international overlay covers 118 films, 708 alternative-specific consequences, 118 reflection prompts and 118 reference strategies (3776 localized texts). Combined with 32 Norwegian canon workshops, this reaches 150 enriched workshops. All 66 new alternative IDs validated against existing postwar workshops. Original questions, answer keys and sources preserved. Runtime and editorial review pending. Remaining international workshops: 496.
+
+### International depth (4.2, batch 21)
+
+Adds L’Avventura, Jules and Jim, Persona, 8½, Contempt, The Leopard, Last Year at Marienbad and The Umbrellas of Cherbourg. The international overlay covers 126 films, 756 alternative-specific consequences, 126 reflection prompts and 126 reference strategies (4032 localized texts). Combined with 32 Norwegian canon workshops, this reaches 158 enriched workshops. All 48 new alternative IDs validated against existing postwar workshops. Original questions, answer keys and sources preserved. Runtime and editorial review pending. Remaining international workshops: 488.

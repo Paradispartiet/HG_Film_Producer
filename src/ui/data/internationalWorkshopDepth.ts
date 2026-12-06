@@ -6143,6 +6143,422 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Uma apresentação sonora restaurada não prova por si só que a música foi composta de novo."
       }
     }
+  },
+  "scenario_l_avventura_1960": {
+    "reflection": {
+      "nb": "Hvordan kan landskap og varighet flytte oppmerksomheten fra en gåte til relasjonene mellom figurene?",
+      "en": "How can landscape and duration redirect attention from a mystery to character relationships?",
+      "fr": "Comment paysage et durée déplacent-ils l’attention de l’énigme vers les relations entre personnages ?",
+      "pt": "Como podem paisagem e duração deslocar a atenção do mistério para as relações entre personagens?"
+    },
+    "reference": {
+      "nb": "Tegn to utsnitt av et fiktivt kystlandskap med ulike avstander mellom figurene. Sammenlign en rask og en langsom klippeversjon, og sett av reserve i en tenkt produksjonsplan.",
+      "en": "Draw two views of a fictional coastal landscape with different distances between figures. Compare fast and slow edits and include contingency in a fictional production plan.",
+      "fr": "Dessinez deux vues d’un littoral fictif avec des distances différentes entre personnages. Comparez montage rapide et lent et prévoyez une réserve dans un planning fictif.",
+      "pt": "Desenhe duas vistas de uma costa fictícia com distâncias distintas entre figuras. Compare montagens rápida e lenta e preveja uma reserva num plano fictício."
+    },
+    "consequences": {
+      "lavventura-space/alternative-b": {
+        "nb": "Rent dekorativt landskap mister muligheten til å uttrykke avstand og isolasjon gjennom plasseringen av figurene.",
+        "en": "Purely decorative landscape loses opportunities to express distance and isolation through figure placement.",
+        "fr": "Un paysage purement décoratif perd la possibilité d’exprimer distance et isolement par la disposition des personnages.",
+        "pt": "Uma paisagem meramente decorativa perde oportunidades de expressar distância e isolamento pela posição das figuras."
+      },
+      "lavventura-space/alternative-a": {
+        "nb": "Forklarende nærbilder kan tydeliggjøre reaksjoner, men skjuler hvordan tomrom og terreng former relasjonene.",
+        "en": "Explanatory close-ups can clarify reactions but obscure how empty space and terrain shape relationships.",
+        "fr": "Des gros plans explicatifs clarifient les réactions mais masquent l’effet du vide et du terrain sur les relations.",
+        "pt": "Grandes planos explicativos podem clarificar reações mas ocultam como vazio e terreno moldam relações."
+      },
+      "lavventura-finance/alternative-a": {
+        "nb": "Uten økonomisk reserve kan et finansieringsavbrudd tvinge fram valg som skader kontinuiteten i planlagte scener.",
+        "en": "Without contingency, a funding interruption may force choices that damage continuity across planned scenes.",
+        "fr": "Sans réserve, une interruption de financement peut imposer des choix nuisant à la continuité des scènes prévues.",
+        "pt": "Sem reserva, uma interrupção de financiamento pode impor escolhas que prejudiquem a continuidade das cenas planeadas."
+      },
+      "lavventura-finance/alternative-b": {
+        "nb": "Oppdiktede kostnadstall gir falsk historisk presisjon; et tydelig merket øvingsbudsjett kan vise prioriteringene.",
+        "en": "Invented costs create false historical precision; a clearly labeled exercise budget can demonstrate priorities.",
+        "fr": "Des coûts inventés créent une fausse précision historique ; un budget d’exercice identifié peut illustrer les priorités.",
+        "pt": "Custos inventados criam falsa precisão histórica; um orçamento de exercício identificado pode demonstrar prioridades."
+      },
+      "lavventura-duration/alternative-a": {
+        "nb": "Stadige forklaringer holder oppmerksomheten fast på mysteriet og kan overskygge endringene mellom figurene.",
+        "en": "Repeated explanations keep attention fixed on the mystery and may overshadow changing relationships.",
+        "fr": "Des explications répétées fixent l’attention sur l’énigme et peuvent éclipser l’évolution des relations.",
+        "pt": "Explicações repetidas fixam atenção no mistério e podem ofuscar mudanças nas relações."
+      },
+      "lavventura-duration/alternative-b": {
+        "nb": "Å fjerne alle pauser og uavklarte gester gir mindre tid til å observere usikkerhet og avstand.",
+        "en": "Removing all pauses and unresolved gestures gives viewers less time to observe uncertainty and distance.",
+        "fr": "Supprimer pauses et gestes irrésolus laisse moins de temps pour observer incertitude et distance.",
+        "pt": "Eliminar pausas e gestos irresolutos deixa menos tempo para observar incerteza e distância."
+      }
+    }
+  },
+  "scenario_jules_and_jim_1962": {
+    "reflection": {
+      "nb": "Hvordan kan fortellerstemme, tidsellipser og bevegelig fotografering forme en litterær adaptasjon?",
+      "en": "How can narration, temporal ellipses and mobile cinematography shape a literary adaptation?",
+      "fr": "Comment narration, ellipses temporelles et caméra mobile façonnent-elles une adaptation littéraire ?",
+      "pt": "Como podem narração, elipses temporais e fotografia móvel moldar uma adaptação literária?"
+    },
+    "reference": {
+      "nb": "Adaptér en egen kort tekst ved å velge tre vendepunkter. Tegn en trygg gruppebevegelse og prøv et originalt lydmotiv som binder to ulike tidsperioder sammen.",
+      "en": "Adapt your own short text by selecting three turning points. Storyboard safe group movement and test an original sound motif linking two periods.",
+      "fr": "Adaptez un texte personnel en sélectionnant trois tournants. Dessinez un mouvement collectif sans danger et testez un motif sonore original reliant deux périodes.",
+      "pt": "Adapte um texto próprio selecionando três pontos de viragem. Desenhe movimento seguro de grupo e teste um motivo sonoro original ligando dois períodos."
+    },
+    "consequences": {
+      "julesandjim-adapt/alternative-a": {
+        "nb": "Lik spilletid for alle dager svekker muligheten til å framheve vendepunkter og komprimere intervaller.",
+        "en": "Equal screen time for every day weakens opportunities to emphasize turning points and compress intervals.",
+        "fr": "Un temps égal pour chaque jour limite la mise en valeur des tournants et la compression des intervalles.",
+        "pt": "Tempo igual para cada dia reduz oportunidades de destacar viragens e comprimir intervalos."
+      },
+      "julesandjim-adapt/alternative-b": {
+        "nb": "Utelatt litterær kreditering skjuler hva filmen bygger på og gjør adaptasjonsvalgene vanskeligere å undersøke.",
+        "en": "Omitting literary credit obscures the film's source and makes adaptation choices harder to examine.",
+        "fr": "Omettre le crédit littéraire masque la source du film et complique l’étude des choix d’adaptation.",
+        "pt": "Omitir crédito literário oculta a fonte do filme e dificulta estudar escolhas de adaptação."
+      },
+      "julesandjim-movement/alternative-a": {
+        "nb": "Isolerte portretter kan vise individuelle uttrykk, men mister gruppens felles rytme og kroppslige samspill.",
+        "en": "Isolated portraits can show individual expression but lose shared rhythm and physical interaction.",
+        "fr": "Des portraits isolés montrent les expressions individuelles mais perdent rythme commun et interaction corporelle.",
+        "pt": "Retratos isolados podem mostrar expressão individual mas perdem ritmo comum e interação física."
+      },
+      "julesandjim-movement/alternative-b": {
+        "nb": "Å tilskrive stilen bare klippingen skjuler hvordan kamerabevegelse og skuespill allerede former materialet før klipp.",
+        "en": "Attributing style solely to editing obscures how camera movement and performance shape material before the edit.",
+        "fr": "Attribuer le style au seul montage masque comment caméra et jeu façonnent le matériau avant montage.",
+        "pt": "Atribuir estilo apenas à montagem oculta como movimento de câmara e atuação moldam material antes da montagem."
+      },
+      "julesandjim-score/alternative-b": {
+        "nb": "En samlet kreditering skjuler forskjellen mellom komponistens musikalske struktur og klipperens organisering av bildene.",
+        "en": "A combined credit obscures the distinction between the composer's musical structure and the editor's organization of images.",
+        "fr": "Un crédit fusionné masque la distinction entre structure musicale du compositeur et organisation des images par le monteur.",
+        "pt": "Um crédito combinado oculta a distinção entre estrutura musical do compositor e organização das imagens pelo montador."
+      },
+      "julesandjim-score/alternative-a": {
+        "nb": "Musikk brukt bare til å skjule klipp mister muligheten til å kontrastere eller forbinde fortellingens ulike tidsperioder.",
+        "en": "Music used only to hide cuts loses opportunities to contrast or connect different narrative periods.",
+        "fr": "Une musique utilisée seulement pour masquer les raccords perd la possibilité de contraster ou relier les périodes du récit.",
+        "pt": "Música usada apenas para ocultar cortes perde oportunidades de contrastar ou ligar períodos narrativos."
+      }
+    }
+  },
+  "scenario_persona_1966": {
+    "reflection": {
+      "nb": "Hvordan kan nærbilder, stillhet og bevisste brudd utfordre publikums opplevelse av identitet og filmens form?",
+      "en": "How can close-ups, silence and deliberate ruptures challenge viewers' experience of identity and cinematic form?",
+      "fr": "Comment gros plans, silence et ruptures délibérées interrogent-ils l’identité et la forme cinématographique ?",
+      "pt": "Como podem grandes planos, silêncio e ruturas deliberadas questionar identidade e forma cinematográfica?"
+    },
+    "reference": {
+      "nb": "Tegn to originale ansiktskomposisjoner med ulikt lys. Prøv en samtale med tale og lytting, og sammenlign et sammenhengende bildeløp med et tydelig markert formbrudd.",
+      "en": "Draw two original facial compositions with contrasting light. Try a conversation with speech and listening, and compare continuous images with a clearly marked formal rupture.",
+      "fr": "Dessinez deux compositions originales de visages aux lumières contrastées. Essayez une conversation avec parole et écoute, puis comparez continuité et rupture formelle clairement marquée.",
+      "pt": "Desenhe duas composições originais de rostos com luz contrastante. Experimente conversa com fala e escuta e compare continuidade e rutura formal claramente marcada."
+    },
+    "consequences": {
+      "persona-faces/alternative-a": {
+        "nb": "Bare oversiktsbilder gir mindre rom for å studere små endringer i ansikt og blikk.",
+        "en": "Only distant shots leave less room to examine subtle changes in faces and gaze.",
+        "fr": "Des plans larges seuls laissent moins de place à l’étude des variations du visage et du regard.",
+        "pt": "Apenas planos afastados deixam menos espaço para estudar pequenas mudanças no rosto e olhar."
+      },
+      "persona-faces/alternative-b": {
+        "nb": "Bildets kontrast kan beskrives, men fastslår ikke alene historiske lysforhold eller eksponeringsmålinger.",
+        "en": "Image contrast can be described but cannot independently establish historical lighting ratios or exposure measurements.",
+        "fr": "Le contraste de l’image peut être décrit sans établir à lui seul les rapports d’éclairage ou mesures d’exposition historiques.",
+        "pt": "O contraste da imagem pode ser descrito mas não estabelece por si só rácios de iluminação ou medições históricas de exposição."
+      },
+      "persona-performance/alternative-b": {
+        "nb": "Ekstra forklaringer kan lukke flertydigheten som oppstår mellom tale, stillhet og lytting.",
+        "en": "Extra explanations can close the ambiguity arising between speech, silence and listening.",
+        "fr": "Des explications supplémentaires peuvent fermer l’ambiguïté née entre parole, silence et écoute.",
+        "pt": "Explicações adicionais podem fechar a ambiguidade entre fala, silêncio e escuta."
+      },
+      "persona-performance/alternative-a": {
+        "nb": "Identiske uttrykk fjerner kontrasten mellom de to framføringene og begrenser mulige tolkninger.",
+        "en": "Identical expressions remove contrast between performances and limit possible interpretations.",
+        "fr": "Des expressions identiques suppriment le contraste entre les jeux et limitent les interprétations possibles.",
+        "pt": "Expressões idênticas eliminam contraste entre atuações e limitam interpretações possíveis."
+      },
+      "persona-rupture/alternative-a": {
+        "nb": "Å jevne ut bruddene fjerner anledningen til å rette oppmerksomheten mot selve filmmediet.",
+        "en": "Smoothing away ruptures removes opportunities to direct attention toward the film medium itself.",
+        "fr": "Lisser les ruptures supprime la possibilité d’attirer l’attention sur le médium cinématographique lui-même.",
+        "pt": "Suavizar ruturas elimina oportunidades de dirigir atenção para o próprio meio cinematográfico."
+      },
+      "persona-rupture/alternative-b": {
+        "nb": "Et iscenesatt formbrudd kan være et fortellergrep; å kalle det en tilfeldig visningsfeil skjuler hensikten.",
+        "en": "A staged formal rupture may be a narrative device; calling it accidental projection failure obscures its purpose.",
+        "fr": "Une rupture formelle mise en scène peut être un procédé narratif ; la qualifier de panne accidentelle masque son intention.",
+        "pt": "Uma rutura formal encenada pode ser recurso narrativo; chamá-la falha acidental de projeção oculta a intenção."
+      }
+    }
+  },
+  "scenario_8_1_2_1963": {
+    "reflection": {
+      "nb": "Hvordan kan tilbakevendende motiver, kostymer og musikk knytte sammen virkelighet, fantasi og subjektiv tid?",
+      "en": "How can recurring motifs, costumes and music connect reality, fantasy and subjective time?",
+      "fr": "Comment motifs récurrents, costumes et musique relient-ils réalité, fantasme et temps subjectif ?",
+      "pt": "Como podem motivos recorrentes, figurinos e música ligar realidade, fantasia e tempo subjetivo?"
+    },
+    "reference": {
+      "nb": "Lag et originalt bildemanus der en hverdagsgjenstand vender tilbake i et drømmebilde. Samordne silhuetter og arkitektur, og prøv et eget lydmotiv mot to forskjellige klipperytmer.",
+      "en": "Create an original storyboard where an everyday object returns in a dream image. Coordinate silhouettes and architecture, and test an original sound motif against two editing rhythms.",
+      "fr": "Créez un storyboard original où un objet quotidien revient dans une image de rêve. Coordonnez silhouettes et architecture et testez un motif sonore original sur deux rythmes de montage.",
+      "pt": "Crie um storyboard original em que um objeto quotidiano regressa numa imagem de sonho. Coordene silhuetas e arquitetura e teste um motivo sonoro original com dois ritmos de montagem."
+    },
+    "consequences": {
+      "812-dream/alternative-a": {
+        "nb": "Faktatekster over alle drømmebilder kan begrense den frie forbindelsen mellom motiver og subjektive erfaringer.",
+        "en": "Factual captions over every dream image can restrict associative links between motifs and subjective experiences.",
+        "fr": "Des légendes factuelles sur chaque rêve peuvent limiter les associations entre motifs et expériences subjectives.",
+        "pt": "Legendas factuais sobre cada sonho podem limitar associações entre motivos e experiências subjetivas."
+      },
+      "812-dream/alternative-b": {
+        "nb": "Uten skift i subjektiv tid mister fortellingen muligheten til å la minner og fantasier avbryte nåtiden.",
+        "en": "Without shifts in subjective time, the narrative loses opportunities for memories and fantasies to interrupt the present.",
+        "fr": "Sans variations du temps subjectif, le récit perd la possibilité de laisser souvenirs et fantasmes interrompre le présent.",
+        "pt": "Sem mudanças no tempo subjetivo, a narrativa perde oportunidades de memórias e fantasias interromperem o presente."
+      },
+      "812-design/alternative-a": {
+        "nb": "Sene kostymevalg kan skape konflikter mellom silhuett, bakgrunn og planlagt lys som allerede er fotografert.",
+        "en": "Late costume choices may create conflicts with silhouettes, backgrounds and planned lighting already photographed.",
+        "fr": "Des choix tardifs de costumes peuvent créer des conflits avec silhouettes, fonds et lumière déjà filmés.",
+        "pt": "Escolhas tardias de figurinos podem criar conflitos com silhuetas, fundos e iluminação já fotografados."
+      },
+      "812-design/alternative-b": {
+        "nb": "Én kreditering skjuler hvordan foto, kostyme og scenografi sammen skaper filmens kontraster.",
+        "en": "A single credit obscures how cinematography, costume and design jointly create the film's contrasts.",
+        "fr": "Un seul crédit masque comment photographie, costumes et décors créent ensemble les contrastes du film.",
+        "pt": "Um único crédito oculta como fotografia, figurinos e cenografia criam conjuntamente os contrastes do filme."
+      },
+      "812-music/alternative-b": {
+        "nb": "Klipperen former bildevarigheten, mens komponisten utvikler musikalsk materiale; å blande rollene skjuler samspillet.",
+        "en": "The editor shapes image duration while the composer develops musical material; conflating roles obscures their interaction.",
+        "fr": "Le monteur façonne la durée des images tandis que le compositeur développe la musique ; confondre les rôles masque leur interaction.",
+        "pt": "O montador molda duração da imagem enquanto o compositor desenvolve material musical; confundir funções oculta interação."
+      },
+      "812-music/alternative-a": {
+        "nb": "Et uendret signal ved alle overganger kan svekke forskjellen mellom ulike fantasier, minner og nåtidsscener.",
+        "en": "An unchanged cue at every transition can weaken distinctions among fantasies, memories and present scenes.",
+        "fr": "Un signal inchangé à chaque transition peut atténuer les différences entre fantasmes, souvenirs et scènes présentes.",
+        "pt": "Uma deixa inalterada em todas as transições pode enfraquecer diferenças entre fantasias, memórias e cenas presentes."
+      }
+    }
+  },
+  "scenario_contempt_1963": {
+    "reflection": {
+      "nb": "Hvordan påvirker kreative forhandlinger, arkitektonisk iscenesettelse og språkversjoner en films uttrykk?",
+      "en": "How do creative negotiation, architectural staging and language versions affect a film's expression?",
+      "fr": "Comment négociation créative, mise en scène architecturale et versions linguistiques influencent-elles l’expression d’un film ?",
+      "pt": "Como afetam negociação criativa, encenação arquitetónica e versões linguísticas a expressão de um filme?"
+    },
+    "reference": {
+      "nb": "Planlegg en fiktiv samtale i en leilighet med to adskilte rom. Vurder et tenkt produsentønske med samtykke og kunstnerisk begrunnelse, og registrer språkversjoner separat.",
+      "en": "Plan a fictional conversation in an apartment with two distinct rooms. Evaluate a fictional producer request with consent and artistic reasoning, and record language versions separately.",
+      "fr": "Planifiez une conversation fictive dans un appartement à deux pièces distinctes. Évaluez une demande fictive de producteur avec consentement et justification artistique, puis notez les versions linguistiques séparément.",
+      "pt": "Planeie uma conversa fictícia num apartamento com duas salas distintas. Avalie um pedido fictício do produtor com consentimento e justificação artística e registe versões linguísticas separadamente."
+    },
+    "consequences": {
+      "contempt-negotiation/alternative-a": {
+        "nb": "Å akseptere alle ønsker uten diskusjon kan sette narrativ sammenheng, kunstneriske valg og deltakernes grenser til side.",
+        "en": "Accepting every request without discussion may compromise narrative coherence, artistic choices and participants' boundaries.",
+        "fr": "Accepter chaque demande sans discussion peut compromettre cohérence narrative, choix artistiques et limites des participants.",
+        "pt": "Aceitar todos os pedidos sem discussão pode comprometer coerência narrativa, escolhas artísticas e limites dos participantes."
+      },
+      "contempt-negotiation/alternative-b": {
+        "nb": "Oppdiktede kontraktsklausuler gjør en dokumentert produksjonskonflikt til en udokumentert juridisk påstand.",
+        "en": "Invented contract clauses turn a documented production conflict into an unsupported legal claim.",
+        "fr": "Des clauses contractuelles inventées transforment un conflit de production documenté en affirmation juridique sans preuve.",
+        "pt": "Cláusulas contratuais inventadas transformam um conflito de produção documentado numa afirmação jurídica sem prova."
+      },
+      "contempt-apartment/alternative-b": {
+        "nb": "Uten blikkretning og romlige forbindelser kan bevegelsene miste den relasjonelle betydningen arkitekturen gir dem.",
+        "en": "Without eyelines and spatial links, movements may lose the relational meaning provided by architecture.",
+        "fr": "Sans regards ni liens spatiaux, les déplacements peuvent perdre leur sens relationnel donné par l’architecture.",
+        "pt": "Sem olhares e ligações espaciais, movimentos podem perder o sentido relacional dado pela arquitetura."
+      },
+      "contempt-apartment/alternative-a": {
+        "nb": "Isolerte nærbilder kan vise reaksjoner, men skjuler avstand, terskler og plassering i det delte rommet.",
+        "en": "Isolated close-ups can show reactions but obscure distance, thresholds and placement within the shared space.",
+        "fr": "Des gros plans isolés montrent les réactions mais masquent distances, seuils et positions dans l’espace partagé.",
+        "pt": "Grandes planos isolados podem mostrar reações mas ocultam distâncias, limiares e posições no espaço partilhado."
+      },
+      "contempt-language/alternative-a": {
+        "nb": "Dubbing kan endre stemmer, timing og språklig samspill; alle utgaver er derfor ikke nødvendigvis lydmessig identiske.",
+        "en": "Dubbing can change voices, timing and linguistic interaction; editions are not necessarily sonically identical.",
+        "fr": "Le doublage peut modifier voix, rythme et interactions linguistiques ; les éditions ne sont donc pas nécessairement identiques au son.",
+        "pt": "Dobragem pode mudar vozes, ritmo e interação linguística; as edições não são necessariamente idênticas no som."
+      },
+      "contempt-language/alternative-b": {
+        "nb": "Tekstespråket viser en oversettelse for publikum, men fastslår ikke alene hvilket språk som ble brukt ved opptak.",
+        "en": "Subtitle language indicates a translation for viewers but does not independently establish the language used during filming.",
+        "fr": "La langue des sous-titres indique une traduction pour le public sans établir à elle seule la langue du tournage.",
+        "pt": "A língua das legendas indica tradução para o público mas não estabelece por si só a língua usada nas filmagens."
+      }
+    }
+  },
+  "scenario_the_leopard_1963": {
+    "reflection": {
+      "nb": "Hvordan kan adaptasjon, kostymekontinuitet og versjonshistorie belyse en historisk fortellings perspektiv?",
+      "en": "How can adaptation, costume continuity and edition history illuminate a historical narrative's perspective?",
+      "fr": "Comment adaptation, continuité des costumes et histoire des versions éclairent-elles le point de vue d’un récit historique ?",
+      "pt": "Como podem adaptação, continuidade de figurinos e história das versões esclarecer a perspetiva de uma narrativa histórica?"
+    },
+    "reference": {
+      "nb": "Velg en egen prosascene med et historisk inspirert selskap. Merk adaptasjonsendringer, tegn en enkel kontinuitetsplan for lys og kostymer og før separate notater om filmutgaver.",
+      "en": "Choose an original prose scene at a historically inspired gathering. Mark adaptation changes, draw a simple lighting and costume continuity plan and keep separate edition notes.",
+      "fr": "Choisissez une scène de prose personnelle dans une réception d’inspiration historique. Marquez les adaptations, dessinez un plan de continuité lumière et costumes et notez séparément les éditions.",
+      "pt": "Escolha uma cena em prosa própria num convívio de inspiração histórica. Marque adaptações, desenhe um plano de continuidade de luz e figurinos e registe edições separadamente."
+    },
+    "consequences": {
+      "theleopard-adapt/alternative-b": {
+        "nb": "Utelatt romankreditering skjuler det litterære grunnlaget og gjør det vanskeligere å identifisere filmens endringer.",
+        "en": "Omitting the novel credit obscures the literary basis and makes the film's changes harder to identify.",
+        "fr": "Omettre le crédit du roman masque la base littéraire et complique l’identification des modifications du film.",
+        "pt": "Omitir crédito do romance oculta a base literária e dificulta identificar mudanças do filme."
+      },
+      "theleopard-adapt/alternative-a": {
+        "nb": "Å presentere nye filmscener som litterære fakta forveksler adaptasjonens egne løsninger med kildeteksten.",
+        "en": "Presenting invented film scenes as literary facts confuses adaptation choices with the source text.",
+        "fr": "Présenter les scènes inventées comme des faits littéraires confond choix d’adaptation et texte source.",
+        "pt": "Apresentar cenas inventadas como factos literários confunde escolhas de adaptação e texto fonte."
+      },
+      "theleopard-ball/alternative-a": {
+        "nb": "Ubegrunnede kostymeskift mellom sammenhengende tagninger kan skape synlige brudd i samme selskapsscene.",
+        "en": "Unmotivated costume changes between matching takes can create visible discontinuities within one gathering scene.",
+        "fr": "Des changements de costumes non motivés entre prises raccordées peuvent créer des ruptures visibles dans la même réception.",
+        "pt": "Mudanças de figurino sem motivação entre tomadas correspondentes podem criar descontinuidades visíveis na mesma cena."
+      },
+      "theleopard-ball/alternative-b": {
+        "nb": "En urealistisk kort plan gir ikke rom for koordinering av ensemble, lys og kontinuitet på tvers av tagninger.",
+        "en": "An unrealistically short schedule leaves no room to coordinate ensemble, lighting and continuity across takes.",
+        "fr": "Un planning irréaliste ne laisse pas de marge pour coordonner ensemble, lumière et continuité entre prises.",
+        "pt": "Um horário irrealisticamente curto não deixa espaço para coordenar elenco, luz e continuidade entre tomadas."
+      },
+      "theleopard-versions/alternative-a": {
+        "nb": "Å tilskrive den amerikanske versjonen restaureringen blander historiske distribusjonsvalg med senere bevaringsarbeid.",
+        "en": "Attributing the American version to restoration confuses historical distribution choices with later preservation work.",
+        "fr": "Attribuer la version américaine à la restauration confond choix historiques de distribution et conservation ultérieure.",
+        "pt": "Atribuir a versão americana ao restauro confunde escolhas históricas de distribuição com preservação posterior."
+      },
+      "theleopard-versions/alternative-b": {
+        "nb": "Spilletid alene viser ikke hvilke scener som mangler; det krever sammenligning av faktisk innhold og utgaveopplysninger.",
+        "en": "Runtime alone cannot identify missing scenes; actual content and edition information must be compared.",
+        "fr": "La durée seule n’identifie pas les scènes manquantes ; il faut comparer contenu réel et données d’édition.",
+        "pt": "Duração por si só não identifica cenas em falta; é necessário comparar conteúdo real e dados das edições."
+      }
+    }
+  },
+  "scenario_last_year_at_marienbad_1961": {
+    "reflection": {
+      "nb": "Hvordan kan en integrert bilde- og lydplan, gjentatt arkitektur og usikker tidsrekkefølge påvirke publikums forståelse av minner?",
+      "en": "How can an integrated image-sound plan, recurring architecture and uncertain chronology affect viewers' understanding of memory?",
+      "fr": "Comment plan image-son intégré, architecture récurrente et chronologie incertaine influencent-ils la compréhension du souvenir ?",
+      "pt": "Como podem plano integrado de imagem e som, arquitetura recorrente e cronologia incerta influenciar a compreensão da memória?"
+    },
+    "reference": {
+      "nb": "Tegn tre varianter av en vandring gjennom en fiktiv korridor med replikk- og lydsignaler. Varier utsnitt og rekkefølge uten å erklære én versjon som historisk fasit.",
+      "en": "Draw three variants of a walk through a fictional corridor with dialogue and sound cues. Vary framing and order without declaring one version historically definitive.",
+      "fr": "Dessinez trois variantes d’une promenade dans un couloir fictif avec répliques et repères sonores. Variez cadrage et ordre sans déclarer une version historiquement définitive.",
+      "pt": "Desenhe três variantes de um passeio num corredor fictício com falas e deixas sonoras. Varie enquadramento e ordem sem declarar uma versão historicamente definitiva."
+    },
+    "consequences": {
+      "lastyearatmarienbad-decoupage/alternative-a": {
+        "nb": "Å utsette lydvalg til distribusjon fjerner muligheten til å planlegge samspillet mellom stemme og bilde allerede i manus.",
+        "en": "Postponing sound decisions until distribution removes opportunities to plan voice-image interaction during writing.",
+        "fr": "Reporter les choix sonores à la distribution supprime la possibilité de prévoir les rapports voix-image dès l’écriture.",
+        "pt": "Adiar escolhas sonoras até à distribuição elimina oportunidades de planear interação voz-imagem durante escrita."
+      },
+      "lastyearatmarienbad-decoupage/alternative-b": {
+        "nb": "En rent dialogbasert beskrivelse skjuler det dokumenterte arbeidet med utsnitt, lyder og bilde-for-bilde-struktur.",
+        "en": "A dialogue-only description obscures documented work on framing, sound and shot-by-shot structure.",
+        "fr": "Une description limitée aux dialogues masque le travail documenté sur cadrages, sons et découpage.",
+        "pt": "Uma descrição limitada ao diálogo oculta o trabalho documentado de enquadramento, som e découpage."
+      },
+      "lastyearatmarienbad-architecture/alternative-a": {
+        "nb": "Forklarende kart i hvert bilde kan oppløse den romlige tvetydigheten som gjentatte korridorer etablerer.",
+        "en": "Explanatory maps in every shot can dissolve spatial ambiguity established by recurring corridors.",
+        "fr": "Des cartes explicatives dans chaque plan peuvent dissoudre l’ambiguïté spatiale créée par les couloirs récurrents.",
+        "pt": "Mapas explicativos em cada plano podem dissolver ambiguidade espacial criada por corredores recorrentes."
+      },
+      "lastyearatmarienbad-architecture/alternative-b": {
+        "nb": "Uten gjentatte rommotiver mister publikum holdepunkter for å sammenligne små endringer mellom sekvensene.",
+        "en": "Without recurring spatial motifs, viewers lose reference points for comparing subtle changes between sequences.",
+        "fr": "Sans motifs spatiaux récurrents, le public perd des repères pour comparer les changements subtils entre séquences.",
+        "pt": "Sem motivos espaciais recorrentes, o público perde referências para comparar mudanças subtis entre sequências."
+      },
+      "lastyearatmarienbad-memory/alternative-b": {
+        "nb": "En entydig kronologi kan gjøre hendelsene enklere å ordne, men fjerner det åpne forholdet mellom forestilling og erindring.",
+        "en": "A definitive chronology can simplify event order but removes the open relationship between imagination and recollection.",
+        "fr": "Une chronologie définitive simplifie l’ordre des événements mais supprime le rapport ouvert entre imagination et souvenir.",
+        "pt": "Uma cronologia definitiva pode simplificar ordem dos acontecimentos mas elimina a relação aberta entre imaginação e recordação."
+      },
+      "lastyearatmarienbad-memory/alternative-a": {
+        "nb": "En fiktiv erindring blir ikke dokumentarisk bevis bare fordi den gjentas eller framstilles overbevisende.",
+        "en": "A fictional recollection does not become documentary evidence merely because it is repeated or presented convincingly.",
+        "fr": "Un souvenir fictif ne devient pas une preuve documentaire parce qu’il est répété ou présenté avec conviction.",
+        "pt": "Uma recordação fictícia não se torna prova documental apenas por ser repetida ou apresentada convincentemente."
+      }
+    }
+  },
+  "scenario_the_umbrellas_of_cherbourg_1964": {
+    "reflection": {
+      "nb": "Hvordan kan sunget dialog, fargepalett og visuell kontinuitet knytte karakterenes relasjoner til skiftende rom?",
+      "en": "How can sung dialogue, color palette and visual continuity connect character relationships to changing spaces?",
+      "fr": "Comment dialogue chanté, palette chromatique et continuité visuelle relient-ils les relations des personnages aux espaces changeants ?",
+      "pt": "Como podem diálogo cantado, paleta cromática e continuidade visual ligar relações das personagens a espaços variáveis?"
+    },
+    "reference": {
+      "nb": "Skriv en kort original sunget samtale med tydelig tidsplan. Tegn to rompaletter og samordne kostymer, bakgrunn og figurbevegelse; noter restaureringshistorie separat fra produksjon.",
+      "en": "Write a short original sung conversation with clear timing. Draw two room palettes and coordinate costume, background and character movement; record restoration history separately from production.",
+      "fr": "Écrivez une courte conversation chantée originale avec durée précise. Dessinez deux palettes de pièces et coordonnez costumes, fonds et mouvements ; notez la restauration séparément de la production.",
+      "pt": "Escreva uma conversa cantada original breve com duração definida. Desenhe duas paletas de salas e coordene figurinos, fundo e movimento; registe restauro separadamente da produção."
+    },
+    "consequences": {
+      "theumbrellasofcherbourg-singing/alternative-a": {
+        "nb": "Å behandle sangen som løs bakgrunnsmusikk skjuler at den bærer selve dialogens informasjon og rytme.",
+        "en": "Treating song as detachable background music obscures that it carries the dialogue's information and rhythm.",
+        "fr": "Traiter le chant comme musique de fond détachable masque qu’il porte information et rythme du dialogue.",
+        "pt": "Tratar canto como música de fundo destacável oculta que transporta informação e ritmo do diálogo."
+      },
+      "theumbrellasofcherbourg-singing/alternative-b": {
+        "nb": "Uten kjent dialogvarighet blir det vanskelig å samordne gester, forflytning og musikalske fraser under prøvene.",
+        "en": "Without known dialogue duration, coordinating gestures, movement and musical phrases during rehearsal becomes difficult.",
+        "fr": "Sans durée connue du dialogue, coordonner gestes, déplacements et phrases musicales aux répétitions devient difficile.",
+        "pt": "Sem duração conhecida do diálogo, coordenar gestos, deslocação e frases musicais durante ensaios torna-se difícil."
+      },
+      "theumbrellasofcherbourg-colour/alternative-b": {
+        "nb": "Å se bort fra fargens fortellerfunksjon skjuler forbindelser mellom figurer, omgivelser og skiftende følelsesmessige situasjoner.",
+        "en": "Ignoring color's narrative function obscures links among characters, settings and changing emotional situations.",
+        "fr": "Ignorer la fonction narrative de la couleur masque les liens entre personnages, décors et situations émotionnelles changeantes.",
+        "pt": "Ignorar função narrativa da cor oculta ligações entre personagens, cenários e situações emocionais variáveis."
+      },
+      "theumbrellasofcherbourg-colour/alternative-a": {
+        "nb": "Uavhengige fargevalg i hver avdeling kan gi utilsiktede konflikter mellom kostymer og rommenes visuelle mønstre.",
+        "en": "Independent color choices in each department may create unintended conflicts between costumes and spatial patterns.",
+        "fr": "Des choix chromatiques indépendants peuvent créer des conflits involontaires entre costumes et motifs spatiaux.",
+        "pt": "Escolhas cromáticas independentes podem criar conflitos involuntários entre figurinos e padrões espaciais."
+      },
+      "theumbrellasofcherbourg-restoration/alternative-a": {
+        "nb": "En restaurert fargebalanse kan analyseres visuelt, men fastslår ikke alene hvordan scenen opprinnelig ble belyst.",
+        "en": "Restored color balance can be analyzed visually but cannot independently establish original scene lighting.",
+        "fr": "L’équilibre chromatique restauré peut être analysé visuellement sans établir à lui seul l’éclairage original.",
+        "pt": "Equilíbrio cromático restaurado pode ser analisado visualmente mas não estabelece por si só iluminação original."
+      },
+      "theumbrellasofcherbourg-restoration/alternative-b": {
+        "nb": "Digital restaurering er en senere behandling av bevart materiale og må skilles fra den opprinnelige innspillingen.",
+        "en": "Digital restoration is later treatment of surviving materials and must be distinguished from the original shoot.",
+        "fr": "La restauration numérique est un traitement ultérieur des matériaux conservés, distinct du tournage original.",
+        "pt": "Restauro digital é tratamento posterior de materiais preservados e deve distinguir-se da filmagem original."
+      }
+    }
   }
 };
 
