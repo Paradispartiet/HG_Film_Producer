@@ -191,3 +191,7 @@ Adds Häxan, The Phantom Carriage, The Jazz Singer, Blackmail and Applause. The 
 ### International depth (4.2, batch 15)
 
 Adds The Neighbor's Wife and Mine, The Broadway Melody, Under the Roofs of Paris, Enthusiasm and The Blue Angel. The international atlas overlay now covers 75 films with 450 alternative-specific consequences, 75 reflection prompts and 75 integrated reference strategies (2400 localized texts). Combined with the 32 Norwegian canon workshops, this reaches 107 enriched workshops. Original questions, answers and source records remain unchanged. Direct validation of new entries against existing alternative IDs completed; runtime and editorial review pending. Remaining international atlas workshops: 539.
+
+### International depth (4.2, batch 16)
+
+Adds M, City Lights, The Public Enemy, Dracula, 42nd Street, Scarface, It Happened One Night and Top Hat. The international atlas overlay now covers 83 films with 498 alternative-specific consequences, 83 reflection prompts and 83 integrated reference strategies (2656 localized texts). Combined with the 32 Norwegian canon workshops, this reaches 115 enriched workshops. Original questions, answers and source records remain unchanged. All 48 new alternative IDs validated directly against the existing workshops; runtime and editorial review pending. Remaining international atlas workshops: 531.
