@@ -6975,6 +6975,422 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Um boletim que apenas repete a ação visível perde a oportunidade de ampliar a perspetiva narrativa."
       }
     }
+  },
+  "scenario_2001_a_space_odyssey_1968": {
+    "reflection": {
+      "nb": "Hvordan kan fortelling, perspektiv og visuelle effekter utvikles sammen?",
+      "en": "How can story, perspective and visual effects develop together?",
+      "fr": "Comment récit, perspective et effets visuels peuvent-ils se développer ensemble ?",
+      "pt": "Como podem narrativa, perspetiva e efeitos visuais desenvolver-se em conjunto?"
+    },
+    "reference": {
+      "nb": "Tegn en original fiktiv romstasjon i to målestokker. Sammenlign perspektiv, lys og bevegelse, og revider historien etter hva testen viser.",
+      "en": "Draw an original fictional space station at two scales. Compare perspective, lighting and movement, then revise the story in light of the test.",
+      "fr": "Dessinez une station spatiale fictive originale à deux échelles. Comparez perspective, lumière et mouvement, puis révisez le récit selon le test.",
+      "pt": "Desenhe uma estação espacial fictícia original em duas escalas. Compare perspetiva, luz e movimento e reveja a narrativa segundo o teste."
+    },
+    "consequences": {
+      "2001aspaceodyssey-development/alternative-b": {
+        "nb": "Én forfatterkreditering skjuler samarbeidet mellom litterær utvikling og filmisk utprøving.",
+        "en": "A single author credit obscures collaboration between literary development and cinematic experimentation.",
+        "fr": "Un seul crédit d’auteur masque la collaboration entre développement littéraire et expérimentation filmique.",
+        "pt": "Um único crédito de autoria oculta a colaboração entre desenvolvimento literário e experimentação cinematográfica."
+      },
+      "2001aspaceodyssey-development/alternative-a": {
+        "nb": "Fastlåste bilder før fortellingen utvikles kan gjøre senere narrative endringer unødvendig kostbare.",
+        "en": "Locking visuals before story development can make later narrative revisions unnecessarily costly.",
+        "fr": "Figer les images avant le développement du récit peut rendre les révisions ultérieures inutilement coûteuses.",
+        "pt": "Fixar imagens antes de desenvolver a narrativa pode tornar revisões posteriores desnecessariamente dispendiosas."
+      },
+      "2001aspaceodyssey-effects/alternative-a": {
+        "nb": "Utestede miniatyrbilder kan ha uforenlige perspektiver og målestokker.",
+        "en": "Untested miniature images may have incompatible perspectives and scales.",
+        "fr": "Des images de maquettes non testées peuvent présenter des perspectives et échelles incompatibles.",
+        "pt": "Imagens de miniaturas não testadas podem ter perspetivas e escalas incompatíveis."
+      },
+      "2001aspaceodyssey-effects/alternative-b": {
+        "nb": "Uten felles visuelle referanser kan effekter og skuespillerbilder oppleves som adskilte verdener.",
+        "en": "Without shared visual references, effects and live action may appear to belong to separate worlds.",
+        "fr": "Sans références visuelles communes, effets et prises de vues réelles peuvent sembler appartenir à des univers distincts.",
+        "pt": "Sem referências visuais comuns, efeitos e ação real podem parecer pertencer a mundos distintos."
+      },
+      "2001aspaceodyssey-format/alternative-a": {
+        "nb": "Et detaljrikt visningsformat kan gjøre uferdige overflater mer synlige, ikke skjule dem.",
+        "en": "A detailed presentation format can make unfinished surfaces more visible rather than conceal them.",
+        "fr": "Un format de projection détaillé peut rendre les surfaces inachevées plus visibles au lieu de les cacher.",
+        "pt": "Um formato de exibição detalhado pode tornar superfícies inacabadas mais visíveis em vez de as ocultar."
+      },
+      "2001aspaceodyssey-format/alternative-b": {
+        "nb": "Uten kameratester vet man mindre om hvordan scenografi, eksponering og visningsformat virker sammen.",
+        "en": "Without camera tests, less is known about how design, exposure and presentation format interact.",
+        "fr": "Sans essais caméra, on connaît moins bien l’interaction entre décor, exposition et format de projection.",
+        "pt": "Sem testes de câmara, conhece-se menos a interação entre cenografia, exposição e formato de exibição."
+      }
+    }
+  },
+  "scenario_the_godfather_1972": {
+    "reflection": {
+      "nb": "Hvordan kan casting, dempet fargepalett og tilbakevendende musikk uttrykke skiftende familierelasjoner?",
+      "en": "How can casting, a muted palette and recurring music express changing family relationships?",
+      "fr": "Comment casting, palette sourde et musique récurrente expriment-ils des relations familiales changeantes ?",
+      "pt": "Como podem elenco, paleta discreta e música recorrente expressar relações familiares em mudança?"
+    },
+    "reference": {
+      "nb": "Planlegg en original familiemiddag med rolleprøver, to portrettstudier med ulik eksponering og et eget musikalsk motiv som endres med synsvinkelen.",
+      "en": "Plan an original family dinner with auditions, two portrait studies with different exposure and an original musical motif changing with viewpoint.",
+      "fr": "Planifiez un dîner familial original avec essais de rôles, deux portraits aux expositions différentes et un motif musical original variant selon le point de vue.",
+      "pt": "Planeie um jantar familiar original com audições, dois retratos com exposições distintas e um motivo musical original que varia com a perspetiva."
+    },
+    "consequences": {
+      "thegodfather-casting/alternative-a": {
+        "nb": "Stjernestatus alene sier lite om samspill, karaktertolkning og egnethet for den konkrete rollen.",
+        "en": "Star status alone says little about ensemble interaction, characterization and suitability for the role.",
+        "fr": "La célébrité seule renseigne peu sur le jeu collectif, l’interprétation et l’adéquation au rôle.",
+        "pt": "Estatuto de estrela por si só diz pouco sobre interação, interpretação e adequação ao papel."
+      },
+      "thegodfather-casting/alternative-b": {
+        "nb": "Oppdiktede kontraktsvilkår gir falsk presisjon om de dokumenterte castingkonfliktene.",
+        "en": "Invented contract terms create false precision about documented casting disputes.",
+        "fr": "Des clauses inventées donnent une fausse précision aux conflits de casting documentés.",
+        "pt": "Cláusulas inventadas criam falsa precisão sobre conflitos de elenco documentados."
+      },
+      "thegodfather-palette/alternative-a": {
+        "nb": "Lik lyshet i alle skygger kan fjerne visuelle kontraster som former ansiktets uttrykk og rommets atmosfære.",
+        "en": "Equal brightness in all shadows can erase contrasts shaping facial expression and atmosphere.",
+        "fr": "Une luminosité égale dans toutes les ombres peut effacer les contrastes façonnant visages et atmosphère.",
+        "pt": "Brilho igual em todas as sombras pode apagar contrastes que moldam expressão facial e atmosfera."
+      },
+      "thegodfather-palette/alternative-b": {
+        "nb": "En restaurert bildefil fastslår ikke alene de opprinnelige lysmålingene på settet.",
+        "en": "A restored image alone cannot establish original on-set lighting measurements.",
+        "fr": "Une image restaurée ne suffit pas à établir les mesures d’éclairage originales du plateau.",
+        "pt": "Uma imagem restaurada não basta para estabelecer medições de iluminação originais no cenário."
+      },
+      "thegodfather-music/alternative-b": {
+        "nb": "Å kreditere fotografen for musikken skjuler komponistens selvstendige bidrag.",
+        "en": "Crediting the cinematographer for music obscures the composer's distinct contribution.",
+        "fr": "Créditer le chef opérateur pour la musique masque l’apport distinct du compositeur.",
+        "pt": "Creditar o diretor de fotografia pela música oculta o contributo distinto do compositor."
+      },
+      "thegodfather-music/alternative-a": {
+        "nb": "Et identisk motiv overalt mister muligheten til å skifte følelsesmessig betydning med scenens perspektiv.",
+        "en": "An identical cue everywhere loses opportunities to change emotional meaning with scene perspective.",
+        "fr": "Un motif identique partout perd la possibilité de changer de sens émotionnel selon le point de vue.",
+        "pt": "Um motivo idêntico em todo o lado perde oportunidades de mudar de sentido emocional conforme a perspetiva."
+      }
+    }
+  },
+  "scenario_touki_bouki_1973": {
+    "reflection": {
+      "nb": "Hvordan kan assosiativ montasje og gjentatte lyder uttrykke lengsel, samtidig som produksjonsvilkår og kildeuenighet dokumenteres?",
+      "en": "How can associative montage and recurring sounds express longing while production conditions and source disagreements are documented?",
+      "fr": "Comment montage associatif et sons récurrents expriment-ils le désir tout en documentant conditions de production et divergences des sources ?",
+      "pt": "Como podem montagem associativa e sons recorrentes expressar desejo enquanto se documentam condições de produção e divergências das fontes?"
+    },
+    "reference": {
+      "nb": "Lag en original bildeserie om en tenkt reise med et lydmotiv som vender tilbake. Kartlegg etterarbeidets avhengigheter og før ulike fotografkrediteringer med kilde.",
+      "en": "Create an original image sequence about an imagined journey with a recurring sound motif. Map postproduction dependencies and log conflicting cinematography credits with their sources.",
+      "fr": "Créez une série d’images originales sur un voyage imaginé avec un motif sonore récurrent. Cartographiez les dépendances de postproduction et notez les crédits photo divergents avec leurs sources.",
+      "pt": "Crie uma sequência original de imagens sobre uma viagem imaginada com motivo sonoro recorrente. Mapeie dependências de pós-produção e registe créditos de fotografia divergentes com as fontes."
+    },
+    "consequences": {
+      "toukibouki-montage/alternative-a": {
+        "nb": "Et krav om synlig lydkilde fjerner muligheten til å forbinde ulike bilder gjennom et tilbakevendende lydmotiv.",
+        "en": "Requiring a visible sound source removes opportunities to connect different images through recurring sound.",
+        "fr": "Exiger une source sonore visible supprime la possibilité de relier des images par un son récurrent.",
+        "pt": "Exigir uma fonte sonora visível elimina oportunidades de ligar imagens através de som recorrente."
+      },
+      "toukibouki-montage/alternative-b": {
+        "nb": "Bokstavelige bildetekster kan lukke assosiasjoner som ellers får utvikle seg hos publikum.",
+        "en": "Literal captions may close associations that otherwise develop in viewers' minds.",
+        "fr": "Des légendes littérales peuvent fermer les associations que le public construirait lui-même.",
+        "pt": "Legendas literais podem fechar associações que o público desenvolveria por si."
+      },
+      "toukibouki-infrastructure/alternative-b": {
+        "nb": "Tekniske avhengigheter avgjør ikke kunstnerisk opphav; en slik slutning undergraver senegalesisk filmskaping.",
+        "en": "Technical dependencies do not determine artistic authorship; that inference undermines Senegalese filmmaking.",
+        "fr": "Les dépendances techniques ne déterminent pas l’auteur artistique ; cette déduction minimise la création sénégalaise.",
+        "pt": "Dependências técnicas não determinam autoria artística; essa inferência desvaloriza a criação senegalesa."
+      },
+      "toukibouki-infrastructure/alternative-a": {
+        "nb": "Lokale opptak garanterer ikke tilgang til laboratorier eller etterarbeid på samme sted.",
+        "en": "Local filming does not guarantee access to laboratories or postproduction in the same place.",
+        "fr": "Un tournage local ne garantit pas l’accès aux laboratoires ou à la postproduction au même endroit.",
+        "pt": "Filmagem local não garante acesso a laboratórios ou pós-produção no mesmo lugar."
+      },
+      "toukibouki-credits/alternative-a": {
+        "nb": "Å fjerne motstridende krediteringer skjuler kildeuenigheten fremfor å løse den.",
+        "en": "Erasing conflicting credits conceals the source disagreement rather than resolving it.",
+        "fr": "Effacer les crédits contradictoires dissimule le désaccord des sources au lieu de le résoudre.",
+        "pt": "Apagar créditos contraditórios oculta a divergência das fontes em vez de a resolver."
+      },
+      "toukibouki-credits/alternative-b": {
+        "nb": "Navnelister alene fastslår ikke hvem som fotograferte en bestemt scene.",
+        "en": "Names alone cannot establish who photographed a particular scene.",
+        "fr": "Les noms seuls ne permettent pas d’établir qui a photographié une scène précise.",
+        "pt": "Nomes por si só não estabelecem quem fotografou uma cena específica."
+      }
+    }
+  },
+  "scenario_aguirre_the_wrath_of_god_1972": {
+    "reflection": {
+      "nb": "Hvordan kan landskap, sikker produksjonsplanlegging og atmosfærisk lyd forme en fortelling om menneskets forhold til omgivelsene?",
+      "en": "How can landscape, safe production planning and atmospheric sound shape a narrative about people and their environment?",
+      "fr": "Comment paysage, planification sûre et son atmosphérique façonnent-ils un récit sur les humains et leur environnement ?",
+      "pt": "Como podem paisagem, planeamento seguro e som atmosférico moldar uma narrativa sobre pessoas e ambiente?"
+    },
+    "reference": {
+      "nb": "Tegn en trygg fiktiv naturvandring fra oversiktsbilde til nærmere utsnitt. Lag en værreserve og sammenlign et originalt atmosfærisk lydmotiv med naturlyd.",
+      "en": "Storyboard a safe fictional nature walk from wide to closer views. Plan weather contingency and compare an original atmospheric cue with natural sound.",
+      "fr": "Dessinez une promenade fictive sûre, du plan large au cadrage rapproché. Prévoyez une réserve météo et comparez un motif atmosphérique original aux sons naturels.",
+      "pt": "Desenhe um passeio fictício seguro, de plano amplo a enquadramento próximo. Planeie reserva meteorológica e compare um motivo atmosférico original com sons naturais."
+    },
+    "consequences": {
+      "aguirrethewrathofgod-logistics/alternative-a": {
+        "nb": "Å ignorere vær og transport kan gjøre en stedstilpasset plan urealistisk og sette sikkerheten under press.",
+        "en": "Ignoring weather and transport can make a location plan unrealistic and put safety under pressure.",
+        "fr": "Ignorer météo et transport peut rendre un planning irréaliste et compromettre la sécurité.",
+        "pt": "Ignorar clima e transporte pode tornar o plano irrealista e comprometer a segurança."
+      },
+      "aguirrethewrathofgod-logistics/alternative-b": {
+        "nb": "Landskapets utseende fastslår ikke historiske utgifter til transport, opphold eller utstyr.",
+        "en": "The appearance of a landscape cannot establish historical transport, accommodation or equipment costs.",
+        "fr": "L’apparence du paysage ne permet pas d’établir les coûts historiques de transport, logement ou matériel.",
+        "pt": "A aparência da paisagem não estabelece custos históricos de transporte, alojamento ou equipamento."
+      },
+      "aguirrethewrathofgod-landscape/alternative-a": {
+        "nb": "Isolerte ansikter viser reaksjoner, men kan miste kontrasten mellom menneskelig størrelse og landskapets omfang.",
+        "en": "Isolated faces show reactions but may lose the contrast between human scale and the extent of the landscape.",
+        "fr": "Des visages isolés montrent les réactions mais peuvent perdre le contraste entre échelle humaine et immensité du paysage.",
+        "pt": "Rostos isolados mostram reações mas podem perder o contraste entre escala humana e dimensão da paisagem."
+      },
+      "aguirrethewrathofgod-landscape/alternative-b": {
+        "nb": "Å anta kunstig bakgrunn for alle bilder skjuler de dokumenterte opptakene på virkelige steder.",
+        "en": "Assuming artificial backgrounds for every shot obscures documented location photography.",
+        "fr": "Supposer des fonds artificiels pour tous les plans masque les prises de vues en lieux réels documentées.",
+        "pt": "Presumir fundos artificiais em todos os planos oculta filmagens documentadas em locais reais."
+      },
+      "aguirrethewrathofgod-atmosphere/alternative-b": {
+        "nb": "En fotografkreditering for musikken skjuler det selvstendige arbeidet med lyd og komposisjon.",
+        "en": "A cinematography credit for music obscures the distinct work of sound and composition.",
+        "fr": "Un crédit photo pour la musique masque le travail distinct du son et de la composition.",
+        "pt": "Um crédito de fotografia para a música oculta o trabalho distinto de som e composição."
+      },
+      "aguirrethewrathofgod-atmosphere/alternative-a": {
+        "nb": "Musikk som bare gjentar synlig bevegelse mister muligheten til å gi landskapet en selvstendig stemning.",
+        "en": "Music that merely duplicates visible movement loses the opportunity to give the landscape a distinct atmosphere.",
+        "fr": "Une musique qui reproduit seulement le mouvement visible perd la possibilité de donner au paysage une atmosphère propre.",
+        "pt": "Música que apenas duplica movimento visível perde a oportunidade de dar à paisagem uma atmosfera própria."
+      }
+    }
+  },
+  "scenario_mean_streets_1973": {
+    "reflection": {
+      "nb": "Hvordan kan personlige observasjoner, sammenhengende byrom og populærmusikk bli til et selvstendig filmspråk?",
+      "en": "How can personal observation, coherent urban space and popular music become a distinct cinematic language?",
+      "fr": "Comment observations personnelles, espace urbain cohérent et musique populaire deviennent-ils un langage filmique singulier ?",
+      "pt": "Como podem observação pessoal, espaço urbano coerente e música popular tornar-se uma linguagem cinematográfica própria?"
+    },
+    "reference": {
+      "nb": "Skriv en fiktiv vennskapssamtale basert på en generell observasjon. Match to tenkte gater med kontinuitetsskisser og prøv en egen eller klarert musikksekvens.",
+      "en": "Write a fictional conversation between friends based on a general observation. Match two fictional streets with continuity sketches and try an original or cleared music cue.",
+      "fr": "Écrivez une conversation fictive entre amis fondée sur une observation générale. Raccordez deux rues fictives par des croquis de continuité et essayez une musique originale ou autorisée.",
+      "pt": "Escreva uma conversa fictícia entre amigos baseada numa observação geral. Ligue duas ruas fictícias com esboços de continuidade e experimente música original ou autorizada."
+    },
+    "consequences": {
+      "meanstreets-screenplay/alternative-a": {
+        "nb": "Personlig inspirasjon gjør ikke oppdiktede hendelser til bekreftede biografiske minner.",
+        "en": "Personal inspiration does not make fictional events verified biographical memories.",
+        "fr": "L’inspiration personnelle ne transforme pas les événements fictifs en souvenirs biographiques vérifiés.",
+        "pt": "Inspiração pessoal não transforma acontecimentos fictícios em memórias biográficas verificadas."
+      },
+      "meanstreets-screenplay/alternative-b": {
+        "nb": "Utelatt medforfatterkreditering skjuler samarbeid og gjør manusets utvikling vanskeligere å følge.",
+        "en": "Omitting co-writer credit obscures collaboration and makes script development harder to trace.",
+        "fr": "Omettre le crédit du coscénariste masque la collaboration et complique le suivi du développement.",
+        "pt": "Omitir crédito do coargumentista oculta colaboração e dificulta seguir o desenvolvimento do argumento."
+      },
+      "meanstreets-locations/alternative-b": {
+        "nb": "Ulike innganger og retninger kan gi romlige brudd når bilder fra forskjellige steder skal forestille én gate.",
+        "en": "Different entrances and directions can create spatial discontinuities when different locations represent one street.",
+        "fr": "Des entrées et directions différentes peuvent créer des ruptures spatiales lorsque plusieurs lieux représentent une rue.",
+        "pt": "Entradas e direções distintas podem criar descontinuidades espaciais quando locais diferentes representam uma rua."
+      },
+      "meanstreets-locations/alternative-a": {
+        "nb": "Å likestille fortellingsby og opptaksby skjuler dokumentert bruk av flere geografiske produksjonsmiljøer.",
+        "en": "Equating story city and filming city obscures documented use of multiple production locations.",
+        "fr": "Assimiler ville du récit et ville de tournage masque l’utilisation documentée de plusieurs lieux de production.",
+        "pt": "Equiparar cidade narrativa e cidade de filmagem oculta o uso documentado de vários locais de produção."
+      },
+      "meanstreets-jukebox/alternative-a": {
+        "nb": "Listeplassering sier lite om hvordan musikkens rytme og karakter passer til en bestemt gest eller scene.",
+        "en": "Chart position says little about how musical rhythm and character suit a particular gesture or scene.",
+        "fr": "Le classement musical renseigne peu sur l’adéquation du rythme et du caractère à un geste ou une scène.",
+        "pt": "Posição nas tabelas diz pouco sobre como ritmo e caráter musical se adequam a um gesto ou cena."
+      },
+      "meanstreets-jukebox/alternative-b": {
+        "nb": "En eksisterende innspilling kan kreve tillatelser til både komposisjon og master; manglende klarering kan hindre distribusjon.",
+        "en": "An existing recording may require composition and master permissions; missing clearance can prevent distribution.",
+        "fr": "Un enregistrement existant peut nécessiter des autorisations pour composition et master ; leur absence peut empêcher la distribution.",
+        "pt": "Uma gravação existente pode exigir autorizações de composição e master; a sua ausência pode impedir distribuição."
+      }
+    }
+  },
+  "scenario_the_spirit_of_the_beehive_1973": {
+    "reflection": {
+      "nb": "Hvordan kan barnets perspektiv, historiske utelatelser og sparsom lyd uttrykke en verden som ikke forklares fullt ut?",
+      "en": "How can a child's viewpoint, historical omissions and sparse sound express a world that is not fully explained?",
+      "fr": "Comment regard enfantin, omissions historiques et son épuré expriment-ils un monde qui n’est pas entièrement expliqué ?",
+      "pt": "Como podem perspetiva infantil, omissões históricas e som discreto expressar um mundo não totalmente explicado?"
+    },
+    "reference": {
+      "nb": "Tegn et ufarlig barneperspektiv på et tomt rom. Bruk alderspassende regi, undersøk tidsdetaljer og sammenlign stillhet med forklarende dialog.",
+      "en": "Draw a benign child’s viewpoint of an empty room. Use age-appropriate direction, research period details and compare silence with explanatory dialogue.",
+      "fr": "Dessinez le regard anodin d’un enfant sur une pièce vide. Utilisez une direction adaptée à l’âge, étudiez les détails d’époque et comparez silence et dialogue explicatif.",
+      "pt": "Desenhe uma perspetiva infantil inofensiva de uma sala vazia. Use direção adequada à idade, investigue detalhes de época e compare silêncio e diálogo explicativo."
+    },
+    "consequences": {
+      "thespiritofthebeehive-child/alternative-b": {
+        "nb": "Å overse barnets trygghet kan skape unødig belastning og svekke tilliten som godt skuespillerarbeid krever.",
+        "en": "Ignoring a child's comfort can cause unnecessary distress and undermine the trust needed for good performance.",
+        "fr": "Ignorer le bien-être de l’enfant peut causer une détresse inutile et fragiliser la confiance nécessaire au jeu.",
+        "pt": "Ignorar o conforto da criança pode causar sofrimento desnecessário e enfraquecer a confiança necessária à atuação."
+      },
+      "thespiritofthebeehive-child/alternative-a": {
+        "nb": "Å skape forvirring mellom fiksjon og virkelighet er ikke nødvendig for en troverdig framføring; tydelig forklaring gir tryggere samarbeid.",
+        "en": "Confusing fiction and reality is unnecessary for credible acting; clear explanation supports safer collaboration.",
+        "fr": "Confondre fiction et réalité n’est pas nécessaire à un jeu crédible ; une explication claire favorise une collaboration plus sûre.",
+        "pt": "Confundir ficção e realidade não é necessário para atuação credível; explicação clara favorece colaboração segura."
+      },
+      "thespiritofthebeehive-history/alternative-a": {
+        "nb": "Å blande handlingens år med produksjonsåret skjuler forskjellen mellom historisk miljø og filmens egen samtid.",
+        "en": "Conflating story year with production year obscures the difference between historical setting and the film's own era.",
+        "fr": "Confondre année du récit et année de production masque la différence entre cadre historique et époque du film.",
+        "pt": "Confundir ano narrativo e ano de produção oculta diferença entre ambiente histórico e época do filme."
+      },
+      "thespiritofthebeehive-history/alternative-b": {
+        "nb": "En historieleksjon ved hver tvetydighet kan overskygge barnets begrensede kunnskap og publikums egen tolkning.",
+        "en": "A history lecture at every ambiguity can overshadow the child's limited knowledge and viewers' own interpretation.",
+        "fr": "Une leçon d’histoire à chaque ambiguïté peut éclipser le savoir limité de l’enfant et l’interprétation du public.",
+        "pt": "Uma lição de história em cada ambiguidade pode ofuscar o conhecimento limitado da criança e interpretação do público."
+      },
+      "thespiritofthebeehive-silence/alternative-a": {
+        "nb": "Forklaring i alle pauser kan fjerne betydningen av blikk, venting og det som forblir usagt.",
+        "en": "Explanation in every pause can erase the meaning of glances, waiting and what remains unsaid.",
+        "fr": "Expliquer chaque pause peut effacer le sens des regards, de l’attente et du non-dit.",
+        "pt": "Explicar cada pausa pode apagar o significado dos olhares, da espera e do que fica por dizer."
+      },
+      "thespiritofthebeehive-silence/alternative-b": {
+        "nb": "Maksimal bakgrunnslyd kan maskere enkelte små lyder som ellers ville fått dramatisk betydning.",
+        "en": "Maximizing background sound can mask subtle cues that would otherwise gain dramatic meaning.",
+        "fr": "Maximiser les sons de fond peut masquer des indices subtils qui prendraient autrement un sens dramatique.",
+        "pt": "Maximizar sons de fundo pode mascarar sinais subtis que ganhariam significado dramático."
+      }
+    }
+  },
+  "scenario_ali_fear_eats_the_soul_1974": {
+    "reflection": {
+      "nb": "Hvordan kan døråpninger, gruppeplassering og behersket skuespill gjøre sosial avstand synlig uten å redusere mennesker til typer?",
+      "en": "How can doorways, group placement and restrained acting make social distance visible without reducing people to types?",
+      "fr": "Comment portes, disposition des groupes et jeu retenu rendent-ils visible la distance sociale sans réduire les personnes à des types ?",
+      "pt": "Como podem portas, disposição de grupos e atuação contida tornar visível a distância social sem reduzir pessoas a tipos?"
+    },
+    "reference": {
+      "nb": "Tegn en original scene der en ny deltaker kommer til en sosial samling. Sammenlign gruppens plasseringer, prøv to framføringer og lag en kort realistisk prøveplan.",
+      "en": "Draw an original scene where a new participant joins a gathering. Compare group placements, try two performances and make a short realistic rehearsal plan.",
+      "fr": "Dessinez une scène originale où une nouvelle personne rejoint une réunion. Comparez les positions du groupe, essayez deux jeux et créez un planning réaliste de répétitions.",
+      "pt": "Desenhe uma cena original em que uma nova pessoa chega a um convívio. Compare posições do grupo, experimente duas atuações e crie um plano breve e realista de ensaios."
+    },
+    "consequences": {
+      "alifeareatsthesoul-space/alternative-a": {
+        "nb": "Isolerte utsnitt skjuler avstanden mellom grupper og hvordan de deler eller avgrenser rommet.",
+        "en": "Isolated framing obscures distance between groups and how they share or divide space.",
+        "fr": "Des cadrages isolés masquent la distance entre groupes et leur partage ou division de l’espace.",
+        "pt": "Enquadramentos isolados ocultam distância entre grupos e como partilham ou dividem espaço."
+      },
+      "alifeareatsthesoul-space/alternative-b": {
+        "nb": "Forklarende tekster alene mister muligheten til å gjøre sosial eksklusjon lesbar gjennom plassering og kroppsspråk.",
+        "en": "Explanatory captions alone lose opportunities to make social exclusion legible through placement and body language.",
+        "fr": "Des légendes explicatives seules perdent la possibilité de rendre l’exclusion lisible par les positions et le langage corporel.",
+        "pt": "Legendas explicativas por si só perdem oportunidades de tornar exclusão social legível por posição e linguagem corporal."
+      },
+      "alifeareatsthesoul-schedule/alternative-a": {
+        "nb": "Et kort opptak gir mindre rom for omarbeiding og gjør samordnede prøver og forberedelser særlig verdifulle.",
+        "en": "A short shoot leaves less room for revisions and makes coordinated rehearsals and preparation especially valuable.",
+        "fr": "Un tournage court laisse moins de marge aux révisions et rend répétitions et préparation coordonnées particulièrement précieuses.",
+        "pt": "Uma filmagem curta deixa menos margem para revisões e torna ensaios e preparação coordenados especialmente valiosos."
+      },
+      "alifeareatsthesoul-schedule/alternative-b": {
+        "nb": "En dokumentert tidsplan beskriver denne produksjonen, ikke en universell norm for alle filmer.",
+        "en": "A documented schedule describes this production, not a universal rule for all films.",
+        "fr": "Un planning documenté décrit cette production, non une règle universelle pour tous les films.",
+        "pt": "Um plano documentado descreve esta produção, não uma regra universal para todos os filmes."
+      },
+      "alifeareatsthesoul-melodrama/alternative-b": {
+        "nb": "Sjangermessig påvirkning viser forbindelser mellom verk, men er ikke bevis for identisk forfatterskap.",
+        "en": "Genre influence shows connections between works but is not evidence of identical authorship.",
+        "fr": "L’influence de genre montre des liens entre œuvres sans prouver une même paternité artistique.",
+        "pt": "Influência de género mostra ligações entre obras mas não prova autoria idêntica."
+      },
+      "alifeareatsthesoul-melodrama/alternative-a": {
+        "nb": "Faste stereotypier skjuler individuelle valg og kan gjenta fordommene som filmen undersøker kritisk.",
+        "en": "Fixed stereotypes obscure individual choices and may reproduce the prejudices the film critically examines.",
+        "fr": "Des stéréotypes figés masquent les choix individuels et peuvent reproduire les préjugés que le film examine de manière critique.",
+        "pt": "Estereótipos fixos ocultam escolhas individuais e podem reproduzir preconceitos que o filme examina criticamente."
+      }
+    }
+  },
+  "scenario_jaws_1975": {
+    "reflection": {
+      "nb": "Hvordan kan sikkerhetsplanlegging, selektiv visuell informasjon og musikk forme en spenningssekvens?",
+      "en": "How can safety planning, selective visual information and music shape a suspense sequence?",
+      "fr": "Comment planification de la sécurité, information visuelle sélective et musique façonnent-elles une séquence de suspense ?",
+      "pt": "Como podem planeamento de segurança, informação visual seletiva e música moldar uma sequência de suspense?"
+    },
+    "reference": {
+      "nb": "Lag et bildemanus om en ufarlig overraskelse i et kontrollert innemiljø. Sammenlign reaksjonsbilder og gradvis avsløring, prøv originale lydsignaler og noter alternative tørre opptakssteder for en tenkt produksjon.",
+      "en": "Storyboard a harmless surprise in a controlled indoor space. Compare reaction shots and gradual revelation, try original sound cues and note alternative dry locations for a fictional production.",
+      "fr": "Dessinez une surprise anodine dans un espace intérieur contrôlé. Comparez réactions et révélation progressive, essayez des sons originaux et notez des lieux secs alternatifs pour une production fictive.",
+      "pt": "Desenhe uma surpresa inofensiva num espaço interior controlado. Compare reações e revelação gradual, experimente sons originais e registe locais secos alternativos para uma produção fictícia."
+    },
+    "consequences": {
+      "jaws-marine/alternative-a": {
+        "nb": "En plan som forutsetter perfekt vær kan miste opptaksdager uten tilgjengelige alternativer.",
+        "en": "A schedule assuming perfect weather may lose shooting days without available alternatives.",
+        "fr": "Un planning supposant une météo parfaite peut perdre des journées de tournage sans solution de remplacement.",
+        "pt": "Um plano que presume clima perfeito pode perder dias de filmagem sem alternativas."
+      },
+      "jaws-marine/alternative-b": {
+        "nb": "Å fortsette under utrygge forhold setter mennesker i fare; utsettelse eller et trygt alternativ må ha prioritet.",
+        "en": "Continuing under unsafe conditions endangers people; postponement or a safe alternative must take priority.",
+        "fr": "Continuer dans des conditions dangereuses met des personnes en danger ; report ou solution sûre doivent être prioritaires.",
+        "pt": "Continuar em condições inseguras põe pessoas em perigo; adiamento ou alternativa segura devem ter prioridade."
+      },
+      "jaws-withholding/alternative-b": {
+        "nb": "Å kreve en upålitelig effekt i alle bilder kan begrense klippemulighetene og gjøre tekniske feil synlige.",
+        "en": "Requiring an unreliable effect in every shot can limit editing options and expose technical flaws.",
+        "fr": "Exiger un effet peu fiable dans chaque plan peut limiter les options de montage et révéler des défauts techniques.",
+        "pt": "Exigir um efeito pouco fiável em cada plano pode limitar opções de montagem e expor falhas técnicas."
+      },
+      "jaws-withholding/alternative-a": {
+        "nb": "Full avsløring i hvert bilde fjerner kontrasten mellom forventning og faktisk synlig informasjon.",
+        "en": "Full revelation in every shot removes contrast between anticipation and actual visible information.",
+        "fr": "Une révélation complète dans chaque plan supprime le contraste entre attente et information réellement visible.",
+        "pt": "Revelação completa em cada plano elimina contraste entre expectativa e informação efetivamente visível."
+      },
+      "jaws-score/alternative-a": {
+        "nb": "Å kopiere et kjent tema gir ikke en selvstendig komposisjonsøvelse og kan kreve rettighetsklarering.",
+        "en": "Copying a famous theme does not produce an independent composition exercise and may require rights clearance.",
+        "fr": "Copier un thème célèbre ne constitue pas un exercice de composition autonome et peut nécessiter des autorisations.",
+        "pt": "Copiar um tema famoso não constitui exercício autónomo de composição e pode exigir autorizações."
+      },
+      "jaws-score/alternative-b": {
+        "nb": "Konstant spenningsmusikk kan gjøre kontrasten til stillhet mindre virkningsfull og gi færre rytmiske variasjoner.",
+        "en": "Constant suspense music can weaken contrast with silence and reduce rhythmic variation.",
+        "fr": "Une musique de suspense constante peut affaiblir le contraste avec le silence et réduire les variations rythmiques.",
+        "pt": "Música de suspense constante pode enfraquecer contraste com silêncio e reduzir variações rítmicas."
+      }
+    }
   }
 };
 
