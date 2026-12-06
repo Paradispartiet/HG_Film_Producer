@@ -3647,6 +3647,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "A qualidade sonora pode ser analisada como expressão mas não basta para identificar microfones históricos."
       }
     }
+  },
+  "scenario_the_neighbors_wife_and_mine_1931": {
+    "reflection": {
+      "nb": "Hvordan kan kontinuerlig lyd binde kameravinklene sammen og gjøre hverdagslyder komiske?",
+      "en": "How can continuous sound connect viewpoints and make everyday noises comic?",
+      "fr": "Comment le son continu relie-t-il les points de vue et rend-il comiques les bruits quotidiens ?",
+      "pt": "Como pode o som contínuo ligar pontos de vista e tornar cómicos os ruídos quotidianos?"
+    },
+    "reference": {
+      "nb": "Tegn en lydtidslinje med tre kameravinkler, sammenlign lydbrudd og dokumenter teknikernes roller separat.",
+      "en": "Draw a sound timeline with three viewpoints, compare sound interruptions and document engineering roles separately.",
+      "fr": "Tracez une chronologie sonore à trois points de vue, comparez les interruptions et documentez séparément les rôles techniques.",
+      "pt": "Trace uma cronologia sonora com três pontos de vista, compare interrupções e documente separadamente as funções técnicas."
+    },
+    "consequences": {
+      "neighbor-continuity/choice-1": {
+        "nb": "Lydbrudd ved hvert klipp ville fragmentere en sammenhengende hendelse og svekke romfølelsen.",
+        "en": "Sound breaks at every cut would fragment a continuous event and weaken spatial continuity.",
+        "fr": "Couper le son à chaque raccord fragmenterait l’événement et affaiblirait la continuité spatiale.",
+        "pt": "Interromper o som a cada corte fragmentaria o acontecimento e enfraqueceria a continuidade espacial."
+      },
+      "neighbor-continuity/choice-2": {
+        "nb": "En oppdiktet tidslinje demonstrerer et prinsipp, men fastslår ikke historisk opptaksrekkefølge.",
+        "en": "An invented timeline demonstrates a principle but does not establish the historical order of takes.",
+        "fr": "Une chronologie inventée illustre un principe sans établir l’ordre historique des prises.",
+        "pt": "Uma cronologia inventada demonstra um princípio sem estabelecer a ordem histórica das tomadas."
+      },
+      "neighbor-engineering/choice-0": {
+        "nb": "Regissørens navn alene ville skjule teknikernes utviklingsarbeid og studioets investering.",
+        "en": "Crediting the director alone would obscure engineering work and studio investment.",
+        "fr": "Créditer le seul réalisateur masquerait le travail technique et l’investissement du studio.",
+        "pt": "Creditar apenas o realizador ocultaria o trabalho técnico e o investimento do estúdio."
+      },
+      "neighbor-engineering/choice-1": {
+        "nb": "Et antatt importert system ville erstatte dokumentert lokal teknologi med en ubegrunnet forklaring.",
+        "en": "A guessed imported system would replace documented local technology with an unsupported explanation.",
+        "fr": "Un système importé supposé remplacerait une technologie locale documentée par une explication sans fondement.",
+        "pt": "Um sistema importado presumido substituiria tecnologia local documentada por uma explicação sem fundamento."
+      },
+      "neighbor-noise/choice-0": {
+        "nb": "Å fjerne rom- og gatelyder kan tydeliggjøre tale, men også fjerne komiske avbrytelser.",
+        "en": "Removing room and street sounds may clarify speech but remove comic interruptions.",
+        "fr": "Supprimer les bruits intérieurs et de rue peut clarifier la parole mais éliminer les interruptions comiques.",
+        "pt": "Eliminar sons interiores e da rua pode clarificar a fala mas retirar interrupções cómicas."
+      },
+      "neighbor-noise/choice-2": {
+        "nb": "Én lydfilms suksess dokumenterer ikke at andre produksjonsformer opphørte samtidig.",
+        "en": "One sound film’s success does not establish that other production practices ceased simultaneously.",
+        "fr": "Le succès d’un film parlant ne prouve pas que les autres pratiques ont cessé simultanément.",
+        "pt": "O sucesso de um filme sonoro não prova que outras práticas cessaram simultaneamente."
+      }
+    }
+  },
+  "scenario_the_broadway_melody_1929": {
+    "reflection": {
+      "nb": "Hvordan påvirker balansen mellom stemmer, orkester og dans scenens forståelighet?",
+      "en": "How does the balance of voices, orchestra and dance affect scene intelligibility?",
+      "fr": "Comment l’équilibre entre voix, orchestre et danse affecte-t-il l’intelligibilité de la scène ?",
+      "pt": "Como afeta o equilíbrio entre vozes, orquestra e dança a inteligibilidade da cena?"
+    },
+    "reference": {
+      "nb": "Lag to lydplaner for et eget musikalnummer med henholdsvis tale og akkompagnement i forgrunnen. Undersøk dokumentert playback og skill visningsversjonene.",
+      "en": "Prepare two cue sheets for an original musical number prioritizing speech and accompaniment respectively. Examine documented playback and distinguish release versions.",
+      "fr": "Préparez deux plans sonores pour un numéro original privilégiant respectivement la parole et l’accompagnement. Étudiez le playback documenté et distinguez les versions.",
+      "pt": "Prepare dois planos sonoros para um número original privilegiando respetivamente fala e acompanhamento. Examine o playback documentado e distinga as versões."
+    },
+    "consequences": {
+      "broadway-balance/choice-0": {
+        "nb": "Dominerende akkompagnement kan drive dansen, men også maskere viktige ord.",
+        "en": "Dominant accompaniment may drive the dance while masking important words.",
+        "fr": "Un accompagnement dominant peut porter la danse tout en masquant des mots importants.",
+        "pt": "Um acompanhamento dominante pode impulsionar a dança mas mascarar palavras importantes."
+      },
+      "broadway-balance/choice-2": {
+        "nb": "En moderne miks demonstrerer muligheter, men dokumenterer ikke datidens opptaksbegrensninger.",
+        "en": "Modern mixing demonstrates possibilities but does not establish period recording constraints.",
+        "fr": "Un mixage moderne illustre des possibilités sans établir les contraintes historiques d’enregistrement.",
+        "pt": "Uma mistura moderna demonstra possibilidades sem estabelecer limitações históricas de gravação."
+      },
+      "broadway-playback/choice-1": {
+        "nb": "Å generalisere én dokumentert løsning ville skjule variasjoner mellom musikalnumrene.",
+        "en": "Generalizing one documented solution would obscure variation among musical numbers.",
+        "fr": "Généraliser une solution documentée masquerait les variations entre les numéros musicaux.",
+        "pt": "Generalizar uma solução documentada ocultaria variações entre os números musicais."
+      },
+      "broadway-playback/choice-2": {
+        "nb": "Stemmekvaliteten kan analyseres, men identifiserer ikke alene mikrofonmodellen.",
+        "en": "Vocal quality can be analyzed but cannot independently identify a microphone model.",
+        "fr": "La qualité vocale peut être analysée sans identifier à elle seule un modèle de microphone.",
+        "pt": "A qualidade vocal pode ser analisada mas não identifica por si só um modelo de microfone."
+      },
+      "broadway-versions/choice-0": {
+        "nb": "En bevart svart-hvitt-kopi utelukker ikke tidligere fargeopptak.",
+        "en": "A surviving monochrome copy cannot rule out earlier color footage.",
+        "fr": "Une copie monochrome conservée n’exclut pas des images antérieures en couleur.",
+        "pt": "Uma cópia monocromática preservada não exclui imagens anteriores a cores."
+      },
+      "broadway-versions/choice-1": {
+        "nb": "En pris dokumenterer anerkjennelse, ikke alle opptaksmetoder eller bevarte elementer.",
+        "en": "An award documents recognition, not every recording method or surviving element.",
+        "fr": "Un prix atteste une reconnaissance, pas chaque méthode d’enregistrement ni les éléments conservés.",
+        "pt": "Um prémio documenta reconhecimento, não cada método de gravação nem os elementos preservados."
+      }
+    }
+  },
+  "scenario_sous_les_toits_de_paris_1930": {
+    "reflection": {
+      "nb": "Hvordan gjør avstand, stengte dører og selektiv stillhet et usynlig rom forståelig?",
+      "en": "How do distance, closed doors and selective silence make unseen space intelligible?",
+      "fr": "Comment distance, portes fermées et silence sélectif rendent-ils un espace invisible intelligible ?",
+      "pt": "Como tornam distância, portas fechadas e silêncio seletivo um espaço invisível inteligível?"
+    },
+    "reference": {
+      "nb": "Tegn en gårdsplass med to lytteposisjoner og en dør. Sammenlign lydplaner med ulik avstand og stillhet; dokumenter fagroller og restaureringsmateriale separat.",
+      "en": "Draw a courtyard with two listening positions and a door. Compare cues with changing distance and silence; document craft roles and restoration materials separately.",
+      "fr": "Dessinez une cour avec deux positions d’écoute et une porte. Comparez distance et silence ; documentez séparément métiers et matériaux de restauration.",
+      "pt": "Desenhe um pátio com duas posições de escuta e uma porta. Compare distância e silêncio; documente separadamente funções e materiais de restauro."
+    },
+    "consequences": {
+      "roofs-distance/choice-1": {
+        "nb": "Lik opplevd avstand for alle lyder ville svekke illusjonen av romlig dybde.",
+        "en": "Identical perceived distance for every sound would weaken the illusion of spatial depth.",
+        "fr": "Une distance perçue identique pour chaque son affaiblirait l’illusion de profondeur.",
+        "pt": "Uma distância percebida idêntica para todos os sons enfraqueceria a ilusão de profundidade."
+      },
+      "roofs-distance/choice-2": {
+        "nb": "En lyd uten synlig kilde kan utvide filmrommet; å avvise den som feil fjerner et fortellergrep.",
+        "en": "Sound without a visible source can expand screen space; dismissing it as an error removes a narrative device.",
+        "fr": "Un son sans source visible peut élargir l’espace filmique ; le rejeter comme erreur supprime un procédé narratif.",
+        "pt": "Um som sem fonte visível pode ampliar o espaço fílmico; rejeitá-lo como erro elimina um recurso narrativo."
+      },
+      "roofs-selective/choice-0": {
+        "nb": "Kontinuerlig tale ville redusere plassen for pauser og bevegelser til å forme rytmen.",
+        "en": "Continuous dialogue would leave less room for pauses and movements to shape rhythm.",
+        "fr": "Un dialogue continu laisserait moins de place aux pauses et mouvements pour façonner le rythme.",
+        "pt": "Diálogo contínuo deixaria menos espaço para pausas e movimentos moldarem o ritmo."
+      },
+      "roofs-selective/choice-2": {
+        "nb": "Å klassifisere all stillhet som skade ville skjule forskjellen mellom bevisst uttrykk og kopifeil.",
+        "en": "Classifying all silence as damage would obscure the difference between expression and print defects.",
+        "fr": "Classer tout silence comme dommage masquerait la différence entre expression et défaut de copie.",
+        "pt": "Classificar todo silêncio como dano ocultaria a diferença entre expressão e defeito da cópia."
+      },
+      "roofs-restoration/choice-0": {
+        "nb": "Regissørens navn alene ville skjule samarbeidet som former både rom og lyd.",
+        "en": "Crediting the director alone would obscure the collaboration shaping space and sound.",
+        "fr": "Créditer le seul réalisateur masquerait la collaboration qui façonne espace et son.",
+        "pt": "Creditar apenas o realizador ocultaria a colaboração que molda espaço e som."
+      },
+      "roofs-restoration/choice-1": {
+        "nb": "Et selskapsnavn gir kontekst, men fastslår ikke hvilken bestemt opptaksenhet som ble brukt.",
+        "en": "A company name provides context but does not establish the specific recording device used.",
+        "fr": "Un nom de société fournit un contexte sans établir quel appareil précis a été utilisé.",
+        "pt": "O nome de uma empresa fornece contexto mas não estabelece qual aparelho específico foi usado."
+      }
+    }
+  },
+  "scenario_enthusiasm_1930": {
+    "reflection": {
+      "nb": "Hvordan former lydlig kontrapunkt dokumentarens argument, og hvordan skilles argumentet fra uavhengig historisk dokumentasjon?",
+      "en": "How does sound counterpoint shape documentary argument, and how can that argument be distinguished from independent evidence?",
+      "fr": "Comment le contrepoint sonore façonne-t-il l’argument documentaire et comment le distinguer de preuves indépendantes ?",
+      "pt": "Como molda o contraponto sonoro o argumento documental e como distingui-lo de provas independentes?"
+    },
+    "reference": {
+      "nb": "Sammenlign samsvarende og kontrasterende lydplaner for samme hverdagsbilder. Registrer geografisk og politisk kontekst samt undersøkt arkivversjon.",
+      "en": "Compare matching and contrasting cues for the same everyday images. Record geographic and political context and the archival version studied.",
+      "fr": "Comparez des plans sonores concordants et contrastés pour les mêmes images quotidiennes. Précisez le contexte géopolitique et la version d’archive étudiée.",
+      "pt": "Compare planos sonoros correspondentes e contrastantes para as mesmas imagens quotidianas. Registe o contexto geográfico e político e a versão de arquivo estudada."
+    },
+    "consequences": {
+      "enthusiasm-counterpoint/choice-0": {
+        "nb": "Et krav om synlig lydkilde ville begrense montasjens mulighet til å knytte sammen ulike hendelser.",
+        "en": "Requiring a visible sound source would limit montage’s ability to connect different events.",
+        "fr": "Exiger une source visible limiterait la capacité du montage à relier différents événements.",
+        "pt": "Exigir uma fonte visível limitaria a capacidade da montagem de ligar acontecimentos diferentes."
+      },
+      "enthusiasm-counterpoint/choice-2": {
+        "nb": "Kontrast mellom lyd og bilde kan være tilsiktet; en automatisk feilforklaring ville skjule funksjonen.",
+        "en": "Sound-image contrast may be deliberate; automatically treating it as an error would obscure its function.",
+        "fr": "Le contraste image-son peut être volontaire ; le considérer automatiquement comme une erreur masquerait sa fonction.",
+        "pt": "O contraste imagem-som pode ser deliberado; tratá-lo automaticamente como erro ocultaria a sua função."
+      },
+      "enthusiasm-context/choice-0": {
+        "nb": "Å lese montasjen som nøytral statistikk ville forveksle et redigert argument med uavhengig dokumentasjon.",
+        "en": "Reading montage as neutral statistics would confuse an edited argument with independent evidence.",
+        "fr": "Lire le montage comme une statistique neutre confondrait argument construit et preuves indépendantes.",
+        "pt": "Ler a montagem como estatística neutra confundiria um argumento editado com provas independentes."
+      },
+      "enthusiasm-context/choice-1": {
+        "nb": "Å utelate ukrainsk geografi ville skjule den konkrete regionale sammenhengen.",
+        "en": "Omitting Ukrainian geography would obscure the specific regional context.",
+        "fr": "Omettre la géographie ukrainienne masquerait le contexte régional précis.",
+        "pt": "Omitir a geografia ucraniana ocultaria o contexto regional específico."
+      },
+      "enthusiasm-sync/choice-1": {
+        "nb": "Å likestille versjonene ville skjule senere synkroniseringsarbeid som kan påvirke analysen.",
+        "en": "Equating versions would obscure later synchronization work that may affect analysis.",
+        "fr": "Assimiler les versions masquerait les synchronisations ultérieures pouvant affecter l’analyse.",
+        "pt": "Equiparar versões ocultaria sincronizações posteriores que podem afetar a análise."
+      },
+      "enthusiasm-sync/choice-2": {
+        "nb": "En restaurert lydkopi belyser uttrykket, men fastslår ikke en bestemt historisk opptaksmaskin.",
+        "en": "Restored sound illuminates expression but does not establish a specific historical recorder.",
+        "fr": "Le son restauré éclaire l’expression sans établir quel appareil historique a été utilisé.",
+        "pt": "O som restaurado esclarece a expressão mas não estabelece qual aparelho histórico foi usado."
+      }
+    }
+  },
+  "scenario_the_blue_angel_1930": {
+    "reflection": {
+      "nb": "Hvordan belyser språkversjoner, kabaretframføring og fagavdelingenes samarbeid samme produksjon fra ulike sider?",
+      "en": "How do language versions, cabaret performance and departmental collaboration illuminate different aspects of the same production?",
+      "fr": "Comment versions linguistiques, cabaret et collaboration des métiers éclairent-ils différents aspects d’une même production ?",
+      "pt": "Como iluminam versões linguísticas, cabaré e colaboração entre departamentos diferentes aspetos da mesma produção?"
+    },
+    "reference": {
+      "nb": "Opprett separate metadataark for språkversjonene og planlegg en egen kabaretscene med musikk, tale og romlyd. Dokumenter fagbidrag separat fra senere stjernestatus.",
+      "en": "Create separate metadata sheets for language versions and plan an original cabaret scene with music, dialogue and ambience. Document craft contributions separately from later stardom.",
+      "fr": "Créez des fiches distinctes pour les versions linguistiques et concevez une scène de cabaret avec musique, parole et ambiance. Documentez les métiers séparément de la célébrité ultérieure.",
+      "pt": "Crie fichas distintas para versões linguísticas e planeie uma cena de cabaré com música, fala e ambiente. Documente funções separadamente da fama posterior."
+    },
+    "consequences": {
+      "blueangel-language/choice-1": {
+        "nb": "En felles tekstet master ville skjule metadataforskjeller og mulige ulikheter i framføring.",
+        "en": "A single subtitled master would obscure metadata differences and possible performance variations.",
+        "fr": "Un master sous-titré unique masquerait les différences de métadonnées et les variations possibles de jeu.",
+        "pt": "Uma matriz legendada única ocultaria diferenças de metadados e possíveis variações de atuação."
+      },
+      "blueangel-language/choice-2": {
+        "nb": "Katalogoppføringer skiller versjoner, men fastslår ikke alle opptakenes rekkefølge.",
+        "en": "Catalog entries distinguish versions but do not establish the order of every take.",
+        "fr": "Les notices distinguent les versions sans établir l’ordre de toutes les prises.",
+        "pt": "Registos de catálogo distinguem versões sem estabelecer a ordem de todas as tomadas."
+      },
+      "blueangel-cabaret/choice-0": {
+        "nb": "Musikk løsrevet fra rom og framføring ville svekke lydens rolle i scenens sosiale dynamikk.",
+        "en": "Music detached from space and performance would weaken sound’s role in the scene’s social dynamics.",
+        "fr": "Une musique détachée de l’espace et du jeu affaiblirait son rôle dans la dynamique sociale.",
+        "pt": "Música desligada do espaço e da atuação enfraqueceria o papel do som na dinâmica social."
+      },
+      "blueangel-cabaret/choice-2": {
+        "nb": "En ny lydplan demonstrerer iscenesettelse, men identifiserer ikke historisk opptaksutstyr.",
+        "en": "A new cue sheet demonstrates staging but cannot identify historical recording equipment.",
+        "fr": "Un nouveau plan sonore illustre la mise en scène sans identifier le matériel historique.",
+        "pt": "Um novo plano sonoro demonstra a encenação mas não identifica o equipamento histórico."
+      },
+      "blueangel-credits/choice-0": {
+        "nb": "Stjernens framføring er sentral, men slik kreditering ville skjule produsentens og fagteamets arbeid.",
+        "en": "The star’s performance is central, but such attribution would obscure the producer’s and craft teams’ work.",
+        "fr": "Le jeu de la vedette est central, mais une telle attribution masquerait le travail du producteur et des techniciens.",
+        "pt": "A atuação da estrela é central, mas tal atribuição ocultaria o trabalho do produtor e dos técnicos."
+      },
+      "blueangel-credits/choice-1": {
+        "nb": "Senere berømmelse belyser resepsjonen, men erstatter ikke samtidige produksjonskilder.",
+        "en": "Later fame illuminates reception but cannot replace contemporary production sources.",
+        "fr": "La célébrité ultérieure éclaire la réception sans remplacer les sources contemporaines de production.",
+        "pt": "A fama posterior esclarece a receção mas não substitui fontes contemporâneas da produção."
+      }
+    }
   }
 };
 
