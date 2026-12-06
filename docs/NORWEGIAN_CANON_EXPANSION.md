@@ -165,3 +165,8 @@ Eight workshop sequences receive 24 original, hand-authored vector compositions:
 ### Film-specific storyboard art (4.5, second batch)
 
 The remaining 13 storyboard comparison labs receive 39 original vector compositions, bringing authored coverage to all 21 comparison labs (63 distinct frames). The original eight sets are unchanged. The 11 specialized labs retain existing drawings. The ambient mix comparison retains its variable waveform as a separate SVG overlay, leaving the underlying frame stable; dialogue overlap and pause remain visual models. Tests check exact 21-film coverage, stable base SVG across variants and waveform level. All illustrations remain original schematic studies, not film stills. Full CI, visual and independent editorial review pending.
+
+
+### Specialized laboratory visual refinement (4.5, third batch)
+
+All eleven specialized laboratories receive revised original SVG art: two animation studies (landscape and vehicle detail; paper/portrait contrast), three camera studies (boat-like porthole, domestic room, meeting interior), two lighting studies (chair and mirror details), two editing benches (six more detailed shot drawings) and two audio studies (film-specific timeline backdrops and actual PCM-derived peak envelopes). Frame positions, camera/lighting model parameters, montage permutations, sound synthesis and playback controls are unchanged. Audio envelopes are derived from the same samples used for WAV generation, not simulated labels. Added browser checks for art scope and reversible waveform changes. All 32 workshops now have revised art in source; visual browser review, actual iPad audio, full CI and independent editorial review remain pending. Illustrations are not film stills.

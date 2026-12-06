@@ -305,6 +305,22 @@ async function check(browser, language, item) {
         }
       }
     }
+    const specialArt=panel.locator("[data-special-art]");
+    if(kind || cameraKind || lightKind || editingKind || soundKind){
+      assert.equal(await specialArt.count(),editingKind?3:1,label+": specialized illustration scope");
+      assert.ok((await specialArt.first().getAttribute("data-special-art"))?.length,label+": specialized art identity");
+    }else assert.equal(await specialArt.count(),0,label+": no specialized art in storyboard-only lab");
+    if(soundKind){
+      const wave=panel.locator("[data-audio-waveform]");
+      assert.equal(await wave.count(),1);
+      assert.equal(await wave.locator("path").count(),140);
+      const firstWave=await wave.innerHTML();
+      await soundPanel.locator('[data-sound-variant="b"]').click();
+      assert.equal(await wave.getAttribute("data-audio-waveform"),"b");
+      assert.notEqual(await wave.innerHTML(),firstWave,label+": waveform changes with actual PCM");
+      await soundPanel.locator('[data-sound-variant="a"]').click();
+      assert.equal(await wave.innerHTML(),firstWave);
+    }
     assert.equal(await page.evaluate(() => JSON.stringify({ ...localStorage })), before, label + ": saved progress unchanged");
     const width = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
     assert.ok(width.scroll <= width.client + 2, label + ": horizontal overflow " + JSON.stringify(width));

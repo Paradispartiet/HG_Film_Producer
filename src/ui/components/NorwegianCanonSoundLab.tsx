@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
-import { SOUND_LAB_SECONDS, soundLabCueStart, soundLabWav, type SoundLabKind, type SoundLabVariant } from "../../core/norwegianCanonSoundLab";
+import { SOUND_LAB_SECONDS, soundLabCueStart, soundLabWav, soundLabSamples, type SoundLabKind, type SoundLabVariant } from "../../core/norwegianCanonSoundLab";
 type Pair=readonly [string,string,string,string];
 const labels:Record<FilmWorkLanguage,{title:string;note:string;play:string;stop:string;ready:string;playing:string;ended:string;error:string;event:string;cueLabel:string;effort:Pair;cue:Pair}>={
  en:{title:"Interactive sound laboratory",note:"Original, quiet synthetic sound study, not film audio. Playback starts only when you press Play.",play:"Play 4 seconds",stop:"Stop",ready:"Ready",playing:"Playing",ended:"Finished",error:"Audio unavailable on this device",event:"Imagined visual event",cueLabel:"Sound cue",effort:["Footsteps + breathing","Footsteps only","The added breath texture may make the same steps feel more effortful.","Without breathing, the same steps convey less bodily detail."],cue:["Sound before image","Sound after image","The sound precedes the imagined event and creates anticipation.","The identical sound follows the imagined event and can suggest a consequence."]},
@@ -22,6 +22,16 @@ export function NorwegianCanonSoundLab({kind,language}:{readonly kind:SoundLabKi
  const audioRef=useRef<HTMLAudioElement>(null);
  const playbackRequest=useRef(0);
  const ui=labels[language], pair=ui[kind];
+ const peaks=useMemo(()=>{
+   const pcm=soundLabSamples(kind,variant), result:number[]=[];
+   const bins=140;
+   for(let b=0;b<bins;b++){
+     let peak=0;
+     for(let i=Math.floor(b*pcm.length/bins);i<Math.floor((b+1)*pcm.length/bins);i++)peak=Math.max(peak,Math.abs(pcm[i]??0));
+     result.push(peak/32767);
+   }
+   return result;
+ },[kind,variant]);
  const stop=()=>{
    playbackRequest.current++;
    const audio=audioRef.current;
@@ -47,8 +57,10 @@ export function NorwegianCanonSoundLab({kind,language}:{readonly kind:SoundLabKi
    <button type="button" data-sound-variant="a" aria-pressed={variant==="a"} onClick={()=>select("a")}>{pair[0]}</button>
    <button type="button" data-sound-variant="b" aria-pressed={variant==="b"} onClick={()=>select("b")}>{pair[1]}</button>
   </div>
-  <svg viewBox="0 0 320 105" className="norwegian-visual-lab__image" aria-hidden="true" focusable="false">
-   <rect width="320" height="105" rx="7" fill="#263647"/>
+  <svg viewBox="0 0 320 105" data-special-art={kind} className="norwegian-visual-lab__image" aria-hidden="true" focusable="false">
+   <rect width="320" height="105" rx="7" fill={kind==="effort"?"#303c42":"#403747"}/>
+   {kind==="effort"?<path d="M0 17L35 3L65 13L110 1L147 14L198 4L245 16L280 2L320 15V20H0Z" fill="#a5b3b2" opacity=".45"/>:<path d="M145 3H175L171 17H149Z" fill="#a8b8c2" stroke="#cbd7da" strokeWidth="1"/>}
+   {[0,1,2,3,4].map(i=><path key={i} d={`M${x(i)} 16V75`} stroke="#c1cbd0" opacity=".13"/>)}
    <path d="M20 76H300" stroke="#a6b5c3" strokeWidth="2"/>
    {Array.from({length:5},(_,i)=><g key={i}><path d={`M${x(i)} 74V80`} stroke="#a6b5c3"/><text x={x(i)} y="95" textAnchor="middle" fontSize="10" fill="#d9e1e9">{i}s</text></g>)}
    {kind==="effort"?<>
@@ -58,6 +70,9 @@ export function NorwegianCanonSoundLab({kind,language}:{readonly kind:SoundLabKi
      <rect x={x(soundLabCueStart(variant))} y="20" width="56" height="22" rx="5" fill="#f2c06b"/>
      <rect x={x(2)-4} y="12" width="8" height="50" fill="#88b6d2"/>
    </>}
+   <g data-audio-waveform={variant} stroke="#dbe5e7" strokeWidth=".7" opacity=".9">
+    {peaks.map((p,i)=><path key={i} d={`M${21+i*2} ${67-p*30}V${67+p*30}`}/>)}
+   </g>
    <path d={`M${x(elapsed)} 8V77`} stroke="#fff" strokeWidth="2"/>
   </svg>
   {kind==="cue"&&<p>{ui.event}: 2 s · {ui.cueLabel}: {soundLabCueStart(variant)} s</p>}

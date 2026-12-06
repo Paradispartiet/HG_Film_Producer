@@ -22,24 +22,37 @@ export function NorwegianCanonVisualLab({ kind, language }: { readonly kind: Vis
       <div className="norwegian-visual-lab__controls" role="group" aria-label={ui.title}>
         {(["a", "b"] as const).map((v, i) => <button type="button" key={v} data-variant={v} aria-pressed={variant === v} onClick={() => setVariant(v)}>{copy[i]}</button>)}
       </div>
-      <svg viewBox="0 0 280 116" className="norwegian-visual-lab__image" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 280 116" data-special-art={kind} className="norwegian-visual-lab__image" aria-hidden="true" focusable="false">
         <rect width="280" height="116" rx="8" fill="#202a36"/>
         {kind === "motion" ? <>
+          <path d="M0 56L37 23L76 44L119 15L161 48L205 21L280 55V90H0Z" fill="#52665d"/>
+          <path d="M0 57L56 45L111 60L175 41L280 64V90H0Z" fill="#879078"/>
+          <path d="M0 80H280V116H0Z" fill="#4a4946"/>
+          <path d="M0 89H280M0 109H280" stroke="#9f937c" strokeWidth="1"/>
           <path d="M20 92H260" stroke="#9aabbc" strokeWidth="2"/>
+          {Array.from({length:9},(_,i)=><path key={i} d={`M${i*34} 104h15`} stroke="#d7c9a6" opacity=".55" strokeWidth="1.5"/> )}
           {Array.from({ length: VISUAL_LAB_FRAME_COUNT }, (_, i) => <circle key={i} cx={motionPosition(i, variant)+14} cy="98" r="2.2" fill={i <= frame ? "#f2c06b" : "#536477"}/>)}
           <g data-motion-position={motionPosition(frame, variant)} transform={`translate(${motionPosition(frame, variant)} 61)`}>
-            <path d="M0 12H6L12 1H23L31 12H36V25H0Z" fill="#f2c06b"/>
+            <path d="M-3 24H39L35 27H0Z" fill="#191b1e"/>
+            <path d="M0 12H6L12 1H23L31 12H36V25H0Z" fill="#b77c3f" stroke="#e7c18a" strokeWidth=".7"/>
+            <path d="M13 4H22L28 12H9Z" fill="#a5c4c6" stroke="#384b4b" strokeWidth=".6"/>
+            <path d="M2 15H34M17 13V24" stroke="#dfb77b" strokeWidth="1"/>
+            <rect x="32" y="17" width="4" height="4" fill="#efe1a4"/>
             <circle cx="8" cy="25" r="5" fill="#121820" stroke="#e6edf4"/><circle cx="28" cy="25" r="5" fill="#121820" stroke="#e6edf4"/>
           </g>
         </> : <>
-          <rect x="12" y="12" width="122" height="92" rx="6" fill="#35475c"/>
-          <rect x="146" y="12" width="122" height="92" rx="6" fill="#304052"/>
+          <rect x="12" y="12" width="122" height="92" rx="6" fill="#d8c8ad"/>
+          <path d="M20 28H126M20 43H126M20 58H126M20 73H126M20 88H126" stroke="#9a8a76" opacity=".35"/>
+          <rect x="146" y="12" width="122" height="92" rx="6" fill="#6f8880"/>
+          <path d="M152 82L263 68V98H152Z" fill="#52675e"/>
+          <rect x="237" y="18" width="24" height="48" fill="#b5c4b4" opacity=".65"/>
           <g data-gesture={String(state.gesture)} transform="translate(73 55)">
-            <circle cy="-15" r="10" fill="#f2c06b"/><path d="M0 -4V19M-12 25L0 19L12 25" stroke="#f2c06b" strokeWidth="4" strokeLinecap="round" fill="none"/>
-            <path d={state.gesture ? "M0 3L-18 -16M0 3L18 -16" : "M0 3L-12 15M0 3L12 15"} stroke="#f2c06b" strokeWidth="4" strokeLinecap="round"/>
+            <circle cy="-15" r="10" fill="#deb77b" stroke="#51463a" strokeWidth="1.5"/><path d="M-3 -18H-1M3 -18H5M-3 -12H4" stroke="#51463a" strokeWidth="1.2"/><path d="M0 -4V19M-12 25L0 19L12 25" stroke="#51463a" strokeWidth="4" strokeLinecap="round" fill="none"/>
+            <path d={state.gesture ? "M0 3L-18 -16M0 3L18 -16" : "M0 3L-12 15M0 3L12 15"} stroke="#51463a" strokeWidth="4" strokeLinecap="round"/>
           </g>
           <g data-reaction={String(state.reaction)} transform="translate(207 58)">
-            <circle r="29" fill="#c8d9e8"/><circle cx="-9" cy="-7" r={state.reaction ? 4 : 2.5} fill="#202a36"/><circle cx="9" cy="-7" r={state.reaction ? 4 : 2.5} fill="#202a36"/>
+            <path d="M-43 45Q-35 18 0 17Q35 18 43 45Z" fill="#455e60"/>
+            <circle r="29" fill="#dec1a7"/><path d="M-27 -10Q-32 -40 0 -33Q29 -33 29 -9L12 -21L-7 -17Z" fill="#5c4339"/><circle cx="-9" cy="-7" r={state.reaction ? 4 : 2.5} fill="#202a36"/><circle cx="9" cy="-7" r={state.reaction ? 4 : 2.5} fill="#202a36"/>
             {state.reaction ? <ellipse cy="10" rx="7" ry="9" fill="#202a36"/> : <path d="M-8 10H8" stroke="#202a36" strokeWidth="3" strokeLinecap="round"/>}
           </g>
         </>}
