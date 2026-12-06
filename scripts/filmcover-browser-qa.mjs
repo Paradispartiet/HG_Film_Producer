@@ -32,6 +32,31 @@ try {
         assert.ok((await source.getAttribute("href"))?.startsWith("https://commons.wikimedia.org/wiki/File:"));
         assert.equal(await source.getAttribute("rel"), "noopener noreferrer");
       };
+      // External archive sources must be visible and clickable without loading a poster.
+      for (const [slug, id, href, status] of [
+        ["m-1931", "scenario_m_1931", "https://www.filmportal.de/node/20141/material/740346", "restricted"],
+        ["rome-open-city-1945", "scenario_rome_open_city_1945", "https://peoplesgdarchive.org/item/9640/roma-citta-aperta-posters", "unverified"],
+      ]) {
+        await page.goto(new URL("#/atlas/film/" + slug, SITE).href, { waitUntil: "domcontentloaded" });
+        const aside = page.locator('.film-cover-archive[data-film-cover-id="' + id + '"]');
+        await aside.waitFor({ state: "visible" });
+        assert.equal(await aside.getAttribute("data-cover-status"), status);
+        assert.equal(await aside.locator("img").count(), 0);
+        const link = aside.locator("a").first();
+        assert.equal(await link.getAttribute("href"), href);
+        assert.equal(await link.getAttribute("target"), "_blank");
+        assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
+        const expected = {
+          nb: ["Plakatkilde", "Tillatelse kreves", "Gjenbruksrettigheter uavklart"],
+          en: ["Poster source", "Permission required", "Reuse rights unverified"],
+          fr: ["Source de l’affiche", "Autorisation requise", "Droits de réutilisation non vérifiés"],
+          pt: ["Fonte do cartaz", "Autorização necessária", "Direitos de reutilização não verificados"]
+        }[language];
+        assert.ok((await link.innerText()).includes(expected[0]));
+        assert.ok((await aside.innerText()).includes(expected[status === "restricted" ? 1 : 2]));
+        assert.equal(requested, 0, "External source records must not load Commons images");
+      }
+      console.log("PASS FilmCover archive links " + language + " " + engine.name());
       let figure = await open("12-angry-men-1957", "scenario_12_angry_men_1957");
       if (!previewEnabled) {
         assert.equal(await figure.locator("img").count(), 0);

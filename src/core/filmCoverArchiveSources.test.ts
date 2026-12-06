@@ -1,0 +1,198 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverArchiveSources.js";
+import { getFilmCover } from "./filmCoverRegistry.js";
+
+test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
+  assert.equal(filmCoverArchiveSources.length, 154);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 154);
+  for (const source of filmCoverArchiveSources) {
+    assert.equal(getFilmCoverArchiveSource(source.filmId), source);
+    assert.equal(getFilmCover(source.filmId), undefined);
+    assert.equal(new URL(source.url).protocol, "https:");
+    assert.ok(source.provider && source.edition && source.credit && source.evidence);
+    assert.ok(["restricted", "unverified"].includes(source.rights));
+    assert.equal("imageUrl" in source, false);
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_m_1951"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_black_girl_2024"), undefined);
+});
+
+test("protected archive material is never classified as cleared", () => {
+  assert.equal(getFilmCoverArchiveSource("scenario_m_1931")?.rights, "restricted");
+  assert.equal(getFilmCoverArchiveSource("scenario_the_firemens_ball_1967")?.rights, "restricted");
+  assert.equal(getFilmCoverArchiveSource("scenario_brief_encounter_1945")?.edition, "1956 German rerelease, Begegnung");
+});
+
+test("new archive records distinguish editions and restricted reuse", () => {
+  assert.equal(getFilmCoverArchiveSource("scenario_de_dodes_tjern_1958")?.rights, "restricted");
+  assert.equal(getFilmCoverArchiveSource("scenario_gategutter_1949")?.rights, "restricted");
+  assert.equal(getFilmCoverArchiveSource("scenario_l_atalante_1934")?.rights, "restricted");
+  assert.equal(getFilmCoverArchiveSource("scenario_the_seventh_seal_1957")?.edition, "1968 Swedish rerelease; A05860");
+  assert.equal(getFilmCoverArchiveSource("scenario_sous_les_toits_de_paris_1930")?.edition, "2022 theatrical rerelease poster");
+  assert.equal(getFilmCoverArchiveSource("scenario_de_dodes_tjern_2019"), undefined);
+});
+
+test("FilmCover 4.2 preserves new source IDs and prevents variant inheritance", () => {
+  for (const id of ["scenario_in_the_mood_for_love_2000","scenario_yi_yi_2000","scenario_happy_together_1997","scenario_days_of_being_wild_1990","scenario_cleo_from_5_to_7_1962","scenario_pather_panchali_1955","scenario_still_life_2006","scenario_chungking_express_1994","scenario_cure_1997","scenario_daisies_1966","scenario_the_umbrellas_of_cherbourg_1964","scenario_the_400_blows_1959","scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975","scenario_breathless_1960"]) {
+    const source = getFilmCoverArchiveSource(id);
+    assert.ok(source);
+    assert.equal(source.rights, "unverified");
+    assert.equal("imageUrl" in source, false);
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_in_the_mood_for_love_2001"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_breathless_1983"), undefined);
+  assert.ok(getFilmCoverArchiveSource("scenario_cleo_from_5_to_7_1962")?.edition.includes("1963"));
+});
+
+test("historical poster research does not unlock image display or attach to remakes", () => {
+  assert.equal(getFilmCoverArchiveSource("scenario_man_with_a_movie_camera_1929")?.edition, "1929 lithograph; object 693.2018");
+  assert.equal(getFilmCoverArchiveSource("scenario_nosferatu_2024"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_nosferatu_1979"), undefined);
+  for (const id of ["scenario_man_with_a_movie_camera_1929","scenario_nosferatu_1922","scenario_a_page_of_madness_1926","scenario_persona_1966","scenario_8_1_2_1963"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+});
+
+test("museum photographs with noncommercial terms and protected artwork remain source only", () => {
+  for (const id of ["scenario_2001_a_space_odyssey_1968", "scenario_jules_and_jim_1962", "scenario_hiroshima_mon_amour_1959"]) {
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "restricted");
+    assert.equal(getFilmCover(id), undefined);
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_2001_a_space_odyssey_1968")?.evidence.includes("CC BY-NC-SA 4.0"));
+  assert.equal(getFilmCoverArchiveSource("scenario_2010_the_year_we_make_contact_1984"), undefined);
+});
+
+test("FilmCover 4.6 distributor records remain separate from images and related films", () => {
+  for (const id of ["scenario_three_colours_red_1994","scenario_come_and_see_1985","scenario_police_story_1985","scenario_all_we_imagine_as_light_2024","scenario_eo_2022","scenario_the_eight_mountains_2022","scenario_evil_does_not_exist_2023","scenario_wings_of_desire_1987"]) {
+    const source = getFilmCoverArchiveSource(id);
+    assert.ok(source);
+    assert.equal(source.provider, "Janus Films");
+    assert.equal(source.rights, "unverified");
+    assert.equal(getFilmCover(id), undefined);
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_police_story_2_1988"), undefined);
+  assert.ok(getFilmCoverArchiveSource("scenario_three_colours_red_1994")?.evidence.includes("film-specific poster"));
+});
+
+test("FilmCover 4.7 original editions and reproductions remain source-only", () => {
+  for (const id of ["scenario_drive_my_car_2021","scenario_the_piano_1993","scenario_the_matrix_1999","scenario_pulp_fiction_1994","scenario_blade_runner_1982","scenario_star_wars_1977","scenario_et_the_extra_terrestrial_1982","scenario_back_to_the_future_1985","scenario_the_godfather_1972"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_the_piano_1993")?.edition.includes("2018 reproduction"));
+  assert.ok(getFilmCoverArchiveSource("scenario_pulp_fiction_1994")?.edition.includes("final"));
+  assert.equal(getFilmCoverArchiveSource("scenario_blade_runner_2049_2017"), undefined);
+});
+
+test("FilmCover 4.8 separates artist portfolios, later editions and distributor artwork", () => {
+  for (const id of ["scenario_the_gleaners_and_i_2000","scenario_memories_of_underdevelopment_1968","scenario_perfect_days_2023","scenario_the_white_balloon_1995","scenario_the_double_life_of_veronique_1991","scenario_taste_of_cherry_1997","scenario_ida_2013","scenario_amour_2012","scenario_a_separation_2011","scenario_oldboy_2003"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_memories_of_underdevelopment_1968")?.edition.includes("1999"));
+  assert.ok(getFilmCoverArchiveSource("scenario_perfect_days_2023")?.evidence.includes("2827 x 4000"));
+  assert.equal(getFilmCoverArchiveSource("scenario_oldboy_2013"), undefined);
+});
+
+test("FilmCover 4.9 preserves poster source editions and does not grant embedding rights", () => {
+  for (const id of ["scenario_paris_texas_1984","scenario_beau_travail_1999","scenario_inland_empire_2006","scenario_mississippi_masala_1991","scenario_infernal_affairs_2002","scenario_about_dry_grasses_2023","scenario_fallen_leaves_2023","scenario_the_zone_of_interest_2023"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  for (const id of ["scenario_fallen_leaves_2023", "scenario_the_zone_of_interest_2023"]) {
+    assert.ok(getFilmCoverArchiveSource(id)?.evidence.includes("2828 x 4000"));
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_the_zone_of_interest_2023")?.edition.includes("2025"));
+  assert.equal(getFilmCoverArchiveSource("scenario_infernal_affairs_2_2003"), undefined);
+});
+
+test("FilmCover 5.0 distinguishes the Spanish original, reissue and festival artwork", () => {
+  assert.equal(getFilmCoverArchiveSource("scenario_the_spirit_of_the_beehive_1973")?.edition, "1973 Spanish B1, item 59104");
+  assert.equal(getFilmCoverArchiveSource("scenario_tampopo_1985")?.credit, "Ping Zhu");
+  assert.equal(getFilmCoverArchiveSource("scenario_reservoir_dogs_1992")?.credit, "Marc Zaref");
+  assert.equal(getFilmCoverArchiveSource("scenario_tampopo_2016"), undefined);
+});
+
+test("FilmCover 5.1 records actual poster catalogue variants without granting image rights", () => {
+  for (const id of ["scenario_entr_acte_1924","scenario_tree_of_life_2011","scenario_the_power_of_the_dog_2021","scenario_the_seed_of_the_sacred_fig_2024","scenario_the_white_ribbon_2009"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_tree_of_life_2011")?.credit, "Proof");
+  assert.ok(getFilmCoverArchiveSource("scenario_the_power_of_the_dog_2021")?.evidence.includes("1500 x 2222"));
+});
+
+test("FilmCover 5.2 distinguishes advance posters, later national editions and high-resolution source metadata", () => {
+  for (const id of ["scenario_the_match_factory_girl_1990","scenario_the_irishman_2019","scenario_my_own_private_idaho_1991","scenario_the_living_end_1992","scenario_hoop_dreams_1994","scenario_sugar_cane_alley_1983","scenario_unknown_pleasures_2002","scenario_raging_bull_1980","scenario_do_the_right_thing_1989","scenario_the_terminator_1984"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_sugar_cane_alley_1983")?.edition.includes("1984"));
+  assert.ok(getFilmCoverArchiveSource("scenario_raging_bull_1980")?.edition.includes("advance"));
+  assert.ok(getFilmCoverArchiveSource("scenario_do_the_right_thing_1989")?.evidence.includes("2030 x 3000"));
+  assert.equal(getFilmCoverArchiveSource("scenario_terminator_2_judgment_day_1991"), undefined);
+});
+
+test("FilmCover 5.3 records portrait variants and international release dates without image permission", () => {
+  for (const id of ["scenario_parasite_2019","scenario_moonlight_2016","scenario_children_of_men_2006","scenario_pans_labyrinth_2006","scenario_spirited_away_2001","scenario_get_out_2017","scenario_the_social_network_2010","scenario_there_will_be_blood_2007"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_moonlight_2016")?.evidence.includes("2072 x 3000"));
+  assert.ok(getFilmCoverArchiveSource("scenario_spirited_away_2001")?.edition.includes("2002"));
+  assert.equal(getFilmCoverArchiveSource("scenario_spirited_away_2002"), undefined);
+});
+
+test("FilmCover 5.4 distinguishes Dune editions and later high-resolution poster variants", () => {
+  for (const id of ["scenario_oppenheimer_2023","scenario_dune_part_two_2024","scenario_anora_2024","scenario_the_brutalist_2024","scenario_dune_2021","scenario_poor_things_2023","scenario_everything_everywhere_all_at_once_2022","scenario_barbie_2023"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.notEqual(getFilmCoverArchiveSource("scenario_dune_2021")?.url, getFilmCoverArchiveSource("scenario_dune_part_two_2024")?.url);
+  assert.ok(getFilmCoverArchiveSource("scenario_the_brutalist_2024")?.evidence.includes("2025 x 3000"));
+  assert.equal(getFilmCoverArchiveSource("scenario_dune_1984"), undefined);
+});
+
+test("FilmCover 5.5 reaches 200 sources with separate film identities and no new embedding permission", () => {
+  for (const id of ["scenario_flow_2024","scenario_anatomy_of_a_fall_2023","scenario_decision_to_leave_2022","scenario_killers_of_the_flower_moon_2023","scenario_the_boy_and_the_heron_2023","scenario_furiosa_a_mad_max_saga_2024","scenario_godzilla_minus_one_2023","scenario_flee_2021","scenario_guillermo_del_toros_pinocchio_2022","scenario_all_quiet_on_the_western_front_2022","scenario_the_substance_2024","scenario_aftersun_2022","scenario_avatar_the_way_of_water_2022","scenario_top_gun_maverick_2022","scenario_spider_man_across_the_spider_verse_2023"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_godzilla_minus_one_2023")?.edition.includes("award winner"));
+  assert.ok(getFilmCoverArchiveSource("scenario_top_gun_maverick_2022")?.edition.includes("2019"));
+  assert.equal(getFilmCoverArchiveSource("scenario_top_gun_1986"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_all_quiet_on_the_western_front_1930"), undefined);
+});
+
+test("FilmCover 5.6 retains distinct titles and original film release identities", () => {
+  for (const id of ["scenario_zodiac_2007","scenario_gravity_2013","scenario_roma_2018","scenario_avatar_2009","scenario_brokeback_mountain_2005","scenario_the_revenant_2015","scenario_dunkirk_2017","scenario_1917_2019"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.notEqual(getFilmCoverArchiveSource("scenario_avatar_2009")?.url, getFilmCoverArchiveSource("scenario_avatar_the_way_of_water_2022")?.url);
+  assert.equal(getFilmCoverArchiveSource("scenario_the_zodiac_2006"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_the_revenant_2012"), undefined);
+  assert.ok(getFilmCoverArchiveSource("scenario_roma_2018")?.evidence.includes("1500 x 2222"));
+});
+
+test("FilmCover 5.7 preserves canonical film years and improves Roma source resolution", () => {
+  for (const id of ["scenario_nope_2022","scenario_nomadland_2020","scenario_cold_war_2018","scenario_son_of_saul_2015","scenario_the_new_world_2005","scenario_crouching_tiger_hidden_dragon_2000","scenario_28_days_later_2002","scenario_slumdog_millionaire_2008","scenario_the_blair_witch_project_1999","scenario_goodfellas_1990"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_nomadland_2021"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_28_days_later_2003"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_roma_2018")?.credit, "Concept Arts");
+});
+
+test("FilmCover 5.8 preserves international release years and selected illustrator credits", () => {
+  for (const id of ["scenario_city_of_god_2002","scenario_amelie_2001","scenario_lost_in_translation_2003","scenario_the_lives_of_others_2006","scenario_princess_mononoke_1997","scenario_toy_story_1995","scenario_titanic_1997","scenario_aliens_1986","scenario_raiders_of_the_lost_ark_1981","scenario_robocop_1987"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_city_of_god_2003"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_the_lives_of_others_2007"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_raiders_of_the_lost_ark_1981")?.credit, "Illustration: Richard Amsel");
+});
