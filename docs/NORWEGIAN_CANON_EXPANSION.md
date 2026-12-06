@@ -227,3 +227,7 @@ Adds 2001: A Space Odyssey, The Godfather, Touki Bouki, Aguirre the Wrath of God
 ### International depth (4.2, batch 24)
 
 Adds Dog Day Afternoon, Taxi Driver, Star Wars, Amarcord, Manila in the Claws of Light, The Battle of Chile Part I, A Clockwork Orange and Scenes from a Marriage. The international overlay covers 150 films, 900 alternative-specific consequences, 150 reflection prompts and 150 reference strategies (4800 localized texts). Combined with 32 Norwegian canon workshops, this reaches 182 enriched workshops. All 48 new alternative IDs validated against existing postwar workshops. Original questions, answer keys and sources preserved. Runtime and editorial review pending. Remaining international workshops: 464.
+
+### International depth (4.2, batch 25)
+
+Adds Manhattan, Raging Bull, Raiders of the Lost Ark, Blade Runner, E.T. the Extra-Terrestrial, Aliens, Mephisto, Missing and The Official Story. The international overlay covers 159 films, 954 alternative-specific consequences, 159 reflection prompts and 159 reference strategies (5088 localized texts). Combined with 32 Norwegian canon workshops, this reaches 191 enriched workshops. All 54 new alternative IDs validated against existing postwar workshops. Original questions, answer keys and sources preserved. Runtime and editorial review pending. Remaining international workshops: 455.
