@@ -6559,6 +6559,422 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Restauro digital é tratamento posterior de materiais preservados e deve distinguir-se da filmagem original."
       }
     }
+  },
+  "scenario_dr_strangelove_1964": {
+    "reflection": {
+      "nb": "Hvordan kan satirisk dialog, rommets hierarki og ulike rolleframføringer synliggjøre institusjonelle motsetninger?",
+      "en": "How can satirical dialogue, spatial hierarchy and contrasting performances expose institutional contradictions?",
+      "fr": "Comment dialogue satirique, hiérarchie spatiale et jeux contrastés révèlent-ils les contradictions institutionnelles ?",
+      "pt": "Como podem diálogo satírico, hierarquia espacial e atuações contrastantes revelar contradições institucionais?"
+    },
+    "reference": {
+      "nb": "Lag en fiktiv komitésamtale om en ufarlig kontorbeslutning. Tegn bordplasseringer og prøv ulike stemmer og gester; skill research fra oppdiktet dialog.",
+      "en": "Create a fictional committee conversation about a harmless office decision. Draw seating arrangements and try different voices and gestures; distinguish research from invented dialogue.",
+      "fr": "Créez une conversation fictive de comité sur une décision administrative anodine. Dessinez les places et essayez différentes voix et gestes ; distinguez recherche et dialogue inventé.",
+      "pt": "Crie uma conversa fictícia de comité sobre uma decisão administrativa inofensiva. Desenhe lugares e experimente vozes e gestos diferentes; distinga investigação e diálogo inventado."
+    },
+    "consequences": {
+      "drstrangelove-satire/alternative-b": {
+        "nb": "Uten historisk kontekst blir det vanskeligere å forstå hvilke institusjonelle forestillinger satiren utfordrer.",
+        "en": "Without historical context, it becomes harder to understand which institutional assumptions the satire challenges.",
+        "fr": "Sans contexte historique, il devient difficile de comprendre quelles idées institutionnelles la satire conteste.",
+        "pt": "Sem contexto histórico, torna-se difícil compreender que pressupostos institucionais a sátira questiona."
+      },
+      "drstrangelove-satire/alternative-a": {
+        "nb": "Oppdiktede komiske replikker er fortolkning, ikke dokumenterte utsagn fra historiske personer.",
+        "en": "Invented comic lines are interpretation, not documented statements by historical people.",
+        "fr": "Les répliques comiques inventées relèvent de l’interprétation, non de propos historiques documentés.",
+        "pt": "Falas cómicas inventadas são interpretação, não declarações históricas documentadas."
+      },
+      "drstrangelove-room/alternative-a": {
+        "nb": "Scenografiens uttrykksfulle geometri dokumenterer ikke utformingen av en virkelig institusjon.",
+        "en": "The set's expressive geometry does not document the layout of a real institution.",
+        "fr": "La géométrie expressive du décor ne documente pas l’agencement d’une institution réelle.",
+        "pt": "A geometria expressiva do cenário não documenta a configuração de uma instituição real."
+      },
+      "drstrangelove-room/alternative-b": {
+        "nb": "Uten bevisst plassering av figurene kan komposisjonen miste kontrasten mellom autoritet og underordning.",
+        "en": "Without deliberate performer placement, composition may lose contrasts between authority and subordination.",
+        "fr": "Sans placement réfléchi des interprètes, la composition peut perdre les contrastes entre autorité et subordination.",
+        "pt": "Sem posicionamento deliberado dos intérpretes, a composição pode perder contrastes entre autoridade e subordinação."
+      },
+      "drstrangelove-roles/alternative-a": {
+        "nb": "Identisk framføring svekker forskjellene i rytme og holdning som gjør rollene gjenkjennelige.",
+        "en": "Identical performances weaken differences in rhythm and bearing that distinguish roles.",
+        "fr": "Un jeu identique atténue les différences de rythme et d’attitude qui distinguent les rôles.",
+        "pt": "Atuações idênticas enfraquecem diferenças de ritmo e postura que distinguem papéis."
+      },
+      "drstrangelove-roles/alternative-b": {
+        "nb": "Å forveksle skuespillerarbeid med manusforfatterskap skjuler de dokumenterte skrivebidragene.",
+        "en": "Conflating acting with screenwriting obscures documented writing contributions.",
+        "fr": "Confondre jeu et écriture scénaristique masque les contributions documentées à l’écriture.",
+        "pt": "Confundir atuação e autoria do argumento oculta contributos documentados de escrita."
+      }
+    }
+  },
+  "scenario_daisies_1966": {
+    "reflection": {
+      "nb": "Hvordan kan fargebrudd, improvisasjon og kollasj skape rytme og utfordre konvensjonell fortellerform?",
+      "en": "How can color ruptures, improvisation and collage create rhythm and challenge conventional narrative form?",
+      "fr": "Comment ruptures chromatiques, improvisation et collage créent-ils du rythme et contestent-ils la narration conventionnelle ?",
+      "pt": "Como podem ruturas cromáticas, improvisação e colagem criar ritmo e desafiar a narrativa convencional?"
+    },
+    "reference": {
+      "nb": "Lag en original papirkollasj med tre fargevarianter av samme gest. Prøv to improviserte versjoner og før separate notater om manus, klipp og utgivelseshistorie.",
+      "en": "Make an original paper collage with three color variants of one gesture. Try two improvised versions and keep separate notes on script, editing and release history.",
+      "fr": "Créez un collage original sur papier avec trois variantes chromatiques d’un geste. Essayez deux improvisations et notez séparément scénario, montage et histoire de sortie.",
+      "pt": "Crie uma colagem original em papel com três variantes cromáticas de um gesto. Experimente duas improvisações e registe separadamente argumento, montagem e história de estreia."
+    },
+    "consequences": {
+      "daisies-collage/alternative-a": {
+        "nb": "Ensrettet naturfarge kan fjerne tilsiktede brudd som fungerer som rytmiske eller visuelle tegn.",
+        "en": "Uniform natural color can erase deliberate ruptures that function as rhythmic or visual signs.",
+        "fr": "Une couleur naturelle uniforme peut effacer les ruptures voulues servant de signes rythmiques ou visuels.",
+        "pt": "Cor natural uniforme pode apagar ruturas deliberadas que funcionam como sinais rítmicos ou visuais."
+      },
+      "daisies-collage/alternative-b": {
+        "nb": "Et synlig fargeskift gir ikke alene grunnlag for å fastslå den historiske laboratorieprosessen.",
+        "en": "A visible color shift alone cannot establish the historical laboratory process.",
+        "fr": "Un changement chromatique visible ne suffit pas à établir le procédé historique de laboratoire.",
+        "pt": "Uma mudança cromática visível não basta para estabelecer o processo histórico de laboratório."
+      },
+      "daisies-improv/alternative-a": {
+        "nb": "Et antatt fast manus skjuler rommet for dokumentert improvisasjon og endring under opptak.",
+        "en": "Assuming a fixed script obscures documented opportunities for improvisation and change during filming.",
+        "fr": "Supposer un scénario fixe masque les possibilités documentées d’improvisation et de changement au tournage.",
+        "pt": "Presumir um argumento fixo oculta possibilidades documentadas de improvisação e mudança durante filmagens."
+      },
+      "daisies-improv/alternative-b": {
+        "nb": "Å forkaste alle senere variasjoner hindrer sammenligning av gester og rytmer i klipperommet.",
+        "en": "Discarding later variations prevents comparison of gestures and rhythms in editing.",
+        "fr": "Écarter les variations ultérieures empêche de comparer gestes et rythmes au montage.",
+        "pt": "Descartar variações posteriores impede comparar gestos e ritmos na montagem."
+      },
+      "daisies-censor/alternative-b": {
+        "nb": "En presis sensurpåstand uten dokumentasjon skaper en falsk forklaring på filmens utgivelseshistorie.",
+        "en": "A precise censorship claim without evidence creates a false explanation of the film's release history.",
+        "fr": "Une affirmation précise de censure sans preuve crée une fausse explication de l’histoire de sortie.",
+        "pt": "Uma afirmação precisa de censura sem prova cria uma explicação falsa da história de estreia."
+      },
+      "daisies-censor/alternative-a": {
+        "nb": "En innvending mot filmen betyr ikke nødvendigvis at et bestemt bilde ble endret eller fjernet.",
+        "en": "An objection to the film does not necessarily mean a particular shot was altered or removed.",
+        "fr": "Une objection au film ne signifie pas nécessairement qu’un plan précis a été modifié ou supprimé.",
+        "pt": "Uma objeção ao filme não significa necessariamente que um plano foi alterado ou removido."
+      }
+    }
+  },
+  "scenario_the_battle_of_algiers_1966": {
+    "reflection": {
+      "nb": "Hvordan former dokumentarlignende bilder, samarbeidskreditering og lyd publikums tolkning av historisk fiksjon?",
+      "en": "How do documentary-like images, collaborative credits and sound shape interpretation of historical fiction?",
+      "fr": "Comment images d’apparence documentaire, crédits collectifs et son façonnent-ils l’interprétation d’une fiction historique ?",
+      "pt": "Como moldam imagens de aparência documental, créditos coletivos e som a interpretação de ficção histórica?"
+    },
+    "reference": {
+      "nb": "Lag et kort, ufarlig fiktivt byportrett med tydelig merkede iscenesatte bilder. Sammenlign to originale lydplaner og skill produksjonsbidrag fra historiske kilder.",
+      "en": "Create a brief benign fictional city portrait with clearly labeled staged images. Compare two original sound plans and distinguish production contributions from historical sources.",
+      "fr": "Créez un bref portrait urbain fictif anodin avec images mises en scène clairement identifiées. Comparez deux plans sonores originaux et distinguez contributions et sources historiques.",
+      "pt": "Crie um breve retrato urbano fictício inofensivo com imagens encenadas identificadas. Compare dois planos sonoros originais e distinga contributos de produção e fontes históricas."
+    },
+    "consequences": {
+      "thebattleofalgiers-evidence/alternative-a": {
+        "nb": "En nyhetsfilmlignende komposisjon kan gi autentisitetsfølelse, men dokumenterer ikke at materialet er samtidige arkivopptak.",
+        "en": "Newsreel-like composition can suggest authenticity but does not establish that footage is contemporary archival material.",
+        "fr": "Une composition évoquant les actualités peut suggérer l’authenticité sans prouver que les images sont des archives contemporaines.",
+        "pt": "Composição semelhante a atualidades pode sugerir autenticidade mas não comprova que imagens são arquivo contemporâneo."
+      },
+      "thebattleofalgiers-evidence/alternative-b": {
+        "nb": "Kornstruktur er en visuell egenskap, ikke bevis for bildenes opphav eller historiske sannhet.",
+        "en": "Grain is a visual property, not evidence of footage provenance or historical truth.",
+        "fr": "Le grain est une propriété visuelle, non une preuve de provenance ou de vérité historique.",
+        "pt": "O grão é uma propriedade visual, não prova de proveniência ou verdade histórica."
+      },
+      "thebattleofalgiers-collaboration/alternative-b": {
+        "nb": "Deltakernes erfaring gir viktige perspektiver, men erstatter ikke uavhengig kontroll av historiske påstander.",
+        "en": "Participants' experience offers important perspectives but does not replace independent corroboration of historical claims.",
+        "fr": "L’expérience des participants apporte des perspectives importantes sans remplacer la vérification indépendante des affirmations historiques.",
+        "pt": "Experiência dos participantes oferece perspetivas importantes mas não substitui confirmação independente de afirmações históricas."
+      },
+      "thebattleofalgiers-collaboration/alternative-a": {
+        "nb": "Én regissørkreditering skjuler dokumenterte algeriske og italienske bidrag til filmens utforming.",
+        "en": "Crediting only the director obscures documented Algerian and Italian contributions to the film's form.",
+        "fr": "Créditer seulement le réalisateur masque les contributions algériennes et italiennes documentées à la forme du film.",
+        "pt": "Creditar apenas o realizador oculta contributos argelinos e italianos documentados para a forma do filme."
+      },
+      "thebattleofalgiers-sound/alternative-a": {
+        "nb": "Musikalske signaler kan styre følelsesmessig tolkning, men er ikke nøytrale bevis for hendelser.",
+        "en": "Musical cues can guide emotional interpretation but are not neutral evidence of events.",
+        "fr": "Les signaux musicaux orientent l’interprétation émotionnelle sans constituer des preuves neutres des événements.",
+        "pt": "Deixas musicais podem orientar interpretação emocional mas não são provas neutras dos acontecimentos."
+      },
+      "thebattleofalgiers-sound/alternative-b": {
+        "nb": "Å blande filmmusikk og miljølyd skjuler hvordan lydsporet både skaper rom og kommenterer bilder.",
+        "en": "Conflating score and ambience obscures how sound both creates space and comments on images.",
+        "fr": "Confondre musique et ambiance masque comment le son construit l’espace et commente les images.",
+        "pt": "Confundir música e ambiente oculta como o som cria espaço e comenta imagens."
+      }
+    }
+  },
+  "scenario_black_girl_1966": {
+    "reflection": {
+      "nb": "Hvordan kan indre stemme, klær og produksjonsvilkår uttrykke en figurs perspektiv og samtidig synliggjøre samarbeid?",
+      "en": "How can interior voice, clothing and production conditions express a character's perspective while revealing collaboration?",
+      "fr": "Comment voix intérieure, vêtements et conditions de production expriment-ils le point de vue d’un personnage tout en révélant la collaboration ?",
+      "pt": "Como podem voz interior, vestuário e condições de produção expressar a perspetiva de uma personagem e revelar colaboração?"
+    },
+    "reference": {
+      "nb": "Skriv en original indre monolog om et hverdagsvalg. Planlegg stemmearbeid og klær med tydelige krediteringer og et fiktivt ressursbudsjett.",
+      "en": "Write an original interior monologue about an everyday choice. Plan voice work and clothing with clear credits and a fictional resource budget.",
+      "fr": "Écrivez un monologue intérieur original sur un choix quotidien. Planifiez voix et vêtements avec crédits clairs et budget fictif.",
+      "pt": "Escreva um monólogo interior original sobre uma escolha quotidiana. Planeie voz e vestuário com créditos claros e orçamento fictício."
+    },
+    "consequences": {
+      "blackgirl-voice/alternative-a": {
+        "nb": "Å likestille den dubbede stemmen med skuespillerens egen opptaksstemme gjør stemmeskuespillerens bidrag usynlig.",
+        "en": "Equating a dubbed voice with the screen performer's recorded voice erases the voice performer's contribution.",
+        "fr": "Assimiler une voix doublée à celle enregistrée de l’interprète à l’écran efface le travail de la voix.",
+        "pt": "Equiparar voz dobrada à voz gravada da intérprete no ecrã apaga o contributo da intérprete vocal."
+      },
+      "blackgirl-voice/alternative-b": {
+        "nb": "Forklarende titler kan formidle informasjon, men fjerner den personlige rytmen og intimiteten i den indre stemmen.",
+        "en": "Explanatory titles convey information but remove the personal rhythm and intimacy of interior voice.",
+        "fr": "Des titres explicatifs transmettent des informations mais retirent rythme personnel et intimité de la voix intérieure.",
+        "pt": "Títulos explicativos transmitem informação mas retiram ritmo pessoal e intimidade da voz interior."
+      },
+      "blackgirl-wardrobe/alternative-a": {
+        "nb": "En antatt studiogarderobe skjuler dokumenterte personlige bidrag til klærnes utforming og bruk.",
+        "en": "Assuming a studio wardrobe obscures documented personal contributions to clothing design and use.",
+        "fr": "Supposer une garde-robe de studio masque les contributions personnelles documentées aux vêtements et à leur usage.",
+        "pt": "Presumir guarda-roupa de estúdio oculta contributos pessoais documentados para vestuário e utilização."
+      },
+      "blackgirl-wardrobe/alternative-b": {
+        "nb": "Å utelate utøverens materielle bidrag reduserer krediteringen til det som er synlig i skuespillet alene.",
+        "en": "Omitting the performer's material contribution limits recognition to what is visible in acting alone.",
+        "fr": "Omettre l’apport matériel de l’interprète limite la reconnaissance au seul jeu visible.",
+        "pt": "Omitir o contributo material da intérprete limita o reconhecimento à atuação visível."
+      },
+      "blackgirl-funding/alternative-b": {
+        "nb": "Spilletid gir ikke nok informasjon til å beregne et historisk produksjonsbudsjett.",
+        "en": "Runtime does not provide enough information to calculate a historical production budget.",
+        "fr": "La durée ne fournit pas assez d’informations pour calculer un budget historique de production.",
+        "pt": "Duração não fornece informação suficiente para calcular um orçamento histórico de produção."
+      },
+      "blackgirl-funding/alternative-a": {
+        "nb": "Å anta lik ressurstilgang skjuler hvordan finansiering og infrastruktur kan begrense produksjonsvalg.",
+        "en": "Assuming equal resource access obscures how financing and infrastructure can constrain production choices.",
+        "fr": "Supposer un accès égal aux ressources masque comment financement et infrastructures limitent les choix de production.",
+        "pt": "Presumir acesso igual a recursos oculta como financiamento e infraestrutura podem limitar escolhas de produção."
+      }
+    }
+  },
+  "scenario_bonnie_and_clyde_1967": {
+    "reflection": {
+      "nb": "Hvordan kan manusutvikling, tidsriktig miljø og toneskifter påvirke publikums oppfatning av en fiktiv fortelling?",
+      "en": "How can script development, period settings and tonal shifts influence viewers' interpretation of a fictional narrative?",
+      "fr": "Comment développement du scénario, décors d’époque et changements de ton influencent-ils l’interprétation d’un récit fictif ?",
+      "pt": "Como podem desenvolvimento do argumento, ambientes de época e mudanças de tom influenciar a interpretação de uma narrativa fictícia?"
+    },
+    "reference": {
+      "nb": "Skriv to versjoner av en ufarlig samtale i et historisk inspirert kafémiljø. Merk manusbidrag, tidsdetaljer og overgangen mellom humor og alvor.",
+      "en": "Write two versions of a benign conversation in a period-inspired café. Mark writing contributions, period details and transitions between humor and seriousness.",
+      "fr": "Écrivez deux versions d’une conversation anodine dans un café d’inspiration historique. Notez contributions au scénario, détails d’époque et passages entre humour et gravité.",
+      "pt": "Escreva duas versões de uma conversa inofensiva num café de inspiração histórica. Marque contributos de escrita, detalhes de época e transições entre humor e seriedade."
+    },
+    "consequences": {
+      "bonnieandclyde-development/alternative-a": {
+        "nb": "Å tilskrive alle revisjoner hovedrolleinnehaveren skjuler forskjellen mellom produsentens innflytelse og manusarbeidet.",
+        "en": "Assigning all revisions to the lead performer obscures the distinction between producer influence and screenwriting.",
+        "fr": "Attribuer toutes les révisions à l’interprète principal masque la différence entre influence du producteur et écriture.",
+        "pt": "Atribuir todas as revisões ao protagonista oculta a distinção entre influência do produtor e escrita."
+      },
+      "bonnieandclyde-development/alternative-b": {
+        "nb": "Utelatt original kreditering gjør det vanskeligere å følge hva som ble beholdt og endret gjennom utviklingen.",
+        "en": "Omitting original writing credits makes it harder to track what was retained and changed during development.",
+        "fr": "Omettre les crédits d’écriture originaux complique le suivi des éléments conservés et modifiés durant le développement.",
+        "pt": "Omitir créditos originais de escrita dificulta seguir o que foi mantido e alterado no desenvolvimento."
+      },
+      "bonnieandclyde-locations/alternative-b": {
+        "nb": "Ignorerte tidsdetaljer kan skape utilsiktede anakronismer og svekke miljøets troverdighet.",
+        "en": "Ignoring period details can create unintended anachronisms and weaken the setting's credibility.",
+        "fr": "Ignorer les détails d’époque peut créer des anachronismes involontaires et affaiblir la crédibilité du décor.",
+        "pt": "Ignorar detalhes de época pode criar anacronismos involuntários e enfraquecer a credibilidade do ambiente."
+      },
+      "bonnieandclyde-locations/alternative-a": {
+        "nb": "Blank studiobelysning som standard kan skjule den rå teksturen som et stedstilpasset lysvalg kan gi.",
+        "en": "Default polished studio lighting can obscure the rough texture that location-adapted lighting may provide.",
+        "fr": "Un éclairage de studio lisse par défaut peut masquer la texture brute qu’offre une lumière adaptée au lieu.",
+        "pt": "Iluminação de estúdio polida por defeito pode ocultar a textura áspera que a luz adaptada ao local pode oferecer."
+      },
+      "bonnieandclyde-tone/alternative-a": {
+        "nb": "Lik emosjonell temperatur gjennom hele filmen reduserer muligheten til å utfordre publikums forventninger.",
+        "en": "A uniform emotional temperature reduces opportunities to challenge audience expectations.",
+        "fr": "Un ton émotionnel uniforme réduit la possibilité de bousculer les attentes du public.",
+        "pt": "Temperatura emocional uniforme reduz oportunidades de desafiar expectativas do público."
+      },
+      "bonnieandclyde-tone/alternative-b": {
+        "nb": "Et skifte mellom sjangertoner kan være tilsiktet; å klassifisere det som klippefeil hindrer analyse av virkningen.",
+        "en": "A shift between genre tones may be deliberate; classifying it as an editing error prevents analysis of its effect.",
+        "fr": "Un changement de ton de genre peut être volontaire ; le classer comme erreur de montage empêche d’en analyser l’effet.",
+        "pt": "Uma mudança de tom de género pode ser deliberada; classificá-la como erro de montagem impede analisar o efeito."
+      }
+    }
+  },
+  "scenario_playtime_1967": {
+    "reflection": {
+      "nb": "Hvordan kan et stort bilde, samtidig handling og selektiv lyd gi publikum frihet til å oppdage komiske detaljer?",
+      "en": "How can a wide image, simultaneous action and selective sound let viewers discover comic details?",
+      "fr": "Comment image large, actions simultanées et son sélectif laissent-ils le public découvrir des détails comiques ?",
+      "pt": "Como podem imagem ampla, ações simultâneas e som seletivo permitir ao público descobrir detalhes cómicos?"
+    },
+    "reference": {
+      "nb": "Tegn et fiktivt venterom med tre samtidige hverdagslige handlinger. Velg enkelte originale lydsignaler, og sammenlign ressursbehovet ved et studiobygg og et eksisterende rom.",
+      "en": "Draw a fictional waiting room with three simultaneous everyday actions. Select original sound cues and compare the resources required for a set build and an existing room.",
+      "fr": "Dessinez une salle d’attente fictive avec trois actions quotidiennes simultanées. Sélectionnez des sons originaux et comparez les ressources d’un décor construit et d’un lieu existant.",
+      "pt": "Desenhe uma sala de espera fictícia com três ações quotidianas simultâneas. Selecione sons originais e compare recursos de um cenário construído e de um espaço existente."
+    },
+    "consequences": {
+      "playtime-frame/alternative-b": {
+        "nb": "Statisk dekor i bakgrunnen fjerner muligheten til å la flere komiske hendelser utvikle seg i samme bilde.",
+        "en": "Static background decoration removes opportunities for several comic events to develop within one shot.",
+        "fr": "Un décor de fond statique supprime la possibilité de développer plusieurs événements comiques dans un même plan.",
+        "pt": "Decoração de fundo estática elimina oportunidades de desenvolver vários acontecimentos cómicos no mesmo plano."
+      },
+      "playtime-frame/alternative-a": {
+        "nb": "Et umiddelbart klipp til hver vits styrer blikket mer direkte og reduserer publikums mulighet til selv å oppdage den.",
+        "en": "Cutting immediately to each gag directs attention more explicitly and reduces viewers' opportunity to discover it themselves.",
+        "fr": "Couper immédiatement vers chaque gag dirige davantage le regard et réduit la possibilité de le découvrir soi-même.",
+        "pt": "Cortar imediatamente para cada piada dirige mais explicitamente a atenção e reduz a possibilidade de descoberta autónoma."
+      },
+      "playtime-city/alternative-a": {
+        "nb": "Uten vær- og vedlikeholdsreserve kan et stort bygget miljø gi uplanlagte avbrudd og ekstraarbeid.",
+        "en": "Without weather and maintenance contingency, a large constructed environment may cause unplanned interruptions and extra work.",
+        "fr": "Sans réserve pour météo et entretien, un vaste décor construit peut entraîner interruptions imprévues et travail supplémentaire.",
+        "pt": "Sem reserva para clima e manutenção, um grande cenário construído pode causar interrupções imprevistas e trabalho extra."
+      },
+      "playtime-city/alternative-b": {
+        "nb": "Gjenbruk av et bygg kan spare nybygging, men fjerner ikke nødvendigvis kostnader til tilpasning, lagring og vedlikehold.",
+        "en": "Reusing a building can save construction but does not necessarily eliminate adaptation, storage and maintenance costs.",
+        "fr": "Réutiliser un bâtiment économise la construction sans nécessairement éliminer les coûts d’adaptation, stockage et entretien.",
+        "pt": "Reutilizar um edifício pode poupar construção mas não elimina necessariamente custos de adaptação, armazenamento e manutenção."
+      },
+      "playtime-sound/alternative-a": {
+        "nb": "Lik lydstyrke kan maskere detaljene som et selektivt lydsignal ellers ville gjort komisk synlige.",
+        "en": "Equal sound prominence can mask details that a selective cue would otherwise make comically noticeable.",
+        "fr": "Un niveau sonore égal peut masquer les détails qu’un signal sélectif rendrait comiquement perceptibles.",
+        "pt": "Destaque sonoro igual pode mascarar detalhes que uma deixa seletiva tornaria comicamente percetíveis."
+      },
+      "playtime-sound/alternative-b": {
+        "nb": "Forklarende dialog for alle bakgrunnshandlinger fjerner muligheten til å oppdage dem gjennom bilde og små lyder.",
+        "en": "Explanatory dialogue for every background action removes opportunities to discover it through images and small sounds.",
+        "fr": "Un dialogue expliquant chaque action de fond supprime la possibilité de la découvrir par l’image et de petits sons.",
+        "pt": "Diálogo explicativo para toda ação de fundo elimina oportunidades de a descobrir por imagem e pequenos sons."
+      }
+    }
+  },
+  "scenario_memories_of_underdevelopment_1968": {
+    "reflection": {
+      "nb": "Hvordan kan arkivmontasje, institusjonell produksjon og subjektiv fortellerstemme kombineres uten å forveksle perspektiv med fakta?",
+      "en": "How can archival montage, institutional production and subjective narration combine without confusing perspective with fact?",
+      "fr": "Comment montage d’archives, production institutionnelle et narration subjective se combinent-ils sans confondre point de vue et faits ?",
+      "pt": "Como podem montagem de arquivo, produção institucional e narração subjetiva combinar-se sem confundir perspetiva e factos?"
+    },
+    "reference": {
+      "nb": "Lag en annotert montasje av egne eller klarerte hverdagsbilder. Skill bildenes opphav, fiktive kommentarer og senere bevaringsarbeid i en egen kildelogg.",
+      "en": "Create an annotated montage of original or cleared everyday images. Distinguish image provenance, fictional comments and later preservation in a source log.",
+      "fr": "Créez un montage annoté d’images quotidiennes originales ou autorisées. Distinguez provenance, commentaires fictifs et conservation ultérieure dans un registre des sources.",
+      "pt": "Crie uma montagem anotada de imagens quotidianas próprias ou autorizadas. Distinga proveniência, comentários fictícios e preservação posterior num registo de fontes."
+    },
+    "consequences": {
+      "memoriesofunderdevelopment-archive/alternative-a": {
+        "nb": "Hovedfigurens fortolkning av et arkivbilde er en del av fiksjonens perspektiv, ikke bildets dokumenterte betydning.",
+        "en": "The protagonist's interpretation of archive footage belongs to the fiction's perspective, not the footage's documented meaning.",
+        "fr": "L’interprétation d’une archive par le protagoniste relève du point de vue fictif, non du sens documenté de l’image.",
+        "pt": "A interpretação de imagens de arquivo pelo protagonista pertence à perspetiva ficcional, não ao significado documentado das imagens."
+      },
+      "memoriesofunderdevelopment-archive/alternative-b": {
+        "nb": "Ukjent bildeopphav gjør det vanskelig å vurdere dato, kontekst og hvordan klippingen har endret betydningen.",
+        "en": "Unknown image provenance makes it harder to assess date, context and how editing has altered meaning.",
+        "fr": "Une provenance inconnue complique l’évaluation de la date, du contexte et des modifications de sens par le montage.",
+        "pt": "Proveniência desconhecida dificulta avaliar data, contexto e como a montagem alterou o significado."
+      },
+      "memoriesofunderdevelopment-institution/alternative-a": {
+        "nb": "Kollektiv produksjon utelukker ikke særskilte kunstneriske bidrag og dokumenterte fagroller.",
+        "en": "Collective production does not exclude distinct artistic contributions and documented craft roles.",
+        "fr": "Une production collective n’exclut pas des contributions artistiques distinctes et des métiers documentés.",
+        "pt": "Produção coletiva não exclui contributos artísticos distintos e funções técnicas documentadas."
+      },
+      "memoriesofunderdevelopment-institution/alternative-b": {
+        "nb": "Å blande fortellingens historiske periode og produksjonsåret skaper feil kronologi for filmens kontekst.",
+        "en": "Conflating the represented historical period and production year creates a false chronology for the film's context.",
+        "fr": "Confondre période historique représentée et année de production crée une chronologie erronée du contexte du film.",
+        "pt": "Confundir período histórico representado e ano de produção cria uma cronologia incorreta do contexto do filme."
+      },
+      "memoriesofunderdevelopment-preservation/alternative-b": {
+        "nb": "Katalogforskjeller i spilletid kan ha flere årsaker og dokumenterer ikke i seg selv et nytt klipp.",
+        "en": "Catalogue runtime differences can have several causes and do not independently document a new cut.",
+        "fr": "Les écarts de durée des catalogues peuvent avoir plusieurs causes et ne prouvent pas à eux seuls un nouveau montage.",
+        "pt": "Diferenças de duração em catálogos podem ter várias causas e não documentam por si só uma nova montagem."
+      },
+      "memoriesofunderdevelopment-preservation/alternative-a": {
+        "nb": "En antakelse om originalnegativ for alle bilder skjuler dokumentert bruk av duplikatmateriale i arkivsekvenser.",
+        "en": "Assuming original negatives for all images obscures documented duplicate materials in archival sequences.",
+        "fr": "Supposer un négatif original pour toutes les images masque l’usage documenté de duplicatas dans les séquences d’archives.",
+        "pt": "Presumir negativos originais para todas as imagens oculta uso documentado de duplicados nas sequências de arquivo."
+      }
+    }
+  },
+  "scenario_night_of_the_living_dead_1968": {
+    "reflection": {
+      "nb": "Hvordan kan et lite produksjonsteam bevare fagansvar og kontinuitet, og hvordan kan fiktive medieinnslag endre fortellerperspektivet?",
+      "en": "How can a small crew maintain responsibilities and continuity, and how can fictional media inserts shift narrative perspective?",
+      "fr": "Comment une petite équipe préserve-t-elle responsabilités et continuité, et comment des médias fictifs modifient-ils le point de vue narratif ?",
+      "pt": "Como pode uma equipa pequena preservar responsabilidades e continuidade, e como podem inserções mediáticas fictícias alterar a perspetiva narrativa?"
+    },
+    "reference": {
+      "nb": "Planlegg en ufarlig kortfilm om et strømbrudd i et bibliotek med et lite team. Før ansvarsliste og kontinuitetsbilder, og skriv en tydelig fiktiv melding som gir ny informasjon.",
+      "en": "Plan a benign short film about a library power outage with a small crew. Keep a responsibility list and continuity images, and write a clearly fictional bulletin conveying new information.",
+      "fr": "Planifiez un court métrage anodin sur une panne électrique dans une bibliothèque avec une petite équipe. Tenez une liste des responsabilités et images de continuité, et écrivez un bulletin clairement fictif apportant une information nouvelle.",
+      "pt": "Planeie uma curta inofensiva sobre uma falha elétrica numa biblioteca com uma equipa pequena. Mantenha lista de responsabilidades e imagens de continuidade e escreva um boletim claramente fictício com informação nova."
+    },
+    "consequences": {
+      "nightofthelivingdead-collective/alternative-a": {
+        "nb": "Krav om store separate avdelinger kan gjøre en liten produksjon unødvendig ressurskrevende og skjule muligheten for forsvarlig rollekombinasjon.",
+        "en": "Requiring large separate departments can make a small production unnecessarily resource-intensive and obscure responsible role sharing.",
+        "fr": "Exiger de grands services distincts peut rendre une petite production inutilement coûteuse et masquer le partage responsable des rôles.",
+        "pt": "Exigir grandes departamentos separados pode tornar uma pequena produção desnecessariamente dispendiosa e ocultar partilha responsável de funções."
+      },
+      "nightofthelivingdead-collective/alternative-b": {
+        "nb": "Uten navngitt ansvar kan viktige oppgaver bli oversett selv når flere personer deler fagroller.",
+        "en": "Without named responsibility, important tasks can be missed even when several people share craft roles.",
+        "fr": "Sans responsable identifié, des tâches importantes peuvent être oubliées même lorsque plusieurs personnes partagent les rôles.",
+        "pt": "Sem responsabilidade identificada, tarefas importantes podem ser esquecidas mesmo quando várias pessoas partilham funções."
+      },
+      "nightofthelivingdead-schedule/alternative-b": {
+        "nb": "Kalenderperioden inkluderer opphold og kan ikke likestilles med antallet faktiske opptaksdager.",
+        "en": "The calendar span includes breaks and cannot be equated with actual shooting days.",
+        "fr": "La période calendaire comprend des interruptions et ne se confond pas avec le nombre réel de jours de tournage.",
+        "pt": "O período de calendário inclui interrupções e não equivale aos dias reais de filmagem."
+      },
+      "nightofthelivingdead-schedule/alternative-a": {
+        "nb": "Kasserte referansebilder gjør det vanskeligere å gjenskape kostyme, lys og gjenstandsplassering ved neste opptaksøkt.",
+        "en": "Discarded reference images make it harder to match costumes, lighting and object placement at the next session.",
+        "fr": "Des images de référence jetées compliquent le raccord des costumes, de la lumière et des objets à la séance suivante.",
+        "pt": "Descartar imagens de referência dificulta corresponder figurinos, luz e posição de objetos na sessão seguinte."
+      },
+      "nightofthelivingdead-media/alternative-a": {
+        "nb": "En fiktiv sending kan etterligne en nyhetsform uten å være et autentisk arkivopptak.",
+        "en": "A fictional broadcast can imitate news form without being authentic archival footage.",
+        "fr": "Une émission fictive peut imiter la forme des actualités sans être une archive authentique.",
+        "pt": "Uma emissão fictícia pode imitar o formato noticioso sem ser arquivo autêntico."
+      },
+      "nightofthelivingdead-media/alternative-b": {
+        "nb": "En melding som bare gjentar synlig handling mister muligheten til å utvide fortellingens perspektiv.",
+        "en": "A bulletin merely repeating visible action loses the opportunity to broaden the narrative perspective.",
+        "fr": "Un bulletin qui répète seulement l’action visible perd la possibilité d’élargir le point de vue narratif.",
+        "pt": "Um boletim que apenas repete a ação visível perde a oportunidade de ampliar a perspetiva narrativa."
+      }
+    }
   }
 };
 
