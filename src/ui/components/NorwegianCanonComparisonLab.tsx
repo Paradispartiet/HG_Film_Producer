@@ -41,7 +41,7 @@ export function NorwegianCanonComparisonLab({lab,language,scenarioId}:{readonly 
   </div>
   <div className={"norwegian-comparison-lab__strip"+(layout.overlap?" is-overlap":"")} data-comparison-order={layout.order.join("")} data-comparison-level={layout.level} data-comparison-widths={layout.widths.join(",")}>
    {layout.order.map(i=><div key={i} className="norwegian-comparison-lab__shot" data-comparison-shot={i} style={{flexGrow:layout.widths[i]}}>
-    {art ? <NorwegianCanonStoryboardArt art={art} shot={i} scenarioId={scenarioId}/> : <Motif icon={lab.icons[i]} level={layout.level}/>}<strong>{copy.shots[i]}</strong>
+    {art ? <NorwegianCanonStoryboardArt art={art} shot={i} scenarioId={scenarioId} {...(lab.mode==="mix" && lab.icons[i]==="wave" ? {waveLevel:layout.level} : {})}/> : <Motif icon={lab.icons[i]} level={layout.level}/>}<strong>{copy.shots[i]}</strong>
    </div>)}
   </div>
   <p className="norwegian-comparison-lab__status" role="status" aria-live="polite" data-comparison-selected={variant}>{ui[lab.mode][variant==="a"?0:1]}. {copy.reflection}</p>

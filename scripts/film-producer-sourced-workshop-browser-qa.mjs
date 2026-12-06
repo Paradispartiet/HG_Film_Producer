@@ -284,7 +284,7 @@ async function check(browser, language, item) {
       const strip = comparisonPanel.locator(".norwegian-comparison-lab__strip");
       const status = comparisonPanel.locator(".norwegian-comparison-lab__status");
       const customArt=storyboardArt.getNorwegianStoryboardArt(item.workshop.scenarioId);
-      const initialArt=await strip.locator("[data-art-frame]").evaluateAll(nodes=>nodes.map(node=>[node.getAttribute("data-art-frame"),node.innerHTML]));
+      const initialArt=await strip.locator("[data-art-frame]").evaluateAll(nodes=>nodes.map(node=>[node.getAttribute("data-art-frame"),node.querySelector("[data-art-static]")?.innerHTML]));
       for (const variant of ["a","b","a"]) {
         await comparisonPanel.locator('[data-comparison-variant="' + variant + '"]').click();
         const expected = comparison.comparisonLayout(comparisonData.mode,variant);
@@ -294,11 +294,14 @@ async function check(browser, language, item) {
         assert.equal(await strip.getAttribute("data-comparison-level"),String(expected.level));
         assert.deepEqual(await strip.locator("[data-comparison-shot] strong").allTextContents(),expected.order.map(i=>comparisonData.copy[language].shots[i]));
         assert.ok((await status.textContent()).includes(comparisonData.copy[language].reflection));
-        const artNodes=await strip.locator("[data-art-frame]").evaluateAll(nodes=>nodes.map(node=>[node.getAttribute("data-art-frame"),node.innerHTML]));
+        const artNodes=await strip.locator("[data-art-frame]").evaluateAll(nodes=>nodes.map(node=>[node.getAttribute("data-art-frame"),node.querySelector("[data-art-static]")?.innerHTML]));
         assert.equal(artNodes.length,customArt?expected.order.length:0);
         if(customArt){
           assert.deepEqual(artNodes.map(n=>n[0]),expected.order.map(i=>item.workshop.scenarioId+":"+i));
           for(const artNode of artNodes) assert.deepEqual(artNode,initialArt.find(n=>n[0]===artNode[0]));
+          const wave=strip.locator("[data-art-wave]");
+          assert.equal(await wave.count(),comparisonData.mode==="mix"?1:0);
+          if(comparisonData.mode==="mix") assert.equal(await wave.getAttribute("data-art-wave"),String(expected.level));
         }
       }
     }

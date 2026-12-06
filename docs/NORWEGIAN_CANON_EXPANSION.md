@@ -160,3 +160,8 @@ All 32 provisional Norwegian film workshops now have exactly one interactive lab
 ### Film-specific storyboard art (4.5, first batch)
 
 Eight workshop sequences receive 24 original, hand-authored vector compositions: Laila, Sult, An-Magritt, Orions belte, X, Veiviseren, De uskyldige, and Ellos eatnu. Palettes, settings, silhouettes, props and framing differ per film. The drawings are schematic teaching illustrations, not film stills or claims about the original production. Existing comparison modes, copy, storage and question IDs are unchanged; remaining 13 storyboard labs and 11 specialized labs retain their previous art. Regression and browser assertions require exact scope, distinct compositions and identical SVG content when moving or omitting a frame. CI and visual/editorial review pending. Stacked on 4.4.
+
+
+### Film-specific storyboard art (4.5, second batch)
+
+The remaining 13 storyboard comparison labs receive 39 original vector compositions, bringing authored coverage to all 21 comparison labs (63 distinct frames). The original eight sets are unchanged. The 11 specialized labs retain existing drawings. The ambient mix comparison retains its variable waveform as a separate SVG overlay, leaving the underlying frame stable; dialogue overlap and pause remain visual models. Tests check exact 21-film coverage, stable base SVG across variants and waveform level. All illustrations remain original schematic studies, not film stills. Full CI, visual and independent editorial review pending.
