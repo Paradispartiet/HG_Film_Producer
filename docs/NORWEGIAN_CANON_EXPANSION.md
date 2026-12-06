@@ -195,3 +195,7 @@ Adds The Neighbor's Wife and Mine, The Broadway Melody, Under the Roofs of Paris
 ### International depth (4.2, batch 16)
 
 Adds M, City Lights, The Public Enemy, Dracula, 42nd Street, Scarface, It Happened One Night and Top Hat. The international atlas overlay now covers 83 films with 498 alternative-specific consequences, 83 reflection prompts and 83 integrated reference strategies (2656 localized texts). Combined with the 32 Norwegian canon workshops, this reaches 115 enriched workshops. Original questions, answers and source records remain unchanged. All 48 new alternative IDs validated directly against the existing workshops; runtime and editorial review pending. Remaining international atlas workshops: 531.
+
+### International depth (4.2, batch 17)
+
+Adds Gone with the Wind, King Kong, Modern Times, Snow White and the Seven Dwarfs, The Rules of the Game, Stagecoach, The Wizard of Oz and Citizen Kane. The international atlas overlay covers 91 films with 546 alternative-specific consequences, 91 reflection prompts and 91 integrated reference strategies (2912 localized texts). Combined with 32 Norwegian canon workshops, this reaches 123 enriched workshops. Original questions, answers and source records remain unchanged. All 48 new alternative IDs validated directly against existing workshops; runtime and editorial review pending. Remaining international atlas workshops: 523.

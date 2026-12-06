@@ -4323,6 +4323,422 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Tratar relançamentos como idênticos oculta alterações documentadas na história das versões."
       }
     }
+  },
+  "scenario_gone_with_the_wind_1939": {
+    "reflection": {
+      "nb": "Hvordan kan farge, scenografi og produksjonsledelse analyseres uten å ukritisk videreføre filmens historiesyn?",
+      "en": "How can color, design and production management be analyzed without uncritically reproducing the film's historical viewpoint?",
+      "fr": "Comment analyser couleur, décors et direction de production sans reprendre sans critique la vision historique du film ?",
+      "pt": "Como analisar cor, cenografia e gestão de produção sem reproduzir acriticamente a visão histórica do filme?"
+    },
+    "reference": {
+      "nb": "Lag en original fargeplan for to kontrasterende miljøer og et kart over fagavdelingenes ansvar. Vurder filmens framstilling av slaveri mot uavhengige historiske kilder.",
+      "en": "Create an original color plan for two contrasting settings and map departmental responsibilities. Evaluate the film's representation of slavery against independent historical sources.",
+      "fr": "Créez un plan de couleurs original pour deux décors contrastés et cartographiez les responsabilités. Évaluez la représentation de l’esclavage à partir de sources historiques indépendantes.",
+      "pt": "Crie um plano cromático original para dois ambientes contrastantes e mapeie responsabilidades. Avalie a representação da escravatura através de fontes históricas independentes."
+    },
+    "consequences": {
+      "gonewiththewind-package/alternative-a": {
+        "nb": "En enkelt regikreditering skjuler skiftende regissører, produksjonsenheter og produsentens koordinerende arbeid.",
+        "en": "A single directing credit obscures changing directors, production units and the producer's coordinating work.",
+        "fr": "Un seul crédit de réalisation masque les changements de réalisateurs, les unités et la coordination du producteur.",
+        "pt": "Um único crédito de realização oculta mudanças de realizadores, unidades e a coordenação do produtor."
+      },
+      "gonewiththewind-package/alternative-b": {
+        "nb": "Priser dokumenterer anerkjennelse, men kan ikke bekrefte en teknikk som mangler produksjonsbelegg.",
+        "en": "Awards document recognition but cannot establish a technique lacking production evidence.",
+        "fr": "Les prix attestent une reconnaissance sans établir une technique dépourvue de preuves de production.",
+        "pt": "Prémios documentam reconhecimento mas não confirmam uma técnica sem provas de produção."
+      },
+      "gonewiththewind-color/alternative-a": {
+        "nb": "En ny fargeskisse viser et visuelt valg, ikke hvilken historisk kamerakonfigurasjon som ble brukt.",
+        "en": "A new color sketch demonstrates a visual choice, not the historical camera configuration.",
+        "fr": "Une nouvelle esquisse chromatique illustre un choix visuel, non la configuration historique de la caméra.",
+        "pt": "Um novo esboço cromático demonstra uma escolha visual, não a configuração histórica da câmara."
+      },
+      "gonewiththewind-color/alternative-b": {
+        "nb": "Å overføre ett dokumentert oppsett til hele filmen skjuler mulige forskjeller mellom enheter og scener.",
+        "en": "Extending one documented setup to the entire film obscures possible differences across units and scenes.",
+        "fr": "Étendre un dispositif documenté à tout le film masque les différences possibles entre unités et scènes.",
+        "pt": "Estender uma configuração documentada a todo o filme oculta possíveis diferenças entre unidades e cenas."
+      },
+      "gonewiththewind-representation/alternative-a": {
+        "nb": "Teknisk dyktighet opphever ikke rasistiske stereotypier eller deres virkning på fortellingen.",
+        "en": "Technical accomplishment does not cancel racist stereotypes or their narrative effects.",
+        "fr": "La maîtrise technique n’annule ni les stéréotypes racistes ni leurs effets narratifs.",
+        "pt": "A competência técnica não anula estereótipos racistas nem os seus efeitos narrativos."
+      },
+      "gonewiththewind-representation/alternative-b": {
+        "nb": "Plantasje-nostalgi er en konstruert framstilling som kan tilsløre slaveriets vold og tvang; den er ikke nøytral dokumentasjon.",
+        "en": "Plantation nostalgia is a constructed representation that can obscure slavery's violence and coercion; it is not neutral evidence.",
+        "fr": "La nostalgie des plantations est une représentation construite qui peut masquer la violence et la contrainte de l’esclavage ; elle n’est pas une preuve neutre.",
+        "pt": "A nostalgia das plantações é uma representação construída que pode ocultar a violência e coerção da escravatura; não é prova neutra."
+      }
+    }
+  },
+  "scenario_king_kong_1933": {
+    "reflection": {
+      "nb": "Hvordan kan skala, komposisjon og musikalsk timing gi forskjellige bildeelementer en sammenhengende filmverden?",
+      "en": "How can scale, composition and musical timing unite different image elements into a coherent screen world?",
+      "fr": "Comment échelle, composition et rythme musical réunissent-ils différents éléments dans un univers filmique cohérent ?",
+      "pt": "Como podem escala, composição e ritmo musical unir diferentes elementos num mundo fílmico coerente?"
+    },
+    "reference": {
+      "nb": "Tegn en original miniatyrfigur i to komposisjoner med samsvarende perspektiv og lysretning. Lag et eget skjema for bilde, musikk og effekter, og noter hvilken filmutgave analysen gjelder.",
+      "en": "Draw an original miniature figure in two compositions with consistent perspective and light direction. Make separate image, music and effects cues and identify the edition analyzed.",
+      "fr": "Dessinez une figurine originale dans deux compositions aux perspectives et directions lumineuses cohérentes. Séparez les repères d’image, musique et effets et identifiez l’édition étudiée.",
+      "pt": "Desenhe uma figura em miniatura original em duas composições com perspetiva e direção de luz coerentes. Separe deixas de imagem, música e efeitos e identifique a edição analisada."
+    },
+    "consequences": {
+      "kingkong-scale/alternative-a": {
+        "nb": "En løsning uten effekter ville ikke løse den samme oppgaven med å samordne miniatyrfigurer og skuespillerbilder.",
+        "en": "A solution without effects would not address the same task of coordinating miniature figures and live-action images.",
+        "fr": "Une solution sans effets ne répondrait pas au même problème de coordination entre figurines et prises de vues réelles.",
+        "pt": "Uma solução sem efeitos não resolveria a mesma tarefa de coordenar miniaturas e imagens de ação real."
+      },
+      "kingkong-scale/alternative-b": {
+        "nb": "Uten samsvar i perspektiv og relative størrelser kan komposittbildet miste sin romlige sammenheng.",
+        "en": "Without consistent perspective and relative sizes, a composite can lose spatial coherence.",
+        "fr": "Sans cohérence de perspective et de tailles relatives, le composite peut perdre sa cohésion spatiale.",
+        "pt": "Sem coerência de perspetiva e tamanhos relativos, a composição pode perder coesão espacial."
+      },
+      "kingkong-score/alternative-b": {
+        "nb": "Musikkens timing viser samspillet med bildet, men identifiserer ikke den konkrete effektmetoden.",
+        "en": "Musical timing reveals interaction with the image but does not identify the specific effects method.",
+        "fr": "Le rythme musical révèle son interaction avec l’image sans identifier la méthode d’effets précise.",
+        "pt": "O ritmo musical revela interação com a imagem mas não identifica o método específico de efeitos."
+      },
+      "kingkong-score/alternative-a": {
+        "nb": "Å anta levende kinomusikk ville skjule det innspilte lydsporets rolle i filmens presentasjon.",
+        "en": "Assuming live cinema music would obscure the recorded soundtrack's role in presentation.",
+        "fr": "Supposer un accompagnement en salle masquerait le rôle de la bande sonore enregistrée.",
+        "pt": "Presumir música ao vivo na sala ocultaria o papel da faixa sonora gravada."
+      },
+      "kingkong-versions/alternative-a": {
+        "nb": "Å likestille kopier skjuler forskjeller som sensur, nyutgivelser og restaurering kan ha skapt.",
+        "en": "Equating prints obscures differences introduced by censorship, reissues and restoration.",
+        "fr": "Assimiler les copies masque les différences liées à la censure, aux ressorties et à la restauration.",
+        "pt": "Equiparar cópias oculta diferenças introduzidas por censura, relançamentos e restauro."
+      },
+      "kingkong-versions/alternative-b": {
+        "nb": "Moderne reklamemateriale kan peke mot en kilde, men dokumenterer ikke alene opprinnelig filmopptak.",
+        "en": "Modern publicity can point toward a source but cannot independently establish original footage.",
+        "fr": "La publicité moderne peut orienter vers une source sans établir à elle seule les images originales.",
+        "pt": "Publicidade moderna pode indicar uma fonte mas não comprova por si só imagens originais."
+      }
+    }
+  },
+  "scenario_modern_times_1936": {
+    "reflection": {
+      "nb": "Hvordan skaper gjentakelse, maskinrytme og selektiv tale en komisk konflikt mellom kropp og arbeidsmiljø?",
+      "en": "How do repetition, machine rhythm and selective speech create comic tension between body and workplace?",
+      "fr": "Comment répétition, rythme des machines et parole sélective créent-ils une tension comique entre corps et milieu de travail ?",
+      "pt": "Como criam repetição, ritmo das máquinas e fala seletiva uma tensão cómica entre corpo e ambiente de trabalho?"
+    },
+    "reference": {
+      "nb": "Tegn en ufarlig oppgave med gjentatte håndbevegelser ved et bord. Sammenlign to rytmer, med og uten en innspilt stemme, og skill Chaplins roller fra de øvrige fagkrediteringene.",
+      "en": "Storyboard a safe tabletop task with repeated hand gestures. Compare two rhythms with and without a recorded voice, and distinguish Chaplin's roles from other craft credits.",
+      "fr": "Dessinez une tâche anodine sur table avec des gestes répétés. Comparez deux rythmes avec et sans voix enregistrée, puis distinguez les rôles de Chaplin des autres crédits.",
+      "pt": "Desenhe uma tarefa segura à mesa com gestos repetidos. Compare dois ritmos com e sem voz gravada e distinga as funções de Chaplin dos restantes créditos."
+    },
+    "consequences": {
+      "moderntimes-pantomime/alternative-b": {
+        "nb": "Uten forholdet til maskinens rytme blir det vanskeligere å lese hvordan kroppen reagerer på arbeidsprosessen.",
+        "en": "Without the relationship to machine rhythm, the body's response to the work process becomes harder to read.",
+        "fr": "Sans rapport au rythme des machines, la réaction du corps au travail devient moins lisible.",
+        "pt": "Sem relação com o ritmo das máquinas, torna-se mais difícil ler a reação do corpo ao trabalho."
+      },
+      "moderntimes-pantomime/alternative-a": {
+        "nb": "Kontinuerlig forklaring kan gjøre den fysiske vitsen redundant og svekke pausens virkning.",
+        "en": "Continuous explanation can make the physical joke redundant and weaken the effect of pauses.",
+        "fr": "Une explication continue peut rendre le gag physique redondant et affaiblir l’effet des pauses.",
+        "pt": "Explicação contínua pode tornar a piada física redundante e enfraquecer o efeito das pausas."
+      },
+      "moderntimes-voices/alternative-a": {
+        "nb": "Uavbrutt dialog ville redusere kontrasten mellom formidlede stemmer og den visuelle pantomimen.",
+        "en": "Uninterrupted dialogue would reduce the contrast between mediated voices and visual pantomime.",
+        "fr": "Un dialogue ininterrompu réduirait le contraste entre voix médiatisées et pantomime visuelle.",
+        "pt": "Diálogo ininterrupto reduziria o contraste entre vozes mediadas e pantomima visual."
+      },
+      "moderntimes-voices/alternative-b": {
+        "nb": "Å fjerne lydsporet ville også fjerne musikkens og effektenes bidrag til den fysiske rytmen.",
+        "en": "Removing the soundtrack would also remove the contribution of music and effects to physical rhythm.",
+        "fr": "Supprimer la bande sonore retirerait aussi l’apport de la musique et des effets au rythme physique.",
+        "pt": "Eliminar a faixa sonora retiraria também a contribuição da música e dos efeitos para o ritmo físico."
+      },
+      "moderntimes-production/alternative-a": {
+        "nb": "Å kreditere Chaplin for alt ville skjule dokumenterte fotograf- og produksjonsbidrag.",
+        "en": "Crediting Chaplin for everything would obscure documented cinematography and production contributions.",
+        "fr": "Tout attribuer à Chaplin masquerait les apports documentés de la photographie et de la production.",
+        "pt": "Atribuir tudo a Chaplin ocultaria contributos documentados de fotografia e produção."
+      },
+      "moderntimes-production/alternative-b": {
+        "nb": "En antakelse om studiofinansiering skjuler forskjellen mellom kreativ kontroll, finansiering og distribusjon.",
+        "en": "Assuming studio financing obscures the distinction between creative control, funding and distribution.",
+        "fr": "Supposer un financement par le studio masque la distinction entre contrôle créatif, financement et distribution.",
+        "pt": "Presumir financiamento do estúdio oculta a distinção entre controlo criativo, financiamento e distribuição."
+      }
+    }
+  },
+  "scenario_snow_white_and_the_seven_dwarfs_1937": {
+    "reflection": {
+      "nb": "Hvordan skaper silhuett, bevegelsestiming og billedlag tydelige animerte personligheter og rom?",
+      "en": "How do silhouette, movement timing and image layers create distinct animated personalities and spaces?",
+      "fr": "Comment silhouette, rythme du mouvement et couches d’images créent-ils des personnalités et espaces animés distincts ?",
+      "pt": "Como criam silhueta, ritmo do movimento e camadas de imagem personalidades e espaços animados distintos?"
+    },
+    "reference": {
+      "nb": "Tegn tre egne figurer som utfører samme enkle handling med ulike silhuetter og rytmer. Planlegg forgrunn og bakgrunn samt overlevering mellom animasjon, farge, kamera og lyd.",
+      "en": "Draw three original figures performing the same simple action with different silhouettes and rhythms. Plan foreground and background layers and handoffs among animation, color, camera and sound.",
+      "fr": "Dessinez trois personnages originaux effectuant la même action avec des silhouettes et rythmes différents. Planifiez avant-plan, arrière-plan et transmissions entre animation, couleur, caméra et son.",
+      "pt": "Desenhe três personagens originais realizando a mesma ação com silhuetas e ritmos diferentes. Planeie primeiro plano, fundo e passagens entre animação, cor, câmara e som."
+    },
+    "consequences": {
+      "snowwhiteandthesevendwarfs-personality/alternative-a": {
+        "nb": "Identiske bevegelsesmønstre gjør det vanskeligere å skille figurenes vaner og temperament gjennom handlingen.",
+        "en": "Identical movement patterns make character habits and temperaments harder to distinguish through action.",
+        "fr": "Des mouvements identiques rendent habitudes et tempéraments moins distincts dans l’action.",
+        "pt": "Padrões de movimento idênticos dificultam distinguir hábitos e temperamentos através da ação."
+      },
+      "snowwhiteandthesevendwarfs-personality/alternative-b": {
+        "nb": "Farge alene kan skille figurene visuelt, men sier mindre om personligheten gjennom bevegelse og timing.",
+        "en": "Color alone can distinguish figures visually but says less about personality through movement and timing.",
+        "fr": "La couleur seule distingue visuellement les personnages mais renseigne moins sur leur personnalité par le mouvement et le rythme.",
+        "pt": "A cor por si só distingue visualmente figuras mas revela menos personalidade através do movimento e ritmo."
+      },
+      "snowwhiteandthesevendwarfs-depth/alternative-a": {
+        "nb": "Et flatt, uforanderlig plan fjerner muligheten til å skape relativ bevegelse mellom billedlagene.",
+        "en": "A flat, unchanging plane removes opportunities for relative movement between image layers.",
+        "fr": "Un plan plat et immuable supprime la possibilité de mouvement relatif entre couches d’images.",
+        "pt": "Um plano plano e imutável elimina a possibilidade de movimento relativo entre camadas de imagem."
+      },
+      "snowwhiteandthesevendwarfs-depth/alternative-b": {
+        "nb": "Én felles kameraforklaring ville skjule at ulike scener kan ha ulike komposisjons- og dybdebehov.",
+        "en": "One universal camera explanation would obscure different compositional and depth requirements across scenes.",
+        "fr": "Une explication unique de la caméra masquerait les besoins variables de composition et de profondeur.",
+        "pt": "Uma explicação única de câmara ocultaria diferentes necessidades de composição e profundidade."
+      },
+      "snowwhiteandthesevendwarfs-pipeline/alternative-b": {
+        "nb": "Studionavnet alene viser ikke hvor tegninger, farger og lyd må samordnes i produksjonen.",
+        "en": "The studio name alone does not reveal where drawings, color and sound must be coordinated.",
+        "fr": "Le nom du studio seul ne révèle pas où dessins, couleurs et son doivent être coordonnés.",
+        "pt": "O nome do estúdio não revela por si só onde desenhos, cores e som devem ser coordenados."
+      },
+      "snowwhiteandthesevendwarfs-pipeline/alternative-a": {
+        "nb": "Én animatør kan utvikle en bevegelse, men en slik kreditering skjuler den omfattende arbeidsdelingen.",
+        "en": "One animator may develop a movement, but such attribution obscures the extensive division of labor.",
+        "fr": "Un animateur peut développer un mouvement, mais cette attribution masque la vaste division du travail.",
+        "pt": "Um animador pode desenvolver um movimento, mas essa atribuição oculta a extensa divisão do trabalho."
+      }
+    }
+  },
+  "scenario_the_rules_of_the_game_1939": {
+    "reflection": {
+      "nb": "Hvordan kan samtidig handling i flere dybdeplan og kontrasterende klipperytmer synliggjøre sosiale relasjoner?",
+      "en": "How can simultaneous action at different depths and contrasting editing rhythms reveal social relationships?",
+      "fr": "Comment actions simultanées en profondeur et rythmes de montage contrastés révèlent-ils les relations sociales ?",
+      "pt": "Como podem ações simultâneas em profundidade e ritmos de montagem contrastantes revelar relações sociais?"
+    },
+    "reference": {
+      "nb": "Tegn en original selskapssekvens med to samtaler i ulike romplan. Sammenlign et langt bilde med en klippet versjon, og registrer hvilken rekonstruert utgave som analyseres.",
+      "en": "Storyboard an original gathering with two conversations at different depths. Compare a sustained shot with an edited version and record which reconstructed edition is analyzed.",
+      "fr": "Dessinez une réception originale avec deux conversations à différentes profondeurs. Comparez un plan long et une version montée, puis identifiez l’édition reconstruite étudiée.",
+      "pt": "Desenhe um convívio original com duas conversas em diferentes profundidades. Compare um plano longo com uma versão montada e registe a edição reconstruída analisada."
+    },
+    "consequences": {
+      "therulesofthegame-staging/alternative-a": {
+        "nb": "Isolerte nærbilder kan tydeliggjøre reaksjoner, men mister samtidigheten mellom ulike sosiale grupper.",
+        "en": "Isolated close-ups can clarify reactions but lose simultaneity between social groups.",
+        "fr": "Des gros plans isolés clarifient les réactions mais perdent la simultanéité entre groupes sociaux.",
+        "pt": "Grandes planos isolados podem clarificar reações mas perdem a simultaneidade entre grupos sociais."
+      },
+      "therulesofthegame-staging/alternative-b": {
+        "nb": "Uten romlige forbindelser blir det vanskeligere å forstå hvem som kan observere eller overhøre andre.",
+        "en": "Without spatial relationships, it becomes harder to understand who can observe or overhear others.",
+        "fr": "Sans relations spatiales, il devient plus difficile de comprendre qui peut observer ou entendre les autres.",
+        "pt": "Sem relações espaciais, torna-se mais difícil compreender quem pode observar ou ouvir os outros."
+      },
+      "therulesofthegame-rhythm/alternative-b": {
+        "nb": "Et absolutt skille mellom lange tagninger og montasje skjuler hvordan filmen veksler mellom ulike uttrykk.",
+        "en": "An absolute division between long takes and montage obscures how the film alternates expressive modes.",
+        "fr": "Une séparation absolue entre plans longs et montage masque l’alternance des modes expressifs.",
+        "pt": "Uma separação absoluta entre planos longos e montagem oculta a alternância de modos expressivos."
+      },
+      "therulesofthegame-rhythm/alternative-a": {
+        "nb": "Identisk bildelengde reduserer muligheten til å tilpasse rytmen til samtale, bevegelse og skifte i oppmerksomhet.",
+        "en": "Identical shot duration reduces the ability to adapt rhythm to conversation, movement and shifts of attention.",
+        "fr": "Une durée identique limite l’adaptation du rythme aux conversations, mouvements et déplacements de l’attention.",
+        "pt": "Uma duração idêntica limita a adaptação do ritmo a conversas, movimento e mudanças de atenção."
+      },
+      "therulesofthegame-reconstruction/alternative-a": {
+        "nb": "Å kalle rekonstruksjonen en urørt premierekopi skjuler det senere arbeidet med å gjenfinne og ordne materialet.",
+        "en": "Calling the reconstruction an untouched premiere print obscures later work recovering and assembling materials.",
+        "fr": "Présenter la reconstruction comme une copie de première intacte masque le travail ultérieur de récupération et d’assemblage.",
+        "pt": "Chamar à reconstrução uma cópia de estreia intacta oculta o trabalho posterior de recuperação e montagem."
+      },
+      "therulesofthegame-reconstruction/alternative-b": {
+        "nb": "Å utelate sensur og gjenfinning gjør det vanskeligere å forklare hvorfor filmens ulike utgaver ikke er identiske.",
+        "en": "Omitting censorship and recovery makes differences between editions harder to explain.",
+        "fr": "Omettre censure et récupération rend plus difficiles à expliquer les différences entre éditions.",
+        "pt": "Omitir censura e recuperação torna mais difícil explicar diferenças entre edições."
+      }
+    }
+  },
+  "scenario_stagecoach_1939": {
+    "reflection": {
+      "nb": "Hvordan kan landskap, kontinuitetsklipping og gruppens sammensetning forme forståelsen av en reise?",
+      "en": "How can landscape, continuity editing and ensemble composition shape the understanding of a journey?",
+      "fr": "Comment paysage, montage de continuité et composition du groupe façonnent-ils la compréhension d’un voyage ?",
+      "pt": "Como podem paisagem, montagem de continuidade e composição do grupo moldar a compreensão de uma viagem?"
+    },
+    "reference": {
+      "nb": "Tegn en ufarlig vandring gjennom et fiktivt landskap med gjenkjennelige landemerker og skjermretning. Analyser sjangerkonvensjoner og representasjon separat fra historiske fakta og fagkrediteringer.",
+      "en": "Storyboard a safe walk through a fictional landscape with recognizable landmarks and screen direction. Analyze genre conventions and representation separately from historical facts and craft credits.",
+      "fr": "Dessinez une promenade anodine dans un paysage fictif avec repères et direction à l’écran. Analysez conventions de genre et représentation séparément des faits historiques et crédits.",
+      "pt": "Desenhe um passeio seguro numa paisagem fictícia com pontos de referência e direção no ecrã. Analise convenções de género e representação separadamente de factos históricos e créditos."
+    },
+    "consequences": {
+      "stagecoach-landscape/alternative-a": {
+        "nb": "Urelaterte landskapsbilder kan gi atmosfære, men svekker forståelsen av hvordan ruten henger sammen.",
+        "en": "Unrelated landscape shots may create atmosphere but weaken understanding of how the route connects.",
+        "fr": "Des paysages sans relation peuvent créer une atmosphère mais affaiblissent la compréhension du parcours.",
+        "pt": "Paisagens sem ligação podem criar atmosfera mas enfraquecem a compreensão do percurso."
+      },
+      "stagecoach-landscape/alternative-b": {
+        "nb": "Nærbilder kan vise reaksjoner, men alene gir de lite informasjon om terreng og reisens romlige målestokk.",
+        "en": "Close-ups may show reactions but alone provide little information about terrain or spatial scale.",
+        "fr": "Les gros plans montrent les réactions mais seuls renseignent peu sur le terrain et l’échelle spatiale.",
+        "pt": "Grandes planos mostram reações mas, isolados, informam pouco sobre terreno e escala espacial."
+      },
+      "stagecoach-continuity/alternative-b": {
+        "nb": "Uten landemerker eller andre romlige holdepunkter blir sammenhengen mellom bildene vanskeligere å lese.",
+        "en": "Without landmarks or other spatial cues, connections between shots become harder to read.",
+        "fr": "Sans repères ni autres indices spatiaux, les relations entre plans deviennent moins lisibles.",
+        "pt": "Sem pontos de referência ou outras pistas espaciais, as relações entre planos tornam-se menos legíveis."
+      },
+      "stagecoach-continuity/alternative-a": {
+        "nb": "Tilfeldige retningsskifter kan få en sammenhengende vandring til å virke som gjentatte vendinger.",
+        "en": "Random direction changes can make a continuous walk appear to involve repeated reversals.",
+        "fr": "Des changements de direction aléatoires peuvent faire paraître une promenade continue comme une série de demi-tours.",
+        "pt": "Mudanças aleatórias de direção podem fazer um passeio contínuo parecer uma série de inversões."
+      },
+      "stagecoach-ensemble/alternative-a": {
+        "nb": "Westernens fortellerkonvensjoner er formede representasjoner, ikke selvstendige bevis for historiske samfunnsforhold.",
+        "en": "Western narrative conventions are constructed representations, not independent evidence of historical social conditions.",
+        "fr": "Les conventions du western sont des représentations construites, non des preuves indépendantes des conditions sociales historiques.",
+        "pt": "As convenções do western são representações construídas, não provas independentes das condições sociais históricas."
+      },
+      "stagecoach-ensemble/alternative-b": {
+        "nb": "En regissørforklaring alene skjuler bidrag fra manus, skuespill, foto og klipping til gruppens dynamikk.",
+        "en": "A director-only account obscures writing, acting, cinematography and editing contributions to group dynamics.",
+        "fr": "Une explication centrée sur le réalisateur masque les apports du scénario, du jeu, de la photographie et du montage.",
+        "pt": "Uma explicação centrada no realizador oculta contributos de argumento, atuação, fotografia e montagem."
+      }
+    }
+  },
+  "scenario_the_wizard_of_oz_1939": {
+    "reflection": {
+      "nb": "Hvordan kan en fargeovergang, sangens timing og samordnet design etablere to forskjellige fortellingsverdener?",
+      "en": "How can a color transition, song timing and coordinated design establish two distinct narrative worlds?",
+      "fr": "Comment transition chromatique, rythme de la chanson et design coordonné établissent-ils deux univers narratifs distincts ?",
+      "pt": "Como podem transição cromática, ritmo da canção e design coordenado estabelecer dois mundos narrativos distintos?"
+    },
+    "reference": {
+      "nb": "Lag to originale fargepaletter og tegn et motiv som forandres når en figur krysser en terskel. Samordne egen musikalsk timing med bevegelse, kostyme og scenografi.",
+      "en": "Create two original palettes and draw a motif that changes as a character crosses a threshold. Coordinate original musical timing with movement, costume and sets.",
+      "fr": "Créez deux palettes originales et dessinez un motif qui change lorsqu’un personnage franchit un seuil. Coordonnez rythme musical original, mouvement, costume et décor.",
+      "pt": "Crie duas paletas originais e desenhe um motivo que muda quando uma personagem atravessa um limiar. Coordene ritmo musical original, movimento, figurino e cenário."
+    },
+    "consequences": {
+      "thewizardofoz-color/alternative-b": {
+        "nb": "Digital fargebehandling kan demonstrere kontrast, men gjenskaper ikke automatisk den historiske fotografiske prosessen.",
+        "en": "Digital grading can demonstrate contrast but does not automatically reproduce the historical photographic process.",
+        "fr": "L’étalonnage numérique illustre le contraste sans reproduire automatiquement le procédé photographique historique.",
+        "pt": "A gradação digital demonstra contraste mas não reproduz automaticamente o processo fotográfico histórico."
+      },
+      "thewizardofoz-color/alternative-a": {
+        "nb": "En uendret palett ville svekke fargens funksjon som markør for overgangen mellom fortellingsverdener.",
+        "en": "An unchanged palette would weaken color's function as a marker of transition between narrative worlds.",
+        "fr": "Une palette inchangée affaiblirait la fonction de la couleur comme marqueur du passage entre univers narratifs.",
+        "pt": "Uma paleta inalterada enfraqueceria a função da cor como marcador de transição entre mundos narrativos."
+      },
+      "thewizardofoz-song/alternative-a": {
+        "nb": "Musikk lagt til uten hensyn til ferdig bevegelse kan gi dårlig samsvar mellom frasering og kroppslig handling.",
+        "en": "Music added without regard to finished movement can misalign phrasing and bodily action.",
+        "fr": "Une musique ajoutée sans tenir compte du mouvement peut désaligner phrasé et action corporelle.",
+        "pt": "Música acrescentada sem considerar o movimento pode desalinhá-lo do fraseado."
+      },
+      "thewizardofoz-song/alternative-b": {
+        "nb": "Å ignorere sangens forhold til bildet mister muligheten til å bygge klipp og bevegelser rundt musikalske fraser.",
+        "en": "Ignoring the song-image relationship loses opportunities to organize cuts and movement around musical phrases.",
+        "fr": "Ignorer le rapport chanson-image fait perdre la possibilité d’organiser raccords et mouvements autour des phrases musicales.",
+        "pt": "Ignorar a relação canção-imagem perde oportunidades de organizar cortes e movimentos em torno das frases musicais."
+      },
+      "thewizardofoz-departments/alternative-a": {
+        "nb": "Uavhengige designplaner kan skape uforenlige farger, silhuetter og visuelle referanser på tvers av avdelingene.",
+        "en": "Independent design plans can create incompatible colors, silhouettes and visual references across departments.",
+        "fr": "Des plans indépendants peuvent produire des couleurs, silhouettes et références visuelles incompatibles entre services.",
+        "pt": "Planos independentes podem criar cores, silhuetas e referências visuais incompatíveis entre departamentos."
+      },
+      "thewizardofoz-departments/alternative-b": {
+        "nb": "Å tilskrive én utøver hele bildeverdenen skjuler samarbeidet mellom design, sminke, foto og effekter.",
+        "en": "Assigning the entire visual world to one performer obscures collaboration among design, makeup, cinematography and effects.",
+        "fr": "Attribuer tout l’univers visuel à un interprète masque la collaboration entre décors, maquillage, photographie et effets.",
+        "pt": "Atribuir todo o mundo visual a um intérprete oculta a colaboração entre cenografia, maquilhagem, fotografia e efeitos."
+      }
+    }
+  },
+  "scenario_citizen_kane_1941": {
+    "reflection": {
+      "nb": "Hvordan kan dybdeskarphet, motstridende erindringer og lydhierarki styre publikums tolkning av samme hendelse?",
+      "en": "How can deep focus, conflicting recollections and sound hierarchy guide interpretation of the same event?",
+      "fr": "Comment profondeur de champ, souvenirs contradictoires et hiérarchie sonore orientent-ils l’interprétation d’un même événement ?",
+      "pt": "Como podem profundidade de campo, recordações contraditórias e hierarquia sonora orientar a interpretação do mesmo acontecimento?"
+    },
+    "reference": {
+      "nb": "Tegn et originalt rom med handling i to dybdeplan og skriv to ulike erindringer om et vennlig møte. Lag en tidslinje og et lydskjema som viser avstand og fortellerprioritet.",
+      "en": "Draw an original room with action at two depths and write two different recollections of a friendly encounter. Make a timeline and sound plan showing distance and narrative priority.",
+      "fr": "Dessinez une pièce originale avec action sur deux plans et écrivez deux souvenirs différents d’une rencontre amicale. Créez une chronologie et un plan sonore indiquant distance et priorité narrative.",
+      "pt": "Desenhe uma sala original com ação em duas profundidades e escreva duas recordações de um encontro amigável. Crie uma cronologia e um plano sonoro com distância e prioridade narrativa."
+    },
+    "consequences": {
+      "citizenkane-depth/alternative-a": {
+        "nb": "Systematisk uskarp bakgrunn kan skjule handling som er viktig for å forstå forholdet mellom figurene i rommet.",
+        "en": "Systematically blurring backgrounds may conceal action important to relationships among figures in space.",
+        "fr": "Flouter systématiquement le fond peut masquer une action essentielle aux relations entre personnages dans l’espace.",
+        "pt": "Desfocar sistematicamente o fundo pode ocultar ação importante para as relações entre personagens no espaço."
+      },
+      "citizenkane-depth/alternative-b": {
+        "nb": "En lav kameravinkel endrer perspektivet, men fastslår ikke hvor mange dybdeplan som er skarpe.",
+        "en": "A low camera angle changes perspective but does not establish how many depth planes are in focus.",
+        "fr": "Un angle bas modifie la perspective sans établir combien de plans de profondeur sont nets.",
+        "pt": "Um ângulo baixo muda a perspetiva mas não estabelece quantos planos de profundidade estão focados."
+      },
+      "citizenkane-testimony/alternative-a": {
+        "nb": "Å behandle hvert minne som fullstendig sannhet skjuler fortellerens begrensede kunnskap og mulige motsetninger.",
+        "en": "Treating each memory as complete truth obscures the narrator's limited knowledge and possible contradictions.",
+        "fr": "Traiter chaque souvenir comme vérité complète masque les connaissances limitées du narrateur et les contradictions possibles.",
+        "pt": "Tratar cada recordação como verdade completa oculta o conhecimento limitado do narrador e possíveis contradições."
+      },
+      "citizenkane-testimony/alternative-b": {
+        "nb": "En ubrutt kronologi kan gjøre tidsrekkefølgen tydeligere, men fjerner strukturen der nye vitnesbyrd endrer tidligere tolkninger.",
+        "en": "An uninterrupted chronology can clarify sequence but removes the structure in which new testimony revises earlier interpretations.",
+        "fr": "Une chronologie continue clarifie l’ordre mais supprime la structure où de nouveaux témoignages modifient les interprétations antérieures.",
+        "pt": "Uma cronologia contínua clarifica a ordem mas elimina a estrutura em que novos testemunhos alteram interpretações anteriores."
+      },
+      "citizenkane-sound/alternative-b": {
+        "nb": "Å fjerne pauser og kontraster ville svekke vekslingen mellom talens rytme og publikums tid til å tolke den.",
+        "en": "Removing pauses and contrasts would weaken the alternation between speech rhythm and the audience's time to interpret it.",
+        "fr": "Supprimer pauses et contrastes affaiblirait l’alternance entre rythme de parole et temps d’interprétation du public.",
+        "pt": "Eliminar pausas e contrastes enfraqueceria a alternância entre ritmo da fala e tempo de interpretação do público."
+      },
+      "citizenkane-sound/alternative-a": {
+        "nb": "Lik styrke på alle stemmer kan maskere viktig informasjon og viske ut forskjeller i opplevd avstand.",
+        "en": "Equal loudness for every voice can mask important information and erase differences in perceived distance.",
+        "fr": "Un niveau égal pour toutes les voix peut masquer des informations et effacer les différences de distance perçue.",
+        "pt": "Volume igual para todas as vozes pode mascarar informação importante e apagar diferenças de distância percebida."
+      }
+    }
   }
 };
 
