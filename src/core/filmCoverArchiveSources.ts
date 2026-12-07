@@ -2942,6 +2942,150 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Designer not identified",
     "rights": "unverified",
     "evidence": "Page labels poster and identifies Aslaug Holm, Norwegian documentary Brødre, 2015; pixel dimensions not supplied. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_homesick_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/norway/2015/de_naermeste.html",
+    "edition": "Catalogue poster; November 2018",
+    "credit": "HANDVERK",
+    "rights": "unverified",
+    "evidence": "1000 x 1429 pixels; De nærmeste, Anne Sewitsky. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_tradgardsgatan_2017",
+    "provider": "Nordic Posters",
+    "url": "https://nordicposters.com/movieposter/Olof-Spaak-posters",
+    "edition": "2017 Swedish theatrical print",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "70 x 100 cm physical print; digital dimensions not supplied; Olof Spaak. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_million_dollar_hotel_2000",
+    "provider": "filmportal.de",
+    "url": "https://www.filmportal.de/en/node/42433/material/709523",
+    "edition": "Archive poster; German/US production 1999/2000",
+    "credit": "DIF (source)",
+    "rights": "restricted",
+    "evidence": "Explicitly marked copyright protected; digital dimensions not supplied. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_loveless_2017",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/russia/2017/nelyubov_ver3.html",
+    "edition": "Variant 3 of 3; May 2018",
+    "credit": "Time Tomorrow",
+    "rights": "unverified",
+    "evidence": "1000 x 1450 pixels; portrait variant of Nelyubov. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_leaving_neverland_2019",
+    "provider": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Leaving_Neverland_Poster.png",
+    "edition": "2019 text poster; Commons file",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "1944 x 2880 pixels; Commons marks text as PD-ineligible and flags possible trademark rights; full artwork and territorial review pending. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_where_is_the_friend_s_house_1987",
+    "provider": "Eye Filmmuseum",
+    "url": "https://www.eyefilm.nl/en/whats-on/where-is-the-friends-house/971450",
+    "edition": "Restored cinema screening poster",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Museum identifies Abbas Kiarostami, Iran, 1987, 83 minutes; digital dimensions not supplied. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_sex_lies_and_videotape_1989",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1989/sex_lies_and_videotape_ver2.html",
+    "edition": "Variant 2 of 5; April 2008",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "1019 x 1500 / 1970 x 2899 pixels; Steven Soderbergh. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_slacker_1990",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1991/slacker.html",
+    "edition": "Catalogue poster; September 2002",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue year 1991 differs from canonical 1990; Richard Linklater confirms identity. Digital dimensions not supplied. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_barton_fink_1991",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1991/barton_fink_ver2.html",
+    "edition": "Variant 2 of 3; June 2003",
+    "credit": "Concept Arts",
+    "rights": "unverified",
+    "evidence": "1011 x 1500 / 1997 x 2962 pixels. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_dancer_in_the_dark_2000",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2000/dancer_in_the_dark.html",
+    "edition": "Variant 1 of 5; February 2002",
+    "credit": "POV",
+    "rights": "unverified",
+    "evidence": "Lars von Trier film; digital dimensions not supplied. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_triangle_of_sadness_2022",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/misc/2022/triangle_of_sadness.html",
+    "edition": "Variant 1 of 8; August 2022",
+    "credit": "The Einstein Couple; riddertoft",
+    "rights": "unverified",
+    "evidence": "1050 x 1500 / 1984 x 2835 pixels. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_toni_erdmann_2016",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/misc/2016/toni_erdmann.html",
+    "edition": "Variant 1 of 2; May 2016",
+    "credit": "Cardinal Communications USA",
+    "rights": "unverified",
+    "evidence": "886 x 1202 pixels. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_worst_person_in_the_world_2021",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/norway/2021/verdens_verste_menneske_ver3.html",
+    "edition": "Variant 3 of 4; September 2021",
+    "credit": "Bianca Moran Parkes",
+    "rights": "unverified",
+    "evidence": "1019 x 1500 / 1698 x 2500 pixels; Verdens verste menneske. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_force_majeure_2014",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/misc/2014/turist_ver2.html",
+    "edition": "Variant 2 of 3; April 2015",
+    "credit": "Federico Mauro",
+    "rights": "unverified",
+    "evidence": "1050 x 1500 / 2100 x 3000 pixels; Turist. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_paris_is_burning_1990",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1991/paris_is_burning.html",
+    "edition": "Catalogue poster; September 2002",
+    "credit": "Indika Entertainment Advertising",
+    "rights": "unverified",
+    "evidence": "999 x 1500 pixels; catalogue year 1991 differs from canonical 1990; Jennie Livingston confirms identity. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_somewhere_2010",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2010/somewhere.html",
+    "edition": "Variant 1 of 3; June 2010",
+    "credit": "P+A; P+A / Mojo",
+    "rights": "unverified",
+    "evidence": "973 x 1500 pixels; Sofia Coppola. Source metadata only; image not independently measured. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

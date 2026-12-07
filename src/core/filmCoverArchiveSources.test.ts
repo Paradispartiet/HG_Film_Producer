@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 326);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 326);
+  assert.equal(filmCoverArchiveSources.length, 342);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 342);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -332,4 +332,17 @@ test("FilmCover 6.9 documents 30 additional sources without image reuse clearanc
   assert.notEqual(getFilmCoverArchiveSource("scenario_mesrine_killer_instinct_2008")?.url, getFilmCoverArchiveSource("scenario_mesrine_public_enemy_no_1_2008")?.url);
   assert.ok(getFilmCoverArchiveSource("scenario_filmworker_2017")?.evidence.includes("2018"));
   assert.ok(getFilmCoverArchiveSource("scenario_scenes_from_a_marriage_1974")?.evidence.includes("163-minute"));
+});
+
+test("FilmCover 7.0 covers final seed films and expansion titles without granting image rights", () => {
+  for (const id of ["scenario_homesick_2015","scenario_tradgardsgatan_2017","scenario_the_million_dollar_hotel_2000","scenario_loveless_2017","scenario_leaving_neverland_2019","scenario_where_is_the_friend_s_house_1987","scenario_sex_lies_and_videotape_1989","scenario_slacker_1990","scenario_barton_fink_1991","scenario_dancer_in_the_dark_2000","scenario_triangle_of_sadness_2022","scenario_toni_erdmann_2016","scenario_the_worst_person_in_the_world_2021","scenario_force_majeure_2014","scenario_paris_is_burning_1990","scenario_somewhere_2010"]) {
+    const source = getFilmCoverArchiveSource(id);
+    assert.ok(source);
+    assert.equal(source.rights, id === "scenario_the_million_dollar_hotel_2000" ? "restricted" : "unverified");
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal("imageUrl" in source, false);
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_leaving_neverland_2019")?.evidence.includes("trademark"));
+  assert.ok(getFilmCoverArchiveSource("scenario_slacker_1990")?.evidence.includes("1991"));
+  assert.ok(getFilmCoverArchiveSource("scenario_paris_is_burning_1990")?.evidence.includes("1991"));
 });
