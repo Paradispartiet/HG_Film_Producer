@@ -113,6 +113,8 @@ async function check(browser, language, item) {
       const row = panel.locator(".scenario-source-workshop__question").nth(i);
       assert.equal((await row.locator("h5").textContent())?.trim(), question.prompt[language], label + ": question " + question.id);
       const buttons = row.locator(".scenario-source-workshop__choice");
+      const comparison = row.locator(".scenario-source-workshop__comparison");
+      assert.equal(await comparison.count(), 0, label + ": comparison hidden before answer");
       assert.equal(await buttons.count(), 3);
       assert.equal(await row.locator('.scenario-source-workshop__choice[aria-pressed="true"]').count(), 0);
       for (const [index, option] of question.options.entries()) {
@@ -127,10 +129,23 @@ async function check(browser, language, item) {
       assert.equal((await feedback.locator("strong").textContent())?.trim(), (item.isDraft ? draftStatuses : statuses)[language][0], label + ": wrong feedback");
       assert.equal((await feedback.locator(".scenario-source-workshop__explanation").textContent())?.trim(), question.explanation[language], label + ": explanation");
       if (item.isDraft) {
+        assert.equal(await comparison.count(), 1, label + ": comparison available after answer");
+        assert.equal(await comparison.getAttribute("open"), null);
+        await comparison.locator("summary").click();
+        assert.equal(await comparison.locator("li").count(), 3);
+        for (const [index, option] of question.options.entries()) {
+          const entry = comparison.locator("li").nth(index);
+          assert.equal(await entry.getAttribute("data-option-id"), option.id);
+          assert.equal((await entry.locator(".scenario-source-workshop__comparison-label").textContent())?.trim(), option.label[language]);
+          if (option.consequence) assert.equal((await entry.locator("p").textContent())?.trim(), option.consequence[language]);
+        }
+        assert.equal(await comparison.locator(".scenario-source-workshop__comparison-recommended").count(), 1);
         for (const [index, option] of question.options.entries()) {
           if (!option.consequence) continue;
           await buttons.nth(index).click();
           assert.equal(await row.locator('.scenario-source-workshop__choice[aria-pressed="true"]').count(), 1);
+          assert.equal(await comparison.locator(".scenario-source-workshop__comparison-chosen").count(), 1);
+          assert.equal(await comparison.locator("li").nth(index).locator(".scenario-source-workshop__comparison-chosen").count(), 1);
           const impact = feedback.locator(".scenario-source-workshop__choice-impact");
           assert.equal(await impact.count(), 1, label + ": choice-specific consequence");
           assert.equal((await impact.locator(":scope > p").textContent())?.trim(), option.consequence[language], label + ": selected consequence");
@@ -142,6 +157,13 @@ async function check(browser, language, item) {
       assert.equal((await feedback.locator("strong").textContent())?.trim(), (item.isDraft ? draftStatuses : statuses)[language][1], label + ": supported feedback");
       assert.equal(await feedback.locator(".scenario-source-workshop__choice-impact").count(), 0, label + ": previous alternative consequence cleared");
 
+      if (item.isDraft) {
+        assert.equal(await comparison.locator("li").nth(right).locator(".scenario-source-workshop__comparison-chosen").count(), 1);
+        await comparison.locator("summary").click();
+        assert.equal(await comparison.getAttribute("open"), null);
+      } else {
+        assert.equal(await comparison.count(), 0, label + ": audited workshops unchanged");
+      }
       const sources = row.locator("details.scenario-source-workshop__sources");
       await sources.locator("summary").click();
       const links = sources.locator("li a");
