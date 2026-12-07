@@ -14983,6 +14983,162 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Necessidade de render farm depende de complexidade, qualidade pretendida e desempenho medido; não pode ser presumida em todos os fluxos."
       }
     }
+  },
+  "scenario_the_brutalist_2024": {
+    "reflection": {
+      "nb": "Hvordan kan opptaksformat, arkitektonisk skala og romklang sammen forme opplevelsen av et fiktivt bygg?",
+      "en": "How can acquisition format, architectural scale and reverberation jointly shape the experience of a fictional building?",
+      "fr": "Comment le format de captation, l’échelle architecturale et la réverbération façonnent-ils la perception d’un bâtiment fictif ?",
+      "pt": "Como podem o formato de captação, a escala arquitetónica e a reverberação moldar a perceção de um edifício fictício?"
+    },
+    "reference": {
+      "nb": "Bygg en egen modell, fotografer den med to utsnitt, registrer original og leveranse separat og sammenlign samme lyd i to tilgjengelige rom.",
+      "en": "Build an original model, photograph it with two framings, log original and delivery separately and compare the same sound in two accessible rooms.",
+      "fr": "Construisez une maquette originale, photographiez-la sous deux cadrages, consignez séparément original et livraison et comparez un même son dans deux salles accessibles.",
+      "pt": "Construa uma maquete original, fotografe-a com dois enquadramentos, registe separadamente original e entrega e compare o mesmo som em dois espaços acessíveis."
+    },
+    "consequences": {
+      "brutalist-acoustics/alternative-a": {
+        "nb": "Lik romklang overalt svekker kontrasten mellom små og store rom og kan gjøre arkitekturens hørbare materialitet mindre tydelig.",
+        "en": "Identical reverberation weakens the contrast between small and large rooms and may obscure architecture’s audible materiality.",
+        "fr": "Une réverbération identique affaiblit le contraste entre petits et grands espaces et peut masquer la matérialité sonore de l’architecture.",
+        "pt": "A reverberação idêntica reduz o contraste entre espaços pequenos e grandes e pode ocultar a materialidade sonora da arquitetura."
+      },
+      "brutalist-acoustics/alternative-b": {
+        "nb": "Musikk og opptaksdialog har ulike funksjoner. Feil klassifisering kan vanskeliggjøre redigering, synkronisering og balansering.",
+        "en": "Music and production dialogue serve different functions. Misclassification can complicate editing, synchronization and balancing.",
+        "fr": "La musique et le dialogue de tournage ont des fonctions distinctes. Les confondre complique montage, synchronisation et équilibre.",
+        "pt": "A música e o diálogo de rodagem têm funções distintas. Confundi-los dificulta edição, sincronização e equilíbrio."
+      },
+      "brutalist-architecture/alternative-a": {
+        "nb": "En antakelse om ett virkelig bygg kan gi misvisende befaring og kontinuitetsplan når delene stammer fra ulike modeller eller steder.",
+        "en": "Assuming one real building may mislead scouting and continuity planning when its parts come from different models or locations.",
+        "fr": "Supposer un seul édifice réel peut fausser les repérages et la continuité lorsque ses parties proviennent de maquettes ou de lieux différents.",
+        "pt": "Presumir um único edifício real pode comprometer a pesquisa de locais e a continuidade quando as partes provêm de maquetes ou locais diferentes."
+      },
+      "brutalist-architecture/alternative-b": {
+        "nb": "Ulike skalaer påvirker perspektiv, tekstur og lysfall. Uten felles mål kan overgangen mellom modell og virkelig rom bli synlig.",
+        "en": "Different scales affect perspective, texture and light falloff. Without shared measurements the transition between model and real space may become visible.",
+        "fr": "Les échelles modifient perspective, texture et décroissance lumineuse. Sans mesures communes, le raccord entre maquette et lieu réel peut devenir visible.",
+        "pt": "Escalas diferentes afetam perspetiva, textura e queda de luz. Sem medidas comuns, a transição entre maquete e espaço real pode tornar-se visível."
+      },
+      "brutalist-format/alternative-a": {
+        "nb": "70 mm-visning beskriver en leveranse, ikke nødvendigvis kameranegativet. Sammenblanding gir feil grunnlag for skanning og dokumentasjon.",
+        "en": "70 mm projection describes a delivery, not necessarily the camera negative. Confusing them misguides scanning and documentation.",
+        "fr": "La projection 70 mm décrit une livraison, pas nécessairement le négatif caméra. Les confondre fausse numérisation et documentation.",
+        "pt": "A projeção em 70 mm descreve uma entrega, não necessariamente o negativo de câmara. Confundir ambos compromete digitalização e documentação."
+      },
+      "brutalist-format/alternative-b": {
+        "nb": "Den minste leveransefilen kan være komprimert eller beskåret. Uten en master kan nye visningsversjoner miste detalj og fleksibilitet.",
+        "en": "The smallest delivery may be compressed or cropped. Without a master, new exhibition versions may lose detail and flexibility.",
+        "fr": "Le plus petit fichier livré peut être compressé ou recadré. Sans master, les nouvelles versions risquent de perdre détail et souplesse.",
+        "pt": "O menor ficheiro de entrega pode estar comprimido ou recortado. Sem um master, novas versões podem perder detalhe e flexibilidade."
+      }
+    }
+  },
+  "scenario_all_we_imagine_as_light_2024": {
+    "reflection": {
+      "nb": "Hvordan kan sesongskifter, bildeteksturer og regnlyd forme et sammenhengende byportrett uten å forveksle fiksjon og dokumentasjon?",
+      "en": "How can seasonal changes, image textures and rain sounds shape a coherent urban portrait without confusing fiction and documentation?",
+      "fr": "Comment les changements saisonniers, les textures d’image et la pluie sonore façonnent-ils un portrait urbain cohérent sans confondre fiction et documentation ?",
+      "pt": "Como podem mudanças sazonais, texturas de imagem e som da chuva moldar um retrato urbano coerente sem confundir ficção e documentação?"
+    },
+    "reference": {
+      "nb": "Planlegg to opptaksøkter i forskjellig vær, vurder en grovklipp mellom dem, loggfør bildeopphav og prøv to regnlydmikser mot egne bilder.",
+      "en": "Plan two shooting sessions in different weather, review a rough cut between them, log image provenance and test two rain mixes against original footage.",
+      "fr": "Planifiez deux séances par temps différent, examinez un prémontage entre elles, notez la provenance des images et essayez deux mixages de pluie sur vos propres plans.",
+      "pt": "Planeie duas sessões de filmagem com tempo diferente, reveja uma montagem provisória entre elas, registe a origem das imagens e teste duas misturas de chuva com imagens próprias."
+    },
+    "consequences": {
+      "imaginelight-rain/alternative-a": {
+        "nb": "Identisk regnlyd kan viske ut forskjellen mellom inne og ute og gjøre avstanden til regnet uklar selv når bildene viser ulike forhold.",
+        "en": "Identical rain sound can blur the distinction between indoors and outdoors and obscure distance even when images show different conditions.",
+        "fr": "Un bruit de pluie identique peut effacer la distinction entre intérieur et extérieur et brouiller la distance malgré des images différentes.",
+        "pt": "O som de chuva idêntico pode apagar a distinção entre interior e exterior e dificultar a perceção da distância apesar de imagens diferentes."
+      },
+      "imaginelight-rain/alternative-b": {
+        "nb": "Lyd og farge kan støtte eller bevisst motsi hverandre. Uten samordning kan fuktighet, temperatur og stemning oppleves som utilsiktet sprikende.",
+        "en": "Sound and color can reinforce or deliberately contradict each other. Without coordination, humidity, temperature and mood may feel unintentionally inconsistent.",
+        "fr": "Son et couleur peuvent se renforcer ou se contredire volontairement. Sans coordination, humidité, température et ambiance risquent de paraître incohérentes.",
+        "pt": "Som e cor podem reforçar-se ou contrariar-se deliberadamente. Sem coordenação, humidade, temperatura e ambiente podem parecer incoerentes."
+      },
+      "imaginelight-season/alternative-a": {
+        "nb": "Uten gjennomgang mellom opptaksblokkene kan manglende overganger og karakterøyeblikk først oppdages når nye opptak er vanskelige.",
+        "en": "Without review between shooting blocks, missing transitions and character moments may only be discovered when reshoots become difficult.",
+        "fr": "Sans revue entre les blocs, les transitions et moments de personnage manquants peuvent n’être repérés que lorsque de nouvelles prises deviennent difficiles.",
+        "pt": "Sem revisão entre blocos, transições e momentos de personagem em falta podem ser detetados apenas quando novas filmagens se tornam difíceis."
+      },
+      "imaginelight-season/alternative-b": {
+        "nb": "Sesongforskjeller i lys, klær og gateaktivitet kan bryte planlagt kontinuitet eller gi et utilsiktet tidshopp dersom de ikke registreres.",
+        "en": "Unrecorded seasonal differences in light, clothing and street activity may disrupt continuity or suggest an unintended time jump.",
+        "fr": "Des variations saisonnières non consignées de lumière, de vêtements et d’activité urbaine peuvent rompre la continuité ou suggérer un saut temporel involontaire.",
+        "pt": "Variações sazonais não registadas de luz, vestuário e atividade urbana podem quebrar a continuidade ou sugerir um salto temporal involuntário."
+      },
+      "imaginelight-texture/alternative-a": {
+        "nb": "Forskjeller i bildestøy, optikk og bevegelsesgjengivelse kan kreve egne etterarbeidsvalg. En antakelse om ett kamera skjuler dette behovet.",
+        "en": "Differences in image noise, optics and motion rendering may require shot-specific postproduction. Assuming one camera obscures that need.",
+        "fr": "Les différences de bruit, d’optique et de rendu du mouvement peuvent exiger des traitements distincts. Supposer une seule caméra masque ce besoin.",
+        "pt": "Diferenças de ruído, ótica e representação do movimento podem exigir tratamentos distintos. Presumir uma só câmara oculta essa necessidade."
+      },
+      "imaginelight-texture/alternative-b": {
+        "nb": "Et observerende uttrykk beviser ikke at en iscenesatt hendelse faktisk fant sted. Feilmerking kan villede publikum om bildenes kildeverdi.",
+        "en": "An observational style does not prove that a staged event actually occurred. Mislabeling may mislead viewers about the evidentiary value of images.",
+        "fr": "Un style d’observation ne prouve pas qu’un événement mis en scène a eu lieu. Un étiquetage erroné peut tromper sur la valeur probante des images.",
+        "pt": "Um estilo de observação não prova que um acontecimento encenado ocorreu. Uma identificação errada pode enganar quanto ao valor documental das imagens."
+      }
+    }
+  },
+  "scenario_the_seed_of_the_sacred_fig_2024": {
+    "reflection": {
+      "nb": "Hvordan kan romlig iscenesettelse, skiftende dagslys og endret klippeperspektiv påvirke forståelsen av en fiktiv familiekonflikt?",
+      "en": "How can spatial staging, changing daylight and revised editing perspective affect our understanding of a fictional family conflict?",
+      "fr": "Comment la mise en scène de l’espace, la lumière changeante et la révision du point de vue au montage influencent-elles la compréhension d’un conflit familial fictif ?",
+      "pt": "Como podem a encenação espacial, a luz variável e a revisão do ponto de vista na montagem afetar a compreensão de um conflito familiar fictício?"
+    },
+    "reference": {
+      "nb": "Bruk et nøytralt interiør med tillatelse, tegn siktlinjer for to utøvere, loggfør dagslys og lag to klippeplaner med ulike perspektiver og tydelige krediteringer.",
+      "en": "Use a neutral interior with permission, draw sightlines for two performers, log daylight and create two editing outlines with distinct perspectives and clear credits.",
+      "fr": "Utilisez un intérieur neutre avec autorisation, tracez les lignes de regard de deux interprètes, consignez la lumière et créez deux plans de montage aux points de vue distincts et aux crédits clairs.",
+      "pt": "Utilize um interior neutro com autorização, desenhe linhas de visão para dois intérpretes, registe a luz natural e crie dois planos de montagem com perspetivas distintas e créditos claros."
+    },
+    "consequences": {
+      "sacredfig-light/alternative-a": {
+        "nb": "Når dagslyset endres, kan uendret eksponering gi tap av høylys eller skyggedetaljer og vanskeliggjøre sammenhengende klipping.",
+        "en": "As daylight changes, fixed exposure can lose highlight or shadow detail and complicate continuity editing.",
+        "fr": "Lorsque la lumière du jour change, une exposition fixe peut faire perdre des détails dans les hautes lumières ou les ombres et compliquer les raccords.",
+        "pt": "Quando a luz natural muda, uma exposição fixa pode perder detalhe nas altas luzes ou sombras e dificultar a continuidade na montagem."
+      },
+      "sacredfig-light/alternative-b": {
+        "nb": "Én kilde kan beskrive bare deler av kamerabruken. Å utlede hele arbeidsflyten fra den gjør antakelser til tilsynelatende dokumenterte fakta.",
+        "en": "One source may describe only part of the camera work. Inferring the entire workflow from it turns assumptions into apparently documented facts.",
+        "fr": "Une seule source peut décrire une partie du travail caméra. En déduire toute la méthode transforme des hypothèses en faits apparemment documentés.",
+        "pt": "Uma fonte pode descrever apenas parte do trabalho de câmara. Deduzir dela todo o processo transforma hipóteses em factos aparentemente documentados."
+      },
+      "sacredfig-perspective/alternative-a": {
+        "nb": "En tidlig slutt kan fordele informasjon og sympati annerledes enn resten av den ferdige fortellingen. Uten revisjon kan denne konflikten bestå.",
+        "en": "An early ending may distribute information and sympathy differently from the finished story. Without revision, that conflict may persist.",
+        "fr": "Une fin initiale peut répartir autrement les informations et la sympathie que le récit final. Sans révision, ce décalage peut subsister.",
+        "pt": "Um final inicial pode distribuir informação e simpatia de forma diferente da narrativa final. Sem revisão, esse desajuste pode persistir."
+      },
+      "sacredfig-perspective/alternative-b": {
+        "nb": "Når krediterte klippebidrag fjernes, blir det vanskeligere å forstå fortellingens kollektive utvikling og anerkjenne faktisk arbeid.",
+        "en": "Removing credited editing contributions makes it harder to understand the collaborative development of the story and recognize actual work.",
+        "fr": "Supprimer les contributions de montage créditées rend plus difficile la compréhension de l’élaboration collective du récit et la reconnaissance du travail effectué.",
+        "pt": "Remover contributos de montagem creditados dificulta compreender o desenvolvimento coletivo da narrativa e reconhecer o trabalho realizado."
+      },
+      "sacredfig-space/alternative-a": {
+        "nb": "Rombegrensninger gjør forberedelse viktigere: uten plan for utsnitt og bevegelse kan scenens romlige logikk bli vanskelig å formidle.",
+        "en": "Spatial constraints make preparation more important: without a framing and movement plan, the scene’s spatial logic may be hard to convey.",
+        "fr": "Les contraintes spatiales rendent la préparation plus importante : sans plan de cadrage et de mouvement, la logique spatiale de la scène peut devenir difficile à transmettre.",
+        "pt": "As limitações espaciais tornam a preparação mais importante: sem um plano de enquadramento e movimento, a lógica espacial da cena pode tornar-se difícil de transmitir."
+      },
+      "sacredfig-space/alternative-b": {
+        "nb": "Uavklarte siktlinjer kan gjøre det uklart hvem som ser hva, og dermed forandre publikums forståelse av karakterenes kunnskap.",
+        "en": "Unplanned sightlines can obscure who sees what, changing the audience’s understanding of what characters know.",
+        "fr": "Des lignes de regard non préparées peuvent brouiller qui voit quoi, modifiant la compréhension de ce que savent les personnages.",
+        "pt": "Linhas de visão não planeadas podem tornar incerto quem vê o quê, alterando a compreensão do que as personagens sabem."
+      }
+    }
   }
 };
 
