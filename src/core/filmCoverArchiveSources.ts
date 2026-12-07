@@ -1754,6 +1754,150 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Joe Caroff, Burt Kleeger, Brian Hamill (catalogue credits)",
     "rights": "unverified",
     "evidence": "Physical dimensions 27 x 41 inches; digital pixel dimensions not supplied. Dealer identifies original poster. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_no_country_for_old_men_2007",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2007/no_country_for_old_men.html",
+    "edition": "Variant 1 of 7; July 2007",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 986 x 1452 pixels. Higher-resolution source needed. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_truman_show_1998",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1998/truman_show_ver1.html",
+    "edition": "Variant 1 of 3; catalogue added November 2005",
+    "credit": "Faction Creative",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1994 x 2955 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_trainspotting_1996",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1996/trainspotting_ver3.html",
+    "edition": "Variant 3 of 10; catalogue added May 2002",
+    "credit": "Tarhan Creative",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2025 x 3000 pixels. Portrait rather than landscape variant 2. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_her_2013",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2013/her.html",
+    "edition": "Variant 1 of 6; August 2013",
+    "credit": "aSquared Design Group",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1384 x 2048 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_ex_machina_2014",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2015/ex_machina.html",
+    "edition": "Variant 1 of 8; listed October 2014",
+    "credit": "Empire Design",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2025 x 3000 pixels. Catalogue release year 2015; preserve Atlas film identity 2014. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_moonrise_kingdom_2012",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2012/moonrise_kingdom.html",
+    "edition": "Variant 1 of 2; March 2012",
+    "credit": "P+A / Mojo; illustration Michael Gaskell",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2026 x 2987 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_pianist_2002",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2002/pianist.html",
+    "edition": "Variant 1 of 5; catalogue added September 2003",
+    "credit": "BLT Communications, LLC; photography Guy Ferrandis",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 787 x 1087 pixels. Higher-resolution source needed. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_before_sunrise_1995",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1995/before_sunrise.html",
+    "edition": "Variant 1 of 2; catalogue added September 2003",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2016 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_before_sunset_2004",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2004/before_sunset.html",
+    "edition": "Catalogue poster; April 2004",
+    "credit": "Crew Creative Advertising",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1959 x 2896 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_florida_project_2017",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2017/florida_project.html",
+    "edition": "Variant 1 of 3; August 2017",
+    "credit": "InSync Plus",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2025 x 3000 pixels. Portrait rather than landscape variant 2. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_lobster_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/misc/2015/lobster.html",
+    "edition": "Variant 1 of 5; May 2015",
+    "credit": "Vasilis Marmatakis",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2118 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_paterson_2016",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2016/paterson_ver2.html",
+    "edition": "Variant 2 of 4; October 2016",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2121 x 3000 pixels. Credit from other variants not transferred. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_favourite_2018",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2018/favourite.html",
+    "edition": "Variant 1 of 3; August 2018",
+    "credit": "Vasilis Marmatakis",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2071 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_shoplifters_2018",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/japan/2018/manbiki_kazoku.html",
+    "edition": "Variant 1 of 5; July 2018",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1600 x 2173 pixels. Hirokazu Kore-eda film, not Shoplifters of the World. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_another_round_2020",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/denmark/2020/druk_ver4.html",
+    "edition": "Variant 4 of 6; November 2020",
+    "credit": "Troïka",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 2250 x 3000 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_hunt_2012",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/denmark/2012/jagten.html",
+    "edition": "Catalogue poster; April 2013",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue metadata: 1379 x 2048 pixels. Thomas Vinterberg film, not the 2020 film or television series. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

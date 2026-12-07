@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 194);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 194);
+  assert.equal(filmCoverArchiveSources.length, 210);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 210);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -240,4 +240,16 @@ test("FilmCover 6.2 preserves exact poster variant credits and portrait source p
   assert.equal(getFilmCoverArchiveSource("scenario_taxi_driver_1976")?.credit, "Illustration: Guy Peellaert");
   assert.ok(getFilmCoverArchiveSource("scenario_yeelen_1987")?.edition.includes("portrait"));
   assert.ok(getFilmCoverArchiveSource("scenario_yeelen_1987")?.evidence.includes("34 x 50 cm"));
+});
+
+test("FilmCover 6.3 preserves canonical identities and specific poster variants", () => {
+  for (const id of ["scenario_no_country_for_old_men_2007","scenario_the_truman_show_1998","scenario_trainspotting_1996","scenario_her_2013","scenario_ex_machina_2014","scenario_moonrise_kingdom_2012","scenario_the_pianist_2002","scenario_before_sunrise_1995","scenario_before_sunset_2004","scenario_the_florida_project_2017","scenario_the_lobster_2015","scenario_paterson_2016","scenario_the_favourite_2018","scenario_shoplifters_2018","scenario_another_round_2020","scenario_the_hunt_2012"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_ex_machina_2015"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_the_hunt_2020"), undefined);
+  assert.equal(getFilmCoverArchiveSource("scenario_shoplifters_of_the_world_2021"), undefined);
+  assert.ok(getFilmCoverArchiveSource("scenario_trainspotting_1996")?.evidence.includes("2025 x 3000"));
+  assert.equal(getFilmCoverArchiveSource("scenario_paterson_2016")?.credit, "Designer not identified");
 });

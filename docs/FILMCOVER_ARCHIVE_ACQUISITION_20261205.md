@@ -392,3 +392,26 @@ Ten film-specific source results verified via IMP Awards and Posteritati. All te
 - scenario_manhattan_1979: https://posteritati.com/poster/18126/manhattan-original-1979-us-one-sheet-movie-poster — 1979 US one-sheet, style B; item 18126. Physical dimensions 27 x 41 inches; digital pixel dimensions not supplied. Dealer identifies original poster. No permanent online image reproduction permission established.
 
 74 Commons + 194 external records = 268 unique films; 62 preview candidates unchanged. Tests written, not executed. No downloads, rights clearance, merge or publication.
+
+## FilmCover 6.3 — sixteen additional catalogue entries (2026-12-07)
+
+Sixteen film-specific IMP Awards indexed catalogue results retrieved on 2026-12-07. Exact film IDs checked against scenario seed. Chose portrait variants for Trainspotting and The Florida Project; preserved Ex Machina canonical 2014 ID despite 2015 catalogue year. No designer attribution borrowed from another variant. No Country for Old Men and The Pianist need higher resolution. Eleven records report heights of at least 2800 pixels. Dimensions are provider metadata only. Run 47795204691 had one successful build job and 16 queued browser jobs at check; keep next batch separate.
+
+- scenario_no_country_for_old_men_2007: https://www.impawards.com/2007/no_country_for_old_men.html — Variant 1 of 7; July 2007. Catalogue metadata: 986 x 1452 pixels. Higher-resolution source needed. No permanent online image reproduction permission established.
+- scenario_the_truman_show_1998: https://www.impawards.com/1998/truman_show_ver1.html — Variant 1 of 3; catalogue added November 2005. Catalogue metadata: 1994 x 2955 pixels. No permanent online image reproduction permission established.
+- scenario_trainspotting_1996: https://www.impawards.com/1996/trainspotting_ver3.html — Variant 3 of 10; catalogue added May 2002. Catalogue metadata: 2025 x 3000 pixels. Portrait rather than landscape variant 2. No permanent online image reproduction permission established.
+- scenario_her_2013: https://www.impawards.com/2013/her.html — Variant 1 of 6; August 2013. Catalogue metadata: 1384 x 2048 pixels. No permanent online image reproduction permission established.
+- scenario_ex_machina_2014: https://www.impawards.com/2015/ex_machina.html — Variant 1 of 8; listed October 2014. Catalogue metadata: 2025 x 3000 pixels. Catalogue release year 2015; preserve Atlas film identity 2014. No permanent online image reproduction permission established.
+- scenario_moonrise_kingdom_2012: https://www.impawards.com/2012/moonrise_kingdom.html — Variant 1 of 2; March 2012. Catalogue metadata: 2026 x 2987 pixels. No permanent online image reproduction permission established.
+- scenario_the_pianist_2002: https://www.impawards.com/2002/pianist.html — Variant 1 of 5; catalogue added September 2003. Catalogue metadata: 787 x 1087 pixels. Higher-resolution source needed. No permanent online image reproduction permission established.
+- scenario_before_sunrise_1995: https://www.impawards.com/1995/before_sunrise.html — Variant 1 of 2; catalogue added September 2003. Catalogue metadata: 2016 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_before_sunset_2004: https://www.impawards.com/2004/before_sunset.html — Catalogue poster; April 2004. Catalogue metadata: 1959 x 2896 pixels. No permanent online image reproduction permission established.
+- scenario_the_florida_project_2017: https://www.impawards.com/2017/florida_project.html — Variant 1 of 3; August 2017. Catalogue metadata: 2025 x 3000 pixels. Portrait rather than landscape variant 2. No permanent online image reproduction permission established.
+- scenario_the_lobster_2015: https://www.impawards.com/intl/misc/2015/lobster.html — Variant 1 of 5; May 2015. Catalogue metadata: 2118 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_paterson_2016: https://www.impawards.com/2016/paterson_ver2.html — Variant 2 of 4; October 2016. Catalogue metadata: 2121 x 3000 pixels. Credit from other variants not transferred. No permanent online image reproduction permission established.
+- scenario_the_favourite_2018: https://www.impawards.com/2018/favourite.html — Variant 1 of 3; August 2018. Catalogue metadata: 2071 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_shoplifters_2018: https://www.impawards.com/intl/japan/2018/manbiki_kazoku.html — Variant 1 of 5; July 2018. Catalogue metadata: 1600 x 2173 pixels. Hirokazu Kore-eda film, not Shoplifters of the World. No permanent online image reproduction permission established.
+- scenario_another_round_2020: https://www.impawards.com/intl/denmark/2020/druk_ver4.html — Variant 4 of 6; November 2020. Catalogue metadata: 2250 x 3000 pixels. No permanent online image reproduction permission established.
+- scenario_the_hunt_2012: https://www.impawards.com/intl/denmark/2012/jagten.html — Catalogue poster; April 2013. Catalogue metadata: 1379 x 2048 pixels. Thomas Vinterberg film, not the 2020 film or television series. No permanent online image reproduction permission established.
+
+74 Commons + 210 external records = 284 unique films; 62 preview candidates unchanged. Tests written, not executed. No image downloads, rights clearance or publication.
