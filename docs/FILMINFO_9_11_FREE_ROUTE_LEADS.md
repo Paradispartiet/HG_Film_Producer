@@ -31,3 +31,12 @@ The Norwegian-language Plex title page https://watch.plex.tv/no/movie/the-guilty
 - The Lives of Others: https://sofatid.no/t/film/582 says unavailable in Norway, and https://www.primevideo.com/-/nb/detail/0HZS4N7PNF9KSOPQRGN30DVDC1 states its listed version unavailable. No free promotion.
 
 Added regression cases for eight uncertain/paid catalogue records and counting distinct IDs across duplicate-film archive editions. Registry remains 310 rows, 218 registered free routes, 193 distinct free IDs. Actual playback not tested.
+
+## 9.13 — official catalogue cross-check (2026-12-07)
+
+- Pandora's Box (1929): https://semerfilm.no/en/movie/905 and https://sofatid.no/t/film/905 list Filmoteket and Cineasterna, but direct loan links remain unresolved. VG has a conflicting 1999 year in its listing; do not use as identity evidence alone. Direct paid fallback https://viaplay.no/store/pandoras-box-1929 specifies 1929, 127 min, Norwegian subtitles, NOK 49 rental / 129 purchase; not a free offer.
+- Return to Seoul and Den brysomme mannen are listed on https://filmoteket.no/ in the recently published section (search snapshot 7 Dec); direct title links were not exposed in the retrieved homepage. No promotion.
+- Traffic in Souls: https://www.loc.gov/item/93504516/ is an authoritative holding record, not a film player. https://www.justwatch.com/us/movie/traffic-in-souls reports 88-minute US availability; Norway not established.
+- The Return: https://az-film.com/en/movies/4.html and https://iffr.com/en/iffr/2004/films/the-return corroborate film identity. Norwegian-language Plex lists subscription, not free play. US/UK guides do not establish Norwegian access.
+
+Added two catalogue records. Registry 312 rows, 218 free routes, 193 distinct free IDs, zero duplicate URLs. No playback verified.
