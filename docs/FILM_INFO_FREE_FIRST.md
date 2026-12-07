@@ -986,3 +986,12 @@ Further exclusions: The 400 Blows already has a Plex route, no alternate slug ad
 - Earth (1930): official https://online.dovzhenkocentre.org/en/product/earth/ presents Buy a ticket, not established free; no free entry. The Blue Angel Plex Norwegian-language detail shows US-dollar prices and Tubi, not verified Norwegian free access.
 
 Source-row recount: 721 unique URLs, 184 free-filter rows, 32 excluded archive rows, 555 subtitle-information rows unchanged. Prior lines preserved, no exact URL duplication. Runtime CI pending. No practical playback test.
+
+## Filmoteket direct detail recovery — 2026-12-07
+
+- Evil Does Not Exist (2023), scenario_evil_does_not_exist_2023: https://filmoteket.no/film/196240 — 106 min. Direct provider detail identifies the film, Norway-only playback and library loan form; actual authenticated borrowing/playback not tested.
+- The Gleaners and I (2000), scenario_the_gleaners_and_i_2000: https://filmoteket.no/film/196443 — 82 min. Direct provider detail identifies the film, Norway-only playback and library loan form; actual authenticated borrowing/playback not tested.
+- Saint Omer (2022), scenario_saint_omer_2022: https://filmoteket.no/film/195583 — 123 min. Direct provider detail identifies the film, Norway-only playback and library loan form; actual authenticated borrowing/playback not tested.
+- Return to Seoul (2022), scenario_return_to_seoul_2022: https://filmoteket.no/film/196027 — 119 min. Direct provider detail identifies the film, Norway-only playback and library loan form; actual authenticated borrowing/playback not tested.
+
+Recovered Hjortestien via https://filmoteket.no/news/506, The Gleaners and I and Return to Seoul via https://filmoteket.no/Films/FilmList/2, Saint Omer via a related-title link on https://filmoteket.no/film/185800. Existing canonical IDs verified in chapterEighteenGleanersExpansion, chapterNineteenSaintOmerExpansion and the Evil Does Not Exist / Return to Seoul film study profiles. Classify as library routes, conditional on participating library and quota, not unconditional free streaming. No film-specific Norwegian subtitle claim; existing provider-policy label applies. The Host remains unresolved. Four new unique URLs and four free-filter rows; all earlier entries retained. Runtime CI pending.

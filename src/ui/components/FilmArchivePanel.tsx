@@ -3,6 +3,10 @@ import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 
 type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official" | "ad-supported"; readonly reviewedOn?: string; readonly norwegianSubtitlesListed?: boolean; readonly catalogueOnly?: boolean };
 const films: readonly ArchiveFilm[] = [
+  {"id":"scenario_evil_does_not_exist_2023","title":"Evil Does Not Exist","year":2023,"provider":"Filmoteket","url":"https://filmoteket.no/film/196240","edition":"106 min","market":"no","kind":"library","reviewedOn":"2026-12-07"},
+  {"id":"scenario_the_gleaners_and_i_2000","title":"The Gleaners and I","year":2000,"provider":"Filmoteket","url":"https://filmoteket.no/film/196443","edition":"82 min","market":"no","kind":"library","reviewedOn":"2026-12-07"},
+  {"id":"scenario_saint_omer_2022","title":"Saint Omer","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/195583","edition":"123 min","market":"no","kind":"library","reviewedOn":"2026-12-07"},
+  {"id":"scenario_return_to_seoul_2022","title":"Return to Seoul","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/196027","edition":"119 min","market":"no","kind":"library","reviewedOn":"2026-12-07"},
   {"id":"scenario_fish_tank_2009","title":"Fish Tank","year":2009,"provider":"Plex","url":"https://watch.plex.tv/no/movie/fish-tank","edition":"117 min · earlier free listing; current availability uncertain","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
   {"id":"scenario_red_rocket_2021","title":"Red Rocket","year":2021,"provider":"Plex","url":"https://watch.plex.tv/no/movie/red-rocket-2021","edition":"130 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
   {"id":"scenario_pina_2011","title":"Pina","year":2011,"provider":"Plex","url":"https://watch.plex.tv/no/movie/pina","edition":"103 min","market":"no","kind":"ad-supported","reviewedOn":"2026-12-04"},
