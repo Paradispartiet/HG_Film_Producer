@@ -271,3 +271,7 @@ Adds I Am Not Your Negro, Get Out, Dunkirk, The Florida Project, Roma, Cold War,
 ### International depth (4.2, batch 35)
 
 Adds The Irishman, 1917, Portrait of a Lady on Fire, Atlantics, The Lighthouse, Tenet, Nomadland, Soul, Wolfwalkers and Collective. The international overlay covers 258 films, 1548 alternative-specific consequences, 258 reflection prompts and 258 reference strategies (8256 localized texts). Combined with 32 Norwegian canon workshops, this reaches 290 enriched workshops (1740 alternative-specific consequences). All 60 new alternative IDs checked directly against existing digital workshop definitions. Original questions, answer keys and sources preserved. Prior batch CI queued; runtime, language and editorial review pending. Remaining international workshops: 356.
+
+### International depth (4.2, batch 36 — 300-workshop milestone)
+
+Adds Another Round, Dune, Drive My Car, Flee, The Worst Person in the World, Titane, The Power of the Dog, CODA, Memoria and Annette. The international overlay covers 268 films, 1608 alternative-specific consequences, 268 reflection prompts and 268 reference strategies (8576 localized texts). Combined with 32 Norwegian canon workshops, this reaches 300 enriched workshops (1800 alternative-specific consequences). All 60 new alternative IDs checked directly against existing workshop definitions. Original questions, answer keys and sources preserved. Prior batch CI queued; runtime, language and editorial review pending. Remaining international workshops: 346.

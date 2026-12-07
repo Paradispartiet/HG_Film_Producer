@@ -2794,7 +2794,7 @@ test("Shared strategy evaluator covers all 17,442 combinations across 646 regist
 
 test("International authored depth covers every alternative for each enriched workshop", () => {
   const entries = Object.entries(internationalWorkshopDepth);
-  assert.equal(entries.length, 258);
+  assert.equal(entries.length, 268);
   for (const [id, depth] of entries) {
     assert.ok(depth);
     const workshop = SOURCE_BACKED_CASE_WORKSHOPS.find(w => w.scenarioId === id);
