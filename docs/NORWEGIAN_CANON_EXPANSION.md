@@ -283,3 +283,7 @@ Adds Aftersun, Everything Everywhere All at Once, The Banshees of Inisherin, Tri
 ### International depth (4.2, batch 38)
 
 Adds The Zone of Interest, Poor Things, Killers of the Flower Moon, Perfect Days, Fallen Leaves, The Boy and the Heron, Godzilla Minus One, Spider-Man: Across the Spider-Verse, Dune: Part Two and Flow. The international overlay covers 288 films, 1728 alternative-specific consequences, 288 reflection prompts and 288 reference strategies (9216 localized texts). Combined with 32 Norwegian canon workshops, this reaches 320 enriched workshops (1920 alternative-specific consequences). All 60 new alternative IDs checked against existing workshop definitions. Original questions, answer keys and sources preserved. Prior CI queued; runtime, language and editorial review pending. Remaining international workshops: 326.
+
+### International depth (4.2, batch 39 — halfway milestone)
+
+Adds The Brutalist, All We Imagine as Light and The Seed of the Sacred Fig. The international overlay covers 291 films, 1746 alternative-specific consequences, 291 reflection prompts and 291 reference strategies (9312 localized texts). Combined with 32 Norwegian canon workshops, this reaches 323/646 enriched workshops (50%, 1938 alternative-specific consequences). All 18 new alternative IDs checked against existing definitions; original questions, answer keys and sources preserved. Prior CI queued; runtime, independent language and editorial review pending. Remaining international workshops: 323.
