@@ -291,3 +291,7 @@ Adds The Brutalist, All We Imagine as Light and The Seed of the Sacred Fig. The 
 ### International depth (4.2, batch 40)
 
 Adds Furiosa: A Mad Max Saga, Emilia Pérez, Kinds of Kindness, Grand Tour, Sentimental Value, Sinners and One Battle After Another. The international overlay covers 298 films, 1788 alternative-specific consequences, 298 reflection prompts and 298 reference strategies (9536 localized texts). Combined with 32 Norwegian canon workshops, this reaches 330/646 enriched workshops (1980 alternative-specific consequences). All 42 new alternative IDs checked against existing definitions; original questions, answer keys and sources preserved. Prior CI queued; runtime, independent language and editorial review pending. Remaining international workshops: 316.
+
+### International depth (4.2, batch 41)
+
+Adds It Was Just an Accident, Sirat, Sound of Falling, Resurrection and The Secret Agent. The international overlay covers 303 films, 1818 alternative-specific consequences, 303 reflection prompts and 303 reference strategies (9696 localized texts). Combined with 32 Norwegian canon workshops, this reaches 335/646 enriched workshops (2010 alternative-specific consequences). All 30 new alternative IDs checked against existing definitions; original questions, answer keys and sources preserved. Runtime and independent language/editorial review pending. Remaining international workshops: 311.

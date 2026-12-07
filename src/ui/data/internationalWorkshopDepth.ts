@@ -15503,6 +15503,266 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Introduzir som apenas na entrega pode tornar dispendiosa a correção de conflitos rítmicos e transições pouco claras sem alterar a montagem de imagem."
       }
     }
+  },
+  "scenario_it_was_just_an_accident_2025": {
+    "reflection": {
+      "nb": "Hvordan kan tilgjengelig lys, selektiv kameradekning og parallell klipping gi en sammenhengende fiktiv scene?",
+      "en": "How can available light, selective camera coverage and parallel editing support a coherent fictional scene?",
+      "fr": "Comment lumière disponible, couverture sélective et montage parallèle peuvent-ils soutenir une scène fictive cohérente ?",
+      "pt": "Como podem luz disponível, cobertura seletiva e montagem paralela sustentar uma cena fictícia coerente?"
+    },
+    "reference": {
+      "nb": "Film en ordinær dialogscene med samtykke, dokumenter lysvariasjoner, prøv to klippeversjoner og bevar originalopptak og godkjenningslogg.",
+      "en": "Film an ordinary dialogue scene with consent, document lighting variations, test two edits and preserve original footage and approval records.",
+      "fr": "Filmez une scène de dialogue ordinaire avec consentement, documentez les variations lumineuses, testez deux montages et conservez originaux et validations.",
+      "pt": "Filme uma cena de diálogo comum com consentimento, documente variações de luz, teste duas montagens e preserve originais e registos de aprovação."
+    },
+    "consequences": {
+      "justaccident-light/alternative-a": {
+        "nb": "Ulike vinduer og refleksjonsflater kan gi forskjellige kontrastforhold; identiske lysinnstillinger kan derfor svekke kontinuiteten.",
+        "en": "Different windows and reflective surfaces can produce different contrast ratios; identical lighting settings may therefore undermine continuity.",
+        "fr": "Des fenêtres et surfaces réfléchissantes différentes peuvent modifier le contraste ; des réglages identiques risquent donc de compromettre les raccords.",
+        "pt": "Janelas e superfícies refletoras distintas podem produzir contrastes diferentes; configurações idênticas podem prejudicar a continuidade."
+      },
+      "justaccident-light/alternative-b": {
+        "nb": "Utstyrsmengden sier ikke om en hendelse er iscenesatt eller observert. Autentisitet krever en vurdering av opptakets faktiske opphav.",
+        "en": "Equipment quantity does not establish whether an event was staged or observed. Authenticity requires examining the actual provenance of the footage.",
+        "fr": "La quantité de matériel ne prouve pas si un événement est mis en scène ou observé. L’authenticité exige d’examiner la provenance réelle des images.",
+        "pt": "A quantidade de equipamento não demonstra se um evento foi encenado ou observado. A autenticidade exige examinar a origem real das imagens."
+      },
+      "justaccident-coverage/alternative-a": {
+        "nb": "Reell uro kan skade utøvernes trygghet og tillit uten å sikre bedre spill; avtalte fiktive omstendigheter gir et forsvarlig alternativ.",
+        "en": "Real distress can damage performer safety and trust without ensuring better acting; agreed fictional circumstances offer a responsible alternative.",
+        "fr": "Une détresse réelle peut nuire à la sécurité et à la confiance sans garantir un meilleur jeu ; des circonstances fictives convenues offrent une alternative responsable.",
+        "pt": "A angústia real pode prejudicar segurança e confiança sem garantir melhor interpretação; circunstâncias fictícias acordadas oferecem uma alternativa responsável."
+      },
+      "justaccident-coverage/alternative-b": {
+        "nb": "Få kameravinkler kan gjøre rytme og reaksjonsbilder særlig avhengige av planlegging; en tidlig klippegjennomgang kan avdekke manglende materiale.",
+        "en": "Limited angles can make rhythm and reaction shots particularly dependent on planning; early editing review may reveal missing material.",
+        "fr": "Peu d’angles rendent rythme et réactions particulièrement dépendants de la préparation ; une revue précoce du montage peut révéler des plans manquants.",
+        "pt": "Poucos ângulos tornam ritmo e reações particularmente dependentes do planeamento; uma revisão precoce pode revelar imagens em falta."
+      },
+      "justaccident-edit/alternative-a": {
+        "nb": "Proxyfiler er arbeidskopier og kan mangle oppløsning, metadata eller fargedata som trengs ved ferdigstilling; originalene må bevares.",
+        "en": "Proxy files are working copies and may lack resolution, metadata or color information needed for finishing; originals must be preserved.",
+        "fr": "Les fichiers proxy sont des copies de travail pouvant manquer de résolution, métadonnées ou données colorimétriques nécessaires à la finition ; les originaux doivent être conservés.",
+        "pt": "Ficheiros proxy são cópias de trabalho que podem perder resolução, metadados ou informação cromática necessária ao acabamento; os originais devem ser preservados."
+      },
+      "justaccident-edit/alternative-b": {
+        "nb": "Udokumenterte godkjenninger kan føre til at feil tagning videreføres eller at klipperen ikke kan etterprøve tidligere beslutninger.",
+        "en": "Undocumented approvals can carry the wrong take forward or prevent the editor from tracing earlier decisions.",
+        "fr": "Des validations non consignées peuvent faire avancer une mauvaise prise ou empêcher de retracer les décisions antérieures.",
+        "pt": "Aprovações não registadas podem levar à seleção da tomada errada ou impedir a verificação de decisões anteriores."
+      }
+    }
+  },
+  "scenario_sirat_2025": {
+    "reflection": {
+      "nb": "Hvordan kan filmtekstur, kulturelt forankret scenografi og musikk under utvikling påvirke en fiktiv fortellings rytme?",
+      "en": "How can film texture, culturally informed production design and evolving music influence the rhythm of a fictional narrative?",
+      "fr": "Comment texture de pellicule, décor culturellement documenté et musique en évolution influencent-ils le rythme d’un récit fictif ?",
+      "pt": "Como podem textura fílmica, cenografia culturalmente fundamentada e música em evolução influenciar o ritmo de uma narrativa fictícia?"
+    },
+    "reference": {
+      "nb": "Lag en trygg modell av et oppdiktet miljø, sammenlign to bildeteksturer, dokumenter godkjente kulturreferanser og prøv egne musikkskisser ved behagelig lydnivå.",
+      "en": "Build a safe model of an imagined environment, compare two image textures, document approved cultural references and test original music sketches at comfortable levels.",
+      "fr": "Construisez une maquette sûre d’un environnement fictif, comparez deux textures d’image, documentez les références culturelles autorisées et testez des esquisses musicales à niveau confortable.",
+      "pt": "Construa uma maquete segura de um ambiente fictício, compare duas texturas, documente referências culturais autorizadas e teste esboços musicais próprios a níveis confortáveis."
+    },
+    "consequences": {
+      "sirat-texture/alternative-a": {
+        "nb": "Kornets betydning oppstår i samspill med motiv, lys, bevegelse og klipp; samme tekstur kan derfor understøtte svært ulike fortellinger.",
+        "en": "Grain derives meaning through subject, light, movement and editing; the same texture can therefore support very different narratives.",
+        "fr": "Le grain prend sens avec le sujet, la lumière, le mouvement et le montage ; une même texture peut donc servir des récits très différents.",
+        "pt": "O grão ganha sentido em interação com motivo, luz, movimento e montagem; a mesma textura pode apoiar narrativas muito diferentes."
+      },
+      "sirat-texture/alternative-b": {
+        "nb": "Skannens pikselmål er ikke det samme som opptaksmaterialets egenskaper. Sammenblanding kan gi feil forventninger til detalj og tekstur.",
+        "en": "Scan pixel dimensions are not the same as capture characteristics. Confusing them can create false expectations about detail and texture.",
+        "fr": "Les dimensions en pixels du scan ne sont pas les propriétés du support de captation. Les confondre crée de fausses attentes de détail et de texture.",
+        "pt": "As dimensões em píxeis da digitalização não equivalem às características da captação. Confundi-las pode criar expectativas erradas de detalhe e textura."
+      },
+      "sirat-design/alternative-a": {
+        "nb": "Generisk dekor kan viske ut hvordan et miljøs praktiske behov, uttrykksformer og fellesskap henger sammen; konsultasjon kan gi mer presise designvalg.",
+        "en": "Generic decoration can erase relationships between a community’s practical needs and forms of expression; consultation can produce more precise design decisions.",
+        "fr": "Un décor générique peut effacer les liens entre besoins pratiques et expressions d’une communauté ; la consultation permet des choix plus précis.",
+        "pt": "Decoração genérica pode apagar ligações entre necessidades práticas e formas de expressão de uma comunidade; a consulta permite escolhas mais precisas."
+      },
+      "sirat-design/alternative-b": {
+        "nb": "Bruk av privat materiale uten tillatelse kan krenke personvern og rettigheter, selv om materialet bare benyttes som visuell referanse.",
+        "en": "Using private material without permission can violate privacy and rights even when it is used only as a visual reference.",
+        "fr": "L’usage de documents privés sans autorisation peut porter atteinte à la vie privée et aux droits, même comme simple référence visuelle.",
+        "pt": "Usar material privado sem autorização pode violar privacidade e direitos, mesmo quando serve apenas de referência visual."
+      },
+      "sirat-music/alternative-a": {
+        "nb": "Musikk som var hensiktsmessig før opptak kan kollidere med ferdige bevegelser og klipp; revisjoner gjør det mulig å tilpasse frasering og dynamikk.",
+        "en": "Music that worked before shooting may conflict with finished movement and editing; revisions allow phrasing and dynamics to adapt.",
+        "fr": "Une musique adaptée avant tournage peut heurter mouvements et montage définitifs ; les révisions permettent d’ajuster phrasé et dynamique.",
+        "pt": "Música adequada antes da rodagem pode contrariar movimentos e montagem finais; revisões permitem adaptar fraseado e dinâmica."
+      },
+      "sirat-music/alternative-b": {
+        "nb": "Overdreven lydstyrke kan skade hørselen og maskere rytmiske detaljer; vurder heller balanse, kontrast og klang ved trygge nivåer.",
+        "en": "Excessive loudness can damage hearing and mask rhythmic details; assess balance, contrast and timbre at safe levels instead.",
+        "fr": "Un volume excessif peut endommager l’audition et masquer des détails rythmiques ; évaluez plutôt équilibre, contraste et timbre à niveau sûr.",
+        "pt": "Volume excessivo pode danificar a audição e mascarar detalhes rítmicos; avalie equilíbrio, contraste e timbre a níveis seguros."
+      }
+    }
+  },
+  "scenario_sound_of_falling_2025": {
+    "reflection": {
+      "nb": "Hvordan kan minnelignende bilder, ikke-lineær montasje og tidlige lydmotiver knytte sammen ulike tidslag i en fortelling?",
+      "en": "How can memory-like images, nonlinear editing and early sound motifs connect different temporal layers in a narrative?",
+      "fr": "Comment images de mémoire, montage non linéaire et motifs sonores précoces relient-ils les différentes strates temporelles d’un récit ?",
+      "pt": "Como podem imagens semelhantes a memórias, montagem não linear e motivos sonoros precoces ligar diferentes camadas temporais de uma narrativa?"
+    },
+    "reference": {
+      "nb": "Lag tre fiktive minnescener, merk kronologien, sammenlign to scenerekkefølger og bygg et eget lydbibliotek med sporbare versjoner.",
+      "en": "Create three fictional memory scenes, label their chronology, compare two scene orders and build an original sound library with traceable versions.",
+      "fr": "Créez trois scènes de mémoire fictives, indiquez leur chronologie, comparez deux ordres et constituez une sonothèque originale aux versions traçables.",
+      "pt": "Crie três cenas de memória fictícias, identifique a cronologia, compare duas ordens e construa uma biblioteca sonora própria com versões rastreáveis."
+    },
+    "consequences": {
+      "soundfalling-memory/alternative-a": {
+        "nb": "Et minnelignende uttrykk kan være konstruert i nyere tid; å kalle det verifisert historisk opptak forveksler estetisk inntrykk med kildebelegg.",
+        "en": "A memory-like look may be newly constructed; calling it verified historical footage confuses aesthetic impression with evidence.",
+        "fr": "Une apparence mémorielle peut être créée récemment ; la qualifier d’archive vérifiée confond impression esthétique et preuve.",
+        "pt": "Uma aparência de memória pode ser criada recentemente; chamá-la de imagem histórica verificada confunde impressão estética com prova."
+      },
+      "soundfalling-memory/alternative-b": {
+        "nb": "Eldre optikk kan endre kontrast og gjengivelse, men minnets betydning avhenger også av motiv, synsvinkel, klipping og lyd.",
+        "en": "Older optics may alter contrast and rendering, but the meaning of memory also depends on subject, viewpoint, editing and sound.",
+        "fr": "Une optique ancienne peut modifier contraste et rendu, mais le sens du souvenir dépend aussi du sujet, du point de vue, du montage et du son.",
+        "pt": "Ótica antiga pode alterar contraste e representação, mas o sentido da memória depende também de motivo, ponto de vista, montagem e som."
+      },
+      "soundfalling-structure/alternative-a": {
+        "nb": "Uten tidslinjemerker kan klipperen miste oversikten over hvilke historiske forbindelser som er tilsiktede og hvilke som oppstår ved et uhell.",
+        "en": "Without timeline labels, editors may lose track of which temporal connections are deliberate and which arise accidentally.",
+        "fr": "Sans repères temporels, le montage risque de perdre la distinction entre connexions temporelles voulues et accidentelles.",
+        "pt": "Sem marcas temporais, a montagem pode perder a distinção entre ligações temporais deliberadas e acidentais."
+      },
+      "soundfalling-structure/alternative-b": {
+        "nb": "En ikke-kronologisk struktur kan være nøye organisert etter motiv, perspektiv og følelse; tilfeldighet kan bryte forbindelser som gir mosaikken mening.",
+        "en": "A nonlinear structure can be carefully organized around motif, viewpoint and emotion; randomness may break connections that give the mosaic meaning.",
+        "fr": "Une structure non chronologique peut être organisée par motif, perspective et émotion ; le hasard risque de rompre les liens donnant sens à la mosaïque.",
+        "pt": "Uma estrutura não cronológica pode ser organizada por motivo, perspetiva e emoção; o acaso pode quebrar ligações que dão sentido ao mosaico."
+      },
+      "soundfalling-sound/alternative-a": {
+        "nb": "Hvis lydreferanser samles først etter bildelås, kan muligheter for lydstyrte overganger og rytmiske forbindelser være vanskeligere å utnytte.",
+        "en": "Gathering sound references only after picture lock may make sound-led transitions and rhythmic connections harder to exploit.",
+        "fr": "Collecter les références sonores seulement après verrouillage image peut rendre les transitions sonores et les liens rythmiques plus difficiles à exploiter.",
+        "pt": "Recolher referências sonoras apenas após fechar a imagem pode dificultar transições guiadas pelo som e ligações rítmicas."
+      },
+      "soundfalling-sound/alternative-b": {
+        "nb": "En biblioteklyd er råmateriale, ikke nødvendigvis et ferdig dramaturgisk grep; plassering, varighet og forhold til bildet må prøves.",
+        "en": "A library sound is raw material, not necessarily a finished dramatic device; placement, duration and its relationship to images need testing.",
+        "fr": "Un son de bibliothèque est une matière première, pas nécessairement un dispositif dramatique achevé ; placement, durée et rapport à l’image doivent être testés.",
+        "pt": "Um som de biblioteca é matéria-prima, não necessariamente um recurso dramático acabado; posição, duração e relação com a imagem precisam de testes."
+      }
+    }
+  },
+  "scenario_resurrection_2025": {
+    "reflection": {
+      "nb": "Hvordan kan ulike historiske filmspråk, planlagt kamerabevegelse og tilbakevendende musikalske ideer forme en helhet på tvers av kapitler?",
+      "en": "How can different historical film languages, planned camera movement and recurring musical ideas shape a whole across chapters?",
+      "fr": "Comment différents langages cinématographiques historiques, mouvements de caméra préparés et idées musicales récurrentes forment-ils un ensemble entre chapitres ?",
+      "pt": "Como podem diferentes linguagens cinematográficas históricas, movimentos de câmara planeados e ideias musicais recorrentes formar um todo entre capítulos?"
+    },
+    "reference": {
+      "nb": "Lag tre korte kapittelstudier med egne visuelle regler, prøv en enkel kamerabevegelse i en trygg modell og varier et selvlaget musikalsk motiv.",
+      "en": "Create three short chapter studies with distinct visual rules, test a simple camera move in a safe model and vary an original musical motif.",
+      "fr": "Créez trois études de chapitre aux règles visuelles distinctes, testez un mouvement simple dans une maquette sûre et variez un motif musical original.",
+      "pt": "Crie três estudos breves de capítulos com regras visuais distintas, teste um movimento simples numa maquete segura e varie um motivo musical próprio."
+    },
+    "consequences": {
+      "resurrection-chapters/alternative-a": {
+        "nb": "Identiske konvensjoner kan viske ut forskjellene mellom kapitlenes perspektiver og historiske referanser, selv når fortellingen søker en slik kontrast.",
+        "en": "Identical conventions can erase distinctions between chapter viewpoints and historical references even when the narrative seeks that contrast.",
+        "fr": "Des conventions identiques peuvent effacer les différences de perspectives et de références historiques entre chapitres, même si le récit recherche ce contraste.",
+        "pt": "Convenções idênticas podem apagar diferenças entre perspetivas e referências históricas dos capítulos, mesmo quando a narrativa procura esse contraste."
+      },
+      "resurrection-chapters/alternative-b": {
+        "nb": "Endres alle bilderegler samtidig uten et felles motiv eller en overgang, kan publikum miste forbindelsen mellom kapitlene.",
+        "en": "Changing every visual rule at once without a shared motif or transition may cause viewers to lose the connection between chapters.",
+        "fr": "Modifier toutes les règles visuelles sans motif ou transition commune peut faire perdre au public le lien entre les chapitres.",
+        "pt": "Alterar todas as regras visuais sem motivo ou transição comum pode fazer o público perder a ligação entre capítulos."
+      },
+      "resurrection-movement/alternative-a": {
+        "nb": "Soloppgangens lys påvirkes av årstid, skydekke og sted; en plan som forutsetter identiske forhold kan gi synlige forskjeller mellom opptak.",
+        "en": "Sunrise light varies with season, cloud cover and location; planning on identical conditions may produce visible differences between takes.",
+        "fr": "La lumière du lever du soleil varie selon saison, nuages et lieu ; supposer des conditions identiques peut créer des écarts visibles entre prises.",
+        "pt": "A luz do nascer do sol varia com estação, nuvens e local; presumir condições idênticas pode gerar diferenças visíveis entre tomadas."
+      },
+      "resurrection-movement/alternative-b": {
+        "nb": "En kulisse som ikke er prøvd mot bevegelsesbanen kan blokkere utsnitt, siktlinjer eller trygg passasje og kreve kostbar ombygging.",
+        "en": "A set untested against the movement path may obstruct framing, sightlines or safe passage and require costly rebuilding.",
+        "fr": "Un décor non testé selon la trajectoire peut bloquer cadrage, lignes de regard ou passage sûr et imposer une reconstruction coûteuse.",
+        "pt": "Um cenário não testado segundo a trajetória pode obstruir enquadramento, linhas de visão ou passagem segura e exigir reconstrução dispendiosa."
+      },
+      "resurrection-music/alternative-a": {
+        "nb": "Krav om ferdig musikk for tidlig kan låse rytme og struktur før manusets dramaturgi er avklart; skisser gir større rom for utvikling.",
+        "en": "Demanding finished music too early can lock rhythm and structure before screenplay dramaturgy is settled; sketches leave more room for development.",
+        "fr": "Exiger une musique achevée trop tôt peut figer rythme et structure avant la dramaturgie du scénario ; les esquisses laissent davantage de liberté.",
+        "pt": "Exigir música acabada demasiado cedo pode fixar ritmo e estrutura antes de esclarecer a dramaturgia; esboços permitem maior desenvolvimento."
+      },
+      "resurrection-music/alternative-b": {
+        "nb": "Isolerte lydbilder kan svekke forbindelser på tvers av kapitler; gjentatte eller transformerte motiver kan gjøre forskjellene meningsfulle.",
+        "en": "Isolated soundscapes may weaken connections across chapters; repeated or transformed motifs can make differences meaningful.",
+        "fr": "Des univers sonores isolés peuvent affaiblir les liens entre chapitres ; des motifs répétés ou transformés peuvent donner sens aux différences.",
+        "pt": "Paisagens sonoras isoladas podem enfraquecer ligações entre capítulos; motivos repetidos ou transformados podem dar sentido às diferenças."
+      }
+    }
+  },
+  "scenario_the_secret_agent_2025": {
+    "reflection": {
+      "nb": "Hvordan kan dokumentert byhistorie, optiske ujevnheter og sporbar arkivlyd bidra til et troverdig historisk filmuttrykk?",
+      "en": "How can documented urban history, optical imperfections and traceable archival sound contribute to a convincing historical film aesthetic?",
+      "fr": "Comment histoire urbaine documentée, imperfections optiques et sons d’archives traçables contribuent-ils à une esthétique historique crédible ?",
+      "pt": "Como podem história urbana documentada, imperfeições óticas e som de arquivo rastreável contribuir para uma estética histórica convincente?"
+    },
+    "reference": {
+      "nb": "Velg et eget fiktivt bymiljø, sammenlign daterte og moderne referanser, prøv to optiske uttrykk og før en kildelogg for alle lydklipp.",
+      "en": "Choose an original fictional urban setting, compare dated and modern references, test two optical looks and keep a source log for every sound clip.",
+      "fr": "Choisissez un environnement urbain fictif original, comparez des références datées et modernes, testez deux rendus optiques et tenez un registre de chaque extrait sonore.",
+      "pt": "Escolha um ambiente urbano fictício próprio, compare referências datadas e modernas, teste dois tratamentos óticos e mantenha um registo de cada excerto sonoro."
+    },
+    "consequences": {
+      "secretagent-city/alternative-a": {
+        "nb": "Bygninger kan ha fått nye fasader, skilting og interiører; dagens utseende er ikke automatisk dokumentasjon av hvordan stedet så ut tidligere.",
+        "en": "Buildings may have acquired new façades, signage and interiors; their current appearance does not automatically document their earlier appearance.",
+        "fr": "Les bâtiments peuvent avoir changé de façades, enseignes et intérieurs ; leur aspect actuel ne documente pas automatiquement leur aspect passé.",
+        "pt": "Edifícios podem ter recebido novas fachadas, sinalética e interiores; a aparência atual não documenta automaticamente a aparência passada."
+      },
+      "secretagent-city/alternative-b": {
+        "nb": "Uten lokale historiske referanser kan designet bygge på generelle tidsmarkører som overser byens særpreg, materialer og hverdagsliv.",
+        "en": "Without local historical references, design may rely on generic period markers that overlook the city’s distinctive materials and everyday life.",
+        "fr": "Sans références historiques locales, le décor risque de reposer sur des marqueurs d’époque génériques ignorant matériaux et vie quotidienne propres à la ville.",
+        "pt": "Sem referências históricas locais, o design pode depender de marcas de época genéricas que ignoram materiais e quotidiano próprios da cidade."
+      },
+      "secretagent-optics/alternative-a": {
+        "nb": "Optiske avvik kan oppstå med ulike opptaksmedier og etterarbeidsmetoder; de beviser ikke alene at kameraet brukte analog film.",
+        "en": "Optical irregularities can occur with different capture media and finishing methods; they alone do not prove analog film acquisition.",
+        "fr": "Les irrégularités optiques peuvent apparaître avec divers supports et traitements ; elles ne prouvent pas seules une captation argentique.",
+        "pt": "Irregularidades óticas podem ocorrer com diferentes suportes e tratamentos; por si só não provam captação em película analógica."
+      },
+      "secretagent-optics/alternative-b": {
+        "nb": "Eldre objektiver kan variere i kontrast, skarphet, fortegning og refleksjoner; en felles alder garanterer ikke et felles uttrykk.",
+        "en": "Older lenses can vary in contrast, sharpness, distortion and flare; similar age does not guarantee a similar look.",
+        "fr": "Les objectifs anciens varient en contraste, netteté, distorsion et reflets ; un âge comparable ne garantit pas un rendu identique.",
+        "pt": "Objetivas antigas podem variar em contraste, nitidez, distorção e reflexos; idade semelhante não garante aparência semelhante."
+      },
+      "secretagent-archive/alternative-a": {
+        "nb": "En lyd som virker historisk kan være nyinnspilt, bearbeidet eller hentet fra et annet år; datering må støttes av dokumentasjon.",
+        "en": "Historical-sounding audio may be newly recorded, processed or drawn from another year; dating requires documentation.",
+        "fr": "Un son d’apparence historique peut être récent, traité ou provenir d’une autre année ; sa datation exige des documents.",
+        "pt": "Um som aparentemente histórico pode ser recente, processado ou proveniente de outro ano; a datação exige documentação."
+      },
+      "secretagent-archive/alternative-b": {
+        "nb": "Fjernes kildeopplysningene etter miks, blir det vanskelig å kontrollere datering, rettigheter og skille arkivopptak fra rekonstruksjoner.",
+        "en": "Removing provenance information after mixing makes it difficult to verify dates, rights and distinguish archival recordings from reconstructions.",
+        "fr": "Supprimer la provenance après mixage complique la vérification des dates et droits et la distinction entre archives et reconstitutions.",
+        "pt": "Remover informação de origem após a mistura dificulta verificar datas, direitos e distinguir gravações de arquivo de reconstruções."
+      }
+    }
   }
 };
 
