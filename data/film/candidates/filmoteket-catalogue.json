@@ -238,5 +238,782 @@
       "bookLinkApproved": false,
       "studyPreview": true
     }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_fallen_angels_1995",
+    "proposedScenarioId": "scenario_fallen_angels_1995",
+    "routeSlug": "candidate-fallen-angels-1995",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "Fallen Angels",
+      "originalTitle": "Do lok tin si",
+      "year": 1995,
+      "directors": [
+        "Wong Kar-wai"
+      ],
+      "country": "Hong Kong",
+      "runtimeNote": "99 min (Filmoteket catalogue edition)"
+    },
+    "article": {
+      "title": "Fallen Angels (1995)",
+      "paragraphs": [
+        {
+          "text": "Two intertwined urban stories explore isolation, desire and fleeting encounters.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Plan parallel stories with characters crossing the same city without necessarily meeting.",
+      "Image": "Compare wide-angle proximity and cramped nocturnal interiors as a way to suggest estrangement.",
+      "Editing": "Map how alternating strands establish echoes rather than direct causality.",
+      "Sound": "Listen for the contrast between internal narration and the city's soundscape."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "Fallen Angels",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/192005"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_joint_security_area_2000",
+    "proposedScenarioId": "scenario_joint_security_area_2000",
+    "routeSlug": "candidate-joint-security-area-2000",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "Joint Security Area",
+      "originalTitle": "Gongdong gyeongbi guyeok JSA",
+      "year": 2000,
+      "directors": [
+        "Park Chan-wook"
+      ],
+      "country": "South Korea",
+      "runtimeNote": "110 min (Filmoteket catalogue edition)"
+    },
+    "article": {
+      "title": "Joint Security Area (2000)",
+      "paragraphs": [
+        {
+          "text": "An investigation at the Korean border uncovers a human story at odds with official accounts.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Develop an investigation structure in which testimony revises the audience's understanding of friendship and division.",
+      "Image": "Compare how checkpoints and interiors establish boundaries and proximity.",
+      "Editing": "Study the ordering of perspectives and recollections, without treating conflicting accounts as equal evidence.",
+      "Sound": "Compare changes in voice, room tone and silence across the investigation and remembered encounters."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "Joint Security Area",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/196112"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_memories_of_murder_2003",
+    "proposedScenarioId": "scenario_memories_of_murder_2003",
+    "routeSlug": "candidate-memories-of-murder-2003",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "Memories of Murder",
+      "originalTitle": "Salinui chueok",
+      "year": 2003,
+      "directors": [
+        "Bong Joon-ho"
+      ],
+      "country": "South Korea",
+      "runtimeNote": "131 min in Criterion restoration; Filmoteket lists 171 min, unresolved catalogue discrepancy."
+    },
+    "article": {
+      "title": "Memories of Murder (2003)",
+      "paragraphs": [
+        {
+          "text": "An investigation in rural South Korea becomes a study of institutional failure and uncertainty.",
+          "sourceIds": [
+            "filmoteket",
+            "criterion"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Study how the procedural structure sustains uncertainty instead of promising a simple resolution.",
+      "Image": "Compare the placement of investigators within wide rural landscapes and enclosed working spaces.",
+      "Editing": "Examine the shift between comedy, procedural detail and disillusionment.",
+      "Sound": "Analyze recurring environmental sounds and changes in musical emphasis without assuming undocumented recording methods."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "Memories of Murder",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/193016"
+      },
+      {
+        "id": "criterion",
+        "title": "Memories of Murder",
+        "publisher": "The Criterion Collection",
+        "url": "https://www.criterion.com/films/31458"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_2046_2004",
+    "proposedScenarioId": "scenario_2046_2004",
+    "routeSlug": "candidate-2046-2004",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "2046",
+      "originalTitle": "2046",
+      "year": 2004,
+      "directors": [
+        "Wong Kar-wai"
+      ],
+      "country": "Hong Kong / China / France / Germany / Italy",
+      "runtimeNote": "129 min (Filmoteket catalogue edition)"
+    },
+    "article": {
+      "title": "2046 (2004)",
+      "paragraphs": [
+        {
+          "text": "A writer's speculative fiction intersects with his experiences of longing and memory.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Separate the writer's imagined world from the episodes that motivate it.",
+      "Image": "Compare repeated spaces and the visual distinction between remembered and imagined settings.",
+      "Editing": "Track repetition and departures from chronology as structural choices.",
+      "Sound": "Examine how musical repetition and narration connect episodes."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "2046",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/193255"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_the_grandmaster_2013",
+    "proposedScenarioId": "scenario_the_grandmaster_2013",
+    "routeSlug": "candidate-the-grandmaster-2013",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "The Grandmaster",
+      "originalTitle": "Yi dai zong shi",
+      "year": 2013,
+      "directors": [
+        "Wong Kar-wai"
+      ],
+      "country": "Hong Kong / China",
+      "runtimeNote": "122 min (Filmoteket catalogue edition; other cuts exist)"
+    },
+    "article": {
+      "title": "The Grandmaster (2013)",
+      "paragraphs": [
+        {
+          "text": "An account inspired by Ip Man combines martial-arts traditions with personal and historical change.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Balance the parallel personal journeys with the historical setting.",
+      "Image": "Examine composition, costume, weather and movement in the staged action.",
+      "Editing": "Study how changes in duration and viewpoint shape action and contemplation.",
+      "Sound": "Compare the rhythm of music, environmental sound and bodily movement."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "The Grandmaster",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/172805"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_girl_2018",
+    "proposedScenarioId": "scenario_girl_2018",
+    "routeSlug": "candidate-girl-2018",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "Girl",
+      "originalTitle": "Girl",
+      "year": 2018,
+      "directors": [
+        "Lukas Dhont"
+      ],
+      "country": "Belgium / Netherlands",
+      "runtimeNote": "105 min (Filmoteket catalogue edition)"
+    },
+    "article": {
+      "title": "Girl (2018)",
+      "paragraphs": [
+        {
+          "text": "A young aspiring ballet dancer negotiates demanding training and her personal life.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Consider the perspective and agency of the protagonist in scenes of training and family life.",
+      "Image": "Compare the framing of dance practice and private moments without reducing the character to her body.",
+      "Editing": "Map how repeated rehearsal scenes register changing stakes.",
+      "Sound": "Listen to the relationships among breath, footsteps, music and quiet domestic scenes."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "Girl",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/194519"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_sorry_we_missed_you_2019",
+    "proposedScenarioId": "scenario_sorry_we_missed_you_2019",
+    "routeSlug": "candidate-sorry-we-missed-you-2019",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "Sorry We Missed You",
+      "originalTitle": "Sorry We Missed You",
+      "year": 2019,
+      "directors": [
+        "Ken Loach"
+      ],
+      "country": "United Kingdom / France / Belgium",
+      "runtimeNote": "100 min (Filmoteket catalogue edition)"
+    },
+    "article": {
+      "title": "Sorry We Missed You (2019)",
+      "paragraphs": [
+        {
+          "text": "A delivery worker and his family struggle with the demands of insecure work.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Build dramatic pressure through schedules, obligations and family conversations.",
+      "Image": "Compare work locations and domestic spaces as environments that constrain or support agency.",
+      "Editing": "Trace how transitions between family members reveal the cumulative cost of work.",
+      "Sound": "Study the role of ordinary dialogue and work-related environmental sound."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "Sorry We Missed You",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/190249"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_past_lives_2023",
+    "proposedScenarioId": "scenario_past_lives_2023",
+    "routeSlug": "candidate-past-lives-2023",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "Past Lives",
+      "originalTitle": "Past Lives",
+      "year": 2023,
+      "directors": [
+        "Celine Song"
+      ],
+      "country": "United States / South Korea",
+      "runtimeNote": "105 min (Filmoteket catalogue edition)"
+    },
+    "article": {
+      "title": "Past Lives (2023)",
+      "paragraphs": [
+        {
+          "text": "Two childhood friends reconnect as adults after years spent in different countries.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Structure a relationship across distinct periods while allowing the characters' present commitments to matter.",
+      "Image": "Examine spatial distance, urban locations and the blocking of conversations.",
+      "Editing": "Compare the large temporal ellipses with extended moments in the present.",
+      "Sound": "Study shifts between Korean and English dialogue, pauses and ambient city sound."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "Past Lives",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/195615"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_the_old_oak_2023",
+    "proposedScenarioId": "scenario_the_old_oak_2023",
+    "routeSlug": "candidate-the-old-oak-2023",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "The Old Oak",
+      "originalTitle": "The Old Oak",
+      "year": 2023,
+      "directors": [
+        "Ken Loach"
+      ],
+      "country": "United Kingdom",
+      "runtimeNote": "113 min (Filmoteket catalogue edition; older snapshot)"
+    },
+    "article": {
+      "title": "The Old Oak (2023)",
+      "paragraphs": [
+        {
+          "text": "A pub owner in a former mining community encounters tension and solidarity when refugees arrive.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Construct ensemble scenes in which economic decline and interpersonal choices remain connected.",
+      "Image": "Consider the pub and other shared spaces as settings for changing relationships.",
+      "Editing": "Track the movement between conflict, everyday encounters and collective activity.",
+      "Sound": "Compare overlapping community conversations with quieter individual exchanges."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "The Old Oak",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/195652"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_the_harder_they_come_1972",
+    "proposedScenarioId": "scenario_the_harder_they_come_1972",
+    "routeSlug": "candidate-the-harder-they-come-1972",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "The Harder They Come",
+      "originalTitle": "The Harder They Come",
+      "year": 1972,
+      "directors": [
+        "Perry Henzell"
+      ],
+      "country": "Jamaica",
+      "runtimeNote": "103 min (Filmoteket catalogue edition)"
+    },
+    "article": {
+      "title": "The Harder They Come (1972)",
+      "paragraphs": [
+        {
+          "text": "A young musician arrives in Kingston seeking a career in music and confronts the barriers of the industry.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Explore how the pursuit of a musical career creates dramatic choices and consequences.",
+      "Image": "Compare public performance spaces with everyday Kingston locations.",
+      "Editing": "Examine how musical performances and narrative scenes are interwoven.",
+      "Sound": "Study reggae as a narrative element, distinguishing diegetic performance from soundtrack placement."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "The Harder They Come",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/195955"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_vagabond_1985",
+    "proposedScenarioId": "scenario_vagabond_1985",
+    "routeSlug": "candidate-vagabond-1985",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "Vagabond",
+      "originalTitle": "Sans toit ni loi",
+      "year": 1985,
+      "directors": [
+        "Agnès Varda"
+      ],
+      "country": "France",
+      "runtimeNote": "105 min (Filmoteket catalogue edition)"
+    },
+    "article": {
+      "title": "Vagabond (1985)",
+      "paragraphs": [
+        {
+          "text": "The film traces a young woman living without a fixed home through encounters and fragments of her journey.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Consider how testimony and encounters can reveal partial perspectives rather than define a protagonist conclusively.",
+      "Image": "Examine how winter landscapes and movement through space shape the viewer's understanding of isolation.",
+      "Editing": "Compare the order of encounters with the framing account of her death.",
+      "Sound": "Study environmental sound, pauses and spoken testimony without assuming specific recording equipment."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "Vagabond",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/194093"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_tropa_de_elite_2007",
+    "proposedScenarioId": "scenario_tropa_de_elite_2007",
+    "routeSlug": "candidate-tropa-de-elite-2007",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "Elite Squad",
+      "originalTitle": "Tropa de Elite",
+      "year": 2007,
+      "directors": [
+        "José Padilha"
+      ],
+      "country": "Brazil / United States",
+      "runtimeNote": "110 min (Filmoteket catalogue edition)"
+    },
+    "aliases": [
+      "Tropa de Elite"
+    ],
+    "article": {
+      "title": "Elite Squad (2007)",
+      "paragraphs": [
+        {
+          "text": "The film examines police institutions in Rio de Janeiro through the choices and competing loyalties of recruits and officers.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Compare the narrative's institutional viewpoints and distinguish a character's justification from the film's ethical position.",
+      "Image": "Analyze how framing and viewpoint convey pressure without treating violence as spectacle to imitate.",
+      "Editing": "Examine how the ordering of scenes shapes identification and critical distance.",
+      "Sound": "Compare narration, dialogue and environmental sound as means of establishing subjective viewpoint."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "Tropa de Elite",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/193080"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "candidateId": "candidate_the_wild_pear_tree_2018",
+    "proposedScenarioId": "scenario_the_wild_pear_tree_2018",
+    "routeSlug": "candidate-the-wild-pear-tree-2018",
+    "status": "editorial_candidate_not_admitted",
+    "book": {
+      "chapter": 0,
+      "decision": "P2"
+    },
+    "identity": {
+      "title": "The Wild Pear Tree",
+      "originalTitle": "Ahlat Ağacı",
+      "year": 2018,
+      "directors": [
+        "Nuri Bilge Ceylan"
+      ],
+      "country": "Turkey",
+      "runtimeNote": "188 min (Filmoteket catalogue edition)"
+    },
+    "article": {
+      "title": "The Wild Pear Tree (2018)",
+      "paragraphs": [
+        {
+          "text": "A prospective teacher returns to his hometown and confronts his literary ambitions and complicated family relationships.",
+          "sourceIds": [
+            "filmoteket"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "Screenplay": "Explore how conversations about work, literature and family gradually transform the stakes of a return-home narrative.",
+      "Image": "Compare the use of rural landscapes and domestic spaces in scenes of conversation.",
+      "Editing": "Examine how sustained scenes and transitions allow arguments and relationships to develop.",
+      "Sound": "Listen to the relationship between dialogue, silence and rural ambience."
+    },
+    "sources": [
+      {
+        "id": "filmoteket",
+        "title": "The Wild Pear Tree",
+        "publisher": "Filmoteket",
+        "url": "https://filmoteket.no/film/194760"
+      }
+    ],
+    "workshopIntroduction": {
+      "en": "",
+      "nb": "",
+      "fr": "",
+      "pt": ""
+    },
+    "phases": [],
+    "questions": [],
+    "review": {
+      "runtimeAdmission": false,
+      "bookLinkApproved": false,
+      "studyPreview": true
+    }
   }
 ]
