@@ -995,3 +995,11 @@ Source-row recount: 721 unique URLs, 184 free-filter rows, 32 excluded archive r
 - Return to Seoul (2022), scenario_return_to_seoul_2022: https://filmoteket.no/film/196027 — 119 min. Direct provider detail identifies the film, Norway-only playback and library loan form; actual authenticated borrowing/playback not tested.
 
 Recovered Hjortestien via https://filmoteket.no/news/506, The Gleaners and I and Return to Seoul via https://filmoteket.no/Films/FilmList/2, Saint Omer via a related-title link on https://filmoteket.no/film/185800. Existing canonical IDs verified in chapterEighteenGleanersExpansion, chapterNineteenSaintOmerExpansion and the Evil Does Not Exist / Return to Seoul film study profiles. Classify as library routes, conditional on participating library and quota, not unconditional free streaming. No film-specific Norwegian subtitle claim; existing provider-policy label applies. The Host remains unresolved. Four new unique URLs and four free-filter rows; all earlier entries retained. Runtime CI pending.
+
+## FilmInfo 7.15 — direct catalogue confirmations (2026-12-07)
+
+- The Seed of the Sacred Fig (2024): https://filmoteket.no/film/196158 — 160 min, Mohammad Rasoulof.
+- Four Daughters (2023): https://filmoteket.no/film/195913 — 107 min, Kaouther Ben Hania.
+- Birds of Passage (2018): https://filmoteket.no/film/193035 — 125 min, Cristina Gallego and Ciro Guerra.
+
+All three exact provider pages were opened on 2026-12-07, confirming identity, Norway restriction and library loan form. Promote three existing canonical ID rows from catalogueOnly to conditional library routes. All four previous direct Filmoteket pages also reopened successfully, including Return to Seoul. Hjortestien is Evil Does Not Exist, not a separate film. A Better Tomorrow direct fetch failed; retain catalogueOnly. No authenticated playback or title-specific subtitle evidence. Source counts: 725 distinct URLs; 191 free-filter archive rows; 29 excluded archive rows. All previous URLs preserved. CI pending.
