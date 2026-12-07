@@ -9783,6 +9783,526 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Um lar fictício pode esclarecer perspetivas específicas mas não documenta uma sociedade inteira."
       }
     }
+  },
+  "scenario_eves_bayou_1997": {
+    "reflection": {
+      "nb": "Hvordan kan erindring, bildekomposisjon og utgavehistorie endre vår forståelse av en familiescene?",
+      "en": "How can memory, composition and edition history change our understanding of a family scene?",
+      "fr": "Comment mémoire, composition et histoire des versions changent-elles notre compréhension d’une scène familiale ?",
+      "pt": "Como podem memória, composição e história das versões mudar a compreensão de uma cena familiar?"
+    },
+    "reference": {
+      "nb": "Film en egen familiesamtale fra to perspektiver, sammenlign klipperytmen og noter forskjellen mellom opptaksvalg og senere utgavebehandling.",
+      "en": "Film an original family conversation from two perspectives, compare editing rhythms and distinguish shooting choices from later edition processing.",
+      "fr": "Filmez une conversation familiale originale selon deux perspectives, comparez les rythmes de montage et distinguez tournage et traitement ultérieur des versions.",
+      "pt": "Filme uma conversa familiar original de duas perspetivas, compare ritmos de montagem e distinga escolhas de filmagem de tratamento posterior das versões."
+    },
+    "consequences": {
+      "evesbayou-memory/alternative-a": {
+        "nb": "Erindringer kan inneholde utelatelser og forskyvninger; de bør ikke erstatte uavhengig dokumentasjon.",
+        "en": "Memories may contain omissions and shifts; they should not replace independent evidence.",
+        "fr": "Les souvenirs peuvent comporter omissions et déplacements ; ils ne remplacent pas des preuves indépendantes.",
+        "pt": "Memórias podem conter omissões e deslocamentos; não devem substituir provas independentes."
+      },
+      "evesbayou-memory/alternative-b": {
+        "nb": "Når perspektivforskjeller fjernes, mister publikum muligheten til å vurdere fortellernes ulike erfaringer.",
+        "en": "Removing differences in perspective deprives viewers of the chance to assess narrators' differing experiences.",
+        "fr": "Supprimer les différences de perspective prive le public de la possibilité d’évaluer les expériences distinctes des narrateurs.",
+        "pt": "Eliminar diferenças de perspetiva impede o público de avaliar experiências distintas dos narradores."
+      },
+      "evesbayou-collaboration/alternative-a": {
+        "nb": "Eneansvar for regissøren skjuler fotografens og klipperens bidrag til relasjonenes visuelle utvikling.",
+        "en": "Sole attribution to the director obscures cinematography and editing contributions to the visual development of relationships.",
+        "fr": "Attribuer tout à la réalisation masque les apports de la photographie et du montage à l’évolution visuelle des relations.",
+        "pt": "Atribuir tudo à realização oculta contributos de fotografia e montagem para a evolução visual das relações."
+      },
+      "evesbayou-collaboration/alternative-b": {
+        "nb": "En hovedkreditering identifiserer fagpersonen, men ikke brennvidden eller objektivet i hvert bilde.",
+        "en": "A principal credit identifies a craft contributor, not the focal length or lens used for each shot.",
+        "fr": "Un crédit principal identifie un professionnel, non la focale ou l’objectif de chaque plan.",
+        "pt": "Um crédito principal identifica o profissional, não a distância focal ou objetiva de cada plano."
+      },
+      "evesbayou-edition/alternative-a": {
+        "nb": "En senere mastering kan endre kontrast og farge uten å dokumentere hvordan originalbildene ble tatt opp.",
+        "en": "Later mastering can change contrast and color without establishing how original images were photographed.",
+        "fr": "Un mastering ultérieur peut modifier contraste et couleur sans établir comment les images originales ont été tournées.",
+        "pt": "Uma masterização posterior pode mudar contraste e cor sem comprovar como as imagens originais foram captadas."
+      },
+      "evesbayou-edition/alternative-b": {
+        "nb": "Bevaringsstatus dokumenterer filmens anerkjennelse, ikke hvilket teknisk utstyr som ble brukt i produksjonen.",
+        "en": "Preservation status documents recognition, not the technical equipment used in production.",
+        "fr": "Le statut de conservation documente la reconnaissance, non le matériel technique employé lors du tournage.",
+        "pt": "O estatuto de preservação documenta reconhecimento, não o equipamento técnico usado na produção."
+      }
+    }
+  },
+  "scenario_princess_mononoke_1997": {
+    "reflection": {
+      "nb": "Hvordan kan hybridanimasjon, storyboardrevisjon og språkversjoner samordnes i en stor produksjon?",
+      "en": "How can hybrid animation, storyboard revision and language versions be coordinated in a large production?",
+      "fr": "Comment coordonner animation hybride, révision du storyboard et versions linguistiques dans une grande production ?",
+      "pt": "Como coordenar animação híbrida, revisão de storyboard e versões linguísticas numa grande produção?"
+    },
+    "reference": {
+      "nb": "Lag en egen kort animatikk med håndtegnede figurer, digital fargelegging, revisjonslogg og separate lydspor med tydelig kreditering.",
+      "en": "Make an original short animatic with hand-drawn characters, digital coloring, a revision log and separately credited soundtracks.",
+      "fr": "Créez une animatique originale avec personnages dessinés, coloration numérique, journal de révision et pistes sonores créditées séparément.",
+      "pt": "Crie uma animática original com figuras desenhadas, coloração digital, registo de revisão e faixas sonoras creditadas separadamente."
+    },
+    "consequences": {
+      "princessmononoke-hybrid/alternative-a": {
+        "nb": "En heldigital forklaring overser tradisjonelt tegne- og cellearbeid og gir et misvisende bilde av ressursfordelingen.",
+        "en": "An all-digital account overlooks traditional drawing and cel work and misrepresents resource allocation.",
+        "fr": "Une description tout numérique néglige dessin et celluloïds traditionnels et déforme la répartition des ressources.",
+        "pt": "Uma descrição totalmente digital ignora desenho e acetatos tradicionais e distorce a distribuição de recursos."
+      },
+      "princessmononoke-hybrid/alternative-b": {
+        "nb": "Digital fargelegging bearbeider bildenes farge, men erstatter ikke nødvendigvis tegning eller karakterenes bevegelsesarbeid.",
+        "en": "Digital coloring processes image color but does not necessarily replace drawing or character motion work.",
+        "fr": "La coloration numérique traite les couleurs sans nécessairement remplacer le dessin ou le travail de mouvement des personnages.",
+        "pt": "A coloração digital trata a cor sem necessariamente substituir desenho ou trabalho de movimento das personagens."
+      },
+      "princessmononoke-revision/alternative-a": {
+        "nb": "En låst plan etter lengdeendringer kan gi feil bemanning, lydtiming og arbeidsmengde for animatørene.",
+        "en": "A locked plan after duration changes can misallocate staffing, sound timing and animation workload.",
+        "fr": "Un plan figé après changement de durée peut fausser effectifs, synchronisation sonore et charge d’animation.",
+        "pt": "Um plano fixo após mudança de duração pode comprometer pessoal, sincronização sonora e carga de animação."
+      },
+      "princessmononoke-revision/alternative-b": {
+        "nb": "Et foreløpig storyboard viser en utviklingsfase; det dokumenterer ikke hvilke sekvenser som finnes i sluttfilmen.",
+        "en": "A preliminary storyboard records a development stage, not which sequences appear in the finished film.",
+        "fr": "Un storyboard provisoire documente une étape de développement, non les séquences présentes dans le film achevé.",
+        "pt": "Um storyboard provisório regista uma fase de desenvolvimento, não as sequências presentes no filme concluído."
+      },
+      "princessmononoke-voices/alternative-a": {
+        "nb": "Felles stemmekreditering kan usynliggjøre oversettere, stemmeregissører og skuespillere i senere språkversjoner.",
+        "en": "Merged voice credits can erase translators, voice directors and performers in later language versions.",
+        "fr": "Des crédits vocaux fusionnés peuvent effacer traducteurs, directeurs de voix et interprètes des versions ultérieures.",
+        "pt": "Créditos vocais fundidos podem ocultar tradutores, diretores de voz e intérpretes de versões posteriores."
+      },
+      "princessmononoke-voices/alternative-b": {
+        "nb": "En språktilpasning sier ikke sikkert noe om mikrofoner eller opptaksutstyr brukt under originalproduksjonen.",
+        "en": "A language adaptation does not establish microphones or recording equipment used during original production.",
+        "fr": "Une adaptation linguistique ne prouve pas les microphones ou le matériel employés lors de la production originale.",
+        "pt": "Uma adaptação linguística não comprova microfones ou equipamento usados na produção original."
+      }
+    }
+  },
+  "scenario_titanic_1997": {
+    "reflection": {
+      "nb": "Hvordan kan opptaksteam, komposittbilder og kildeproveniens samordnes uten å blande historiske opptak og fiksjon?",
+      "en": "How can shooting units, composites and source provenance be coordinated without conflating historical footage and fiction?",
+      "fr": "Comment coordonner équipes, composites et provenance sans confondre images historiques et fiction ?",
+      "pt": "Como coordenar equipas, compósitos e proveniência sem confundir imagens históricas e ficção?"
+    },
+    "reference": {
+      "nb": "Lag en trygg bordmodellscene, avtal bildereferanser mellom to team og merk hvert element som egenopptak, modell eller digital konstruksjon.",
+      "en": "Make a safe tabletop model scene, agree visual references between two teams and label each element as original footage, model or digital construction.",
+      "fr": "Créez une scène sûre sur maquette, partagez des références entre deux équipes et identifiez chaque élément comme prise originale, maquette ou construction numérique.",
+      "pt": "Crie uma cena segura com maquete, partilhe referências entre duas equipas e identifique cada elemento como filmagem própria, modelo ou construção digital."
+    },
+    "consequences": {
+      "titanic-units/alternative-a": {
+        "nb": "En samlet fotokreditering kan skjule forskjeller i ansvar mellom team som arbeider med ulike tidsplan og miljøer.",
+        "en": "A single cinematography attribution can obscure responsibility across units working on different periods and settings.",
+        "fr": "Un crédit photo unique peut masquer les responsabilités d’équipes travaillant sur des époques et lieux différents.",
+        "pt": "Um crédito único de fotografia pode ocultar responsabilidades de equipas em épocas e ambientes distintos."
+      },
+      "titanic-units/alternative-b": {
+        "nb": "Antatte identiske arbeidsforhold gir svake overleveringsplaner når teamene trenger forskjellig lys, skala og logistikk.",
+        "en": "Assuming identical working conditions weakens handovers when teams need different lighting, scale and logistics.",
+        "fr": "Supposer des conditions identiques fragilise la transmission lorsque lumière, échelle et logistique diffèrent.",
+        "pt": "Presumir condições idênticas fragiliza a passagem quando luz, escala e logística diferem."
+      },
+      "titanic-composite/alternative-a": {
+        "nb": "En fullskalaforklaring overser hvordan modeller og digitale utvidelser kan kombineres til ett troverdig bilde.",
+        "en": "A full-scale explanation overlooks how models and digital extensions can combine into one convincing image.",
+        "fr": "Une explication à taille réelle néglige la combinaison de maquettes et extensions numériques en une image convaincante.",
+        "pt": "Uma explicação à escala real ignora como maquetes e extensões digitais se combinam numa imagem convincente."
+      },
+      "titanic-composite/alternative-b": {
+        "nb": "Vannstudioarbeid innebærer risiko som ikke hører hjemme i en undervisningsøvelse; en tørr bordmodell kan demonstrere perspektiv.",
+        "en": "Water-stage work involves risks unsuitable for a classroom; a dry tabletop model can demonstrate perspective.",
+        "fr": "Le travail en bassin comporte des risques inadaptés à la classe ; une maquette sèche permet d’étudier la perspective.",
+        "pt": "Trabalho em tanque envolve riscos inadequados à aula; uma maquete seca permite estudar perspetiva."
+      },
+      "titanic-wreck/alternative-a": {
+        "nb": "Feilmerking gjør det umulig å skille dokumentarisk ekspedisjonsmateriale fra konstruerte visuelle effekter.",
+        "en": "Mislabeling makes it impossible to distinguish expedition documentation from constructed visual effects.",
+        "fr": "Un étiquetage erroné empêche de distinguer documentation d’expédition et effets visuels construits.",
+        "pt": "Uma identificação errada impede distinguir documentação de expedição de efeitos visuais construídos."
+      },
+      "titanic-wreck/alternative-b": {
+        "nb": "Et overbevisende kompositt er ikke i seg selv bevis for at den avbildede historiske hendelsen fant sted slik.",
+        "en": "A convincing composite is not itself evidence that the depicted historical event occurred as shown.",
+        "fr": "Un composite convaincant ne prouve pas en soi que l’événement historique s’est déroulé ainsi.",
+        "pt": "Um compósito convincente não prova por si que o acontecimento histórico ocorreu como mostrado."
+      }
+    }
+  },
+  "scenario_ringu_1998": {
+    "reflection": {
+      "nb": "Hvordan kan en hverdagslig mediegjenstand skape filmatisk uro samtidig som utgaveopplysninger behandles kritisk?",
+      "en": "How can an everyday media object create cinematic unease while edition records are treated critically?",
+      "fr": "Comment un objet médiatique quotidien crée-t-il l’inquiétude tout en traitant les notices de versions avec esprit critique ?",
+      "pt": "Como pode um objeto mediático quotidiano criar inquietação enquanto se analisam criticamente os registos de versões?"
+    },
+    "reference": {
+      "nb": "Lag et originalt uromotiv med en kjent gjenstand, og før en utgavelogg som skiller visningsformat, datering og dokumenterte produksjonsopplysninger.",
+      "en": "Create an original unsettling motif with a familiar object and keep an edition log separating exhibition format, dates and documented production details.",
+      "fr": "Créez un motif inquiétant original avec un objet familier et un registre distinguant format de projection, dates et données de production documentées.",
+      "pt": "Crie um motivo inquietante original com um objeto familiar e um registo que distinga formato de exibição, datas e dados documentados de produção."
+    },
+    "consequences": {
+      "ringu-media/alternative-a": {
+        "nb": "En teknologisk gjenstand kan bære en fiktiv trussel uten at filmens fortelling dokumenterer overnaturlige fenomener.",
+        "en": "A technological object may carry a fictional threat without the story documenting supernatural phenomena.",
+        "fr": "Un objet technologique peut porter une menace fictive sans que le récit documente des phénomènes surnaturels.",
+        "pt": "Um objeto tecnológico pode transmitir uma ameaça fictícia sem que a narrativa documente fenómenos sobrenaturais."
+      },
+      "ringu-media/alternative-b": {
+        "nb": "Nøyaktig kopiering av eksisterende videobilder begrenser egne uttrykksvalg og kan skape rettighetsproblemer.",
+        "en": "Exact copying of existing video imagery limits original expression and may raise rights concerns.",
+        "fr": "Copier exactement des images vidéo existantes limite l’expression personnelle et peut poser des problèmes de droits.",
+        "pt": "Copiar exatamente imagens de vídeo existentes limita expressão própria e pode suscitar questões de direitos."
+      },
+      "ringu-catalogue/alternative-a": {
+        "nb": "Å overskrive katalogdatoer fjerner informasjon om ulike registrerings- og utgivelseskonvensjoner.",
+        "en": "Overwriting catalog dates removes information about different cataloging and release conventions.",
+        "fr": "Écraser les dates de catalogue supprime des informations sur différentes conventions de catalogage et de sortie.",
+        "pt": "Sobrescrever datas de catálogo elimina informação sobre diferentes convenções de catalogação e estreia."
+      },
+      "ringu-catalogue/alternative-b": {
+        "nb": "Spilletidsforskjeller kan ha flere årsaker og kan ikke alene identifisere en bestemt sensurendring.",
+        "en": "Runtime differences can have multiple causes and cannot independently establish a particular censorship change.",
+        "fr": "Des écarts de durée peuvent avoir plusieurs causes et ne suffisent pas à identifier une coupe de censure précise.",
+        "pt": "Diferenças de duração podem ter várias causas e não identificam isoladamente uma alteração de censura."
+      },
+      "ringu-format/alternative-a": {
+        "nb": "En DTS-oppføring beskriver et lydformat, ikke nødvendigvis mikrofoner, opptak eller hele etterarbeidskjeden.",
+        "en": "A DTS listing describes a sound format, not necessarily microphones, recording or the full post-production workflow.",
+        "fr": "Une mention DTS décrit un format sonore, non nécessairement les microphones, prises ou toute la chaîne de postproduction.",
+        "pt": "Uma indicação DTS descreve um formato sonoro, não necessariamente microfones, gravação ou toda a pós-produção."
+      },
+      "ringu-format/alternative-b": {
+        "nb": "Dagens strømmeformat dokumenterer ikke objektivvalg eller øvrige fotografiske beslutninger ved originalopptak.",
+        "en": "Today's streaming format does not establish lens choices or other cinematography decisions during original filming.",
+        "fr": "Le format de streaming actuel ne documente pas les objectifs ou autres choix photographiques du tournage original.",
+        "pt": "O formato atual de streaming não comprova objetivas ou outras decisões fotográficas da filmagem original."
+      }
+    }
+  },
+  "scenario_the_idiots_1998": {
+    "reflection": {
+      "nb": "Hvordan kan et filmmanifest inspirere praktiske begrensninger uten å erstatte trygghet eller historisk kildekritikk?",
+      "en": "How can a film manifesto inspire practical constraints without replacing safety or historical source criticism?",
+      "fr": "Comment un manifeste cinématographique inspire-t-il des contraintes sans remplacer sécurité et critique des sources ?",
+      "pt": "Como pode um manifesto cinematográfico inspirar restrições sem substituir segurança ou crítica das fontes?"
+    },
+    "reference": {
+      "nb": "Lag to trygge versjoner av en original dialogscene, sammenlign virkningen av én selvvalgt begrensning og før separate kildeark for regler og festivalvisning.",
+      "en": "Make two safe versions of an original dialogue scene, compare the effect of one chosen constraint and keep separate source sheets for rules and festival exhibition.",
+      "fr": "Réalisez deux versions sûres d’une scène originale, comparez l’effet d’une contrainte choisie et séparez les sources sur règles et projection en festival.",
+      "pt": "Faça duas versões seguras de uma cena original, compare uma restrição escolhida e separe fontes sobre regras e exibição em festival."
+    },
+    "consequences": {
+      "theidiots-constraints/alternative-a": {
+        "nb": "En begrensning kan skjerpe nærvær eller svekke lesbarhet; virkningen må undersøkes i den konkrete scenen.",
+        "en": "A constraint can sharpen immediacy or weaken readability; its effect must be tested in the specific scene.",
+        "fr": "Une contrainte peut renforcer la présence ou réduire la lisibilité ; son effet doit être testé dans la scène précise.",
+        "pt": "Uma restrição pode reforçar presença ou reduzir legibilidade; o efeito deve ser testado na cena concreta."
+      },
+      "theidiots-constraints/alternative-b": {
+        "nb": "Et manifest kan aldri erstatte samtykke og skuespillertrygghet; usikre forhold svekker både tillit og produksjon.",
+        "en": "A manifesto cannot replace consent and performer safety; unsafe conditions undermine trust and production.",
+        "fr": "Un manifeste ne remplace ni consentement ni sécurité des interprètes ; des conditions dangereuses nuisent à la confiance et au tournage.",
+        "pt": "Um manifesto não substitui consentimento nem segurança dos intérpretes; condições inseguras prejudicam confiança e produção."
+      },
+      "theidiots-evidence/alternative-a": {
+        "nb": "Et normativt dokument angir ønskede regler, ikke nødvendigvis det konkrete utstyret som faktisk ble brukt.",
+        "en": "A normative document states intended rules, not necessarily the equipment actually used.",
+        "fr": "Un document normatif énonce des règles voulues, non nécessairement le matériel effectivement utilisé.",
+        "pt": "Um documento normativo enuncia regras pretendidas, não necessariamente o equipamento efetivamente utilizado."
+      },
+      "theidiots-evidence/alternative-b": {
+        "nb": "Manglende dokumentasjon gir usikkerhet; det er ikke positivt belegg for at alle reglene ble fulgt.",
+        "en": "Missing documentation creates uncertainty; it is not positive evidence that every rule was followed.",
+        "fr": "L’absence de documentation crée une incertitude ; elle ne prouve pas que toutes les règles furent suivies.",
+        "pt": "A falta de documentação cria incerteza; não prova que todas as regras foram cumpridas."
+      },
+      "theidiots-festival/alternative-a": {
+        "nb": "Festivalutvelgelse etablerer visningshistorie, men sier ikke sikkert hvordan kamera, lyd eller klipp ble utført.",
+        "en": "Festival selection establishes exhibition history but not how camera, sound or editing work was performed.",
+        "fr": "Une sélection en festival établit l’histoire de diffusion, non la manière dont photo, son ou montage furent réalisés.",
+        "pt": "Uma seleção em festival estabelece história de exibição, não como fotografia, som ou montagem foram realizados."
+      },
+      "theidiots-festival/alternative-b": {
+        "nb": "Én festivaloppføring kan ikke erstatte produksjonskilder som dokumenterer særskilte fagroller og arbeidsprosesser.",
+        "en": "One festival entry cannot replace production sources documenting distinct craft roles and workflows.",
+        "fr": "Une notice de festival ne remplace pas les sources de production documentant métiers et méthodes spécifiques.",
+        "pt": "Um registo de festival não substitui fontes de produção que documentam funções e processos específicos."
+      }
+    }
+  },
+  "scenario_the_matrix_1999": {
+    "reflection": {
+      "nb": "Hvordan kan palettkontrast, opplevd tid og lydfaglig samarbeid skille to fiktive verdener?",
+      "en": "How can palette contrast, perceived time and sound collaboration distinguish two fictional worlds?",
+      "fr": "Comment contraste chromatique, temps perçu et collaboration sonore distinguent-ils deux mondes fictifs ?",
+      "pt": "Como podem contraste cromático, tempo percebido e colaboração sonora distinguir dois mundos fictícios?"
+    },
+    "reference": {
+      "nb": "Utform to originale paletter, fotografer en stillestående gjenstand fra flere vinkler og lag en lydplan som skiller opptak, klipp og miks.",
+      "en": "Design two original palettes, photograph a stationary object from several angles and create a sound plan distinguishing recording, editing and mixing.",
+      "fr": "Créez deux palettes originales, photographiez un objet immobile sous plusieurs angles et distinguez prise de son, montage et mixage.",
+      "pt": "Crie duas paletas originais, fotografe um objeto imóvel de vários ângulos e distinga captação, edição e mistura sonora."
+    },
+    "consequences": {
+      "thematrix-worlds/alternative-a": {
+        "nb": "Lik bildebehandling kan svekke publikums orientering dersom fortellingen trenger et synlig skille mellom miljøene.",
+        "en": "Identical image treatment may weaken audience orientation when the story requires a visible distinction between settings.",
+        "fr": "Un traitement identique peut désorienter le public si le récit exige une distinction visible entre les lieux.",
+        "pt": "Tratamento idêntico pode dificultar a orientação do público se a narrativa exigir uma distinção visível entre ambientes."
+      },
+      "thematrix-worlds/alternative-b": {
+        "nb": "Å kopiere filmens design gir mindre rom for å utvikle egne visuelle regler og kan skape rettighetsproblemer.",
+        "en": "Copying the film's design leaves less room for original visual rules and may raise rights concerns.",
+        "fr": "Copier les décors du film réduit la place de règles visuelles propres et peut poser des problèmes de droits.",
+        "pt": "Copiar o design do filme reduz espaço para regras visuais próprias e pode suscitar questões de direitos."
+      },
+      "thematrix-time/alternative-a": {
+        "nb": "Ett antatt historisk oppsett skjuler variasjoner i effektarbeid som kan skyldes ulike utsnitt og produksjonsbehov.",
+        "en": "One assumed historical setup obscures variations in effects work driven by different framing and production needs.",
+        "fr": "Un dispositif historique supposé unique masque les variations d’effets liées aux cadrages et besoins de production.",
+        "pt": "Um dispositivo histórico presumido como único oculta variações de efeitos ligadas a enquadramentos e necessidades de produção."
+      },
+      "thematrix-time/alternative-b": {
+        "nb": "Farlig handling tilfører unødig risiko; en stillestående gjenstand er tilstrekkelig til å undersøke synsvinkel og opplevd tid.",
+        "en": "Dangerous action adds unnecessary risk; a stationary object suffices to study viewpoint and perceived time.",
+        "fr": "Une action dangereuse ajoute un risque inutile ; un objet immobile suffit pour étudier point de vue et temps perçu.",
+        "pt": "Ação perigosa acrescenta risco desnecessário; um objeto imóvel basta para estudar ponto de vista e tempo percebido."
+      },
+      "thematrix-sound/alternative-a": {
+        "nb": "Å tilskrive lyden effektansvarlig skjuler særskilt arbeid med dialog, lydklipp, musikk og miks.",
+        "en": "Attributing sound to the visual effects lead obscures distinct work on dialogue, sound editing, music and mixing.",
+        "fr": "Attribuer le son au responsable des effets visuels masque le travail distinct sur dialogues, montage sonore, musique et mixage.",
+        "pt": "Atribuir som ao responsável de efeitos visuais oculta trabalho distinto de diálogo, edição sonora, música e mistura."
+      },
+      "thematrix-sound/alternative-b": {
+        "nb": "Priskrediteringer anerkjenner bestemte bidrag, men er ikke en uttømmende oversikt over produksjonens arbeidsdeling.",
+        "en": "Award credits recognize specific contributions but are not an exhaustive record of production responsibilities.",
+        "fr": "Les crédits de prix reconnaissent certains apports sans dresser un inventaire exhaustif des responsabilités.",
+        "pt": "Créditos de prémios reconhecem contributos específicos, mas não constituem um registo exaustivo de responsabilidades."
+      }
+    }
+  },
+  "scenario_the_blair_witch_project_1999": {
+    "reflection": {
+      "nb": "Hvordan kan skuespillerstyrt kamera, selektiv klipping og tydelig fiksjonsmerking skape troverdighet uten å villede?",
+      "en": "How can performer-operated cameras, selective editing and clear fiction labeling create credibility without deception?",
+      "fr": "Comment caméra tenue par les interprètes, montage sélectif et indication claire de fiction créent-ils la crédibilité sans tromper ?",
+      "pt": "Como podem câmaras operadas por intérpretes, montagem seletiva e indicação clara de ficção criar credibilidade sem enganar?"
+    },
+    "reference": {
+      "nb": "Spill inn en trygg improvisert samtale med avtalte rammer, noter valgte og utelatte klipp og utform en uttrykkelig fiktiv presentasjon.",
+      "en": "Record a safe improvised conversation within agreed boundaries, log included and omitted clips and design an explicitly fictional presentation.",
+      "fr": "Enregistrez une conversation improvisée sûre avec limites convenues, notez plans retenus et écartés et concevez une présentation explicitement fictive.",
+      "pt": "Grave uma conversa improvisada segura com limites acordados, registe planos incluídos e omitidos e crie uma apresentação explicitamente fictícia."
+    },
+    "consequences": {
+      "theblairwitchproject-improvisation/alternative-a": {
+        "nb": "Å holde tilbake sikkerhetsinformasjon kan skade medvirkende og undergrave den tilliten improvisasjon trenger.",
+        "en": "Withholding safety information may harm participants and undermine the trust improvisation requires.",
+        "fr": "Cacher des informations de sécurité peut nuire aux participants et compromettre la confiance nécessaire à l’improvisation.",
+        "pt": "Ocultar informação de segurança pode prejudicar participantes e comprometer a confiança necessária à improvisação."
+      },
+      "theblairwitchproject-improvisation/alternative-b": {
+        "nb": "Improvisasjon uten forberedelse kan gi uklar ansvarsdeling, dårlig opptakskvalitet og uavklarte grenser for medvirkende.",
+        "en": "Unprepared improvisation can create unclear responsibilities, poor recording quality and unresolved participant boundaries.",
+        "fr": "L’improvisation sans préparation peut entraîner responsabilités floues, prises médiocres et limites non définies.",
+        "pt": "Improvisação sem preparação pode gerar responsabilidades vagas, má captação e limites indefinidos dos participantes."
+      },
+      "theblairwitchproject-selection/alternative-a": {
+        "nb": "Opptaksarkivet inneholder mer enn sluttfilmen; utvalget må dokumenteres for at klippebeslutningene skal være forståelige.",
+        "en": "The footage archive contains more than the final film; selection must be documented to make editing decisions intelligible.",
+        "fr": "Les archives de tournage dépassent le film fini ; la sélection doit être documentée pour comprendre les choix de montage.",
+        "pt": "O arquivo de filmagem contém mais que o filme final; a seleção deve ser documentada para compreender decisões de montagem."
+      },
+      "theblairwitchproject-selection/alternative-b": {
+        "nb": "Uten versjonskontroll kan en analyse feilaktig tilskrive materiale fra én visning til alle utgitte versjoner.",
+        "en": "Without edition control, analysis may wrongly attribute material from one screening to all released versions.",
+        "fr": "Sans contrôle des versions, l’analyse peut attribuer à tort des images d’une projection à toutes les éditions.",
+        "pt": "Sem controlo de versões, a análise pode atribuir indevidamente material de uma exibição a todas as edições."
+      },
+      "theblairwitchproject-promotion/alternative-a": {
+        "nb": "Falske nødopplysninger kan skape reell uro og misbruke publikums tillit; fiksjonsstatusen må være tydelig.",
+        "en": "False emergency claims can cause real distress and abuse audience trust; fictional status must be clear.",
+        "fr": "De fausses alertes peuvent susciter une détresse réelle et abuser de la confiance du public ; la fiction doit être claire.",
+        "pt": "Falsas emergências podem causar angústia real e abusar da confiança do público; o estatuto ficcional deve ser claro."
+      },
+      "theblairwitchproject-promotion/alternative-b": {
+        "nb": "Markedsføringsmateriale har et salgsformål og kan ikke uten uavhengig kontroll behandles som historisk dokumentasjon.",
+        "en": "Promotional material serves a marketing purpose and cannot be treated as historical evidence without independent verification.",
+        "fr": "Le matériel promotionnel vise la vente et ne constitue pas une preuve historique sans vérification indépendante.",
+        "pt": "Material promocional tem finalidade comercial e não constitui prova histórica sem verificação independente."
+      }
+    }
+  },
+  "scenario_boys_dont_cry_1999": {
+    "reflection": {
+      "nb": "Hvordan kan kildekritikk, skuespillersamarbeid og prøvevisninger bevare et respektfullt biografisk perspektiv?",
+      "en": "How can source criticism, performer collaboration and test screenings preserve a respectful biographical perspective?",
+      "fr": "Comment critique des sources, collaboration des interprètes et projections tests préservent-elles un regard biographique respectueux ?",
+      "pt": "Como podem crítica das fontes, colaboração de intérpretes e exibições teste preservar uma perspetiva biográfica respeitosa?"
+    },
+    "reference": {
+      "nb": "Utvikle en oppdiktet ikke-voldelig karakterscene med researchlogg, avtalte skuespillergrenser og begrunnede revisjoner etter en prøvevisning.",
+      "en": "Develop an invented nonviolent character scene with a research log, agreed performer boundaries and reasoned revisions after a test screening.",
+      "fr": "Développez une scène de personnage fictive non violente avec journal de recherche, limites convenues et révisions motivées après une projection test.",
+      "pt": "Desenvolva uma cena fictícia não violenta com registo de pesquisa, limites acordados e revisões justificadas após uma exibição teste."
+    },
+    "consequences": {
+      "boysdontcry-research/alternative-a": {
+        "nb": "Manusreplikker kan være bearbeidet eller oppdiktet; de må ikke presenteres som verifiserte historiske sitater.",
+        "en": "Screenplay lines may be adapted or invented; they must not be presented as verified historical quotations.",
+        "fr": "Les répliques peuvent être adaptées ou inventées ; elles ne doivent pas être présentées comme citations historiques vérifiées.",
+        "pt": "Falas do argumento podem ser adaptadas ou inventadas; não devem ser apresentadas como citações históricas verificadas."
+      },
+      "boysdontcry-research/alternative-b": {
+        "nb": "Unødvendig publisering av sensitive opplysninger kan krenke privatliv uten å styrke den biografiske forståelsen.",
+        "en": "Unnecessary publication of sensitive information can violate privacy without improving biographical understanding.",
+        "fr": "Publier inutilement des données sensibles peut porter atteinte à la vie privée sans améliorer la compréhension biographique.",
+        "pt": "Publicar desnecessariamente dados sensíveis pode violar privacidade sem melhorar compreensão biográfica."
+      },
+      "boysdontcry-performance/alternative-a": {
+        "nb": "Å kreve traumegjenskaping kan påføre skuespillere skade; en trygg originalscene kan undersøke perspektiv og karakterarbeid.",
+        "en": "Demanding trauma reenactment may harm performers; a safe original scene can explore perspective and character work.",
+        "fr": "Exiger la reconstitution d’un traumatisme peut nuire aux interprètes ; une scène originale sûre permet d’étudier perspective et personnage.",
+        "pt": "Exigir reconstituição de trauma pode prejudicar intérpretes; uma cena original segura permite estudar perspetiva e personagem."
+      },
+      "boysdontcry-performance/alternative-b": {
+        "nb": "Historisk casting er kontekstbundet og kan ikke erstatte dagens krav til samtykke, respekt og støtte.",
+        "en": "Historical casting is context-specific and cannot replace current consent, respect and support requirements.",
+        "fr": "Le casting historique dépend du contexte et ne remplace pas les exigences actuelles de consentement, respect et soutien.",
+        "pt": "O casting histórico depende do contexto e não substitui exigências atuais de consentimento, respeito e apoio."
+      },
+      "boysdontcry-screenings/alternative-a": {
+        "nb": "Å følge alle publikumsønsker ukritisk kan svekke filmens perspektiv og skape motstridende dramaturgiske endringer.",
+        "en": "Following every audience request uncritically may weaken the film's perspective and create contradictory narrative revisions.",
+        "fr": "Suivre sans recul toutes les demandes du public peut affaiblir le regard du film et produire des révisions contradictoires.",
+        "pt": "Seguir sem crítica todos os pedidos do público pode enfraquecer a perspetiva do filme e criar revisões contraditórias."
+      },
+      "boysdontcry-screenings/alternative-b": {
+        "nb": "Ulike spilletider kan ikke alene vise hvilke endringer som fulgte av bestemte prøvevisninger.",
+        "en": "Different runtimes cannot independently reveal which changes resulted from particular test screenings.",
+        "fr": "Des durées différentes ne révèlent pas à elles seules les changements dus à certaines projections tests.",
+        "pt": "Durações diferentes não revelam isoladamente quais alterações resultaram de determinadas exibições teste."
+      }
+    }
+  },
+  "scenario_in_the_mood_for_love_2000": {
+    "reflection": {
+      "nb": "Hvordan kan en fortelling i utvikling beholde visuell kontinuitet og musikalske motiver på tvers av opptaksperioder?",
+      "en": "How can an evolving story retain visual continuity and musical motifs across shooting periods?",
+      "fr": "Comment un récit en évolution conserve-t-il continuité visuelle et motifs musicaux entre périodes de tournage ?",
+      "pt": "Como pode uma narrativa em evolução conservar continuidade visual e motivos musicais entre períodos de filmagem?"
+    },
+    "reference": {
+      "nb": "Lag en original scene i to opptaksperioder, før revisjonslogg, del bildereferanser og prøv et eget lydmotiv i kontrasterende sammenhenger.",
+      "en": "Make an original scene in two shooting periods, keep a revision log, share visual references and test an original sound motif in contrasting contexts.",
+      "fr": "Réalisez une scène originale en deux périodes, tenez un journal de révision, partagez des références visuelles et testez un motif sonore original en contextes contrastés.",
+      "pt": "Faça uma cena original em dois períodos, mantenha registo de revisão, partilhe referências visuais e teste um motivo sonoro próprio em contextos contrastantes."
+    },
+    "consequences": {
+      "inthemoodforlove-revision/alternative-a": {
+        "nb": "Opptak som senere forkastes kan belyse utviklingen, men må ikke registreres som del av den ferdige utgaven.",
+        "en": "Footage later discarded can illuminate development but must not be recorded as part of the finished edition.",
+        "fr": "Des prises ensuite écartées éclairent le développement mais ne doivent pas être recensées comme partie de la version finale.",
+        "pt": "Imagens posteriormente descartadas esclarecem o desenvolvimento, mas não devem ser registadas como parte da versão final."
+      },
+      "inthemoodforlove-revision/alternative-b": {
+        "nb": "Å ignorere avbrudd kan gi urealistiske planer og kontinuitetsbrudd i kostymer, lys og skuespill.",
+        "en": "Ignoring interruptions may produce unrealistic plans and continuity breaks in costume, lighting and performance.",
+        "fr": "Ignorer les interruptions peut produire des plans irréalistes et des ruptures de continuité de costumes, lumière et jeu.",
+        "pt": "Ignorar interrupções pode gerar planos irrealistas e ruturas de continuidade em figurinos, luz e atuação."
+      },
+      "inthemoodforlove-handoff/alternative-a": {
+        "nb": "En samlet kreditering til første fotograf kan skjule senere medarbeideres kreative løsninger og overleveringsarbeid.",
+        "en": "Crediting only the first cinematographer can obscure later collaborators' creative solutions and handover work.",
+        "fr": "Créditer uniquement le premier directeur photo peut masquer les solutions créatives et la transmission des collaborateurs ultérieurs.",
+        "pt": "Creditar apenas o primeiro diretor de fotografia pode ocultar soluções criativas e passagem de colaboradores posteriores."
+      },
+      "inthemoodforlove-handoff/alternative-b": {
+        "nb": "Restaureringsmetadata kan beskrive etterbehandling, men dokumenterer ikke brennvidde og blender for originalopptakene.",
+        "en": "Restoration metadata may describe processing but does not establish focal length and aperture for original shots.",
+        "fr": "Les métadonnées de restauration décrivent parfois le traitement, non la focale et l’ouverture des prises originales.",
+        "pt": "Metadados de restauro podem descrever tratamento, mas não comprovam distância focal e abertura das filmagens originais."
+      },
+      "inthemoodforlove-motif/alternative-a": {
+        "nb": "Uendret motivbruk uten hensyn til scene kan gjøre gjentakelsen mekanisk i stedet for å gi den ny følelsesmessig betydning.",
+        "en": "Unchanged motif use regardless of scene may make repetition mechanical rather than emotionally recontextualized.",
+        "fr": "Un motif inchangé quel que soit le contexte peut rendre la répétition mécanique plutôt que lui donner un sens émotionnel nouveau.",
+        "pt": "Um motivo inalterado independentemente da cena pode tornar a repetição mecânica em vez de lhe dar novo sentido emocional."
+      },
+      "inthemoodforlove-motif/alternative-b": {
+        "nb": "Senere lydmikser kan ha andre romlige egenskaper; premiereversjonen må identifiseres før sammenligning.",
+        "en": "Later sound mixes may have different spatial properties; the premiere edition must be identified before comparison.",
+        "fr": "Des mixages ultérieurs peuvent avoir d’autres propriétés spatiales ; identifiez la version de première avant comparaison.",
+        "pt": "Misturas sonoras posteriores podem ter outras propriedades espaciais; identifique a versão de estreia antes da comparação."
+      }
+    }
+  },
+  "scenario_yi_yi_2000": {
+    "reflection": {
+      "nb": "Hvordan kan refleksjoner, tilbakevendende hverdagsrom og lydbevaring forme en lagdelt ensemblefortelling?",
+      "en": "How can reflections, recurring everyday spaces and sound preservation shape a layered ensemble story?",
+      "fr": "Comment reflets, espaces quotidiens récurrents et conservation sonore façonnent-ils un récit choral stratifié ?",
+      "pt": "Como podem reflexos, espaços quotidianos recorrentes e preservação sonora moldar uma narrativa coral em camadas?"
+    },
+    "reference": {
+      "nb": "Tegn et originalt ensemblekart med gjentatte rom, fotografer en trygg refleksjonsstudie og registrer opptakslyd separat fra en senere lydkopi.",
+      "en": "Draw an original ensemble map with recurring spaces, photograph a safe reflection study and record original sound separately from a later sound copy.",
+      "fr": "Dessinez une carte chorale originale avec espaces récurrents, photographiez une étude sûre de reflets et distinguez prise de son et copie ultérieure.",
+      "pt": "Desenhe um mapa coral original com espaços recorrentes, fotografe um estudo seguro de reflexos e distinga captação sonora de cópia posterior."
+    },
+    "consequences": {
+      "yiyi-reflection/alternative-a": {
+        "nb": "Å anta én metode for refleksjoner skjuler mulige forskjeller i plassering, lys og optiske forhold uten kildebelegg.",
+        "en": "Assuming one reflection method obscures possible differences in placement, lighting and optics without supporting evidence.",
+        "fr": "Supposer une seule méthode de reflets masque d’éventuelles différences de placement, lumière et optique sans preuve.",
+        "pt": "Presumir um único método de reflexo oculta possíveis diferenças de posição, luz e ótica sem provas."
+      },
+      "yiyi-reflection/alternative-b": {
+        "nb": "Refleksjoner uten sammenheng med figurens oppmerksomhet kan gjøre samtidige handlinger vanskelige å lese.",
+        "en": "Reflections unrelated to a character's attention can make simultaneous actions difficult to read.",
+        "fr": "Des reflets sans lien avec l’attention d’un personnage peuvent rendre des actions simultanées difficiles à lire.",
+        "pt": "Reflexos sem ligação à atenção da personagem podem dificultar a leitura de ações simultâneas."
+      },
+      "yiyi-time/alternative-a": {
+        "nb": "Urelaterte bakgrunner kan fjerne romlige forbindelser mellom familiemedlemmene og deres tilbakevendende møter.",
+        "en": "Unrelated backgrounds may erase spatial connections between family members and their recurring encounters.",
+        "fr": "Des arrière-plans sans lien peuvent effacer les relations spatiales entre membres de la famille et leurs rencontres récurrentes.",
+        "pt": "Fundos sem relação podem apagar ligações espaciais entre familiares e os seus encontros recorrentes."
+      },
+      "yiyi-time/alternative-b": {
+        "nb": "Lang varighet alene skaper ikke sammenheng; publikum trenger motiver eller relasjoner som knytter situasjonene sammen.",
+        "en": "Duration alone does not create coherence; viewers need motifs or relationships connecting situations.",
+        "fr": "La durée seule ne crée pas la cohérence ; le public a besoin de motifs ou relations reliant les situations.",
+        "pt": "A duração isolada não cria coerência; o público precisa de motivos ou relações que liguem situações."
+      },
+      "yiyi-sound/alternative-a": {
+        "nb": "En bevart Hi8-kilde viser et ledd i lydens proveniens, ikke nødvendigvis hvilket apparat som gjorde opptaket på settet.",
+        "en": "A preserved Hi8 source establishes a link in sound provenance, not necessarily the device that recorded on set.",
+        "fr": "Une source Hi8 conservée établit un maillon de provenance sonore, non nécessairement l’appareil de prise sur le plateau.",
+        "pt": "Uma fonte Hi8 preservada estabelece um elo de proveniência sonora, não necessariamente o aparelho de captação no cenário."
+      },
+      "yiyi-sound/alternative-b": {
+        "nb": "En restaurert miks kan endre balanse eller romopplevelse og må sammenlignes med en identifisert originalutgave.",
+        "en": "A restored mix may alter balance or spatial experience and must be compared with an identified original edition.",
+        "fr": "Un mixage restauré peut modifier équilibre ou espace sonore et doit être comparé à une version originale identifiée.",
+        "pt": "Uma mistura restaurada pode alterar equilíbrio ou espaço sonoro e deve ser comparada com uma versão original identificada."
+      }
+    }
   }
 };
 
