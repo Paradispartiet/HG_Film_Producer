@@ -243,3 +243,7 @@ Adds A Better Tomorrow, RoboCop, Salaam Bombay!, Do the Right Thing, Brazil, Cin
 ### International depth (4.2, batch 28)
 
 Adds The Piano, Hoop Dreams, Sankofa, Pulp Fiction, Chungking Express, Three Colours: Red, Bandit Queen, The White Balloon, Toy Story and Fire. The international overlay covers 188 films, 1128 alternative-specific consequences, 188 reflection prompts and 188 reference strategies (6016 localized texts). Combined with 32 Norwegian canon workshops, this reaches 220 enriched workshops. All 60 new alternative IDs checked directly against existing postwar workshop definitions. Original questions, answer keys and sources preserved. Runtime, language and editorial review pending. Remaining international workshops: 426.
+
+### International depth (4.2, batch 29)
+
+Adds Eve’s Bayou, Princess Mononoke, Titanic, Ringu, The Idiots, The Matrix, The Blair Witch Project, Boys Don’t Cry, In the Mood for Love and Yi Yi. The international overlay covers 198 films, 1188 alternative-specific consequences, 198 reflection prompts and 198 reference strategies (6336 localized texts). Combined with 32 Norwegian canon workshops, this reaches 230 enriched workshops. All 60 new alternative IDs checked directly against existing workshop definitions. Original questions, answer keys and sources preserved. Runtime, language and editorial review pending. Remaining international workshops: 416.
