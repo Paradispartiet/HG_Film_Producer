@@ -79,3 +79,19 @@ test("multiple archive editions are counted as routes, not distinct films", () =
   assert.ok(free.filter(film => film.provider === "Wikimedia Commons").length >= 2);
   assert.equal(new Set(free.map(film => film.id)).size, 1);
 });
+
+test("viewing registry has no duplicate canonical URLs or Plex sharing parameters", () => {
+  const keys = filmViewingSources.map(film => {
+    const url = new URL(film.url);
+    for (const key of [...url.searchParams.keys()]) {
+      const tracking = key.startsWith("utm_") || key === "fbclid" || key === "gclid";
+      const plexSharing = url.hostname === "watch.plex.tv" && (key.startsWith("context.") || ["supportsMentions", "supportsPublicPosts", "supportsUdpDiscussionUgcCards", "detailsSource"].includes(key));
+      assert.ok(!plexSharing, film.url);
+      if (tracking || plexSharing) url.searchParams.delete(key);
+    }
+    url.searchParams.sort();
+    return url.hostname.replace(/^www\./, "") + decodeURIComponent(url.pathname).replace(/\/$/, "") + url.search;
+  });
+  assert.equal(new Set(keys).size, keys.length);
+  // Keep meaningful identifiers, including Filmarkivet filmid and YouTube v.
+});
