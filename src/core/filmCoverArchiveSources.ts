@@ -2042,6 +2042,150 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "P+A",
     "rights": "unverified",
     "evidence": "Catalogue lists 2025 x 3000 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_3_iron_2004",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2005/three_iron_ver4.html",
+    "edition": "Variant 4 of 4; April 2008",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1064 x 1500 pixels; dimensions not independently measured. Catalogue lists 2005; director Kim Ki-duk matches canonical 2004 film. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_true_romance_1993",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1993/true_romance_ver1.html",
+    "edition": "Variant 1 of 2; April 2008",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Pixel dimensions not supplied in retrieved result. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_beasts_of_the_southern_wild_2012",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2012/beasts_of_the_southern_wild.html",
+    "edition": "Variant 1 of 5; April 2012",
+    "credit": "Palaceworks",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1012 x 1500 / 2000 x 2964 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_leaving_las_vegas_1995",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1995/leaving_las_vegas_ver3.html",
+    "edition": "Variant 3 of 6; June 2002",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1054 x 1500 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_gran_torino_2008",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2008/gran_torino.html",
+    "edition": "Variant 1 of 3; November 2008",
+    "credit": "The Cimarron Group",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1015 x 1500 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_bothersome_man_2006",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/norway/2006/bothersome_man.html",
+    "edition": "Norwegian film catalogue; October 2006",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 902 x 1304 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_buffalo_66_1998",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1998/buffalo_sixty_six_ver1.html",
+    "edition": "Variant 1 of 4; April 2002",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Pixel dimensions not supplied in retrieved result. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_dogville_2003",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2004/dogville.html",
+    "edition": "Variant 1 of 4; October 2006",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 992 x 1417 pixels; dimensions not independently measured. Catalogue lists 2004; director Lars von Trier matches canonical 2003 film. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_down_by_law_1986",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1986/down_by_law.html",
+    "edition": "Variant 1 of 2; June 2008",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Pixel dimensions not supplied in retrieved result. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_american_splendor_2003",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2003/american_splendor.html",
+    "edition": "Variant 1 of 3; June 2003",
+    "credit": "Crew Creative Advertising",
+    "rights": "unverified",
+    "evidence": "Pixel dimensions not supplied in retrieved result. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_mystery_train_1989",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1989/mystery_train_ver1.html",
+    "edition": "Variant 1 of 2; November 2002",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 989 x 1500 / 1918 x 2909 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_dheepan_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/france/2015/dheepan.html",
+    "edition": "Variant 1 of 5; July 2015",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Pixel dimensions not supplied in retrieved result. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_crash_2004",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2005/crash_ver2.html",
+    "edition": "Variant 2 of 8; March 2005",
+    "credit": "Art Machine",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1013 x 1500 / 1418 x 2100 pixels; dimensions not independently measured. Catalogue lists 2005; director Paul Haggis matches canonical 2004 film, not the 1996 film. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_stranger_than_paradise_1984",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1984/stranger_than_paradise.html",
+    "edition": "Variant 1 of 2; June 2003",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Pixel dimensions not supplied in retrieved result. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_man_who_wasn_t_there_2001",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2001/man_who_wasnt_there.html",
+    "edition": "Variant 1 of 5; January 2002",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Pixel dimensions not supplied in retrieved result. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_searching_for_sugar_man_2012",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/misc/2012/searching_for_sugar_man.html",
+    "edition": "Variant 1 of 4; June 2012",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1014 x 1500 / 1385 x 2048 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

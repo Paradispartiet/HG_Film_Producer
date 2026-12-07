@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 226);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 226);
+  assert.equal(filmCoverArchiveSources.length, 242);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 242);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -263,4 +263,18 @@ test("FilmCover 6.4 reaches 300 unique sources without granting image reuse righ
   assert.ok(getFilmCoverArchiveSource("scenario_the_lighthouse_2019")?.evidence.includes("2025 x 3000"));
   assert.ok(getFilmCoverArchiveSource("scenario_anomalisa_2015")?.evidence.includes("dimensions not supplied"));
   assert.ok(getFilmCoverArchiveSource("scenario_winter_s_bone_2010")?.evidence.includes("dimensions not supplied"));
+});
+
+test("FilmCover 6.5 preserves canonical film IDs and link-only rights", () => {
+  for (const id of ["scenario_3_iron_2004","scenario_true_romance_1993","scenario_beasts_of_the_southern_wild_2012","scenario_leaving_las_vegas_1995","scenario_gran_torino_2008","scenario_the_bothersome_man_2006","scenario_buffalo_66_1998","scenario_dogville_2003","scenario_down_by_law_1986","scenario_american_splendor_2003","scenario_mystery_train_1989","scenario_dheepan_2015","scenario_crash_2004","scenario_stranger_than_paradise_1984","scenario_the_man_who_wasn_t_there_2001","scenario_searching_for_sugar_man_2012"]) {
+    const source = getFilmCoverArchiveSource(id);
+    assert.ok(source);
+    assert.equal(source.rights, "unverified");
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal("imageUrl" in source, false);
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_3_iron_2004")?.evidence.includes("Catalogue lists 2005"));
+  assert.ok(getFilmCoverArchiveSource("scenario_dogville_2003")?.evidence.includes("Catalogue lists 2004"));
+  assert.ok(getFilmCoverArchiveSource("scenario_crash_2004")?.evidence.includes("Paul Haggis"));
+  assert.notEqual(getFilmCoverArchiveSource("scenario_crash_1996")?.url, getFilmCoverArchiveSource("scenario_crash_2004")?.url);
 });
