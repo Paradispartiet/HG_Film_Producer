@@ -1,0 +1,63 @@
+name: Norwegian canon academy acceptance (isolated)
+on:
+  push:
+    branches: [norwegian-canon-academy-qa-20261207]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: norwegian-canon-academy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  acceptance:
+    if: github.ref == 'refs/heads/norwegian-canon-academy-qa-20261207'
+    name: Fant academy acceptance · ${{ matrix.engine }} · four languages
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 35
+    env:
+      ENGINE: ${{ matrix.engine }}
+      FILMWORK_QA_URL: http://127.0.0.1:4173/HG_Film_Producer/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install application and browser QA package
+        run: |
+          npm ci
+          npm install --no-save --package-lock=false playwright@1.56.1
+      - name: Check script syntax and build
+        run: |
+          node --check scripts/film-academy-review-browser-smoke.mjs
+          npm run build:ui
+      - name: Run focused Norwegian academy journey
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p academy-qa-evidence
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > academy-qa-evidence/preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          node --input-type=module -e 'for(let i=0;i<60;i++){try{const r=await fetch(process.env.FILMWORK_QA_URL);if(r.ok)process.exit(0);}catch{}await new Promise(r=>setTimeout(r,1000));}process.exit(1);'
+          if [ "$ENGINE" = webkit ]; then
+            node scripts/film-academy-review-browser-smoke.mjs --webkit --norwegian 2>&1 | tee academy-qa-evidence/acceptance.log
+          else
+            node scripts/film-academy-review-browser-smoke.mjs --norwegian 2>&1 | tee academy-qa-evidence/acceptance.log
+          fi
+          test "$(grep -c '^PASS Norwegian Fant' academy-qa-evidence/acceptance.log)" = 4
+      - name: Preserve acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: norwegian-academy-${{ matrix.engine }}
+          path: academy-qa-evidence/
+          retention-days: 7
+          if-no-files-found: warn
