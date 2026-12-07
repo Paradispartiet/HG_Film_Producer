@@ -1898,6 +1898,150 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Designer not identified",
     "rights": "unverified",
     "evidence": "Catalogue metadata: 1379 x 2048 pixels. Thomas Vinterberg film, not the 2020 film or television series. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_machinist_2004",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2004/machinist_ver2.html",
+    "edition": "Variant 2 of 5; catalogue added January 2006",
+    "credit": "Art Machine",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1013 x 1500 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_a_prophet_2009",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/france/2009/un_prophete.html",
+    "edition": "Variant 1 of 6; September 2009",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1158 x 1500 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_district_9_2009",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2009/district_nine.html",
+    "edition": "Variant 1 of 20; listed July 2008",
+    "credit": "Ignition; LA",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1000 x 1500 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_moon_2009",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2009/moon.html",
+    "edition": "Variant 1 of 5; listed November 2008",
+    "credit": "AllCity",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1350 x 2000 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_waltz_with_bashir_2008",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/misc/2008/waltz_with_bashir.html",
+    "edition": "Variant 1 of 2; November 2008",
+    "credit": "AllCity",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1031 x 1500 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_into_the_wild_2007",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2007/into_the_wild.html",
+    "edition": "Catalogue poster; July 2007",
+    "credit": "InSync Plus",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1017 x 1500 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_winter_s_bone_2010",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2010/winters_bone.html",
+    "edition": "Variant 1 of 9; April 2010",
+    "credit": "Proof",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies the poster variant and designer; pixel dimensions not supplied in retrieved result. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_midnight_in_paris_2011",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2011/midnight_in_paris.html",
+    "edition": "Variant 1 of 4; September 2011",
+    "credit": "Cardinal Communications USA",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1741 x 2500 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_forrest_gump_1994",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1994/forrest_gump.html",
+    "edition": "Catalogue poster; added May 2008",
+    "credit": "InSync Plus",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1125 x 1500 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_groundhog_day_1993",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1993/groundhog_day.html",
+    "edition": "Variant 1 of 3; added May 2008",
+    "credit": "InSync Plus",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1700 x 2530 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_requiem_for_a_dream_2000",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2000/requiem_for_a_dream.html",
+    "edition": "Variant 1 of 3; added August 2002",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 960 x 1405 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_being_john_malkovich_1999",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1999/being_john_malkovich_ver1.html",
+    "edition": "Variant 1 of 5; added February 2009",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1067 x 1500 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_boyhood_2014",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2014/boyhood.html",
+    "edition": "Variant 1 of 2; April 2014",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 2077 x 3000 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_mad_max_fury_road_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/australia/2015/mad_max_fury_road.html",
+    "edition": "Variant 1 of 17; listed July 2014",
+    "credit": "Art Machine",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1382 x 2048 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_anomalisa_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2015/anomalisa.html",
+    "edition": "Variant 1 of 4; October 2015",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies the poster variant and designer; pixel dimensions not supplied in retrieved result. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_lighthouse_2019",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2019/lighthouse.html",
+    "edition": "Variant 1 of 4; July 2019",
+    "credit": "P+A",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 2025 x 3000 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

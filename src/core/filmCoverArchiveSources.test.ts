@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 210);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 210);
+  assert.equal(filmCoverArchiveSources.length, 226);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 226);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -252,4 +252,15 @@ test("FilmCover 6.3 preserves canonical identities and specific poster variants"
   assert.equal(getFilmCoverArchiveSource("scenario_shoplifters_of_the_world_2021"), undefined);
   assert.ok(getFilmCoverArchiveSource("scenario_trainspotting_1996")?.evidence.includes("2025 x 3000"));
   assert.equal(getFilmCoverArchiveSource("scenario_paterson_2016")?.credit, "Designer not identified");
+});
+
+test("FilmCover 6.4 reaches 300 unique sources without granting image reuse rights", () => {
+  for (const id of ["scenario_the_machinist_2004","scenario_a_prophet_2009","scenario_district_9_2009","scenario_moon_2009","scenario_waltz_with_bashir_2008","scenario_into_the_wild_2007","scenario_winter_s_bone_2010","scenario_midnight_in_paris_2011","scenario_forrest_gump_1994","scenario_groundhog_day_1993","scenario_requiem_for_a_dream_2000","scenario_being_john_malkovich_1999","scenario_boyhood_2014","scenario_mad_max_fury_road_2015","scenario_anomalisa_2015","scenario_the_lighthouse_2019"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_boyhood_2014")?.evidence.includes("2077 x 3000"));
+  assert.ok(getFilmCoverArchiveSource("scenario_the_lighthouse_2019")?.evidence.includes("2025 x 3000"));
+  assert.ok(getFilmCoverArchiveSource("scenario_anomalisa_2015")?.evidence.includes("dimensions not supplied"));
+  assert.ok(getFilmCoverArchiveSource("scenario_winter_s_bone_2010")?.evidence.includes("dimensions not supplied"));
 });
