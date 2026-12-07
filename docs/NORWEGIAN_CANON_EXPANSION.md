@@ -259,3 +259,7 @@ Adds The Lives of Others, No Country for Old Men, There Will Be Blood, The White
 ### International depth (4.2, batch 32)
 
 Adds District 9, Alamar, Uncle Boonmee Who Can Recall His Past Lives, The Social Network, The Tree of Life, A Separation, Pina, Amour, Holy Motors and Gravity. The international overlay covers 228 films, 1368 alternative-specific consequences, 228 reflection prompts and 228 reference strategies (7296 localized texts). Combined with 32 Norwegian canon workshops, this reaches 260 enriched workshops (1560 alternative-specific consequences). All 60 new alternative IDs checked directly against existing digital workshop definitions. Original questions, answer keys and sources preserved. Prior batch CI queued; runtime, language and editorial review pending. Remaining international workshops: 386.
+
+### International depth (4.2, batch 33)
+
+Adds Ida, Boyhood, Birdman, Ex Machina, Mad Max: Fury Road, Son of Saul, Victoria, The Revenant, Moonlight and I, Daniel Blake. The international overlay covers 238 films, 1428 alternative-specific consequences, 238 reflection prompts and 238 reference strategies (7616 localized texts). Combined with 32 Norwegian canon workshops, this reaches 270 enriched workshops (1620 alternative-specific consequences). All 60 new alternative IDs checked directly against existing digital workshop definitions. Original questions, answer keys and sources preserved. Prior batch CI queued; runtime, language and editorial review pending. Remaining international workshops: 376.
