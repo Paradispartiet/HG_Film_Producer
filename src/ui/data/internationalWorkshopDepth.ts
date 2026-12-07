@@ -8743,6 +8743,526 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Reconhecimento patrimonial posterior reflete importância cultural, não fluxo técnico durante filmagens."
       }
     }
+  },
+  "scenario_a_better_tomorrow_1986": {
+    "reflection": {
+      "nb": "Hvordan kan en ny adaptasjon endre relasjonene og samtidig bevare et tema?",
+      "en": "How can a new adaptation change relationships while retaining a theme?",
+      "fr": "Comment une adaptation peut-elle modifier les relations tout en conservant un thème ?",
+      "pt": "Como pode uma adaptação alterar relações mantendo um tema?"
+    },
+    "reference": {
+      "nb": "Skriv to versjoner av et ufarlig vennskapsmøte. Sammenlign rolleendringer, pauser og original musikk, og noter fagbidrag.",
+      "en": "Write two versions of a benign meeting between friends. Compare role changes, pauses and original music, and log craft contributions.",
+      "fr": "Écrivez deux versions d’une rencontre anodine entre amis. Comparez rôles, pauses et musique originale, puis notez les contributions.",
+      "pt": "Escreva duas versões de um encontro inofensivo entre amigos. Compare papéis, pausas e música original e registe contributos."
+    },
+    "consequences": {
+      "abettertomorrow-adaptation/alternative-a": {
+        "nb": "Uendrede figurer skjuler hvordan nye roller kan forandre fortellingens relasjoner.",
+        "en": "Unchanged characters obscure how new roles can transform narrative relationships.",
+        "fr": "Des personnages inchangés masquent comment de nouveaux rôles transforment les relations.",
+        "pt": "Personagens inalteradas ocultam como novos papéis transformam relações narrativas."
+      },
+      "abettertomorrow-adaptation/alternative-b": {
+        "nb": "Utelatt manussamarbeid gjør det vanskelig å spore hvem som utviklet de nye relasjonene.",
+        "en": "Omitting writing collaboration makes the development of new relationships harder to trace.",
+        "fr": "Omettre la collaboration scénaristique complique le suivi des nouvelles relations.",
+        "pt": "Omitir colaboração na escrita dificulta rastrear o desenvolvimento de novas relações."
+      },
+      "abettertomorrow-rhythm/alternative-a": {
+        "nb": "Fare er unødvendig; en kontaktfri øvelse kan vise hvordan rytme oppstår gjennom pauser og klipp.",
+        "en": "Danger is unnecessary; a non-contact exercise can demonstrate rhythm through pauses and cuts.",
+        "fr": "Le danger est inutile ; un exercice sans contact montre le rythme des pauses et raccords.",
+        "pt": "O perigo é desnecessário; um exercício sem contacto demonstra ritmo através de pausas e cortes."
+      },
+      "abettertomorrow-rhythm/alternative-b": {
+        "nb": "Lik bildelengde kan skjule variasjoner i gester og reaksjoner som fortjener ulik tid.",
+        "en": "Uniform shot duration can obscure variations in gestures and reactions that need different timing.",
+        "fr": "Une durée uniforme peut masquer les variations de gestes et réactions demandant des durées différentes.",
+        "pt": "Duração uniforme pode ocultar variações de gestos e reações que exigem tempos distintos."
+      },
+      "abettertomorrow-studio/alternative-a": {
+        "nb": "Én regissørkreditering skjuler støtten fra produksjonspartnerne og andre fagroller.",
+        "en": "A director-only credit obscures production partners' support and other craft roles.",
+        "fr": "Créditer le seul réalisateur masque le soutien des partenaires et des autres métiers.",
+        "pt": "Creditar só o realizador oculta apoio dos parceiros e outras funções."
+      },
+      "abettertomorrow-studio/alternative-b": {
+        "nb": "Kinosuksess dokumenterer mottakelse, ikke hvordan den opprinnelige finansieringen var fordelt.",
+        "en": "Box-office success documents reception, not how original financing was allocated.",
+        "fr": "Le succès commercial documente la réception, non la répartition du financement initial.",
+        "pt": "Sucesso comercial documenta receção, não a distribuição do financiamento inicial."
+      }
+    }
+  },
+  "scenario_robocop_1987": {
+    "reflection": {
+      "nb": "Hvordan påvirker gradvis visuell avsløring publikums forståelse av en ny figur?",
+      "en": "How does gradual visual revelation shape viewers' understanding of a new character?",
+      "fr": "Comment une révélation visuelle progressive façonne-t-elle la compréhension d’un nouveau personnage ?",
+      "pt": "Como molda a revelação visual gradual a compreensão de uma nova personagem?"
+    },
+    "reference": {
+      "nb": "Tegn en original papirrobot først i detaljer og deretter i helfigur. Match bakgrunn og lys i en trygg modellstudie og loggfør filmutgaver separat.",
+      "en": "Draw an original paper robot first in details and then in full view. Match background and light in a safe model study and log film editions separately.",
+      "fr": "Dessinez un robot original en papier, d’abord en détails puis en entier. Raccordez fond et lumière dans une maquette sûre et notez séparément les éditions.",
+      "pt": "Desenhe um robô original de papel primeiro em detalhes e depois por inteiro. Combine fundo e luz numa maquete segura e registe edições separadamente."
+    },
+    "consequences": {
+      "robocop-reveal/alternative-a": {
+        "nb": "Full visning i hvert bilde fjerner muligheten til å bygge nysgjerrighet gjennom utvalgte detaljer.",
+        "en": "Full views in every shot remove opportunities to build curiosity through selected details.",
+        "fr": "Montrer la figure entière à chaque plan supprime la curiosité créée par des détails choisis.",
+        "pt": "Mostrar a figura inteira em cada plano elimina curiosidade criada por detalhes selecionados."
+      },
+      "robocop-reveal/alternative-b": {
+        "nb": "Et subjektivt utsnitt velger informasjon og kan ikke behandles som et fullstendig objektivt bilde.",
+        "en": "Subjective framing selects information and cannot be treated as a complete objective image.",
+        "fr": "Un cadrage subjectif sélectionne l’information et ne constitue pas une image objective complète.",
+        "pt": "Enquadramento subjetivo seleciona informação e não constitui imagem objetiva completa."
+      },
+      "robocop-miniature/alternative-a": {
+        "nb": "Uforenlig bakgrunnsgeometri kan gjøre modellens størrelse og plassering lite troverdig.",
+        "en": "Mismatched background geometry can make a model's scale and placement unconvincing.",
+        "fr": "Une géométrie de fond incompatible peut rendre échelle et position de la maquette peu crédibles.",
+        "pt": "Geometria de fundo incompatível pode tornar escala e posição da maquete pouco credíveis."
+      },
+      "robocop-miniature/alternative-b": {
+        "nb": "En digital forklaring alene skjuler det dokumenterte arbeidet med stop-motion og projiserte bakgrunner.",
+        "en": "A digital-only explanation obscures documented stop-motion and projected backgrounds.",
+        "fr": "Une explication purement numérique masque le travail documenté en stop motion et fonds projetés.",
+        "pt": "Uma explicação apenas digital oculta trabalho documentado de stop motion e fundos projetados."
+      },
+      "robocop-versions/alternative-a": {
+        "nb": "Spilletid alene identifiserer ikke hvilke bilder som ble endret; sammenlign dokumenterte utgaver.",
+        "en": "Runtime alone cannot identify altered shots; compare documented editions.",
+        "fr": "La durée seule n’identifie pas les plans modifiés ; comparez les éditions documentées.",
+        "pt": "Duração por si só não identifica planos alterados; compare edições documentadas."
+      },
+      "robocop-versions/alternative-b": {
+        "nb": "Metadata fra hjemmekino kan beskrive en senere utgave, men erstatter ikke samtidige produksjonskilder.",
+        "en": "Home-video metadata may describe a later edition but cannot replace contemporary production sources.",
+        "fr": "Les métadonnées vidéo peuvent décrire une édition ultérieure sans remplacer les sources de production contemporaines.",
+        "pt": "Metadados de vídeo doméstico podem descrever edição posterior mas não substituem fontes contemporâneas de produção."
+      }
+    }
+  },
+  "scenario_salaam_bombay_1988": {
+    "reflection": {
+      "nb": "Hvordan kan en sosialrealistisk produksjon gi unge utøvere trygghet og selvstendighet?",
+      "en": "How can social realist filmmaking support young performers' safety and agency?",
+      "fr": "Comment un film réaliste social peut-il assurer sécurité et autonomie aux jeunes interprètes ?",
+      "pt": "Como pode cinema realista social apoiar segurança e autonomia de jovens intérpretes?"
+    },
+    "reference": {
+      "nb": "Planlegg en fiktiv, alderspassende teaterøvelse med samtykke og støtte. Tegn et hverdagsmiljø og kartlegg dokumenterte partnerroller.",
+      "en": "Plan a fictional age-appropriate theater exercise with consent and support. Draw an everyday setting and map documented partner roles.",
+      "fr": "Planifiez un exercice théâtral fictif adapté à l’âge avec consentement et soutien. Dessinez un cadre quotidien et cartographiez les partenaires documentés.",
+      "pt": "Planeie um exercício teatral fictício adequado à idade com consentimento e apoio. Desenhe um ambiente quotidiano e mapeie papéis documentados dos parceiros."
+    },
+    "consequences": {
+      "salaambombay-workshop/alternative-a": {
+        "nb": "Personlige erfaringer tilhører deltakerne; uautorisert bruk kan krenke privatliv og tillit.",
+        "en": "Personal experiences belong to participants; unauthorized use can violate privacy and trust.",
+        "fr": "Les expériences personnelles appartiennent aux participants ; leur usage non autorisé peut violer intimité et confiance.",
+        "pt": "Experiências pessoais pertencem aos participantes; uso não autorizado pode violar privacidade e confiança."
+      },
+      "salaambombay-workshop/alternative-b": {
+        "nb": "Sårbarhet erstatter ikke skuespillerarbeid; trygge prøver gir rom for lek, valg og forberedelse.",
+        "en": "Vulnerability is not a substitute for acting; safe rehearsals support play, choice and preparation.",
+        "fr": "La vulnérabilité ne remplace pas le jeu ; des répétitions sûres favorisent jeu, choix et préparation.",
+        "pt": "Vulnerabilidade não substitui atuação; ensaios seguros favorecem jogo, escolha e preparação."
+      },
+      "salaambombay-street/alternative-a": {
+        "nb": "Anonym lidelse som dekor skjuler menneskenes valg og de konkrete sosiale forholdene.",
+        "en": "Anonymous hardship as scenery obscures people's choices and specific social conditions.",
+        "fr": "La souffrance anonyme comme décor masque les choix humains et les conditions sociales précises.",
+        "pt": "Sofrimento anónimo como cenário oculta escolhas humanas e condições sociais específicas."
+      },
+      "salaambombay-street/alternative-b": {
+        "nb": "Gateopptak kan gi realisme, men iscenesatte scener er ikke direkte vitnesbyrd.",
+        "en": "Location filming may create realism, but staged scenes are not direct testimony.",
+        "fr": "Le tournage en rue peut créer du réalisme, mais les scènes jouées ne sont pas des témoignages directs.",
+        "pt": "Filmagem de rua pode criar realismo, mas cenas encenadas não são testemunhos diretos."
+      },
+      "salaambombay-finance/alternative-a": {
+        "nb": "Partnerlisten viser samarbeid, ikke nødvendigvis lik økonomisk deltakelse.",
+        "en": "The partner list shows collaboration, not necessarily equal financial participation.",
+        "fr": "La liste des partenaires montre une collaboration, non nécessairement des apports financiers égaux.",
+        "pt": "A lista de parceiros mostra colaboração, não necessariamente participação financeira igual."
+      },
+      "salaambombay-finance/alternative-b": {
+        "nb": "Festivalpriser kom etter produksjonen og fastslår ikke de opprinnelige finansieringsbeløpene.",
+        "en": "Festival awards followed production and cannot establish original funding amounts.",
+        "fr": "Les prix de festival sont postérieurs à la production et ne prouvent pas les montants initiaux.",
+        "pt": "Prémios de festivais sucederam à produção e não estabelecem montantes iniciais."
+      }
+    }
+  },
+  "scenario_do_the_right_thing_1989": {
+    "reflection": {
+      "nb": "Hvordan kan lokalt samarbeid, varm fargepalett og musikk gi en gatefortelling et særpreget uttrykk?",
+      "en": "How can community collaboration, a warm palette and music give a street narrative a distinct expression?",
+      "fr": "Comment collaboration locale, palette chaude et musique donnent-elles une expression singulière à un récit de rue ?",
+      "pt": "Como podem colaboração comunitária, paleta quente e música dar expressão própria a uma narrativa de rua?"
+    },
+    "reference": {
+      "nb": "Tegn et fiktivt gatemøte og planlegg nabodialog og tillatelser. Test varme farger uten fysisk varme og skriv en original sangbestilling.",
+      "en": "Storyboard a fictional street encounter and plan neighborhood consultation and permissions. Test warm colors without physical heat and write an original song brief.",
+      "fr": "Dessinez une rencontre fictive dans la rue et prévoyez consultation du voisinage et autorisations. Testez des couleurs chaudes sans chaleur physique et rédigez une commande de chanson originale.",
+      "pt": "Desenhe um encontro fictício na rua e planeie consulta aos moradores e autorizações. Teste cores quentes sem calor físico e escreva um pedido de canção original."
+    },
+    "consequences": {
+      "dotherightthing-neighborhood/alternative-a": {
+        "nb": "Manglende dialog kan skade tillit og overse beboernes behov for tilgang og ro.",
+        "en": "Lack of consultation may damage trust and overlook residents' needs for access and quiet.",
+        "fr": "L’absence de consultation peut nuire à la confiance et négliger l’accès et la tranquillité des habitants.",
+        "pt": "Falta de consulta pode prejudicar confiança e ignorar necessidades de acesso e sossego dos moradores."
+      },
+      "dotherightthing-neighborhood/alternative-b": {
+        "nb": "Historiske arrangementsformer er stedsspesifikke; et nytt opptak trenger egne forsvarlige avtaler.",
+        "en": "Historical arrangements are location-specific; a new shoot needs its own appropriate agreements.",
+        "fr": "Les dispositions historiques sont propres au lieu ; un nouveau tournage exige ses propres accords adaptés.",
+        "pt": "Disposições históricas são específicas do local; nova filmagem exige acordos próprios adequados."
+      },
+      "dotherightthing-heat/alternative-a": {
+        "nb": "Et ekstremfilter kan forvrenge hudtoner og materialfarger som krever individuell testing.",
+        "en": "An extreme filter can distort skin tones and material colors that need individual testing.",
+        "fr": "Un filtre extrême peut déformer les carnations et couleurs des matériaux qui demandent des essais.",
+        "pt": "Um filtro extremo pode distorcer tons de pele e cores de materiais que exigem testes."
+      },
+      "dotherightthing-heat/alternative-b": {
+        "nb": "Farge og lys kan uttrykke hete uten å utsette mennesker for skadelige temperaturer.",
+        "en": "Color and light can suggest heat without exposing people to harmful temperatures.",
+        "fr": "Couleur et lumière peuvent suggérer la chaleur sans exposer les personnes à des températures dangereuses.",
+        "pt": "Cor e luz podem sugerir calor sem expor pessoas a temperaturas perigosas."
+      },
+      "dotherightthing-song/alternative-a": {
+        "nb": "En samlet musikkreditering skjuler forskjellen mellom sangbestilling, filmmusikk og lydarbeid.",
+        "en": "A single music credit obscures distinctions among commissioned song, score and sound work.",
+        "fr": "Un crédit musical unique masque les différences entre chanson commandée, partition et travail sonore.",
+        "pt": "Um crédito musical único oculta diferenças entre canção encomendada, partitura e trabalho sonoro."
+      },
+      "dotherightthing-song/alternative-b": {
+        "nb": "Kopiering erstatter ikke en selvstendig sangbestilling og kan kreve rettighetsklarering.",
+        "en": "Copying is not a substitute for an original song brief and may require rights clearance.",
+        "fr": "Copier ne remplace pas une commande originale et peut nécessiter des autorisations.",
+        "pt": "Copiar não substitui uma encomenda original e pode exigir autorização de direitos."
+      }
+    }
+  },
+  "scenario_brazil_1985": {
+    "reflection": {
+      "nb": "Hvordan kan gjentatte designmotiver og ulike avslutninger forme en satirisk verden?",
+      "en": "How can recurring design motifs and different endings shape a satirical world?",
+      "fr": "Comment motifs de décor récurrents et fins différentes façonnent-ils un univers satirique ?",
+      "pt": "Como podem motivos recorrentes de design e finais diferentes moldar um mundo satírico?"
+    },
+    "reference": {
+      "nb": "Tegn et originalt fiktivt kontor med historiske formreferanser. Lag to ulike sluttbilder og varier et eget musikalsk motiv i hver versjon.",
+      "en": "Draw an original fictional office with historical design references. Create two different final images and vary an original musical motif in each version.",
+      "fr": "Dessinez un bureau fictif original avec références historiques de design. Créez deux images finales et variez un motif musical original dans chaque version.",
+      "pt": "Desenhe um escritório fictício original com referências históricas de design. Crie duas imagens finais e varie um motivo musical original em cada versão."
+    },
+    "consequences": {
+      "brazil-design/alternative-a": {
+        "nb": "Urelaterte motiver kan svekke inntrykket av at rommene tilhører samme institusjonelle verden.",
+        "en": "Unrelated motifs may weaken the impression that rooms belong to the same institutional world.",
+        "fr": "Des motifs sans lien peuvent affaiblir l’impression que les pièces appartiennent au même univers institutionnel.",
+        "pt": "Motivos sem ligação podem enfraquecer a impressão de que salas pertencem ao mesmo mundo institucional."
+      },
+      "brazil-design/alternative-b": {
+        "nb": "Historiske former kan gi en fiktiv fremtid visuell dybde og gjøre satirens referanser lesbare.",
+        "en": "Historical forms can give a fictional future visual depth and make satirical references legible.",
+        "fr": "Des formes historiques donnent de la profondeur à un futur fictif et rendent lisibles les références satiriques.",
+        "pt": "Formas históricas podem dar profundidade a um futuro fictício e tornar referências satíricas legíveis."
+      },
+      "brazil-cuts/alternative-a": {
+        "nb": "Den korteste utgaven er ikke nødvendigvis den eldste; utgivelseshistorie må dokumenteres.",
+        "en": "The shortest edition is not necessarily the earliest; release history needs documentation.",
+        "fr": "L’édition la plus courte n’est pas nécessairement la première ; l’histoire des sorties doit être documentée.",
+        "pt": "A edição mais curta não é necessariamente a primeira; história de estreia precisa de documentação."
+      },
+      "brazil-cuts/alternative-b": {
+        "nb": "Å likestille utgavene skjuler hvordan ulike avslutninger kan endre hele fortellingens betydning.",
+        "en": "Equating editions obscures how different endings can change the meaning of the entire narrative.",
+        "fr": "Assimiler les éditions masque comment différentes fins modifient le sens de tout le récit.",
+        "pt": "Equiparar edições oculta como finais diferentes alteram sentido de toda a narrativa."
+      },
+      "brazil-motif/alternative-a": {
+        "nb": "Uendret musikk mister muligheten til å endre betydning gjennom arrangement, tempo og plassering.",
+        "en": "Unchanged music loses opportunities to shift meaning through arrangement, tempo and placement.",
+        "fr": "Une musique inchangée perd la possibilité de modifier son sens par arrangement, tempo et placement.",
+        "pt": "Música inalterada perde oportunidades de mudar sentido através de arranjo, tempo e colocação."
+      },
+      "brazil-motif/alternative-b": {
+        "nb": "Å kreditere filmkomponisten for kildemelodien skjuler opphavspersonens selvstendige verk.",
+        "en": "Crediting the film composer for the source melody obscures the original author's distinct work.",
+        "fr": "Créditer le compositeur du film pour la mélodie source masque l’œuvre distincte de son auteur.",
+        "pt": "Creditar o compositor do filme pela melodia original oculta a obra distinta do autor."
+      }
+    }
+  },
+  "scenario_cinema_paradiso_1988": {
+    "reflection": {
+      "nb": "Hvordan kan kinorom, publikumsblikk og montasje uttrykke et forhold til filmhistorien?",
+      "en": "How can cinema spaces, audience viewpoints and montage express a relationship to film history?",
+      "fr": "Comment espaces de cinéma, regards du public et montage expriment-ils un rapport à l’histoire du cinéma ?",
+      "pt": "Como podem espaços de cinema, olhares do público e montagem expressar uma relação com história do cinema?"
+    },
+    "reference": {
+      "nb": "Tegn en egen kinosal og tre publikumsutsnitt. Lag en kort montasje av egne bilder, og sammenlign identifiserte filmutgaver med en kildelogg.",
+      "en": "Draw an original auditorium and three audience views. Create a short montage from your own images and compare identified editions using a source log.",
+      "fr": "Dessinez une salle originale et trois vues du public. Créez un bref montage d’images personnelles et comparez les éditions identifiées avec un registre des sources.",
+      "pt": "Desenhe uma sala original e três vistas do público. Crie uma breve montagem de imagens próprias e compare edições identificadas com registo de fontes."
+    },
+    "consequences": {
+      "cinemaparadiso-space/alternative-a": {
+        "nb": "Generiske kinobakgrunner skjuler hvordan salens størrelse og organisering påvirker publikums opplevelse.",
+        "en": "Generic cinema backgrounds obscure how auditorium size and organization shape audience experience.",
+        "fr": "Des décors génériques masquent l’effet de la taille et de l’organisation de la salle sur le public.",
+        "pt": "Cenários genéricos ocultam como dimensão e organização da sala moldam experiência do público."
+      },
+      "cinemaparadiso-space/alternative-b": {
+        "nb": "Uklare blikkretninger kan gjøre det vanskelig å forstå forholdet mellom lerret, projektor og tilskuere.",
+        "en": "Unclear eyelines can obscure the relationship among screen, projector and viewers.",
+        "fr": "Des regards mal raccordés peuvent brouiller le rapport entre écran, projecteur et spectateurs.",
+        "pt": "Direções de olhar pouco claras podem obscurecer a relação entre ecrã, projetor e espectadores."
+      },
+      "cinemaparadiso-montage/alternative-a": {
+        "nb": "Uidentifiserte klipp gjør opphav, historisk kontekst og rettigheter vanskeligere å etterprøve.",
+        "en": "Unidentified clips make provenance, historical context and rights harder to verify.",
+        "fr": "Des extraits non identifiés rendent provenance, contexte et droits moins vérifiables.",
+        "pt": "Excertos não identificados dificultam verificar proveniência, contexto histórico e direitos."
+      },
+      "cinemaparadiso-montage/alternative-b": {
+        "nb": "En ny sammenstilling endrer klippenes funksjon, men opphever ikke eksisterende rettigheter.",
+        "en": "A new arrangement changes the clips' function but does not extinguish existing rights.",
+        "fr": "Un nouvel assemblage change la fonction des extraits sans supprimer les droits existants.",
+        "pt": "Uma nova montagem altera função dos excertos mas não extingue direitos existentes."
+      },
+      "cinemaparadiso-editions/alternative-a": {
+        "nb": "Arkivene kan registrere ulike klippversjoner; en felles spilletid kan skjule relevante forskjeller.",
+        "en": "Archives may catalogue different cuts; a shared runtime can conceal relevant differences.",
+        "fr": "Les archives peuvent cataloguer des montages différents ; une durée commune masque des différences pertinentes.",
+        "pt": "Arquivos podem catalogar montagens distintas; uma duração comum pode ocultar diferenças relevantes."
+      },
+      "cinemaparadiso-editions/alternative-b": {
+        "nb": "En pris dokumenterer anerkjennelse, ikke hvilken utgave som var den første historiske versjonen.",
+        "en": "An award documents recognition, not which edition was historically first.",
+        "fr": "Un prix documente la reconnaissance, non l’édition historiquement première.",
+        "pt": "Um prémio documenta reconhecimento, não qual edição foi historicamente a primeira."
+      }
+    }
+  },
+  "scenario_goodfellas_1990": {
+    "reflection": {
+      "nb": "Hvordan kan kamerakoreografi, tidskomprimering og musikk etablere et subjektivt fortellerforløp?",
+      "en": "How can camera choreography, temporal compression and music establish a subjective narrative progression?",
+      "fr": "Comment chorégraphie de caméra, compression temporelle et musique établissent-elles un récit subjectif ?",
+      "pt": "Como podem coreografia de câmara, compressão temporal e música estabelecer um percurso narrativo subjetivo?"
+    },
+    "reference": {
+      "nb": "Tegn en ufarlig vandring gjennom et fiktivt galleri. Planlegg gester og utsnitt, marker tidsellipser i en oppdiktet livshistorie og bruk original eller klarert musikk.",
+      "en": "Storyboard a benign walk through a fictional gallery. Plan gestures and framing, mark ellipses in an invented life story and use original or cleared music.",
+      "fr": "Dessinez une promenade anodine dans une galerie fictive. Prévoyez gestes et cadrages, marquez les ellipses d’une vie inventée et utilisez une musique originale ou autorisée.",
+      "pt": "Desenhe um passeio inofensivo numa galeria fictícia. Planeie gestos e enquadramentos, marque elipses numa história de vida inventada e use música original ou autorizada."
+    },
+    "consequences": {
+      "goodfellas-movement/alternative-a": {
+        "nb": "Kamerabevegelse uten samspill kan miste reaksjoner og gjøre forholdet mellom figur og rom uklart.",
+        "en": "Camera movement without coordination may miss reactions and obscure the relationship between character and space.",
+        "fr": "Un mouvement de caméra non coordonné peut manquer des réactions et brouiller le rapport personnage-espace.",
+        "pt": "Movimento de câmara sem coordenação pode perder reações e obscurecer relação entre personagem e espaço."
+      },
+      "goodfellas-movement/alternative-b": {
+        "nb": "En sammenhengende tagning krever koordinering for at timing, fokus og framføring skal fungere sammen.",
+        "en": "A continuous shot requires coordination so timing, focus and performance work together.",
+        "fr": "Un plan continu exige une coordination entre rythme, mise au point et jeu.",
+        "pt": "Um plano contínuo exige coordenação para que ritmo, foco e atuação funcionem juntos."
+      },
+      "goodfellas-montage/alternative-a": {
+        "nb": "En dramatisert scene velger og bearbeider hendelser; den er ikke uavhengig bekreftet vitnesbyrd.",
+        "en": "A dramatized scene selects and reshapes events; it is not independently verified testimony.",
+        "fr": "Une scène dramatisée sélectionne et remanie des événements ; ce n’est pas un témoignage vérifié indépendamment.",
+        "pt": "Uma cena dramatizada seleciona e reformula acontecimentos; não é testemunho verificado independentemente."
+      },
+      "goodfellas-montage/alternative-b": {
+        "nb": "Klipperen former varighet, utelatelser og sammenstillinger som er avgjørende for filmens tidsstruktur.",
+        "en": "The editor shapes duration, omissions and juxtapositions central to the film's temporal structure.",
+        "fr": "Le monteur façonne durées, omissions et juxtapositions essentielles à la structure temporelle.",
+        "pt": "O montador molda duração, omissões e justaposições centrais à estrutura temporal."
+      },
+      "goodfellas-music/alternative-a": {
+        "nb": "Musikk uten tidsbevissthet kan skape utilsiktede anakronismer og svekke opplevelsen av tiårene.",
+        "en": "Music chosen without period awareness can create unintended anachronisms and weaken the sense of passing decades.",
+        "fr": "Une musique choisie sans attention à l’époque peut créer des anachronismes et affaiblir la sensation des décennies.",
+        "pt": "Música escolhida sem atenção à época pode criar anacronismos e enfraquecer sensação das décadas."
+      },
+      "goodfellas-music/alternative-b": {
+        "nb": "Et lydspor kan fremkalle en tidsperiode, men beviser ikke at den dramatiserte hendelsen fant sted.",
+        "en": "A soundtrack can evoke an era but does not prove that a dramatized event occurred.",
+        "fr": "Une bande sonore évoque une époque sans prouver qu’un événement dramatisé a eu lieu.",
+        "pt": "Uma faixa sonora pode evocar uma época mas não prova que um acontecimento dramatizado ocorreu."
+      }
+    }
+  },
+  "scenario_boyz_n_the_hood_1991": {
+    "reflection": {
+      "nb": "Hvordan kan kunstnerisk kontroll, gjentatte nærmiljøer og lyd uttrykke ulike livserfaringer uten stereotypier?",
+      "en": "How can creative control, recurring neighborhood spaces and sound express varied lives without stereotypes?",
+      "fr": "Comment contrôle créatif, lieux de quartier récurrents et son expriment-ils des vies diverses sans stéréotypes ?",
+      "pt": "Como podem controlo criativo, espaços recorrentes do bairro e som expressar vidas diversas sem estereótipos?"
+    },
+    "reference": {
+      "nb": "Skriv en egen ufarlig scene om vennskap i et fiktivt nabolag. Fordel kreative roller, tegn hjem og gate og sammenlign egen musikk med miljølyd.",
+      "en": "Write an original benign friendship scene in a fictional neighborhood. Allocate creative roles, draw homes and street and compare original music with ambience.",
+      "fr": "Écrivez une scène originale anodine d’amitié dans un quartier fictif. Répartissez les rôles créatifs, dessinez maisons et rue et comparez musique originale et ambiance.",
+      "pt": "Escreva uma cena original inofensiva de amizade num bairro fictício. Distribua funções criativas, desenhe casas e rua e compare música original com ambiente."
+    },
+    "consequences": {
+      "boyznthehood-authorship/alternative-a": {
+        "nb": "Salg av et manus sikrer ikke automatisk retten til å regissere; kreativ kontroll må avklares særskilt.",
+        "en": "Selling a script does not automatically secure directing rights; creative control must be agreed separately.",
+        "fr": "Vendre un scénario ne garantit pas la réalisation ; le contrôle créatif doit être convenu séparément.",
+        "pt": "Vender um argumento não garante realização; controlo criativo deve ser acordado separadamente."
+      },
+      "boyznthehood-authorship/alternative-b": {
+        "nb": "Utelatt samarbeid skjuler produsentenes og andre fagpersoners bidrag selv når regissøren har en tydelig stemme.",
+        "en": "Omitting collaboration obscures producers' and other contributors' work even when the director has a distinct voice.",
+        "fr": "Omettre la collaboration masque les apports des producteurs et autres métiers malgré une voix de réalisation distincte.",
+        "pt": "Omitir colaboração oculta trabalho de produtores e outros profissionais mesmo com voz própria do realizador."
+      },
+      "boyznthehood-neighborhood/alternative-a": {
+        "nb": "Utskiftbare steder kan fjerne de romlige forbindelsene som gir vennskap og familierelasjoner lokal forankring.",
+        "en": "Interchangeable locations can erase spatial links grounding friendships and family relationships locally.",
+        "fr": "Des lieux interchangeables effacent les liens spatiaux ancrant amitiés et relations familiales dans le quartier.",
+        "pt": "Locais intercambiáveis podem apagar ligações espaciais que enraízam amizades e relações familiares no bairro."
+      },
+      "boyznthehood-neighborhood/alternative-b": {
+        "nb": "En fiktiv historie viser enkelte perspektiver og kan ikke brukes som bevis om alle som bor i området.",
+        "en": "A fictional story presents selected perspectives and cannot establish facts about everyone living in the area.",
+        "fr": "Un récit fictif présente des perspectives choisies et ne prouve rien sur tous les habitants.",
+        "pt": "Uma narrativa fictícia apresenta perspetivas selecionadas e não estabelece factos sobre todos os moradores."
+      },
+      "boyznthehood-score/alternative-a": {
+        "nb": "En musikalsk stereotypi kan skjule variasjon i smak, alder og individuelle erfaringer i et fellesskap.",
+        "en": "A musical stereotype can obscure differences in taste, age and individual experience within a community.",
+        "fr": "Un stéréotype musical masque les différences de goûts, d’âge et d’expériences individuelles dans une communauté.",
+        "pt": "Um estereótipo musical pode ocultar diferenças de gosto, idade e experiências individuais numa comunidade."
+      },
+      "boyznthehood-score/alternative-b": {
+        "nb": "Komponistens arbeid må skilles fra dialogopptak, miljølyd og lydmiks for å synliggjøre fagbidragene.",
+        "en": "The composer's work must be distinguished from dialogue recording, ambience and mixing to recognize craft contributions.",
+        "fr": "Le travail du compositeur doit être distingué des dialogues enregistrés, ambiances et mixage pour reconnaître les métiers.",
+        "pt": "Trabalho do compositor deve distinguir-se de gravação de diálogo, ambiente e mistura para reconhecer contributos."
+      }
+    }
+  },
+  "scenario_my_own_private_idaho_1991": {
+    "reflection": {
+      "nb": "Hvordan kan ulike tekstkilder, skuespillersamarbeid og en åpen avslutning danne et personlig filmspråk?",
+      "en": "How can different textual sources, performance collaboration and an open ending form a personal cinematic language?",
+      "fr": "Comment sources textuelles diverses, collaboration des interprètes et fin ouverte forment-elles un langage filmique personnel ?",
+      "pt": "Como podem fontes textuais distintas, colaboração de intérpretes e final aberto formar uma linguagem cinematográfica pessoal?"
+    },
+    "reference": {
+      "nb": "Kombiner to egne tekstfragmenter om vennskap. Prøv to versjoner av dialogen med revisjonslogg, og tegn avslutninger med ulik grad av åpenhet.",
+      "en": "Combine two original text fragments about friendship. Try two dialogue versions with a revision log and storyboard endings with differing openness.",
+      "fr": "Combinez deux fragments personnels sur l’amitié. Essayez deux dialogues avec registre de révisions et dessinez des fins plus ou moins ouvertes.",
+      "pt": "Combine dois fragmentos próprios sobre amizade. Experimente duas versões de diálogo com registo de revisões e desenhe finais com graus distintos de abertura."
+    },
+    "consequences": {
+      "myownprivateidaho-hybrid/alternative-a": {
+        "nb": "Ubegrunnet sammenstilling kan gi brudd som ikke bidrar til fortellingens tema eller rytme.",
+        "en": "Unmotivated juxtaposition can create ruptures that do not contribute to narrative theme or rhythm.",
+        "fr": "Une juxtaposition non motivée peut créer des ruptures qui ne servent ni thème ni rythme.",
+        "pt": "Justaposição sem motivação pode criar ruturas que não contribuem para tema ou ritmo."
+      },
+      "myownprivateidaho-hybrid/alternative-b": {
+        "nb": "Én kildeantakelse skjuler hvordan flere skriveprosjekter og litterære referanser ble kombinert.",
+        "en": "Assuming one source obscures how multiple writing projects and literary references were combined.",
+        "fr": "Supposer une source unique masque la combinaison de plusieurs projets d’écriture et références littéraires.",
+        "pt": "Presumir uma fonte única oculta combinação de vários projetos de escrita e referências literárias."
+      },
+      "myownprivateidaho-performance/alternative-a": {
+        "nb": "Regissørkreditering alene skjuler skuespillernes dokumenterte medvirkning til utviklingen av scenen.",
+        "en": "Crediting the director alone obscures performers' documented contributions to scene development.",
+        "fr": "Créditer seulement le réalisateur masque la participation documentée des interprètes au développement de la scène.",
+        "pt": "Creditar apenas o realizador oculta participação documentada dos intérpretes no desenvolvimento da cena."
+      },
+      "myownprivateidaho-performance/alternative-b": {
+        "nb": "Å gjette hvem som skrev en bestemt replikk skaper falsk presisjon; noter bare dokumenterte bidrag.",
+        "en": "Guessing who wrote a particular line creates false precision; record only documented contributions.",
+        "fr": "Deviner l’auteur d’une réplique crée une fausse précision ; notez seulement les contributions documentées.",
+        "pt": "Adivinhar autoria de uma fala cria falsa precisão; registe apenas contributos documentados."
+      },
+      "myownprivateidaho-ending/alternative-a": {
+        "nb": "Uten tematisk forbindelse kan en åpen avslutning oppleves tilfeldig snarere enn meningsfullt uavklart.",
+        "en": "Without thematic connections, an open ending may feel arbitrary rather than meaningfully unresolved.",
+        "fr": "Sans liens thématiques, une fin ouverte peut paraître arbitraire plutôt que significativement irrésolue.",
+        "pt": "Sem ligações temáticas, um final aberto pode parecer arbitrário em vez de significativamente irresoluto."
+      },
+      "myownprivateidaho-ending/alternative-b": {
+        "nb": "En entydig forklaring kan fjerne rommet for ulike tolkninger som en åpen slutt bevisst bevarer.",
+        "en": "A definitive explanation can remove the room for multiple interpretations deliberately preserved by an open ending.",
+        "fr": "Une explication définitive peut supprimer la place aux interprétations multiples préservées par une fin ouverte.",
+        "pt": "Uma explicação definitiva pode eliminar espaço para múltiplas interpretações preservadas deliberadamente por um final aberto."
+      }
+    }
+  },
+  "scenario_hyenas_1992": {
+    "reflection": {
+      "nb": "Hvordan kan kulturelt forankret adaptasjon, kostymematerialer og produksjonsavbrudd påvirke et filmspråk?",
+      "en": "How can culturally grounded adaptation, costume materials and production interruptions shape cinematic language?",
+      "fr": "Comment adaptation ancrée culturellement, matières des costumes et interruptions de production façonnent-elles un langage filmique ?",
+      "pt": "Como podem adaptação culturalmente situada, materiais de figurinos e interrupções de produção moldar linguagem cinematográfica?"
+    },
+    "reference": {
+      "nb": "Flytt en egen fiktiv fortelling til et nytt undersøkt miljø. Tegn kostymer med rimelige materialer og lag en tenkt plan for gjenopptakelse etter en pause.",
+      "en": "Move an original fictional story to a new researched setting. Draw costumes using inexpensive materials and create a fictional restart plan after a break.",
+      "fr": "Transposez un récit fictif personnel dans un nouveau milieu étudié. Dessinez des costumes en matériaux abordables et prévoyez une reprise fictive après une pause.",
+      "pt": "Transponha uma narrativa fictícia própria para novo ambiente investigado. Desenhe figurinos com materiais acessíveis e planeie uma retoma fictícia após pausa."
+    },
+    "consequences": {
+      "hyenas-adaptation/alternative-a": {
+        "nb": "En rent dekorativ flytting skjuler hvordan nye sosiale relasjoner kan endre fortellingens betydning.",
+        "en": "A purely decorative relocation obscures how new social relationships can change narrative meaning.",
+        "fr": "Un déplacement purement décoratif masque comment de nouvelles relations sociales changent le sens du récit.",
+        "pt": "Uma mudança meramente decorativa oculta como novas relações sociais podem alterar sentido narrativo."
+      },
+      "hyenas-adaptation/alternative-b": {
+        "nb": "Én adaptasjon representerer utvalgte perspektiver og kan ikke stå for alle lokale tradisjoner.",
+        "en": "One adaptation represents selected perspectives and cannot stand for every local tradition.",
+        "fr": "Une adaptation représente des perspectives choisies et ne peut incarner toutes les traditions locales.",
+        "pt": "Uma adaptação representa perspetivas selecionadas e não pode representar todas as tradições locais."
+      },
+      "hyenas-costume/alternative-a": {
+        "nb": "Materialpris sier lite om tekstur, silhuett og den betydningen et kostyme får i scenen.",
+        "en": "Material price says little about texture, silhouette and the meaning a costume gains in a scene.",
+        "fr": "Le prix d’un matériau renseigne peu sur texture, silhouette et sens du costume dans la scène.",
+        "pt": "Preço do material diz pouco sobre textura, silhueta e significado do figurino na cena."
+      },
+      "hyenas-costume/alternative-b": {
+        "nb": "Kopiering uten kontekst kan gjøre kulturelt spesifikke plagg til generiske dekorasjoner og skjule designerens bidrag.",
+        "en": "Copying without context may turn culturally specific clothing into generic decoration and obscure the designer's contribution.",
+        "fr": "Copier sans contexte peut réduire des vêtements culturellement spécifiques à des décors génériques et masquer l’apport du créateur.",
+        "pt": "Copiar sem contexto pode reduzir vestuário culturalmente específico a decoração genérica e ocultar contributo do designer."
+      },
+      "hyenas-schedule/alternative-a": {
+        "nb": "Uten gjennomgang av eksisterende materiale kan nye opptak bryte kontinuitet eller gjenta kostbart arbeid.",
+        "en": "Without reviewing existing footage, new filming may break continuity or duplicate costly work.",
+        "fr": "Sans examiner les images existantes, la reprise peut rompre la continuité ou répéter un travail coûteux.",
+        "pt": "Sem rever imagens existentes, nova filmagem pode romper continuidade ou duplicar trabalho dispendioso."
+      },
+      "hyenas-schedule/alternative-b": {
+        "nb": "Et dokumentert tilskudd er én finansieringsopplysning og kan ikke uten videre likestilles med hele budsjettet.",
+        "en": "A documented grant is one financing record and cannot automatically be equated with the full budget.",
+        "fr": "Une subvention documentée est une donnée de financement et ne peut être assimilée automatiquement au budget total.",
+        "pt": "Um subsídio documentado é um dado de financiamento e não equivale automaticamente ao orçamento total."
+      }
+    }
   }
 };
 

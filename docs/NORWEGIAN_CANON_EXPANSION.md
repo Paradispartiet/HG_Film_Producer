@@ -235,3 +235,7 @@ Adds Manhattan, Raging Bull, Raiders of the Lost Ark, Blade Runner, E.T. the Ext
 ### International depth (4.2, batch 26 — 200-workshop milestone)
 
 Adds Come and See, Yellow Earth, Police Story, My Beautiful Laundrette, Yeelen, Sugar Cane Alley, The Terminator, Back to the Future and She's Gotta Have It. The international overlay covers 168 films, 1008 alternative-specific consequences, 168 reflection prompts and 168 integrated reference strategies (5376 localized texts). Combined with 32 Norwegian canon workshops, this reaches 200 enriched workshops. All 54 new alternative IDs validated against existing postwar workshops; original questions, answer keys and sources preserved. Runtime and editorial review pending. Remaining international workshops: 446.
+
+### International depth (4.2, batch 27)
+
+Adds A Better Tomorrow, RoboCop, Salaam Bombay!, Do the Right Thing, Brazil, Cinema Paradiso, Goodfellas, Boyz n the Hood, My Own Private Idaho and Hyenas. The international overlay covers 178 films, 1068 alternative-specific consequences, 178 reflection prompts and 178 reference strategies (5696 localized texts). Combined with 32 Norwegian canon workshops, this reaches 210 enriched workshops. All 60 new alternative IDs validated against existing postwar workshops. Original questions, answer keys and sources preserved. Runtime and editorial review pending; previous milestone CI was cancelled. Remaining international workshops: 436.
