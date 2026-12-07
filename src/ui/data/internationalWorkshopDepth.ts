@@ -16543,6 +16543,370 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Música em cada pausa pode limitar espaço de reflexão do público e eliminar continuidade audível do ambiente quotidiano."
       }
     }
+  },
+  "scenario_rrr_2022": {
+    "reflection": {
+      "nb": "Hvordan kan forhåndsvisualisering, kamerakontinuitet og kombinerte bildeteknikker støtte en felles produksjonsplan?",
+      "en": "How can previsualization, camera continuity and combined imaging techniques support a shared production plan?",
+      "fr": "Comment prévisualisation, continuité caméra et techniques d’image combinées soutiennent-elles un plan de production commun ?",
+      "pt": "Como podem pré-visualização, continuidade de câmara e técnicas de imagem combinadas apoiar um plano de produção comum?"
+    },
+    "reference": {
+      "nb": "Lag en ufarlig animatikk med bordmodeller, dokumenter lys og utsnitt i to opptaksøkter og prøv å kombinere fysisk og digital bakgrunn.",
+      "en": "Create a safe tabletop animatic, document light and framing across two sessions and test combining physical and digital backgrounds.",
+      "fr": "Créez une animatique de maquettes sans danger, documentez lumière et cadre sur deux séances et essayez de combiner fonds physiques et numériques.",
+      "pt": "Crie uma animática segura de maquetes, documente luz e enquadramento em duas sessões e teste a combinação de fundos físicos e digitais."
+    },
+    "consequences": {
+      "rrr-previs/alternative-a": {
+        "nb": "Sen planlegging kan avdekke at nødvendige bildeelementer mangler først når kulisser og utøvere ikke lenger er tilgjengelige.",
+        "en": "Late planning may reveal missing image elements only after sets and performers are no longer available.",
+        "fr": "Une préparation tardive peut révéler des éléments manquants seulement lorsque décors et interprètes ne sont plus disponibles.",
+        "pt": "Planeamento tardio pode revelar elementos em falta apenas quando cenários e intérpretes já não estão disponíveis."
+      },
+      "rrr-previs/alternative-b": {
+        "nb": "En animatikk viser hensikt og timing, men garanterer ikke at perspektiv, materiale og lys fungerer i det ferdige bildet.",
+        "en": "An animatic establishes intention and timing but does not guarantee that perspective, materials and lighting work in the final image.",
+        "fr": "Une animatique précise intention et rythme sans garantir que perspective, matières et lumière fonctionnent dans l’image finale.",
+        "pt": "Uma animática define intenção e ritmo sem garantir que perspetiva, materiais e luz funcionem na imagem final."
+      },
+      "rrr-continuity/alternative-a": {
+        "nb": "Hukommelsen alene bevarer sjelden alle innstillinger og forhold; manglende rapporter kan gjøre senere samsvar mellom bilder vanskelig.",
+        "en": "Memory alone rarely retains every setting and condition; missing reports can make later shot matching difficult.",
+        "fr": "La mémoire seule conserve rarement tous les réglages et conditions ; des rapports manquants compliquent les raccords ultérieurs.",
+        "pt": "A memória por si só raramente conserva todos os ajustes e condições; a falta de relatórios dificulta correspondências posteriores."
+      },
+      "rrr-continuity/alternative-b": {
+        "nb": "Vilkårlige eksponeringsendringer kan føre til ujevne hudtoner og forskjeller i høylys som vanskelig lar seg korrigere i etterarbeidet.",
+        "en": "Arbitrary exposure changes can produce inconsistent skin tones and highlight differences that are difficult to correct in postproduction.",
+        "fr": "Des changements arbitraires d’exposition peuvent créer des carnations inégales et des écarts dans les hautes lumières difficiles à corriger.",
+        "pt": "Mudanças arbitrárias de exposição podem gerar tons de pele desiguais e diferenças nas altas luzes difíceis de corrigir."
+      },
+      "rrr-hybrid/alternative-a": {
+        "nb": "Én teknikk kan være god for tekstur, men uegnet for skala eller fleksibilitet; metodevalget bør følge hvert bildes behov.",
+        "en": "One technique may excel at texture but be unsuitable for scale or flexibility; method selection should follow each image's needs.",
+        "fr": "Une technique peut exceller en texture mais manquer de souplesse ou convenir mal à l’échelle ; le choix doit suivre les besoins de chaque image.",
+        "pt": "Uma técnica pode ser boa para textura mas inadequada à escala ou flexibilidade; a escolha deve seguir as necessidades de cada imagem."
+      },
+      "rrr-hybrid/alternative-b": {
+        "nb": "Sen samsvarskontroll kan avsløre perspektiv- og lysforskjeller etter at korrigerende opptak er blitt kostbare eller umulige.",
+        "en": "Late matching checks can reveal perspective and lighting differences after corrective shooting becomes costly or impossible.",
+        "fr": "Un contrôle tardif peut révéler des écarts de perspective et de lumière lorsque les reprises deviennent coûteuses ou impossibles.",
+        "pt": "Verificação tardia pode revelar diferenças de perspetiva e luz quando novas filmagens se tornam dispendiosas ou impossíveis."
+      }
+    }
+  },
+  "scenario_boy_from_heaven_2022": {
+    "reflection": {
+      "nb": "Hvordan kan kulturelt informert stedsvalg, en konsekvent brennvidde og tydelig partnerkreditering gi en sammenhengende fiksjonsproduksjon?",
+      "en": "How can culturally informed location choices, a consistent focal length and clear partner credits support a coherent fiction production?",
+      "fr": "Comment choix de lieux culturellement informés, focale constante et crédits précis des partenaires soutiennent-ils une fiction cohérente ?",
+      "pt": "Como podem escolhas de locais culturalmente informadas, distância focal constante e créditos claros dos parceiros apoiar uma ficção coerente?"
+    },
+    "reference": {
+      "nb": "Sammenlign to tillatte arkitekturmiljøer med dokumenterte referanser, prøv tre avstander med én brennvidde og lag et fiktivt samproduksjonskart.",
+      "en": "Compare two permitted architectural settings with documented references, test three distances with one focal length and create a fictional coproduction map.",
+      "fr": "Comparez deux espaces architecturaux autorisés avec références documentées, essayez trois distances avec une focale et créez une carte fictive de coproduction.",
+      "pt": "Compare dois ambientes arquitetónicos autorizados com referências documentadas, teste três distâncias com uma focal e crie um mapa fictício de coprodução."
+    },
+    "consequences": {
+      "boyheaven-location/alternative-a": {
+        "nb": "Religiøse bygg har ulike historiske, kulturelle og praktiske funksjoner; å behandle dem som utskiftbare kan gi misvisende representasjon.",
+        "en": "Religious buildings have distinct historical, cultural and practical functions; treating them as interchangeable may misrepresent them.",
+        "fr": "Les édifices religieux ont des fonctions historiques, culturelles et pratiques distinctes ; les traiter comme interchangeables peut fausser leur représentation.",
+        "pt": "Edifícios religiosos têm funções históricas, culturais e práticas distintas; tratá-los como intercambiáveis pode falsear a representação."
+      },
+      "boyheaven-location/alternative-b": {
+        "nb": "Uten research kan dekor, skilting og rombruk videreføre feilaktige geografiske eller kulturelle detaljer selv om komposisjonen virker overbevisende.",
+        "en": "Without research, décor, signage and use of space may reproduce inaccurate geographic or cultural details even if the composition looks convincing.",
+        "fr": "Sans recherche, décors, signalétique et usage de l’espace peuvent reproduire des détails géographiques ou culturels erronés malgré un cadre convaincant.",
+        "pt": "Sem pesquisa, decoração, sinalética e uso do espaço podem reproduzir detalhes geográficos ou culturais errados apesar de composição convincente."
+      },
+      "boyheaven-lens/alternative-a": {
+        "nb": "Hyppige objektivskifter kan gi utilsiktede sprang i perspektiv og avstandsfølelse i en scene som bygger på visuell kontinuitet.",
+        "en": "Frequent lens changes can create unintended shifts in perspective and perceived distance in a scene built on visual continuity.",
+        "fr": "Des changements fréquents d’objectif peuvent créer des ruptures involontaires de perspective et de distance perçue dans une scène fondée sur la continuité.",
+        "pt": "Trocas frequentes de objetiva podem criar saltos involuntários de perspetiva e distância percebida numa cena baseada em continuidade."
+      },
+      "boyheaven-lens/alternative-b": {
+        "nb": "Pris alene sier lite om synsfelt, nærgrense og optisk uttrykk; et billig eller dyrt objektiv kan være like uegnet til den planlagte scenen.",
+        "en": "Price alone says little about field of view, close focus or optical character; cheap and expensive lenses can both be unsuitable for the scene.",
+        "fr": "Le prix seul renseigne peu sur champ, mise au point rapprochée et rendu optique ; un objectif bon marché ou coûteux peut être inadapté.",
+        "pt": "Preço por si só pouco diz sobre campo de visão, foco próximo e caráter ótico; uma objetiva barata ou cara pode ser inadequada."
+      },
+      "boyheaven-coproduction/alternative-a": {
+        "nb": "Fire partnerland betyr ikke fire like finansieringsandeler; en slik antakelse gir falsk presisjon om produksjonsøkonomien.",
+        "en": "Four partner countries do not imply four equal financing shares; that assumption creates false precision about production finances.",
+        "fr": "Quatre pays partenaires n’impliquent pas quatre parts financières égales ; cette hypothèse crée une fausse précision économique.",
+        "pt": "Quatro países parceiros não implicam quatro parcelas iguais de financiamento; essa suposição cria falsa precisão financeira."
+      },
+      "boyheaven-coproduction/alternative-b": {
+        "nb": "Opptakssted og produsentansvar er forskjellige opplysninger; å likestille dem kan utelate reelle samproduksjonsbidrag.",
+        "en": "Shooting location and production responsibility are different facts; equating them can omit actual coproduction contributions.",
+        "fr": "Lieu de tournage et responsabilité de production sont distincts ; les confondre peut omettre des contributions réelles à la coproduction.",
+        "pt": "Local de rodagem e responsabilidade de produção são distintos; igualá-los pode omitir contribuições reais de coprodução."
+      }
+    }
+  },
+  "scenario_bombon_el_perro_2004": {
+    "reflection": {
+      "nb": "Hvordan kan regional casting, fleksibel manusutvikling og hensyn til dyr støtte en observerende fiksjonsstil?",
+      "en": "How can regional casting, flexible script development and animal welfare support an observational fiction style?",
+      "fr": "Comment casting régional, scénario flexible et bien-être animal soutiennent-ils un style de fiction observationnel ?",
+      "pt": "Como podem casting regional, desenvolvimento flexível do argumento e bem-estar animal apoiar um estilo ficcional de observação?"
+    },
+    "reference": {
+      "nb": "Planlegg en frivillig castingøvelse, skriv to alternative versjoner av en nøytral scene og utform en dyrevelferdsplan som også tillater å utelate dyret.",
+      "en": "Plan a voluntary casting exercise, write two versions of a neutral scene and design an animal welfare plan that also permits omitting the animal.",
+      "fr": "Préparez un atelier de casting volontaire, écrivez deux versions d’une scène neutre et établissez un plan de bien-être permettant aussi de se passer de l’animal.",
+      "pt": "Planeie um exercício voluntário de casting, escreva duas versões de uma cena neutra e crie um plano de bem-estar que também permita dispensar o animal."
+    },
+    "consequences": {
+      "bombon-casting/alternative-a": {
+        "nb": "Kjent filmarbeid kan være verdifullt, men et krav om tidligere roller kan utelukke lokale utøvere med relevante uttrykk og erfaringer.",
+        "en": "Previous film work can be valuable, but requiring established roles may exclude local performers with relevant expression and experience.",
+        "fr": "L’expérience du cinéma peut être précieuse, mais exiger des rôles connus peut exclure des interprètes locaux aux expressions et expériences pertinentes.",
+        "pt": "Experiência cinematográfica pode ser valiosa, mas exigir papéis conhecidos pode excluir intérpretes locais com expressões e experiências pertinentes."
+      },
+      "bombon-casting/alternative-b": {
+        "nb": "Uten å sammenligne castingprøver blir det vanskelig å vurdere om tilnærmingen gir ønsket samspill, naturlig timing og trygghet for utøverne.",
+        "en": "Without comparing casting approaches, it becomes difficult to assess whether the method supports desired interaction, natural timing and performer comfort.",
+        "fr": "Sans comparer les approches de casting, il devient difficile d’évaluer interaction, rythme naturel et aisance des interprètes.",
+        "pt": "Sem comparar abordagens de casting, torna-se difícil avaliar interação, timing natural e conforto dos intérpretes."
+      },
+      "bombon-script/alternative-a": {
+        "nb": "Automatisk kassering av manusavvik kan fjerne uventede detaljer som gir karakterene særpreg og forbedrer scenens troverdighet.",
+        "en": "Automatically discarding unscripted material can remove unexpected details that distinguish characters and improve scene credibility.",
+        "fr": "Écarter automatiquement les écarts au scénario peut supprimer des détails inattendus qui singularisent les personnages et rendent la scène crédible.",
+        "pt": "Descartar automaticamente desvios ao argumento pode eliminar detalhes inesperados que singularizam personagens e melhoram credibilidade."
+      },
+      "bombon-script/alternative-b": {
+        "nb": "Uten sammenligning mellom manusversjon og opptaksfunn kan man verken oppdage verdifulle endringer eller vurdere hva som svekker fortellingens struktur.",
+        "en": "Without comparing scripted and discovered material, one cannot identify valuable revisions or assess what weakens narrative structure.",
+        "fr": "Sans comparer scénario et découvertes du tournage, on ne peut repérer les révisions utiles ni évaluer ce qui affaiblit la structure du récit.",
+        "pt": "Sem comparar argumento e descobertas da rodagem, não se identificam revisões úteis nem se avalia o que enfraquece a estrutura narrativa."
+      },
+      "bombon-animal/alternative-a": {
+        "nb": "Et dyr kan ikke forventes å uttrykke en bestemt menneskelig følelse på kommando; gjentatte krav kan skape stress uten å forbedre bildet.",
+        "en": "An animal cannot be expected to express a specific human emotion on command; repeated demands may cause stress without improving the image.",
+        "fr": "On ne peut attendre d’un animal une émotion humaine précise sur commande ; des exigences répétées peuvent provoquer du stress sans améliorer l’image.",
+        "pt": "Não se pode esperar que um animal expresse uma emoção humana específica sob comando; exigências repetidas podem causar stress sem melhorar a imagem."
+      },
+      "bombon-animal/alternative-b": {
+        "nb": "Uten å vurdere alternativer som korte frivillige opptak, lyd eller utsnitt uten dyr kan produksjonen overse løsninger som ivaretar dyrets velferd.",
+        "en": "Without evaluating alternatives such as brief voluntary filming, sound or animal-free shots, production may overlook solutions that protect welfare.",
+        "fr": "Sans examiner des alternatives comme prises brèves et volontaires, son ou plans sans animal, la production risque de négliger des solutions protectrices.",
+        "pt": "Sem avaliar alternativas como tomadas breves e voluntárias, som ou planos sem animal, a produção pode ignorar soluções que protegem o bem-estar."
+      }
+    }
+  },
+  "scenario_last_life_in_the_universe_2003": {
+    "reflection": {
+      "nb": "Hvordan kan flerspråklige møter, kontrasterende interiører og elliptisk klipping uttrykke avstand og nærhet?",
+      "en": "How can multilingual encounters, contrasting interiors and elliptical editing express distance and intimacy?",
+      "fr": "Comment rencontres multilingues, intérieurs contrastés et montage elliptique expriment-ils distance et intimité ?",
+      "pt": "Como podem encontros multilingues, interiores contrastantes e montagem elíptica expressar distância e intimidade?"
+    },
+    "reference": {
+      "nb": "Skriv en kort fiktiv samtale med språkbytte, fotografer to ulike rekvisittoppsett og sammenlign to montasjer med forskjellige utelatelser.",
+      "en": "Write a short fictional conversation with language switching, photograph two prop arrangements and compare two edits with different omissions.",
+      "fr": "Écrivez une courte conversation fictive avec alternance de langues, photographiez deux dispositions d’accessoires et comparez deux montages aux omissions différentes.",
+      "pt": "Escreva uma conversa fictícia curta com alternância linguística, fotografe duas disposições de objetos e compare duas montagens com omissões distintas."
+    },
+    "consequences": {
+      "lastlife-language/alternative-a": {
+        "nb": "Ett felles talespråk kan fjerne meningsfulle misforståelser og forskjeller i hvilke karakterer som forstår hverandre.",
+        "en": "One shared spoken language can remove meaningful misunderstandings and differences in who understands whom.",
+        "fr": "Une seule langue parlée peut supprimer des malentendus significatifs et les différences de compréhension entre personnages.",
+        "pt": "Uma única língua falada pode eliminar mal-entendidos significativos e diferenças de compreensão entre personagens."
+      },
+      "lastlife-language/alternative-b": {
+        "nb": "Uten språkprøver kan man overse hvor undertekst, kroppsspråk eller en pause er nødvendig for å gjøre en flerspråklig scene forståelig.",
+        "en": "Without language tests, one may miss where subtitles, body language or a pause are needed to make a multilingual scene intelligible.",
+        "fr": "Sans essais linguistiques, on peut manquer les moments où sous-titres, gestes ou pauses rendent une scène multilingue compréhensible.",
+        "pt": "Sem testes linguísticos, pode passar despercebido onde legendas, gestos ou pausas tornam uma cena multilingue compreensível."
+      },
+      "lastlife-space/alternative-a": {
+        "nb": "Identiske interiører kan viske ut kontraster i vaner, orden og personlige grenser som forteller om karakterene uten dialog.",
+        "en": "Identical interiors can erase contrasts in habits, order and personal boundaries that characterize people without dialogue.",
+        "fr": "Des intérieurs identiques peuvent effacer les contrastes d’habitudes, d’ordre et de limites personnelles qui caractérisent sans dialogue.",
+        "pt": "Interiores idênticos podem apagar contrastes de hábitos, ordem e limites pessoais que caracterizam sem diálogo."
+      },
+      "lastlife-space/alternative-b": {
+        "nb": "Uten å sammenligne romoppsett blir det vanskelig å avgjøre hvilke rekvisitter og tomme flater som formidler de to karakterenes forskjellige vaner.",
+        "en": "Without comparing spatial arrangements, it is difficult to determine which props and empty areas express the two characters' different habits.",
+        "fr": "Sans comparer les dispositions spatiales, il est difficile de savoir quels accessoires et vides expriment les habitudes distinctes des personnages.",
+        "pt": "Sem comparar disposições espaciais, é difícil determinar quais objetos e espaços vazios expressam hábitos distintos das personagens."
+      },
+      "lastlife-time/alternative-a": {
+        "nb": "Datoangivelser i hvert bilde kan fjerne den produktive usikkerheten i en elliptisk fortelling og gjøre visuelle overganger overflødige.",
+        "en": "Date captions on every shot can remove productive uncertainty in an elliptical narrative and make visual transitions redundant.",
+        "fr": "Dater chaque plan peut supprimer l’incertitude féconde d’un récit elliptique et rendre les transitions visuelles redondantes.",
+        "pt": "Datar cada plano pode eliminar a incerteza produtiva de uma narrativa elíptica e tornar transições visuais redundantes."
+      },
+      "lastlife-time/alternative-b": {
+        "nb": "Uten alternative klippeprøver er det vanskelig å skille tilsiktet åpenhet fra en tidsstruktur publikum opplever som uforståelig.",
+        "en": "Without alternative editing tests, it is hard to distinguish deliberate openness from a timeline viewers find incomprehensible.",
+        "fr": "Sans essais de montage alternatifs, il est difficile de distinguer ouverture voulue et chronologie incompréhensible pour le public.",
+        "pt": "Sem testes de montagem alternativos, é difícil distinguir abertura deliberada de uma cronologia incompreensível para o público."
+      }
+    }
+  },
+  "scenario_unknown_pleasures_2002": {
+    "reflection": {
+      "nb": "Hvordan kan digital bildetekstur, konsentrert opptaksplan og tydelig formatopphav påvirke et lavbudsjettprosjekts estetikk?",
+      "en": "How can digital image texture, a concentrated shooting schedule and clear format provenance influence a low-budget project's aesthetics?",
+      "fr": "Comment texture numérique, calendrier de tournage concentré et provenance claire des formats influencent-ils l’esthétique d’un projet à petit budget ?",
+      "pt": "Como podem textura digital, calendário concentrado de rodagem e origem clara dos formatos influenciar a estética de um projeto de baixo orçamento?"
+    },
+    "reference": {
+      "nb": "Film en enkel frivillig scene i to lysforhold, sammenlign ubehandlede og bearbeidede bilder, lag en realistisk opptaksplan og registrer kilde- og leveranseformater separat.",
+      "en": "Film a simple voluntary scene in two lighting conditions, compare untreated and processed images, create a realistic schedule and log source and delivery formats separately.",
+      "fr": "Filmez une scène simple et volontaire sous deux éclairages, comparez images brutes et traitées, créez un calendrier réaliste et séparez formats source et livraison.",
+      "pt": "Filme uma cena simples e voluntária em duas condições de luz, compare imagens brutas e tratadas, crie um calendário realista e separe formatos de origem e entrega."
+    },
+    "consequences": {
+      "unknownpleasures-texture/alternative-a": {
+        "nb": "Et tidlig kornfilter kan skjule den digitale teksturens egne egenskaper og gjøre det vanskelig å evaluere opptakets faktiske kontrast og støy.",
+        "en": "An early grain filter can obscure digital texture's own qualities and complicate evaluation of actual capture contrast and noise.",
+        "fr": "Un filtre de grain précoce peut masquer les qualités de la texture numérique et compliquer l’évaluation du contraste et du bruit réels.",
+        "pt": "Um filtro de grão precoce pode ocultar qualidades da textura digital e dificultar avaliação do contraste e ruído reais."
+      },
+      "unknownpleasures-texture/alternative-b": {
+        "nb": "Uten å sammenligne digitale bilder i ulike lysforhold kan produksjonen overse hvordan sensorstøy, farger og høylys påvirker det ønskede uttrykket.",
+        "en": "Without comparing digital images in different lighting, production may miss how sensor noise, colors and highlights affect the intended look.",
+        "fr": "Sans comparer des images numériques sous diverses lumières, on risque d’ignorer comment bruit, couleurs et hautes lumières influencent le rendu voulu.",
+        "pt": "Sem comparar imagens digitais em diferentes luzes, a produção pode ignorar como ruído, cores e altas luzes afetam o aspeto pretendido."
+      },
+      "unknownpleasures-schedule/alternative-a": {
+        "nb": "Et historisk antall opptaksdager er ikke en universell plan; et annet manus kan kreve mer prøvetid, stedsarbeid eller reservekapasitet.",
+        "en": "A historical number of shooting days is not a universal schedule; another screenplay may require more rehearsal, location work or contingency time.",
+        "fr": "Un nombre historique de jours de tournage n’est pas un calendrier universel ; un autre scénario peut nécessiter davantage de répétitions, repérages ou marge.",
+        "pt": "Um número histórico de dias de rodagem não é um calendário universal; outro argumento pode exigir mais ensaios, locais ou margem."
+      },
+      "unknownpleasures-schedule/alternative-b": {
+        "nb": "Uten å sammenligne mulige opptaksplaner kan korte arbeidsdager, transportbehov og reserveopptak bli undervurdert i den konsentrerte produksjonen.",
+        "en": "Without comparing possible schedules, limited working hours, transport and contingency filming may be underestimated in a compressed production.",
+        "fr": "Sans comparer les calendriers possibles, heures disponibles, transport et reprises peuvent être sous-estimés dans une production condensée.",
+        "pt": "Sem comparar calendários possíveis, horas disponíveis, transporte e tomadas de reserva podem ser subestimados numa produção concentrada."
+      },
+      "unknownpleasures-transfer/alternative-a": {
+        "nb": "En 35 mm-visningskopi kan være laget fra et digitalt originalopptak; kopiformatet identifiserer ikke automatisk kameraet.",
+        "en": "A 35 mm exhibition print can originate from digital capture; the print format does not automatically identify the camera.",
+        "fr": "Une copie de projection 35 mm peut provenir d’une captation numérique ; son format n’identifie pas automatiquement la caméra.",
+        "pt": "Uma cópia de projeção 35 mm pode provir de captação digital; o formato da cópia não identifica automaticamente a câmara."
+      },
+      "unknownpleasures-transfer/alternative-b": {
+        "nb": "Uten å undersøke alternative overføringskjeder kan man blande egenskaper ved opptak, fargebehandling og projeksjon i én feilaktig teknisk forklaring.",
+        "en": "Without examining alternative transfer chains, acquisition, grading and projection characteristics may be conflated in one incorrect technical explanation.",
+        "fr": "Sans examiner les chaînes de transfert possibles, on risque de confondre captation, étalonnage et projection dans une explication technique erronée.",
+        "pt": "Sem examinar cadeias de transferência possíveis, características de captação, correção de cor e projeção podem ser confundidas numa explicação errada."
+      }
+    }
+  },
+  "scenario_shiri_1999": {
+    "reflection": {
+      "nb": "Hvordan kan usikre budsjettkilder, daterte manusrevisjoner og tydelig fagansvar inngå i en etterprøvbar produksjonsplan?",
+      "en": "How can uncertain budget sources, dated script revisions and clear craft responsibilities form an auditable production plan?",
+      "fr": "Comment sources budgétaires incertaines, révisions datées du scénario et responsabilités précises composent-elles un plan de production vérifiable ?",
+      "pt": "Como podem fontes orçamentais incertas, revisões datadas do argumento e responsabilidades claras formar um plano de produção verificável?"
+    },
+    "reference": {
+      "nb": "Lag et fiktivt budsjett med to merkede estimater, sammenlign to manusversjoner og fordel ansvar for en trygg modellscene i et overleveringsskjema.",
+      "en": "Create a fictional budget with two labeled estimates, compare two script versions and assign responsibilities for a safe model scene in a handoff sheet.",
+      "fr": "Créez un budget fictif avec deux estimations identifiées, comparez deux scénarios et répartissez les responsabilités d’une scène de maquette sûre dans une fiche de transfert.",
+      "pt": "Crie um orçamento fictício com duas estimativas identificadas, compare duas versões do argumento e distribua responsabilidades por uma cena segura de maquete num formulário de entrega."
+    },
+    "consequences": {
+      "shiri-budget/alternative-a": {
+        "nb": "Gjennomsnittet av ulike anslag blir ikke et revidert regnskap; forskjeller i valuta, tidspunkt og kostnadsomfang kan gjøre sammenligningen misvisende.",
+        "en": "Averaging different estimates does not produce audited accounts; differences in currency, date and cost scope may make the comparison misleading.",
+        "fr": "La moyenne d’estimations ne constitue pas des comptes audités ; monnaies, dates et périmètres différents peuvent fausser la comparaison.",
+        "pt": "A média de estimativas não constitui contas auditadas; moedas, datas e âmbitos distintos podem falsear a comparação."
+      },
+      "shiri-budget/alternative-b": {
+        "nb": "Uten å sammenligne anslagenes omfang og kilder kan budsjettplanen overse usikkerhet om hvilke kostnader som faktisk er inkludert.",
+        "en": "Without comparing the scope and sources of estimates, a budget plan may overlook uncertainty about which costs are actually included.",
+        "fr": "Sans comparer périmètre et sources des estimations, le budget risque d’ignorer l’incertitude sur les coûts réellement inclus.",
+        "pt": "Sem comparar âmbito e fontes das estimativas, o orçamento pode ignorar a incerteza sobre quais custos estão efetivamente incluídos."
+      },
+      "shiri-revision/alternative-a": {
+        "nb": "Et tidlig låst manus kan inneholde krav som fagavdelingene senere finner urealistiske; revisjon kan avklare ressursbruk og gjennomførbarhet.",
+        "en": "A prematurely locked script may contain requirements that departments later find impractical; revision can clarify resources and feasibility.",
+        "fr": "Un scénario verrouillé trop tôt peut contenir des exigences jugées irréalistes par les départements ; la révision clarifie ressources et faisabilité.",
+        "pt": "Um argumento fechado cedo pode conter exigências que equipas considerem impraticáveis; revisão esclarece recursos e viabilidade."
+      },
+      "shiri-revision/alternative-b": {
+        "nb": "Uten å sammenligne manusutkast kan produksjonen miste oversikten over hvilke endringer som reduserer kostnader eller forbedrer scenenes sammenheng.",
+        "en": "Without comparing script drafts, production may lose track of which changes reduce costs or improve scene coherence.",
+        "fr": "Sans comparer les versions du scénario, la production risque de perdre de vue les changements réduisant les coûts ou améliorant la cohérence.",
+        "pt": "Sem comparar versões do argumento, a produção pode perder de vista mudanças que reduzem custos ou melhoram coerência."
+      },
+      "shiri-credits/alternative-a": {
+        "nb": "Regissørens overordnede ansvar erstatter ikke dokumenterte bidrag fra effekt-, foto- og klippeavdelingene; feil kreditering skjuler faktisk fagarbeid.",
+        "en": "The director's overall responsibility does not replace documented effects, camera and editing contributions; incorrect credits obscure actual craft work.",
+        "fr": "La responsabilité générale du réalisateur ne remplace pas les contributions documentées des effets, de l’image et du montage ; des crédits erronés masquent le travail.",
+        "pt": "A responsabilidade geral da realização não substitui contributos documentados de efeitos, imagem e montagem; créditos errados ocultam trabalho real."
+      },
+      "shiri-credits/alternative-b": {
+        "nb": "Uten å sammenligne avdelingenes arbeidsflyt kan overlappende eller manglende ansvar oppdages for sent, slik at overlevering og godkjenning blir uklar.",
+        "en": "Without comparing departmental workflows, overlapping or missing responsibilities may be discovered too late, leaving handoff and approval unclear.",
+        "fr": "Sans comparer les méthodes des départements, responsabilités en double ou manquantes peuvent apparaître trop tard, rendant transferts et validations flous.",
+        "pt": "Sem comparar fluxos das equipas, responsabilidades sobrepostas ou em falta podem ser detetadas tarde, deixando entregas e aprovações pouco claras."
+      }
+    }
+  },
+  "scenario_a_hero_2021": {
+    "reflection": {
+      "nb": "Hvordan kan skjult karakterbakgrunn, individuelle prøver og gjennomtenkte gruppeutsnitt synliggjøre motstridende motivasjoner?",
+      "en": "How can hidden character backstory, individual rehearsals and thoughtful group framing reveal conflicting motivations?",
+      "fr": "Comment passé implicite des personnages, répétitions individuelles et cadrages de groupe réfléchis révèlent-ils des motivations contradictoires ?",
+      "pt": "Como podem passados implícitos das personagens, ensaios individuais e enquadramentos de grupo revelar motivações contraditórias?"
+    },
+    "reference": {
+      "nb": "Skriv to fiktive karaktertidslinjer, gi utøverne separate prøveoppgaver og sammenlign gruppeplassering i to planlagte bildeformater.",
+      "en": "Write two fictional character timelines, give performers separate rehearsal tasks and compare group blocking in two planned aspect ratios.",
+      "fr": "Écrivez deux chronologies fictives de personnages, proposez des tâches de répétition distinctes et comparez le placement du groupe dans deux formats prévus.",
+      "pt": "Escreva duas cronologias fictícias de personagens, dê tarefas de ensaio distintas e compare a posição do grupo em dois formatos planeados."
+    },
+    "consequences": {
+      "ahero-backstory/alternative-a": {
+        "nb": "Forklarende dialog kan gjøre undertekst eksplisitt og redusere publikums mulighet til å tolke karakterens atferd og motstridende behov.",
+        "en": "Expository dialogue may make subtext explicit and reduce viewers' opportunity to interpret behavior and conflicting needs.",
+        "fr": "Un dialogue explicatif peut rendre le sous-texte explicite et limiter l’interprétation des comportements et besoins contradictoires.",
+        "pt": "Diálogo explicativo pode tornar subtexto explícito e reduzir a oportunidade de interpretar comportamento e necessidades contraditórias."
+      },
+      "ahero-backstory/alternative-b": {
+        "nb": "Uten å prøve flere måter å bruke bakgrunnshistorien på kan man overse hvordan den påvirker valg, pauser og kroppsspråk uten at den uttales.",
+        "en": "Without testing different uses of backstory, one may miss how it shapes choices, pauses and gestures without being spoken.",
+        "fr": "Sans tester plusieurs usages du passé du personnage, on peut manquer ses effets sur choix, pauses et gestes sans qu’il soit exprimé.",
+        "pt": "Sem testar diferentes usos do passado da personagem, pode passar despercebido como molda escolhas, pausas e gestos sem ser dito."
+      },
+      "ahero-rehearsal/alternative-a": {
+        "nb": "Én felles leseprøve gir begrenset rom for individuelle behov, relasjonsutvikling og utprøving av alternative motivasjoner.",
+        "en": "One group table read leaves limited room for individual needs, relationship development and exploration of alternative motivations.",
+        "fr": "Une seule lecture collective laisse peu de place aux besoins individuels, au développement des relations et aux motivations alternatives.",
+        "pt": "Uma só leitura coletiva deixa pouco espaço para necessidades individuais, desenvolvimento de relações e exploração de motivações alternativas."
+      },
+      "ahero-rehearsal/alternative-b": {
+        "nb": "Uten å sammenligne individuelle og felles prøveformer kan man overse forskjeller i trygghet, spontanitet og forståelse av scenens konflikt.",
+        "en": "Without comparing individual and group rehearsals, one may miss differences in comfort, spontaneity and understanding of the scene's conflict.",
+        "fr": "Sans comparer répétitions individuelles et collectives, on peut manquer des différences d’aisance, de spontanéité et de compréhension du conflit.",
+        "pt": "Sem comparar ensaios individuais e coletivos, podem passar despercebidas diferenças de conforto, espontaneidade e compreensão do conflito."
+      },
+      "ahero-frame/alternative-a": {
+        "nb": "Sensorens fysiske størrelse og leveransens bredde-høydeforhold er ulike egenskaper; sammenblanding kan gi feil utsnittsguider.",
+        "en": "Physical sensor size and delivery aspect ratio are different properties; confusing them may produce incorrect framing guides.",
+        "fr": "La taille physique du capteur et le rapport d’image livré sont distincts ; les confondre peut fausser les guides de cadrage.",
+        "pt": "Tamanho físico do sensor e proporção da entrega são propriedades distintas; confundi-las pode gerar guias de enquadramento errados."
+      },
+      "ahero-frame/alternative-b": {
+        "nb": "Uten å sammenligne komposisjoner innenfor aktuelle visningsformater kan ansikter, blikkretninger og relasjoner bli mindre lesbare etter beskjæring.",
+        "en": "Without comparing compositions within intended exhibition ratios, faces, eyelines and relationships may become less readable after cropping.",
+        "fr": "Sans comparer les compositions dans les formats de projection prévus, visages, regards et relations peuvent devenir moins lisibles après recadrage.",
+        "pt": "Sem comparar composições nos formatos de exibição previstos, rostos, olhares e relações podem tornar-se menos legíveis após recorte."
+      }
+    }
   }
 };
 
