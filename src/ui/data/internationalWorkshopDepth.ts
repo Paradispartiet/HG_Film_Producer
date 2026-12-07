@@ -15763,6 +15763,318 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Remover informação de origem após a mistura dificulta verificar datas, direitos e distinguir gravações de arquivo de reconstruções."
       }
     }
+  },
+  "scenario_the_substance_2024": {
+    "reflection": {
+      "nb": "Hvordan kan symbolske rom, materialnær foto og tilbakevendende lydmotiver skape en sammenhengende stilisert verden?",
+      "en": "How can symbolic spaces, close material photography and recurring sound motifs create a coherent stylized world?",
+      "fr": "Comment espaces symboliques, photographie rapprochée des matières et motifs sonores récurrents créent-ils un univers stylisé cohérent ?",
+      "pt": "Como podem espaços simbólicos, fotografia próxima de materiais e motivos sonoros recorrentes criar um universo estilizado coerente?"
+    },
+    "reference": {
+      "nb": "Bygg en ufarlig abstrakt objektstudie, prøv to makroutsnitt med ulike teksturer, dokumenter praktiske og digitale lag og varier et originalt lydmotiv.",
+      "en": "Build a safe abstract object study, test two macro framings with distinct textures, document practical and digital layers and vary an original sound motif.",
+      "fr": "Créez une étude d’objet abstraite sans danger, testez deux cadrages macro aux textures distinctes, documentez les couches pratiques et numériques et variez un motif sonore original.",
+      "pt": "Crie um estudo seguro de um objeto abstrato, teste dois enquadramentos macro com texturas distintas, documente camadas físicas e digitais e varie um motivo sonoro próprio."
+    },
+    "consequences": {
+      "substance-design/alternative-a": {
+        "nb": "Nærbilder forstørrer små ujevnheter og refleksjoner; uten materialprøver kan en tilsiktet tekstur få et utilsiktet visuelt uttrykk.",
+        "en": "Close-ups magnify small imperfections and reflections; without material tests an intended texture may produce an unintended look.",
+        "fr": "Les gros plans amplifient irrégularités et reflets ; sans essais de matières, la texture voulue peut produire un rendu inattendu.",
+        "pt": "Grandes planos ampliam irregularidades e reflexos; sem testes de materiais, a textura desejada pode produzir um aspeto inesperado."
+      },
+      "substance-design/alternative-b": {
+        "nb": "Bokstavelig geografi kan begrense en kulisse der proporsjoner og gjentakelser uttrykker karakterens opplevelse fremfor et realistisk sted.",
+        "en": "Literal geography can constrain a set where proportions and repetitions express a character’s experience rather than a realistic location.",
+        "fr": "Une géographie littérale peut limiter un décor dont proportions et répétitions expriment une expérience subjective plutôt qu’un lieu réaliste.",
+        "pt": "Geografia literal pode limitar um cenário cujas proporções e repetições exprimem uma experiência subjetiva em vez de um local realista."
+      },
+      "substance-effects/alternative-a": {
+        "nb": "Skadelige prosedyrer setter mennesker i fare uten å være nødvendige for et troverdig filmuttrykk; velg ufarlige modeller og godkjente visuelle metoder.",
+        "en": "Harmful procedures endanger people without being necessary for convincing imagery; use harmless models and approved visual methods.",
+        "fr": "Des procédés nocifs mettent des personnes en danger sans être nécessaires à une image convaincante ; privilégiez maquettes inoffensives et méthodes validées.",
+        "pt": "Procedimentos nocivos põem pessoas em risco sem serem necessários a imagens convincentes; use maquetes inofensivas e métodos aprovados."
+      },
+      "substance-effects/alternative-b": {
+        "nb": "Praktiske elementer kan fortsatt kreve digital sammenstilling, kontinuitetsjustering og fargearbeid; en felles overleveringsplan forebygger misforståelser.",
+        "en": "Practical elements may still require digital compositing, continuity adjustments and color work; a shared handoff plan prevents misunderstandings.",
+        "fr": "Des éléments physiques peuvent nécessiter compositing, corrections de raccord et étalonnage ; un transfert coordonné évite les malentendus.",
+        "pt": "Elementos físicos podem exigir composição digital, ajustes de continuidade e correção cromática; uma entrega coordenada evita equívocos."
+      },
+      "substance-sound/alternative-a": {
+        "nb": "Musikk som ikke vurderes mot klipp og bevegelse kan skape utilsiktede rytmiske konflikter eller svekke scenens tone.",
+        "en": "Music untested against editing and movement can create unintended rhythmic conflicts or weaken the scene’s tone.",
+        "fr": "Une musique non testée avec montage et mouvement peut créer des conflits rythmiques involontaires ou affaiblir le ton de la scène.",
+        "pt": "Música não testada com montagem e movimento pode criar conflitos rítmicos involuntários ou enfraquecer o tom da cena."
+      },
+      "substance-sound/alternative-b": {
+        "nb": "Uforanderlige lydinnslag kan gjøre motivets utvikling mindre lesbar; varierende varighet og dynamikk kan markere endret dramatisk funksjon.",
+        "en": "Unchanging cues can obscure a motif’s development; varying duration and dynamics can mark its changing dramatic function.",
+        "fr": "Des interventions sonores immuables peuvent masquer l’évolution du motif ; durée et dynamique variables signalent une fonction dramatique nouvelle.",
+        "pt": "Intervenções sonoras invariáveis podem ocultar a evolução do motivo; variar duração e dinâmica assinala mudanças de função dramática."
+      }
+    }
+  },
+  "scenario_anora_2024": {
+    "reflection": {
+      "nb": "Hvordan kan stedets farger, flerspråklig dialog og overlappende stemmer forme både nærhet og oversikt i en scene?",
+      "en": "How can location colors, multilingual dialogue and overlapping voices shape both intimacy and clarity in a scene?",
+      "fr": "Comment couleurs du lieu, dialogue multilingue et voix superposées façonnent-ils à la fois proximité et clarté dans une scène ?",
+      "pt": "Como podem cores do local, diálogo multilingue e vozes sobrepostas moldar proximidade e clareza numa cena?"
+    },
+    "reference": {
+      "nb": "Planlegg en samtykkebasert gruppesamtale i et kjent rom, prøv utsnitt etter befaring, før oversettelseslogg og sammenlign to dialogmikser.",
+      "en": "Plan a consensual group conversation in a familiar room, test framing after scouting, keep a translation log and compare two dialogue mixes.",
+      "fr": "Préparez une conversation de groupe consentie dans un lieu familier, testez les cadres après repérage, tenez un registre de traduction et comparez deux mixages de dialogue.",
+      "pt": "Planeie uma conversa de grupo consentida num espaço familiar, teste enquadramentos após visita, mantenha registo de tradução e compare duas misturas de diálogo."
+    },
+    "consequences": {
+      "anora-location/alternative-a": {
+        "nb": "En ferdig vinkelplan kan vise seg ubrukelig når rommets siktlinjer, speil og refleksjoner først blir kjent under opptak.",
+        "en": "A fixed angle plan may prove unusable when the room’s sightlines, mirrors and reflections are discovered only during shooting.",
+        "fr": "Un plan d’angles figé peut devenir inutilisable si lignes de regard, miroirs et reflets ne sont découverts qu’au tournage.",
+        "pt": "Um plano fixo de ângulos pode revelar-se inutilizável se linhas de visão, espelhos e reflexos só forem descobertos durante a rodagem."
+      },
+      "anora-location/alternative-b": {
+        "nb": "Virkelige rom har allerede visuelle mønstre; uten samordning kan møbler, kostymer og lys konkurrere om oppmerksomheten.",
+        "en": "Real locations already have visual patterns; without coordination, furniture, costumes and lighting may compete for attention.",
+        "fr": "Les lieux réels ont déjà des motifs visuels ; sans coordination, meubles, costumes et lumière peuvent se disputer l’attention.",
+        "pt": "Locais reais já têm padrões visuais; sem coordenação, mobiliário, figurinos e luz podem competir pela atenção."
+      },
+      "anora-languages/alternative-a": {
+        "nb": "Undertekster kan komprimere ordspill, register og tone; språklig gjennomgang bidrar til å bevare intensjon og karakterrelasjoner.",
+        "en": "Subtitles may compress wordplay, register and tone; language review helps preserve intention and character relationships.",
+        "fr": "Les sous-titres peuvent condenser jeux de mots, registre et ton ; une revue linguistique aide à préserver intentions et relations.",
+        "pt": "Legendas podem condensar jogos de palavras, registo e tom; revisão linguística ajuda a preservar intenções e relações."
+      },
+      "anora-languages/alternative-b": {
+        "nb": "Slettede dialognotater fjerner begrunnelser for oversettelser og kan føre til at en alternativ tagning endrer meningen uten at klipperen oppdager det.",
+        "en": "Deleted dialogue notes erase translation rationale and may let an alternative take change meaning without the editor noticing.",
+        "fr": "La suppression des notes efface les raisons des traductions et peut laisser une autre prise modifier le sens à l’insu du monteur.",
+        "pt": "Eliminar notas de diálogo apaga razões das traduções e pode permitir que outra tomada mude o sentido sem o editor notar."
+      },
+      "anora-dialogue/alternative-a": {
+        "nb": "Fullstendig fjernet stedslyd kan svekke følelsen av et bebodd rom og gjøre overganger mellom dialogtagninger mer merkbare.",
+        "en": "Removing all location sound can weaken the sense of an inhabited space and make transitions between dialogue takes more noticeable.",
+        "fr": "Supprimer tout son du lieu peut affaiblir l’impression d’un espace habité et rendre les raccords de dialogue plus perceptibles.",
+        "pt": "Remover todo o som local pode enfraquecer a sensação de um espaço habitado e tornar transições entre tomadas mais percetíveis."
+      },
+      "anora-dialogue/alternative-b": {
+        "nb": "Lik prioritet til alle stemmer kan maskere replikken som bærer scenens vendepunkt; en fleksibel miks kan bevare både kaos og forståelighet.",
+        "en": "Equal priority for every voice may mask the line carrying the scene’s turning point; a flexible mix can preserve both chaos and intelligibility.",
+        "fr": "Une priorité égale pour toutes les voix peut masquer la réplique décisive ; un mixage souple préserve chaos et intelligibilité.",
+        "pt": "Prioridade igual para todas as vozes pode mascarar a fala decisiva; uma mistura flexível preserva caos e inteligibilidade."
+      }
+    }
+  },
+  "scenario_living_in_bondage_1992": {
+    "reflection": {
+      "nb": "Hvordan kan opptaksøkonomi, direkte distribusjon og presis kreditering påvirke hvilke filmprosjekter som lar seg gjennomføre?",
+      "en": "How can acquisition economics, direct distribution and accurate credits influence which film projects become feasible?",
+      "fr": "Comment économie de captation, distribution directe et crédits précis influencent-ils la faisabilité des projets de film ?",
+      "pt": "Como podem economia de captação, distribuição direta e créditos precisos influenciar a viabilidade de projetos cinematográficos?"
+    },
+    "reference": {
+      "nb": "Lag to fiktive mikrobudsjetter med ulike opptaksformater, planlegg direkteutgivelse og skill finansiering, kreative roller og distribusjon i en bidragslogg.",
+      "en": "Create two fictional microbudgets with different capture formats, plan a direct release and distinguish financing, creative roles and distribution in a contribution log.",
+      "fr": "Créez deux microbudgets fictifs aux formats distincts, planifiez une sortie directe et distinguez financement, métiers créatifs et distribution dans un registre.",
+      "pt": "Crie dois micro-orçamentos fictícios com formatos distintos, planeie lançamento direto e distinga financiamento, papéis criativos e distribuição num registo."
+    },
+    "consequences": {
+      "bondage-format/alternative-a": {
+        "nb": "Et dyrere format kan legge beslag på midler som ellers ville finansiert innspilling, lydarbeid og distribusjon, selv om det har andre estetiske kvaliteter.",
+        "en": "A costlier format may consume funds otherwise available for shooting, sound and distribution even if it has other aesthetic qualities.",
+        "fr": "Un format plus coûteux peut absorber des moyens destinés au tournage, au son et à la distribution, malgré d’autres qualités esthétiques.",
+        "pt": "Um formato mais caro pode consumir fundos destinados à rodagem, som e distribuição, apesar de outras qualidades estéticas."
+      },
+      "bondage-format/alternative-b": {
+        "nb": "Lavere opptakskostnader reduserer bare én del av risikoen; etterspørsel, tilgjengelighet og distribusjonsarbeid er fortsatt avgjørende for resultatet.",
+        "en": "Lower acquisition costs reduce only one part of risk; demand, accessibility and distribution work remain crucial to outcomes.",
+        "fr": "Des coûts de captation réduits ne diminuent qu’une partie du risque ; demande, accessibilité et distribution restent déterminantes.",
+        "pt": "Custos menores de captação reduzem apenas uma parte do risco; procura, acessibilidade e distribuição continuam decisivas."
+      },
+      "bondage-distribution/alternative-a": {
+        "nb": "Et rent kinobudsjett kan overse kopiering, markedsføring og salgskanaler som er nødvendige ved direkte videoutgivelse.",
+        "en": "A theatrical-only budget may overlook duplication, marketing and sales channels needed for direct video release.",
+        "fr": "Un budget exclusivement destiné aux salles peut négliger duplication, promotion et circuits de vente nécessaires à la sortie vidéo directe.",
+        "pt": "Um orçamento apenas para salas pode ignorar duplicação, promoção e canais de venda necessários ao lançamento direto em vídeo."
+      },
+      "bondage-distribution/alternative-b": {
+        "nb": "Distribusjon og regi innebærer forskjellige oppgaver og ansvar; å slå dem sammen kan skjule hvem som faktisk gjorde kreative valg.",
+        "en": "Distribution and directing involve different tasks and responsibilities; conflating them can obscure who actually made creative choices.",
+        "fr": "Distribution et réalisation impliquent des tâches et responsabilités distinctes ; les confondre peut masquer les véritables choix créatifs.",
+        "pt": "Distribuição e realização envolvem tarefas e responsabilidades distintas; confundi-las pode ocultar quem fez escolhas criativas."
+      },
+      "bondage-roles/alternative-a": {
+        "nb": "Finansiell eller kommersiell medvirkning erstatter ikke manus-, regi- og andre dokumenterte bidrag; ensidig kreditering gir en skjev produksjonshistorie.",
+        "en": "Financial or commercial participation does not replace writing, directing and other documented contributions; one-sided credits distort production history.",
+        "fr": "Une participation financière ou commerciale ne remplace pas scénario, réalisation et autres contributions documentées ; des crédits unilatéraux faussent l’histoire.",
+        "pt": "Participação financeira ou comercial não substitui argumento, realização e outros contributos documentados; créditos unilaterais distorcem a história."
+      },
+      "bondage-roles/alternative-b": {
+        "nb": "Et anslag beskriver forventninger eller usikre historiske opplysninger, ikke nødvendigvis faktiske utgifter; feilmerking kan skape falsk økonomisk presisjon.",
+        "en": "An estimate describes expectations or uncertain historical information, not necessarily actual expenses; mislabeling can create false financial precision.",
+        "fr": "Une estimation décrit des attentes ou données historiques incertaines, pas nécessairement les dépenses réelles ; la confondre crée une fausse précision.",
+        "pt": "Uma estimativa descreve expectativas ou informação histórica incerta, não necessariamente despesas reais; confundi-la cria falsa precisão."
+      }
+    }
+  },
+  "scenario_birds_of_passage_2018": {
+    "reflection": {
+      "nb": "Hvordan kan lokalt kultursamarbeid, sjangerperspektiv og plassering i bildet påvirke representasjonen av et fellesskap?",
+      "en": "How can local cultural collaboration, genre perspective and placement in the frame affect the representation of a community?",
+      "fr": "Comment collaboration culturelle locale, perspective de genre et placement dans le cadre influencent-ils la représentation d’une communauté ?",
+      "pt": "Como podem colaboração cultural local, perspetiva de género narrativo e posição no quadro afetar a representação de uma comunidade?"
+    },
+    "reference": {
+      "nb": "Lag en fiktiv researchplan med avtalte bidrag, skriv to perspektiver på en oppdiktet konflikt og sammenlign statiske utsnitt av et nøytralt landskap.",
+      "en": "Create a fictional research plan with agreed contributions, write two perspectives on an invented conflict and compare static framings of a neutral landscape.",
+      "fr": "Créez un plan de recherche fictif aux contributions convenues, écrivez deux perspectives sur un conflit inventé et comparez des cadres fixes d’un paysage neutre.",
+      "pt": "Crie um plano fictício de pesquisa com contributos acordados, escreva duas perspetivas de um conflito inventado e compare enquadramentos fixos de uma paisagem neutra."
+    },
+    "consequences": {
+      "birdswayuu-community/alternative-a": {
+        "nb": "Ritualer kan ha spesifikke sosiale og historiske betydninger; å redusere dem til pynt kan forvrenge sammenhengen og gjøre representasjonen stereotyp.",
+        "en": "Rituals may have specific social and historical meanings; reducing them to decoration can distort context and create stereotypes.",
+        "fr": "Les rituels peuvent avoir des significations sociales et historiques précises ; les réduire au décor risque de déformer le contexte et de créer des stéréotypes.",
+        "pt": "Rituais podem ter significados sociais e históricos específicos; reduzi-los a decoração pode distorcer contexto e gerar estereótipos."
+      },
+      "birdswayuu-community/alternative-b": {
+        "nb": "Oppdiktede skikker som fremstilles som virkelige kan villede publikum og undergrave lokalsamfunnets mulighet til å påvirke egen representasjon.",
+        "en": "Invented customs presented as real may mislead viewers and undermine a community’s ability to influence its own representation.",
+        "fr": "Des coutumes inventées présentées comme réelles peuvent tromper le public et affaiblir la capacité d’une communauté à agir sur sa représentation.",
+        "pt": "Costumes inventados apresentados como reais podem enganar o público e enfraquecer a capacidade de uma comunidade influenciar a própria representação."
+      },
+      "birdswayuu-genre/alternative-a": {
+        "nb": "Et ensidig perspektiv kan skjule andre karakterers handlingsrom og gjøre sosiale maktforhold mindre forståelige i sjangerfortellingen.",
+        "en": "A one-sided perspective may obscure other characters’ agency and make social power relationships less intelligible within the genre narrative.",
+        "fr": "Un point de vue unilatéral peut masquer la capacité d’action d’autres personnages et rendre les rapports de pouvoir moins lisibles dans le récit de genre.",
+        "pt": "Uma perspetiva unilateral pode ocultar a agência de outras personagens e tornar relações de poder menos compreensíveis na narrativa de género."
+      },
+      "birdswayuu-genre/alternative-b": {
+        "nb": "Kostymer alene endrer ikke sjangerens forventninger til årsak, konflikt og perspektiv; strukturelle valg må også undersøkes.",
+        "en": "Costumes alone do not change genre expectations about causality, conflict and viewpoint; structural choices must also be examined.",
+        "fr": "Les costumes seuls ne changent pas les attentes du genre concernant causalité, conflit et point de vue ; les choix structurels doivent aussi être étudiés.",
+        "pt": "Figurinos por si só não alteram expectativas de género sobre causalidade, conflito e perspetiva; escolhas estruturais também devem ser examinadas."
+      },
+      "birdswayuu-frame/alternative-a": {
+        "nb": "Ubegrunnet kamerabevegelse kan trekke oppmerksomheten bort fra relasjoner mellom kropp, avstand og landskap som et rolig utsnitt kan synliggjøre.",
+        "en": "Unmotivated camera movement can distract from relationships between bodies, distance and landscape that a still frame can reveal.",
+        "fr": "Un mouvement caméra sans motif peut détourner l’attention des relations entre corps, distance et paysage qu’un cadre fixe révèle.",
+        "pt": "Movimento de câmara sem motivo pode desviar atenção das relações entre corpos, distância e paisagem reveladas por um quadro fixo."
+      },
+      "birdswayuu-frame/alternative-b": {
+        "nb": "Et bredt bilde gir mer plass, men plasserer ikke automatisk karakterene slik at deres relasjoner og handlinger blir lesbare.",
+        "en": "A wide frame provides more space but does not automatically place characters so their relationships and actions are readable.",
+        "fr": "Un cadre large offre davantage d’espace sans placer automatiquement les personnages de manière à rendre relations et actions lisibles.",
+        "pt": "Um quadro amplo oferece mais espaço mas não posiciona automaticamente personagens de modo a tornar relações e ações legíveis."
+      }
+    }
+  },
+  "scenario_the_motorcycle_diaries_2004": {
+    "reflection": {
+      "nb": "Hvordan kan ruteresearch, kildebevisst adaptasjon og fleksibelt stedsfoto forme utviklingen til en fiktiv reisende?",
+      "en": "How can route research, source-aware adaptation and flexible location photography shape a fictional traveler’s development?",
+      "fr": "Comment recherche d’itinéraire, adaptation attentive aux sources et photographie souple des lieux façonnent-elles l’évolution d’un voyageur fictif ?",
+      "pt": "Como podem pesquisa de percurso, adaptação atenta às fontes e fotografia flexível de locais moldar a evolução de um viajante fictício?"
+    },
+    "reference": {
+      "nb": "Planlegg en trygg lokal reise med tre stopp, skill dokumenterte observasjoner fra fiktive møter, og prøv to eksponeringer i en samtykkebasert utendørsscene.",
+      "en": "Plan a safe local journey with three stops, separate documented observations from fictional encounters and test two exposures in a consensual outdoor scene.",
+      "fr": "Planifiez un trajet local sûr avec trois arrêts, distinguez observations documentées et rencontres fictives, puis testez deux expositions dans une scène extérieure consentie.",
+      "pt": "Planeie um percurso local seguro com três paragens, separe observações documentadas de encontros fictícios e teste duas exposições numa cena exterior consentida."
+    },
+    "consequences": {
+      "motorcycle-route/alternative-a": {
+        "nb": "En adaptasjon kan komprimere eller konstruere møter; å behandle alle som dokumenterte hendelser skjuler filmens narrative bearbeiding.",
+        "en": "An adaptation may compress or invent encounters; treating all as documented events obscures the film’s narrative construction.",
+        "fr": "Une adaptation peut condenser ou inventer des rencontres ; les traiter toutes comme documentées masque la construction narrative du film.",
+        "pt": "Uma adaptação pode condensar ou inventar encontros; tratá-los todos como documentados oculta a construção narrativa do filme."
+      },
+      "motorcycle-route/alternative-b": {
+        "nb": "Fastlåste steder kan hindre at nye observasjoner, avstander og lokale forhold forbedrer manusets romlige og dramaturgiske sammenheng.",
+        "en": "Fixed locations may prevent new observations, distances and local conditions from improving the screenplay’s spatial and dramatic coherence.",
+        "fr": "Des lieux figés peuvent empêcher observations, distances et conditions locales d’améliorer la cohérence spatiale et dramatique du scénario.",
+        "pt": "Locais fixos podem impedir novas observações, distâncias e condições locais de melhorar coerência espacial e dramática do argumento."
+      },
+      "motorcycle-adapt/alternative-a": {
+        "nb": "Å tilskrive nyskrevne replikker til dagbøkene gir fiksjonen uriktig dokumentarisk autoritet og gjør kildekritisk lesning vanskeligere.",
+        "en": "Attributing newly written lines to diaries gives fiction false documentary authority and makes source-critical reading harder.",
+        "fr": "Attribuer des répliques nouvelles aux journaux donne à la fiction une fausse autorité documentaire et complique la lecture critique des sources.",
+        "pt": "Atribuir falas novas aos diários dá à ficção falsa autoridade documental e dificulta leitura crítica das fontes."
+      },
+      "motorcycle-adapt/alternative-b": {
+        "nb": "Et senere omdømme kan overskygge samtidige erfaringer, usikkerhet og relasjoner; karakterens utvikling risikerer å fremstå som forutbestemt.",
+        "en": "A later reputation can overshadow contemporary experiences, uncertainty and relationships; character development may appear predetermined.",
+        "fr": "Une réputation ultérieure peut éclipser expériences, incertitudes et relations de l’époque ; l’évolution du personnage risque de paraître prédéterminée.",
+        "pt": "Reputação posterior pode ocultar experiências, incertezas e relações da época; evolução da personagem pode parecer predeterminada."
+      },
+      "motorcycle-location/alternative-a": {
+        "nb": "Opptak uten vurdering av samtykke og personvern kan utsette forbipasserende for uønsket identifisering og skade tilliten til produksjonen.",
+        "en": "Filming without considering consent and privacy can expose bystanders to unwanted identification and damage trust in the production.",
+        "fr": "Filmer sans considérer consentement et vie privée peut exposer des passants à une identification non souhaitée et nuire à la confiance.",
+        "pt": "Filmar sem considerar consentimento e privacidade pode expor transeuntes a identificação indesejada e prejudicar a confiança na produção."
+      },
+      "motorcycle-location/alternative-b": {
+        "nb": "Skiftende vær og refleksjoner kan gi store eksponeringsforskjeller selv i naturlig lys; prøver bidrar til konsistent gjengivelse og bevarte detaljer.",
+        "en": "Changing weather and reflections can produce large exposure differences even in natural light; tests help preserve detail and consistent rendering.",
+        "fr": "Météo changeante et reflets peuvent créer de grands écarts d’exposition même en lumière naturelle ; les essais préservent détail et cohérence.",
+        "pt": "Tempo variável e reflexos podem gerar grandes diferenças de exposição mesmo com luz natural; testes preservam detalhe e consistência."
+      }
+    }
+  },
+  "scenario_the_lunchbox_2013": {
+    "reflection": {
+      "nb": "Hvordan kan en hverdagsgjenstand, byens logistikk og presise miljølyder drive en intim fortelling fremover?",
+      "en": "How can an everyday object, urban logistics and specific ambient sounds propel an intimate narrative?",
+      "fr": "Comment un objet quotidien, la logistique urbaine et des sons ambiants précis font-ils avancer un récit intime ?",
+      "pt": "Como podem um objeto quotidiano, logística urbana e sons ambientais específicos impulsionar uma narrativa íntima?"
+    },
+    "reference": {
+      "nb": "Skriv en egen historie om en gjenstand på vandring, tegn en fiktiv leveringskjede, prøv to trygge stedsutsnitt og katalogiser egne miljølydopptak.",
+      "en": "Write an original story about a traveling object, map a fictional delivery chain, test two safe location framings and catalog your own ambient recordings.",
+      "fr": "Écrivez un récit original sur un objet en circulation, dessinez une chaîne de livraison fictive, testez deux cadres sûrs et cataloguez vos prises d’ambiance.",
+      "pt": "Escreva uma história própria sobre um objeto em circulação, desenhe uma cadeia de entrega fictícia, teste dois enquadramentos seguros e catalogue gravações ambientais próprias."
+    },
+    "consequences": {
+      "lunchbox-object/alternative-a": {
+        "nb": "Private meldinger kan avsløre personopplysninger og fortrolige forhold; oppdiktet materiale og samtykke beskytter deltakerne uten å stanse researchen.",
+        "en": "Private messages may reveal personal information and confidential relationships; fictional material and consent protect participants without stopping research.",
+        "fr": "Des messages privés peuvent révéler des données et relations confidentielles ; fiction et consentement protègent les participants sans empêcher la recherche.",
+        "pt": "Mensagens privadas podem revelar dados pessoais e relações confidenciais; ficção e consentimento protegem participantes sem impedir a pesquisa."
+      },
+      "lunchbox-object/alternative-b": {
+        "nb": "Uten forståelse av logistikkens rutiner kan en gjenstands reise fremstå vilkårlig og svekke troverdigheten til historiens årsakssammenheng.",
+        "en": "Without understanding logistical routines, an object’s journey may seem arbitrary and weaken the credibility of the story’s causality.",
+        "fr": "Sans comprendre les routines logistiques, le trajet de l’objet peut sembler arbitraire et fragiliser la crédibilité des liens de causalité.",
+        "pt": "Sem compreender rotinas logísticas, o percurso do objeto pode parecer arbitrário e enfraquecer a credibilidade da causalidade narrativa."
+      },
+      "lunchbox-city/alternative-a": {
+        "nb": "Antakelsen om studioopptak skjuler forskjellen mellom kontrollerte kulisser og faktiske byrom med skiftende lys, trafikk og menneskelig aktivitet.",
+        "en": "Assuming studio shooting obscures the difference between controlled sets and real urban spaces with changing light, traffic and human activity.",
+        "fr": "Supposer un tournage en studio masque la différence entre décors contrôlés et lieux urbains aux lumières, circulations et activités changeantes.",
+        "pt": "Presumir filmagem em estúdio oculta a diferença entre cenários controlados e espaços urbanos com luz, trânsito e atividade variáveis."
+      },
+      "lunchbox-city/alternative-b": {
+        "nb": "Uten stedsforberedelse kan uventet støy, lysendringer og begrenset plass gjøre planlagte utsnitt vanskelige å gjennomføre.",
+        "en": "Without location preparation, unexpected noise, changing light and limited space may make planned framings difficult to execute.",
+        "fr": "Sans préparation du lieu, bruit inattendu, variations lumineuses et manque d’espace peuvent compliquer les cadrages prévus.",
+        "pt": "Sem preparação do local, ruído imprevisto, luz variável e espaço limitado podem dificultar enquadramentos planeados."
+      },
+      "lunchbox-ambience/alternative-a": {
+        "nb": "Ett generisk trafikkspor kan viske ut forskjellen mellom kontor, gate og leveringspunkt, og redusere lydens evne til å orientere publikum.",
+        "en": "One generic traffic track can erase distinctions between office, street and delivery point, reducing sound’s ability to orient viewers.",
+        "fr": "Une piste de circulation générique peut effacer les différences entre bureau, rue et point de livraison, réduisant le pouvoir d’orientation du son.",
+        "pt": "Uma pista genérica de trânsito pode apagar diferenças entre escritório, rua e ponto de entrega, reduzindo a capacidade orientadora do som."
+      },
+      "lunchbox-ambience/alternative-b": {
+        "nb": "Råopptak varierer i nivå, perspektiv og støy; uten utvalg og miks kan miljølyden konkurrere med dialog eller skape ujevne overganger.",
+        "en": "Raw recordings vary in level, perspective and noise; without selection and mixing, ambience may compete with dialogue or create uneven transitions.",
+        "fr": "Les prises brutes varient en niveau, perspective et bruit ; sans sélection ni mixage, l’ambiance peut concurrencer le dialogue ou créer des raccords irréguliers.",
+        "pt": "Gravações brutas variam em nível, perspetiva e ruído; sem seleção e mistura, ambiente pode competir com diálogo ou criar transições irregulares."
+      }
+    }
   }
 };
 
