@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 176);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 176);
+  assert.equal(filmCoverArchiveSources.length, 184);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 184);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -218,4 +218,15 @@ test("FilmCover 6.0 preserves archive copyright, catalogue provenance and film i
   assert.ok(getFilmCoverArchiveSource("scenario_my_beautiful_laundrette_1985")?.edition.includes("Italian"));
   assert.equal(getFilmCoverArchiveSource("scenario_shes_gotta_have_it_2017"), undefined);
   assert.equal(getFilmCoverArchiveSource("scenario_missing_2023"), undefined);
+});
+
+test("FilmCover 6.1 distinguishes national editions, landscape posters and distributor press materials", () => {
+  for (const id of ["scenario_mephisto_1981","scenario_yellow_earth_1984","scenario_yeelen_1987","scenario_fire_1996","scenario_sankofa_1993","scenario_shiri_1999","scenario_the_idiots_1998","scenario_hyenas_1992"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_yellow_earth_1984")?.credit, "Wiesław Wałkuski");
+  assert.ok(getFilmCoverArchiveSource("scenario_yeelen_1987")?.evidence.includes("landscape"));
+  assert.equal(getFilmCoverArchiveSource("scenario_shiri_2002"), undefined);
+  assert.ok(getFilmCoverArchiveSource("scenario_hyenas_1992")?.evidence.includes("Hi-Res Poster"));
 });

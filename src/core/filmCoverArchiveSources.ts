@@ -1592,6 +1592,78 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "New Wave Creative",
     "rights": "unverified",
     "evidence": "Catalogue lists 1959 x 2906 pixels; distinct from 1977 Star Wars. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_mephisto_1981",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1982/mephisto.html",
+    "edition": "Catalogue release 1982; added September 2003",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies Istvan Szabo's film and 994 x 1500 pixels. Retain canonical 1981 film identity. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_yellow_earth_1984",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/39379/yellow-earth-original-1986-polish-b1-movie-poster",
+    "edition": "1986 Polish B1; item 39379",
+    "credit": "Wiesław Wałkuski",
+    "rights": "unverified",
+    "evidence": "Dealer identifies original Polish poster, approximately 27 x 39 inches, for the 1984 film. Digital dimensions unknown. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_yeelen_1987",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/61069/yeelen-original-1987-british-quad-movie-poster",
+    "edition": "1987 British quad; item 61069",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Dealer identifies original British landscape poster, approximately 30 x 40 inches. Not a portrait cover; no digital dimensions established. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_fire_1996",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1996/fire.html",
+    "edition": "Variant 1 of 2; catalogue added February 2012",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1976 x 3000 pixels. Variant 2 has separate design credit and must not be conflated. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_sankofa_1993",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1993/sankofa.html",
+    "edition": "Catalogue poster; added November 2023",
+    "credit": "Eileen Steinbach",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies designer and 1011 x 1500 pixels. Original print date unverified. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_shiri_1999",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2002/shiri_ver2.html",
+    "edition": "Variant 2 of 2; catalogue release 2002, added June 2006",
+    "credit": "cold open",
+    "rights": "unverified",
+    "evidence": "Catalogue identifies 809 x 1200 pixels and design credit. Retain canonical 1999 Korean film year. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_idiots_1998",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/14140/the-idiots-original-1999-polish-b1-movie-poster",
+    "edition": "1999 Polish B1; item 14140",
+    "credit": "Wiesław Wałkuski",
+    "rights": "unverified",
+    "evidence": "Dealer identifies artist and original Polish poster, approximately 27 x 38 inches, for Lars von Trier's 1998 film. Digital dimensions unknown. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_hyenas_1992",
+    "provider": "Kino Lorber",
+    "url": "https://kinolorber.com/film/hyenas_1",
+    "edition": "Distributor press poster; exact edition unverified",
+    "credit": "Kino Lorber (provider)",
+    "rights": "unverified",
+    "evidence": "Official theatrical distributor explicitly lists Hi-Res Poster in Press & Promotion for the 1992 film and its 2018 restoration. Pixel dimensions not supplied; not a general reuse licence. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {
