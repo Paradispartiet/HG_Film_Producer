@@ -2672,6 +2672,276 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Designer not identified",
     "rights": "unverified",
     "evidence": "Catalogue lists 1060 x 1500 pixels; dimensions not independently measured. Austrian film. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/misc/2014/en_duva_satt_pa_en_gren_och_funderade_pa_tillvaron.html",
+    "edition": "Variant 1 of 4; January 2015",
+    "credit": "Mert Güner",
+    "rights": "unverified",
+    "evidence": "1050 x 1500 / 2100 x 3000 pixels. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_tangerines_2013",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/misc/2013/mandariinid.html",
+    "edition": "Variant 1 of 4",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "1013 x 1500 / 2026 x 3000 pixels. Mandariinid, not Tangerine (2015). Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_rams_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/iceland/2015/hrutar.html",
+    "edition": "Variant 1 of 3",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "1050 x 1500 / 1985 x 2835 pixels. Hrútar. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_psychobitch_2019",
+    "provider": "Festival Scope Pro",
+    "url": "https://pro.festivalscope.com/film/psychobitch-1-1",
+    "edition": "Festival catalogue poster",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Poster identified; Martin Lund, Norway, 2019; pixel dimensions not supplied. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_blindness_2008",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2008/blindness.html",
+    "edition": "Variant 1 of 10",
+    "credit": "Concept Arts",
+    "rights": "unverified",
+    "evidence": "1009 x 1500 pixels. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_house_that_jack_built_2018",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/denmark/2018/house_that_jack_built.html",
+    "edition": "Variant 1 of 12",
+    "credit": "The Einstein Couple",
+    "rights": "unverified",
+    "evidence": "1014 x 1500 / 1970 x 2914 pixels. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_don_t_look_up_2021",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2021/dont_look_up.html",
+    "edition": "Variant 1 of 14",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Pixel dimensions not supplied. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_happy_as_lazzaro_2018",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/italy/2018/lazzaro_felice.html",
+    "edition": "Variant 1 of 3",
+    "credit": "Alter Adv",
+    "rights": "unverified",
+    "evidence": "1050 x 1500 / 1400 x 2000 pixels. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_taxi_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/iran/2015/taxi.html",
+    "edition": "Variant 1 of 2; May 2015",
+    "credit": "Le Cercle Noir",
+    "rights": "unverified",
+    "evidence": "1104 x 1500 / 1772 x 2407 pixels. Taxi Teheran, Jafar Panahi. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_on_body_and_soul_2017",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/hungary/2017/testrol_es_lelekrol_ver4.html",
+    "edition": "Variant 4 of 4; February 2018",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "1013 x 1500 / 1500 x 2222 pixels. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_filmworker_2017",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2018/filmworker.html",
+    "edition": "Catalogue poster; April 2018",
+    "credit": "Adrian Curry",
+    "rights": "unverified",
+    "evidence": "1013 x 1500 / 1382 x 2047 pixels. Catalogue year 2018 differs from canonical festival year 2017. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_man_without_a_past_2002",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2002/man_without_a_past.html",
+    "edition": "Catalogue poster; February 2006",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "834 x 1188 pixels; Aki Kaurismäki. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_road_warrior_1981",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1981/mad_max_two_the_road_warrior_ver4.html",
+    "edition": "Variant 4 of 8; November 2005",
+    "credit": "Rudy Obrero (illustration)",
+    "rights": "unverified",
+    "evidence": "989 x 1500 / 1944 x 2947 pixels; Mad Max 2, George Miller. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_mesrine_killer_instinct_2008",
+    "provider": "Original Film Poster",
+    "url": "https://www.originalposter.co.uk/products/mesrine-part-1-killer-instinct",
+    "edition": "UK quad, part 1",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Seller describes original 30 x 40 inch landscape poster; pixel dimensions not supplied; distinct from part 2. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_mesrine_public_enemy_no_1_2008",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/france/2008/mesrine.html",
+    "edition": "Variant 1 of 4; November 2008",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "1101 x 1500 pixels; L’ennemi public n° 1, Jean-François Richet. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_antonia_s_line_1995",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/1715/antonias-line-original-1995-us-one-sheet-movie-poster",
+    "edition": "1995 US one sheet, item 1715",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "27 x 41 inches; pixel dimensions not supplied. Marleen Gorris. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_kitchen_stories_2003",
+    "provider": "GoldPoster",
+    "url": "https://www.goldposter.com/movie/902126/",
+    "edition": "Film poster gallery, four variants",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Gallery lists portrait variants at 1000 x 1500 / 1012 x 1500 pixels; no single edition selected. Bent Hamer. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_last_life_in_the_universe_2003",
+    "provider": "OutNow",
+    "url": "https://outnow.ch/en/Movies/2003/LastLifeInTheUniverse/Images/027",
+    "edition": "Poster, gallery image 27",
+    "credit": "Designer not identified",
+    "rights": "restricted",
+    "evidence": "Artwork explicitly marked copyright studio/producer; pixel dimensions not supplied. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_bombon_el_perro_2004",
+    "provider": "Rendezvous Cinema",
+    "url": "https://www.rendezvouscinema.com/en-us/products/bombon-el-perro-b-italian-fotobusta-poster-juan-villegas-walter-donado-2004",
+    "edition": "Italian fotobusta, 2004",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "14 x 20 inch release material; pixel dimensions not supplied. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_noi_the_albino_2003",
+    "provider": "Rendezvous Cinema",
+    "url": "https://www.rendezvouscinema.com/products/noi-the-albino-italian-locandina-poster-tomas-lemarquis-2003",
+    "edition": "Italian locandina, 2003",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Print size ranges 25 x 12 to 28 x 13.5 inches; pixel dimensions not supplied. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_a_somewhat_gentle_man_2010",
+    "provider": "Film Europe",
+    "url": "https://filmeurope.cz/en/movies/a-somewhat-gentle-man",
+    "edition": "Distributor marketing material",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "2010 film page offers poster and photos in downloads; pixel dimensions not supplied. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_my_skinny_sister_2015",
+    "provider": "CineImage",
+    "url": "https://cineimage.ch/film/myskinnysister/",
+    "edition": "Distributor artwork, Poster SKINNY_low res 1.jpg",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "500 x 707 pixels; First Hand Films. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_adam_s_apples_2005",
+    "provider": "CineImage",
+    "url": "https://www.cineimage.ch/film/adamsapples/",
+    "edition": "German-language artwork, Adams_Plakat_dt.jpg",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "1061 x 1500 pixels; DCM Film Distribution. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_taxidermia_2006",
+    "provider": "Movie Poster Shop",
+    "url": "https://www.moviepostershop.com/taxidermia-movie-poster-2006",
+    "edition": "Style A, item EB84100",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "11 x 17 inch poster; pixel dimensions not supplied. György Pálfi. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_drifters_2015",
+    "provider": "Nordic Posters",
+    "url": "https://www.nordicposters.com/movieposter/Peter-Gr%EF%BF%BDnlund-posters",
+    "edition": "Swedish theatrical poster, Tjuvheder",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "70 x 100 cm, printed 2015; pixel dimensions not supplied. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_measure_of_a_man_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/france/2015/la_loi_du_marche.html",
+    "edition": "Catalogue poster; April 2016",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "1052 x 1500 pixels; La loi du marché. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_virgin_mountain_2015",
+    "provider": "Filmposter-Archiv",
+    "url": "https://www.filmposter-archiv.de/filmplakat.php?id=23032",
+    "edition": "German release poster, 2015",
+    "credit": "Propaganda B (adaptation)",
+    "rights": "unverified",
+    "evidence": "493 x 700 pixels; Fúsi. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_scenes_from_a_marriage_1974",
+    "provider": "Eye Filmmuseum",
+    "url": "https://www.eyefilm.nl/en/whats-on/scenes-from-a-marriage/1729976",
+    "edition": "Theatrical restoration re-release poster",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "1974, 163-minute theatrical version by Ingmar Bergman; pixel dimensions not supplied. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_terrified_2017",
+    "provider": "ScreenAnarchy",
+    "url": "https://screenanarchy.com/2018/04/terrified-aterrados-new-posters-for-demian-rugnas-horror.html",
+    "edition": "2018 festival-era poster gallery",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Article reports posters supplied by director Demián Rugna; pixel dimensions not supplied; no single edition selected. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_brothers_2015",
+    "provider": "Filmweb",
+    "url": "https://www.filmweb.no/streamingguide/film/73356",
+    "edition": "Film catalogue poster",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Page labels poster and identifies Aslaug Holm, Norwegian documentary Brødre, 2015; pixel dimensions not supplied. Catalogue or seller metadata only; image not measured. No online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 296);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 296);
+  assert.equal(filmCoverArchiveSources.length, 326);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 326);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -319,4 +319,17 @@ test("FilmCover 6.8 records distinct poster editions without image reuse permiss
   assert.ok(getFilmCoverArchiveSource("scenario_tangerine_2015")?.evidence.includes("not Tangerines"));
   assert.equal(getFilmCoverArchiveSource("scenario_the_savages_2007")?.credit, "Chris Ware (illustration)");
   assert.ok(getFilmCoverArchiveSource("scenario_the_killing_of_a_sacred_deer_2017")?.url.endsWith("_ver2.html"));
+});
+
+test("FilmCover 6.9 documents 30 additional sources without image reuse clearance", () => {
+  for (const id of ["scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014","scenario_tangerines_2013","scenario_rams_2015","scenario_psychobitch_2019","scenario_blindness_2008","scenario_the_house_that_jack_built_2018","scenario_don_t_look_up_2021","scenario_happy_as_lazzaro_2018","scenario_taxi_2015","scenario_on_body_and_soul_2017","scenario_filmworker_2017","scenario_the_man_without_a_past_2002","scenario_the_road_warrior_1981","scenario_mesrine_killer_instinct_2008","scenario_mesrine_public_enemy_no_1_2008","scenario_antonia_s_line_1995","scenario_kitchen_stories_2003","scenario_last_life_in_the_universe_2003","scenario_bombon_el_perro_2004","scenario_noi_the_albino_2003","scenario_a_somewhat_gentle_man_2010","scenario_my_skinny_sister_2015","scenario_adam_s_apples_2005","scenario_taxidermia_2006","scenario_drifters_2015","scenario_the_measure_of_a_man_2015","scenario_virgin_mountain_2015","scenario_scenes_from_a_marriage_1974","scenario_terrified_2017","scenario_brothers_2015"]) {
+    const source = getFilmCoverArchiveSource(id);
+    assert.ok(source);
+    assert.equal(source.rights, id === "scenario_last_life_in_the_universe_2003" ? "restricted" : "unverified");
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal("imageUrl" in source, false);
+  }
+  assert.notEqual(getFilmCoverArchiveSource("scenario_mesrine_killer_instinct_2008")?.url, getFilmCoverArchiveSource("scenario_mesrine_public_enemy_no_1_2008")?.url);
+  assert.ok(getFilmCoverArchiveSource("scenario_filmworker_2017")?.evidence.includes("2018"));
+  assert.ok(getFilmCoverArchiveSource("scenario_scenes_from_a_marriage_1974")?.evidence.includes("163-minute"));
 });
