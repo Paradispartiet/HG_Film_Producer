@@ -13943,6 +13943,526 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Locais substitutos sem correspondência de arquitetura, luz e direção podem romper geografia fictícia entre cenas."
       }
     }
+  },
+  "scenario_aftersun_2022": {
+    "reflection": {
+      "nb": "Hvordan kan erindring, skuespillerprøver og videofragmenter danne et subjektivt filmportrett?",
+      "en": "How can memory, rehearsals and video fragments form a subjective film portrait?",
+      "fr": "Comment mémoire, répétitions et fragments vidéo construisent-ils un portrait filmique subjectif ?",
+      "pt": "Como podem memória, ensaios e fragmentos de vídeo formar um retrato cinematográfico subjetivo?"
+    },
+    "reference": {
+      "nb": "Lag et fiktivt minnekart med avklarte tillatelser, prøv utsnitt med samtykkende utøvere og sammenlign egne videofragmenter og lydoverganger.",
+      "en": "Create a fictional memory map with cleared permissions, test framing with consenting performers and compare original video fragments and sound transitions.",
+      "fr": "Créez une carte fictive de souvenirs avec autorisations, testez des cadrages avec interprètes consentants et comparez fragments vidéo et transitions sonores originaux.",
+      "pt": "Crie um mapa fictício de memórias com autorizações, teste enquadramentos com intérpretes consentidos e compare fragmentos de vídeo e transições sonoras próprios."
+    },
+    "consequences": {
+      "aftersun-archive/alternative-a": {
+        "nb": "Selvbiografisk inspirasjon gjør ikke oppdiktede scener til bekreftede hendelser i filmskaperens liv.",
+        "en": "Autobiographical inspiration does not turn invented scenes into verified events in the filmmaker's life.",
+        "fr": "Une inspiration autobiographique ne transforme pas des scènes inventées en événements vérifiés de la vie de la cinéaste.",
+        "pt": "Inspiração autobiográfica não transforma cenas inventadas em acontecimentos comprovados da vida da realizadora."
+      },
+      "aftersun-archive/alternative-b": {
+        "nb": "Privat familiemateriale kan avsløre sensitive opplysninger; gjenbruk krever avklarte tillatelser.",
+        "en": "Private family material may disclose sensitive information; reuse requires clarified permissions.",
+        "fr": "Des archives familiales peuvent révéler des informations sensibles ; leur réutilisation exige des autorisations claires.",
+        "pt": "Material familiar privado pode revelar informações sensíveis; reutilização exige autorizações claras."
+      },
+      "aftersun-rehearsal/alternative-a": {
+        "nb": "Krav om private betroelser kan belaste barn og er unødvendig for troverdig fiktivt samspill.",
+        "en": "Demanding private disclosures may burden children and is unnecessary for credible fictional interaction.",
+        "fr": "Exiger des confidences privées peut éprouver les enfants et n’est pas nécessaire à une interaction fictive crédible.",
+        "pt": "Exigir confidências privadas pode sobrecarregar crianças e não é necessário para interação fictícia credível."
+      },
+      "aftersun-rehearsal/alternative-b": {
+        "nb": "Optikk valgt uten spilleprøver kan begrense bevegelse eller miste viktige små reaksjoner.",
+        "en": "Lenses chosen without rehearsals may restrict movement or miss important subtle reactions.",
+        "fr": "Des objectifs choisis sans répétitions peuvent limiter le mouvement ou manquer des réactions discrètes importantes.",
+        "pt": "Objetivas escolhidas sem ensaios podem limitar movimento ou perder reações subtis importantes."
+      },
+      "aftersun-memory/alternative-a": {
+        "nb": "Kontinuerlig fortellerstemme kan fjerne publikums rom for å oppdage forbindelser mellom ufullstendige minner.",
+        "en": "Continuous narration may remove viewers' room to discover connections between incomplete memories.",
+        "fr": "Une narration continue peut empêcher le public de découvrir les liens entre souvenirs incomplets.",
+        "pt": "Narração contínua pode impedir o público de descobrir ligações entre memórias incompletas."
+      },
+      "aftersun-memory/alternative-b": {
+        "nb": "En sang kan antyde en epoke, men kan være spilt lenge etter utgivelsen og beviser ikke scenens dato.",
+        "en": "A song can suggest an era but may be played long after release and does not establish the scene's date.",
+        "fr": "Une chanson évoque une époque mais peut être jouée longtemps après sa sortie ; elle ne prouve pas la date de la scène.",
+        "pt": "Uma canção pode evocar uma época mas ser tocada muito depois do lançamento; não comprova a data da cena."
+      }
+    }
+  },
+  "scenario_everything_everywhere_all_at_once_2022": {
+    "reflection": {
+      "nb": "Hvordan kan ulike bildegrammatikker, praktiske effektkilder og lydlige forbindelser gjøre en mangfoldig fortelling lesbar?",
+      "en": "How can distinct visual grammars, practical effects sources and sonic connections make a multifaceted story readable?",
+      "fr": "Comment grammaires visuelles distinctes, sources d’effets pratiques et liens sonores rendent-ils lisible un récit multiple ?",
+      "pt": "Como podem gramáticas visuais distintas, fontes de efeitos práticos e ligações sonoras tornar legível uma narrativa multifacetada?"
+    },
+    "reference": {
+      "nb": "Lag tre originale stilprøver med tydelige bilderegler, en enkel objektkompositt med versjonslogg og egne overgangslyder til grovklippen.",
+      "en": "Make three original style tests with clear visual rules, a simple object composite with version history and original transition sounds for the rough cut.",
+      "fr": "Créez trois essais de style aux règles claires, un composite d’objet versionné et des sons de transition originaux pour le prémontage.",
+      "pt": "Crie três testes de estilo com regras claras, um compósito simples de objeto versionado e sons de transição próprios para a montagem preliminar."
+    },
+    "consequences": {
+      "everything-grammar/alternative-a": {
+        "nb": "Tilfeldige bilderegler kan fjerne kjennetegn som lar publikum gjenkjenne hvert univers.",
+        "en": "Random visual rules may erase cues that let viewers recognize each universe.",
+        "fr": "Des règles visuelles aléatoires peuvent effacer les indices permettant de reconnaître chaque univers.",
+        "pt": "Regras visuais aleatórias podem apagar sinais que permitem reconhecer cada universo."
+      },
+      "everything-grammar/alternative-b": {
+        "nb": "Lik behandling av alle universer kan svekke orienteringen dersom likheten ikke har en dramatisk funksjon.",
+        "en": "Identical treatment across universes may weaken orientation unless it serves a dramatic purpose.",
+        "fr": "Un traitement identique peut affaiblir les repères si la similitude ne remplit pas une fonction dramatique.",
+        "pt": "Tratamento idêntico pode enfraquecer orientação se a semelhança não tiver função dramática."
+      },
+      "everything-effects/alternative-a": {
+        "nb": "Nye effektelementer kan sløse med ressurser når praktiske opptak allerede gir nyttige teksturer og bevegelser.",
+        "en": "Rebuilding effects may waste resources when practical footage already provides useful textures and motion.",
+        "fr": "Reconstruire les effets peut gaspiller des ressources lorsque les prises pratiques offrent déjà textures et mouvements utiles.",
+        "pt": "Reconstruir efeitos pode desperdiçar recursos quando filmagens práticas já oferecem texturas e movimentos úteis."
+      },
+      "everything-effects/alternative-b": {
+        "nb": "Et lite team trenger fortsatt gjennomgang for å oppdage kontinuitetsfeil og kontrollere revisjoner.",
+        "en": "A small team still needs review to detect continuity errors and verify revisions.",
+        "fr": "Une petite équipe doit aussi revoir les images pour détecter les erreurs de continuité et vérifier les révisions.",
+        "pt": "Uma equipa pequena continua a precisar de revisão para detetar erros de continuidade e verificar alterações."
+      },
+      "everything-transition/alternative-a": {
+        "nb": "Urelaterte overgangslyder kan fjerne gjenkjennelige akustiske forbindelser mellom universene.",
+        "en": "Unrelated transition sounds may erase recognizable acoustic connections between universes.",
+        "fr": "Des sons de transition sans rapport peuvent effacer les liens acoustiques reconnaissables entre univers.",
+        "pt": "Sons de transição sem relação podem apagar ligações acústicas reconhecíveis entre universos."
+      },
+      "everything-transition/alternative-b": {
+        "nb": "Sen lydtesting kan avdekke rytmeproblemer først når bildeklippen er vanskeligere å endre.",
+        "en": "Late sound testing may reveal rhythm problems only when the picture edit is harder to change.",
+        "fr": "Des essais sonores tardifs peuvent révéler des problèmes rythmiques lorsque le montage image est difficile à modifier.",
+        "pt": "Testes sonoros tardios podem revelar problemas rítmicos quando a montagem de imagem é mais difícil de alterar."
+      }
+    }
+  },
+  "scenario_the_banshees_of_inisherin_2022": {
+    "reflection": {
+      "nb": "Hvordan kan historiske klær, landskap og reaksjonstiming bære skift mellom komedie og drama?",
+      "en": "How can period clothing, landscape and reaction timing carry shifts between comedy and drama?",
+      "fr": "Comment vêtements d’époque, paysage et rythme des réactions portent-ils les passages entre comédie et drame ?",
+      "pt": "Como podem vestuário de época, paisagem e timing de reações sustentar mudanças entre comédia e drama?"
+    },
+    "reference": {
+      "nb": "Lag kostymeskisser for to fiktive øyboere, prøv silhuetter mot landskap og sammenlign klipperytmer i en original dialogscene.",
+      "en": "Design costumes for two fictional island residents, test silhouettes against landscapes and compare editing rhythms in an original dialogue scene.",
+      "fr": "Dessinez les costumes de deux insulaires fictifs, testez les silhouettes dans le paysage et comparez les rythmes de montage d’un dialogue original.",
+      "pt": "Desenhe figurinos para dois habitantes fictícios de uma ilha, teste silhuetas na paisagem e compare ritmos de montagem num diálogo original."
+    },
+    "consequences": {
+      "banshees-costume/alternative-a": {
+        "nb": "Dekorative klær kan overse praktiske behov og sosial tilhørighet som karakterens kostyme skal uttrykke.",
+        "en": "Decorative clothing may overlook practical needs and social belonging that the costume should express.",
+        "fr": "Des vêtements décoratifs peuvent négliger les besoins pratiques et l’appartenance sociale à exprimer.",
+        "pt": "Vestuário decorativo pode ignorar necessidades práticas e pertença social que o figurino deve expressar."
+      },
+      "banshees-costume/alternative-b": {
+        "nb": "Uten research kan stoffvalg og slitasje gi et misvisende bilde av karakterens arbeid og historiske miljø.",
+        "en": "Without research, fabric and wear may misrepresent the character's work and historical setting.",
+        "fr": "Sans recherche, tissus et usure peuvent déformer le métier du personnage et son milieu historique.",
+        "pt": "Sem pesquisa, tecidos e desgaste podem deturpar profissão e ambiente histórico da personagem."
+      },
+      "banshees-landscape/alternative-a": {
+        "nb": "Uprøvde kameravinkler kan gjøre kostymesilhuetten utydelig mot bakgrunnens former og farger.",
+        "en": "Untested camera angles may obscure costume silhouettes against background shapes and colors.",
+        "fr": "Des angles non testés peuvent rendre les silhouettes illisibles face aux formes et couleurs du fond.",
+        "pt": "Ângulos não testados podem ocultar silhuetas dos figurinos perante formas e cores do fundo."
+      },
+      "banshees-landscape/alternative-b": {
+        "nb": "Historiske klær bestemmer ikke objektivvalg; utsnitt må vurderes ut fra figurens plass i landskapet.",
+        "en": "Period clothing does not dictate lens choice; framing depends on the character's place in the landscape.",
+        "fr": "Les vêtements d’époque ne dictent pas l’objectif ; le cadre dépend de la place du personnage dans le paysage.",
+        "pt": "Vestuário de época não determina objetiva; enquadramento depende da posição da personagem na paisagem."
+      },
+      "banshees-tone/alternative-a": {
+        "nb": "Identisk tempo kan utviske forskjellen mellom komiske pauser, nøling og mer alvorlige reaksjoner.",
+        "en": "Identical pacing may erase distinctions between comic pauses, hesitation and more serious reactions.",
+        "fr": "Un rythme identique peut effacer la différence entre pauses comiques, hésitation et réactions graves.",
+        "pt": "Ritmo idêntico pode apagar diferenças entre pausas cómicas, hesitação e reações graves."
+      },
+      "banshees-tone/alternative-b": {
+        "nb": "Påtrengende musikk kan bestemme følelsestolkningen før skuespillernes reaksjoner får utvikle seg.",
+        "en": "Intrusive music may dictate emotional interpretation before performers' reactions have time to unfold.",
+        "fr": "Une musique envahissante peut dicter l’émotion avant que les réactions des interprètes se développent.",
+        "pt": "Música intrusiva pode determinar interpretação emocional antes de as reações dos intérpretes se desenvolverem."
+      }
+    }
+  },
+  "scenario_triangle_of_sadness_2022": {
+    "reflection": {
+      "nb": "Hvordan kan detaljert scenenedbrytning, komposittarbeid og sosial blokkering støtte en satirisk ensemblescene?",
+      "en": "How can detailed scene breakdown, compositing and social blocking support a satirical ensemble scene?",
+      "fr": "Comment découpage détaillé, compositing et placement social soutiennent-ils une scène chorale satirique ?",
+      "pt": "Como podem decomposição detalhada, composição digital e marcação social apoiar uma cena coral satírica?"
+    },
+    "reference": {
+      "nb": "Lag en fiktiv gruppesamtale med felles tekstbasert storyboard, prøv en enkel kompositt med kildeidentifikatorer og sammenlign reaksjonsbilder.",
+      "en": "Create a fictional group conversation with a shared text storyboard, test a simple composite with source identifiers and compare reaction shots.",
+      "fr": "Créez une conversation de groupe fictive avec storyboard textuel commun, testez un composite avec identifiants sources et comparez les plans de réaction.",
+      "pt": "Crie uma conversa de grupo fictícia com storyboard textual comum, teste um compósito com identificadores de origem e compare planos de reação."
+    },
+    "consequences": {
+      "triangle-prep/alternative-a": {
+        "nb": "Et ferdig manus avklarer ikke alle praktiske behov for kameradekning, skuespillerplassering og avdelingssamarbeid.",
+        "en": "A finished script does not resolve every practical need for coverage, performer positioning and departmental collaboration.",
+        "fr": "Un scénario achevé ne règle pas tous les besoins de couverture, placement des interprètes et collaboration des équipes.",
+        "pt": "Um argumento concluído não resolve todas as necessidades de cobertura, posição dos intérpretes e colaboração das equipas."
+      },
+      "triangle-prep/alternative-b": {
+        "nb": "Ulike romtolkninger kan gi motstridende siktlinjer og gjøre planlagte bilder vanskelige å klippe sammen.",
+        "en": "Different spatial interpretations may produce conflicting eyelines and make planned shots difficult to edit together.",
+        "fr": "Des interprétations spatiales divergentes peuvent créer des regards incompatibles et compliquer le montage des plans prévus.",
+        "pt": "Interpretações espaciais distintas podem criar olhares incompatíveis e dificultar montar os planos previstos."
+      },
+      "triangle-composite/alternative-a": {
+        "nb": "Et ferdig bilde kan kombinere flere tagninger; visuell kontinuitet beviser ikke én intakt originaltagning.",
+        "en": "A finished shot may combine several takes; visual continuity does not establish one intact original take.",
+        "fr": "Un plan final peut réunir plusieurs prises ; la continuité visuelle ne prouve pas une prise originale intacte.",
+        "pt": "Um plano final pode combinar várias tomadas; continuidade visual não comprova uma tomada original intacta."
+      },
+      "triangle-composite/alternative-b": {
+        "nb": "Kompositt uten samsvar i perspektiv og timing kan skape synlige brudd og endre skuespillernes reaksjoner.",
+        "en": "Compositing without matching perspective and timing may create visible breaks and alter performers' reactions.",
+        "fr": "Un composite sans raccord de perspective et de rythme peut créer des ruptures visibles et modifier les réactions.",
+        "pt": "Composição sem correspondência de perspetiva e timing pode criar ruturas visíveis e alterar reações dos intérpretes."
+      },
+      "triangle-satire/alternative-a": {
+        "nb": "Lik plassering kan skjule forskjeller i sosial oppmerksomhet og hvem som får reagere på gruppens handlinger.",
+        "en": "Identical placement may obscure differences in social attention and who gets to react to the group's actions.",
+        "fr": "Un placement identique peut masquer les différences d’attention sociale et les réactions aux actions du groupe.",
+        "pt": "Posição idêntica pode ocultar diferenças de atenção social e quem reage às ações do grupo."
+      },
+      "triangle-satire/alternative-b": {
+        "nb": "Sosial posisjon alene forklarer ikke individuelle trekk; satire blir mindre presis når alle figurer reduseres til stereotyper.",
+        "en": "Social position alone does not explain individual traits; satire loses precision when characters become stereotypes.",
+        "fr": "La position sociale seule n’explique pas les traits individuels ; la satire perd en précision si les personnages deviennent des stéréotypes.",
+        "pt": "Posição social isolada não explica traços individuais; sátira perde precisão quando personagens se tornam estereótipos."
+      }
+    }
+  },
+  "scenario_decision_to_leave_2022": {
+    "reflection": {
+      "nb": "Hvordan kan perspektivgrenser, sammenhengende landskapsbilder og diskrete effekter bevare en fortellings tvetydighet?",
+      "en": "How can viewpoint limits, coherent landscapes and discreet effects preserve narrative ambiguity?",
+      "fr": "Comment limites de point de vue, paysages cohérents et effets discrets préservent-ils l’ambiguïté narrative ?",
+      "pt": "Como podem limites de perspetiva, paisagens coerentes e efeitos discretos preservar ambiguidade narrativa?"
+    },
+    "reference": {
+      "nb": "Lag en original nøytral scene med avgrenset informasjon, et landskapskart med kildeopphav og en enkel kompositt sammenlignet med originalbildet.",
+      "en": "Create an original neutral scene with restricted information, a landscape map with provenance and a simple composite compared with its source image.",
+      "fr": "Créez une scène neutre originale aux informations limitées, une carte de paysages avec provenance et un composite comparé à l’image source.",
+      "pt": "Crie uma cena neutra original com informação restrita, um mapa de paisagem com proveniência e um compósito comparado com imagem de origem."
+    },
+    "consequences": {
+      "decision-view/alternative-a": {
+        "nb": "Allvitende avsløringer kan fjerne forskjellen mellom det karakterene vet og det publikum gradvis får utlede.",
+        "en": "Omniscient revelations may erase the difference between what characters know and what viewers gradually infer.",
+        "fr": "Des révélations omniscientes peuvent effacer la différence entre savoir des personnages et déductions progressives du public.",
+        "pt": "Revelações omniscientes podem apagar diferença entre conhecimento das personagens e inferências graduais do público."
+      },
+      "decision-view/alternative-b": {
+        "nb": "Tilfeldige kameraregler kan gjøre perspektivskifter uleselige og forveksle bevisst tvetydighet med kontinuitetsfeil.",
+        "en": "Random camera rules may make viewpoint changes illegible and confuse deliberate ambiguity with continuity errors.",
+        "fr": "Des règles caméra aléatoires peuvent rendre les changements de regard illisibles et confondre ambiguïté voulue et erreurs de continuité.",
+        "pt": "Regras de câmara aleatórias podem tornar mudanças de perspetiva ilegíveis e confundir ambiguidade intencional com erros de continuidade."
+      },
+      "decision-geography/alternative-a": {
+        "nb": "En sammenhengende stedssekvens kan bygge på flere opptakssteder; sluttbildet alene identifiserer dem ikke.",
+        "en": "A coherent location sequence may draw on several filming sites; the final image alone does not identify them.",
+        "fr": "Une séquence cohérente peut réunir plusieurs lieux de tournage ; l’image finale ne permet pas seule de les identifier.",
+        "pt": "Uma sequência coerente pode reunir vários locais de filmagem; imagem final isolada não os identifica."
+      },
+      "decision-geography/alternative-b": {
+        "nb": "Vær- og lysforskjeller kan avsløre sammenstillingen selv når horisont og komposisjon er godt tilpasset.",
+        "en": "Weather and lighting differences may reveal the composite even when horizon and composition are well matched.",
+        "fr": "Des écarts de météo et de lumière peuvent révéler le composite malgré un bon raccord d’horizon et de composition.",
+        "pt": "Diferenças de clima e luz podem revelar composição mesmo com horizonte e enquadramento ajustados."
+      },
+      "decision-invisible/alternative-a": {
+        "nb": "Antallet effektbilder forteller ikke hvilken teknikk som ble brukt i hvert bilde; det krever særskilt dokumentasjon.",
+        "en": "The number of effects shots does not establish the technique used in each shot; that requires separate evidence.",
+        "fr": "Le nombre de plans à effets ne révèle pas la technique de chaque plan ; il faut des preuves distinctes.",
+        "pt": "Quantidade de planos com efeitos não comprova técnica de cada plano; exige documentação própria."
+      },
+      "decision-invisible/alternative-b": {
+        "nb": "Usynlige effekter kan videreføre fotografiets komposisjon og lys fremfor å erstatte hele det fotograferte bildet.",
+        "en": "Invisible effects can extend cinematography's composition and lighting rather than replace the entire photographed image.",
+        "fr": "Les effets invisibles peuvent prolonger composition et lumière photographiques plutôt que remplacer toute l’image filmée.",
+        "pt": "Efeitos invisíveis podem prolongar composição e luz fotográficas em vez de substituir toda a imagem captada."
+      }
+    }
+  },
+  "scenario_all_quiet_on_the_western_front_2022": {
+    "reflection": {
+      "nb": "Hvordan kan materialkontinuitet, romlig komposisjon og selektiv lyd støtte en ansvarlig historisk filmanalyse?",
+      "en": "How can material continuity, spatial composition and selective sound support responsible historical film analysis?",
+      "fr": "Comment continuité des matières, composition spatiale et son sélectif soutiennent-ils une analyse historique responsable ?",
+      "pt": "Como podem continuidade dos materiais, composição espacial e som seletivo apoiar análise histórica responsável?"
+    },
+    "reference": {
+      "nb": "Prøv ufarlige stoffprøver med en scenelogg, fotografer en nøytral bordmodell og sammenlign egne hverdagslyder uten å gjenskape historisk lidelse.",
+      "en": "Test safe fabric samples with a scene log, photograph a neutral tabletop model and compare original everyday sounds without recreating historical suffering.",
+      "fr": "Testez des tissus sûrs avec journal de scènes, photographiez une maquette neutre et comparez des sons quotidiens originaux sans recréer la souffrance historique.",
+      "pt": "Teste amostras seguras de tecido com registo de cenas, fotografe uma maquete neutra e compare sons quotidianos próprios sem recriar sofrimento histórico."
+    },
+    "consequences": {
+      "allquiet2022-continuity/alternative-a": {
+        "nb": "Identisk slitasje kan utviske den visuelle utviklingen som materialtilstanden skal formidle mellom fortellingens faser.",
+        "en": "Identical wear may erase visual progression that material condition should convey between narrative stages.",
+        "fr": "Une usure identique peut effacer l’évolution visuelle que l’état des matières doit transmettre entre étapes du récit.",
+        "pt": "Desgaste idêntico pode apagar evolução visual que estado dos materiais deve transmitir entre fases narrativas."
+      },
+      "allquiet2022-continuity/alternative-b": {
+        "nb": "Hukommelse alene kan gi utilsiktede avvik når opptak gjøres utenfor kronologisk rekkefølge.",
+        "en": "Memory alone may produce unintended inconsistencies when scenes are filmed out of chronological order.",
+        "fr": "La mémoire seule peut produire des incohérences involontaires lorsque les scènes sont tournées hors chronologie.",
+        "pt": "Memória isolada pode gerar incoerências involuntárias quando cenas são filmadas fora da ordem cronológica."
+      },
+      "allquiet2022-frame/alternative-a": {
+        "nb": "En større sensor fjerner ikke fysiske rombegrensninger eller behovet for å prøve en trygg kameratilgang.",
+        "en": "A larger sensor does not remove physical spatial limits or the need to test safe camera access.",
+        "fr": "Un capteur plus grand ne supprime ni limites physiques ni besoin de tester un accès caméra sûr.",
+        "pt": "Sensor maior não elimina limites físicos nem necessidade de testar acesso seguro da câmara."
+      },
+      "allquiet2022-frame/alternative-b": {
+        "nb": "Kulisser planlagt uten fotografen kan mangle plass til ønsket komposisjon og nødvendige trygge arbeidsområder.",
+        "en": "Sets planned without the cinematographer may lack room for intended framing and necessary safe working space.",
+        "fr": "Des décors prévus sans le directeur photo peuvent manquer d’espace pour le cadrage et des zones de travail sûres.",
+        "pt": "Cenários planeados sem diretor de fotografia podem carecer de espaço para enquadramento e áreas seguras de trabalho."
+      },
+      "allquiet2022-sound/alternative-a": {
+        "nb": "Like fremtredende lydlag kan maskere de detaljene som etablerer lytteperspektiv og fortellingens rytme.",
+        "en": "Equally prominent sound layers may mask details that establish listening perspective and narrative rhythm.",
+        "fr": "Des couches sonores toutes aussi présentes peuvent masquer les détails établissant perspective d’écoute et rythme narratif.",
+        "pt": "Camadas sonoras igualmente presentes podem mascarar detalhes que estabelecem perspetiva de escuta e ritmo narrativo."
+      },
+      "allquiet2022-sound/alternative-b": {
+        "nb": "Utformede filmlyder er fortolkninger og må ikke feilmerkes som autentiske historiske lydopptak.",
+        "en": "Designed film sounds are interpretations and must not be mislabeled as authentic historical recordings.",
+        "fr": "Les sons construits du film sont des interprétations et ne doivent pas être présentés comme enregistrements historiques authentiques.",
+        "pt": "Sons fílmicos construídos são interpretações e não devem ser identificados como gravações históricas autênticas."
+      }
+    }
+  },
+  "scenario_avatar_the_way_of_water_2022": {
+    "reflection": {
+      "nb": "Hvordan kan spillreferanser, fysisk og virtuell geometri og dokumenterte overleveringer bevare et digitalt karakteruttrykk?",
+      "en": "How can performance references, physical and virtual geometry and documented handovers preserve digital character expression?",
+      "fr": "Comment références de jeu, géométries physique et virtuelle et transmissions documentées préservent-elles l’expression numérique du personnage ?",
+      "pt": "Como podem referências de atuação, geometrias física e virtual e transferências documentadas preservar expressão digital da personagem?"
+    },
+    "reference": {
+      "nb": "Lag en samtykkebasert geststudie på land, sammenlign en bordmodell med en enkel virtuell scene og registrer hver revisjon og overlevering.",
+      "en": "Create a consent-based gesture study on land, compare a tabletop model with a simple virtual scene and log each revision and handover.",
+      "fr": "Créez une étude gestuelle consentie sur terre, comparez une maquette à une scène virtuelle simple et notez chaque révision et transmission.",
+      "pt": "Crie um estudo gestual consentido em terra, compare uma maquete com cena virtual simples e registe cada revisão e transferência."
+    },
+    "consequences": {
+      "avatarwater-capture/alternative-a": {
+        "nb": "En generisk ansiktsmal kan fjerne særegne uttrykk og små tidsforskjeller som gir skuespillerens gest mening.",
+        "en": "A generic facial template may erase distinctive expressions and subtle timing that give a performer's gesture meaning.",
+        "fr": "Un modèle facial générique peut effacer les expressions distinctes et nuances temporelles qui donnent sens au geste.",
+        "pt": "Modelo facial genérico pode apagar expressões distintas e nuances temporais que dão sentido ao gesto."
+      },
+      "avatarwater-capture/alternative-b": {
+        "nb": "Registrerte spilldata krever fortsatt fortolkning, animasjon og visuell ferdigstilling før karakteren er klar.",
+        "en": "Recorded performance data still require interpretation, animation and visual finishing before the character is complete.",
+        "fr": "Les données de jeu enregistrées exigent encore interprétation, animation et finition visuelle avant l’achèvement du personnage.",
+        "pt": "Dados de atuação registados ainda exigem interpretação, animação e acabamento visual antes de concluir a personagem."
+      },
+      "avatarwater-geometry/alternative-a": {
+        "nb": "En virtuell forhåndsvisning kan avklare rom og kamerabevegelse uten å oppfylle sluttbildets kvalitetskrav.",
+        "en": "A virtual preview can clarify space and camera movement without meeting final image quality requirements.",
+        "fr": "Une prévisualisation virtuelle peut clarifier espace et mouvement caméra sans atteindre la qualité de l’image finale.",
+        "pt": "Uma pré-visualização virtual pode esclarecer espaço e movimento de câmara sem atingir qualidade da imagem final."
+      },
+      "avatarwater-geometry/alternative-b": {
+        "nb": "Ulik fysisk og virtuell geometri kan gi feil skala, kontaktpunkter og blikkretninger ved sammensettingen.",
+        "en": "Mismatched physical and virtual geometry may produce incorrect scale, contact points and eyelines during assembly.",
+        "fr": "Des géométries physique et virtuelle incompatibles peuvent fausser échelle, points de contact et regards lors de l’assemblage.",
+        "pt": "Geometrias física e virtual incompatíveis podem falsear escala, pontos de contacto e olhares na composição."
+      },
+      "avatarwater-handoff/alternative-a": {
+        "nb": "Overskriving av eldre valg fjerner muligheten til å sammenligne animasjonsrevisjoner med tidligere spillreferanser.",
+        "en": "Overwriting earlier choices removes the ability to compare animation revisions with previous performance references.",
+        "fr": "Écraser les choix antérieurs empêche de comparer les révisions d’animation aux références de jeu précédentes.",
+        "pt": "Sobrescrever escolhas anteriores impede comparar revisões de animação com referências de atuação prévias."
+      },
+      "avatarwater-handoff/alternative-b": {
+        "nb": "Spillvalg og sluttkompositering løser ulike oppgaver; sammenslåing skjuler ansvaret og opphavet til revisjoner.",
+        "en": "Performance selection and final compositing solve different tasks; merging them obscures responsibility and revision provenance.",
+        "fr": "Sélection du jeu et compositing final répondent à des tâches distinctes ; les confondre masque responsabilités et provenance des révisions.",
+        "pt": "Seleção de atuação e composição final resolvem tarefas distintas; fundi-las oculta responsabilidades e proveniência das revisões."
+      }
+    }
+  },
+  "scenario_oppenheimer_2023": {
+    "reflection": {
+      "nb": "Hvordan kan filmformat, sporbare klippeversjoner og subjektive lydmotiver samordnes i en historisk filmfortelling?",
+      "en": "How can film formats, traceable editorial versions and subjective sound motifs be coordinated in historical storytelling?",
+      "fr": "Comment formats de pellicule, versions de montage traçables et motifs sonores subjectifs se coordonnent-ils dans un récit historique ?",
+      "pt": "Como podem formatos de película, versões de montagem rastreáveis e motivos sonoros subjetivos coordenar-se numa narrativa histórica?"
+    },
+    "reference": {
+      "nb": "Tegn et diagram over bildeopphav, lag en simulert konformlogg med kildeidentifikatorer og prøv egne dempede lydmotiver i en nøytral scene.",
+      "en": "Draw an image provenance diagram, create a simulated conform log with source identifiers and test original subdued sound motifs in a neutral scene.",
+      "fr": "Dessinez un diagramme de provenance, créez un journal de conformation simulé avec identifiants sources et testez des motifs sonores discrets dans une scène neutre.",
+      "pt": "Desenhe um diagrama de proveniência, crie um registo simulado de conformação com identificadores de origem e teste motivos sonoros próprios discretos numa cena neutra."
+    },
+    "consequences": {
+      "oppenheimer-format/alternative-a": {
+        "nb": "Sluttbildets tone og tekstur kan skyldes flere produksjonstrinn og identifiserer ikke alene det opprinnelige filmmaterialet.",
+        "en": "Final tone and texture may result from several production stages and do not alone identify the original film stock.",
+        "fr": "Tons et texture finaux peuvent résulter de plusieurs étapes et n’identifient pas seuls la pellicule originale.",
+        "pt": "Tom e textura finais podem resultar de várias etapas e não identificam isoladamente película original."
+      },
+      "oppenheimer-format/alternative-b": {
+        "nb": "Monokrome og fargematerialer kan kreve ulike laboratorieprosesser; identiske behandlingsvilkår kan ikke forutsettes.",
+        "en": "Monochrome and color stocks may require different laboratory processes; identical processing conditions cannot be assumed.",
+        "fr": "Les pellicules monochromes et couleur peuvent nécessiter des traitements distincts ; des conditions identiques ne peuvent être présumées.",
+        "pt": "Películas monocromáticas e a cores podem exigir processos laboratoriais distintos; não se presumem condições idênticas."
+      },
+      "oppenheimer-workprint/alternative-a": {
+        "nb": "Tap av kildeidentifikatorer kan gjøre det vanskelig å finne tilsvarende originalbilder når en ny klippeversjon skal konformeres.",
+        "en": "Losing source identifiers may make matching original images difficult when a new edit must be conformed.",
+        "fr": "Perdre les identifiants sources peut compliquer la recherche des images originales lors de la conformation d’un nouveau montage.",
+        "pt": "Perder identificadores de origem pode dificultar localizar imagens originais correspondentes na conformação de nova montagem."
+      },
+      "oppenheimer-workprint/alternative-b": {
+        "nb": "Digital eksport dokumenterer en versjon, men verifiserer ikke automatisk samsvar med en fysisk arbeidskopi.",
+        "en": "A digital export records a version but does not automatically verify correspondence with a physical workprint.",
+        "fr": "Un export numérique documente une version sans vérifier automatiquement sa correspondance avec une copie de travail physique.",
+        "pt": "Exportação digital documenta uma versão mas não verifica automaticamente correspondência com uma cópia física de trabalho."
+      },
+      "oppenheimer-motif/alternative-a": {
+        "nb": "Kopiert filmmusikk kan låse klipperytmen til andres komposisjon og skape rettighetsproblemer ved publisering.",
+        "en": "Copied film music may lock editing rhythm to another composer's work and raise rights issues at publication.",
+        "fr": "Une musique copiée peut figer le rythme du montage sur la composition d’autrui et poser des problèmes de droits à la diffusion.",
+        "pt": "Música copiada pode prender ritmo da montagem à composição alheia e criar questões de direitos na publicação."
+      },
+      "oppenheimer-motif/alternative-b": {
+        "nb": "Maksimalt volum ved hver overgang kan gi ubehag og utviske forskjellen mellom stillhet, forventning og markerte lydskifter.",
+        "en": "Maximum volume at every transition may cause discomfort and erase contrasts between silence, anticipation and marked sonic shifts.",
+        "fr": "Un volume maximal à chaque transition peut provoquer un inconfort et effacer les contrastes entre silence, attente et ruptures sonores.",
+        "pt": "Volume máximo em cada transição pode causar desconforto e apagar contrastes entre silêncio, expectativa e mudanças sonoras."
+      }
+    }
+  },
+  "scenario_barbie_2023": {
+    "reflection": {
+      "nb": "Hvordan kan stiliserte proporsjoner, felles paletter og musikalsk timing skape en sammenhengende komedieverden?",
+      "en": "How can stylized proportions, shared palettes and musical timing create a coherent comedic world?",
+      "fr": "Comment proportions stylisées, palettes communes et rythme musical créent-ils un univers comique cohérent ?",
+      "pt": "Como podem proporções estilizadas, paletas comuns e timing musical criar um universo cómico coerente?"
+    },
+    "reference": {
+      "nb": "Bygg en original bordmodell med alternative proporsjoner, test kostyme- og kulissefarger i samme lys og sammenlign egne musikalske innslag mot reaksjonsbilder.",
+      "en": "Build an original tabletop model with alternative proportions, test costume and set colors under shared lighting and compare original musical passages against reaction shots.",
+      "fr": "Créez une maquette originale aux proportions alternatives, testez couleurs des costumes et décors sous la même lumière et comparez des passages musicaux propres aux plans de réaction.",
+      "pt": "Crie uma maquete original com proporções alternativas, teste cores de figurinos e cenários sob luz comum e compare passagens musicais próprias com planos de reação."
+    },
+    "consequences": {
+      "barbie-scale/alternative-a": {
+        "nb": "Virkelighetsnære proporsjoner kan fjerne den tilsiktede stiliseringen som gjør et konstruert miljø gjenkjennelig.",
+        "en": "Realistic proportions may remove the deliberate stylization that makes a constructed setting recognizable.",
+        "fr": "Des proportions réalistes peuvent supprimer la stylisation voulue qui rend un décor construit reconnaissable.",
+        "pt": "Proporções realistas podem eliminar estilização pretendida que torna um cenário construído reconhecível."
+      },
+      "barbie-scale/alternative-b": {
+        "nb": "Fysiske kulisser kan fortsatt kreve digital opprydding eller utvidelser for å oppnå den planlagte komposisjonen.",
+        "en": "Physical sets may still require digital cleanup or extensions to achieve the intended composition.",
+        "fr": "Des décors physiques peuvent nécessiter retouches ou extensions numériques pour obtenir la composition voulue.",
+        "pt": "Cenários físicos podem exigir limpeza ou extensões digitais para alcançar composição pretendida."
+      },
+      "barbie-palette/alternative-a": {
+        "nb": "Uavhengige kostyme- og kulissepaletter kan gi utilsiktede fargekonflikter eller få figuren til å forsvinne i bakgrunnen.",
+        "en": "Independent costume and set palettes may cause unintended color conflicts or make the character disappear into the background.",
+        "fr": "Des palettes indépendantes peuvent créer des conflits chromatiques ou faire disparaître le personnage dans le fond.",
+        "pt": "Paletas independentes podem criar conflitos cromáticos ou fazer a personagem desaparecer no fundo."
+      },
+      "barbie-palette/alternative-b": {
+        "nb": "Samme fargeprøve kan se annerledes ut på blanke og matte materialer under lys; fotograferte prøver avklarer forskjellen.",
+        "en": "The same color swatch may look different on glossy and matte materials under lighting; photographed tests clarify the difference.",
+        "fr": "Une même couleur peut varier sur matières brillantes et mates sous lumière ; des essais filmés clarifient l’écart.",
+        "pt": "A mesma amostra de cor pode variar em materiais brilhantes e mate sob luz; testes fotografados esclarecem a diferença."
+      },
+      "barbie-music/alternative-a": {
+        "nb": "Låst musikalsk timing kan begrense rommet for komiske pauser og reaksjoner som først blir tydelige i klippen.",
+        "en": "Locked musical timing may restrict comic pauses and reactions that become clear only in the edit.",
+        "fr": "Un rythme musical figé peut limiter les pauses comiques et réactions révélées au montage.",
+        "pt": "Timing musical fixo pode limitar pausas cómicas e reações que só se tornam claras na montagem."
+      },
+      "barbie-music/alternative-b": {
+        "nb": "Sanger og underleggingsmusikk kan bære ulike fortellingsfunksjoner; utskifting kan endre scenens perspektiv og rytme.",
+        "en": "Songs and underscore may serve different narrative functions; substitution can change scene perspective and rhythm.",
+        "fr": "Chansons et musique de fond peuvent servir des fonctions narratives distinctes ; les remplacer modifie perspective et rythme.",
+        "pt": "Canções e música incidental podem ter funções narrativas distintas; substituição pode mudar perspetiva e ritmo."
+      }
+    }
+  },
+  "scenario_anatomy_of_a_fall_2023": {
+    "reflection": {
+      "nb": "Hvordan kan utfyllende kameradekning, tvetydige lydspor og rekonstruerte minner åpne for flere begrunnede tolkninger?",
+      "en": "How can complementary camera coverage, ambiguous audio and reconstructed memories allow several reasoned interpretations?",
+      "fr": "Comment couverture caméra complémentaire, sons ambigus et souvenirs reconstruits permettent-ils plusieurs interprétations argumentées ?",
+      "pt": "Como podem cobertura complementar de câmara, áudio ambíguo e memórias reconstruídas permitir várias interpretações fundamentadas?"
+    },
+    "reference": {
+      "nb": "Film en oppdiktet nøytral høring fra utfyllende vinkler, lag et eget lydfragment og sammenlign to klipp som skiller observasjon fra slutning.",
+      "en": "Film an invented neutral hearing from complementary angles, create an original audio fragment and compare two edits distinguishing observation from inference.",
+      "fr": "Filmez une audition fictive neutre sous angles complémentaires, créez un fragment sonore original et comparez deux montages distinguant observation et déduction.",
+      "pt": "Filme uma audição fictícia neutra de ângulos complementares, crie um fragmento sonoro próprio e compare duas montagens distinguindo observação de inferência."
+    },
+    "consequences": {
+      "anatomy-coverage/alternative-a": {
+        "nb": "Identiske synsvinkler kan gi overflødige bilder uten å fange reaksjoner som utfyller den talendes perspektiv.",
+        "en": "Identical viewpoints may produce redundant shots without capturing reactions that complement the speaker's perspective.",
+        "fr": "Des points de vue identiques peuvent produire des plans redondants sans saisir les réactions complétant le regard de la personne qui parle.",
+        "pt": "Pontos de vista idênticos podem gerar planos redundantes sem captar reações que complementam a perspetiva de quem fala."
+      },
+      "anatomy-coverage/alternative-b": {
+        "nb": "Dekning uten hensyn til dialogrytmen kan miste betydningsfulle pauser, avbrytelser og reaksjoner hos de andre figurene.",
+        "en": "Coverage that ignores dialogue rhythm may miss meaningful pauses, interruptions and reactions from other characters.",
+        "fr": "Une couverture ignorant le rythme du dialogue peut manquer pauses, interruptions et réactions significatives des autres personnages.",
+        "pt": "Cobertura que ignora ritmo do diálogo pode perder pausas, interrupções e reações significativas das outras personagens."
+      },
+      "anatomy-archive/alternative-a": {
+        "nb": "En tvetydig lyd kan støtte flere mulige forklaringer; den avgjør ikke nødvendigvis hvilken som er riktig.",
+        "en": "An ambiguous sound may support several explanations; it does not necessarily determine which one is correct.",
+        "fr": "Un son ambigu peut soutenir plusieurs explications ; il ne détermine pas nécessairement laquelle est juste.",
+        "pt": "Um som ambíguo pode apoiar várias explicações; não determina necessariamente qual é correta."
+      },
+      "anatomy-archive/alternative-b": {
+        "nb": "Et allvitende illustrasjonsbilde kan gi lydsporet en falsk sikkerhet og fjerne skillet mellom det hørte og det antatte.",
+        "en": "An omniscient illustration may give audio false certainty and erase the distinction between what is heard and what is assumed.",
+        "fr": "Une illustration omnisciente peut conférer au son une fausse certitude et effacer la distinction entre entendu et supposé.",
+        "pt": "Ilustração omnisciente pode dar ao som falsa certeza e apagar distinção entre ouvido e presumido."
+      },
+      "anatomy-memory/alternative-a": {
+        "nb": "Et rekonstruert minne er et valgt perspektiv og kan ikke behandles som et objektivt opptak av fortiden.",
+        "en": "A reconstructed memory is a selected viewpoint and cannot be treated as an objective recording of the past.",
+        "fr": "Un souvenir reconstruit est un point de vue choisi et ne peut être traité comme enregistrement objectif du passé.",
+        "pt": "Memória reconstruída é uma perspetiva selecionada e não pode ser tratada como gravação objetiva do passado."
+      },
+      "anatomy-memory/alternative-b": {
+        "nb": "Å fjerne motstridende perspektiver kan skjule usikkerheten som gjør publikums kritiske vurdering av historien nødvendig.",
+        "en": "Removing conflicting perspectives may conceal the uncertainty that makes critical audience assessment of the story necessary.",
+        "fr": "Supprimer les perspectives contradictoires peut masquer l’incertitude qui rend nécessaire l’évaluation critique du récit.",
+        "pt": "Remover perspetivas contraditórias pode ocultar incerteza que torna necessária avaliação crítica da narrativa."
+      }
+    }
   }
 };
 
