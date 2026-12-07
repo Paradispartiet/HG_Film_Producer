@@ -9263,6 +9263,526 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Um subsídio documentado é um dado de financiamento e não equivale automaticamente ao orçamento total."
       }
     }
+  },
+  "scenario_the_piano_1993": {
+    "reflection": {
+      "nb": "Hvordan kan finansiering, landskap og kultursamarbeid understøtte regivisjonen?",
+      "en": "How can financing, landscape and cultural collaboration support the directing vision?",
+      "fr": "Comment financement, paysage et collaboration culturelle soutiennent-ils la vision de réalisation ?",
+      "pt": "Como podem financiamento, paisagem e colaboração cultural apoiar a visão de realização?"
+    },
+    "reference": {
+      "nb": "Lag to finansieringsplaner med forskjellige kreative rettigheter, en trygg stedsplan og en konsultasjonslogg for en egen historisk scene.",
+      "en": "Draft two financing plans with different creative rights, a safe location plan and a consultation log for an original period scene.",
+      "fr": "Préparez deux financements aux droits créatifs distincts, un plan de lieu sûr et un registre de consultation pour une scène historique originale.",
+      "pt": "Prepare dois planos financeiros com direitos criativos distintos, um plano seguro de localização e um registo de consulta para uma cena histórica original."
+    },
+    "consequences": {
+      "thepiano-financing/alternative-a": {
+        "nb": "Ulike finansieringsavtaler kan begrense regissørens handlingsrom på forskjellige måter.",
+        "en": "Different financing agreements can constrain the director's choices in different ways.",
+        "fr": "Les accords de financement peuvent limiter différemment les choix de réalisation.",
+        "pt": "Acordos financeiros distintos podem limitar de modos diferentes as escolhas de realização."
+      },
+      "thepiano-financing/alternative-b": {
+        "nb": "Senere priser dokumenterer ikke hvilke finansieringsvilkår som fantes før opptak.",
+        "en": "Later awards cannot establish what financing terms were available before filming.",
+        "fr": "Les prix ultérieurs ne prouvent pas quelles conditions de financement existaient avant le tournage.",
+        "pt": "Prémios posteriores não provam quais condições financeiras existiam antes das filmagens."
+      },
+      "thepiano-landscape/alternative-a": {
+        "nb": "Et dekorativt panorama kan svekke intimiteten dersom skala og blikkretning ikke knyttes til figurene.",
+        "en": "A decorative panorama may weaken intimacy if scale and eyelines are unrelated to the characters.",
+        "fr": "Un panorama décoratif peut affaiblir l’intimité si échelle et regards ne sont pas liés aux personnages.",
+        "pt": "Um panorama decorativo pode enfraquecer a intimidade se escala e olhares não se ligarem às personagens."
+      },
+      "thepiano-landscape/alternative-b": {
+        "nb": "Manglende sikkerhetsplan og tillatelser kan stoppe opptak og utsette medvirkende for risiko.",
+        "en": "Missing safety plans and permits can halt filming and expose participants to risk.",
+        "fr": "L’absence de sécurité et d’autorisations peut interrompre le tournage et exposer les participants à des risques.",
+        "pt": "A falta de segurança e licenças pode interromper filmagens e expor participantes a riscos."
+      },
+      "thepiano-culture/alternative-a": {
+        "nb": "En konsultasjon gir ikke generell fullmakt til å representere andre grupper eller senere prosjekter.",
+        "en": "One consultation does not authorize representation of other communities or later projects.",
+        "fr": "Une consultation n’autorise pas la représentation d’autres communautés ou projets ultérieurs.",
+        "pt": "Uma consulta não autoriza a representação de outras comunidades ou projetos posteriores."
+      },
+      "thepiano-culture/alternative-b": {
+        "nb": "Kopiering uten samtykke kan krenke kulturelle grenser og frata medvirkende kontroll over fremstillingen.",
+        "en": "Copying without consent may violate cultural boundaries and deprive collaborators of control over representation.",
+        "fr": "Copier sans consentement peut franchir des limites culturelles et priver les collaborateurs de contrôle sur leur représentation.",
+        "pt": "Copiar sem consentimento pode violar limites culturais e retirar aos colaboradores controlo sobre a representação."
+      }
+    }
+  },
+  "scenario_hoop_dreams_1994": {
+    "reflection": {
+      "nb": "Hvordan kan samtykke, opptaksøkonomi og klippelogger styrke en langtidsdokumentar?",
+      "en": "How can consent, recording economics and editing logs strengthen a longitudinal documentary?",
+      "fr": "Comment consentement, économie du tournage et journaux de montage renforcent-ils un documentaire au long cours ?",
+      "pt": "Como podem consentimento, economia de captação e registos de montagem reforçar um documentário longitudinal?"
+    },
+    "reference": {
+      "nb": "Planlegg en fiktiv flerårsfilm med faste samtykkesamtaler, lagringskostnader og en klippelogg som viser utelatelser.",
+      "en": "Plan a fictional multi-year film with regular consent discussions, storage costs and an editing log recording omissions.",
+      "fr": "Planifiez un film fictif sur plusieurs années avec échanges réguliers sur le consentement, coûts de stockage et journal des omissions.",
+      "pt": "Planeie um filme fictício plurianual com conversas regulares sobre consentimento, custos de armazenamento e registo das omissões."
+    },
+    "consequences": {
+      "hoopdreams-longitudinal/alternative-a": {
+        "nb": "Førstegangssamtykke kan ikke dekke alle nye livssituasjoner eller fremtidige publiseringsformer.",
+        "en": "Initial consent cannot cover every new life circumstance or future mode of publication.",
+        "fr": "Un consentement initial ne couvre pas toutes les nouvelles situations de vie ou formes futures de diffusion.",
+        "pt": "O consentimento inicial não cobre todas as novas situações de vida ou formas futuras de publicação."
+      },
+      "hoopdreams-longitudinal/alternative-b": {
+        "nb": "Fastlåste forventninger til deltakernes utvikling kan gjøre dokumentaren blind for uventede endringer.",
+        "en": "Fixed expectations about participants' development can blind the documentary to unexpected changes.",
+        "fr": "Des attentes figées sur l’évolution des participants peuvent masquer des changements inattendus.",
+        "pt": "Expectativas fixas sobre a evolução dos participantes podem ocultar mudanças inesperadas."
+      },
+      "hoopdreams-video/alternative-a": {
+        "nb": "Et dyrt format kan redusere tiden med deltakerne og gjøre langtidsopptak økonomisk uholdbare.",
+        "en": "An expensive format may reduce time with participants and make extended filming financially unsustainable.",
+        "fr": "Un format coûteux peut réduire le temps auprès des participants et rendre le tournage prolongé non viable.",
+        "pt": "Um formato caro pode reduzir o tempo com participantes e tornar a captação prolongada insustentável."
+      },
+      "hoopdreams-video/alternative-b": {
+        "nb": "Lineær videoklipping og digital klipping har ulike begrensninger for søk, revisjon og kopiering.",
+        "en": "Linear video editing and digital editing impose different constraints on search, revision and copying.",
+        "fr": "Le montage vidéo linéaire et numérique diffèrent pour la recherche, la révision et la copie.",
+        "pt": "A montagem linear em vídeo e digital têm limites distintos de pesquisa, revisão e cópia."
+      },
+      "hoopdreams-editing/alternative-a": {
+        "nb": "Uten kontekstloggen blir det vanskelig å kontrollere om et valgt utsagn har fått endret betydning.",
+        "en": "Without context logs it becomes difficult to check whether a selected statement has changed meaning.",
+        "fr": "Sans journal de contexte, il devient difficile de vérifier si un propos sélectionné a changé de sens.",
+        "pt": "Sem registo contextual torna-se difícil verificar se uma declaração selecionada mudou de sentido."
+      },
+      "hoopdreams-editing/alternative-b": {
+        "nb": "Et komprimert livsforløp er et redaksjonelt utvalg, ikke en fullstendig biografi eller et nøytralt bevis.",
+        "en": "A compressed life story is an editorial selection, not a complete biography or neutral evidence.",
+        "fr": "Un parcours condensé est une sélection éditoriale, non une biographie complète ou une preuve neutre.",
+        "pt": "Um percurso condensado é uma seleção editorial, não uma biografia completa nem prova neutra."
+      }
+    }
+  },
+  "scenario_sankofa_1993": {
+    "reflection": {
+      "nb": "Hvordan kan selvdistribusjon, stedsvalg og historisk research bevare filmens perspektiv?",
+      "en": "How can self-distribution, location choices and historical research preserve the film's perspective?",
+      "fr": "Comment autodistribution, choix des lieux et recherche historique préservent-ils le regard du film ?",
+      "pt": "Como podem autodistribuição, escolha de locais e pesquisa histórica preservar a perspetiva do filme?"
+    },
+    "reference": {
+      "nb": "Lag et fiktivt visningsbudsjett, et stedsark som skiller opptakssted fra fortellingssted og en kildebasert researchlogg.",
+      "en": "Create a fictional screening budget, a location sheet separating filming site from story setting and a source-based research log.",
+      "fr": "Créez un budget fictif de projection, une fiche distinguant lieu de tournage et lieu du récit, et un journal de sources.",
+      "pt": "Crie um orçamento fictício de exibição, uma ficha que distinga local de filmagem e espaço narrativo e um registo de fontes."
+    },
+    "consequences": {
+      "sankofa-distribution/alternative-a": {
+        "nb": "Antatt distribusjon kan føre til at filmen ferdigstilles uten en realistisk vei til publikum.",
+        "en": "Assumed distribution can leave a completed film without a realistic route to its audience.",
+        "fr": "Une distribution présumée peut laisser un film achevé sans véritable accès à son public.",
+        "pt": "Uma distribuição presumida pode deixar um filme concluído sem acesso real ao público."
+      },
+      "sankofa-distribution/alternative-b": {
+        "nb": "Utelatte visningsutgifter og publikumskontakt kan gjøre selvdistribusjonen økonomisk sårbar.",
+        "en": "Ignoring screening expenses and audience partnerships can make self-distribution financially fragile.",
+        "fr": "Négliger les frais de projection et les liens avec le public fragilise financièrement l’autodistribution.",
+        "pt": "Ignorar custos de exibição e parcerias com o público pode fragilizar financeiramente a autodistribuição."
+      },
+      "sankofa-location/alternative-a": {
+        "nb": "Fortellingens geografi og opptakssted kan avvike; sammenblanding gir feilaktig produksjonshistorie.",
+        "en": "Story geography and shooting locations can differ; conflating them creates inaccurate production history.",
+        "fr": "La géographie du récit peut différer du tournage ; les confondre fausse l’histoire de production.",
+        "pt": "A geografia narrativa pode diferir da rodagem; confundi-las falseia a história da produção."
+      },
+      "sankofa-location/alternative-b": {
+        "nb": "Forkastet research kan svekke historiske detaljer som fortsatt er relevante etter et stedsbytte.",
+        "en": "Discarded research can weaken historical details that remain relevant after relocation.",
+        "fr": "Abandonner les recherches peut affaiblir des détails historiques toujours pertinents après un changement de lieu.",
+        "pt": "Descartar a pesquisa pode enfraquecer pormenores históricos ainda relevantes após a mudança de local."
+      },
+      "sankofa-history/alternative-a": {
+        "nb": "Iscenesatte bilder kan fortolke historiske kilder, men blir ikke selv samtidige arkivvitnesbyrd.",
+        "en": "Staged images may interpret historical sources but do not thereby become contemporary archival testimony.",
+        "fr": "Des images mises en scène interprètent des sources sans devenir pour autant des témoignages d’archives contemporains.",
+        "pt": "Imagens encenadas podem interpretar fontes sem se tornarem testemunhos de arquivo contemporâneos."
+      },
+      "sankofa-history/alternative-b": {
+        "nb": "En utskiftbar fremstilling kan utslette forskjeller i historiske vilkår, lokalsamfunn og motstandsformer.",
+        "en": "An interchangeable depiction may erase differences in historical conditions, communities and forms of resistance.",
+        "fr": "Une représentation interchangeable peut effacer les différences de conditions historiques, communautés et formes de résistance.",
+        "pt": "Uma representação intercambiável pode apagar diferenças de condições históricas, comunidades e formas de resistência."
+      }
+    }
+  },
+  "scenario_pulp_fiction_1994": {
+    "reflection": {
+      "nb": "Hvordan kan visningsrekkefølge, budsjettreserve og kulissepaletter samordnes i en ikke-lineær film?",
+      "en": "How can presentation order, contingency budgets and set palettes work together in a nonlinear film?",
+      "fr": "Comment ordre de présentation, réserve budgétaire et palettes de décors se coordonnent-ils dans un film non linéaire ?",
+      "pt": "Como podem ordem de apresentação, reserva orçamental e paletas de cenários coordenar-se num filme não linear?"
+    },
+    "reference": {
+      "nb": "Lag et originalt scenekart med to tidsrekkefølger, en reservepost for revisjoner og fargeskisser for hvert miljø.",
+      "en": "Make an original scene map with two timelines, a revision contingency and palette sketches for each setting.",
+      "fr": "Créez un plan de scènes original avec deux chronologies, une réserve pour les révisions et des palettes pour chaque lieu.",
+      "pt": "Crie um mapa original de cenas com duas cronologias, uma reserva para revisões e esboços de paleta para cada ambiente."
+    },
+    "consequences": {
+      "pulpfiction-structure/alternative-a": {
+        "nb": "Tilfeldig omstokking kan ødelegge forberedelse og tilbakebetaling av informasjon som bærer publikums forståelse.",
+        "en": "Random reordering may destroy setups and payoffs that sustain the audience's understanding.",
+        "fr": "Un réagencement aléatoire peut détruire les préparations et résolutions qui soutiennent la compréhension du public.",
+        "pt": "Uma reordenação aleatória pode destruir preparações e resoluções que sustentam a compreensão do público."
+      },
+      "pulpfiction-structure/alternative-b": {
+        "nb": "Å likestille historieopphav og manus skjuler ulike dokumenterte opphavs- og bearbeidingsbidrag.",
+        "en": "Equating story authorship and screenplay obscures distinct documented creative contributions.",
+        "fr": "Assimiler l’idée narrative au scénario masque des contributions créatives documentées distinctes.",
+        "pt": "Equiparar autoria da história e argumento oculta contributos criativos documentados distintos."
+      },
+      "pulpfiction-finance/alternative-a": {
+        "nb": "Ulike budsjettanslag kan inkludere ulike poster; sammenblanding gjør reservebehovet vanskelig å vurdere.",
+        "en": "Different budget estimates may include different items; conflating them hampers contingency assessment.",
+        "fr": "Les estimations peuvent inclure des postes différents ; les confondre entrave l’évaluation de la réserve.",
+        "pt": "Estimativas podem incluir rubricas diferentes; confundi-las dificulta avaliar a reserva."
+      },
+      "pulpfiction-finance/alternative-b": {
+        "nb": "En senere festivalpris kan ikke dokumentere en tidligere finansierings- eller ferdigstillelsesgaranti.",
+        "en": "A later festival award cannot establish an earlier financing or completion guarantee.",
+        "fr": "Un prix ultérieur ne prouve pas une garantie antérieure de financement ou d’achèvement.",
+        "pt": "Um prémio posterior não comprova uma garantia anterior de financiamento ou conclusão."
+      },
+      "pulpfiction-color/alternative-a": {
+        "nb": "Identiske paletter kan fjerne visuelle orienteringspunkter mellom fortellingsdelene.",
+        "en": "Identical palettes may remove visual landmarks between narrative strands.",
+        "fr": "Des palettes identiques peuvent supprimer les repères visuels entre les différents fils narratifs.",
+        "pt": "Paletas idênticas podem eliminar referências visuais entre os diferentes fios narrativos."
+      },
+      "pulpfiction-color/alternative-b": {
+        "nb": "Et scenografiintervju dokumenterer ikke alene lysstyrke, lysplassering eller fotografens tekniske beslutninger.",
+        "en": "A production-design interview alone cannot establish light intensity, placement or cinematography decisions.",
+        "fr": "Un entretien sur les décors ne suffit pas à établir l’intensité, le placement des lumières ou les choix photographiques.",
+        "pt": "Uma entrevista de cenografia não comprova por si só intensidade, posição da luz ou decisões de fotografia."
+      }
+    }
+  },
+  "scenario_chungking_express_1994": {
+    "reflection": {
+      "nb": "Hvordan kan manusrevisjon, delt fotoarbeid og lydversjoner forvaltes uten å miste filmens sammenheng?",
+      "en": "How can script revisions, shared cinematography and sound editions be managed without losing coherence?",
+      "fr": "Comment gérer révisions du scénario, photographie partagée et versions sonores sans perdre la cohérence du film ?",
+      "pt": "Como gerir revisões do argumento, fotografia partilhada e versões sonoras sem perder a coerência do filme?"
+    },
+    "reference": {
+      "nb": "Lag en datert revisjonslogg for to originale fortellingsdeler, et fotooverleveringsark og en sammenligning av to egne lydmikser.",
+      "en": "Make a dated revision log for two original story segments, a camera handover sheet and a comparison of two original sound mixes.",
+      "fr": "Créez un journal daté pour deux récits originaux, une fiche de transmission photo et une comparaison de deux mixages personnels.",
+      "pt": "Crie um registo datado para dois segmentos originais, uma ficha de passagem de fotografia e uma comparação de duas misturas sonoras próprias."
+    },
+    "consequences": {
+      "chungkingexpress-revision/alternative-a": {
+        "nb": "Uten kontinuitetsnotater kan raske manusendringer føre til motstridende rekvisitter og sceneforløp.",
+        "en": "Without continuity notes, rapid rewrites can produce conflicting props and scene progression.",
+        "fr": "Sans notes de continuité, des réécritures rapides peuvent entraîner des accessoires et enchaînements contradictoires.",
+        "pt": "Sem notas de continuidade, reescritas rápidas podem gerar adereços e sequências contraditórios."
+      },
+      "chungkingexpress-revision/alternative-b": {
+        "nb": "Materiale flyttet til en annen film må ikke registreres som del av den opprinnelige utgivelsen uten belegg.",
+        "en": "Material moved to another film must not be recorded as part of the original release without evidence.",
+        "fr": "Du matériel transféré à un autre film ne doit pas être attribué à la sortie originale sans preuve.",
+        "pt": "Material transferido para outro filme não deve ser registado como parte da versão original sem provas."
+      },
+      "chungkingexpress-handoff/alternative-a": {
+        "nb": "Utelatte fotokrediteringer gjør det vanskelig å forstå hvem som utviklet de ulike visuelle løsningene.",
+        "en": "Omitted cinematography credits obscure who developed the distinct visual solutions.",
+        "fr": "Omettre les crédits photo masque les auteurs des différentes solutions visuelles.",
+        "pt": "Omitir créditos de fotografia oculta quem desenvolveu as diferentes soluções visuais."
+      },
+      "chungkingexpress-handoff/alternative-b": {
+        "nb": "Identiske utsnitt kan undergrave fortellingsdelenes særpreg selv når farge og rytme skaper enhet.",
+        "en": "Identical framing can undermine each segment's identity even when color and rhythm provide unity.",
+        "fr": "Des cadrages identiques peuvent nuire à la singularité des récits même si couleur et rythme les unifient.",
+        "pt": "Enquadramentos idênticos podem prejudicar a identidade dos segmentos mesmo quando cor e ritmo os unem."
+      },
+      "chungkingexpress-sound/alternative-a": {
+        "nb": "En senere surroundmiks kan endre romopplevelsen og må ikke uten belegg beskrives som original lyd.",
+        "en": "A later surround mix can alter spatial experience and must not be described as original sound without evidence.",
+        "fr": "Un mixage surround ultérieur peut modifier l’espace sonore et ne doit pas être présenté sans preuve comme original.",
+        "pt": "Uma mistura surround posterior pode alterar a experiência espacial e não deve ser apresentada como original sem provas."
+      },
+      "chungkingexpress-sound/alternative-b": {
+        "nb": "Uten utgaveidentifikasjon kan forskjeller skyldes restaurering eller avspilling snarere enn originalproduksjonen.",
+        "en": "Without edition identification, differences may arise from restoration or playback rather than original production.",
+        "fr": "Sans identifier l’édition, les différences peuvent venir de la restauration ou de la lecture plutôt que du tournage original.",
+        "pt": "Sem identificar a edição, diferenças podem resultar do restauro ou reprodução e não da produção original."
+      }
+    }
+  },
+  "scenario_three_colours_red_1994": {
+    "reflection": {
+      "nb": "Hvordan kan trilogiplanlegging, skuespillerplassering og presise krediteringer bevare hver films identitet?",
+      "en": "How can trilogy planning, actor placement and accurate credits preserve each film's identity?",
+      "fr": "Comment planification d’une trilogie, placement des acteurs et crédits précis préservent-ils l’identité de chaque film ?",
+      "pt": "Como podem planeamento de trilogia, posição dos atores e créditos precisos preservar a identidade de cada filme?"
+    },
+    "reference": {
+      "nb": "Planlegg tre korte originalfilmer med felles ressurser, ulike interiørforløp og separate krediteringsark for hver produksjon.",
+      "en": "Plan three original shorts with shared resources, distinct interior progressions and separate credit sheets for each production.",
+      "fr": "Planifiez trois courts métrages originaux avec ressources communes, évolutions intérieures distinctes et fiches de crédits séparées.",
+      "pt": "Planeie três curtas originais com recursos comuns, evoluções interiores distintas e fichas de créditos separadas."
+    },
+    "consequences": {
+      "threecoloursred-trilogy/alternative-a": {
+        "nb": "Identiske produksjonskrav kan gi feil ressursfordeling når filmene har ulike roller og tidsplaner.",
+        "en": "Identical production assumptions can misallocate resources when films have different roles and schedules.",
+        "fr": "Des exigences supposées identiques peuvent mal répartir les ressources entre des rôles et calendriers différents.",
+        "pt": "Pressupostos idênticos podem distribuir mal recursos entre papéis e calendários distintos."
+      },
+      "threecoloursred-trilogy/alternative-b": {
+        "nb": "En sammenslått krediteringsliste kan tilskrive samarbeidspartnere arbeid de ikke utførte på den enkelte filmen.",
+        "en": "A merged credit list can attribute work to collaborators who did not perform it on an individual film.",
+        "fr": "Une liste fusionnée peut attribuer à des collaborateurs un travail non effectué sur un film donné.",
+        "pt": "Uma lista fundida pode atribuir a colaboradores trabalho que não realizaram num filme específico."
+      },
+      "threecoloursred-interior/alternative-a": {
+        "nb": "Uendrede posisjoner kan skjule endret nærhet eller avstand mellom figurene gjennom interiørscenene.",
+        "en": "Unchanged positions may conceal shifts in intimacy or distance between characters across interior scenes.",
+        "fr": "Des positions inchangées peuvent masquer l’évolution de la proximité entre personnages dans les scènes intérieures.",
+        "pt": "Posições inalteradas podem ocultar mudanças de proximidade entre personagens nas cenas interiores."
+      },
+      "threecoloursred-interior/alternative-b": {
+        "nb": "En muntlig erindring kan informere lysanalysen uten å fastslå eksakte historiske tekniske innstillinger.",
+        "en": "An oral recollection can inform lighting analysis without establishing exact historical technical settings.",
+        "fr": "Un souvenir oral peut éclairer l’analyse de la lumière sans établir les réglages techniques historiques exacts.",
+        "pt": "Uma recordação oral pode informar a análise de luz sem estabelecer parâmetros técnicos históricos exatos."
+      },
+      "threecoloursred-credits/alternative-a": {
+        "nb": "Å gjøre konsulenter til manusforfattere uten belegg forveksler rådgivning med dokumentert manusopphav.",
+        "en": "Treating consultants as screenwriters without evidence confuses advisory work with documented authorship.",
+        "fr": "Assimiler sans preuve les consultants aux scénaristes confond conseil et paternité documentée.",
+        "pt": "Tratar consultores como argumentistas sem provas confunde aconselhamento com autoria documentada."
+      },
+      "threecoloursred-credits/alternative-b": {
+        "nb": "Å forkaste motstridende oppføringer skjuler kildeavvik som ellers kunne undersøkes og forklares.",
+        "en": "Discarding conflicting records hides source discrepancies that could otherwise be investigated and explained.",
+        "fr": "Écarter les notices contradictoires masque des divergences de sources qui pourraient être étudiées et expliquées.",
+        "pt": "Descartar registos contraditórios oculta divergências de fontes que poderiam ser investigadas e explicadas."
+      }
+    }
+  },
+  "scenario_bandit_queen_1994": {
+    "reflection": {
+      "nb": "Hvordan kan biografisk research, løpende samtykke og utgavekontroll hindre at dramatisering forveksles med bevis?",
+      "en": "How can biographical research, ongoing consent and edition control prevent dramatization from being mistaken for evidence?",
+      "fr": "Comment recherche biographique, consentement continu et contrôle des versions évitent-ils de confondre dramatisation et preuve ?",
+      "pt": "Como podem pesquisa biográfica, consentimento contínuo e controlo de versões evitar confundir dramatização com prova?"
+    },
+    "reference": {
+      "nb": "Lag en fiktiv researchlogg med avtalte grenser for skuespillere og en utgaveliste som skiller foreslåtte endringer fra bekreftede klipp.",
+      "en": "Create a fictional research log with agreed performer boundaries and an edition list distinguishing proposed changes from confirmed edits.",
+      "fr": "Créez un journal de recherche fictif avec limites convenues pour les interprètes et liste distinguant modifications proposées et coupes confirmées.",
+      "pt": "Crie um registo fictício de pesquisa com limites acordados para intérpretes e uma lista que distinga alterações propostas de cortes confirmados."
+    },
+    "consequences": {
+      "banditqueen-adaptation/alternative-a": {
+        "nb": "En adaptasjonsavtale dokumenterer bestemte rettigheter, ikke nødvendigvis samtykke til enhver senere fremstilling.",
+        "en": "An adaptation agreement documents specific rights, not necessarily consent to every later depiction.",
+        "fr": "Un contrat d’adaptation documente des droits précis, pas nécessairement le consentement à toute représentation ultérieure.",
+        "pt": "Um acordo de adaptação documenta direitos específicos, não necessariamente consentimento para toda representação posterior."
+      },
+      "banditqueen-adaptation/alternative-b": {
+        "nb": "Dramatisert dialog kan være en fortolkning eller oppfinnelse og kan ikke alene løse en biografisk tvist.",
+        "en": "Dramatized dialogue may be interpretation or invention and cannot by itself settle a biographical dispute.",
+        "fr": "Un dialogue dramatisé peut relever de l’interprétation ou de l’invention et ne résout pas seul une contestation biographique.",
+        "pt": "Diálogo dramatizado pode ser interpretação ou invenção e não resolve por si só uma disputa biográfica."
+      },
+      "banditqueen-consent/alternative-a": {
+        "nb": "Å overstyre senere samtykkebekymringer kan skade medvirkende og undergrave tilliten i produksjonen.",
+        "en": "Overriding later consent concerns may harm performers and undermine trust during production.",
+        "fr": "Ignorer les réserves ultérieures sur le consentement peut nuire aux interprètes et compromettre la confiance durant le tournage.",
+        "pt": "Ignorar preocupações posteriores de consentimento pode prejudicar intérpretes e comprometer a confiança na produção."
+      },
+      "banditqueen-consent/alternative-b": {
+        "nb": "Et historisk vitnesbyrd kan belyse én erfaring, men erstatter ikke en moderne samtykkeprotokoll.",
+        "en": "Historical testimony can illuminate one experience but cannot replace a modern consent protocol.",
+        "fr": "Un témoignage historique éclaire une expérience mais ne remplace pas un protocole moderne de consentement.",
+        "pt": "Um testemunho histórico esclarece uma experiência mas não substitui um protocolo moderno de consentimento."
+      },
+      "banditqueen-certification/alternative-a": {
+        "nb": "Foreslåtte klipp kan ha blitt avvist, endret eller brukt i enkelte utgaver; de må verifiseres separat.",
+        "en": "Proposed cuts may have been rejected, modified or applied to particular editions; each must be verified separately.",
+        "fr": "Des coupes proposées peuvent avoir été refusées, modifiées ou appliquées à certaines versions ; vérifiez-les séparément.",
+        "pt": "Cortes propostos podem ter sido rejeitados, alterados ou aplicados a certas versões; devem ser verificados separadamente."
+      },
+      "banditqueen-certification/alternative-b": {
+        "nb": "Spilletid alene identifiserer ikke hvilke scener, rettsavgjørelser eller sensurtiltak som gjelder.",
+        "en": "Runtime alone cannot identify the relevant scenes, rulings or censorship measures.",
+        "fr": "La durée seule n’identifie pas les scènes, décisions ou mesures de censure concernées.",
+        "pt": "A duração isolada não identifica cenas, decisões judiciais ou medidas de censura relevantes."
+      }
+    }
+  },
+  "scenario_the_white_balloon_1995": {
+    "reflection": {
+      "nb": "Hvordan kan sanntidsdramaturgi, trygg barneinstruksjon og presise krediteringer forenes i en byfortelling?",
+      "en": "How can real-time dramaturgy, safe child direction and accurate credits combine in an urban story?",
+      "fr": "Comment dramaturgie en temps réel, direction sûre des enfants et crédits précis se conjuguent-ils dans un récit urbain ?",
+      "pt": "Como podem dramaturgia em tempo real, direção segura de crianças e créditos precisos unir-se numa narrativa urbana?"
+    },
+    "reference": {
+      "nb": "Tegn en kort original leterute med tidsmerker, planlegg alderstilpassede prøver og lag et kildeark for opphavsrollene.",
+      "en": "Map a short original search route with time markers, plan age-appropriate rehearsals and make a source sheet for creative roles.",
+      "fr": "Tracez un bref parcours de recherche original avec repères temporels, répétitions adaptées à l’âge et fiche de sources pour les rôles créatifs.",
+      "pt": "Desenhe um breve percurso de procura original com marcas temporais, ensaios adequados à idade e ficha de fontes dos papéis criativos."
+    },
+    "consequences": {
+      "thewhiteballoon-time/alternative-a": {
+        "nb": "Uforklarte tidshopp kan svekke opplevelsen av en tidsfrist og gjøre gjentatte møter vanskelige å plassere.",
+        "en": "Unexplained time jumps can weaken the sense of a deadline and make recurring encounters difficult to place.",
+        "fr": "Des sauts temporels inexpliqués peuvent affaiblir l’urgence et rendre les rencontres récurrentes difficiles à situer.",
+        "pt": "Saltos temporais inexplicados podem enfraquecer a urgência e dificultar situar encontros recorrentes."
+      },
+      "thewhiteballoon-time/alternative-b": {
+        "nb": "Sanntid kan skapes med kontinuerlig handlingsforløp gjennom flere klipp, ikke bare én lang tagning.",
+        "en": "Real time can be created through continuous action across multiple cuts, not only one long take.",
+        "fr": "Le temps réel peut se construire par une action continue à travers plusieurs coupes, pas seulement un long plan.",
+        "pt": "O tempo real pode ser criado por ação contínua através de vários cortes, não apenas um plano longo."
+      },
+      "thewhiteballoon-performance/alternative-a": {
+        "nb": "Å fremkalle ekte ubehag ved å skjule nødvendig informasjon kan skade barnet og svekke tilliten til regien.",
+        "en": "Creating real distress by withholding necessary information may harm a child and undermine trust in direction.",
+        "fr": "Provoquer une détresse réelle en cachant des informations nécessaires peut nuire à l’enfant et à sa confiance envers la réalisation.",
+        "pt": "Provocar sofrimento real ocultando informação necessária pode prejudicar a criança e a confiança na direção."
+      },
+      "thewhiteballoon-performance/alternative-b": {
+        "nb": "Uten alderstilpassede trygghetstiltak kan produksjonens tempo og krav overskride barnets grenser.",
+        "en": "Without age-appropriate safeguards, production demands and pace can exceed a child's boundaries.",
+        "fr": "Sans protections adaptées à l’âge, rythme et exigences du tournage peuvent dépasser les limites de l’enfant.",
+        "pt": "Sem proteções adequadas à idade, ritmo e exigências da produção podem ultrapassar limites da criança."
+      },
+      "thewhiteballoon-credits/alternative-a": {
+        "nb": "En nåværende rettighetshaver kan ha overtatt rettigheter senere uten å ha hatt en opprinnelig produsentrolle.",
+        "en": "A current rights holder may have acquired rights later without having been an original producer.",
+        "fr": "Un ayant droit actuel peut avoir acquis les droits plus tard sans avoir été producteur original.",
+        "pt": "Um titular atual pode ter adquirido direitos posteriormente sem ter sido produtor original."
+      },
+      "thewhiteballoon-credits/alternative-b": {
+        "nb": "Å slette festivalkrediteringen fjerner en historisk kilde som kan forklare avvik i dagens kataloger.",
+        "en": "Deleting festival credits removes a historical source that may explain discrepancies in current catalogs.",
+        "fr": "Supprimer les crédits du festival retire une source historique susceptible d’expliquer les écarts des catalogues actuels.",
+        "pt": "Apagar os créditos do festival elimina uma fonte histórica que pode explicar divergências dos catálogos atuais."
+      }
+    }
+  },
+  "scenario_toy_story_1995": {
+    "reflection": {
+      "nb": "Hvordan kan tidlig historierevisjon, fargemanus og tydelig oppgavefordeling redusere kostbart animasjonsarbeid?",
+      "en": "How can early story revision, color scripting and clear roles reduce costly animation work?",
+      "fr": "Comment révision précoce du récit, scénario coloré et répartition claire des tâches réduisent-ils le travail d’animation coûteux ?",
+      "pt": "Como podem revisão precoce da história, guião de cor e papéis claros reduzir trabalho de animação dispendioso?"
+    },
+    "reference": {
+      "nb": "Lag en original animatikk med revisjonsstopp, en egen fargebue og en arbeidsplan fra modellering til rendering.",
+      "en": "Build an original animatic with revision checkpoints, an original color arc and a workflow from modeling to rendering.",
+      "fr": "Créez une animatique originale avec points de révision, progression colorée personnelle et flux de la modélisation au rendu.",
+      "pt": "Crie uma animática original com pontos de revisão, arco cromático próprio e fluxo da modelação à renderização."
+    },
+    "consequences": {
+      "toystory-revision/alternative-a": {
+        "nb": "Rendering før strukturkontroll kan binde store ressurser i scener som senere må bygges om eller fjernes.",
+        "en": "Rendering before structural review can commit major resources to scenes later rebuilt or removed.",
+        "fr": "Un rendu avant contrôle de la structure peut mobiliser d’importantes ressources sur des scènes ensuite refaites ou supprimées.",
+        "pt": "Renderizar antes da revisão estrutural pode consumir recursos em cenas depois refeitas ou removidas."
+      },
+      "toystory-revision/alternative-b": {
+        "nb": "Historieendringer kan påvirke rigging, skuespill, klipp og lys, og krever derfor oppdatert ressursplanlegging.",
+        "en": "Story changes may affect rigging, performance, editing and lighting, requiring updated resource planning.",
+        "fr": "Les changements narratifs peuvent toucher rig, jeu, montage et lumière, exigeant une planification actualisée.",
+        "pt": "Alterações narrativas podem afetar rigging, atuação, montagem e luz, exigindo planeamento atualizado."
+      },
+      "toystory-colorscript/alternative-a": {
+        "nb": "Urelaterte farger bilde for bilde kan bryte den følelsesmessige kontinuiteten mellom animasjonens sekvenser.",
+        "en": "Unrelated shot-by-shot colors may break emotional continuity across animated sequences.",
+        "fr": "Des couleurs sans lien d’un plan à l’autre peuvent rompre la continuité émotionnelle entre les séquences animées.",
+        "pt": "Cores sem relação entre planos podem quebrar a continuidade emocional das sequências animadas."
+      },
+      "toystory-colorscript/alternative-b": {
+        "nb": "Kopiering av eksisterende figurer og paletter reduserer rommet for egne designvalg og kan skape rettighetsproblemer.",
+        "en": "Copying existing characters and palettes limits original design decisions and may raise rights concerns.",
+        "fr": "Copier personnages et palettes existants réduit les choix créatifs personnels et peut soulever des questions de droits.",
+        "pt": "Copiar personagens e paletas existentes limita escolhas criativas próprias e pode criar questões de direitos."
+      },
+      "toystory-render/alternative-a": {
+        "nb": "En renderer beregner bilder fra scenedata, men erstatter ikke kunstneriske beslutninger om bevegelse og uttrykk.",
+        "en": "A renderer computes images from scene data but does not replace artistic decisions about movement and expression.",
+        "fr": "Un moteur de rendu calcule des images à partir de données de scène sans remplacer les choix artistiques de mouvement et d’expression.",
+        "pt": "Um motor de renderização calcula imagens a partir de dados da cena mas não substitui decisões artísticas de movimento e expressão."
+      },
+      "toystory-render/alternative-b": {
+        "nb": "Moderne programvarestandarder dokumenterer ikke historisk maskinvare, beregningstid eller produksjonens spesifikke verktøy.",
+        "en": "Modern software standards do not establish historical hardware, computation time or production-specific tools.",
+        "fr": "Les normes logicielles modernes ne prouvent ni matériel historique, ni temps de calcul, ni outils propres à la production.",
+        "pt": "Normas modernas de software não comprovam hardware histórico, tempo de cálculo nem ferramentas específicas da produção."
+      }
+    }
+  },
+  "scenario_fire_1996": {
+    "reflection": {
+      "nb": "Hvordan kan språkvalg, tilbakevendende farger og hverdagsdetaljer uttrykke individuelle liv uten eksotifisering?",
+      "en": "How can language choices, recurring colors and everyday details convey individual lives without exoticization?",
+      "fr": "Comment choix linguistiques, couleurs récurrentes et détails du quotidien expriment-ils des vies individuelles sans exotisation ?",
+      "pt": "Como podem escolhas linguísticas, cores recorrentes e detalhes quotidianos transmitir vidas individuais sem exotização?"
+    },
+    "reference": {
+      "nb": "Utvikle en original dialogscene med språknotater, en motivert fargebue og research som skiller enkeltfigurer fra brede kulturpåstander.",
+      "en": "Develop an original dialogue scene with language notes, a motivated color arc and research distinguishing individuals from broad cultural claims.",
+      "fr": "Développez une scène dialoguée originale avec notes linguistiques, progression colorée motivée et recherche distinguant individus et généralisations culturelles.",
+      "pt": "Desenvolva uma cena dialogada original com notas linguísticas, arco cromático motivado e pesquisa que distinga indivíduos de generalizações culturais."
+    },
+    "consequences": {
+      "fire-language/alternative-a": {
+        "nb": "Å anta at språkvalgene var fastlagt fra starten skjuler revisjoner og mulige endringer i skuespillernes arbeid.",
+        "en": "Assuming language choices were fixed from the start obscures revisions and possible changes to performers' work.",
+        "fr": "Supposer les choix linguistiques fixés dès le début masque les révisions et les changements possibles du travail des interprètes.",
+        "pt": "Presumir escolhas linguísticas fixas desde o início oculta revisões e possíveis mudanças no trabalho dos intérpretes."
+      },
+      "fire-language/alternative-b": {
+        "nb": "Generisk dialog kan fjerne sosial og personlig nyansering som språkbytter og uttrykksmåter tilfører scenen.",
+        "en": "Generic dialogue can remove social and personal nuances supplied by language shifts and modes of expression.",
+        "fr": "Un dialogue générique peut effacer les nuances sociales et personnelles apportées par les changements de langue et d’expression.",
+        "pt": "Diálogo genérico pode apagar nuances sociais e pessoais criadas por mudanças de língua e modos de expressão."
+      },
+      "fire-color/alternative-a": {
+        "nb": "Et mekanisk filter kan skjule forskjeller mellom kostymer, rekvisitter og motivert lys som gir fargen dramatisk funksjon.",
+        "en": "A mechanical filter may obscure differences in costumes, props and motivated light that give color its dramatic function.",
+        "fr": "Un filtre mécanique peut masquer les différences de costumes, accessoires et lumière motivée qui donnent sa fonction dramatique à la couleur.",
+        "pt": "Um filtro mecânico pode ocultar diferenças de figurinos, adereços e luz motivada que dão função dramática à cor."
+      },
+      "fire-color/alternative-b": {
+        "nb": "Universelle symbolpåstander kan overse hvordan fargens betydning avhenger av kulturell og dramatisk sammenheng.",
+        "en": "Universal symbolic claims may overlook how color meaning depends on cultural and dramatic context.",
+        "fr": "Des affirmations symboliques universelles peuvent ignorer la dépendance du sens des couleurs au contexte culturel et dramatique.",
+        "pt": "Afirmações simbólicas universais podem ignorar como o significado da cor depende do contexto cultural e dramático."
+      },
+      "fire-representation/alternative-a": {
+        "nb": "Utskiftbare kultursymboler kan redusere et hjem til dekor og overskygge figurenes individuelle relasjoner.",
+        "en": "Interchangeable cultural symbols may reduce a home to decoration and overshadow individual relationships.",
+        "fr": "Des symboles culturels interchangeables peuvent réduire un foyer à un décor et masquer les relations individuelles.",
+        "pt": "Símbolos culturais intercambiáveis podem reduzir um lar a decoração e ocultar relações individuais."
+      },
+      "fire-representation/alternative-b": {
+        "nb": "Én oppdiktet husholdning kan gi innsikt i bestemte perspektiver, men kan ikke dokumentere et helt samfunn.",
+        "en": "One fictional household can illuminate particular perspectives but cannot document an entire society.",
+        "fr": "Un foyer fictif peut éclairer certains points de vue mais ne documente pas une société entière.",
+        "pt": "Um lar fictício pode esclarecer perspetivas específicas mas não documenta uma sociedade inteira."
+      }
+    }
   }
 };
 

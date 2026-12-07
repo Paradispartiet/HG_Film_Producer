@@ -239,3 +239,7 @@ Adds Come and See, Yellow Earth, Police Story, My Beautiful Laundrette, Yeelen, 
 ### International depth (4.2, batch 27)
 
 Adds A Better Tomorrow, RoboCop, Salaam Bombay!, Do the Right Thing, Brazil, Cinema Paradiso, Goodfellas, Boyz n the Hood, My Own Private Idaho and Hyenas. The international overlay covers 178 films, 1068 alternative-specific consequences, 178 reflection prompts and 178 reference strategies (5696 localized texts). Combined with 32 Norwegian canon workshops, this reaches 210 enriched workshops. All 60 new alternative IDs validated against existing postwar workshops. Original questions, answer keys and sources preserved. Runtime and editorial review pending; previous milestone CI was cancelled. Remaining international workshops: 436.
+
+### International depth (4.2, batch 28)
+
+Adds The Piano, Hoop Dreams, Sankofa, Pulp Fiction, Chungking Express, Three Colours: Red, Bandit Queen, The White Balloon, Toy Story and Fire. The international overlay covers 188 films, 1128 alternative-specific consequences, 188 reflection prompts and 188 reference strategies (6016 localized texts). Combined with 32 Norwegian canon workshops, this reaches 220 enriched workshops. All 60 new alternative IDs checked directly against existing postwar workshop definitions. Original questions, answer keys and sources preserved. Runtime, language and editorial review pending. Remaining international workshops: 426.
