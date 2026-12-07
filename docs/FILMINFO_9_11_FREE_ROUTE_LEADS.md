@@ -51,3 +51,14 @@ Added two catalogue records. Registry 312 rows, 218 free routes, 193 distinct fr
 - Filmoteket's actual recently published titles appear in search snapshot, but linked film list returns a search form without the direct new-film IDs. No direct loan promotion.
 
 319 registry rows; 218 free routes, 193 distinct free IDs; zero duplicate URLs. No new full-film free promotion. No playback verified.
+
+## 9.18 — direct NRK destinations recovered from provider redirects (2026-12-07)
+
+The VG/JustWatch outbound URLs explicitly embed NRK program destinations and free monetization, NOK and country no. Recent https://flickatlas.com/no/nrk-tv independently lists all four as free in Norway. About Dry Grasses is also listed by https://europeanscreen.com/titles/about-dry-grasses/ (2026-10-25). Direct NRK page and playback could not be checked due to access restrictions. Treat as registered guide-supported free routes, not independently played films; recheck expiry before relying on offers. Atlas production years retained rather than localized release years.
+
+- scenario_about_dry_grasses_2023: https://tvguide.vg.no/film/about-dry-grasses → https://tv.nrk.no/program/koif11006423
+- scenario_decision_to_leave_2022: https://tvguide.vg.no/program/decision-to-leave → https://tv.nrk.no/program/koif13008422
+- scenario_quo_vadis_aida_2020: https://tvguide.vg.no/film/quo-vadis-aida → https://tv.nrk.no/program/koif10000122
+- scenario_drive_my_car_2021: https://tvguide.vg.no/program/drive-my-car → https://tv.nrk.no/program/koif17004121
+
+325 rows; 222 registered free routes; 194 distinct free scenario IDs; zero identical URLs. Four added routes, one newly covered film.
