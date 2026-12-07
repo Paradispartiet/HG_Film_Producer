@@ -2186,6 +2186,159 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Designer not identified",
     "rights": "unverified",
     "evidence": "Catalogue lists 1014 x 1500 / 1385 x 2048 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_smoke_1995",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1995/smoke.html",
+    "edition": "Variant 1 of 3; added June 2002",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Pixel dimensions not supplied in retrieved result. Wayne Wang / Paul Auster. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_celebration_1998",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1998/celebration.html",
+    "edition": "Catalogue poster; added December 2008",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Pixel dimensions not supplied in retrieved result. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_return_2003",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2003/return_ver1.html",
+    "edition": "Catalogue poster; added December 2003",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1000 x 1429 pixels; dimensions not independently measured. Andrey Zvyagintsev. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_straight_story_1999",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1999/straight_story_ver4.html",
+    "edition": "Variant 4 of 4; added September 2002",
+    "credit": "Le Cercle Noir",
+    "rights": "unverified",
+    "evidence": "Pixel dimensions not supplied in retrieved result. David Lynch. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_troll_hunter_2010",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/norway/2010/trolljegeren.html",
+    "edition": "Variant 1 of 2; added February 2011",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1012 x 1500 / 1382 x 2048 pixels; dimensions not independently measured. Also titled Trolljegeren. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_hugo_2011",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2011/hugo_ver4.html",
+    "edition": "Variant 4 of 10; added November 2011",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1125 x 1500 / 2250 x 3000 pixels; dimensions not independently measured. Martin Scorsese. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_motorcycle_diaries_2004",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2004/motorcycle_diaries.html",
+    "edition": "Variant 1 of 6; added November 2005",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 992 x 1500 / 1355 x 2048 pixels; dimensions not independently measured. Walter Salles. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_clockers_1995",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1995/clockers.html",
+    "edition": "Variant 1 of 2; added February 2010",
+    "credit": "11:24 Design Advertising",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1006 x 1500 / 1931 x 2878 pixels; dimensions not independently measured. Spike Lee. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_rumble_fish_1983",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1983/rumble_fish.html",
+    "edition": "Variant 1 of 2",
+    "credit": "John Solie (illustration)",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 980 x 1500 / 1941 x 2970 pixels; dimensions not independently measured. Francis Ford Coppola. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_in_the_house_2012",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/france/2012/dans_la_maison_ver4.html",
+    "edition": "Variant 4 of 5; added March 2013",
+    "credit": "Blood & Chocolate",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1012 x 1500 / 1382 x 2048 pixels; dimensions not independently measured. François Ozon; Dans la maison. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_alamar_2009",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/mexico/2009/alamar_ver3.html",
+    "edition": "Variant 3 of 3; added May 2011",
+    "credit": "Showbeast",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1051 x 1500 / 1401 x 2000 pixels; dimensions not independently measured. Also titled To the Sea. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_impossible_2012",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2012/impossible_ver4.html",
+    "edition": "Variant 4 of 13; added August 2012",
+    "credit": "Villuti Creative Studio; Jose Haro (photography)",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1061 x 1500 / 2121 x 3000 pixels; dimensions not independently measured. Juan Antonio Bayona. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_rush_2013",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2013/rush_ver6.html",
+    "edition": "Variant 6 of 14; added July 2013",
+    "credit": "Creative Partnership",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1013 x 1500 / 2025 x 3000 pixels; dimensions not independently measured. Ron Howard. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_blue_jasmine_2013",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2013/blue_jasmine.html",
+    "edition": "Variant 1 of 2; added May 2013",
+    "credit": "Cardinal Communications USA",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1013 x 1500 / 2025 x 3000 pixels; dimensions not independently measured. Woody Allen. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_walle_2008",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2008/wall_e_ver10.html",
+    "edition": "Variant 10 of 18; added June 2008",
+    "credit": "The Arterie",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 820 x 1200 pixels; dimensions not independently measured. Andrew Stanton. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_land_of_mine_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/misc/2015/under_sandet.html",
+    "edition": "Variant 1 of 5; added October 2015",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1013 x 1500 / 2025 x 3000 pixels; dimensions not independently measured. Also titled Under sandet. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_45_years_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/uk/2015/fourfive_years.html",
+    "edition": "Variant 1 of 5; added June 2015",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1024 x 1450 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {
