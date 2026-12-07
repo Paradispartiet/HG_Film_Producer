@@ -1003,3 +1003,11 @@ Recovered Hjortestien via https://filmoteket.no/news/506, The Gleaners and I and
 - Birds of Passage (2018): https://filmoteket.no/film/193035 — 125 min, Cristina Gallego and Ciro Guerra.
 
 All three exact provider pages were opened on 2026-12-07, confirming identity, Norway restriction and library loan form. Promote three existing canonical ID rows from catalogueOnly to conditional library routes. All four previous direct Filmoteket pages also reopened successfully, including Return to Seoul. Hjortestien is Evil Does Not Exist, not a separate film. A Better Tomorrow direct fetch failed; retain catalogueOnly. No authenticated playback or title-specific subtitle evidence. Source counts: 725 distinct URLs; 191 free-filter archive rows; 29 excluded archive rows. All previous URLs preserved. CI pending.
+
+## FilmInfo 7.16 — Norwegian library catalogue (2026-12-07)
+
+- The Bothersome Man (Den brysomme mannen, 2006), scenario_the_bothersome_man_2006: https://filmoteket.no/film/196397 . Opened direct provider detail from https://filmoteket.no/Films/FilmList/2, crawled today. The page identifies Jens Lien, 95 minutes, Norwegian spoken language, Norway-only playback and library-card loan form. Existing scenario ID matches the registered SF Anytime route. Add a conditional library route; no authenticated playback or title-specific subtitles checked.
+- The Great Train Robbery (1903): https://www.loc.gov/item/00694220 explicitly documents incomplete Edison collection copies and unconfirmed footage lengths. Keep existing archive row unconfirmed; no promotion.
+- A Better Tomorrow: exact Filmoteket detail https://filmoteket.no/film/196013 still inaccessible; the indexed A Better Tomorrow II is a different film. No promotion. The Hunt (2012) Plex Norwegian-language page https://watch.plex.tv/no/movie/the-hunt-2012-4 shows dollar prices and Hoopla, not confirmed Norwegian free viewing.
+
+Counts: 726 distinct URLs, 192 free-filter rows, 29 excluded archive rows. All earlier URLs preserved. Prior commit a45f663239499bcbc0ebdaf367dea8ca7920c5f5 passed GitHub Verify and deploy workflow; new runtime CI pending.

@@ -3,6 +3,7 @@ import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 
 type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official" | "ad-supported"; readonly reviewedOn?: string; readonly norwegianSubtitlesListed?: boolean; readonly catalogueOnly?: boolean };
 const films: readonly ArchiveFilm[] = [
+  {"id":"scenario_the_bothersome_man_2006","title":"The Bothersome Man","year":2006,"provider":"Filmoteket","url":"https://filmoteket.no/film/196397","edition":"95 min · Norwegian audio","market":"no","kind":"library","reviewedOn":"2026-12-07"},
   {"id":"scenario_evil_does_not_exist_2023","title":"Evil Does Not Exist","year":2023,"provider":"Filmoteket","url":"https://filmoteket.no/film/196240","edition":"106 min","market":"no","kind":"library","reviewedOn":"2026-12-07"},
   {"id":"scenario_the_gleaners_and_i_2000","title":"The Gleaners and I","year":2000,"provider":"Filmoteket","url":"https://filmoteket.no/film/196443","edition":"82 min","market":"no","kind":"library","reviewedOn":"2026-12-07"},
   {"id":"scenario_saint_omer_2022","title":"Saint Omer","year":2022,"provider":"Filmoteket","url":"https://filmoteket.no/film/195583","edition":"123 min","market":"no","kind":"library","reviewedOn":"2026-12-07"},
