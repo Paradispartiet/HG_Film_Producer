@@ -55,3 +55,27 @@ test("only actual scenario IDs contribute to the registered free-route milestone
   assert.ok(free.length >= 200);
   assert.ok(filmViewingSources.filter(film => film.id?.startsWith("candidate_")).every(film => !isFullFilm(film)));
 });
+
+test("recent archive and territorial reviews do not turn uncertain access into a free route", () => {
+  for (const [id, title, year, provider] of [
+    ["scenario_true_romance_1993", "True Romance", 1993, "Plex"],
+    ["scenario_atlantis_1913", "Atlantis", 1913, "Det Danske Filminstitut / Stumfilm.dk"],
+    ["scenario_earth_1930", "Earth", 1930, "Dovzhenko Centre Online"],
+    ["scenario_enthusiasm_1930", "Enthusiasm", 1930, "Dovzhenko Centre Online"],
+    ["scenario_the_phantom_carriage_1921", "The Phantom Carriage", 1921, "Open Classic Cinema"],
+    ["scenario_the_fall_of_the_romanov_dynasty_1927", "The Fall of the Romanov Dynasty", 1927, "Plex"],
+    ["scenario_holy_spider_2022", "Holy Spider", 2022, "Norsk filmklubbforbund"],
+    ["scenario_bicycle_thieves_1948", "Bicycle Thieves", 1948, "Cinemateket"],
+  ] as const) {
+    const entries = getViewingEntries(id, title, year, "no").filter(film => film.provider === provider);
+    assert.ok(entries.length > 0, id);
+    assert.ok(entries.every(film => !isFullFilm(film)), id);
+    assert.ok(getFreeFilmEntries(id, title, year, "no").every(film => film.provider !== provider), id);
+  }
+});
+
+test("multiple archive editions are counted as routes, not distinct films", () => {
+  const free = getFreeFilmEntries("scenario_blacksmith_scene_1893", "Blacksmith Scene", 1893, "no");
+  assert.ok(free.filter(film => film.provider === "Wikimedia Commons").length >= 2);
+  assert.equal(new Set(free.map(film => film.id)).size, 1);
+});
