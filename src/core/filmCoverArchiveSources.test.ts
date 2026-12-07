@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 184);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 184);
+  assert.equal(filmCoverArchiveSources.length, 194);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 194);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -229,4 +229,15 @@ test("FilmCover 6.1 distinguishes national editions, landscape posters and distr
   assert.ok(getFilmCoverArchiveSource("scenario_yeelen_1987")?.evidence.includes("landscape"));
   assert.equal(getFilmCoverArchiveSource("scenario_shiri_2002"), undefined);
   assert.ok(getFilmCoverArchiveSource("scenario_hyenas_1992")?.evidence.includes("Hi-Res Poster"));
+});
+
+test("FilmCover 6.2 preserves exact poster variant credits and portrait source provenance", () => {
+  for (const id of ["scenario_taxi_driver_1976","scenario_one_flew_over_the_cuckoo_s_nest_1975","scenario_the_shining_1980","scenario_dog_day_afternoon_1975","scenario_a_clockwork_orange_1971","scenario_mean_streets_1973","scenario_brazil_1985","scenario_fargo_1996","scenario_the_big_lebowski_1998","scenario_manhattan_1979"]) {
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal(getFilmCoverArchiveSource(id)?.rights, "unverified");
+  }
+  assert.equal(getFilmCoverArchiveSource("scenario_the_shining_1980")?.credit, "Illustration: Saul Bass");
+  assert.equal(getFilmCoverArchiveSource("scenario_taxi_driver_1976")?.credit, "Illustration: Guy Peellaert");
+  assert.ok(getFilmCoverArchiveSource("scenario_yeelen_1987")?.edition.includes("portrait"));
+  assert.ok(getFilmCoverArchiveSource("scenario_yeelen_1987")?.evidence.includes("34 x 50 cm"));
 });

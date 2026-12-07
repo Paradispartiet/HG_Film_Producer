@@ -1613,12 +1613,12 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
   },
   {
     "filmId": "scenario_yeelen_1987",
-    "provider": "Posteritati",
-    "url": "https://posteritati.com/poster/61069/yeelen-original-1987-british-quad-movie-poster",
-    "edition": "1987 British quad; item 61069",
+    "provider": "Belgian Movie Poster Store",
+    "url": "https://www.belgianmovieposter.com/drama/14972-yeelen.html",
+    "edition": "Belgian portrait poster; 1980–1989, exact print date unknown; reference Zak 370",
     "credit": "Designer not identified",
     "rights": "unverified",
-    "evidence": "Dealer identifies original British landscape poster, approximately 30 x 40 inches. Not a portrait cover; no digital dimensions established. No permanent online image reproduction permission established."
+    "evidence": "Dealer identifies original Belgian poster, 34 x 50 cm, for Souleymane Cisse's film. Digital dimensions unknown. Previous British landscape quad source retained here: https://posteritati.com/poster/61069/yeelen-original-1987-british-quad-movie-poster. No permanent online image reproduction permission established."
   },
   {
     "filmId": "scenario_fire_1996",
@@ -1664,6 +1664,96 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Kino Lorber (provider)",
     "rights": "unverified",
     "evidence": "Official theatrical distributor explicitly lists Hi-Res Poster in Press & Promotion for the 1992 film and its 2018 restoration. Pixel dimensions not supplied; not a general reuse licence. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_taxi_driver_1976",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1976/taxi_driver_ver1.html",
+    "edition": "Variant 1 of 6; original print date not independently established",
+    "credit": "Illustration: Guy Peellaert",
+    "rights": "unverified",
+    "evidence": "1950 x 2952 pixels. Commons logo and promotional photograph are not equivalent poster assets. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_one_flew_over_the_cuckoo_s_nest_1975",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1975/one_flew_over_the_cuckoos_nest_ver12.html",
+    "edition": "Variant 12 of 13; catalogue added November 2024",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "1962 x 2979 pixels. No designer attribution borrowed from variant 1. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_shining_1980",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1980/shining_ver1.html",
+    "edition": "Variant 1 of 4; catalogue added October 2007",
+    "credit": "Illustration: Saul Bass",
+    "rights": "unverified",
+    "evidence": "1931 x 2913 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_dog_day_afternoon_1975",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1975/dog_day_afternoon_ver2.html",
+    "edition": "Variant 2 of 3; catalogue added April 2011",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "1960 x 2942 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_a_clockwork_orange_1971",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1971/clockwork_orange.html",
+    "edition": "Variant 1 of 3; catalogue added October 2005",
+    "credit": "Design: Bill Gold; illustration: Philip Castle",
+    "rights": "unverified",
+    "evidence": "1621 x 2457 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_mean_streets_1973",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1973/mean_streets.html",
+    "edition": "Catalogue added June 2004",
+    "credit": "Tony Seiniger",
+    "rights": "unverified",
+    "evidence": "1927 x 2911 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_brazil_1985",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1985/brazil.html",
+    "edition": "Variant 1 of 3; catalogue added March 2011",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "1917 x 2916 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_fargo_1996",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1996/fargo.html",
+    "edition": "Variant 1 of 2; catalogue added March 2003",
+    "credit": "Armageddon Design + Advertising",
+    "rights": "unverified",
+    "evidence": "2002 x 2960 pixels; portrait rather than landscape variant 2. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_big_lebowski_1998",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1998/big_lebowski_ver2.html",
+    "edition": "Variant 2 of 5; catalogue added September 2002",
+    "credit": "Design: Cassie Anderson; photography: Nels Israelson",
+    "rights": "unverified",
+    "evidence": "1992 x 2938 pixels. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_manhattan_1979",
+    "provider": "Posteritati",
+    "url": "https://posteritati.com/poster/18126/manhattan-original-1979-us-one-sheet-movie-poster",
+    "edition": "1979 US one-sheet, style B; item 18126",
+    "credit": "Joe Caroff, Burt Kleeger, Brian Hamill (catalogue credits)",
+    "rights": "unverified",
+    "evidence": "Physical dimensions 27 x 41 inches; digital pixel dimensions not supplied. Dealer identifies original poster. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {

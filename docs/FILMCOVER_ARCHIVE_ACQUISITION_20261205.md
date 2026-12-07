@@ -375,3 +375,20 @@ Web catalogue results checked for the eight specific source URLs; exact canonica
 - scenario_hyenas_1992: https://kinolorber.com/film/hyenas_1 — Distributor press poster; exact edition unverified. Official theatrical distributor explicitly lists Hi-Res Poster in Press & Promotion for the 1992 film and its 2018 restoration. Pixel dimensions not supplied; not a general reuse licence. No permanent online image reproduction permission established.
 
 74 Commons + 184 external records = 258 unique films; 62 preview candidates unchanged. Tests written, execution pending. No image downloads or public release.
+
+## FilmCover 6.2 — ten additional poster records and a portrait Yeelen source (2026-12-07)
+
+Ten film-specific source results verified via IMP Awards and Posteritati. All ten canonical IDs verified in data/film/scenarios/film_scenarios_seed.json. Nine entries supply pixel dimensions (eight with height above 2800); Manhattan supplies only physical dimensions. Selected specific variants and did not transfer credits between them. Yeelen now links to the Belgian dealer's 34 x 50 cm portrait poster, with the previous landscape quad URL preserved in evidence; digital dimensions and exact print date remain unknown. Commons Taxi Driver results are logos or promotional photos, not reusable theatrical posters. PR #1033 run 47795204691 was in progress at initial check, so this batch is on the separate branch.
+
+- scenario_taxi_driver_1976: https://www.impawards.com/1976/taxi_driver_ver1.html — Variant 1 of 6; original print date not independently established. 1950 x 2952 pixels. Commons logo and promotional photograph are not equivalent poster assets. No permanent online image reproduction permission established.
+- scenario_one_flew_over_the_cuckoo_s_nest_1975: https://www.impawards.com/1975/one_flew_over_the_cuckoos_nest_ver12.html — Variant 12 of 13; catalogue added November 2024. 1962 x 2979 pixels. No designer attribution borrowed from variant 1. No permanent online image reproduction permission established.
+- scenario_the_shining_1980: https://www.impawards.com/1980/shining_ver1.html — Variant 1 of 4; catalogue added October 2007. 1931 x 2913 pixels. No permanent online image reproduction permission established.
+- scenario_dog_day_afternoon_1975: https://www.impawards.com/1975/dog_day_afternoon_ver2.html — Variant 2 of 3; catalogue added April 2011. 1960 x 2942 pixels. No permanent online image reproduction permission established.
+- scenario_a_clockwork_orange_1971: https://www.impawards.com/1971/clockwork_orange.html — Variant 1 of 3; catalogue added October 2005. 1621 x 2457 pixels. No permanent online image reproduction permission established.
+- scenario_mean_streets_1973: https://www.impawards.com/1973/mean_streets.html — Catalogue added June 2004. 1927 x 2911 pixels. No permanent online image reproduction permission established.
+- scenario_brazil_1985: https://www.impawards.com/1985/brazil.html — Variant 1 of 3; catalogue added March 2011. 1917 x 2916 pixels. No permanent online image reproduction permission established.
+- scenario_fargo_1996: https://www.impawards.com/1996/fargo.html — Variant 1 of 2; catalogue added March 2003. 2002 x 2960 pixels; portrait rather than landscape variant 2. No permanent online image reproduction permission established.
+- scenario_the_big_lebowski_1998: https://www.impawards.com/1998/big_lebowski_ver2.html — Variant 2 of 5; catalogue added September 2002. 1992 x 2938 pixels. No permanent online image reproduction permission established.
+- scenario_manhattan_1979: https://posteritati.com/poster/18126/manhattan-original-1979-us-one-sheet-movie-poster — 1979 US one-sheet, style B; item 18126. Physical dimensions 27 x 41 inches; digital pixel dimensions not supplied. Dealer identifies original poster. No permanent online image reproduction permission established.
+
+74 Commons + 194 external records = 268 unique films; 62 preview candidates unchanged. Tests written, not executed. No downloads, rights clearance, merge or publication.
