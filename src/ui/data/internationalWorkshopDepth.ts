@@ -16075,6 +16075,474 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Gravações brutas variam em nível, perspetiva e ruído; sem seleção e mistura, ambiente pode competir com diálogo ou criar transições irregulares."
       }
     }
+  },
+  "scenario_capernaum_2018": {
+    "reflection": {
+      "nb": "Hvordan kan trygg casting, kamera i barnehøyde og tilbakeholden montasje formidle et barns perspektiv?",
+      "en": "How can safe casting, child-height camerawork and restrained editing convey a child's viewpoint?",
+      "fr": "Comment casting protecteur, caméra à hauteur d’enfant et montage retenu transmettent-ils son point de vue ?",
+      "pt": "Como podem casting seguro, câmara à altura da criança e montagem contida transmitir o seu ponto de vista?"
+    },
+    "reference": {
+      "nb": "Planlegg en nøytral fiktiv scene med alderstilpasset samtykke og omsorg, sammenlign to kamerahøyder og prøv montasje med og uten egen musikk.",
+      "en": "Plan a neutral fictional scene with age-appropriate consent and care, compare two camera heights and test edits with and without original music.",
+      "fr": "Préparez une scène fictive neutre avec consentement adapté à l’âge et protection, comparez deux hauteurs de caméra et des montages avec et sans musique originale.",
+      "pt": "Planeie uma cena fictícia neutra com consentimento adequado à idade e proteção, compare duas alturas de câmara e montagens com e sem música própria."
+    },
+    "consequences": {
+      "capernaum-casting/alternative-a": {
+        "nb": "Krav om reell uro kan skade deltakeren uten å sikre bedre spill; en fiktiv situasjon og trygg veiledning gir et forsvarlig alternativ.",
+        "en": "Requiring real distress can harm participants without improving performance; fictional circumstances and safe guidance offer a responsible alternative.",
+        "fr": "Exiger une détresse réelle peut nuire aux participants sans améliorer le jeu ; fiction et accompagnement sûr offrent une alternative responsable.",
+        "pt": "Exigir angústia real pode prejudicar participantes sem melhorar a interpretação; ficção e orientação segura oferecem uma alternativa responsável."
+      },
+      "capernaum-casting/alternative-b": {
+        "nb": "Levd erfaring er ikke tillatelse til filming; informert og løpende samtykke samt særskilt vern for barn er nødvendig.",
+        "en": "Lived experience is not permission to film; informed ongoing consent and specific safeguards for children are necessary.",
+        "fr": "L’expérience vécue ne vaut pas autorisation de filmer ; consentement éclairé continu et protection spécifique des enfants sont nécessaires.",
+        "pt": "Experiência vivida não autoriza filmar; consentimento informado contínuo e proteção específica das crianças são necessários."
+      },
+      "capernaum-height/alternative-a": {
+        "nb": "Voksen kamerahøyde kan gjøre barnet visuelt underordnet og svekke inntrykket av hvordan rommet oppleves fra barnets ståsted.",
+        "en": "Adult camera height can visually subordinate the child and weaken the sense of space from the child's position.",
+        "fr": "Une caméra à hauteur d’adulte peut subordonner visuellement l’enfant et atténuer sa perception de l’espace.",
+        "pt": "Uma câmara à altura de um adulto pode subordinar visualmente a criança e enfraquecer a perceção do espaço a partir dela."
+      },
+      "capernaum-height/alternative-b": {
+        "nb": "Håndholdt foto kan gi et observerende uttrykk, men beviser ikke at handlingen er uiscenesatt eller historisk dokumentert.",
+        "en": "Handheld photography can suggest observation but does not prove that action is unstaged or historically documented.",
+        "fr": "La caméra portée peut évoquer l’observation sans prouver que l’action est spontanée ou historiquement documentée.",
+        "pt": "A câmara à mão pode sugerir observação sem provar que a ação é espontânea ou historicamente documentada."
+      },
+      "capernaum-edit/alternative-a": {
+        "nb": "Konstant intens musikk kan overstyre skuespillets nyanser og gjøre ulike følelsesmessige vendepunkter mindre tydelige.",
+        "en": "Constant intense music can override nuances of performance and make distinct emotional turning points less clear.",
+        "fr": "Une musique constamment intense peut écraser les nuances du jeu et atténuer les différences entre tournants émotionnels.",
+        "pt": "Música constantemente intensa pode sobrepor-se a nuances da interpretação e tornar menos distintos os momentos emocionais."
+      },
+      "capernaum-edit/alternative-b": {
+        "nb": "Manusavvik kan romme verdifulle reaksjoner og rytmer; automatisk kassering hindrer en vurdering av scenens ferdige virkning.",
+        "en": "Departures from the script may contain valuable reactions and rhythms; automatic rejection prevents assessment of the finished scene.",
+        "fr": "Les écarts au scénario peuvent contenir réactions et rythmes précieux ; leur rejet automatique empêche d’évaluer la scène finale.",
+        "pt": "Desvios do argumento podem conter reações e ritmos valiosos; rejeição automática impede avaliar a cena final."
+      }
+    }
+  },
+  "scenario_where_is_the_friend_s_house_1987": {
+    "reflection": {
+      "nb": "Hvordan kan en enkel gjenstand, geografisk orientering og gjentakelse gi en hverdagsreise moralsk og dramatisk tyngde?",
+      "en": "How can a simple object, spatial orientation and repetition give an everyday journey moral and dramatic weight?",
+      "fr": "Comment un objet simple, l’orientation spatiale et la répétition donnent-ils un poids moral et dramatique à un trajet quotidien ?",
+      "pt": "Como podem um objeto simples, orientação espacial e repetição dar peso moral e dramático a um percurso quotidiano?"
+    },
+    "reference": {
+      "nb": "Skriv en fiktiv reise med en lånt gjenstand, tegn et rutekart, film tre orienteringsbilder og lag separate felt for originalopptak og senere restaurering.",
+      "en": "Write a fictional journey involving a borrowed object, draw a route map, film three orientation shots and separate original capture records from later restoration.",
+      "fr": "Écrivez un trajet fictif autour d’un objet emprunté, dessinez un itinéraire, filmez trois plans d’orientation et séparez captation originale et restauration ultérieure.",
+      "pt": "Escreva um percurso fictício com um objeto emprestado, desenhe um itinerário, filme três planos de orientação e separe registos de captação original e restauro posterior."
+    },
+    "consequences": {
+      "friendhouse-quest/alternative-a": {
+        "nb": "Urelatert spektakel kan avlede oppmerksomheten fra de små valgene som gradvis bygger opp reisens moralske konflikt.",
+        "en": "Unrelated spectacle can divert attention from the small choices that gradually build the journey's moral conflict.",
+        "fr": "Un spectacle sans rapport peut détourner l’attention des petits choix qui construisent progressivement le conflit moral du trajet.",
+        "pt": "Espetáculo sem relação pode desviar atenção das pequenas escolhas que constroem gradualmente o conflito moral do percurso."
+      },
+      "friendhouse-quest/alternative-b": {
+        "nb": "En realistisk fiksjon er fortsatt en fortolkning; historisk belegg må vurderes separat fra fortellingens troverdighet.",
+        "en": "Realistic fiction remains an interpretation; historical evidence must be assessed separately from narrative credibility.",
+        "fr": "Une fiction réaliste demeure une interprétation ; les preuves historiques doivent être évaluées séparément de la vraisemblance narrative.",
+        "pt": "Ficção realista continua a ser interpretação; provas históricas devem ser avaliadas separadamente da credibilidade narrativa."
+      },
+      "friendhouse-place/alternative-a": {
+        "nb": "Uklare romforbindelser kan gjøre det vanskelig å forstå hvor langt karakteren har gått eller hvorfor et veivalg får betydning.",
+        "en": "Unclear spatial connections can obscure how far the character has traveled or why a route choice matters.",
+        "fr": "Des raccords spatiaux flous peuvent empêcher de comprendre la distance parcourue ou l’importance d’un choix d’itinéraire.",
+        "pt": "Ligações espaciais pouco claras podem dificultar perceber a distância percorrida ou a importância de uma escolha de caminho."
+      },
+      "friendhouse-place/alternative-b": {
+        "nb": "Landskapets avstander og stier påvirker handlingens varighet og muligheter; en vilkårlig kulisse kan miste disse dramaturgiske funksjonene.",
+        "en": "Landscape distances and paths shape duration and possibilities for action; an arbitrary setting may lose these dramatic functions.",
+        "fr": "Distances et chemins façonnent durée et possibilités d’action ; un décor interchangeable peut perdre ces fonctions dramatiques.",
+        "pt": "Distâncias e caminhos moldam duração e possibilidades de ação; um cenário arbitrário pode perder essas funções dramáticas."
+      },
+      "friendhouse-restore/alternative-a": {
+        "nb": "En restaurerings oppløsning beskriver en senere digital prosess, ikke nødvendigvis det opprinnelige opptaksmediet eller kameraet.",
+        "en": "Restoration resolution describes a later digital process, not necessarily the original capture medium or camera.",
+        "fr": "La résolution de restauration décrit une opération numérique ultérieure, pas nécessairement le support ou la caméra d’origine.",
+        "pt": "A resolução do restauro descreve um processo digital posterior, não necessariamente o suporte ou a câmara original."
+      },
+      "friendhouse-restore/alternative-b": {
+        "nb": "Å slå sammen restaurerings- og originalkreditering kan gi feil bilde av hvem som utførte lydarbeidet ved de ulike produksjonsstadiene.",
+        "en": "Combining restoration and original credits may misrepresent who performed sound work at different production stages.",
+        "fr": "Fusionner crédits de restauration et d’origine peut fausser l’attribution du travail sonore aux différentes étapes.",
+        "pt": "Fundir créditos de restauro e originais pode falsear a atribuição do trabalho sonoro nas diferentes etapas."
+      }
+    }
+  },
+  "scenario_kitchen_stories_2003": {
+    "reflection": {
+      "nb": "Hvordan kan forskningshistorie, presis romgeografi og ordløse pauser skape en tørr komisk konflikt?",
+      "en": "How can research history, precise spatial geography and wordless pauses create dry comic conflict?",
+      "fr": "Comment histoire de la recherche, géographie précise de l’espace et pauses muettes créent-elles un conflit comique pince-sans-rire ?",
+      "pt": "Como podem história da pesquisa, geografia espacial precisa e pausas sem palavras criar um conflito de humor seco?"
+    },
+    "reference": {
+      "nb": "Tegn et fiktivt kjøkken, avtal en frivillig observasjonsøvelse, prøv to plasseringer av observatøren og sammenlign varigheten av komiske pauser.",
+      "en": "Draw a fictional kitchen, agree on a voluntary observation exercise, test two observer positions and compare the duration of comic pauses.",
+      "fr": "Dessinez une cuisine fictive, convenez d’un exercice d’observation volontaire, testez deux positions d’observateur et comparez la durée des pauses comiques.",
+      "pt": "Desenhe uma cozinha fictícia, acorde um exercício voluntário de observação, teste duas posições do observador e compare a duração das pausas cómicas."
+    },
+    "consequences": {
+      "kitchen-history/alternative-a": {
+        "nb": "Satiren bearbeider historisk forskning gjennom fiksjon; å behandle scenene som data kan gi uriktige påstander om forskningspraksisen.",
+        "en": "Satire transforms historical research through fiction; treating scenes as data can produce false claims about research practices.",
+        "fr": "La satire transforme la recherche historique par la fiction ; prendre les scènes pour des données peut fausser les affirmations sur les pratiques de recherche.",
+        "pt": "A sátira transforma pesquisa histórica através da ficção; tratar cenas como dados pode gerar afirmações falsas sobre práticas de pesquisa."
+      },
+      "kitchen-history/alternative-b": {
+        "nb": "Påtrengende observasjon kan krenke privatliv og gjøre deltakerne utrygge; tydelige grenser og frivillighet er nødvendige.",
+        "en": "Intrusive observation can violate privacy and make participants feel unsafe; clear boundaries and voluntary participation are necessary.",
+        "fr": "Une observation intrusive peut porter atteinte à la vie privée et à la sécurité ressentie ; limites claires et participation volontaire sont nécessaires.",
+        "pt": "Observação intrusiva pode violar privacidade e causar insegurança; limites claros e participação voluntária são necessários."
+      },
+      "kitchen-space/alternative-a": {
+        "nb": "Tilfeldige møbelflyttinger kan bryte kontinuiteten og undergrave den presise romlige komikken mellom observatør og den observerte.",
+        "en": "Random furniture moves can break continuity and undermine the precise spatial comedy between observer and observed.",
+        "fr": "Déplacer les meubles au hasard peut rompre les raccords et fragiliser le comique spatial entre observateur et observé.",
+        "pt": "Mover móveis ao acaso pode quebrar continuidade e prejudicar o humor espacial entre observador e observado."
+      },
+      "kitchen-space/alternative-b": {
+        "nb": "Et utsnitt som overser observatørens posisjon kan skjule avstand, siktlinjer og maktforhold som gjør situasjonen komisk.",
+        "en": "Framing that ignores the observer's position may conceal distance, sightlines and power relations that make the situation comic.",
+        "fr": "Un cadre ignorant la position de l’observateur peut masquer distances, regards et rapports de pouvoir qui font le comique.",
+        "pt": "Um enquadramento que ignora a posição do observador pode ocultar distâncias, linhas de visão e relações de poder que criam humor."
+      },
+      "kitchen-timing/alternative-a": {
+        "nb": "En reaksjon i hver pause kan fjerne den forventningen og underdrivelsen som gir en ordløs komisk scene rytme.",
+        "en": "A reaction in every pause may remove the anticipation and understatement that give a wordless comic scene rhythm.",
+        "fr": "Une réaction à chaque pause peut supprimer l’attente et la retenue qui rythment une scène comique muette.",
+        "pt": "Uma reação em cada pausa pode eliminar expectativa e contenção que dão ritmo a uma cena cómica sem palavras."
+      },
+      "kitchen-timing/alternative-b": {
+        "nb": "Tilbakeholdent spill krever presis timing; små endringer i blikk og pauser kan forandre hvorvidt et komisk poeng fungerer.",
+        "en": "Restrained acting requires precise timing; small changes in glances and pauses can determine whether a comic beat works.",
+        "fr": "Un jeu retenu exige un rythme précis ; de légères variations de regards et pauses peuvent déterminer l’efficacité d’un effet comique.",
+        "pt": "Interpretação contida exige timing preciso; pequenas mudanças em olhares e pausas podem determinar a eficácia de um momento cómico."
+      }
+    }
+  },
+  "scenario_brothers_2015": {
+    "reflection": {
+      "nb": "Hvordan kan løpende samtykke, bevarte originalmedier og assosiativ montasje forme en ansvarlig langtidsdokumentar?",
+      "en": "How can ongoing consent, preserved original media and associative editing shape a responsible longitudinal documentary?",
+      "fr": "Comment consentement continu, conservation des supports originaux et montage associatif façonnent-ils un documentaire de longue durée responsable ?",
+      "pt": "Como podem consentimento contínuo, preservação dos suportes originais e montagem associativa moldar um documentário longitudinal responsável?"
+    },
+    "reference": {
+      "nb": "Lag en fiktiv dokumentarprotokoll med regelmessige samtykkesamtaler, daterte medielogger og to montasjeplaner som respekterer deltakernes grenser.",
+      "en": "Create a fictional documentary protocol with regular consent conversations, dated media logs and two editing plans that respect participant boundaries.",
+      "fr": "Créez un protocole documentaire fictif avec dialogues réguliers sur le consentement, registres datés et deux plans de montage respectant les limites des participants.",
+      "pt": "Crie um protocolo documental fictício com conversas regulares sobre consentimento, registos datados e dois planos de montagem que respeitem limites dos participantes."
+    },
+    "consequences": {
+      "brothers-consent/alternative-a": {
+        "nb": "Familierelasjoner erstatter ikke samtykke; grenser og ønsker kan endres etter hvert som mennesker vokser og livssituasjonen endres.",
+        "en": "Family relationships do not replace consent; boundaries and wishes can change as people grow and circumstances shift.",
+        "fr": "Les liens familiaux ne remplacent pas le consentement ; limites et souhaits peuvent évoluer avec l’âge et les circonstances.",
+        "pt": "Relações familiares não substituem consentimento; limites e desejos podem mudar com a idade e circunstâncias."
+      },
+      "brothers-consent/alternative-b": {
+        "nb": "Hvis opptak alltid prioriteres, kan omsorgsbehov og tillit bli svekket; dokumentarens verdi rettferdiggjør ikke å tilsidesette deltakernes velferd.",
+        "en": "Always prioritizing filming may undermine care and trust; documentary value does not justify overriding participants' welfare.",
+        "fr": "Privilégier systématiquement le tournage peut nuire aux soins et à la confiance ; la valeur documentaire ne justifie pas de négliger le bien-être.",
+        "pt": "Priorizar sempre filmagem pode prejudicar cuidados e confiança; valor documental não justifica ignorar o bem-estar dos participantes."
+      },
+      "brothers-archive/alternative-a": {
+        "nb": "Konvertering kan fjerne original metadata og bildeegenskaper; sletting gjør fremtidig nybehandling og kontroll av opphav vanskeligere.",
+        "en": "Conversion may discard original metadata and image characteristics; deletion makes future reprocessing and provenance checks harder.",
+        "fr": "La conversion peut supprimer métadonnées et caractéristiques originales ; l’effacement complique retraitement et vérification de provenance.",
+        "pt": "Conversão pode eliminar metadados e características originais; apagar ficheiros dificulta reprocessamento e verificação da origem."
+      },
+      "brothers-archive/alternative-b": {
+        "nb": "En DCP er en ferdig kinoleveranse og avslører ikke alene om originalene stammer fra video, film eller andre opptaksformater.",
+        "en": "A DCP is an exhibition delivery and alone does not establish whether originals came from video, film or other capture formats.",
+        "fr": "Un DCP est une livraison cinéma et ne révèle pas seul si les originaux proviennent de vidéo, pellicule ou autres formats.",
+        "pt": "Um DCP é uma entrega para cinema e não revela sozinho se originais vieram de vídeo, película ou outros formatos."
+      },
+      "brothers-montage/alternative-a": {
+        "nb": "Oppdiktede datoer skaper falsk kronologi; assosiative overganger kan brukes uten å påstå at hendelsene fant sted i den viste rekkefølgen.",
+        "en": "Invented dates create false chronology; associative transitions can be used without claiming events occurred in the presented order.",
+        "fr": "Des dates inventées créent une fausse chronologie ; des transitions associatives restent possibles sans affirmer l’ordre réel des événements.",
+        "pt": "Datas inventadas criam falsa cronologia; transições associativas podem ser usadas sem afirmar que eventos ocorreram na ordem apresentada."
+      },
+      "brothers-montage/alternative-b": {
+        "nb": "Private bilder kan få konsekvenser lenge etter publisering; en redaksjonell beslutning må ta hensyn til avtalte grenser og endret samtykke.",
+        "en": "Private footage can have consequences long after release; editorial decisions must account for agreed boundaries and changing consent.",
+        "fr": "Des images privées peuvent avoir des conséquences durables ; les choix éditoriaux doivent respecter limites convenues et consentement évolutif.",
+        "pt": "Imagens privadas podem ter consequências muito após lançamento; decisões editoriais devem respeitar limites acordados e consentimento em evolução."
+      }
+    }
+  },
+  "scenario_drommer_2024": {
+    "reflection": {
+      "nb": "Hvordan kan et felles filmteam utvikle ulike bildeuttrykk, subjektiv fortellerstemme og nærhet i tre beslektede historier?",
+      "en": "How can a shared film crew develop distinct visual styles, subjective narration and intimacy across three related stories?",
+      "fr": "Comment une équipe commune développe-t-elle styles visuels distincts, narration subjective et proximité dans trois récits liés ?",
+      "pt": "Como pode uma equipa comum desenvolver estilos visuais distintos, narração subjetiva e proximidade em três histórias relacionadas?"
+    },
+    "reference": {
+      "nb": "Skriv tre korte sceneideer, lag egne stilnotater for hver, prøv en subjektiv fortellerstemme og sammenlign nærbilde med et videre utsnitt.",
+      "en": "Write three short scene ideas, create separate style notes, test subjective voice-over and compare close and wider framing.",
+      "fr": "Écrivez trois idées de scènes, rédigez des notes stylistiques distinctes, testez une voix subjective et comparez gros plan et cadre large.",
+      "pt": "Escreva três ideias de cena, crie notas de estilo distintas, teste voz subjetiva e compare grande plano com enquadramento amplo."
+    },
+    "consequences": {
+      "drommer-trilogy/alternative-a": {
+        "nb": "Identiske bildevalg kan skjule de ulike fortellingenes behov; felles samarbeid behøver ikke føre til ensartet estetikk.",
+        "en": "Identical image choices may obscure the needs of different stories; shared collaboration need not produce uniform aesthetics.",
+        "fr": "Des choix visuels identiques peuvent masquer les besoins propres à chaque récit ; une équipe commune n’impose pas une esthétique uniforme.",
+        "pt": "Escolhas visuais idênticas podem ocultar necessidades de histórias distintas; colaboração comum não exige estética uniforme."
+      },
+      "drommer-trilogy/alternative-b": {
+        "nb": "Kreditering må kontrolleres per film, ellers kan medarbeidere bli feilaktig tilskrevet eller utelatt fra en produksjon.",
+        "en": "Credits need verification per film, otherwise contributors may be wrongly attributed or omitted from a production.",
+        "fr": "Les crédits doivent être vérifiés pour chaque film, sinon des collaborateurs risquent d’être attribués à tort ou omis.",
+        "pt": "Créditos devem ser verificados por filme, caso contrário colaboradores podem ser atribuídos incorretamente ou omitidos."
+      },
+      "drommer-voice/alternative-a": {
+        "nb": "Ordrett gjentakelse av bildet kan gjøre fortellerstemmen overflødig og fjerne muligheten for kontrast mellom tanke og handling.",
+        "en": "Literal repetition of the image may make narration redundant and eliminate opportunities for contrast between thought and action.",
+        "fr": "Répéter littéralement l’image peut rendre la voix redondante et supprimer le contraste possible entre pensée et action.",
+        "pt": "Repetir literalmente a imagem pode tornar a narração redundante e eliminar contraste possível entre pensamento e ação."
+      },
+      "drommer-voice/alternative-b": {
+        "nb": "En førstepersonsstemme formidler karakterens perspektiv og kan være ufullstendig; den gir ikke automatisk objektiv dokumentasjon.",
+        "en": "First-person narration conveys a character's perspective and may be incomplete; it does not automatically provide objective evidence.",
+        "fr": "Une narration à la première personne transmet un point de vue parfois incomplet ; elle ne constitue pas automatiquement une preuve objective.",
+        "pt": "Narração na primeira pessoa transmite uma perspetiva por vezes incompleta; não constitui automaticamente prova objetiva."
+      },
+      "drommer-closeup/alternative-a": {
+        "nb": "Konstant ekstreme nærbilder kan svekke romforståelse og kontrast, slik at et senere nært utsnitt mister dramatisk kraft.",
+        "en": "Constant extreme close-ups can weaken spatial understanding and contrast, diminishing the dramatic force of a later close shot.",
+        "fr": "Des très gros plans constants peuvent affaiblir compréhension de l’espace et contraste, diminuant la force dramatique d’un plan rapproché ultérieur.",
+        "pt": "Grandes planos extremos constantes podem enfraquecer compreensão espacial e contraste, reduzindo força dramática de um plano próximo posterior."
+      },
+      "drommer-closeup/alternative-b": {
+        "nb": "Kritisk formanalyse kan beskrive virkningen av et utsnitt, men kan ikke alene fastslå brennvidde eller andre tekniske opptaksdata.",
+        "en": "Formal criticism can describe framing effects but cannot alone establish focal length or other technical capture data.",
+        "fr": "L’analyse formelle peut décrire l’effet du cadre sans établir à elle seule focale ou autres données techniques de captation.",
+        "pt": "Análise formal pode descrever efeitos do enquadramento sem determinar sozinha distância focal ou outros dados técnicos de captação."
+      }
+    }
+  },
+  "scenario_four_daughters_2023": {
+    "reflection": {
+      "nb": "Hvordan kan en hybriddokumentar synliggjøre rekonstruksjon og samtidig gi deltakerne reell innflytelse over egne grenser?",
+      "en": "How can a hybrid documentary make reconstruction visible while giving participants meaningful control over their boundaries?",
+      "fr": "Comment un documentaire hybride rend-il la reconstitution visible tout en donnant aux participants un contrôle réel sur leurs limites ?",
+      "pt": "Como pode um documentário híbrido tornar visível a reconstrução e dar aos participantes controlo efetivo sobre os seus limites?"
+    },
+    "reference": {
+      "nb": "Utform en ufarlig fiktiv minneøvelse med tydelig merking av spill, avtal stoppregler og vis hvordan det konstruerte rommet inngår i fortellingen.",
+      "en": "Design a harmless fictional memory exercise with explicit labeling of performance, agreed stop rules and visible context for the constructed space.",
+      "fr": "Concevez un exercice de mémoire fictif sans danger, identifiez le jeu, convenez de règles d’arrêt et montrez le contexte de l’espace construit.",
+      "pt": "Conceba um exercício de memória fictício seguro, identifique a representação, acorde regras de paragem e mostre o contexto do espaço construído."
+    },
+    "consequences": {
+      "fourdaughters-reenact/alternative-a": {
+        "nb": "Rekonstruksjoner kan fortolke eller visualisere et vitnesbyrd; å kalle dem arkivopptak gir publikum falsk informasjon om bildenes opphav.",
+        "en": "Reconstructions can interpret or visualize testimony; calling them archival footage misinforms viewers about image provenance.",
+        "fr": "Les reconstitutions peuvent interpréter ou visualiser un témoignage ; les appeler archives trompe le public sur la provenance des images.",
+        "pt": "Reconstruções podem interpretar ou visualizar testemunhos; chamá-las arquivo engana o público sobre origem das imagens."
+      },
+      "fourdaughters-reenact/alternative-b": {
+        "nb": "Å kreve gjenopplevelse av belastende minner kan skade deltakerne; trygge fiktive øvelser og frivillighet må gå foran dramaturgiske ambisjoner.",
+        "en": "Requiring participants to relive distressing memories may harm them; safe fictional exercises and voluntary participation must precede dramatic ambitions.",
+        "fr": "Exiger de revivre des souvenirs pénibles peut nuire aux participants ; exercices fictifs sûrs et volontariat doivent primer sur l’ambition dramatique.",
+        "pt": "Exigir reviver memórias dolorosas pode prejudicar participantes; exercícios fictícios seguros e voluntariedade devem preceder ambições dramáticas."
+      },
+      "fourdaughters-safety/alternative-a": {
+        "nb": "En følelsesmessig sterk scene rettferdiggjør ikke å ignorere tegn på ubehag eller avtalte stoppregler; deltakernes trygghet har forrang.",
+        "en": "An emotionally powerful scene does not justify ignoring discomfort or agreed stop rules; participant safety takes precedence.",
+        "fr": "Une scène émotionnellement forte ne justifie pas d’ignorer malaise ou règles d’arrêt convenues ; la sécurité des participants prime.",
+        "pt": "Uma cena emocionalmente forte não justifica ignorar desconforto ou regras de paragem acordadas; segurança dos participantes tem prioridade."
+      },
+      "fourdaughters-safety/alternative-b": {
+        "nb": "Samtykke er en løpende prosess som må kunne revurderes når situasjonen endrer seg, særlig ved uventet følelsesmessig belastning.",
+        "en": "Consent is an ongoing process that must be revisitable as circumstances change, especially when unexpected emotional strain occurs.",
+        "fr": "Le consentement est un processus continu révisable lorsque la situation change, notamment en cas de charge émotionnelle inattendue.",
+        "pt": "Consentimento é um processo contínuo que deve poder ser revisto quando circunstâncias mudam, sobretudo perante carga emocional inesperada."
+      },
+      "fourdaughters-space/alternative-a": {
+        "nb": "Å skjule konstruksjonen kan gjøre det vanskelig for publikum å skille iscenesettelse fra vitnesbyrd og forstå filmens metode.",
+        "en": "Concealing construction can make it difficult for viewers to distinguish staging from testimony and understand the film's method.",
+        "fr": "Dissimuler la construction peut empêcher le public de distinguer mise en scène et témoignage et de comprendre la méthode du film.",
+        "pt": "Ocultar a construção pode dificultar distinguir encenação de testemunho e compreender o método do filme."
+      },
+      "fourdaughters-space/alternative-b": {
+        "nb": "Studioopptak kan gjenskape et rom eller en hendelse, men er ikke i seg selv historisk materiale fra hendelsens opprinnelige tidspunkt.",
+        "en": "Studio footage can recreate a space or event but is not itself historical material from the event's original time.",
+        "fr": "Une prise en studio peut recréer un lieu ou un événement sans constituer un document historique contemporain de cet événement.",
+        "pt": "Imagens de estúdio podem recriar espaço ou evento sem constituir material histórico da época original do evento."
+      }
+    }
+  },
+  "scenario_taste_of_cherry_1997": {
+    "reflection": {
+      "nb": "Hvordan kan separat innspilt dialog, et avgrenset bilrom og en synlig overgang til video endre publikums forståelse av filmens virkelighet?",
+      "en": "How can separately recorded dialogue, a confined car interior and a visible transition to video change viewers' understanding of cinematic reality?",
+      "fr": "Comment dialogue enregistré séparément, habitacle limité et transition visible vers la vidéo modifient-ils la perception de la réalité filmique ?",
+      "pt": "Como podem diálogo gravado separadamente, interior limitado do carro e transição visível para vídeo alterar a compreensão da realidade fílmica?"
+    },
+    "reference": {
+      "nb": "Prøv en nøytral samtale i en parkert bil med samtykke, match blikk og pauser, undersøk vindusrefleksjoner og lag en avslutning som synliggjør opptaksprosessen.",
+      "en": "Test a neutral conversation in a parked car with consent, match glances and pauses, study window reflections and make an ending revealing the recording process.",
+      "fr": "Testez une conversation neutre dans une voiture à l’arrêt avec consentement, raccordez regards et pauses, étudiez reflets et créez une fin révélant le tournage.",
+      "pt": "Teste uma conversa neutra num carro estacionado com consentimento, combine olhares e pausas, estude reflexos e crie um final que revele a rodagem."
+    },
+    "consequences": {
+      "cherry-dialogue/alternative-a": {
+        "nb": "Krav om samtidig tilstedeværelse kan begrense fleksibiliteten i innspillingen, selv når samsvarende blikkretning og timing kan skape sammenheng i klipp.",
+        "en": "Requiring simultaneous presence may restrict shooting flexibility even when matching eyelines and timing could create continuity in editing.",
+        "fr": "Exiger une présence simultanée peut limiter la souplesse du tournage alors que regards et rythme raccordés peuvent créer une continuité au montage.",
+        "pt": "Exigir presença simultânea pode limitar flexibilidade da rodagem quando olhares e timing compatíveis podem criar continuidade na montagem."
+      },
+      "cherry-dialogue/alternative-b": {
+        "nb": "En reaksjon utenfor bildet kan styre pausen og replikkens betydning; uten dette samspillet kan separat dialog virke mekanisk.",
+        "en": "An offscreen reaction can shape a pause and the meaning of a line; without that interaction separately recorded dialogue may feel mechanical.",
+        "fr": "Une réaction hors champ peut façonner la pause et le sens d’une réplique ; sans cet échange, un dialogue séparé peut sembler mécanique.",
+        "pt": "Uma reação fora de campo pode moldar pausa e sentido da fala; sem interação, diálogo gravado separadamente pode parecer mecânico."
+      },
+      "cherry-car/alternative-a": {
+        "nb": "Å fjerne refleksjoner før vurdering kan gå glipp av visuelle lag som knytter ansiktet til omgivelsene; prøver avklarer hvilke refleksjoner som fungerer.",
+        "en": "Removing reflections before evaluation can miss visual layers connecting a face to its environment; tests reveal which reflections work.",
+        "fr": "Supprimer les reflets avant évaluation peut perdre des couches reliant visage et environnement ; les essais montrent lesquels fonctionnent.",
+        "pt": "Eliminar reflexos antes de avaliar pode perder camadas que ligam rosto e ambiente; testes revelam quais funcionam."
+      },
+      "cherry-car/alternative-b": {
+        "nb": "Tilfeldige vinkelskifter kan bryte siktlinjer og gjøre det avgrensede bilrommet vanskelig å orientere seg i.",
+        "en": "Random angle changes can disrupt eyelines and make the confined car interior difficult to understand spatially.",
+        "fr": "Des changements d’angle aléatoires peuvent rompre les raccords de regard et désorienter dans l’habitacle.",
+        "pt": "Mudanças aleatórias de ângulo podem quebrar linhas de olhar e dificultar orientação no interior do carro."
+      },
+      "cherry-epilogue/alternative-a": {
+        "nb": "En ensartet tekstur kan fjerne den merkbare forskjellen mellom spillefilmens verden og avslutningens synliggjøring av filmproduksjonen.",
+        "en": "Uniform texture can erase the perceptible difference between the fictional world and the ending's revelation of filmmaking.",
+        "fr": "Une texture uniforme peut effacer la différence perceptible entre monde fictif et révélation finale de la fabrication du film.",
+        "pt": "Textura uniforme pode apagar a diferença percetível entre mundo ficcional e revelação final da produção do filme."
+      },
+      "cherry-epilogue/alternative-b": {
+        "nb": "Å avskrive epilogen som restmateriale kan overse dens funksjon som formbrudd og invitasjon til å revurdere filmens virkelighetsnivå.",
+        "en": "Dismissing the epilogue as leftover footage can overlook its function as a formal rupture inviting reconsideration of the film's reality.",
+        "fr": "Réduire l’épilogue à des chutes peut masquer sa fonction de rupture formelle invitant à repenser la réalité du film.",
+        "pt": "Reduzir o epílogo a sobras pode ocultar sua função de rutura formal que convida a repensar a realidade do filme."
+      }
+    }
+  },
+  "scenario_taxi_2015": {
+    "reflection": {
+      "nb": "Hvordan kan et avgrenset kamera, tvetydig spill og ansvarlig kreditering gjøre forholdet mellom fiksjon og observasjon til en del av formen?",
+      "en": "How can a confined camera, ambiguous performance and responsible credits make the relationship between fiction and observation part of the form?",
+      "fr": "Comment caméra limitée, jeu ambigu et crédits responsables intègrent-ils le rapport entre fiction et observation à la forme ?",
+      "pt": "Como podem câmara limitada, interpretação ambígua e créditos responsáveis integrar a relação entre ficção e observação na forma?"
+    },
+    "reference": {
+      "nb": "Planlegg en fiktiv samtale i et stillestående kjøretøy, avtal samtykke og kreditering, sammenlign to faste utsnitt og merk manusstyrte elementer.",
+      "en": "Plan a fictional conversation in a stationary vehicle, agree on consent and credits, compare two fixed frames and label scripted elements.",
+      "fr": "Préparez une conversation fictive dans un véhicule à l’arrêt, convenez de consentement et crédits, comparez deux cadres fixes et identifiez les éléments scénarisés.",
+      "pt": "Planeie uma conversa fictícia num veículo parado, acorde consentimento e créditos, compare dois enquadramentos fixos e identifique elementos escritos."
+    },
+    "consequences": {
+      "taxipanahi-frame/alternative-a": {
+        "nb": "Oversiktsbilder utenfra kan gi geografisk informasjon, men mister den romlige nærheten og de skiftende relasjonene inne i kjøretøyet.",
+        "en": "Exterior wide shots may give geographic information but lose the spatial intimacy and changing relationships inside the vehicle.",
+        "fr": "Des vues extérieures donnent des informations géographiques mais perdent proximité et relations changeantes dans le véhicule.",
+        "pt": "Planos exteriores podem dar informação geográfica mas perder proximidade espacial e relações mutáveis no veículo."
+      },
+      "taxipanahi-frame/alternative-b": {
+        "nb": "Et fast utsnitt har blindsoner; plassering og timing må prøves for at viktige reaksjoner skal kunne oppfattes.",
+        "en": "A fixed frame has blind spots; placement and timing need testing so important reactions can be perceived.",
+        "fr": "Un cadre fixe comporte des angles morts ; placement et rythme doivent être testés pour rendre les réactions importantes perceptibles.",
+        "pt": "Um enquadramento fixo tem pontos cegos; posições e timing precisam de testes para tornar reações importantes percetíveis."
+      },
+      "taxipanahi-performance/alternative-a": {
+        "nb": "En passasjerrolle kan være iscenesatt; å merke alle som dokumentarvitner gjør fiktive ytringer til tilsynelatende bevis.",
+        "en": "A passenger role may be staged; labeling everyone a documentary witness turns fictional statements into apparent evidence.",
+        "fr": "Un rôle de passager peut être joué ; qualifier tous les participants de témoins transforme des propos fictifs en preuves apparentes.",
+        "pt": "Um papel de passageiro pode ser encenado; classificar todos como testemunhas transforma falas fictícias em provas aparentes."
+      },
+      "taxipanahi-performance/alternative-b": {
+        "nb": "Forklarende tekster kan oppheve en tilsiktet tvetydighet og redusere publikums mulighet til å undersøke hvordan filmen konstruerer virkelighet.",
+        "en": "Explanatory titles may eliminate intended ambiguity and reduce viewers' opportunity to examine how film constructs reality.",
+        "fr": "Des cartons explicatifs peuvent supprimer l’ambiguïté voulue et limiter l’examen de la construction filmique du réel.",
+        "pt": "Textos explicativos podem eliminar ambiguidade intencional e reduzir a oportunidade de examinar como o filme constrói realidade."
+      },
+      "taxipanahi-credits/alternative-a": {
+        "nb": "Automatisk offentliggjøring av identitet kan krenke avtalte grenser og utsette deltakere for uønsket oppmerksomhet; kreditering må avklares med dem.",
+        "en": "Automatic identity disclosure can violate agreed boundaries and expose participants to unwanted attention; credits must be agreed with them.",
+        "fr": "Révéler automatiquement les identités peut violer les limites convenues et exposer les participants à une attention indésirable ; les crédits doivent être négociés.",
+        "pt": "Divulgar automaticamente identidades pode violar limites acordados e expor participantes a atenção indesejada; créditos devem ser combinados."
+      },
+      "taxipanahi-credits/alternative-b": {
+        "nb": "Fravær av navn i en rulletekst beviser ikke fravær av arbeid; dokumenterte bidrag og usikkerhet må behandles som separate opplysninger.",
+        "en": "Absence of names in credits does not prove absence of work; documented contributions and uncertainty must remain separate information.",
+        "fr": "L’absence de noms au générique ne prouve pas l’absence de travail ; contributions documentées et incertitude doivent rester distinctes.",
+        "pt": "Ausência de nomes nos créditos não prova ausência de trabalho; contributos documentados e incerteza devem permanecer separados."
+      }
+    }
+  },
+  "scenario_norte_the_end_of_history_2013": {
+    "reflection": {
+      "nb": "Hvordan kan parallelle karakterforløp, lang varighet og selektiv miljølyd gi plass til konsekvenser som ikke kan forklares av én hovedperson?",
+      "en": "How can parallel character arcs, long duration and selective ambient sound make room for consequences that one protagonist cannot explain?",
+      "fr": "Comment trajectoires parallèles, durée prolongée et sons ambiants choisis donnent-ils place aux conséquences qu’un seul protagoniste ne peut expliquer ?",
+      "pt": "Como podem trajetórias paralelas, duração prolongada e som ambiente seletivo dar espaço a consequências que um protagonista não consegue explicar?"
+    },
+    "reference": {
+      "nb": "Lag tre fiktive karakterforløp med ulike konsekvenser, film en enkel hverdagsrutine i ett vedvarende utsnitt og sammenlign to diskrete lydmikser.",
+      "en": "Create three fictional character arcs with different consequences, film a simple daily routine in one sustained frame and compare two restrained sound mixes.",
+      "fr": "Créez trois trajectoires fictives aux conséquences distinctes, filmez une routine quotidienne en un cadre prolongé et comparez deux mixages discrets.",
+      "pt": "Crie três trajetórias fictícias com consequências distintas, filme uma rotina diária num enquadramento prolongado e compare duas misturas discretas."
+    },
+    "consequences": {
+      "norte-adapt/alternative-a": {
+        "nb": "En scene-for-scene-adaptasjon kan begrense muligheten til å omforme litterære perspektiver og gi konsekvensene selvstendig plass i filmens miljø.",
+        "en": "A scene-by-scene adaptation may restrict the transformation of literary viewpoints and the independent treatment of consequences in the film's setting.",
+        "fr": "Une adaptation scène par scène peut limiter la transformation des points de vue littéraires et la place autonome des conséquences dans l’univers filmique.",
+        "pt": "Uma adaptação cena a cena pode limitar a transformação de perspetivas literárias e o tratamento autónomo das consequências no ambiente do filme."
+      },
+      "norte-adapt/alternative-b": {
+        "nb": "Hvis alle sidehistorier løses gjennom hovedpersonen, kan andre karakterers handlingsrom og selvstendige moralske erfaringer forsvinne.",
+        "en": "Resolving every subplot through the protagonist can erase other characters' agency and independent moral experiences.",
+        "fr": "Résoudre toutes les intrigues secondaires par le protagoniste peut effacer l’autonomie et les expériences morales propres aux autres personnages.",
+        "pt": "Resolver todas as histórias secundárias através do protagonista pode apagar autonomia e experiências morais próprias das outras personagens."
+      },
+      "norte-duration/alternative-a": {
+        "nb": "Automatiske kutt ved hver bevegelse kan gjøre hverdagsrytmen fragmentert og fjerne muligheten til å oppleve handlingens faktiske varighet.",
+        "en": "Automatic cuts at each movement can fragment everyday rhythm and remove the opportunity to experience the action's duration.",
+        "fr": "Des coupes automatiques à chaque mouvement peuvent fragmenter le rythme quotidien et empêcher d’éprouver la durée de l’action.",
+        "pt": "Cortes automáticos a cada movimento podem fragmentar ritmo quotidiano e impedir experimentar a duração da ação."
+      },
+      "norte-duration/alternative-b": {
+        "nb": "En lang tagning uten gjennomarbeidet handling kan miste oppmerksomhet og romlig lesbarhet; varighet alene skaper ikke dramatisk intensitet.",
+        "en": "A long take without rehearsed action can lose attention and spatial clarity; duration alone does not create dramatic intensity.",
+        "fr": "Un plan long sans action répétée peut perdre attention et lisibilité spatiale ; la durée seule ne crée pas l’intensité dramatique.",
+        "pt": "Um plano longo sem ação ensaiada pode perder atenção e clareza espacial; duração por si só não cria intensidade dramática."
+      },
+      "norte-environment/alternative-a": {
+        "nb": "Standardeffekter kan viske ut stedets særpreg og gjøre lyden mindre forankret i den observerte handlingens tid og rom.",
+        "en": "Generic effects can erase a location's specificity and make sound less grounded in the observed action's time and space.",
+        "fr": "Des effets génériques peuvent effacer la singularité du lieu et moins ancrer le son dans le temps et l’espace de l’action observée.",
+        "pt": "Efeitos genéricos podem apagar singularidade do local e tornar o som menos ancorado no tempo e espaço da ação observada."
+      },
+      "norte-environment/alternative-b": {
+        "nb": "Musikk i alle pauser kan begrense publikums rom for ettertanke og fjerne den hørbare kontinuiteten i hverdagens omgivelser.",
+        "en": "Music in every pause may limit viewers' space for reflection and remove the audible continuity of everyday surroundings.",
+        "fr": "La musique dans chaque pause peut réduire l’espace de réflexion du public et supprimer la continuité audible du quotidien.",
+        "pt": "Música em cada pausa pode limitar espaço de reflexão do público e eliminar continuidade audível do ambiente quotidiano."
+      }
+    }
   }
 };
 
