@@ -1,17 +1,24 @@
 #!/usr/bin/env node
 // Focused 4.2–4.5 browser regression. Run against local Vite preview, not production.
-// node scripts/film-academy-review-browser-smoke.mjs [--webkit]
+// node scripts/film-academy-review-browser-smoke.mjs [--webkit] [--norwegian]
 import assert from "node:assert/strict";
 import {build} from "esbuild";
 import {readFile} from "node:fs/promises";
 import {chromium,webkit} from "playwright";
 
 const tablet=process.argv.includes("--webkit");
+const norwegian=process.argv.includes("--norwegian");
 const site=process.env.FILMWORK_QA_URL??"http://127.0.0.1:4173/HG_Film_Producer/";
 const bundle=await build({entryPoints:["src/ui/data/scenarioProductionSourceWorkshops.ts"],bundle:true,platform:"node",format:"esm",write:false,logLevel:"warning"});
 const data=await import("data:text/javascript;base64,"+Buffer.from(bundle.outputFiles[0].text).toString("base64"));
-const workshop=data.SOURCE_BACKED_CASE_WORKSHOPS.find(w=>w.questions.some(q=>q.area==="camera"&&q.options.some(o=>o.id===q.bestSupportedOptionId)&&q.options.some(o=>o.id!==q.bestSupportedOptionId)));
+const workshop=norwegian?data.SOURCE_BACKED_CASE_WORKSHOPS.find(w=>w.scenarioId==="scenario_fant_1937"):data.SOURCE_BACKED_CASE_WORKSHOPS.find(w=>w.questions.some(q=>q.area==="camera"&&q.options.some(o=>o.id===q.bestSupportedOptionId)&&q.options.some(o=>o.id!==q.bestSupportedOptionId)));
 assert.ok(workshop);
+if(norwegian){
+ assert.equal(workshop.scenarioId,"scenario_fant_1937");
+ assert.equal(workshop.status,"editorial_learning_exercise_not_case_verified");
+ assert.equal(workshop.questions.length,3);
+ assert.equal(data.SOURCE_BACKED_CASE_WORKSHOPS.length,646);
+}
 const index=workshop.questions.findIndex(q=>q.area==="camera"&&q.options.some(o=>o.id===q.bestSupportedOptionId)&&q.options.some(o=>o.id!==q.bestSupportedOptionId));
 const q=workshop.questions[index];
 const alternative=q.options.find(o=>o.id!==q.bestSupportedOptionId).id;
@@ -65,9 +72,24 @@ try{
    const row=panel.locator(".scenario-source-workshop__question").nth(index);
    const choices=row.locator(".scenario-source-workshop__choice");
    assert.equal(await choices.nth(other).getAttribute("aria-pressed"),"true");
+   if(norwegian){
+    const impact=row.locator(".scenario-source-workshop__choice-impact");
+    await impact.waitFor({state:"visible"});
+    assert.equal((await impact.locator(":scope > p").textContent())?.trim(),q.options[other].consequence[language]);
+    const camera=panel.locator(".norwegian-camera-lab");
+    await camera.locator("summary").click();
+    const beforeLab=await page.evaluate(()=>JSON.stringify({...localStorage}));
+    for(const variant of ["b","a"]){
+     await camera.locator(`[data-camera-variant="${variant}"]`).click();
+     assert.equal(await camera.locator("[data-camera-selected]").getAttribute("data-camera-selected"),variant);
+    }
+    assert.equal(await page.evaluate(()=>JSON.stringify({...localStorage})),beforeLab,"Norwegian lab must not mutate local progress");
+    await camera.locator("summary").click();
+   }
    await choices.nth(supported).click();
    await row.locator(".scenario-source-workshop__feedback").waitFor({state:"visible"});
    assert.equal(await choices.nth(supported).getAttribute("aria-pressed"),"true");
+   if(norwegian)assert.equal(await row.locator(".scenario-source-workshop__choice-impact").count(),0);
    await page.locator(".film-workshop-catalogue > button").first().click();
    await review.waitFor({state:"visible"});
    assert.equal(await cards.count(),0);
@@ -93,6 +115,7 @@ try{
    assert.equal(downloaded.suggestedFilename(),"filmwork-learning-report.json");
    const raw=await readFile(await downloaded.path(),"utf8"),result=JSON.parse(raw);
    assert.equal(result.version,1);
+   if(norwegian){assert.equal(result.current.available,646);assert.equal(result.current.total,1938);}
    assert.equal(result.current.answered,1);
    assert.equal(result.current.explored,1);
    assert.equal(result.current.noted,1);
@@ -202,11 +225,12 @@ try{
    const updatedFile=await updatedDownload;
    assert.equal(await updatedFile.failure(),null);
    const updatedReport=JSON.parse(await readFile(await updatedFile.path(),"utf8"));
+   if(norwegian){assert.equal(updatedReport.current.available,646);assert.equal(updatedReport.current.total,1938);}
    assert.equal(updatedReport.current.completed,1);
    assert.equal(updatedReport.current.answered,workshop.questions.length);
    assert.equal(updatedReport.current.explored,1);
    assert.deepEqual(errors,[]);
-   console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
+   console.log("PASS "+(norwegian?"Norwegian Fant · ":"")+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}
  }
 }finally{await browser.close();}
