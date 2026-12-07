@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 259);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 259);
+  assert.equal(filmCoverArchiveSources.length, 276);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 276);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -291,4 +291,18 @@ test("FilmCover 6.6 preserves exact poster variants and link-only rights", () =>
   assert.equal(getFilmCoverArchiveSource("scenario_rumble_fish_1983")?.credit, "John Solie (illustration)");
   assert.ok(getFilmCoverArchiveSource("scenario_alamar_2009")?.evidence.includes("To the Sea"));
   assert.ok(getFilmCoverArchiveSource("scenario_smoke_1995")?.evidence.includes("dimensions not supplied"));
+});
+
+test("FilmCover 6.7 reaches 350 source records without granting image rights", () => {
+  for (const id of ["scenario_nightcrawler_2014","scenario_nebraska_2013","scenario_detachment_2011","scenario_it_follows_2014","scenario_birdman_or_the_unexpected_virtue_of_ignorance_2014","scenario_inside_out_2015","scenario_the_game_1997","scenario_mommy_2014","scenario_leviathan_2014","scenario_the_hateful_eight_2015","scenario_dogtooth_2009","scenario_amy_2015","scenario_nerve_2016","scenario_cafe_society_2016","scenario_i_daniel_blake_2016","scenario_the_class_2008","scenario_victoria_2015"]) {
+    const source = getFilmCoverArchiveSource(id);
+    assert.ok(source);
+    assert.equal(source.rights, "unverified");
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal("imageUrl" in source, false);
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_detachment_2011")?.evidence.includes("Catalogue lists 2012"));
+  assert.ok(getFilmCoverArchiveSource("scenario_it_follows_2014")?.evidence.includes("Catalogue lists 2015"));
+  assert.ok(getFilmCoverArchiveSource("scenario_leviathan_2014")?.evidence.includes("not the 2013 documentary"));
+  assert.ok(getFilmCoverArchiveSource("scenario_i_daniel_blake_2016")?.credit.includes("Akiko Stehrenberger"));
 });

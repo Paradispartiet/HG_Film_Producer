@@ -2339,6 +2339,159 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "Designer not identified",
     "rights": "unverified",
     "evidence": "Catalogue lists 1024 x 1450 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_nightcrawler_2014",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2014/nightcrawler.html",
+    "edition": "1 of 5; July 2014",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 962 x 1500 / 1923 x 3000 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_nebraska_2013",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2013/nebraska.html",
+    "edition": "1 of 4; September 2013",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 961 x 1500 / 1923 x 3000 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_detachment_2011",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2012/detachment_ver4.html",
+    "edition": "4 of 5; March 2012",
+    "credit": "Showbeast",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1048 x 1500 / 2096 x 3000 pixels; dimensions not independently measured. Catalogue lists 2012; Tony Kaye film matches canonical 2011 title. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_it_follows_2014",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2015/it_follows.html",
+    "edition": "1 of 12; July 2014",
+    "credit": "Andrew Bannister",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1013 x 1500 pixels; dimensions not independently measured. Catalogue lists 2015; David Robert Mitchell film matches canonical 2014 title. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_birdman_or_the_unexpected_virtue_of_ignorance_2014",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2014/birdman.html",
+    "edition": "1 of 26; June 2014",
+    "credit": "BLT Communications, LLC (design and illustration)",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 959 x 1500 / 1278 x 2000 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_inside_out_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2015/inside_out.html",
+    "edition": "1 of 27; October 2014",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1013 x 1500 / 2025 x 3000 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_game_1997",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1997/game.html",
+    "edition": "Catalogue poster; May 2008",
+    "credit": "Intralink Film Graphic Design",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1000 x 1347 pixels; dimensions not independently measured. David Fincher film. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_mommy_2014",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/misc/2014/mommy.html",
+    "edition": "1 of 2; May 2014",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1125 x 1500 pixels; dimensions not independently measured. Xavier Dolan film. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_leviathan_2014",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/russia/2014/leviafan.html",
+    "edition": "1 of 6; August 2014",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1125 x 1500 pixels; dimensions not independently measured. Andrey Zvyagintsev; Leviafan, not the 2013 documentary. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_hateful_eight_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2015/hateful_eight_ver2.html",
+    "edition": "2 of 15; July 2015",
+    "credit": "BLT Communications, LLC",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1013 x 1500 / 2025 x 3000 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_dogtooth_2009",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/greece/2009/dogtooth.html",
+    "edition": "1 of 10; April 2010",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1125 x 1500 pixels; dimensions not independently measured. Also titled Kynodontas. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_amy_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/uk/2015/amy.html",
+    "edition": "1 of 4; March 2015",
+    "credit": "Territory Studio",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 797 x 1181 pixels; dimensions not independently measured. Asif Kapadia documentary. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_nerve_2016",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2016/nerve_ver16.html",
+    "edition": "16 of 18; July 2016",
+    "credit": "LA",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1013 x 1500 / 2025 x 3000 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_cafe_society_2016",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2016/cafe_society.html",
+    "edition": "1 of 4; April 2016",
+    "credit": "Cardinal Communications USA",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1013 x 1500 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_i_daniel_blake_2016",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/uk/2016/i_daniel_blake_ver3.html",
+    "edition": "3 of 3; December 2016",
+    "credit": "P+A; Akiko Stehrenberger (illustration)",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1012 x 1500 / 1382 x 2048 pixels; dimensions not independently measured. Portrait variant. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_class_2008",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/france/2008/entre_les_murs.html",
+    "edition": "1 of 2; July 2008",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1135 x 1500 pixels; dimensions not independently measured. Laurent Cantet; Entre les murs. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_victoria_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/germany/2015/victoria.html",
+    "edition": "1 of 8; February 2015",
+    "credit": "The Dream Factory; The Posterhouse",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1062 x 1500 / 2124 x 3000 pixels; dimensions not independently measured. German film. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {
