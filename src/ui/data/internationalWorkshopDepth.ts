@@ -12903,6 +12903,526 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Ignorar notas sonoras da montagem pode eliminar ligações rítmicas estabelecidas e causar retrabalho desnecessário na pós-produção sonora."
       }
     }
+  },
+  "scenario_the_irishman_2019": {
+    "reflection": {
+      "nb": "Hvordan kan opptaksformat, digital ansiktsbearbeiding og tidsellipser bevare skuespillerens uttrykk gjennom flere livsfaser?",
+      "en": "How can capture formats, digital facial work and temporal ellipses preserve performance across different life stages?",
+      "fr": "Comment formats de prise de vues, traitement numérique du visage et ellipses préservent-ils le jeu à différents âges ?",
+      "pt": "Como podem formatos de captação, tratamento facial digital e elipses preservar a atuação em diferentes fases da vida?"
+    },
+    "reference": {
+      "nb": "Lag en original karakterskisse over to tidsperioder, bevar opptaksreferanser og sammenlign rytmen i overgangene med ulike mengder lyd.",
+      "en": "Create an original character sketch across two periods, preserve capture references and compare transition rhythms with different amounts of sound.",
+      "fr": "Créez un portrait original sur deux périodes, conservez les références de prise de vues et comparez les rythmes de transition avec différentes densités sonores.",
+      "pt": "Crie um retrato original em dois períodos, preserve referências de captação e compare ritmos de transição com diferentes densidades sonoras."
+    },
+    "consequences": {
+      "irishman-hybrid/alternative-a": {
+        "nb": "Digitale effekter kan bearbeide både film- og digitalkilder; effekten alene dokumenterer ikke kameraets opptaksformat.",
+        "en": "Digital effects can process both film and digital sources; the effect alone does not establish the camera's capture format.",
+        "fr": "Les effets numériques peuvent traiter pellicule et sources numériques ; l’effet seul ne prouve pas le format de prise de vues.",
+        "pt": "Efeitos digitais podem tratar película e fontes digitais; o efeito isolado não comprova o formato de captação."
+      },
+      "irishman-hybrid/alternative-b": {
+        "nb": "Ulike kildeformater kan ha forskjellig korn og fargeinformasjon, og krever derfor dokumentert tilpasning i ferdigstillingen.",
+        "en": "Different source formats may have distinct grain and color information, requiring documented matching during finishing.",
+        "fr": "Des formats sources différents peuvent présenter grain et informations chromatiques distincts, nécessitant un raccord documenté en finition.",
+        "pt": "Formatos de origem distintos podem ter grão e informação cromática diferentes, exigindo ajuste documentado no acabamento."
+      },
+      "irishman-face/alternative-a": {
+        "nb": "En generisk ansiktsmal kan fjerne individuelle mikrouttrykk som bærer karakterens reaksjoner og relasjoner.",
+        "en": "A generic facial template may erase individual microexpressions that convey the character's reactions and relationships.",
+        "fr": "Un modèle facial générique peut effacer les microexpressions individuelles qui portent réactions et relations du personnage.",
+        "pt": "Um modelo facial genérico pode apagar microexpressões individuais que transmitem reações e relações da personagem."
+      },
+      "irishman-face/alternative-b": {
+        "nb": "Uten sammenligning med originalspillet blir det vanskelig å oppdage om effektarbeidet har endret blikk, timing eller uttrykk.",
+        "en": "Without comparison to the original performance, changes in gaze, timing or expression introduced by effects become harder to detect.",
+        "fr": "Sans comparaison avec le jeu original, les modifications du regard, du rythme ou de l’expression dues aux effets deviennent difficiles à détecter.",
+        "pt": "Sem comparação com a atuação original, torna-se difícil detetar mudanças de olhar, timing ou expressão introduzidas pelos efeitos."
+      },
+      "irishman-time/alternative-a": {
+        "nb": "Urelatert fortellerstemme kan forklare tidshopp uten å bevare den følelsesmessige forbindelsen mellom karakterens ulike aldre.",
+        "en": "Unrelated narration may explain time jumps without preserving the emotional connection between a character's different ages.",
+        "fr": "Une narration sans rapport peut expliquer les ellipses sans préserver le lien émotionnel entre les âges du personnage.",
+        "pt": "Narração sem relação pode explicar saltos temporais sem preservar ligação emocional entre idades da personagem."
+      },
+      "irishman-time/alternative-b": {
+        "nb": "Å fylle hver pause med lyd kan svekke kontrasten mellom tilbakeholdte øyeblikk og betydningsfulle dramatiske skifter.",
+        "en": "Filling every pause with sound may weaken the contrast between restrained moments and significant dramatic shifts.",
+        "fr": "Remplir chaque pause de son peut réduire le contraste entre moments retenus et changements dramatiques significatifs.",
+        "pt": "Preencher cada pausa com som pode reduzir contraste entre momentos contidos e mudanças dramáticas significativas."
+      }
+    }
+  },
+  "scenario_1917_2019": {
+    "reflection": {
+      "nb": "Hvordan kan prøvestyrte rommål, diskrete skjøter og dynamisk lyd gi en scene opplevd kontinuitet?",
+      "en": "How can rehearsal-driven spatial dimensions, discreet joins and dynamic sound create perceived continuity in a scene?",
+      "fr": "Comment dimensions guidées par les répétitions, raccords discrets et son dynamique créent-ils une continuité perçue ?",
+      "pt": "Como podem dimensões guiadas por ensaios, junções discretas e som dinâmico criar continuidade percebida?"
+    },
+    "reference": {
+      "nb": "Prøv en kort ufarlig samtalevandring i et tillatt rom, noter varighet og faktiske klipp og sammenlign to originale lydmikser.",
+      "en": "Rehearse a short benign walking conversation in an authorized space, log duration and actual cuts, and compare two original sound mixes.",
+      "fr": "Répétez une courte conversation en mouvement dans un lieu autorisé, notez durée et coupes réelles, puis comparez deux mixages originaux.",
+      "pt": "Ensaie uma conversa curta em movimento num espaço autorizado, registe duração e cortes reais e compare duas misturas originais."
+    },
+    "consequences": {
+      "film1917-distance/alternative-a": {
+        "nb": "Bygging før bevegelsesprøver kan gi rom som ikke passer scenens varighet, skuespillerplassering eller ønskede utsnitt.",
+        "en": "Building before movement rehearsals may produce spaces unsuitable for scene duration, performer placement or desired framing.",
+        "fr": "Construire avant les répétitions de mouvement peut produire des espaces inadaptés à la durée, au placement des acteurs ou au cadrage.",
+        "pt": "Construir antes de ensaios de movimento pode produzir espaços inadequados à duração, posição dos intérpretes ou enquadramento."
+      },
+      "film1917-distance/alternative-b": {
+        "nb": "Manussider har ulik dialog- og handlingstetthet; samme sidetall gir derfor ikke automatisk samme bevegelsesavstand.",
+        "en": "Script pages vary in dialogue and action density, so equal page counts do not automatically imply equal movement distances.",
+        "fr": "Les pages varient en densité de dialogue et d’action ; leur nombre ne détermine donc pas une distance identique.",
+        "pt": "Páginas variam em densidade de diálogo e ação; números iguais não implicam automaticamente distâncias iguais."
+      },
+      "film1917-joins/alternative-a": {
+        "nb": "En sammenhengende visuell opplevelse kan være konstruert av flere opptak; den beviser ikke fravær av klipp.",
+        "en": "A continuous visual experience may be constructed from several takes; it does not prove the absence of editing.",
+        "fr": "Une expérience visuelle continue peut être construite à partir de plusieurs prises ; elle ne prouve pas l’absence de montage.",
+        "pt": "Uma experiência visual contínua pode ser construída com várias tomadas; não prova ausência de montagem."
+      },
+      "film1917-joins/alternative-b": {
+        "nb": "Ulike kamerabevegelser ved en overgang kan avsløre skjøten eller skape utilsiktede brudd i publikums romforståelse.",
+        "en": "Different camera movements at a transition may reveal the join or create unintended breaks in viewers' spatial understanding.",
+        "fr": "Des mouvements caméra différents au raccord peuvent le révéler ou créer des ruptures involontaires dans la perception spatiale.",
+        "pt": "Movimentos de câmara distintos numa transição podem revelar a junção ou criar ruturas involuntárias na compreensão espacial."
+      },
+      "film1917-sound/alternative-a": {
+        "nb": "Like sterke miljølyder kan maskere detaljene som gir hvert øyeblikk et tydelig akustisk fokus.",
+        "en": "Equally loud ambient sounds may mask the details that give each moment a distinct acoustic focus.",
+        "fr": "Des ambiances toutes aussi fortes peuvent masquer les détails donnant à chaque moment son foyer acoustique.",
+        "pt": "Sons ambientes igualmente fortes podem mascarar detalhes que dão a cada momento um foco acústico distinto."
+      },
+      "film1917-sound/alternative-b": {
+        "nb": "Kontinuerlig musikk er ikke nødvendig for visuell kontinuitet og kan fjerne meningsfulle pauser og dynamiske kontraster.",
+        "en": "Continuous music is not necessary for visual continuity and may erase meaningful pauses and dynamic contrasts.",
+        "fr": "Une musique continue n’est pas nécessaire à la continuité visuelle et peut effacer pauses significatives et contrastes dynamiques.",
+        "pt": "Música contínua não é necessária à continuidade visual e pode apagar pausas significativas e contrastes dinâmicos."
+      }
+    }
+  },
+  "scenario_portrait_of_a_lady_on_fire_2019": {
+    "reflection": {
+      "nb": "Hvordan kan portrettlys, utvalgte erindringer og musikk som karakterene hører forme et intimt fortellerperspektiv?",
+      "en": "How can portrait lighting, selected memories and music heard by characters shape an intimate narrative viewpoint?",
+      "fr": "Comment lumière du portrait, souvenirs choisis et musique entendue par les personnages façonnent-ils un point de vue intime ?",
+      "pt": "Como podem luz de retrato, memórias selecionadas e música ouvida pelas personagens moldar uma perspetiva íntima?"
+    },
+    "reference": {
+      "nb": "Lag en original portrettstudie med samtykkende utøvere, velg tre erindrede møter og sammenlign stillhet med et eget musikalsk innslag.",
+      "en": "Create an original portrait study with consenting performers, select three remembered encounters and compare silence with an original musical passage.",
+      "fr": "Créez une étude de portrait avec interprètes consentants, choisissez trois rencontres remémorées et comparez le silence à un passage musical original.",
+      "pt": "Crie um estudo de retrato com intérpretes consentidos, selecione três encontros recordados e compare silêncio com uma passagem musical própria."
+    },
+    "consequences": {
+      "portraitfire-portrait/alternative-a": {
+        "nb": "Kameraoppløsning bestemmer ikke ansiktets skygger eller toneforhold; lysretning og karakteruttrykk må prøves særskilt.",
+        "en": "Camera resolution does not determine facial shadows or tonal relationships; light direction and expression require separate tests.",
+        "fr": "La résolution ne détermine ni ombres du visage ni rapports de tons ; direction lumineuse et expression doivent être testées séparément.",
+        "pt": "Resolução não determina sombras faciais ou relações tonais; direção da luz e expressão exigem testes separados."
+      },
+      "portraitfire-portrait/alternative-b": {
+        "nb": "Å redusere malerier til bakgrunnspynt kan fjerne forbindelsen mellom portrettarbeid, blikk og fortellingens sentrale relasjon.",
+        "en": "Reducing paintings to background decoration may erase the link between portraiture, looking and the story's central relationship.",
+        "fr": "Réduire les tableaux au décor peut effacer le lien entre portrait, regard et relation centrale du récit.",
+        "pt": "Reduzir pinturas a decoração pode apagar ligação entre retrato, olhar e relação central da narrativa."
+      },
+      "portraitfire-memory/alternative-a": {
+        "nb": "Forklaringsscener mellom alle minner kan svekke den følelsesstyrte rytmen som oppstår når betydningsfulle møter stilles sammen.",
+        "en": "Explanatory scenes between every memory may weaken the emotionally driven rhythm created by juxtaposing significant encounters.",
+        "fr": "Des scènes explicatives entre tous les souvenirs peuvent affaiblir le rythme émotionnel issu du rapprochement de rencontres significatives.",
+        "pt": "Cenas explicativas entre todas as memórias podem enfraquecer o ritmo emocional criado pela justaposição de encontros significativos."
+      },
+      "portraitfire-memory/alternative-b": {
+        "nb": "Erindring kan prioritere bestemte øyeblikk eller utelate intervaller; den trenger ikke følge en fullstendig kronologisk redegjørelse.",
+        "en": "Memory can prioritize particular moments or omit intervals; it need not follow a complete chronological account.",
+        "fr": "La mémoire peut privilégier certains moments ou omettre des intervalles ; elle ne suit pas nécessairement un récit chronologique complet.",
+        "pt": "Memória pode privilegiar momentos ou omitir intervalos; não precisa seguir um relato cronológico completo."
+      },
+      "portraitfire-music/alternative-a": {
+        "nb": "Konstant bakgrunnsmusikk kan redusere betydningen av de sjeldne musikalske øyeblikkene som karakterene opplever sammen.",
+        "en": "Constant background music may diminish the significance of rare musical moments experienced together by the characters.",
+        "fr": "Une musique de fond constante peut réduire l’importance des rares moments musicaux vécus ensemble par les personnages.",
+        "pt": "Música de fundo constante pode diminuir importância dos raros momentos musicais vividos em conjunto pelas personagens."
+      },
+      "portraitfire-music/alternative-b": {
+        "nb": "Musikk løsrevet fra karakterenes opplevelser kan miste sin funksjon som følelsesmessig forbindelse mellom fortid og nåtid.",
+        "en": "Music detached from character experiences may lose its function as an emotional connection between past and present.",
+        "fr": "Une musique dissociée de l’expérience des personnages peut perdre sa fonction de lien émotionnel entre passé et présent.",
+        "pt": "Música desligada das experiências das personagens pode perder função de ligação emocional entre passado e presente."
+      }
+    }
+  },
+  "scenario_atlantics_2019": {
+    "reflection": {
+      "nb": "Hvordan kan nattlys, lokal stedsforankring og poetisk tale skape et sammenhengende filmisk miljø?",
+      "en": "How can night lighting, local grounding and poetic speech create a coherent cinematic setting?",
+      "fr": "Comment lumière nocturne, ancrage local et parole poétique créent-ils un milieu cinématographique cohérent ?",
+      "pt": "Como podem luz noturna, enraizamento local e fala poética criar um ambiente cinematográfico coerente?"
+    },
+    "reference": {
+      "nb": "Undersøk et trygt lokalt miljø med samtykke, prøv dempet lys under kontrollerte forhold og legg original poetisk tekst mot to klippeversjoner.",
+      "en": "Research a safe local setting with consent, test subdued light under controlled conditions and place original poetic text against two edits.",
+      "fr": "Étudiez un lieu local sûr avec consentement, testez une lumière tamisée en conditions contrôlées et confrontez un texte poétique original à deux montages.",
+      "pt": "Pesquise um ambiente local seguro com consentimento, teste luz suave em condições controladas e confronte texto poético próprio com duas montagens."
+    },
+    "consequences": {
+      "atlantics-night/alternative-a": {
+        "nb": "Ulike utstyrsoppføringer må bevares med kildene sine; liknende produktnavn beviser ikke identisk kameramodell.",
+        "en": "Different equipment records should retain their sources; similar product names do not prove identical camera models.",
+        "fr": "Des notices de matériel différentes doivent garder leurs sources ; des noms similaires ne prouvent pas un modèle identique.",
+        "pt": "Registos de equipamento distintos devem conservar fontes; nomes semelhantes não comprovam modelos idênticos."
+      },
+      "atlantics-night/alternative-b": {
+        "nb": "Uprøvde nattinnstillinger kan gi manglende detaljer i mørke flater og et uttrykk som ikke passer stedets faktiske lys.",
+        "en": "Untested night settings may lose detail in dark surfaces and produce a look unsuited to the location's actual light.",
+        "fr": "Des réglages nocturnes non testés peuvent perdre les détails sombres et produire un rendu inadapté à la lumière réelle du lieu.",
+        "pt": "Parâmetros noturnos não testados podem perder detalhes escuros e produzir visual inadequado à luz real do local."
+      },
+      "atlantics-place/alternative-a": {
+        "nb": "Lokal tilhørighet kan gi perspektiv og kunnskap, men erstatter ikke individuell karakterutvikling eller skuespillersamarbeid.",
+        "en": "Local identity can provide perspective and knowledge but does not replace individual characterization or performer collaboration.",
+        "fr": "L’ancrage local apporte perspective et connaissance sans remplacer caractérisation individuelle ni collaboration des interprètes.",
+        "pt": "Identidade local pode oferecer perspetiva e conhecimento, mas não substitui caracterização individual nem colaboração dos intérpretes."
+      },
+      "atlantics-place/alternative-b": {
+        "nb": "Steder valgt uten sosial kontekst kan gjøre forbindelsen mellom karakterenes hverdagsliv og fortellingens rom mindre troverdig.",
+        "en": "Locations selected without social context may weaken the credibility of links between characters' everyday lives and narrative space.",
+        "fr": "Des lieux choisis sans contexte social peuvent affaiblir la crédibilité des liens entre quotidien et espace narratif.",
+        "pt": "Locais escolhidos sem contexto social podem enfraquecer credibilidade das ligações entre quotidiano e espaço narrativo."
+      },
+      "atlantics-poetry/alternative-a": {
+        "nb": "Å registrere sene tillegg som hovedopptak skjuler hvordan nye ord eller lydinnslag endret fortellingen under etterarbeidet.",
+        "en": "Recording late additions as principal photography obscures how new words or audio changed the story during post-production.",
+        "fr": "Enregistrer les ajouts tardifs comme tournage principal masque comment paroles ou sons nouveaux ont modifié le récit en postproduction.",
+        "pt": "Registar adições tardias como filmagem principal oculta como novas palavras ou sons alteraram a narrativa na pós-produção."
+      },
+      "atlantics-poetry/alternative-b": {
+        "nb": "Sen tekstutvikling kan endre rytme og mening i eksisterende bilder, selv når hovedopptakene allerede er avsluttet.",
+        "en": "Late text development may change the rhythm and meaning of existing images even after principal photography has ended.",
+        "fr": "Un texte développé tardivement peut modifier rythme et sens des images existantes après la fin du tournage principal.",
+        "pt": "Texto desenvolvido tarde pode mudar ritmo e sentido das imagens existentes mesmo após o fim da filmagem principal."
+      }
+    }
+  },
+  "scenario_the_lighthouse_2019": {
+    "reflection": {
+      "nb": "Hvordan kan smalt bildeformat, kontrollert tonegjengivelse og materialteksturer understøtte et avgrenset filmrom?",
+      "en": "How can narrow framing, controlled tonal rendition and material textures support a confined cinematic space?",
+      "fr": "Comment cadrage étroit, rendu tonal contrôlé et textures matérielles soutiennent-ils un espace filmique confiné ?",
+      "pt": "Como podem enquadramento estreito, reprodução tonal controlada e texturas materiais apoiar um espaço fílmico confinado?"
+    },
+    "reference": {
+      "nb": "Bygg en liten original materialstudie, sammenlign to sideforhold og prøv hvordan kontrollert lys gjengir overflatene i gråtoner.",
+      "en": "Build a small original material study, compare two aspect ratios and test how controlled light renders surfaces in grayscale.",
+      "fr": "Créez une petite étude originale de matières, comparez deux formats d’image et testez leur rendu en gris sous lumière contrôlée.",
+      "pt": "Crie um pequeno estudo original de materiais, compare duas proporções de imagem e teste reprodução das superfícies em cinzento sob luz controlada."
+    },
+    "consequences": {
+      "lighthouse-frame/alternative-a": {
+        "nb": "Bredere utsnitt kan vise mer av omgivelsene, men formidler ikke nødvendigvis isolasjon bedre enn et smalere portrettformat.",
+        "en": "Wider framing may show more surroundings but does not necessarily convey isolation better than a narrower portrait format.",
+        "fr": "Un cadre large montre davantage le milieu sans nécessairement mieux transmettre l’isolement qu’un format plus étroit.",
+        "pt": "Enquadramento largo pode mostrar mais ambiente sem necessariamente transmitir isolamento melhor que formato estreito."
+      },
+      "lighthouse-frame/alternative-b": {
+        "nb": "Et sideforhold valgt uten komposisjonsprøver kan gi dårlig plass til karakterens blikkretning eller vertikale scenografiske elementer.",
+        "en": "An aspect ratio chosen without composition tests may leave poor space for a character's gaze or vertical design elements.",
+        "fr": "Un format choisi sans essais de composition peut mal accueillir le regard du personnage ou les éléments verticaux du décor.",
+        "pt": "Proporção escolhida sem testes de composição pode oferecer espaço inadequado ao olhar ou elementos verticais do cenário."
+      },
+      "lighthouse-tones/alternative-a": {
+        "nb": "Svart-hvitt-materialer kan gjengi samme farger forskjellig i gråtoner; spektralrespons må undersøkes, ikke forutsettes.",
+        "en": "Black-and-white materials may render the same colors differently in grayscale; spectral response must be investigated, not assumed.",
+        "fr": "Les matériaux noir et blanc peuvent rendre les mêmes couleurs différemment en gris ; la réponse spectrale doit être étudiée.",
+        "pt": "Materiais a preto e branco podem reproduzir as mesmas cores de forma distinta em cinzento; resposta espectral deve ser investigada."
+      },
+      "lighthouse-tones/alternative-b": {
+        "nb": "Sluttbildets kontrast og toneforhold kan ha flere årsaker og identifiserer ikke alene filterets eksakte egenskaper.",
+        "en": "Final contrast and tonal relationships may have multiple causes and do not alone identify exact filter characteristics.",
+        "fr": "Contraste final et rapports de tons peuvent avoir plusieurs causes et n’identifient pas seuls les caractéristiques exactes du filtre.",
+        "pt": "Contraste final e relações tonais podem ter várias causas e não identificam isoladamente características exatas do filtro."
+      },
+      "lighthouse-set/alternative-a": {
+        "nb": "Materialer som ser overbevisende ut i rommet kan gjengis annerledes gjennom kameraet og miste ønsket tekstur.",
+        "en": "Materials that look convincing in person may render differently through the camera and lose their intended texture.",
+        "fr": "Des matériaux convaincants à l’œil peuvent être rendus différemment par la caméra et perdre leur texture voulue.",
+        "pt": "Materiais convincentes ao vivo podem ser reproduzidos de modo distinto pela câmara e perder textura pretendida."
+      },
+      "lighthouse-set/alternative-b": {
+        "nb": "Eldre optikk kan påvirke bildekarakteren, men erstatter ikke research i periodens arkitektur, rekvisitter og materialbruk.",
+        "en": "Older optics may influence image character but cannot replace research into period architecture, props and materials.",
+        "fr": "Une optique ancienne peut influencer le rendu sans remplacer la recherche sur architecture, accessoires et matériaux d’époque.",
+        "pt": "Ótica antiga pode influenciar o visual, mas não substitui pesquisa sobre arquitetura, adereços e materiais da época."
+      }
+    }
+  },
+  "scenario_tenet_2020": {
+    "reflection": {
+      "nb": "Hvordan kan tydelige bevegelsesretninger, dokumenterte bildeformater og bearbeidede lydteksturer gjøre en tidslek forståelig?",
+      "en": "How can clear motion directions, documented image formats and processed sound textures make a play with time understandable?",
+      "fr": "Comment directions de mouvement claires, formats documentés et textures sonores traitées rendent-ils lisible un jeu temporel ?",
+      "pt": "Como podem direções de movimento claras, formatos documentados e texturas sonoras processadas tornar compreensível um jogo temporal?"
+    },
+    "reference": {
+      "nb": "Prøv forlengs og reversert avspilling av et ufarlig bordobjekt, før en enkel formatlogg og sammenlign originale lydteksturer med tydelig tale.",
+      "en": "Test forward and reversed playback of a harmless tabletop object, keep a format log and compare original sound textures with clear speech.",
+      "fr": "Essayez la lecture avant et arrière d’un objet de table inoffensif, tenez un journal des formats et comparez textures sonores originales et parole claire.",
+      "pt": "Teste reprodução normal e invertida de um objeto de mesa inofensivo, mantenha registo de formatos e compare texturas sonoras próprias com fala clara."
+    },
+    "consequences": {
+      "tenet-direction/alternative-a": {
+        "nb": "Reversert avspilling kan gi uventet bevegelse og materialoppførsel; den erstatter ikke vurdering av bildets visuelle sammenheng.",
+        "en": "Reverse playback may produce unexpected motion and material behavior; it does not replace assessment of visual coherence.",
+        "fr": "La lecture inversée peut produire des mouvements et comportements inattendus ; elle ne remplace pas l’évaluation de la cohérence visuelle.",
+        "pt": "Reprodução invertida pode gerar movimento e comportamento inesperados; não substitui avaliar coerência visual."
+      },
+      "tenet-direction/alternative-b": {
+        "nb": "Retningsskifter uten tydelig plan kan gjøre det vanskelig for seeren å skille tilsiktet reversering fra et kontinuitetsbrudd.",
+        "en": "Unplanned direction changes may make intended reversal difficult to distinguish from a continuity error.",
+        "fr": "Des changements de direction non planifiés peuvent rendre l’inversion voulue difficile à distinguer d’une rupture de continuité.",
+        "pt": "Mudanças de direção não planeadas podem dificultar distinguir inversão pretendida de erro de continuidade."
+      },
+      "tenet-formats/alternative-a": {
+        "nb": "Kinolerretets egenskaper beskriver sluttvisningen, ikke nødvendigvis opptaksformatet til hvert element i sekvensen.",
+        "en": "Screen characteristics describe final exhibition, not necessarily the capture format of each element in the sequence.",
+        "fr": "Les caractéristiques de l’écran décrivent la projection finale, non nécessairement le format de prise de chaque élément.",
+        "pt": "Características do ecrã descrevem exibição final, não necessariamente formato de captação de cada elemento."
+      },
+      "tenet-formats/alternative-b": {
+        "nb": "Et skannet filmelement blir digitalt under etterarbeidet uten at det dermed var registrert med et digitalt kamera.",
+        "en": "A scanned film element becomes digital during post-production without having been captured by a digital camera.",
+        "fr": "Un élément sur pellicule numérisé en postproduction n’a pas pour autant été tourné avec une caméra numérique.",
+        "pt": "Um elemento em película digitalizado na pós-produção não foi necessariamente captado por câmara digital."
+      },
+      "tenet-music/alternative-a": {
+        "nb": "Lik forvrengning av alle spor kan gjøre tale vanskelig å forstå og fjerne kontrasten mellom musikk og dialog.",
+        "en": "Applying identical distortion to every track may reduce speech intelligibility and erase contrast between music and dialogue.",
+        "fr": "Une distorsion identique sur toutes les pistes peut rendre la parole moins intelligible et effacer le contraste musique-dialogue.",
+        "pt": "Distorção idêntica em todas as pistas pode reduzir inteligibilidade da fala e apagar contraste entre música e diálogo."
+      },
+      "tenet-music/alternative-b": {
+        "nb": "Fjerninnspilling av musikk dokumenterer ett ledd i lydarbeidet, ikke hvordan filmens hovedopptak ble gjennomført.",
+        "en": "Remote music recording documents one stage of sound production, not how principal photography was conducted.",
+        "fr": "L’enregistrement musical à distance documente une étape sonore, non la façon dont le tournage principal fut réalisé.",
+        "pt": "Gravação musical remota documenta uma etapa sonora, não como foi realizada a filmagem principal."
+      }
+    }
+  },
+  "scenario_nomadland_2020": {
+    "reflection": {
+      "nb": "Hvordan kan respektfull medvirkning, fleksibelt lys og tilbakeholden lyd bevare særpreget til mennesker og steder?",
+      "en": "How can respectful participation, flexible lighting and restrained sound preserve the individuality of people and places?",
+      "fr": "Comment participation respectueuse, lumière flexible et son retenu préservent-ils la singularité des personnes et des lieux ?",
+      "pt": "Como podem participação respeitosa, luz flexível e som contido preservar singularidade de pessoas e lugares?"
+    },
+    "reference": {
+      "nb": "Planlegg en original fiktiv stedsstudie med tydelige samtykkegrenser, fleksible opptaksvinduer og to egne lydmontasjer med ulike pauser.",
+      "en": "Plan an original fictional location study with clear consent boundaries, flexible shooting windows and two original sound montages with different pauses.",
+      "fr": "Planifiez une étude de lieu fictive avec limites de consentement claires, créneaux flexibles et deux montages sonores originaux aux pauses distinctes.",
+      "pt": "Planeie um estudo fictício de local com limites claros de consentimento, períodos flexíveis de filmagem e duas montagens sonoras próprias com pausas distintas."
+    },
+    "consequences": {
+      "nomadland-people/alternative-a": {
+        "nb": "Medvirkning gir ikke automatisk tillatelse til å bruke alle personlige historier i nye sammenhenger eller senere publiseringer.",
+        "en": "Participation does not automatically authorize use of every personal story in new contexts or later publications.",
+        "fr": "La participation n’autorise pas automatiquement l’usage de tous les récits personnels dans de nouveaux contextes ou publications.",
+        "pt": "Participação não autoriza automaticamente uso de todas as histórias pessoais em novos contextos ou publicações."
+      },
+      "nomadland-people/alternative-b": {
+        "nb": "Å behandle virkelige deltakere som rent oppdiktede figurer kan skjule deres egne erfaringer, grenser og bidrag.",
+        "en": "Treating real participants as entirely fictional characters may obscure their own experiences, boundaries and contributions.",
+        "fr": "Traiter les participants réels comme personnages entièrement fictifs peut masquer expériences, limites et contributions propres.",
+        "pt": "Tratar participantes reais como personagens inteiramente fictícias pode ocultar experiências, limites e contributos próprios."
+      },
+      "nomadland-light/alternative-a": {
+        "nb": "Tilgjengelig lys kan endres raskt; fleksible tidsvinduer og referansebilder er fortsatt nødvendige for planlagt kontinuitet.",
+        "en": "Available light can change quickly; flexible time windows and reference images remain necessary for planned continuity.",
+        "fr": "La lumière disponible change rapidement ; créneaux flexibles et références restent nécessaires à la continuité prévue.",
+        "pt": "Luz disponível pode mudar rapidamente; períodos flexíveis e imagens de referência continuam necessários à continuidade planeada."
+      },
+      "nomadland-light/alternative-b": {
+        "nb": "Kameraposisjoner som overser deltakernes komfort kan svekke tilliten og gjøre medvirkningen mer belastende enn nødvendig.",
+        "en": "Camera positions ignoring participant comfort may weaken trust and make participation more burdensome than necessary.",
+        "fr": "Des positions caméra ignorant le confort des participants peuvent fragiliser la confiance et alourdir inutilement leur participation.",
+        "pt": "Posições de câmara que ignoram conforto dos participantes podem fragilizar confiança e tornar participação desnecessariamente pesada."
+      },
+      "nomadland-sound/alternative-a": {
+        "nb": "Lik atmosfærelyd på alle steder kan fjerne akustiske forskjeller som formidler landskapets skala og stedets karakter.",
+        "en": "Identical ambience across locations may erase acoustic differences that convey landscape scale and local character.",
+        "fr": "Une ambiance identique partout peut effacer les différences acoustiques exprimant l’échelle du paysage et le caractère du lieu.",
+        "pt": "Ambiente sonoro idêntico em todos os locais pode apagar diferenças acústicas que transmitem escala da paisagem e caráter local."
+      },
+      "nomadland-sound/alternative-b": {
+        "nb": "Å fjerne alle stille øyeblikk kan redusere rommet for observasjon og påtvinge et tempo som ikke følger karakterens erfaring.",
+        "en": "Removing every quiet moment may reduce room for observation and impose a pace that does not follow the character's experience.",
+        "fr": "Supprimer tous les moments calmes peut réduire l’observation et imposer un rythme étranger à l’expérience du personnage.",
+        "pt": "Eliminar todos os momentos calmos pode reduzir espaço de observação e impor ritmo alheio à experiência da personagem."
+      }
+    }
+  },
+  "scenario_soul_2020": {
+    "reflection": {
+      "nb": "Hvordan kan ulike formsystemer, nyansert karakterrendering og musikalsk synkronisering gi en animert fortelling særpreg?",
+      "en": "How can distinct shape systems, nuanced character rendering and musical synchronization give an animated story individuality?",
+      "fr": "Comment systèmes de formes distincts, rendu nuancé des personnages et synchronisation musicale donnent-ils une singularité au récit animé ?",
+      "pt": "Como podem sistemas de formas distintos, renderização cuidada das personagens e sincronização musical dar singularidade à narrativa animada?"
+    },
+    "reference": {
+      "nb": "Utvikle to originale animasjonsmiljøer, prøv flere hud- og hårmaterialer med relevante referanser og synkroniser en egen musikalsk gest.",
+      "en": "Develop two original animated settings, test several skin and hair materials with relevant references and synchronize an original musical gesture.",
+      "fr": "Développez deux milieux animés originaux, testez diverses matières de peau et cheveux avec références pertinentes et synchronisez un geste musical propre.",
+      "pt": "Desenvolva dois ambientes animados originais, teste materiais variados de pele e cabelo com referências pertinentes e sincronize um gesto musical próprio."
+    },
+    "consequences": {
+      "soul-worlds/alternative-a": {
+        "nb": "Identiske form- og bevegelsesregler kan viske ut den tilsiktede kontrasten mellom de to animerte verdenene.",
+        "en": "Identical shape and motion rules may erase the intended contrast between the two animated worlds.",
+        "fr": "Des règles de forme et mouvement identiques peuvent effacer le contraste voulu entre les deux mondes animés.",
+        "pt": "Regras idênticas de forma e movimento podem apagar contraste pretendido entre os dois mundos animados."
+      },
+      "soul-worlds/alternative-b": {
+        "nb": "Abstrakte figurer uten uttrykksprøver kan bli vanskelige å lese når følelser skal formidles med få linjer og enkle bevegelser.",
+        "en": "Abstract figures without expression tests may be hard to read when emotion must be conveyed through few lines and simple movements.",
+        "fr": "Des figures abstraites non testées peuvent devenir difficiles à lire lorsque l’émotion passe par peu de lignes et des mouvements simples.",
+        "pt": "Figuras abstratas sem testes de expressão podem tornar-se difíceis de ler quando emoção depende de poucas linhas e movimentos simples."
+      },
+      "soul-lighting/alternative-a": {
+        "nb": "En generisk skyggeleggingsmal kan gi unøyaktig gjengivelse av ulike hudtoner og hårteksturer under skiftende lys.",
+        "en": "A generic shading template may inaccurately render different skin tones and hair textures under changing light.",
+        "fr": "Un modèle d’ombrage générique peut rendre de façon inexacte diverses carnations et textures de cheveux sous lumière variable.",
+        "pt": "Um modelo genérico de sombreamento pode reproduzir incorretamente tons de pele e texturas de cabelo sob luz variável."
+      },
+      "soul-lighting/alternative-b": {
+        "nb": "Uten kvalifiserte referanser og kulturrådgivning kan designet overse viktige nyanser og gjenta lite presise fremstillinger.",
+        "en": "Without qualified references and cultural consultation, design may overlook important nuances and repeat inaccurate representations.",
+        "fr": "Sans références qualifiées ni consultation culturelle, le design peut négliger des nuances et reproduire des représentations imprécises.",
+        "pt": "Sem referências qualificadas e consulta cultural, o design pode ignorar nuances importantes e repetir representações imprecisas."
+      },
+      "soul-jazz/alternative-a": {
+        "nb": "Håndbevegelser uten forhold til musikken kan gjøre den animerte utøvelsen rytmisk uoverbevisende selv om positurene ser gode ut.",
+        "en": "Hand movements unrelated to music may make animated performance rhythmically unconvincing even if poses look good.",
+        "fr": "Des mouvements de mains sans rapport avec la musique peuvent rendre le jeu animé rythmiquement peu crédible malgré de bonnes poses.",
+        "pt": "Movimentos de mãos sem relação com música podem tornar atuação animada ritmicamente pouco credível mesmo com boas poses."
+      },
+      "soul-jazz/alternative-b": {
+        "nb": "Jazzutøvelse og komposisjon for et annet fortellingsmiljø kan kreve ulike musikalske valg og særskilte faglige krediteringer.",
+        "en": "Jazz performance and composition for another narrative setting may require different musical choices and separate craft credits.",
+        "fr": "Interprétation jazz et composition pour un autre univers narratif peuvent exiger des choix musicaux et crédits distincts.",
+        "pt": "Atuação de jazz e composição para outro ambiente narrativo podem exigir escolhas musicais e créditos profissionais distintos."
+      }
+    }
+  },
+  "scenario_wolfwalkers_2020": {
+    "reflection": {
+      "nb": "Hvordan kan kontrasterende linjespråk, digital romplanlegging og animatikkrevisjoner gjøre et skiftende perspektiv lesbart?",
+      "en": "How can contrasting line styles, digital spatial planning and animatic revisions make a shifting viewpoint legible?",
+      "fr": "Comment styles de lignes contrastés, planification spatiale numérique et révisions d’animatique rendent-ils lisible un regard changeant ?",
+      "pt": "Como podem estilos de linha contrastantes, planeamento espacial digital e revisões da animática tornar legível uma perspetiva variável?"
+    },
+    "reference": {
+      "nb": "Lag en original tegnet sekvens med to formsystemer, bruk en enkel digital bevegelsesguide og sammenlign bevarte animatikkversjoner før ferdigstilling.",
+      "en": "Create an original drawn sequence with two shape systems, use a simple digital motion guide and compare preserved animatic versions before finishing.",
+      "fr": "Créez une séquence dessinée originale avec deux systèmes de formes, utilisez un guide numérique de mouvement et comparez les versions conservées avant finition.",
+      "pt": "Crie uma sequência desenhada original com dois sistemas de formas, use guia digital simples de movimento e compare versões preservadas antes do acabamento."
+    },
+    "consequences": {
+      "wolfwalkers-styles/alternative-a": {
+        "nb": "Identisk perspektiv og linjetekstur kan fjerne visuelle kjennetegn som hjelper publikum å forstå forskjellen mellom miljøene.",
+        "en": "Identical perspective and line texture may erase visual cues helping viewers understand differences between environments.",
+        "fr": "Une perspective et une texture de ligne identiques peuvent effacer les indices visuels distinguant les milieux.",
+        "pt": "Perspetiva e textura de linha idênticas podem apagar sinais visuais que distinguem os ambientes."
+      },
+      "wolfwalkers-styles/alternative-b": {
+        "nb": "Stilvalg løsrevet fra fortellerperspektiv kan bli dekorative i stedet for å uttrykke hvordan karakteren opplever omgivelsene.",
+        "en": "Style choices detached from narrative viewpoint may become decorative rather than expressing how the character experiences surroundings.",
+        "fr": "Des choix de style dissociés du regard narratif peuvent devenir décoratifs plutôt qu’exprimer l’expérience du personnage.",
+        "pt": "Escolhas de estilo desligadas da perspetiva narrativa podem tornar-se decorativas em vez de expressar experiência da personagem."
+      },
+      "wolfwalkers-wolfvision/alternative-a": {
+        "nb": "En digital romguide kan støtte håndtegnet perspektiv og bevegelse uten å erstatte de tegnede bildenes kunstneriske uttrykk.",
+        "en": "A digital spatial guide can support hand-drawn perspective and motion without replacing the artistic expression of the drawings.",
+        "fr": "Un guide spatial numérique peut soutenir perspective et mouvement dessinés sans remplacer l’expression artistique du dessin.",
+        "pt": "Guia espacial digital pode apoiar perspetiva e movimento desenhados sem substituir expressão artística dos desenhos."
+      },
+      "wolfwalkers-wolfvision/alternative-b": {
+        "nb": "Å bruke ett særskilt perspektivgrep i alle scener kan viske ut forskjellen mellom vanlige bilder og karakterens spesielle sanseopplevelse.",
+        "en": "Applying one distinctive viewpoint device to every scene may erase the difference between ordinary imagery and a character's special sensory experience.",
+        "fr": "Appliquer un dispositif de regard particulier partout peut effacer la différence entre images ordinaires et expérience sensorielle du personnage.",
+        "pt": "Aplicar um recurso de perspetiva específico em todas as cenas pode apagar diferença entre imagens comuns e experiência sensorial da personagem."
+      },
+      "wolfwalkers-animatic/alternative-a": {
+        "nb": "Å forkaste gamle animatikkversjoner hindrer sammenligning av alternative temposkifter og muligheten til å gjenopprette tidligere løsninger.",
+        "en": "Discarding old animatic versions prevents comparison of alternative pacing and recovery of earlier solutions.",
+        "fr": "Écarter les anciennes animatiques empêche de comparer les rythmes alternatifs et de retrouver les solutions précédentes.",
+        "pt": "Descartar animáticas antigas impede comparar ritmos alternativos e recuperar soluções anteriores."
+      },
+      "wolfwalkers-animatic/alternative-b": {
+        "nb": "Én storyboardrunde kan overse problemer som først blir tydelige når bilder og varighet prøves sammen i animatikken.",
+        "en": "One storyboard round may miss problems that only become evident when images and duration are tested together in an animatic.",
+        "fr": "Une seule étape de storyboard peut manquer des problèmes visibles seulement lorsque images et durée sont testées dans l’animatique.",
+        "pt": "Uma única ronda de storyboard pode ignorar problemas que só aparecem quando imagens e duração são testadas na animática."
+      }
+    }
+  },
+  "scenario_collective_2020": {
+    "reflection": {
+      "nb": "Hvordan kan tillitsbasert tilgang, åpent lydarbeid og etterprøvbar kronologi støtte dokumentarisk fortelling?",
+      "en": "How can trust-based access, transparent sound recording and verifiable chronology support documentary storytelling?",
+      "fr": "Comment accès fondé sur la confiance, prise de son transparente et chronologie vérifiable soutiennent-ils le récit documentaire ?",
+      "pt": "Como podem acesso baseado na confiança, captação sonora transparente e cronologia verificável apoiar narrativa documental?"
+    },
+    "reference": {
+      "nb": "Planlegg en samtykkebasert observasjonsøvelse med tydelige tilgangsgrenser, åpne lydvalg og to klippestrukturer som bevarer dokumenterte datoer.",
+      "en": "Plan a consent-based observational exercise with clear access boundaries, transparent sound choices and two editorial structures preserving documented dates.",
+      "fr": "Planifiez un exercice d’observation consenti avec limites d’accès claires, choix sonores transparents et deux structures de montage préservant les dates documentées.",
+      "pt": "Planeie um exercício de observação consentido com limites claros de acesso, escolhas sonoras transparentes e duas estruturas de montagem que preservem datas documentadas."
+    },
+    "consequences": {
+      "collective-access/alternative-a": {
+        "nb": "Oppdiktede hendelser iscenesatt som observasjon kan gjøre dokumentarens påstander misvisende og undergrave publikums tillit.",
+        "en": "Invented events staged as observation may misrepresent documentary claims and undermine audience trust.",
+        "fr": "Des événements inventés présentés comme observation peuvent fausser les affirmations documentaires et fragiliser la confiance du public.",
+        "pt": "Eventos inventados encenados como observação podem falsear afirmações documentais e fragilizar confiança do público."
+      },
+      "collective-access/alternative-b": {
+        "nb": "Tilgang til ett miljø eller én hendelse gir ikke nødvendigvis tillatelse til alle samtaler, situasjoner eller senere former for publisering.",
+        "en": "Access to one setting or event does not necessarily permit all conversations, situations or later forms of publication.",
+        "fr": "L’accès à un lieu ou événement n’autorise pas nécessairement toutes les conversations, situations ou publications ultérieures.",
+        "pt": "Acesso a um ambiente ou evento não autoriza necessariamente todas as conversas, situações ou formas posteriores de publicação."
+      },
+      "collective-sound/alternative-a": {
+        "nb": "Private samtaler tatt opp uten tillatelse kan krenke personvernet og bryte de avtalte grensene for dokumentarisk medvirkning.",
+        "en": "Private conversations recorded without permission may violate privacy and breach agreed documentary participation boundaries.",
+        "fr": "Des conversations privées enregistrées sans autorisation peuvent violer la vie privée et les limites convenues de participation.",
+        "pt": "Conversas privadas gravadas sem autorização podem violar privacidade e limites acordados de participação."
+      },
+      "collective-sound/alternative-b": {
+        "nb": "Oppdiktet dialog kan endre betydningen av dokumenterte utsagn og må ikke presenteres som deltakernes faktiske tale.",
+        "en": "Invented dialogue can alter the meaning of documented statements and must not be presented as participants' actual speech.",
+        "fr": "Un dialogue inventé peut modifier le sens de propos documentés et ne doit pas être présenté comme parole réelle des participants.",
+        "pt": "Diálogo inventado pode alterar sentido de declarações documentadas e não deve ser apresentado como fala real dos participantes."
+      },
+      "collective-edit/alternative-a": {
+        "nb": "En fast disposisjon kan hindre at nye dokumenterte forbindelser får plass når researchen og opptaksmaterialet utvikler seg.",
+        "en": "A fixed outline may prevent newly documented connections from being included as research and footage develop.",
+        "fr": "Un plan figé peut empêcher l’intégration de liens nouvellement documentés à mesure que recherche et images évoluent.",
+        "pt": "Um esquema fixo pode impedir integrar novas ligações documentadas à medida que pesquisa e material evoluem."
+      },
+      "collective-edit/alternative-b": {
+        "nb": "Oppdiktede forbindelseshendelser kan gi en tilsynelatende klar fortelling, men forfalsker det dokumenterte hendelsesforløpet.",
+        "en": "Invented connecting events may create an apparently clear story but falsify the documented sequence of events.",
+        "fr": "Des événements de liaison inventés peuvent clarifier en apparence le récit tout en falsifiant le déroulement documenté.",
+        "pt": "Eventos de ligação inventados podem aparentar clareza narrativa, mas falsificam a sequência documentada."
+      }
+    }
   }
 };
 

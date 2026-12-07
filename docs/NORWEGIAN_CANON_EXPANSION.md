@@ -267,3 +267,7 @@ Adds Ida, Boyhood, Birdman, Ex Machina, Mad Max: Fury Road, Son of Saul, Victori
 ### International depth (4.2, batch 34)
 
 Adds I Am Not Your Negro, Get Out, Dunkirk, The Florida Project, Roma, Cold War, Burning, Shoplifters, Spider-Man: Into the Spider-Verse and Parasite. The international overlay covers 248 films, 1488 alternative-specific consequences, 248 reflection prompts and 248 reference strategies (7936 localized texts). Combined with 32 Norwegian canon workshops, this reaches 280 enriched workshops (1680 alternative-specific consequences). All 60 new alternative IDs checked directly against existing digital workshop definitions. Original questions, answer keys and sources preserved. Prior batch CI queued; runtime, language and editorial review pending. Remaining international workshops: 366.
+
+### International depth (4.2, batch 35)
+
+Adds The Irishman, 1917, Portrait of a Lady on Fire, Atlantics, The Lighthouse, Tenet, Nomadland, Soul, Wolfwalkers and Collective. The international overlay covers 258 films, 1548 alternative-specific consequences, 258 reflection prompts and 258 reference strategies (8256 localized texts). Combined with 32 Norwegian canon workshops, this reaches 290 enriched workshops (1740 alternative-specific consequences). All 60 new alternative IDs checked directly against existing digital workshop definitions. Original questions, answer keys and sources preserved. Prior batch CI queued; runtime, language and editorial review pending. Remaining international workshops: 356.
