@@ -251,3 +251,7 @@ Adds Eve’s Bayou, Princess Mononoke, Titanic, Ringu, The Idiots, The Matrix, T
 ### International depth (4.2, batch 30)
 
 Adds Crouching Tiger, Hidden Dragon; Spirited Away; Amelie; City of God; Oldboy; Dogville; Brokeback Mountain; Cache; Pan's Labyrinth; and Children of Men. The international overlay covers 208 films, 1248 alternative-specific consequences, 208 reflection prompts and 208 reference strategies (6656 localized texts). Combined with 32 Norwegian canon workshops, this reaches 240 enriched workshops. All 60 new alternative IDs checked directly against existing workshop definitions. Original questions, answer keys and sources preserved. Prior batch CI cancelled; runtime, language and editorial review pending. Remaining international workshops: 406.
+
+### International depth (4.2, batch 31 — 250-workshop milestone)
+
+Adds The Lives of Others, No Country for Old Men, There Will Be Blood, The White Ribbon, A Prophet, Avatar, Zodiac, WALL-E, Slumdog Millionaire and The Class. The international overlay covers 218 films, 1308 alternative-specific consequences, 218 reflection prompts and 218 reference strategies (6976 localized texts). Combined with 32 Norwegian canon workshops, this reaches 250 enriched workshops (1500 alternative-specific consequences). All 60 new alternative IDs checked directly against existing postwar and digital workshop definitions. Original questions, answer keys and sources preserved. Prior batch CI queued; runtime, language and editorial review pending. Remaining international workshops: 396.
