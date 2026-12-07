@@ -247,3 +247,7 @@ Adds The Piano, Hoop Dreams, Sankofa, Pulp Fiction, Chungking Express, Three Col
 ### International depth (4.2, batch 29)
 
 Adds Eve’s Bayou, Princess Mononoke, Titanic, Ringu, The Idiots, The Matrix, The Blair Witch Project, Boys Don’t Cry, In the Mood for Love and Yi Yi. The international overlay covers 198 films, 1188 alternative-specific consequences, 198 reflection prompts and 198 reference strategies (6336 localized texts). Combined with 32 Norwegian canon workshops, this reaches 230 enriched workshops. All 60 new alternative IDs checked directly against existing workshop definitions. Original questions, answer keys and sources preserved. Runtime, language and editorial review pending. Remaining international workshops: 416.
+
+### International depth (4.2, batch 30)
+
+Adds Crouching Tiger, Hidden Dragon; Spirited Away; Amelie; City of God; Oldboy; Dogville; Brokeback Mountain; Cache; Pan's Labyrinth; and Children of Men. The international overlay covers 208 films, 1248 alternative-specific consequences, 208 reflection prompts and 208 reference strategies (6656 localized texts). Combined with 32 Norwegian canon workshops, this reaches 240 enriched workshops. All 60 new alternative IDs checked directly against existing workshop definitions. Original questions, answer keys and sources preserved. Prior batch CI cancelled; runtime, language and editorial review pending. Remaining international workshops: 406.
