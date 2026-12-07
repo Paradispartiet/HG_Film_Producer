@@ -4,8 +4,8 @@ import { filmCoverArchiveSources, getFilmCoverArchiveSource } from "./filmCoverA
 import { getFilmCover } from "./filmCoverRegistry.js";
 
 test("external archival poster records preserve exact film IDs without duplicating cover records", () => {
-  assert.equal(filmCoverArchiveSources.length, 276);
-  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 276);
+  assert.equal(filmCoverArchiveSources.length, 296);
+  assert.equal(new Set(filmCoverArchiveSources.map(source => source.filmId)).size, 296);
   for (const source of filmCoverArchiveSources) {
     assert.equal(getFilmCoverArchiveSource(source.filmId), source);
     assert.equal(getFilmCover(source.filmId), undefined);
@@ -305,4 +305,18 @@ test("FilmCover 6.7 reaches 350 source records without granting image rights", (
   assert.ok(getFilmCoverArchiveSource("scenario_it_follows_2014")?.evidence.includes("Catalogue lists 2015"));
   assert.ok(getFilmCoverArchiveSource("scenario_leviathan_2014")?.evidence.includes("not the 2013 documentary"));
   assert.ok(getFilmCoverArchiveSource("scenario_i_daniel_blake_2016")?.credit.includes("Akiko Stehrenberger"));
+});
+
+test("FilmCover 6.8 records distinct poster editions without image reuse permission", () => {
+  for (const id of ["scenario_room_2015","scenario_manchester_by_the_sea_2016","scenario_the_big_sick_2017","scenario_good_time_2017","scenario_clerks_1994","scenario_a_monster_calls_2016","scenario_the_square_2017","scenario_the_savages_2007","scenario_eyes_wide_shut_1999","scenario_call_me_by_your_name_2017","scenario_capernaum_2018","scenario_elephant_2003","scenario_halloween_1978","scenario_the_guilty_2018","scenario_birds_of_passage_2018","scenario_tangerine_2015","scenario_the_killing_of_a_sacred_deer_2017","scenario_4_months_3_weeks_and_2_days_2007","scenario_once_upon_a_time_in_hollywood_2019","scenario_revanche_2008"]) {
+    const source = getFilmCoverArchiveSource(id);
+    assert.ok(source);
+    assert.equal(source.rights, "unverified");
+    assert.equal(getFilmCover(id), undefined);
+    assert.equal("imageUrl" in source, false);
+  }
+  assert.ok(getFilmCoverArchiveSource("scenario_elephant_2003")?.evidence.includes("dimensions not supplied"));
+  assert.ok(getFilmCoverArchiveSource("scenario_tangerine_2015")?.evidence.includes("not Tangerines"));
+  assert.equal(getFilmCoverArchiveSource("scenario_the_savages_2007")?.credit, "Chris Ware (illustration)");
+  assert.ok(getFilmCoverArchiveSource("scenario_the_killing_of_a_sacred_deer_2017")?.url.endsWith("_ver2.html"));
 });

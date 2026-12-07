@@ -2492,6 +2492,186 @@ export const filmCoverArchiveSources: readonly FilmCoverArchiveSource[] = [
     "credit": "The Dream Factory; The Posterhouse",
     "rights": "unverified",
     "evidence": "Catalogue lists 1062 x 1500 / 2124 x 3000 pixels; dimensions not independently measured. German film. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_room_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/ireland/2015/room.html",
+    "edition": "1 of 4; July 2015",
+    "credit": "InSync Plus",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1013 x 1500 / 2025 x 3000 pixels; dimensions not independently measured. Lenny Abrahamson. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_manchester_by_the_sea_2016",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2016/manchester_by_the_sea.html",
+    "edition": "1 of 4; September 2016",
+    "credit": "InSync Plus",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1012 x 1500 / 1382 x 2048 pixels; dimensions not independently measured. Kenneth Lonergan. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_big_sick_2017",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2017/big_sick.html",
+    "edition": "1 of 3; May 2017",
+    "credit": "LA; Mark Seliger (photography)",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1012 x 1500 / 1382 x 2048 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_good_time_2017",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2017/good_time_ver2.html",
+    "edition": "2 of 5; June 2017",
+    "credit": "B O N D",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1012 x 1500 / 1382 x 2048 pixels; dimensions not independently measured. Ben and Joshua Safdie. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_clerks_1994",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1994/clerks.html",
+    "edition": "1 of 4; June 2002",
+    "credit": "Tarhan Creative",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1011 x 1500 / 1966 x 2916 pixels; dimensions not independently measured. Kevin Smith. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_a_monster_calls_2016",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2016/monster_calls.html",
+    "edition": "1 of 4; June 2016",
+    "credit": "P+A; Jose Haro (photography)",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1012 x 1500 / 1382 x 2048 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_square_2017",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/sweden/2017/square.html",
+    "edition": "1 of 3; September 2017",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1038 x 1457 pixels; dimensions not independently measured. Swedish film. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_savages_2007",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2007/savages_ver2.html",
+    "edition": "2 of 3; October 2007",
+    "credit": "Chris Ware (illustration)",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1013 x 1500 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_eyes_wide_shut_1999",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1999/eyes_wide_shut.html",
+    "edition": "1 of 2; October 2005",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1000 x 1500 / 1937 x 2905 pixels; dimensions not independently measured. Stanley Kubrick. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_call_me_by_your_name_2017",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2017/call_me_by_your_name.html",
+    "edition": "Catalogue poster; July 2017",
+    "credit": "Cardinal Communications USA",
+    "rights": "unverified",
+    "evidence": "Pixel dimensions not supplied in retrieved result. Luca Guadagnino. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_capernaum_2018",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/lebanon/2018/capharnaum.html",
+    "edition": "1 of 5; November 2018",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1125 x 1500 / 2250 x 3000 pixels; dimensions not independently measured. Alternate title Capharnaüm. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_elephant_2003",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2003/elephant.html",
+    "edition": "1 of 5; September 2003",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Pixel dimensions not supplied in retrieved result. Gus Van Sant. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_halloween_1978",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/1978/halloween.html",
+    "edition": "1 of 11; August 2010",
+    "credit": "B.D. Fox & Friends Advertising; Bob Gleason (illustration)",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 962 x 1500 pixels; dimensions not independently measured. John Carpenter original film. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_guilty_2018",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/denmark/2018/den_skyldige.html",
+    "edition": "1 of 2; August 2018",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 793 x 1080 pixels; dimensions not independently measured. Danish original, Den skyldige. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_birds_of_passage_2018",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/colombia/2018/pajaros_de_verano.html",
+    "edition": "1 of 7; May 2018",
+    "credit": "Dan Petris",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1040 x 1500 / 1800 x 2597 pixels; dimensions not independently measured. Alternate title Pájaros de verano. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_tangerine_2015",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2015/tangerine.html",
+    "edition": "1 of 4; April 2015",
+    "credit": "P+A",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1013 x 1500 / 1350 x 2000 pixels; dimensions not independently measured. Sean Baker; not Tangerines (2013). Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_the_killing_of_a_sacred_deer_2017",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2017/killing_of_a_sacred_deer_ver2.html",
+    "edition": "2 of 2; October 2017",
+    "credit": "Vasilis Marmatakis",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1012 x 1500 / 2025 x 3000 pixels; dimensions not independently measured. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_4_months_3_weeks_and_2_days_2007",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2007/four_months_three_weeks_and_two_days_ver2.html",
+    "edition": "2 of 7; September 2007",
+    "credit": "Le Cercle Noir",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1117 x 1500 / 1861 x 2500 pixels; dimensions not independently measured. Cristian Mungiu. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_once_upon_a_time_in_hollywood_2019",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/2019/once_upon_a_time_in_hollywood.html",
+    "edition": "1 of 31; March 2019",
+    "credit": "WORKS ADV",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1012 x 1500 / 2024 x 3000 pixels; dimensions not independently measured. Quentin Tarantino. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
+  },
+  {
+    "filmId": "scenario_revanche_2008",
+    "provider": "IMP Awards",
+    "url": "https://www.impawards.com/intl/austria/2008/revanche.html",
+    "edition": "1 of 3; September 2008",
+    "credit": "Designer not identified",
+    "rights": "unverified",
+    "evidence": "Catalogue lists 1060 x 1500 pixels; dimensions not independently measured. Austrian film. Catalogue addition date is not proof of original print date. No permanent online image reproduction permission established."
   }
 ];
 export function getFilmCoverArchiveSource(filmId: string): FilmCoverArchiveSource | undefined {
