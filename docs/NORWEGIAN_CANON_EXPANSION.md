@@ -263,3 +263,7 @@ Adds District 9, Alamar, Uncle Boonmee Who Can Recall His Past Lives, The Social
 ### International depth (4.2, batch 33)
 
 Adds Ida, Boyhood, Birdman, Ex Machina, Mad Max: Fury Road, Son of Saul, Victoria, The Revenant, Moonlight and I, Daniel Blake. The international overlay covers 238 films, 1428 alternative-specific consequences, 238 reflection prompts and 238 reference strategies (7616 localized texts). Combined with 32 Norwegian canon workshops, this reaches 270 enriched workshops (1620 alternative-specific consequences). All 60 new alternative IDs checked directly against existing digital workshop definitions. Original questions, answer keys and sources preserved. Prior batch CI queued; runtime, language and editorial review pending. Remaining international workshops: 376.
+
+### International depth (4.2, batch 34)
+
+Adds I Am Not Your Negro, Get Out, Dunkirk, The Florida Project, Roma, Cold War, Burning, Shoplifters, Spider-Man: Into the Spider-Verse and Parasite. The international overlay covers 248 films, 1488 alternative-specific consequences, 248 reflection prompts and 248 reference strategies (7936 localized texts). Combined with 32 Norwegian canon workshops, this reaches 280 enriched workshops (1680 alternative-specific consequences). All 60 new alternative IDs checked directly against existing digital workshop definitions. Original questions, answer keys and sources preserved. Prior batch CI queued; runtime, language and editorial review pending. Remaining international workshops: 366.
