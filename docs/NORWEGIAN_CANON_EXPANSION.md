@@ -299,3 +299,7 @@ Adds It Was Just an Accident, Sirat, Sound of Falling, Resurrection and The Secr
 ### International depth (4.2, batch 42)
 
 Adds The Substance, Anora, Living in Bondage, Birds of Passage, The Motorcycle Diaries and The Lunchbox. The international overlay covers 309 films, 1854 alternative-specific consequences, 309 reflection prompts and 309 reference strategies (9888 localized texts). Combined with 32 Norwegian canon workshops, this reaches 341/646 enriched workshops (2046 alternative-specific consequences). All 36 new alternative IDs checked against existing definitions; original questions, answer keys and sources preserved. Runtime and independent language/editorial review pending. Remaining international workshops: 305.
+
+### International depth (4.2, batch 43 — 350 milestone)
+
+Adds Capernaum, Where Is the Friend's House?, Kitchen Stories, Brothers, Dreams, Four Daughters, Taste of Cherry, Taxi and Norte, the End of History. The international overlay covers 318 films, 1908 alternative-specific consequences, 318 reflection prompts and 318 reference strategies (10176 localized texts). Combined with 32 Norwegian canon workshops, this reaches 350/646 enriched workshops (2100 alternative-specific consequences). All 54 new alternative IDs checked against existing definitions; original questions, answer keys and sources preserved. Runtime and independent language/editorial review pending. Remaining international workshops: 296.
