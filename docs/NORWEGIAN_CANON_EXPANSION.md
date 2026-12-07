@@ -287,3 +287,7 @@ Adds The Zone of Interest, Poor Things, Killers of the Flower Moon, Perfect Days
 ### International depth (4.2, batch 39 — halfway milestone)
 
 Adds The Brutalist, All We Imagine as Light and The Seed of the Sacred Fig. The international overlay covers 291 films, 1746 alternative-specific consequences, 291 reflection prompts and 291 reference strategies (9312 localized texts). Combined with 32 Norwegian canon workshops, this reaches 323/646 enriched workshops (50%, 1938 alternative-specific consequences). All 18 new alternative IDs checked against existing definitions; original questions, answer keys and sources preserved. Prior CI queued; runtime, independent language and editorial review pending. Remaining international workshops: 323.
+
+### International depth (4.2, batch 40)
+
+Adds Furiosa: A Mad Max Saga, Emilia Pérez, Kinds of Kindness, Grand Tour, Sentimental Value, Sinners and One Battle After Another. The international overlay covers 298 films, 1788 alternative-specific consequences, 298 reflection prompts and 298 reference strategies (9536 localized texts). Combined with 32 Norwegian canon workshops, this reaches 330/646 enriched workshops (1980 alternative-specific consequences). All 42 new alternative IDs checked against existing definitions; original questions, answer keys and sources preserved. Prior CI queued; runtime, independent language and editorial review pending. Remaining international workshops: 316.
