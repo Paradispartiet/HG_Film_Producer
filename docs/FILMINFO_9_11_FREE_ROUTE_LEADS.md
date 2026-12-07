@@ -40,3 +40,14 @@ Added regression cases for eight uncertain/paid catalogue records and counting d
 - The Return: https://az-film.com/en/movies/4.html and https://iffr.com/en/iffr/2004/films/the-return corroborate film identity. Norwegian-language Plex lists subscription, not free play. US/UK guides do not establish Norwegian access.
 
 Added two catalogue records. Registry 312 rows, 218 free routes, 193 distinct free IDs, zero duplicate URLs. No playback verified.
+
+## 9.15 — silent-film edition and completeness audit (2026-12-07)
+
+- Fantômas: https://kinolorber.com/film/fantomas confirms five episodes (54, 62, 90, 60, 71 min). Kino-polis lists all five but two Commons file pages could not be opened. Episode 1 has a Commons deletion-request reference under Category:Undelete in 2040. The episode 2 archived file page is accessible and marked public domain, but cannot be counted as the entire serial. Two conditional records added.
+- Cœur fidèle: https://www.cinematheque.fr/film/coeur-fidele-48086 lists 84 minutes. Kino-polis lists an 87-minute YouTube-sourced edition and US public domain only. The previously indexed Commons video was inaccessible. One unconfirmed record added.
+- The Last Laugh: https://openclassiccinema.com/en/films/the-last-laugh-1924 reports 87:39 and Internet Archive source; not established as independent from existing 88-minute archive route, so no duplicate added.
+- Entr'acte: https://cinearchive.es/cinema/entr-acte-1924-rene-clair reports 16 minutes against 22-minute reference, and https://www.acmi.net.au/works/67209--entracte/ lists a 21-minute non-digitised holding. No promotion.
+- Library of Congress https://www.loc.gov/item/00694220 confirms a digital viewing copy of The Great Train Robbery but explicitly notes incomplete material in certain holdings. Existing unconfirmed classification retained.
+- Filmoteket's actual recently published titles appear in search snapshot, but linked film list returns a search form without the direct new-film IDs. No direct loan promotion.
+
+319 registry rows; 218 free routes, 193 distinct free IDs; zero duplicate URLs. No new full-film free promotion. No playback verified.
