@@ -295,3 +295,7 @@ Adds Furiosa: A Mad Max Saga, Emilia Pérez, Kinds of Kindness, Grand Tour, Sent
 ### International depth (4.2, batch 41)
 
 Adds It Was Just an Accident, Sirat, Sound of Falling, Resurrection and The Secret Agent. The international overlay covers 303 films, 1818 alternative-specific consequences, 303 reflection prompts and 303 reference strategies (9696 localized texts). Combined with 32 Norwegian canon workshops, this reaches 335/646 enriched workshops (2010 alternative-specific consequences). All 30 new alternative IDs checked against existing definitions; original questions, answer keys and sources preserved. Runtime and independent language/editorial review pending. Remaining international workshops: 311.
+
+### International depth (4.2, batch 42)
+
+Adds The Substance, Anora, Living in Bondage, Birds of Passage, The Motorcycle Diaries and The Lunchbox. The international overlay covers 309 films, 1854 alternative-specific consequences, 309 reflection prompts and 309 reference strategies (9888 localized texts). Combined with 32 Norwegian canon workshops, this reaches 341/646 enriched workshops (2046 alternative-specific consequences). All 36 new alternative IDs checked against existing definitions; original questions, answer keys and sources preserved. Runtime and independent language/editorial review pending. Remaining international workshops: 305.
