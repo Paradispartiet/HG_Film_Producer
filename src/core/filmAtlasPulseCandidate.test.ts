@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { filmViewingSources, isFullFilm } from "./filmViewingSources.js";
 const candidate = JSON.parse(readFileSync("data/film/candidates/pulse-2001.json", "utf8"));
 test("Pulse candidate remains separate from canonical playable admission", () => {
   assert.equal(candidate.status, "editorial_candidate_not_admitted");
@@ -81,7 +82,6 @@ test("Candidate preview registration is independent of canonical admission", () 
 
 test("Filmoteket catalogue entries use editorial candidate IDs and stay outside production admission", () => {
   const candidates = JSON.parse(readFileSync("data/film/candidates/filmoteket-catalogue.json", "utf8"));
-  const archive = readFileSync("src/ui/components/FilmArchivePanel.tsx", "utf8");
   const core = readFileSync("src/core/modernCanonExpansion.ts", "utf8");
   assert.equal(candidates.length, 17);
   assert.equal(new Set(candidates.map((entry: { routeSlug: string }) => entry.routeSlug)).size, candidates.length);
@@ -96,8 +96,9 @@ test("Filmoteket catalogue entries use editorial candidate IDs and stay outside 
     assert.equal(entry.review.studyPreview, true);
     assert.ok(!core.includes(entry.proposedScenarioId));
     assert.ok(!canonicalIds.has(entry.proposedScenarioId), entry.proposedScenarioId);
-    const link = archive.split("\n").find(line => line.includes(JSON.stringify(entry.candidateId)));
-    assert.ok(link?.includes(entry.sources[0].url));
-    assert.ok(link?.includes('"catalogueOnly":true'));
+    const link = filmViewingSources.find(source => source.id === entry.candidateId && source.url === entry.sources[0].url);
+    assert.ok(link, entry.candidateId);
+    assert.equal(link.catalogueOnly, true);
+    assert.equal(isFullFilm(link), false);
   }
 });
