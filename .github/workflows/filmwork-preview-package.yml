@@ -15,10 +15,27 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run build:ui
+      - name: Verify Codespaces startup and forwarded host
+        shell: bash
+        env:
+          CODESPACE_NAME: filmwork-ci
+          GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN: app.github.dev
+        run: |
+          set -euo pipefail
+          bash -n .devcontainer/start-filmwork-preview.sh
+          bash .devcontainer/start-filmwork-preview.sh
+          curl -fsS -L http://127.0.0.1:4173/ -o /tmp/filmwork-root.html
+          cmp /tmp/filmwork-root.html dist/index.html
+          curl -fsS -H 'Host: filmwork-ci-4173.app.github.dev' http://127.0.0.1:4173/HG_Film_Producer/ -o /tmp/filmwork-forwarded.html
+          cmp /tmp/filmwork-forwarded.html dist/index.html
+          status="$(curl -sS -o /dev/null -w '%{http_code}' -H 'Host: unrelated.invalid' http://127.0.0.1:4173/HG_Film_Producer/)"
+          test "$status" = 403
+          bash .devcontainer/start-filmwork-preview.sh
+          echo "Codespaces startup, allowed host, root redirect, and repeat start verified"
       - name: Prepare static preview with original Vite base
         shell: bash
         run: |
