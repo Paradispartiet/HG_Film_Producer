@@ -38,19 +38,50 @@ try{
    page.setDefaultTimeout(25000);
    page.on("pageerror",e=>errors.push(e.message));
    const dashboard=page.locator(".film-academy-dashboard");
-   const nav=dashboard.locator(".film-academy-navigation button[aria-pressed]");
+   const nav=dashboard.locator(".film-academy-navigation");
+   const destinations=nav.locator("button[data-academy-view]");
+   const groups=nav.locator("button[data-academy-group]");
+   const groupFor={timeline:"history",learning:"school",workshops:"workshops",review:"workshops",studio:"studio",library:"library",study:"library",calendar:"library",portfolio:"development",report:"development",goals:"development"};
+   async function selectView(view){
+    if(view!=="overview"){
+     const group=nav.locator('[data-academy-group="'+groupFor[view]+'"]');
+     if(await group.getAttribute("aria-expanded")!=="true")await group.click();
+    }
+    const button=nav.locator('[data-academy-view="'+view+'"]');
+    await button.click();
+    assert.equal(await button.getAttribute("aria-pressed"),"true");
+   }
    const review=page.locator(".film-academy-review");
    async function openReview(){
     await page.locator(".film-atlas-tabs button[aria-pressed]").click();
     await dashboard.waitFor({state:"visible"});
-    assert.ok(await nav.count()>=9);
-    await nav.nth(8).click();
+    assert.equal(await destinations.count(),12);
+    await selectView("review");
     await review.waitFor({state:"visible"});
     assert.equal((await review.locator("h3").textContent()).trim(),titles[language]);
     assert.equal(await page.locator(".film-academy-competence").isVisible(),false);
    }
    await page.goto(new URL("#/atlas",site).href,{waitUntil:"domcontentloaded"});
    await openReview();
+   assert.equal(await groups.count(),6);
+   assert.deepEqual((await destinations.evaluateAll(buttons=>buttons.map(b=>b.dataset.academyView))).sort(),["overview",...Object.keys(groupFor)].sort());
+   for(const view of Object.keys(groupFor)){
+    await selectView(view);
+    const sections=page.locator('[data-academy-section="'+view+'"]');
+    assert.ok(await sections.count()>0,"missing section "+view);
+    for(const section of await sections.all())assert.equal(await section.isVisible(),true);
+    assert.equal(await page.locator('[data-academy-section]:not([data-academy-section="'+view+'"]):visible').count(),0);
+   }
+   for(const viewport of [{width:360,height:800},{width:768,height:1024},{width:1024,height:768},{width:1440,height:900}]){
+    await page.setViewportSize(viewport);
+    await selectView("goals");
+    assert.ok(await nav.evaluate(n=>n.scrollWidth<=n.clientWidth+2),"navigation overflow "+viewport.width);
+    assert.ok(await nav.locator("button:visible").evaluateAll(buttons=>buttons.every(b=>b.getBoundingClientRect().height>=44)),"small navigation target "+viewport.width);
+   }
+   await page.setViewportSize(tablet?{width:768,height:1024}:{width:1440,height:900});
+   await selectView("overview");
+   assert.equal(await page.locator(".film-academy-study-plan").isVisible(),true);
+   await selectView("review");
    const cards=review.locator("article");
    assert.equal(await cards.count(),1);
    const filters=review.locator(".film-guide-filters button");
@@ -77,8 +108,8 @@ try{
    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("hg_filmwork_workshop_progress_v1")??"{}"));
    assert.equal(saved[workshop.scenarioId][q.id],q.bestSupportedOptionId);
    // The aggregate report must retain valid practice but exclude all seeded private content.
-   assert.ok(await nav.count()>=10);
-   await nav.nth(9).click();
+   assert.equal(await destinations.count(),12);
+   await selectView("report");
    const report=page.locator(".film-academy-report");
    await report.waitFor({state:"visible"});
    const reportTitles={nb:"Min læringsrapport",en:"My learning report",fr:"Mon bilan d’apprentissage",pt:"O meu relatório de aprendizagem"};
@@ -106,8 +137,8 @@ try{
    assert.equal(result.decades.reduce((n,d)=>n+d.explored,0),1);
    assert.ok(!raw.includes("QA_SECRET_"));
    assert.ok(!raw.includes(workshop.scenarioId));
-   assert.ok(await nav.count()>=11);
-   await nav.nth(10).click();
+   assert.equal(await destinations.count(),12);
+   await selectView("timeline");
    const timeline=page.locator(".film-academy-timeline");
    await timeline.waitFor({state:"visible"});
    const timelineTitles={nb:"Min filmhistoriske tidslinje",en:"My film-history timeline",fr:"Ma frise de l’histoire du cinéma",pt:"A minha cronologia do cinema"};
@@ -144,8 +175,8 @@ try{
    const dimensions=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
    assert.ok(dimensions.scroll<=dimensions.client+2,"timeline horizontal overflow");
    // Goals are optional; selecting and clearing one must not change the others.
-   assert.equal(await nav.count(),12);
-   await nav.nth(11).click();
+   assert.equal(await destinations.count(),12);
+   await selectView("goals");
    const goals=page.locator(".film-academy-goals");
    await goals.waitFor({state:"visible"});
    const goalTitles={nb:"Mine læringsmål",en:"My learning goals",fr:"Mes objectifs d’apprentissage",pt:"Os meus objetivos de aprendizagem"};
@@ -169,7 +200,7 @@ try{
    const readGoals=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)??"{}"),goalKey);
    assert.deepEqual(await readGoals(),{workshops:5,exercises:10,decades:3,projects:1});
    // Complete the same real workshop; goal totals must update without changing targets.
-   await nav.nth(10).click();
+   await selectView("timeline");
    await timeline.waitFor({state:"visible"});
    await films.locator("button").click();
    await panel.waitFor({state:"visible"});
@@ -180,12 +211,12 @@ try{
    }
    await page.locator(".film-workshop-catalogue > button").first().click();
    await dashboard.waitFor({state:"visible"});
-   await nav.nth(11).click();
+   await selectView("goals");
    await goals.waitFor({state:"visible"});
    assert.deepEqual(await goalValues(),["1/5",workshop.questions.length+"/10","1/3","0/1"]);
    await page.reload({waitUntil:"domcontentloaded"});
    await openReview();
-   await nav.nth(11).click();
+   await selectView("goals");
    await goals.waitFor({state:"visible"});
    assert.deepEqual(await goalPickers.evaluateAll(selects=>selects.map(s=>s.value)),["5","10","3","1"]);
    assert.deepEqual(await goalValues(),["1/5",workshop.questions.length+"/10","1/3","0/1"]);
@@ -194,7 +225,7 @@ try{
    assert.equal(await goals.locator("progress").count(),3);
    assert.equal(await goalCards.nth(3).locator("strong").textContent(),"0");
    assert.deepEqual(await readUntouched(),untouched,"Goal edits and workshop completion must not alter weekly plan, notes or project data");
-   await nav.nth(9).click();
+   await selectView("report");
    await report.waitFor({state:"visible"});
    assert.equal(await goals.isVisible(),false);
    const updatedDownload=page.waitForEvent("download");

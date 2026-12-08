@@ -4,6 +4,18 @@ import type { FilmNotes } from "./filmWorkshopStudy.js";
 
 export const ACADEMY_VIEWS = ["overview","workshops","portfolio","learning","study","studio","library","calendar","review","report","timeline","goals"] as const;
 export type AcademyView = typeof ACADEMY_VIEWS[number];
+export const ACADEMY_GROUPS = [
+  {id:"history",views:["timeline"]},
+  {id:"school",views:["learning"]},
+  {id:"workshops",views:["workshops","review"]},
+  {id:"studio",views:["studio"]},
+  {id:"library",views:["library","study","calendar"]},
+  {id:"development",views:["portfolio","report","goals"]},
+] as const satisfies readonly {id:string;views:readonly Exclude<AcademyView,"overview">[]}[];
+export type AcademyGroup = typeof ACADEMY_GROUPS[number]["id"];
+export function academyGroupFor(view:AcademyView):AcademyGroup|null {
+  return ACADEMY_GROUPS.find(group=>group.views.some(destination=>destination===view))?.id??null;
+}
 export function academyShows(view: AcademyView, section: Exclude<AcademyView,"overview">): boolean {
   return view === "overview" || view === section;
 }
