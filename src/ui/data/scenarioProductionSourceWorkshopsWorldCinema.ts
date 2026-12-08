@@ -3022,10 +3022,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Select local performers without testing interaction or natural timing",
+              "nb": "Velg lokale utøvere uten å prøve samspill eller naturlig timing",
+              "fr": "Choisir des interprètes locaux sans tester leurs interactions ni leur rythme naturel",
+              "pt": "Escolher intérpretes locais sem testar interação ou ritmo natural"
             }
           }
         ],
@@ -3055,10 +3055,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Include all improvised takes without comparing them with the script",
+              "nb": "Ta inn alle improviserte opptak uten å sammenligne dem med manus",
+              "fr": "Intégrer toutes les prises improvisées sans les comparer au scénario",
+              "pt": "Incluir todas as tomadas improvisadas sem as comparar com o argumento"
             }
           },
           {
@@ -3114,10 +3114,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Plan only shots featuring the animal without considering alternative framings",
+              "nb": "Planlegg bare bilder med dyret uten å vurdere alternative utsnitt",
+              "fr": "Prévoir uniquement des plans avec l’animal sans envisager d’autres cadrages",
+              "pt": "Planear apenas planos com o animal sem considerar enquadramentos alternativos"
             }
           },
           {
@@ -3223,10 +3223,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Choose languages and subtitles without testing audience comprehension",
+              "nb": "Velg språk og undertekster uten å prøve publikums forståelse",
+              "fr": "Choisir langues et sous-titres sans tester la compréhension du public",
+              "pt": "Escolher línguas e legendas sem testar a compreensão do público"
             }
           }
         ],
@@ -3255,10 +3255,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Choose one prop arrangement without testing different degrees of order",
+              "nb": "Velg ett rekvisittoppsett uten å prøve ulike grader av orden",
+              "fr": "Choisir une disposition d’accessoires sans tester divers degrés d’ordre",
+              "pt": "Escolher uma disposição de objetos sem testar diferentes graus de ordem"
             }
           },
           {
@@ -3314,10 +3314,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Keep the first elliptical edit without testing alternative sequences",
+              "nb": "Behold første elliptiske klipp uten å prøve alternative rekkefølger",
+              "fr": "Conserver le premier montage elliptique sans essayer d’autres ordres",
+              "pt": "Manter a primeira montagem elíptica sem testar ordens alternativas"
             }
           },
           {
@@ -3417,10 +3417,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Choose the digital look without testing different lighting conditions",
+              "nb": "Velg digitalt bildeuttrykk uten å prøve ulike lysforhold",
+              "fr": "Choisir le rendu numérique sans essayer diverses conditions lumineuses",
+              "pt": "Escolher o aspeto digital sem testar diferentes condições de luz"
             }
           }
         ],
@@ -3449,10 +3449,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Lock a short shooting schedule without examining transport and contingency time",
+              "nb": "Lås en kort opptaksplan uten å undersøke transport og reservetid",
+              "fr": "Figer un tournage court sans examiner transports et temps de réserve",
+              "pt": "Fixar um calendário curto sem examinar transporte e tempo de reserva"
             }
           },
           {
@@ -3508,10 +3508,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Describe acquisition and exhibition prints without examining intermediate processes",
+              "nb": "Beskriv opptak og visningskopi uten å undersøke mellomliggende prosesser",
+              "fr": "Décrire la captation et la copie de projection sans examiner les étapes intermédiaires",
+              "pt": "Descrever captação e cópia de exibição sem examinar processos intermédios"
             }
           },
           {
@@ -3635,10 +3635,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Use the first cost estimate without examining which expenses it covers",
+              "nb": "Bruk det første kostnadsanslaget uten å undersøke hvilke utgifter det dekker",
+              "fr": "Utiliser la première estimation sans examiner les dépenses qu’elle couvre",
+              "pt": "Usar a primeira estimativa sem examinar as despesas que abrange"
             }
           }
         ],
@@ -3669,10 +3669,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Choose the latest script draft without examining the production impact of revisions",
+              "nb": "Velg siste manusutkast uten å undersøke endringenes produksjonsvirkning",
+              "fr": "Choisir le dernier scénario sans examiner l’incidence des révisions sur la production",
+              "pt": "Escolher a última versão do argumento sem examinar o impacto das revisões na produção"
             }
           },
           {
@@ -3728,10 +3728,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Assign effects tasks without comparing departmental handoffs",
+              "nb": "Fordel effektoppgaver uten å sammenligne fagavdelingenes overleveringer",
+              "fr": "Répartir les tâches d’effets sans comparer les transferts entre départements",
+              "pt": "Distribuir tarefas de efeitos sem comparar entregas entre equipas"
             }
           },
           {
@@ -3826,10 +3826,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Write character backstory without testing its effect on performance",
+              "nb": "Skriv karakterbakgrunn uten å prøve hvordan den påvirker spillet",
+              "fr": "Écrire le passé des personnages sans tester ses effets sur le jeu",
+              "pt": "Escrever o passado das personagens sem testar o efeito na interpretação"
             }
           }
         ],
@@ -3858,10 +3858,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Choose one individual rehearsal method without examining group interaction",
+              "nb": "Velg én individuell prøvemetode uten å undersøke samspillet i gruppen",
+              "fr": "Choisir une méthode de répétition individuelle sans examiner le jeu collectif",
+              "pt": "Escolher um método individual de ensaio sem examinar a interação do grupo"
             }
           },
           {
@@ -3917,10 +3917,10 @@ export const worldCinemaSourceWorkshops = [
           {
             "id": "alternative-b",
             "label": {
-              "en": "Choose a method without comparing its alternatives",
-              "nb": "Velg en metode uten å sammenligne alternativer",
-              "fr": "Choisir une méthode sans comparer les variantes",
-              "pt": "Escolher um método sem comparar alternativas"
+              "en": "Lock group composition without testing the intended exhibition frame",
+              "nb": "Lås gruppekomposisjonen uten å prøve det planlagte visningsutsnittet",
+              "fr": "Figer la composition du groupe sans tester le cadre de projection prévu",
+              "pt": "Fixar a composição do grupo sem testar o enquadramento de exibição previsto"
             }
           },
           {

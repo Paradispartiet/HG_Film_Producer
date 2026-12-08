@@ -16907,6 +16907,162 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Sem comparar composições nos formatos de exibição previstos, rostos, olhares e relações podem tornar-se menos legíveis após recorte."
       }
     }
+  },
+  "scenario_satantango_1994": {
+    "reflection": {
+      "nb": "Hvordan kan gjentatte perspektiver, koreografert kamerabevegelse og musikalske tidsmønstre gi en sirkulær fortelling fremdrift?",
+      "en": "How can repeated viewpoints, choreographed camera movement and musical time patterns give a circular narrative momentum?",
+      "fr": "Comment points de vue répétés, mouvements de caméra chorégraphiés et motifs temporels musicaux donnent-ils de l’élan à un récit circulaire ?",
+      "pt": "Como podem perspetivas repetidas, movimentos de câmara coreografados e padrões temporais musicais dar impulso a uma narrativa circular?"
+    },
+    "reference": {
+      "nb": "Skriv en fiktiv hendelse sett fra tre synsvinkler, prøv en rolig sammenhengende kamerabevegelse og sammenlign timing med og uten et eget musikalsk motiv.",
+      "en": "Write a fictional event from three viewpoints, rehearse a calm sustained camera move and compare timing with and without an original musical motif.",
+      "fr": "Écrivez un événement fictif selon trois points de vue, répétez un mouvement continu et calme de caméra et comparez le rythme avec et sans motif musical original.",
+      "pt": "Escreva um acontecimento fictício de três perspetivas, ensaie um movimento contínuo e calmo de câmara e compare o ritmo com e sem motivo musical próprio."
+    },
+    "consequences": {
+      "satantango-structure/alternative-a": {
+        "nb": "Et lineært sammendrag kan fjerne de nye forbindelsene som oppstår når samme hendelse forstås på nytt gjennom en annen karakters perspektiv.",
+        "en": "A linear summary may remove the new connections that emerge when the same event is reconsidered through another character's viewpoint.",
+        "fr": "Un résumé linéaire peut supprimer les liens nouveaux qui apparaissent lorsqu’un événement est relu du point de vue d’un autre personnage.",
+        "pt": "Um resumo linear pode eliminar novas ligações que surgem quando um acontecimento é reconsiderado da perspetiva de outra personagem."
+      },
+      "satantango-structure/alternative-b": {
+        "nb": "Gjentakelser uten nye opplysninger eller emosjonelle forskyvninger kan oppleves som redundans fremfor å berike fortellingens struktur.",
+        "en": "Repetition without new information or emotional shifts may feel redundant rather than enriching the narrative structure.",
+        "fr": "Une répétition sans information nouvelle ni déplacement émotionnel peut sembler redondante plutôt qu’enrichir la structure narrative.",
+        "pt": "Repetições sem informação nova ou mudanças emocionais podem parecer redundantes em vez de enriquecer a estrutura narrativa."
+      },
+      "satantango-movement/alternative-a": {
+        "nb": "Klipping kan ikke fullt ut erstatte en koreografert bevegelse i en lang tagning; samspillet mellom kamera, handling og rom må planlegges før opptak.",
+        "en": "Editing cannot fully replace choreographed movement in a long take; interaction between camera, action and space must be planned before filming.",
+        "fr": "Le montage ne peut remplacer entièrement un mouvement chorégraphié dans un plan long ; caméra, action et espace doivent être coordonnés avant tournage.",
+        "pt": "A montagem não substitui totalmente movimento coreografado num plano longo; câmara, ação e espaço devem ser coordenados antes da rodagem."
+      },
+      "satantango-movement/alternative-b": {
+        "nb": "Lengde uten dramatisk funksjon kan gjøre scenen stillestående; oppmerksomheten bør forflyttes gjennom handling, rom eller rytme.",
+        "en": "Length without dramatic purpose can make a scene stagnant; attention should shift through action, space or rhythm.",
+        "fr": "Une durée sans fonction dramatique peut rendre la scène inerte ; l’attention doit évoluer par l’action, l’espace ou le rythme.",
+        "pt": "Duração sem função dramática pode estagnar a cena; atenção deve mudar através de ação, espaço ou ritmo."
+      },
+      "satantango-music/alternative-a": {
+        "nb": "Musikk brukt som kamuflasje kan skjule enkelte brudd, men løser ikke manglende romlig kontinuitet eller uklar dramaturgisk timing.",
+        "en": "Music used as camouflage may conceal some discontinuities but does not resolve unclear spatial continuity or dramatic timing.",
+        "fr": "Une musique de camouflage peut masquer certains raccords, mais ne résout ni continuité spatiale ni rythme dramatique confus.",
+        "pt": "Música usada como camuflagem pode esconder algumas descontinuidades, mas não resolve continuidade espacial ou ritmo dramático confusos."
+      },
+      "satantango-music/alternative-b": {
+        "nb": "Mekanisk synkronisering av hver handling kan fjerne spenningen mellom kroppens egen rytme og musikkens tidsmønster.",
+        "en": "Mechanical synchronization of every action can remove the tension between bodily rhythm and musical timing.",
+        "fr": "Synchroniser mécaniquement chaque action peut supprimer la tension entre rythme corporel et temporalité musicale.",
+        "pt": "Sincronizar mecanicamente cada ação pode eliminar a tensão entre ritmo corporal e temporalidade musical."
+      }
+    }
+  },
+  "scenario_4_months_3_weeks_and_2_days_2007": {
+    "reflection": {
+      "nb": "Hvordan kan nøyaktig periodedetalj, rom utenfor bildet og presis dialogklipping skape spenning uten å forklare alt?",
+      "en": "How can accurate period detail, offscreen space and precise dialogue editing create tension without explaining everything?",
+      "fr": "Comment détails d’époque précis, hors-champ et montage rigoureux du dialogue créent-ils une tension sans tout expliquer ?",
+      "pt": "Como podem detalhes de época precisos, espaço fora de campo e montagem rigorosa do diálogo criar tensão sem explicar tudo?"
+    },
+    "reference": {
+      "nb": "Lag en ufarlig fiktiv middagsscene, kontroller historiske rekvisittreferanser, la en hverdagslyd oppstå utenfor bildet og prøv to dialogmikser.",
+      "en": "Create a harmless fictional dinner scene, verify period prop references, introduce an everyday offscreen sound and test two dialogue mixes.",
+      "fr": "Créez une scène de repas fictive sans danger, vérifiez les références d’accessoires d’époque, introduisez un son quotidien hors champ et testez deux mixages de dialogue.",
+      "pt": "Crie uma cena fictícia de refeição sem risco, verifique referências de objetos da época, introduza um som quotidiano fora de campo e teste duas misturas de diálogo."
+    },
+    "consequences": {
+      "fourmonths-period/alternative-a": {
+        "nb": "Riktig farge er ikke nok til å datere en gjenstand; moderne materialer, emballasje eller funksjoner kan bryte periodens troverdighet.",
+        "en": "The right color is insufficient to date an object; modern materials, packaging or functions can undermine period credibility.",
+        "fr": "La bonne couleur ne suffit pas à dater un objet ; matériaux, emballages ou fonctions modernes peuvent nuire à la crédibilité historique.",
+        "pt": "A cor certa não basta para datar um objeto; materiais, embalagens ou funções modernas podem prejudicar a credibilidade histórica."
+      },
+      "fourmonths-period/alternative-b": {
+        "nb": "Ett vitnesbyrd kan gi verdifulle detaljer, men begrensninger og andre kilder må vurderes før det brukes som generell historisk dokumentasjon.",
+        "en": "One testimony can supply valuable details, but limitations and other sources need review before it is used as general historical evidence.",
+        "fr": "Un témoignage peut livrer des détails précieux, mais ses limites et d’autres sources doivent être examinées avant toute généralisation historique.",
+        "pt": "Um testemunho pode fornecer detalhes valiosos, mas limites e outras fontes devem ser examinados antes de generalizar historicamente."
+      },
+      "fourmonths-offscreen/alternative-a": {
+        "nb": "Nærbilder av alle lydkilder kan fjerne usikkerhet og spenning som oppstår når publikum må tolke det karakterene hører utenfor bildet.",
+        "en": "Close-ups of every sound source can remove the uncertainty and tension created when viewers interpret what characters hear offscreen.",
+        "fr": "Montrer chaque source sonore en gros plan peut supprimer l’incertitude et la tension nées de l’interprétation du hors-champ.",
+        "pt": "Mostrar cada fonte sonora em grande plano pode eliminar incerteza e tensão criadas pela interpretação do fora de campo."
+      },
+      "fourmonths-offscreen/alternative-b": {
+        "nb": "En forklarende fortellerstemme kan gjøre det usette entydig og svekke publikums oppmerksomhet på karakterenes lytting, blikk og reaksjoner.",
+        "en": "Explanatory narration can make unseen events unambiguous and weaken attention to characters' listening, glances and reactions.",
+        "fr": "Une narration explicative peut rendre le hors-champ univoque et réduire l’attention portée à l’écoute, aux regards et aux réactions.",
+        "pt": "Narração explicativa pode tornar o fora de campo inequívoco e reduzir atenção à escuta, olhares e reações das personagens."
+      },
+      "fourmonths-dinner/alternative-a": {
+        "nb": "Sammenhengende musikk kan dekke replikkoverlappinger og pauser som formidler sosialt press og forskjeller i karakterenes oppmerksomhet.",
+        "en": "Continuous music can cover overlapping lines and pauses that convey social pressure and differences in characters' attention.",
+        "fr": "Une musique continue peut masquer chevauchements de répliques et pauses qui expriment pression sociale et différences d’attention.",
+        "pt": "Música contínua pode mascarar falas sobrepostas e pausas que expressam pressão social e diferenças de atenção."
+      },
+      "fourmonths-dinner/alternative-b": {
+        "nb": "Et langt bilde kan fortsatt trenge presise dialograccord, romtone og foley; uten lydklipp kan støy og nivåsprang forstyrre spillets rytme.",
+        "en": "A long shot may still require precise dialogue edits, room tone and Foley; without sound editing, noise and level changes can disrupt performance rhythm.",
+        "fr": "Un plan long peut nécessiter raccords de dialogue, ambiance et bruitage précis ; sans montage son, bruit et écarts de niveau peuvent perturber le jeu.",
+        "pt": "Um plano longo pode exigir raccords de diálogo, som de sala e foley precisos; sem edição sonora, ruído e variações de nível podem perturbar o ritmo."
+      }
+    }
+  },
+  "scenario_land_of_mine_2015": {
+    "reflection": {
+      "nb": "Hvordan kan historisk kildekritikk, skiftende kystlys og tilbakeholden miljølyd forme et moralsk drama?",
+      "en": "How can historical source criticism, changing coastal light and restrained ambient sound shape a moral drama?",
+      "fr": "Comment critique des sources historiques, lumière côtière changeante et ambiance sonore retenue façonnent-elles un drame moral ?",
+      "pt": "Como podem crítica de fontes históricas, luz costeira variável e ambiente sonoro contido moldar um drama moral?"
+    },
+    "reference": {
+      "nb": "Skriv en nøytral fiktiv kystscene uten fareelementer, skill dokumenterte opplysninger fra oppdiktet dialog, før lyslogg og sammenlign to miljølydmikser.",
+      "en": "Write a neutral fictional coastal scene without hazards, separate documented information from invented dialogue, keep a light log and compare two ambient mixes.",
+      "fr": "Écrivez une scène côtière fictive neutre sans danger, séparez données documentées et dialogue inventé, consignez la lumière et comparez deux mixages d’ambiance.",
+      "pt": "Escreva uma cena costeira fictícia neutra sem perigos, separe dados documentados de diálogo inventado, registe a luz e compare duas misturas ambientais."
+    },
+    "consequences": {
+      "landmine-history/alternative-a": {
+        "nb": "Fiktiv dialog kan uttrykke en historisk inspirert konflikt, men som arkivvitnesbyrd ville den gi publikum feil informasjon om hvem som faktisk uttalte seg.",
+        "en": "Fictional dialogue can express a historically inspired conflict, but treating it as archival testimony would misinform viewers about who actually spoke.",
+        "fr": "Un dialogue fictif peut exprimer un conflit inspiré de l’histoire, mais le présenter comme témoignage d’archive tromperait sur l’identité des véritables locuteurs.",
+        "pt": "Diálogo fictício pode expressar conflito inspirado na história, mas tratá-lo como testemunho de arquivo enganaria sobre quem realmente falou."
+      },
+      "landmine-history/alternative-b": {
+        "nb": "Én moralsk konklusjon kan overskygge motstridende kilder, historiske omstendigheter og ulike erfaringer som researchen bør holde synlige.",
+        "en": "One moral conclusion can overshadow conflicting sources, historical circumstances and different experiences that research should keep visible.",
+        "fr": "Une seule conclusion morale peut éclipser sources contradictoires, circonstances historiques et expériences diverses que la recherche devrait rendre visibles.",
+        "pt": "Uma única conclusão moral pode ocultar fontes contraditórias, circunstâncias históricas e experiências distintas que a pesquisa deve tornar visíveis."
+      },
+      "landmine-daylight/alternative-a": {
+        "nb": "Solhøyde, skydekke og refleksjoner fra sjøen kan endre eksponering og kontrast, selv når kamerainnstillingene er uendret.",
+        "en": "Solar elevation, clouds and reflections from the sea can change exposure and contrast even when camera settings remain unchanged.",
+        "fr": "Hauteur du soleil, nuages et reflets marins peuvent modifier exposition et contraste même à réglages caméra constants.",
+        "pt": "Altura do sol, nuvens e reflexos do mar podem alterar exposição e contraste mesmo com ajustes de câmara constantes."
+      },
+      "landmine-daylight/alternative-b": {
+        "nb": "Værskifter mellom tagninger kan gi uventede hopp i lysretning og bakgrunn; en fleksibel opptaksplan gjør sammenhengende scener lettere å matche.",
+        "en": "Weather changes between takes may cause unexpected shifts in light direction and backgrounds; a flexible schedule makes consecutive scenes easier to match.",
+        "fr": "Les changements météo entre prises peuvent créer des ruptures de direction lumineuse et de fond ; un calendrier flexible facilite les raccords.",
+        "pt": "Mudanças meteorológicas entre tomadas podem criar saltos na direção da luz e fundo; um calendário flexível facilita continuidade."
+      },
+      "landmine-suspense/alternative-a": {
+        "nb": "Vedvarende høy musikk kan gjøre spenningsnivået ensartet og maskere små miljølyder som ellers lar publikum fornemme rom og forventning.",
+        "en": "Sustained loud music can flatten tension and mask subtle ambient sounds that otherwise help viewers sense space and anticipation.",
+        "fr": "Une musique forte continue peut uniformiser la tension et masquer les sons discrets qui permettent au public de percevoir espace et attente.",
+        "pt": "Música alta contínua pode uniformizar tensão e mascarar sons ambientais discretos que ajudam o público a perceber espaço e expectativa."
+      },
+      "landmine-suspense/alternative-b": {
+        "nb": "Fjerning av all lyd mellom replikkene kan bryte rommets kontinuitet og frata stillheten kontrasten som naturlige omgivelseslyder skaper.",
+        "en": "Removing all sound between lines can break spatial continuity and deprive silence of the contrast created by natural ambience.",
+        "fr": "Supprimer tous les sons entre les répliques peut rompre la continuité spatiale et priver le silence du contraste créé par l’ambiance naturelle.",
+        "pt": "Remover todo som entre falas pode quebrar continuidade espacial e privar o silêncio do contraste criado pelo ambiente natural."
+      }
+    }
   }
 };
 
