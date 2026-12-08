@@ -18,6 +18,7 @@ const academyFields = {
   "FilmAcademyCalendar.tsx": { notes: [], inputs: [] },
   "FilmProjectIdentity.tsx": { notes: ["maxLength={PROJECT_DESCRIPTION_LIMIT}"], inputs: ["maxLength={PROJECT_TITLE_LIMIT}"] },
   "FilmProjectScreenplay.tsx": { notes: ["maxLength={SCENE_DESCRIPTION_LIMIT}"], inputs: ["maxLength={SCENE_TITLE_LIMIT}"] },
+  "FilmProjectStoryboard.tsx": { notes: ["maxLength={SHOT_NOTE_LIMIT}"], inputs: [] },
 };
 for (const filename of components) {
   const source = readFileSync(join(root, filename), "utf8");
@@ -86,6 +87,7 @@ const personalParents = {
   FilmProjectProductionPlan: "FilmPersonalStudio.tsx",
   FilmProjectIdentity: "FilmPersonalStudio.tsx",
   FilmProjectScreenplay: "FilmPersonalStudio.tsx",
+  FilmProjectStoryboard: "FilmProjectScreenplay.tsx",
   FilmWorkshopProjectBridge: "FilmWorkshopCatalogue.tsx",
 };
 for (const [name, parent] of Object.entries(personalParents)) {
