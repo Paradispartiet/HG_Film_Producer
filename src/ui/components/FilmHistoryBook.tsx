@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   filmHistoryBookChapters,
@@ -12,13 +12,21 @@ export function FilmHistoryBook({
   onOpenFilm,
   onOpenStudyCandidate,
   scenarios,
+  initialChapterId,
 }: {
   readonly onOpenFilm: (scenario: FilmScenarioSeed) => void;
   readonly onOpenStudyCandidate?: (slug: string) => void;
   readonly scenarios: readonly FilmScenarioSeed[];
+  readonly initialChapterId?: string;
 }) {
-  const [activeChapterId, setActiveChapterId] = useState("motion-before-cinema");
+  const [activeChapterId, setActiveChapterId] = useState(initialChapterId ?? "motion-before-cinema");
   const readerRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!initialChapterId || !getFilmHistoryBookChapter(initialChapterId)) return;
+    setActiveChapterId(initialChapterId);
+    const frame = window.requestAnimationFrame(() => readerRef.current?.scrollIntoView({block:"start",behavior:"auto"}));
+    return () => window.cancelAnimationFrame(frame);
+  }, [initialChapterId]);
   const openChapter = (chapterId: string) => {
     setActiveChapterId(chapterId);
     // A chapter selection must reveal the reader, especially when all 30
@@ -84,7 +92,7 @@ export function FilmHistoryBook({
           ))}
         </nav>
 
-        <article className="film-history-book-reader" ref={readerRef}>
+        <article className="film-history-book-reader" data-history-chapter={activeChapter.id} ref={readerRef}>
           <header className="film-history-book-chapter-hero">
             <span className="film-history-book-chapter-number">Chapter {String(activeChapter.number).padStart(2, "0")}</span>
             <div>

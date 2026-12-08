@@ -25,6 +25,8 @@ import { FILM_STUDY_COPY } from "../../core/filmStudyCopy";
 import { ScenarioFilmStudyPanel } from "./ScenarioFilmStudyPanel";
 import { FilmAtlasTimeline } from "./FilmAtlasTimeline";
 import { FilmverketKnowledgeShell } from "./FilmverketKnowledgeShell";
+import { findFilmHistoryChapterForFilm, filmHistoryBookChapters } from "../../core/filmHistoryBook";
+import { schoolCourseForWorkshop } from "../../core/filmLearningBridge";
 import { FilmLearningBridge } from "./FilmLearningBridge";
 import { FilmStudyCandidatePage, candidateLinkLabel } from "./FilmStudyCandidatePage";
 import { getFilmStudyCandidateBySlug, getFilmStudyCandidates } from "../data/filmStudyCandidates";
@@ -110,7 +112,7 @@ export function FilmAtlasExperience({
   return (
     <FilmverketKnowledgeShell activeSection="atlas" onNavigate={navigateSection}>
       {candidateRoute ? (
-        <FilmStudyCandidatePage key={candidateRoute.candidateId} candidate={candidateRoute} language={language} onBack={() => navigate({ section: "atlas" })} onHistory={() => navigate({ section: "history" })} onSchool={() => navigate({ section: "school" })} />
+        <FilmStudyCandidatePage key={candidateRoute.candidateId} candidate={candidateRoute} language={language} onBack={() => navigate({ section: "atlas" })} onHistory={() => { const chapter = filmHistoryBookChapters.find(c => c.number === candidateRoute.book.chapter); navigate(chapter ? {section:"history",chapterId:chapter.id} : {section:"history"}); }} onSchool={() => {const courseId = schoolCourseForWorkshop(candidateRoute.questions); navigate(courseId ? {section:"school",courseId} : {section:"school"}); }} />
       ) : missingFilm ? (
         <main className="filmverket-page film-route-not-found">
           <span className="filmverket-kicker">{copy.notFound.kicker}</span>
@@ -126,6 +128,8 @@ export function FilmAtlasExperience({
           onChangeTab={setActiveTab}
           onOpenHistory={() => navigate({ section: "history" })}
           onOpenSchool={() => navigate({ section: "school" })}
+          onOpenFilmHistory={(scenario) => {const chapter = findFilmHistoryChapterForFilm(scenario.id,scenario.film.title,scenario.film.year); navigate(chapter ? {section:"history",chapterId:chapter.id} : {section:"history"});}}
+          onOpenFilmSchool={(scenario) => {const courseId = schoolCourseForWorkshop(getSourceBackedCaseWorkshop(scenario.id)?.questions ?? []); navigate(courseId ? {section:"school",courseId} : {section:"school"});}}
           onOpenDirector={(scenario) => navigate({ section: "director", filmSlug: getScenarioSlug(scenario) })}
           onPlayCase={onProductionCases}
           onOpenCandidate={(slug) => { setActiveTab("analysis"); navigate({ section: "atlas", filmSlug: slug }); }}
@@ -145,6 +149,8 @@ function FilmAtlas({
   onChangeTab,
   onOpenHistory,
   onOpenSchool,
+  onOpenFilmHistory,
+  onOpenFilmSchool,
   onOpenDirector,
   onPlayCase,
   onOpenCandidate,
@@ -158,6 +164,8 @@ function FilmAtlas({
   readonly onChangeTab: (tab: AtlasTab) => void;
   readonly onOpenHistory: () => void;
   readonly onOpenSchool: () => void;
+  readonly onOpenFilmHistory: (scenario: FilmScenarioSeed) => void;
+  readonly onOpenFilmSchool: (scenario: FilmScenarioSeed) => void;
   readonly onOpenDirector: (scenario: FilmScenarioSeed) => void;
   readonly onPlayCase: () => void;
   readonly onOpenCandidate: (slug: string) => void;
@@ -223,7 +231,7 @@ function FilmAtlas({
               {filteredScenarios.length === 0 && <p className="atlas-no-results">{copy.noResults}</p>}
             </div>
           </aside>
-          <FilmAnalysisPage brief={brief} language={language} onOpenHistory={onOpenHistory} onOpenSchool={onOpenSchool} onOpenWorkshop={(id) => { setInitialWorkshopId(id); onChangeTab("workshops"); window.scrollTo({top: 0, behavior: "auto"}); }} onOpenDirector={() => onOpenDirector(selectedScenario)} onPlayCase={onPlayCase} onSelectFilm={onSelectFilm} scenario={selectedScenario} scenarios={scenarios} />
+          <FilmAnalysisPage brief={brief} language={language} onOpenHistory={() => onOpenFilmHistory(selectedScenario)} onOpenSchool={() => onOpenFilmSchool(selectedScenario)} onOpenWorkshop={(id) => { setInitialWorkshopId(id); onChangeTab("workshops"); window.scrollTo({top: 0, behavior: "auto"}); }} onOpenDirector={() => onOpenDirector(selectedScenario)} onPlayCase={onPlayCase} onSelectFilm={onSelectFilm} scenario={selectedScenario} scenarios={scenarios} />
         </section>
       )}
     </main>

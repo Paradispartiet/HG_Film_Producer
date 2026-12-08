@@ -252,12 +252,17 @@ try{
    assert.deepEqual(await readUntouched(),untouched);
    await page.locator("[data-learning-film]").click();
    await bridge.locator("[data-learning-destination=school]").click();
-   await page.waitForURL("**/#/school");
-   await page.locator(".school-overview-page").waitFor({state:"visible"});
+   const cameraCount=workshop.questions.filter(q=>q.area==="camera").length;
+   const editingSoundCount=workshop.questions.filter(q=>q.area==="editing"||q.area==="sound").length;
+   await page.waitForURL("**/#/school/course/"+(cameraCount>=editingSoundCount?"camera":"editingSound"));
+   await page.locator(".school-course-selector").waitFor({state:"visible"});
    await page.goBack();
    await bridge.waitFor({state:"visible"});
    await bridge.locator("[data-learning-destination=history]").click();
-   await page.waitForURL("**/#/history");
+   await page.waitForURL(/#\/history(?:\/chapter\/[^/]+)?$/);
+   await page.locator(".film-history-book-reader").waitFor({state:"visible"});
+   const chapterId=new URL(page.url()).hash.split("/")[3];
+   if(chapterId) assert.equal(await page.locator(".film-history-book-reader").getAttribute("data-history-chapter"),decodeURIComponent(chapterId));
    assert.deepEqual(errors,[]);
    console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}

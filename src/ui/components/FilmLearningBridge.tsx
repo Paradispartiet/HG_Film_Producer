@@ -15,7 +15,7 @@ export function FilmLearningBridge({language,onHistory,onSchool,onWorkshop}:{
  const t=copy[language];
  return <section className="film-learning-section film-learning-bridge">
   <div><span className="filmverket-card-kicker">FilmWork 4.7</span><h3>{t.title}</h3><p>{t.intro}</p></div>
-  <div className="film-analysis-actions">
+  <div className="film-learning-bridge-actions" style={{display:"flex",flexWrap:"wrap",gap:"0.65rem"}}>
    <button type="button" className="filmverket-secondary-action" data-learning-destination="history" onClick={onHistory}>{t.history}</button>
    <button type="button" className="filmverket-secondary-action" data-learning-destination="school" onClick={onSchool}>{t.school}</button>
    {onWorkshop && <button type="button" className="filmverket-primary-action" data-learning-destination="workshop" onClick={onWorkshop}>{t.workshop}</button>}
