@@ -9,6 +9,7 @@ import {FilmProjectProductionPlan,productionPlanExportLines} from "./FilmProject
 import {FilmProjectIdentity,projectIdentityCopy,projectIdentityExportLines} from "./FilmProjectIdentity";
 import {projectDisplayTitle} from "../../core/filmProjectIdentity";
 import {FilmProjectScreenplay,screenplayCopy,screenplayExportLines} from "./FilmProjectScreenplay";
+import {FilmProjectShootingSchedule,shootingCopy,shootingExportLines} from "./FilmProjectShootingSchedule";
 
 const copy={
  nb:{title:"Mitt filmstudio",intro:"Planlegg egne filmer og samle historiske referanser. Dine valg er en kreativ plan, ikke en spilloppgave.",create:"Nytt prosjekt",project:"Prosjekt",format:"Format",phase:"Produksjonsfase",focus:"Faglige fokusområder",refs:"Mine inspirasjonsfilmer",suggest:"Forslag fra filmhistorien",why:"Forslag basert på valgte fagområder i verkstedene.",search:"Søk film, år eller regissør",pick:"Velg inspirasjonsfilm",add:"Legg til",remove:"Fjern",open:"Åpne verksted",del:"Slett prosjekt",confirm:"Bekreft sletting",cancel:"Avbryt",none:"Ingen prosjekter ennå.",noRefs:"Ingen inspirasjonsfilmer ennå.",local:"Lagres lokalt på denne enheten. Påvirker ikke karrierespillet.",failed:"Lokal lagring mislyktes. Endringene beholdes i denne økten.",unavailable:"Filmen finnes ikke i denne katalogen.",short:"Kortfilm",feature:"Spillefilm",documentary:"Dokumentar",animation:"Animasjon",idea:"Idé",research:"Research",planning:"Planlegging",production:"Opptak",editing:"Etterarbeid",finished:"Ferdig",camera:"Filmfoto",sound:"Lyd",export:"Eksporter prosjektplan",downloadError:"Kunne ikke eksportere planen."},
@@ -24,7 +25,8 @@ export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChan
  const [active,setActive]=useState(initialProjectId);
  const [identityExportProjectId,setIdentityExportProjectId]=useState("");
  const [sceneExportProjectId,setSceneExportProjectId]=useState("");
- function selectProject(id:string){setSceneExportProjectId("");setIdentityExportProjectId("");setActive(id);onActiveProjectChange?.(id);}
+ const [shootingExportProjectId,setShootingExportProjectId]=useState("");
+ function selectProject(id:string){setShootingExportProjectId("");setSceneExportProjectId("");setIdentityExportProjectId("");setActive(id);onActiveProjectChange?.(id);}
 
  const [format,setFormat]=useState<ProjectFormat>("short");
  const [query,setQuery]=useState("");
@@ -42,7 +44,7 @@ export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChan
  function exportPlan(){
    if(!selected)return;
    try{
-     const lines=[ui.title,...projectIdentityExportLines(selected,language,identityExportProjectId===selected.id),ui.format+": "+ui[selected.format],ui.phase+": "+ui[selected.phase],ui.focus+": "+selected.areas.map(craft).join(", "),ui.refs+":",...selected.references.map(id=>{const row=byId.get(id);return row?row.title+" ("+row.year+") — "+row.directors.join(", "):id;}),...productionPlanExportLines(selected,language),...screenplayExportLines(selected,language,sceneExportProjectId===selected.id)];
+     const lines=[ui.title,...projectIdentityExportLines(selected,language,identityExportProjectId===selected.id),ui.format+": "+ui[selected.format],ui.phase+": "+ui[selected.phase],ui.focus+": "+selected.areas.map(craft).join(", "),ui.refs+":",...selected.references.map(id=>{const row=byId.get(id);return row?row.title+" ("+row.year+") — "+row.directors.join(", "):id;}),...productionPlanExportLines(selected,language),...screenplayExportLines(selected,language,sceneExportProjectId===selected.id),...shootingExportLines(selected,language,shootingExportProjectId===selected.id,sceneExportProjectId===selected.id)];
      const url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));
      const link=document.createElement("a");link.href=url;link.download="filmwork-project-"+selected.id+".txt";document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);setExportFailed(false);
    }catch{setExportFailed(true);}
@@ -53,6 +55,7 @@ export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChan
  {!selected?<p>{ui.none}</p>:<>
  <FilmProjectIdentity key={"identity:"+selected.id} project={selected} language={language} onChange={identity=>edit({identity})}/>
  <FilmProjectScreenplay key={"screenplay:"+selected.id} project={selected} language={language} onChange={scenes=>edit({scenes})}/>
+ <FilmProjectShootingSchedule key={"shooting:"+selected.id} project={selected} language={language} onChange={shootingDays=>edit({shootingDays})}/>
  <div className="film-study-picker"><label>{ui.phase}<select value={selected.phase} onChange={e=>{const phase=PROJECT_PHASES.find(p=>p===e.target.value);if(phase)edit({phase});}}>{PROJECT_PHASES.map(p=><option key={p} value={p}>{ui[p]}</option>)}</select></label></div>
  <h4>{ui.focus}</h4><div className="film-guide-filters">{WORKSHOP_AREAS.map(a=><button type="button" key={a} aria-pressed={selected.areas.includes(a)} onClick={()=>edit({areas:selected.areas.includes(a)?selected.areas.filter(x=>x!==a):[...selected.areas,a]})}>{craft(a)}</button>)}</div>
  <h4>{ui.refs} ({selected.references.length}/{MAX_REFERENCES})</h4>
@@ -63,6 +66,7 @@ export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChan
  <FilmProjectProductionPlan key={"plan:"+selected.id} project={selected} language={language} onChange={productionTasks=>edit({productionTasks})}/>
  <FilmProjectPractice project={selected} rows={rows} language={language} onOpen={onOpen} onChange={practiceCompleted=>edit({practiceCompleted})}/>
  <FilmAcademyCapstone key={selected.id} project={selected} language={language} rows={rows} onOpen={onOpen} onChange={capstone=>edit({capstone})}/>
+ <label className="capstone-check"><input type="checkbox" data-export-shooting="true" checked={shootingExportProjectId===selected.id} onChange={e=>setShootingExportProjectId(e.target.checked?selected.id:"")}/>{shootingCopy[language].include}</label>
  <label className="capstone-check"><input type="checkbox" data-export-screenplay="true" checked={sceneExportProjectId===selected.id} onChange={e=>setSceneExportProjectId(e.target.checked?selected.id:"")}/>{screenplayCopy[language].include}</label>
  <label className="capstone-check"><input type="checkbox" data-export-project-identity="true" checked={identityExportProjectId===selected.id} onChange={e=>setIdentityExportProjectId(e.target.checked?selected.id:"")}/>{projectIdentityCopy[language].include}</label>
  <button type="button" className="filmverket-secondary-action" onClick={exportPlan}>{ui.export}</button>{exportFailed&&<p role="alert">{ui.downloadError}</p>}

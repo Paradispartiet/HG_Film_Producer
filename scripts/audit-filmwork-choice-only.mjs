@@ -19,6 +19,7 @@ const academyFields = {
   "FilmProjectIdentity.tsx": { notes: ["maxLength={PROJECT_DESCRIPTION_LIMIT}"], inputs: ["maxLength={PROJECT_TITLE_LIMIT}"] },
   "FilmProjectScreenplay.tsx": { notes: ["maxLength={SCENE_DESCRIPTION_LIMIT}"], inputs: ["maxLength={SCENE_TITLE_LIMIT}"] },
   "FilmProjectStoryboard.tsx": { notes: ["maxLength={SHOT_NOTE_LIMIT}"], inputs: [] },
+  "FilmProjectShootingSchedule.tsx": { notes: ["maxLength={SHOOT_CAST_LIMIT}", "maxLength={SHOOT_EQUIPMENT_LIMIT}"], inputs: ["maxLength={SHOOT_LOCATION_LIMIT}"] },
 };
 for (const filename of components) {
   const source = readFileSync(join(root, filename), "utf8");
@@ -59,7 +60,7 @@ for (const filename of components) {
     // Administrative report controls are not gameplay answers.
     const reportControl = filename === "FilmInfoRevenueRoom.tsx" && ["month", "number"].includes(match[1]);
     const personalTitle = Object.hasOwn(academyFields, filename) && match[1] === "text" && academyFields[filename].inputs.some(bound => tag.includes(bound));
-    const calendarDate = filename === "FilmAcademyCalendar.tsx" && match[1] === "date" && tag.includes('min="1900-01-01"') && tag.includes('max="9999-12-31"');
+    const calendarDate = ["FilmAcademyCalendar.tsx","FilmProjectShootingSchedule.tsx"].includes(filename) && match[1] === "date" && tag.includes('min="1900-01-01"') && tag.includes('max="9999-12-31"');
     assert.ok(allowedInputTypes.has(match[1]) || reportControl || personalTitle || calendarDate, `${filename}: unexpected free-text input: ${match[1]}`);
   }
 }
@@ -88,6 +89,7 @@ const personalParents = {
   FilmProjectIdentity: "FilmPersonalStudio.tsx",
   FilmProjectScreenplay: "FilmPersonalStudio.tsx",
   FilmProjectStoryboard: "FilmProjectScreenplay.tsx",
+  FilmProjectShootingSchedule: "FilmPersonalStudio.tsx",
   FilmWorkshopProjectBridge: "FilmWorkshopCatalogue.tsx",
 };
 for (const [name, parent] of Object.entries(personalParents)) {
