@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ACADEMY_VIEWS,academyShows,buildAcademySummary } from "./filmAcademy.js";
+import { ACADEMY_VIEWS,ACADEMY_GROUPS,academyGroupFor,academyShows,buildAcademySummary } from "./filmAcademy.js";
 import type { PortfolioRow } from "./filmWorkshopPortfolio.js";
 const q = {id:"q",options:[{id:"a"},{id:"b"}],bestSupportedOptionId:"a"};
 const rows: PortfolioRow[] = [{id:"one",workshopId:"one",title:"One",year:1930,questions:[q]},{id:"two",workshopId:"two",title:"Two",year:2000,questions:[q,{...q,id:"r"}]}];
@@ -18,4 +18,14 @@ test("review room is a distinct academy view available from overview",()=>{
  assert.equal(academyShows("review","review"),true);
  assert.equal(academyShows("learning","review"),false);
  assert.equal(academyShows("review","workshops"),false);
+});
+
+test("six navigation groups cover every non-overview view exactly once",()=>{
+ const destinations=ACADEMY_GROUPS.flatMap(group=>[...group.views] as string[]);
+ assert.equal(ACADEMY_GROUPS.length,6);
+ assert.equal(new Set(ACADEMY_GROUPS.map(group=>group.id)).size,6);
+ assert.equal(destinations.length,new Set(destinations).size);
+ assert.deepEqual([...destinations].sort(),ACADEMY_VIEWS.filter(v=>v!=="overview").sort());
+ assert.equal(academyGroupFor("overview"),null);
+ for(const group of ACADEMY_GROUPS)for(const view of group.views)assert.equal(academyGroupFor(view),group.id);
 });

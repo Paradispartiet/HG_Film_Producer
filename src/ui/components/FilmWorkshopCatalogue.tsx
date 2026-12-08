@@ -229,10 +229,10 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     {enableNotebook && academyView==="overview" && <FilmAcademyJournal language={language} journal={studyJournal} plan={studyPlan} onChange={changeJournal} areaLabel={areaLabel} failed={studyPlanFailed}/>}
 
     {enableNotebook && academyView==="overview" && <FilmAcademyJourney language={language} steps={journey} onOpen={openJourneyStep} onCheckin={toggleCheckin} failed={journeyFailed}/>}
+    <div className="film-academy-module" data-academy-section="workshops" hidden={!show("workshops")}>
     <h2>{WORKSHOP_TITLE[language]}</h2>
     <p>{ui.intro}</p>
     <p className="film-workshop-total"><strong>{rows.length}</strong> {ui.count} · <strong>{rows.reduce((n, row) => n + row.workshop.questions.length, 0)}</strong> {ui.tasks}</p>
-    <div className="film-academy-module" hidden={!show("workshops")}>
     <section className="film-workshop-progress">
       <h3>{pc.heading}</h3><p>{completed} / {rows.length} {pc.completed.toLocaleLowerCase()} · {answered} {pc.answered}</p>
       <progress max={Math.max(rows.length, 1)} value={completed} aria-label={pc.heading} />
@@ -240,23 +240,23 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
       <p className="film-workshop-notice">{saved.available ? pc.local : pc.unavailable}</p>
     </section>
     </div>
-    <div className="film-academy-module" hidden={!show("portfolio")}>
+    <div className="film-academy-module" data-academy-section="portfolio" hidden={!show("portfolio")}>
     {enableNotebook && <FilmAcademyPortfolio language={language} rows={studyPlanRows} notes={notes} projects={projects} journal={studyJournal} focus={specialization} areaLabel={areaLabel} onOpen={openWorkshop} onStudio={()=>setAcademyView("studio")}/>}
 
     <FilmWorkshopPortfolio rows={portfolioRows} progress={saved.data} language={language} onOpen={openWorkshop} onMerge={incoming => save(current => mergeWorkshopPortfolioBackup(current, incoming, portfolioRows).progress)} />
     </div>
-    {enableNotebook && <div className="film-academy-module" hidden={!show("studio")}><FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} projects={projects} onProjectsChange={setProjects} /></div>}
-    {enableNotebook && <div className="film-academy-module" hidden={!show("library")}><FilmAcademyLibrary language={language} scenarios={scenarios} workshopRows={studyPlanRows} entries={filmLibrary} projects={projects} onChange={changeFilmLibrary} onOpenWorkshop={openWorkshop} {...(onOpenFilm?{onOpenFilm}:{})} failed={filmLibraryFailed}/></div>}
-    {enableNotebook && <div className="film-academy-module" hidden={!show("calendar")}><FilmAcademyCalendar language={language} scenarios={scenarios} rows={studyPlanRows} library={filmLibrary} plan={studyPlan} projects={projects} events={filmCalendar} onChange={changeFilmCalendar} onOpenWorkshop={openWorkshop} {...(onOpenFilm?{onOpenFilm}:{})} onStudio={()=>setAcademyView("studio")} failed={filmCalendarFailed}/></div>}
-    <div className="film-academy-module" hidden={!show("study")}>
+    {enableNotebook && <div className="film-academy-module" data-academy-section="studio" hidden={!show("studio")}><FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} projects={projects} onProjectsChange={setProjects} /></div>}
+    {enableNotebook && <div className="film-academy-module" data-academy-section="library" hidden={!show("library")}><FilmAcademyLibrary language={language} scenarios={scenarios} workshopRows={studyPlanRows} entries={filmLibrary} projects={projects} onChange={changeFilmLibrary} onOpenWorkshop={openWorkshop} {...(onOpenFilm?{onOpenFilm}:{})} failed={filmLibraryFailed}/></div>}
+    {enableNotebook && <div className="film-academy-module" data-academy-section="calendar" hidden={!show("calendar")}><FilmAcademyCalendar language={language} scenarios={scenarios} rows={studyPlanRows} library={filmLibrary} plan={studyPlan} projects={projects} events={filmCalendar} onChange={changeFilmCalendar} onOpenWorkshop={openWorkshop} {...(onOpenFilm?{onOpenFilm}:{})} onStudio={()=>setAcademyView("studio")} failed={filmCalendarFailed}/></div>}
+    <div className="film-academy-module" data-academy-section="study" hidden={!show("study")}>
     {enableNotebook && <FilmAcademyHandbook rows={studyRows} language={language} entries={handbook} onChange={changeHandbook} onOpen={openWorkshop} areaLabel={areaLabel} failed={handbookFailed}/>}
     <FilmStudyWorkspace rows={studyRows} notes={notes} language={language} onOpen={openWorkshop} enableNotebook={enableNotebook} />
     </div>
-    {learningReport && <div className="film-academy-module" hidden={!show("goals")}><FilmAcademyGoals language={language} report={learningReport} goals={goals} onChange={changeGoals} failed={goalsFailed}/></div>}
-    {enableNotebook && <div className="film-academy-module" hidden={!show("timeline")}><FilmAcademyTimeline language={language} rows={studyPlanRows} notes={notes} journal={studyJournal} projects={projects} onOpen={openWorkshop}/></div>}
-    {learningReport && <div className="film-academy-module" hidden={!show("report")}><FilmAcademyReport language={language} report={learningReport} areaLabel={areaLabel}/></div>}
-    {enableNotebook && <div className="film-academy-module" hidden={!show("review")}><FilmAcademyReview language={language} rows={studyPlanRows} areaLabel={areaLabel} onOpen={openWorkshop}/></div>}
-    <div className="film-academy-module" hidden={!show("learning")}>
+    {learningReport && <div className="film-academy-module" data-academy-section="goals" hidden={!show("goals")}><FilmAcademyGoals language={language} report={learningReport} goals={goals} onChange={changeGoals} failed={goalsFailed}/></div>}
+    {enableNotebook && <div className="film-academy-module" data-academy-section="timeline" hidden={!show("timeline")}><FilmAcademyTimeline language={language} rows={studyPlanRows} notes={notes} journal={studyJournal} projects={projects} onOpen={openWorkshop}/></div>}
+    {learningReport && <div className="film-academy-module" data-academy-section="report" hidden={!show("report")}><FilmAcademyReport language={language} report={learningReport} areaLabel={areaLabel}/></div>}
+    {enableNotebook && <div className="film-academy-module" data-academy-section="review" hidden={!show("review")}><FilmAcademyReview language={language} rows={studyPlanRows} areaLabel={areaLabel} onOpen={openWorkshop}/></div>}
+    <div className="film-academy-module" data-academy-section="learning" hidden={!show("learning")}>
     {enableNotebook && <FilmAcademyCompetence language={language} rows={studyPlanRows} journal={studyJournal} areaLabel={areaLabel} onOpen={openWorkshop} onBrowse={area=>{setFilters({...initialFilters,area});setProgressFilter("all");setLimit(PAGE_SIZE);revealCatalogue();}}/>}
     {enableNotebook && <FilmAcademySpecialization language={language} tracks={specializations} area={specialization} onArea={chooseSpecialization} onOpen={openWorkshop} onBrowse={area=>{setFilters({...initialFilters,area});setProgressFilter("all");setLimit(PAGE_SIZE);revealCatalogue();}} areaLabel={areaLabel} failed={specializationFailed}/>}
     <section className="film-workshop-progress film-workshop-learning">
@@ -287,7 +287,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
       </div>)}</div>
     </section>
     </div>
-    <div className="film-academy-module" hidden={!show("workshops")}>
+    <div className="film-academy-module" data-academy-section="workshops" hidden={!show("workshops")}>
     <div className="film-guide-controls" id="film-workshop-filters">
       <label>{ui.search}<input type="search" value={filters.query} onChange={e => change("query", e.target.value)} /></label>
       <label>{ui.decade}<select value={filters.decade} onChange={e => change("decade", e.target.value)}><option value="all">{ui.all}</option>{decades.map(d => <option key={d} value={d}>{d}–{Number(d)+9}</option>)}</select></label>
