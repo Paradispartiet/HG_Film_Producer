@@ -288,7 +288,12 @@ try{
    const projectPicker=transfer.locator("[data-workshop-project]");
    const transferButton=transfer.locator("[data-workshop-transfer]");
    assert.equal(await transferButton.isEnabled(),false);
-   assert.equal(await projectPicker.locator('option[value="QA_SECRET_PROJECT_ID"]').isDisabled(),true);
+   // An option inside a wrapping label can be retargeted to the enabled
+   // select by Playwright's isDisabled(). Inspect the native option itself.
+   assert.equal(await projectPicker.locator('option[value="QA_SECRET_PROJECT_ID"]').evaluate(option=>option.disabled),true,
+    "The already-linked project must not be an available transfer target");
+   assert.equal(await projectPicker.locator('option[value="transfer-target"]').evaluate(option=>option.disabled),false,
+    "The unlinked project must remain an available transfer target");
    const beforeTransfer=await readUntouched();
    const beforeProgress=await page.evaluate(()=>localStorage.getItem("hg_filmwork_workshop_progress_v1"));
    await projectPicker.selectOption("transfer-target");
