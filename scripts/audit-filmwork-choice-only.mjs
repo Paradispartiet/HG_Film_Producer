@@ -21,6 +21,7 @@ const academyFields = {
   "FilmProjectStoryboard.tsx": { notes: ["maxLength={SHOT_NOTE_LIMIT}"], inputs: [] },
   "FilmProjectShootingSchedule.tsx": { notes: ["maxLength={SHOOT_CAST_LIMIT}", "maxLength={SHOOT_EQUIPMENT_LIMIT}"], inputs: ["maxLength={SHOOT_LOCATION_LIMIT}"] },
   "FilmProjectBudget.tsx": { notes: [], inputs: ["maxLength={BUDGET_LABEL_LIMIT}"] },
+  "FilmProjectEditPlan.tsx": { notes: ["maxLength={EDIT_NOTE_LIMIT}"], inputs: [] },
 };
 for (const filename of components) {
   const source = readFileSync(join(root, filename), "utf8");
@@ -63,7 +64,8 @@ for (const filename of components) {
     const personalTitle = Object.hasOwn(academyFields, filename) && match[1] === "text" && academyFields[filename].inputs.some(bound => tag.includes(bound));
     const calendarDate = ["FilmAcademyCalendar.tsx","FilmProjectShootingSchedule.tsx"].includes(filename) && match[1] === "date" && tag.includes('min="1900-01-01"') && tag.includes('max="9999-12-31"');
     const budgetAmount = filename === "FilmProjectBudget.tsx" && match[1] === "number" && tag.includes('min="0"') && tag.includes("max={MAX_BUDGET_AMOUNT/100}") && tag.includes('step="0.01"');
-    assert.ok(allowedInputTypes.has(match[1]) || reportControl || personalTitle || calendarDate || budgetAmount, `${filename}: unexpected free-text input: ${match[1]}`);
+    const clipLength = filename === "FilmProjectEditPlan.tsx" && match[1] === "number" && tag.includes('min="0"') && tag.includes("max={MAX_CLIP_SECONDS}") && tag.includes('step="1"');
+    assert.ok(allowedInputTypes.has(match[1]) || reportControl || personalTitle || calendarDate || budgetAmount || clipLength, `${filename}: unexpected free-text input: ${match[1]}`);
   }
 }
 const catalogue = readFileSync(join(root, "FilmWorkshopCatalogue.tsx"), "utf8");
@@ -93,6 +95,7 @@ const personalParents = {
   FilmProjectStoryboard: "FilmProjectScreenplay.tsx",
   FilmProjectShootingSchedule: "FilmPersonalStudio.tsx",
   FilmProjectBudget: "FilmPersonalStudio.tsx",
+  FilmProjectEditPlan: "FilmPersonalStudio.tsx",
   FilmWorkshopProjectBridge: "FilmWorkshopCatalogue.tsx",
 };
 for (const [name, parent] of Object.entries(personalParents)) {
