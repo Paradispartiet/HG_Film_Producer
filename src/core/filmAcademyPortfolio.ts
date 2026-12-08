@@ -6,6 +6,7 @@ import type {FilmNotes} from "./filmWorkshopStudy.js";
 import type {FilmProject} from "./filmPersonalProjects.js";
 import {parsePracticeCompleted} from "./filmProjectPractice.js";
 import {productionSummary} from "./filmProjectProductionPlan.js";
+import {exportProjectIdentity} from "./filmProjectIdentity.js";
 export const EVIDENCE_FILTERS=["all","completed","noted","project","archived"] as const;
 export type EvidenceFilter=typeof EVIDENCE_FILTERS[number];
 export function buildLearningPortfolio(rows:readonly StudyPlanRow[],notes:FilmNotes,projects:readonly FilmProject[],journal:StudyJournal){
@@ -31,13 +32,13 @@ export function buildLearningPortfolio(rows:readonly StudyPlanRow[],notes:FilmNo
  const knownIds=new Set(known.map(r=>r.workshopId));
  const unavailable=[...new Set([...archiveIds,...projectIds.keys(),...Object.keys(notes).filter(id=>notes[id]?.trim())])].filter(id=>!knownIds.has(id));
  const craft=WORKSHOP_AREAS.map(area=>({area,completed:evidence.filter(e=>e.answeredAreas.includes(area)&&e.status==="completed").length,noted:evidence.filter(e=>e.areas.includes(area)&&e.note).length,linked:evidence.filter(e=>e.areas.includes(area)&&e.projectIds.length>0).length}));
- return {evidence,craft,completed:evidence.filter(e=>e.status==="completed").length,noted:evidence.filter(e=>e.note).length,linked:evidence.filter(e=>e.projectIds.length>0).length,archived:evidence.filter(e=>e.archived).length,unavailable,projects:projects.map(p=>({id:p.id,format:p.format,phase:p.phase,references:[...p.references],areas:[...p.areas],productionSummary:productionSummary(p),...(p.practiceCompleted!==undefined?{practiceCompleted:parsePracticeCompleted(p.practiceCompleted)}:{})})),reflections:journal.entries.filter(e=>e.reflection.trim()).map(e=>({week:e.plan.week,archivedAt:e.archivedAt,text:e.reflection})),activeReflection:journal.reflection};
+ return {evidence,craft,completed:evidence.filter(e=>e.status==="completed").length,noted:evidence.filter(e=>e.note).length,linked:evidence.filter(e=>e.projectIds.length>0).length,archived:evidence.filter(e=>e.archived).length,unavailable,projects:projects.map(p=>{const identity=exportProjectIdentity(p,true);return {id:p.id,format:p.format,phase:p.phase,references:[...p.references],areas:[...p.areas],productionSummary:productionSummary(p),...(identity?{identity}:{}),...(p.practiceCompleted!==undefined?{practiceCompleted:parsePracticeCompleted(p.practiceCompleted)}:{})};}),reflections:journal.entries.filter(e=>e.reflection.trim()).map(e=>({week:e.plan.week,archivedAt:e.archivedAt,text:e.reflection})),activeReflection:journal.reflection};
 }
 export type LearningPortfolio=ReturnType<typeof buildLearningPortfolio>;
 export function filterLearningEvidence(portfolio:LearningPortfolio,area:WorkshopArea|"all",filter:EvidenceFilter){
  return portfolio.evidence.filter(e=>(area==="all"||e.areas.includes(area))&&(filter==="all"||(filter==="completed"&&e.status==="completed")||(filter==="noted"&&Boolean(e.note))||(filter==="project"&&e.projectIds.length>0)||(filter==="archived"&&e.archived)));
 }
 export function exportLearningPortfolio(portfolio:LearningPortfolio,focus:WorkshopArea,includePrivateText:boolean){
- const {evidence,reflections,activeReflection,...summary}=portfolio;
- return JSON.stringify({version:1,focus,...summary,evidence:evidence.map(({note,...e})=>({...e,hasNote:Boolean(note),...(includePrivateText?{note}:{})})),...(includePrivateText?{reflections,activeReflection}:{reflectionCount:reflections.length,hasActiveReflection:Boolean(activeReflection.trim())})},null,2);
+ const {evidence,reflections,activeReflection,projects,...summary}=portfolio;
+ return JSON.stringify({version:1,focus,...summary,projects:projects.map(({identity,...p})=>({...p,...(includePrivateText&&identity?{identity}:{})})),evidence:evidence.map(({note,...e})=>({...e,hasNote:Boolean(note),...(includePrivateText?{note}:{})})),...(includePrivateText?{reflections,activeReflection}:{reflectionCount:reflections.length,hasActiveReflection:Boolean(activeReflection.trim())})},null,2);
 }

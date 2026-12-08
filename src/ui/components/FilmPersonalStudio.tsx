@@ -6,6 +6,8 @@ import { searchStudyFilms } from "../../core/filmWorkshopStudy";
 import {FilmAcademyCapstone} from "./FilmAcademyCapstone";
 import {FilmProjectPractice} from "./FilmProjectPractice";
 import {FilmProjectProductionPlan,productionPlanExportLines} from "./FilmProjectProductionPlan";
+import {FilmProjectIdentity,projectIdentityCopy,projectIdentityExportLines} from "./FilmProjectIdentity";
+import {projectDisplayTitle} from "../../core/filmProjectIdentity";
 
 const copy={
  nb:{title:"Mitt filmstudio",intro:"Planlegg egne filmer og samle historiske referanser. Dine valg er en kreativ plan, ikke en spilloppgave.",create:"Nytt prosjekt",project:"Prosjekt",format:"Format",phase:"Produksjonsfase",focus:"Faglige fokusområder",refs:"Mine inspirasjonsfilmer",suggest:"Forslag fra filmhistorien",why:"Forslag basert på valgte fagområder i verkstedene.",search:"Søk film, år eller regissør",pick:"Velg inspirasjonsfilm",add:"Legg til",remove:"Fjern",open:"Åpne verksted",del:"Slett prosjekt",confirm:"Bekreft sletting",cancel:"Avbryt",none:"Ingen prosjekter ennå.",noRefs:"Ingen inspirasjonsfilmer ennå.",local:"Lagres lokalt på denne enheten. Påvirker ikke karrierespillet.",failed:"Lokal lagring mislyktes. Endringene beholdes i denne økten.",unavailable:"Filmen finnes ikke i denne katalogen.",short:"Kortfilm",feature:"Spillefilm",documentary:"Dokumentar",animation:"Animasjon",idea:"Idé",research:"Research",planning:"Planlegging",production:"Opptak",editing:"Etterarbeid",finished:"Ferdig",camera:"Filmfoto",sound:"Lyd",export:"Eksporter prosjektplan",downloadError:"Kunne ikke eksportere planen."},
@@ -19,7 +21,8 @@ type Row=InspirationFilm & {readonly directors:readonly string[]};
 export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChange,initialProjectId="",onActiveProjectChange,transferFailed=false}:{readonly rows:readonly Row[];readonly language:FilmWorkLanguage;readonly onOpen:(id:string)=>void;readonly projects:readonly FilmProject[];readonly onProjectsChange:(projects:readonly FilmProject[])=>void;readonly initialProjectId?:string;readonly onActiveProjectChange?:(id:string)=>void;readonly transferFailed?:boolean}){
  const ui=copy[language];
  const [active,setActive]=useState(initialProjectId);
- function selectProject(id:string){setActive(id);onActiveProjectChange?.(id);}
+ const [identityExportProjectId,setIdentityExportProjectId]=useState("");
+ function selectProject(id:string){setIdentityExportProjectId("");setActive(id);onActiveProjectChange?.(id);}
 
  const [format,setFormat]=useState<ProjectFormat>("short");
  const [query,setQuery]=useState("");
@@ -37,15 +40,16 @@ export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChan
  function exportPlan(){
    if(!selected)return;
    try{
-     const lines=[ui.title,ui.format+": "+ui[selected.format],ui.phase+": "+ui[selected.phase],ui.focus+": "+selected.areas.map(craft).join(", "),ui.refs+":",...selected.references.map(id=>{const row=byId.get(id);return row?row.title+" ("+row.year+") — "+row.directors.join(", "):id;}),...productionPlanExportLines(selected,language)];
+     const lines=[ui.title,...projectIdentityExportLines(selected,language,identityExportProjectId===selected.id),ui.format+": "+ui[selected.format],ui.phase+": "+ui[selected.phase],ui.focus+": "+selected.areas.map(craft).join(", "),ui.refs+":",...selected.references.map(id=>{const row=byId.get(id);return row?row.title+" ("+row.year+") — "+row.directors.join(", "):id;}),...productionPlanExportLines(selected,language)];
      const url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));
      const link=document.createElement("a");link.href=url;link.download="filmwork-project-"+selected.id+".txt";document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);setExportFailed(false);
    }catch{setExportFailed(true);}
  }
  return <section className="film-workshop-progress film-personal-studio"><h3>{ui.title}</h3><p>{ui.intro}</p><p className="film-workshop-notice">{ui.local}</p>
  <div className="film-study-picker"><label>{ui.format}<select value={format} onChange={e=>{const v=PROJECT_FORMATS.find(f=>f===e.target.value);if(v)setFormat(v);}}>{PROJECT_FORMATS.map(f=><option key={f} value={f}>{ui[f]}</option>)}</select></label><button type="button" className="filmverket-secondary-action" disabled={projects.length>=MAX_PROJECTS} onClick={()=>{const id="p_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,10);persist(addFilmProject(projects,id,format));selectProject(id);setConfirmDelete(false);setCandidate("");}}>{ui.create} ({projects.length}/{MAX_PROJECTS})</button></div>
- {projects.length>0&&<label className="film-study-picker">{ui.project}<select data-studio-project="true" value={selected?.id??""} onChange={e=>{selectProject(e.target.value);setConfirmDelete(false);setCandidate("");}}>{projects.map((p,i)=><option key={p.id} value={p.id}>{ui.project} {i+1} · {ui[p.format]}</option>)}</select></label>}
+ {projects.length>0&&<label className="film-study-picker">{ui.project}<select data-studio-project="true" value={selected?.id??""} onChange={e=>{selectProject(e.target.value);setConfirmDelete(false);setCandidate("");}}>{projects.map((p,i)=><option key={p.id} value={p.id}>{projectDisplayTitle(p)||ui.project+" "+(i+1)} · {ui[p.format]}</option>)}</select></label>}
  {!selected?<p>{ui.none}</p>:<>
+ <FilmProjectIdentity key={"identity:"+selected.id} project={selected} language={language} onChange={identity=>edit({identity})}/>
  <div className="film-study-picker"><label>{ui.phase}<select value={selected.phase} onChange={e=>{const phase=PROJECT_PHASES.find(p=>p===e.target.value);if(phase)edit({phase});}}>{PROJECT_PHASES.map(p=><option key={p} value={p}>{ui[p]}</option>)}</select></label></div>
  <h4>{ui.focus}</h4><div className="film-guide-filters">{WORKSHOP_AREAS.map(a=><button type="button" key={a} aria-pressed={selected.areas.includes(a)} onClick={()=>edit({areas:selected.areas.includes(a)?selected.areas.filter(x=>x!==a):[...selected.areas,a]})}>{craft(a)}</button>)}</div>
  <h4>{ui.refs} ({selected.references.length}/{MAX_REFERENCES})</h4>
@@ -56,6 +60,7 @@ export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChan
  <FilmProjectProductionPlan key={"plan:"+selected.id} project={selected} language={language} onChange={productionTasks=>edit({productionTasks})}/>
  <FilmProjectPractice project={selected} rows={rows} language={language} onOpen={onOpen} onChange={practiceCompleted=>edit({practiceCompleted})}/>
  <FilmAcademyCapstone key={selected.id} project={selected} language={language} rows={rows} onOpen={onOpen} onChange={capstone=>edit({capstone})}/>
+ <label className="capstone-check"><input type="checkbox" data-export-project-identity="true" checked={identityExportProjectId===selected.id} onChange={e=>setIdentityExportProjectId(e.target.checked?selected.id:"")}/>{projectIdentityCopy[language].include}</label>
  <button type="button" className="filmverket-secondary-action" onClick={exportPlan}>{ui.export}</button>{exportFailed&&<p role="alert">{ui.downloadError}</p>}
  <div className="film-guide-filters">{confirmDelete?<><button type="button" onClick={()=>{persist(projects.filter(p=>p.id!==selected.id));selectProject("");setConfirmDelete(false);setCandidate("");}}>{ui.confirm}</button><button type="button" onClick={()=>setConfirmDelete(false)}>{ui.cancel}</button></>:<button type="button" onClick={()=>setConfirmDelete(true)}>{ui.del}</button>}</div>
  </>}{(failed||transferFailed)&&<p role="alert">{ui.failed}</p>}</section>;

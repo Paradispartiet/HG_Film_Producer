@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
+import {projectDisplayTitle} from "../../core/filmProjectIdentity";
 import { attachWorkshopReference, MAX_REFERENCES, type FilmProject } from "../../core/filmPersonalProjects";
 
 const copy = {
@@ -22,7 +23,7 @@ export function FilmWorkshopProjectBridge({language,projects,workshopId,onTransf
    {projects.length===0?<p>{t.empty}</p>:<div className="film-study-picker">
      <label>{t.project}<select data-workshop-project="true" value={projectId} onChange={e=>setProjectId(e.target.value)}>
        <option value="">{t.project}</option>
-       {projects.map((p,i)=>{const linked=p.references.includes(workshopId);const full=p.references.length>=MAX_REFERENCES;return <option key={p.id} value={p.id} disabled={linked||full}>{i+1}. {t[p.format]} · {p.references.length}/{MAX_REFERENCES}{linked?" · "+t.linked:full?" · "+t.full:""}</option>;})}
+       {projects.map((p,i)=>{const linked=p.references.includes(workshopId);const full=p.references.length>=MAX_REFERENCES;return <option key={p.id} value={p.id} disabled={linked||full}>{projectDisplayTitle(p)||String(i+1)} · {t[p.format]} · {p.references.length}/{MAX_REFERENCES}{linked?" · "+t.linked:full?" · "+t.full:""}</option>;})}
      </select></label>
      <button type="button" className="filmverket-secondary-action" data-workshop-transfer="true" disabled={!canAttach} onClick={()=>{const next=attachWorkshopReference(projects,projectId,workshopId);if(next!==projects)onTransfer(next,projectId);}}>{t.attach}</button>
    </div>}

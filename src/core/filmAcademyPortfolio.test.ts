@@ -48,3 +48,10 @@ test("portfolio derives production counts without publishing private project not
  assert.ok(!JSON.stringify(exported).includes("PRIVATE CAPSTONE"));
  assert.equal(legacy.productionTasks,undefined);
 });
+
+test("portfolio export requires explicit consent to include private project identity",()=>{
+ const p=buildLearningPortfolio(rows,notes,[{...projects[0]!,identity:{title:"PRIVATE WORKING TITLE",description:"PRIVATE PROJECT DESCRIPTION"}}],journal);
+ const safe=exportLearningPortfolio(p,"camera",false),full=exportLearningPortfolio(p,"camera",true);
+ assert.ok(!safe.includes("PRIVATE WORKING TITLE"));assert.ok(!safe.includes("PRIVATE PROJECT DESCRIPTION"));
+ assert.ok(full.includes("PRIVATE WORKING TITLE"));assert.ok(full.includes("PRIVATE PROJECT DESCRIPTION"));
+});
