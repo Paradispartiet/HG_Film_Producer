@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {MAX_EDIT_CLIPS,EDIT_NOTE_LIMIT,parseEditClips,editSources,addEditClip,updateEditClip,moveEditClip,editPlanSummary,editClipsForExport} from "./filmProjectEditPlan.js";
+import {MAX_EDIT_CLIPS,EDIT_NOTE_LIMIT,parseEditClips,editSources,addEditClip,updateEditClip,moveEditClip,editPlanSummary,editClipsForExport,editTimeline} from "./filmProjectEditPlan.js";
 import {addFilmProject,parseFilmProjects,updateFilmProject} from "./filmPersonalProjects.js";
 import {addProjectScene,updateProjectScene,moveProjectScene} from "./filmProjectScenes.js";
 import {addProjectShot} from "./filmProjectShots.js";
@@ -23,4 +23,12 @@ test("edit order is independent of script order and missing sources preserve cre
  assert.equal(p[0],old[0]);assert.deepEqual(parseFilmProjects(JSON.stringify(p)),p);
  assert.deepEqual(updateFilmProject(p,"b",{scenes:[]})[1]?.editClips,clips);
  assert.equal(editClipsForExport(clips,false),undefined);assert.deepEqual(editClipsForExport(clips,true),clips);
+});
+
+test("timeline preserves clip order and does not invent start times after unknown lengths",()=>{
+ let clips=addEditClip(addEditClip(addEditClip([],"a","s1"),"b","s2"),"c","s3");
+ clips=updateEditClip(clips,"a",{seconds:15});clips=updateEditClip(clips,"c",{seconds:9});
+ assert.deepEqual(editTimeline(clips),[{id:"a",index:0,knownStart:0,seconds:15},{id:"b",index:1,knownStart:15,seconds:null},{id:"c",index:2,knownStart:null,seconds:9}]);
+ assert.deepEqual(editTimeline(moveEditClip(clips,"c",-1)).map(r=>[r.id,r.knownStart]),[["a",0],["c",15],["b",24]]);
+ assert.deepEqual(editTimeline([]),[]);
 });

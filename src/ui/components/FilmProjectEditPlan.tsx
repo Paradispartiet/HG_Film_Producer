@@ -1,7 +1,7 @@
 import {useState} from "react";
 import type {FilmWorkLanguage} from "../../core/filmWorkLanguage";
 import type {FilmProject} from "../../core/filmPersonalProjects";
-import {MAX_EDIT_CLIPS,MAX_CLIP_SECONDS,EDIT_NOTE_LIMIT,EDIT_TRANSITIONS,EDIT_AUDIO,editSources,editPlanSummary,addEditClip,updateEditClip,moveEditClip,editClipsForExport,type EditClip} from "../../core/filmProjectEditPlan";
+import {MAX_EDIT_CLIPS,MAX_CLIP_SECONDS,EDIT_NOTE_LIMIT,EDIT_TRANSITIONS,EDIT_AUDIO,editSources,editPlanSummary,editTimeline,addEditClip,updateEditClip,moveEditClip,editClipsForExport,type EditClip} from "../../core/filmProjectEditPlan";
 export const editCopy={
   "nb": {
     "title": "Klippeverksted",
@@ -164,6 +164,52 @@ export const editCopy={
     ]
   }
 } as const;
+const timelineCopy={
+  "nb": {
+    "title": "Klippetidslinje",
+    "tracks": "Bilde / lydplan",
+    "unknown": "Ukjent lengde",
+    "uncertain": "Uavklart starttid",
+    "zoom": "Visning",
+    "compact": "Kompakt",
+    "expanded": "Utvidet",
+    "hint": "Trykk på et klipp for å redigere. Korte klipp har minstebredde, lange klipp er begrenset. Lydfelt viser planlagte lydtyper, ikke lydopptak.",
+    "empty": "Legg til et klipp for å begynne."
+  },
+  "en": {
+    "title": "Editing timeline",
+    "tracks": "Picture / sound plan",
+    "unknown": "Unknown length",
+    "uncertain": "Uncertain start",
+    "zoom": "View",
+    "compact": "Compact",
+    "expanded": "Expanded",
+    "hint": "Select a clip to edit. Short clips have a minimum width; long clips are capped. Sound blocks indicate planned audio types, not recordings.",
+    "empty": "Add a clip to begin."
+  },
+  "fr": {
+    "title": "Chronologie du montage",
+    "tracks": "Image / plan sonore",
+    "unknown": "Durée inconnue",
+    "uncertain": "Début incertain",
+    "zoom": "Affichage",
+    "compact": "Compact",
+    "expanded": "Développé",
+    "hint": "Sélectionnez un clip pour le modifier. La largeur des clips courts et longs est limitée. Les blocs sonores indiquent les types de sons prévus, pas des enregistrements.",
+    "empty": "Ajoutez un clip pour commencer."
+  },
+  "pt": {
+    "title": "Linha temporal de montagem",
+    "tracks": "Imagem / plano sonoro",
+    "unknown": "Duração desconhecida",
+    "uncertain": "Início incerto",
+    "zoom": "Vista",
+    "compact": "Compacta",
+    "expanded": "Expandida",
+    "hint": "Selecione um clipe para editar. A largura dos clipes curtos e longos tem limites. Os blocos sonoros indicam tipos de som planeados, não gravações.",
+    "empty": "Adicione um clipe para começar."
+  }
+} as const;
 function duration(seconds:number){return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");}
 function sourceLabel(s:ReturnType<typeof editSources>[number],t:typeof editCopy[FilmWorkLanguage],includeTitle:boolean){return t.scene+" "+s.scene+(s.shot?" · "+t.shot+" "+s.shot:"")+(includeTitle&&s.title.trim()?" — "+s.title:"");}
 export function editPlanExportLines(project:FilmProject,language:FilmWorkLanguage,include:boolean,includeSceneTitles:boolean):string[]{
@@ -173,10 +219,15 @@ export function editPlanExportLines(project:FilmProject,language:FilmWorkLanguag
 }
 export function FilmProjectEditPlan({project,language,onChange}:{readonly project:FilmProject;readonly language:FilmWorkLanguage;readonly onChange:(clips:readonly EditClip[])=>void}){
  const t=editCopy[language],clips=project.editClips??[],scenes=project.scenes??[],sources=editSources(scenes),s=editPlanSummary(clips,scenes);
- const [expanded,setExpanded]=useState(""),[confirm,setConfirm]=useState("");
+ const [expanded,setExpanded]=useState(""),[confirm,setConfirm]=useState(""),[wide,setWide]=useState(false);
+ const timeline=editTimeline(clips),v=timelineCopy[language];
  return <section className="film-capstone film-project-edit-plan"><h4>{t.title}</h4><p>{t.intro}</p>
  <p>{t.duration}: <strong data-edit-seconds={s.seconds}>{duration(s.seconds)}</strong></p><p data-edit-timed={s.timed}>{s.timed}/{s.total} · {t.timed}</p><p data-edit-missing={s.missing}>{s.missing} · {t.unlinked}</p>
  <button type="button" className="filmverket-secondary-action" data-add-edit-clip="true" disabled={clips.length>=MAX_EDIT_CLIPS} onClick={()=>{const id="clip_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,10);const next=addEditClip(clips,id,"");if(next!==clips){onChange(next);setExpanded(id);setConfirm("");}}}>{t.add} ({clips.length}/{MAX_EDIT_CLIPS})</button>
+ <section className="film-edit-timeline" aria-label={v.title}><div className="film-edit-timeline-heading"><h4>{v.title}</h4><button type="button" className="filmverket-secondary-action" data-edit-zoom="true" aria-pressed={wide} onClick={()=>setWide(x=>!x)}>{v.zoom}: {wide?v.expanded:v.compact}</button></div>
+ <p>{v.hint}</p>
+ {!clips.length?<p>{v.empty}</p>:<><p className="film-edit-track-labels">{v.tracks}</p><div className="film-edit-timeline-scroll" data-edit-timeline="true" tabIndex={0} aria-label={v.title}><div className="film-edit-timeline-strip">{timeline.map(row=>{const c=clips[row.index]!;const src=sources.find(s=>s.value===c.source),label=src?sourceLabel(src,t,true):t.missing;const width=row.seconds===null?104:Math.max(92,Math.min(wide?480:320,row.seconds*(wide?12:6)));return <button key={c.id} type="button" className="film-edit-timeline-clip" data-timeline-clip={c.id} data-clip-start={row.knownStart??"unknown"} data-clip-seconds={row.seconds??"unknown"} data-audio-type={c.audio} data-source-missing={!src} aria-pressed={expanded===c.id} style={{width}} onClick={()=>{setExpanded(c.id);setConfirm("");}}><span className="film-edit-timeline-time">{row.knownStart===null?v.uncertain:duration(row.knownStart)}</span><span className="film-edit-timeline-picture"><strong>{t.clip} {row.index+1}</strong><span>{label}</span><small>{row.seconds===null?v.unknown:duration(row.seconds)} · {t.transitions[EDIT_TRANSITIONS.indexOf(c.transition)]}</small></span><span className="film-edit-timeline-audio">{t.audios[EDIT_AUDIO.indexOf(c.audio)]}</span></button>;})}</div></div></>}
+ </section>
  {clips.map((c,i)=>{const src=sources.find(s=>s.value===c.source);return <article key={c.id} data-edit-clip={c.id} style={{minWidth:0,overflowWrap:"anywhere"}}>
  <button type="button" className="filmverket-secondary-action" data-open-edit-clip="true" aria-expanded={expanded===c.id} onClick={()=>{setExpanded(expanded===c.id?"":c.id);setConfirm("");}}>{t.clip} {i+1} · {src?sourceLabel(src,t,true):t.missing}</button>
  <p>{c.seconds?duration(c.seconds):"—"} · {t.transitions[EDIT_TRANSITIONS.indexOf(c.transition)]} · {t.audios[EDIT_AUDIO.indexOf(c.audio)]}</p>

@@ -28,3 +28,6 @@ Up to 240 independently ordered edit clips referencing whole scenes or storyboar
 
 ## 4.9.1 — integrated studio workspace
 Eight independently navigable workspaces: overview, screenplay/storyboard, shooting, budget, editing, inspiration, learning and export. One visible workspace at a time; inactive panels stay mounted to retain local editor state during navigation. Project header derives six summary metrics, never an assessment. Overview includes identity and production checklist. Responsive two-column buttons on small/tablet screens, sidebar on wide screens, wrapping and minimum touch target size. No storage schema changes, all existing export consents retained. Updated focused browser checks for the new navigation, one visible panel and unchanged project storage on navigation. Staged on 4.8.9; no publication yet.
+
+## 4.9.2 — visual editing timeline and storyboard cards
+Scrollable picture and planned-audio timeline, selectable clip cards, compact/expanded widths, clearly labelled unknown durations and uncertain starts. Widths are bounded for accessibility; timing excludes transition overlap. Responsive storyboard card grid, framing diagram improvements, selected-card editor and metadata labels. No media playback, waveforms, custom artwork, persistence schema changes or production deployment. Unit and browser regressions added. Stacked on 4.9.1.
