@@ -1,0 +1,3 @@
+# FilmWork 4.8.1 — personal production planning
+
+Six production phases, three concrete tasks per phase, four interface languages. Tasks are optional, reversible and self-reported. Existing projects remain compatible, with an optional validated productionTasks field in the original storage key. The project plan text export includes the checklist without private notes. No career gameplay, scoring, automatic phase changes, or remote sync changes. The implementation builds on the tested 4.7.5 source in a separate stacked draft PR; do not merge before its parent release and all checks are satisfied.
