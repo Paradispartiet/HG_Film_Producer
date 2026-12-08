@@ -81,11 +81,12 @@ function loadInterests(): WorkshopArea[] {
 const PAGE_SIZE = 48;
 const initialFilters = { query: "", decade: "all", area: "all", director: "all" };
 
-export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initialArea, enableNotebook = false, onOpenHistory, onOpenSchool }: {
+export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initialArea, initialWorkshopId, enableNotebook = false, onOpenHistory, onOpenSchool }: {
   readonly scenarios: readonly FilmScenarioSeed[];
   readonly language: FilmWorkLanguage;
   readonly onOpenFilm?: (scenario: FilmScenarioSeed) => void;
   readonly initialArea?: WorkshopArea;
+  readonly initialWorkshopId?: string;
   readonly enableNotebook?: boolean;
   readonly onOpenHistory?: () => void;
   readonly onOpenSchool?: () => void;
@@ -119,7 +120,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const [progressFilter, setProgressFilter] = useState<WorkshopStatus | "all">("all");
   const [filters, setFilters] = useState(() => ({ ...initialFilters, area: initialArea ?? "all" }));
   const [limit, setLimit] = useState(PAGE_SIZE);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(initialWorkshopId ?? null);
   const [academyView, setAcademyView] = useState<AcademyView>("overview");
   const [studyPlan,setStudyPlan] = useState<StudyPlan|null>(()=>{try{return enableNotebook?parseStudyPlan(window.localStorage.getItem(STUDY_PLAN_KEY)):null;}catch{return null;}});
   const [studyPlanFailed,setStudyPlanFailed] = useState(false);
@@ -201,7 +202,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     setSelectedId(id);
     window.scrollTo({ top: 0, behavior: "auto" });
   }
-  const selected = rows.find(row => row.id === selectedId);
+  const selected = rows.find(row => row.id === selectedId || row.workshop.scenarioId === selectedId);
   function change<K extends keyof typeof initialFilters>(key: K, value: string) {
     setFilters(old => ({ ...old, [key]: value }));
     setLimit(PAGE_SIZE);
@@ -220,7 +221,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
       savedSelections={validWorkshopAnswers(saved.data[selected.workshop.scenarioId], selected.workshop.questions)}
       onSelectOption={(questionId, optionId) => save(current => recordWorkshopAnswer(current, selected.workshop.scenarioId, selected.workshop.questions, questionId, optionId))} />
     <button type="button" className="filmverket-secondary-action" onClick={() => save(current => resetWorkshopAnswers(current, selected.workshop.scenarioId))} disabled={!statusById.get(selected.id)?.answered}>{pc.reset}</button>
-    {onOpenFilm && <button type="button" className="filmverket-secondary-action" onClick={() => onOpenFilm(selected.scenario)}>{ui.film}</button>}
+    {onOpenFilm && <button type="button" className="filmverket-secondary-action" data-learning-film="true" onClick={() => onOpenFilm(selected.scenario)}>{ui.film}</button>}
   </section>;
 
   return <section className="film-info-catalogue film-workshop-catalogue">

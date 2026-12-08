@@ -236,6 +236,28 @@ try{
    assert.equal(updatedReport.current.completed,1);
    assert.equal(updatedReport.current.answered,workshop.questions.length);
    assert.equal(updatedReport.current.explored,1);
+   // Analysis -> same canonical workshop -> analysis; persisted choices must survive.
+   await selectView("timeline");
+   await timeline.locator("ol > li button").click();
+   await panel.waitFor({state:"visible"});
+   const filmTitle=await page.locator(".film-workshop-catalogue h2").textContent();
+   await page.locator("[data-learning-film]").click();
+   const bridge=page.locator(".film-learning-bridge");
+   await bridge.waitFor({state:"visible"});
+   assert.equal(await bridge.locator("button").count(),3);
+   await bridge.locator("[data-learning-destination=workshop]").click();
+   await panel.waitFor({state:"visible"});
+   assert.equal(await page.locator(".film-workshop-catalogue h2").textContent(),filmTitle);
+   assert.equal(await choices.nth(supported).getAttribute("aria-pressed"),"true");
+   assert.deepEqual(await readUntouched(),untouched);
+   await page.locator("[data-learning-film]").click();
+   await bridge.locator("[data-learning-destination=school]").click();
+   await page.waitForURL("**/#/school");
+   await page.locator(".school-overview-page").waitFor({state:"visible"});
+   await page.goBack();
+   await bridge.waitFor({state:"visible"});
+   await bridge.locator("[data-learning-destination=history]").click();
+   await page.waitForURL("**/#/history");
    assert.deepEqual(errors,[]);
    console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}
