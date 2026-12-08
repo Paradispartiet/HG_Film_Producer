@@ -31,3 +31,6 @@ Eight independently navigable workspaces: overview, screenplay/storyboard, shoot
 
 ## 4.9.2 — visual editing timeline and storyboard cards
 Scrollable picture and planned-audio timeline, selectable clip cards, compact/expanded widths, clearly labelled unknown durations and uncertain starts. Widths are bounded for accessibility; timing excludes transition overlap. Responsive storyboard card grid, framing diagram improvements, selected-card editor and metadata labels. No media playback, waveforms, custom artwork, persistence schema changes or production deployment. Unit and browser regressions added. Stacked on 4.9.1.
+
+## 4.9.3 — project library
+Collapsible private project library with local typographic portrait covers for four film formats, search by working title, format and phase filters, active-project state, derived progress, milestone, scene, shot and scheduling counts. A card opens the project overview and closes the library. No image files, external requests, new storage fields, or production deployment. Four languages. Added filtering, derived metrics and browser regressions. Stacked on 4.9.2.

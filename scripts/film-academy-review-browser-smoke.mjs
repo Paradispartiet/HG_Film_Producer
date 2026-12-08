@@ -606,6 +606,20 @@ try{
    const beforeNav=await projectStorage();
    for(const id of ["overview","screenplay","shooting","budget","editing","references","learning","export"])await studioSection(id);
    assert.deepEqual(await projectStorage(),beforeNav);
+   const library=studio.locator(".film-project-library");
+   await library.locator("[data-toggle-project-library]").click();
+   assert.equal(await library.locator("[data-project-card]").count(),2);
+   await library.locator("[data-project-library-search]").fill("QA_PRIVATE_WORKING_TITLE");
+   assert.equal(await library.locator("[data-project-card]").count(),1);
+   await library.locator("[data-project-library-format]").selectOption("short");
+   assert.equal(await library.locator("[data-project-card]").count(),0);
+   await library.locator("[data-project-library-format]").selectOption("all");
+   await library.locator("[data-project-library-phase]").selectOption("planning");
+   assert.equal(await library.locator("[data-project-card]").count(),1);
+   await library.locator('[data-open-project-card="transfer-target"]').click();
+   assert.equal(await studio.locator('[data-studio-panel="overview"]').isVisible(),true);
+   assert.equal(await library.locator("[data-toggle-project-library]").getAttribute("aria-expanded"),"false");
+   assert.deepEqual(await projectStorage(),beforeNav);
    assert.deepEqual(errors,[]);
    console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}
