@@ -359,6 +359,37 @@ try{
    await selectView("studio");
    await completedBox.uncheck();
    assert.equal(await practice.locator("progress").getAttribute("value"),"0");
+   // Format guidance and task state belong to the selected personal project.
+   const production=studio.locator(".film-project-production-plan");
+   await production.waitFor({state:"visible"});
+   assert.equal(await production.getAttribute("data-production-format"),"feature");
+   assert.equal(await production.locator("[data-production-task]").count(),18);
+   assert.equal(await production.locator("[data-format-guidance]").count(),6);
+   const planPhase=production.locator('[data-production-phase="planning"]');
+   if(await planPhase.getAttribute("open")===null)await planPhase.locator("summary").click();
+   const featureGuidance=await planPhase.locator("[data-format-guidance]").textContent();
+   const scheduleTask=planPhase.locator('[data-production-task="schedule"]');
+   await scheduleTask.check();
+   assert.equal(await production.locator("progress").getAttribute("value"),"1");
+   const projectStorage=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("hg_filmwork_personal_projects_v1")??"[]"));
+   const planned=await projectStorage();
+   assert.deepEqual(planned[1].productionTasks,["schedule"]);
+   assert.equal(planned[1].phase,"planning");
+   assert.equal(planned[0].productionTasks,undefined);
+   await studio.locator("[data-studio-project]").selectOption("QA_SECRET_PROJECT_ID");
+   assert.equal(await production.getAttribute("data-production-format"),"short");
+   assert.notEqual(await planPhase.locator("[data-format-guidance]").textContent(),featureGuidance);
+   assert.equal(await production.locator("progress").getAttribute("value"),"0");
+   await page.reload({waitUntil:"domcontentloaded"});
+   await openReview();
+   await selectView("studio");
+   await studio.locator("[data-studio-project]").selectOption("transfer-target");
+   assert.equal(await production.locator("progress").getAttribute("value"),"1");
+   assert.equal(await scheduleTask.isChecked(),true);
+   if(await planPhase.getAttribute("open")===null)await planPhase.locator("summary").click();
+   await scheduleTask.uncheck();
+   assert.equal(await production.locator("progress").getAttribute("value"),"0");
+   assert.deepEqual((await projectStorage())[1].productionTasks,[]);
    assert.deepEqual(errors,[]);
    console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}

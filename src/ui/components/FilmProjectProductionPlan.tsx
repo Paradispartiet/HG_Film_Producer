@@ -1,5 +1,6 @@
 import type {FilmWorkLanguage} from "../../core/filmWorkLanguage";
 import type {FilmProject} from "../../core/filmPersonalProjects";
+import {productionFormatGuidance} from "../../core/filmProductionFormatGuidance";
 import {PRODUCTION_PLAN,productionProgress,toggleProductionTask,type ProductionTask} from "../../core/filmProjectProductionPlan";
 const copy={
   "nb": {
@@ -193,14 +194,15 @@ const copy={
 } as const;
 export function productionPlanExportLines(project:FilmProject,language:FilmWorkLanguage):string[]{
  const t=copy[language];
- return ["",t.title,t.local,...PRODUCTION_PLAN.flatMap((row,i)=>[t.phases[i]??row.phase,...row.tasks.map((id,j)=>(project.productionTasks?.includes(id)?"[x] ":"[ ] ")+(t.tasks[i]?.[j]??id))])];
+ return ["",t.title,t.local,...PRODUCTION_PLAN.flatMap((row,i)=>[t.phases[i]??row.phase,productionFormatGuidance(language,project.format,row.phase),...row.tasks.map((id,j)=>(project.productionTasks?.includes(id)?"[x] ":"[ ] ")+(t.tasks[i]?.[j]??id))])];
 }
 export function FilmProjectProductionPlan({project,language,onChange}:{readonly project:FilmProject;readonly language:FilmWorkLanguage;readonly onChange:(tasks:readonly ProductionTask[])=>void}){
  const t=copy[language],progress=productionProgress(project),done=progress.reduce((n,r)=>n+r.completed,0),total=progress.reduce((n,r)=>n+r.total,0);
- return <section className="film-capstone film-project-production-plan"><h3>{t.title}</h3><p>{t.intro}</p>
+ return <section className="film-capstone film-project-production-plan" data-production-format={project.format}><h3>{t.title}</h3><p>{t.intro}</p>
  <p role="status">{done}/{total} · {t.progress}</p><progress value={done} max={total} aria-label={t.progress}/>
  {PRODUCTION_PLAN.map((row,i)=><details key={row.phase} data-production-phase={row.phase} open={project.phase===row.phase||undefined}>
  <summary>{t.phases[i]} · {progress[i]?.completed}/{row.tasks.length}{project.phase===row.phase?" · "+t.current:""}</summary>
+ <p data-format-guidance={row.phase}>{productionFormatGuidance(language,project.format,row.phase)}</p>
  {row.tasks.map((id,j)=><label className="capstone-check" key={id}><input type="checkbox" data-production-task={id} checked={project.productionTasks?.includes(id)===true} onChange={e=>onChange(toggleProductionTask(project,id,e.target.checked))}/>{t.tasks[i]?.[j]}</label>)}
  </details>)}
  <p className="film-workshop-notice">{t.local}</p></section>;
