@@ -409,6 +409,26 @@ try{
    await ideaPhase.locator('[data-production-task="scope"]').uncheck();
    assert.equal(await production.locator("[data-next-production-phase]").getAttribute("data-next-production-phase"),"idea");
    assert.equal(await production.locator('[data-production-milestone="idea"]').getAttribute("data-milestone-status"),"started");
+   const identity=studio.locator(".film-project-identity");
+   const title=identity.locator("[data-project-title]"),description=identity.locator("[data-project-description]");
+   await title.fill("QA_PRIVATE_WORKING_TITLE");
+   await description.fill("QA_PRIVATE_PROJECT_DESCRIPTION");
+   assert.ok((await studio.locator('[data-studio-project] option[value="transfer-target"]').textContent()).includes("QA_PRIVATE_WORKING_TITLE"));
+   assert.equal((await projectStorage())[0].identity,undefined);
+   assert.deepEqual((await projectStorage())[1].identity,{title:"QA_PRIVATE_WORKING_TITLE",description:"QA_PRIVATE_PROJECT_DESCRIPTION"});
+   const exportIdentity=studio.locator("[data-export-project-identity]");
+   assert.equal(await exportIdentity.isChecked(),false);
+   await exportIdentity.check();
+   await studio.locator("[data-studio-project]").selectOption("QA_SECRET_PROJECT_ID");
+   assert.equal(await title.inputValue(),"");
+   assert.equal(await exportIdentity.isChecked(),false);
+   await page.reload({waitUntil:"domcontentloaded"});
+   await openReview();
+   await selectView("studio");
+   await studio.locator("[data-studio-project]").selectOption("transfer-target");
+   assert.equal(await title.inputValue(),"QA_PRIVATE_WORKING_TITLE");
+   assert.equal(await description.inputValue(),"QA_PRIVATE_PROJECT_DESCRIPTION");
+   assert.equal(await exportIdentity.isChecked(),false);
    assert.deepEqual(errors,[]);
    console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}
