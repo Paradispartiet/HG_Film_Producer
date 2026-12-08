@@ -3,6 +3,7 @@ import {parseCapstone,type Capstone} from "./filmAcademyCapstone.js";
 import {parsePracticeCompleted} from "./filmProjectPractice.js";
 import {parseProductionTasks,type ProductionTask} from "./filmProjectProductionPlan.js";
 import {parseProjectIdentity,type ProjectIdentity} from "./filmProjectIdentity.js";
+import {parseProjectScenes,type ProjectScene} from "./filmProjectScenes.js";
 
 export const PROJECTS_KEY = "hg_filmwork_personal_projects_v1";
 export const PROJECT_FORMATS = ["short", "feature", "documentary", "animation"] as const;
@@ -11,7 +12,7 @@ export const MAX_PROJECTS = 40;
 export const MAX_REFERENCES = 20;
 export type ProjectFormat = typeof PROJECT_FORMATS[number];
 export type ProjectPhase = typeof PROJECT_PHASES[number];
-export type FilmProject = { readonly id: string; readonly format: ProjectFormat; readonly phase: ProjectPhase; readonly areas: readonly WorkshopArea[]; readonly references: readonly string[]; readonly capstone?:Capstone; readonly practiceCompleted?:readonly WorkshopArea[]; readonly productionTasks?:readonly ProductionTask[]; readonly identity?:ProjectIdentity };
+export type FilmProject = { readonly id: string; readonly format: ProjectFormat; readonly phase: ProjectPhase; readonly areas: readonly WorkshopArea[]; readonly references: readonly string[]; readonly capstone?:Capstone; readonly practiceCompleted?:readonly WorkshopArea[]; readonly productionTasks?:readonly ProductionTask[]; readonly identity?:ProjectIdentity; readonly scenes?:readonly ProjectScene[] };
 const safeId = (value: unknown): value is string => typeof value === "string" && /^[a-zA-Z0-9_-]{1,160}$/.test(value) && !["__proto__","constructor","prototype"].includes(value);
 function oneOf<T extends string>(values: readonly T[], value: unknown): value is T { return typeof value === "string" && values.some(v => v === value); }
 export function parseFilmProjects(raw: string | null): FilmProject[] {
@@ -27,7 +28,7 @@ export function parseFilmProjects(raw: string | null): FilmProject[] {
       const references: string[] = Array.isArray(p.references) ? [...new Set<string>(p.references.filter(safeId))].slice(0,MAX_REFERENCES) : [];
       const capstone=parseCapstone(p.capstone);
       const identity=parseProjectIdentity(p.identity);
-      projects.push({id:p.id,format:p.format,phase:p.phase,areas,references,...(identity?{identity}:{}),...(capstone?{capstone}:{}),...(Array.isArray(p.practiceCompleted)?{practiceCompleted:parsePracticeCompleted(p.practiceCompleted)}:{}),...(Array.isArray(p.productionTasks)?{productionTasks:parseProductionTasks(p.productionTasks)}:{})});
+      projects.push({id:p.id,format:p.format,phase:p.phase,areas,references,...(identity?{identity}:{}),...(Array.isArray(p.scenes)?{scenes:parseProjectScenes(p.scenes)}:{}),...(capstone?{capstone}:{}),...(Array.isArray(p.practiceCompleted)?{practiceCompleted:parsePracticeCompleted(p.practiceCompleted)}:{}),...(Array.isArray(p.productionTasks)?{productionTasks:parseProductionTasks(p.productionTasks)}:{})});
       if (projects.length >= MAX_PROJECTS) break;
     }
     return projects;
@@ -37,9 +38,10 @@ export function addFilmProject(projects: readonly FilmProject[], id: string, for
   if (!safeId(id) || !oneOf(PROJECT_FORMATS,format) || projects.length >= MAX_PROJECTS || projects.some(p=>p.id===id)) return projects;
   return [...projects,{id,format,phase:"idea",areas:[],references:[]}];
 }
-export function updateFilmProject(projects: readonly FilmProject[], id: string, change: Partial<Pick<FilmProject,"phase"|"areas"|"references"|"capstone"|"practiceCompleted"|"productionTasks"|"identity">>): readonly FilmProject[] {
+export function updateFilmProject(projects: readonly FilmProject[], id: string, change: Partial<Pick<FilmProject,"phase"|"areas"|"references"|"capstone"|"practiceCompleted"|"productionTasks"|"identity"|"scenes">>): readonly FilmProject[] {
   return projects.map(p => p.id !== id ? p : {
     ...p,
+    ...(change.scenes!==undefined?{scenes:parseProjectScenes(change.scenes)}:{}),
     ...(change.identity!==undefined&&parseProjectIdentity(change.identity)?{identity:parseProjectIdentity(change.identity)!}:{}),
     ...(change.productionTasks!==undefined?{productionTasks:parseProductionTasks(change.productionTasks)}:{}),
     ...(change.practiceCompleted!==undefined?{practiceCompleted:parsePracticeCompleted(change.practiceCompleted)}:{}),
