@@ -299,7 +299,16 @@ try{
    await projectPicker.selectOption("transfer-target");
    await transferButton.click();
    const studio=page.locator(".film-personal-studio");
+   async function studioSection(id){
+    await studio.locator('[data-studio-section="'+id+'"]').click();
+    assert.equal(await studio.locator('[data-studio-section="'+id+'"]').getAttribute("aria-current"),"page");
+    assert.equal(await studio.locator('[data-studio-panel="'+id+'"]').isVisible(),true);
+    assert.equal(await studio.locator("[data-studio-panel]:visible").count(),1);
+   }
    await studio.waitFor({state:"visible"});
+   assert.equal(await studio.locator("[data-studio-section]").count(),8);
+   assert.equal(await studio.locator("[data-studio-panel]:visible").count(),1);
+   assert.equal(await studio.locator('[data-studio-panel="overview"]').isVisible(),true);
    assert.equal(await studio.locator("[data-studio-project]").inputValue(),"transfer-target");
    const afterTransfer=await readUntouched();
    const beforeProjects=JSON.parse(beforeTransfer.hg_filmwork_personal_projects_v1);
@@ -324,6 +333,7 @@ try{
    assert.deepEqual(await readUntouched(),afterTransfer);
    await selectView("studio");
    await studio.locator("[data-studio-project]").selectOption("transfer-target");
+   await studioSection("learning");
    const practice=studio.locator(".film-project-practice");
    await practice.waitFor({state:"visible"});
    assert.equal(await practice.locator("details").count(),5);
@@ -342,6 +352,7 @@ try{
    await selectView("studio");
    await studio.locator("[data-studio-project]").selectOption("transfer-target");
    assert.equal(await practice.locator("progress").getAttribute("value"),"1");
+   await studioSection("references");
    await studio.locator(".film-studio-references").first().locator("article button").first().click();
    await assertActiveWorkshop();
    assert.equal(await activeWorkshop.getAttribute("data-active-academy-workshop"),workshop.scenarioId);
@@ -349,6 +360,7 @@ try{
    await studio.waitFor({state:"visible"});
    assert.equal(await studio.locator("[data-studio-project]").inputValue(),"transfer-target");
    assert.equal(await practice.locator("progress").getAttribute("value"),"1");
+   await studioSection("learning");
    await soundExercise.locator("summary").click();
    assert.equal(await completedBox.isChecked(),true);
    await selectView("portfolio");
@@ -357,9 +369,11 @@ try{
    if(await practiceDetails.getAttribute("open")===null)await practiceDetails.locator("summary").click();
    assert.ok((await projectPractice.innerText()).startsWith("1/5"));
    await selectView("studio");
+   await studioSection("learning");
    await completedBox.uncheck();
    assert.equal(await practice.locator("progress").getAttribute("value"),"0");
    // Format guidance and task state belong to the selected personal project.
+   await studioSection("overview");
    const production=studio.locator(".film-project-production-plan");
    await production.waitFor({state:"visible"});
    assert.equal(await production.getAttribute("data-production-format"),"feature");
@@ -386,6 +400,7 @@ try{
    await studio.locator("[data-studio-project]").selectOption("transfer-target");
    assert.equal(await production.locator("progress").getAttribute("value"),"1");
    assert.equal(await scheduleTask.isChecked(),true);
+   await studioSection("overview");
    if(await planPhase.getAttribute("open")===null)await planPhase.locator("summary").click();
    await scheduleTask.uncheck();
    assert.equal(await production.locator("progress").getAttribute("value"),"0");
@@ -405,6 +420,7 @@ try{
    assert.ok((await portfolio.locator('[data-project-milestones="transfer-target"]').innerText()).startsWith("1/6"));
    await selectView("studio");
    await studio.locator("[data-studio-project]").selectOption("transfer-target");
+   await studioSection("overview");
    if(await ideaPhase.getAttribute("open")===null)await ideaPhase.locator("summary").click();
    await ideaPhase.locator('[data-production-task="scope"]').uncheck();
    assert.equal(await production.locator("[data-next-production-phase]").getAttribute("data-next-production-phase"),"idea");
@@ -418,6 +434,7 @@ try{
    assert.deepEqual((await projectStorage())[1].identity,{title:"QA_PRIVATE_WORKING_TITLE",description:"QA_PRIVATE_PROJECT_DESCRIPTION"});
    const exportIdentity=studio.locator("[data-export-project-identity]");
    assert.equal(await exportIdentity.isChecked(),false);
+   await studioSection("export");
    await exportIdentity.check();
    await studio.locator("[data-studio-project]").selectOption("QA_SECRET_PROJECT_ID");
    assert.equal(await title.inputValue(),"");
@@ -429,6 +446,7 @@ try{
    assert.equal(await title.inputValue(),"QA_PRIVATE_WORKING_TITLE");
    assert.equal(await description.inputValue(),"QA_PRIVATE_PROJECT_DESCRIPTION");
    assert.equal(await exportIdentity.isChecked(),false);
+   await studioSection("screenplay");
    const screenplay=studio.locator(".film-project-screenplay");
    await screenplay.locator("[data-add-scene]").click();
    await screenplay.locator("[data-scene-title]").fill("QA_PRIVATE_SCENE_ONE");
@@ -442,6 +460,7 @@ try{
    assert.equal((await projectStorage())[0].scenes,undefined);
    const exportScenes=studio.locator("[data-export-screenplay]");
    assert.equal(await exportScenes.isChecked(),false);
+   await studioSection("export");
    await exportScenes.check();
    await studio.locator("[data-studio-project]").selectOption("QA_SECRET_PROJECT_ID");
    assert.equal(await screenplay.locator("[data-screenplay-scene]").count(),0);
@@ -449,6 +468,7 @@ try{
    await page.reload({waitUntil:"domcontentloaded"});
    await openReview();await selectView("studio");
    await studio.locator("[data-studio-project]").selectOption("transfer-target");
+   await studioSection("screenplay");
    assert.deepEqual((await projectStorage())[1].scenes,sceneSaved);
    await screenplay.locator("[data-open-scene]").first().click();
    await screenplay.locator("[data-delete-scene]").click();
@@ -472,6 +492,7 @@ try{
    await page.reload({waitUntil:"domcontentloaded"});
    await openReview();await selectView("studio");
    await studio.locator("[data-studio-project]").selectOption("transfer-target");
+   await studioSection("screenplay");
    await screenplay.locator("[data-open-scene]").first().click();
    assert.equal(await storyboard.locator("[data-storyboard-shot]").count(),2);
    assert.deepEqual((await projectStorage())[1].scenes[0].shots,shotsSaved);
@@ -480,6 +501,7 @@ try{
    await storyboard.locator("[data-confirm-shot-delete]").click();
    assert.deepEqual((await projectStorage())[1].scenes[0].shots,[shotsSaved[1]]);
    assert.equal(await exportScenes.isChecked(),false);
+   await studioSection("shooting");
    const shooting=studio.locator(".film-project-shooting-schedule");
    await shooting.locator("[data-add-shooting-day]").click();
    await shooting.locator("[data-shooting-date]").fill("2027-01-15");
@@ -492,6 +514,7 @@ try{
    assert.equal(savedDays[0].date,"2027-01-15");
    assert.equal((await projectStorage())[0].shootingDays,undefined);
    const exportShooting=studio.locator("[data-export-shooting]");
+   await studioSection("export");
    await exportShooting.check();
    await studio.locator("[data-studio-project]").selectOption("QA_SECRET_PROJECT_ID");
    assert.equal(await exportShooting.isChecked(),false);
@@ -500,14 +523,18 @@ try{
    await openReview();await selectView("studio");
    await studio.locator("[data-studio-project]").selectOption("transfer-target");
    assert.deepEqual((await projectStorage())[1].shootingDays,savedDays);
+   await studioSection("shooting");
    await shooting.locator("[data-open-shooting-day]").click();
+   await studioSection("shooting");
    assert.equal(await shooting.locator("[data-scheduled-scene]").isChecked(),true);
+   await studioSection("screenplay");
    await screenplay.locator("[data-open-scene]").first().click();
    await screenplay.locator("[data-delete-scene]").click();
    await screenplay.locator("[data-confirm-scene-delete]").click();
    assert.deepEqual((await projectStorage())[1].shootingDays[0].sceneIds,[]);
    assert.equal((await projectStorage())[1].shootingDays[0].location,"QA_PRIVATE_LOCATION");
    assert.equal(await exportShooting.isChecked(),false);
+   await studioSection("budget");
    const projectBudget=studio.locator(".film-project-budget");
    await projectBudget.locator("[data-budget-currency]").selectOption("NOK");
    await projectBudget.locator("[data-add-budget-item]").click();
@@ -522,19 +549,23 @@ try{
    const savedBudget=(await projectStorage())[1].budget;
    assert.equal((await projectStorage())[0].budget,undefined);
    const exportBudget=studio.locator("[data-export-budget]");
+   await studioSection("export");
    assert.equal(await exportBudget.isChecked(),false);await exportBudget.check();
    await studio.locator("[data-studio-project]").selectOption("QA_SECRET_PROJECT_ID");
    assert.equal(await exportBudget.isChecked(),false);assert.equal(await projectBudget.locator("[data-budget-item]").count(),0);
    await page.reload({waitUntil:"domcontentloaded"});await openReview();await selectView("studio");await studio.locator("[data-studio-project]").selectOption("transfer-target");
    assert.deepEqual((await projectStorage())[1].budget,savedBudget);
    assert.equal(await exportBudget.isChecked(),false);
+   await studioSection("budget");
    await projectBudget.locator("[data-open-budget-item]").click();
    await projectBudget.locator('[data-budget-amount="actual"]').fill("");await projectBudget.locator('[data-save-budget-amount="actual"]').click();
    assert.equal((await projectStorage())[1].budget.items[0].actual,null);
    assert.equal(await projectBudget.locator("[data-budget-recorded]").getAttribute("data-budget-recorded"),"0");
+   await studioSection("screenplay");
    await screenplay.locator("[data-add-scene]").click();
    await screenplay.locator("[data-scene-title]").fill("QA_PRIVATE_EDIT_SOURCE");
    const sourceScene=(await projectStorage())[1].scenes[0].id;
+   await studioSection("editing");
    const editPlan=studio.locator(".film-project-edit-plan");
    await editPlan.locator("[data-add-edit-clip]").click();
    await editPlan.locator("[data-edit-source]").selectOption(sourceScene);
@@ -549,15 +580,22 @@ try{
    assert.equal(await editPlan.locator("[data-edit-seconds]").getAttribute("data-edit-seconds"),"15");
    assert.equal(await editPlan.locator("[data-edit-missing]").getAttribute("data-edit-missing"),"1");
    const exportEdit=studio.locator("[data-export-edit]");
+   await studioSection("export");
    assert.equal(await exportEdit.isChecked(),false);await exportEdit.check();
    await studio.locator("[data-studio-project]").selectOption("QA_SECRET_PROJECT_ID");
    assert.equal(await exportEdit.isChecked(),false);assert.equal(await editPlan.locator("[data-edit-clip]").count(),0);
    await page.reload({waitUntil:"domcontentloaded"});await openReview();await selectView("studio");await studio.locator("[data-studio-project]").selectOption("transfer-target");
+   await studioSection("screenplay");
    assert.deepEqual((await projectStorage())[1].editClips,savedClips);
    await screenplay.locator("[data-open-scene]").first().click();
    await screenplay.locator("[data-delete-scene]").click();await screenplay.locator("[data-confirm-scene-delete]").click();
    assert.equal(await editPlan.locator("[data-edit-missing]").getAttribute("data-edit-missing"),"2");
    assert.deepEqual((await projectStorage())[1].editClips,savedClips);
+   await studioSection("editing");
+   assert.equal(await editPlan.isVisible(),true);
+   const beforeNav=await projectStorage();
+   for(const id of ["overview","screenplay","shooting","budget","editing","references","learning","export"])await studioSection(id);
+   assert.deepEqual(await projectStorage(),beforeNav);
    assert.deepEqual(errors,[]);
    console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}
