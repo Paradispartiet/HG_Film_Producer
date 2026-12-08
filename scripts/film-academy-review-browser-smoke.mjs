@@ -620,6 +620,25 @@ try{
    assert.equal(await studio.locator('[data-studio-panel="overview"]').isVisible(),true);
    assert.equal(await library.locator("[data-toggle-project-library]").getAttribute("aria-expanded"),"false");
    assert.deepEqual(await projectStorage(),beforeNav);
+   const poster=studio.locator(".film-poster-workshop");
+   await poster.locator("[data-poster-palette]").selectOption("paper");
+   await poster.locator("[data-poster-type]").selectOption("serif");
+   await poster.locator("[data-poster-layout]").selectOption("center");
+   await poster.locator("[data-poster-motif]").selectOption("rings");
+   assert.equal(await poster.locator(".film-custom-poster").getAttribute("data-palette"),"paper");
+   assert.equal((await projectStorage())[0].poster,undefined);
+   const posterSaved=(await projectStorage())[1].poster;
+   assert.equal(posterSaved.typography,"serif");
+   await library.locator("[data-toggle-project-library]").click();
+   assert.equal(await library.locator('[data-project-card="transfer-target"] .film-custom-poster').getAttribute("data-layout"),"center");
+   await library.locator("[data-toggle-project-library]").click();
+   await page.reload({waitUntil:"domcontentloaded"});await openReview();await selectView("studio");await studio.locator("[data-studio-project]").selectOption("transfer-target");
+   assert.deepEqual((await projectStorage())[1].poster,posterSaved);
+   await poster.locator("[data-poster-file]").setInputFiles({name:"bad.svg",mimeType:"image/svg+xml",buffer:Buffer.from("<svg/>")});
+   await poster.locator("[role=alert]").waitFor({state:"visible"});
+   assert.deepEqual((await projectStorage())[1].poster,posterSaved);
+   await poster.locator("[data-reset-poster]").click();
+   assert.equal((await projectStorage())[1].poster.palette,"format");
    assert.deepEqual(errors,[]);
    console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}
