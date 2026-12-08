@@ -62,3 +62,13 @@ The VG/JustWatch outbound URLs explicitly embed NRK program destinations and fre
 - scenario_drive_my_car_2021: https://tvguide.vg.no/program/drive-my-car → https://tv.nrk.no/program/koif17004121
 
 325 rows; 222 registered free routes; 194 distinct free scenario IDs; zero identical URLs. Four added routes, one newly covered film.
+
+## 9.19 — Norwegian library leads (2026-12-08)
+
+Three additional atlas IDs have library offers in Norwegian guides, but no direct lender title URL was retrieved:
+
+- scenario_nightcrawler_2014 — Cineast: https://www.playpilot.com/no/movie/nightcrawler/ and https://wherefree.online/movie/242582-nightcrawler/norway report free access in Norway.
+- scenario_the_hateful_eight_2015 — Filmoteket and Cineast: https://semerfilm.no/movie/273248 and https://www.playpilot.com/no/movie/the-hateful-eight-pptiPnB/; Cineast outbound PlayPilot redirect inaccessible; Filmoteket direct title ID unresolved. Editions differ in listed duration; verify before registration.
+- scenario_the_substance_2024 — Cineast: https://wherefree.online/movie/933260-the-substance/norway and https://sofatid.no/t/film/933260; latter treats library access as subscription. Provider title URL unresolved.
+
+Cineast's official help https://cineast.zendesk.com/hc/nb/articles/19460427926161-Koster-det-noe-%C3%A5-l%C3%A5ne-via-Cineasterna confirms that library-card access is free. Filmoteket https://filmoteket.no/faq confirms Norwegian IP restriction, local library lending limits and 48-hour viewing period. No direct route or playback confirmed in this audit. Registry unchanged at 325 rows, 222 registered free routes, 194 distinct free IDs.
