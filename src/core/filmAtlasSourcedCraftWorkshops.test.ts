@@ -2794,7 +2794,7 @@ test("Shared strategy evaluator covers all 17,442 combinations across 646 regist
 
 test("International authored depth covers every alternative for each enriched workshop", () => {
   const entries = Object.entries(internationalWorkshopDepth);
-  assert.equal(entries.length, 325);
+  assert.equal(entries.length, 328);
   for (const [id, depth] of entries) {
     assert.ok(depth);
     const workshop = SOURCE_BACKED_CASE_WORKSHOPS.find(w => w.scenarioId === id);
@@ -2819,5 +2819,22 @@ test("International authored depth covers every alternative for each enriched wo
     }) };
     assert.deepEqual(applyInternationalWorkshopDepth(bare), workshop);
     assert.deepEqual(getSourceBackedCaseWorkshop(id), workshop);
+  }
+});
+
+
+test("Revised world cinema alternatives are specific and distinct in all languages", () => {
+  const ids = ["bombon-casting","bombon-script","bombon-animal","lastlife-language","lastlife-space","lastlife-time","unknownpleasures-texture","unknownpleasures-schedule","unknownpleasures-transfer","shiri-budget","shiri-revision","shiri-credits","ahero-backstory","ahero-rehearsal","ahero-frame"];
+  const questions = SOURCE_BACKED_CASE_WORKSHOPS.flatMap(w => [...w.questions]).filter(q => ids.includes(q.id));
+  assert.equal(questions.length, 15);
+  for (const language of FILMWORK_LANGUAGES) {
+    const labels = questions.map(q => {
+      const alternative = q.options.find(o => o.id === "alternative-b");
+      assert.ok(alternative && q.bestSupportedOptionId !== alternative.id);
+      assert.equal(new Set(q.options.map(o => o.label[language])).size, 3);
+      assert.ok(alternative.consequence?.[language]);
+      return alternative.label[language];
+    });
+    assert.equal(new Set(labels).size, 15);
   }
 });

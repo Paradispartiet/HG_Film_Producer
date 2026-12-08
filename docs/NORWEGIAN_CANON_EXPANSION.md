@@ -307,3 +307,7 @@ Adds Capernaum, Where Is the Friend's House?, Kitchen Stories, Brothers, Dreams,
 ### International depth (4.2, batch 44)
 
 Adds RRR, Boy from Heaven, Bombón: El Perro, Last Life in the Universe, Unknown Pleasures, Shiri and A Hero. The international overlay covers 325 films, 1950 alternative-specific consequences, 325 reflection prompts and 325 reference strategies (10400 localized texts). Combined with 32 Norwegian canon workshops, this reaches 357/646 enriched workshops (2142 alternative-specific consequences). All 42 new alternative IDs checked against existing definitions; original questions, answer keys and sources preserved. Five workshops retain repeated generic alternative-b labels; consequences are individually authored, and label-specific editorial revision remains a follow-up. Runtime and independent language/editorial review pending. Remaining international workshops: 289.
+
+### International depth (4.2, batch 45)
+
+Adds Sátántangó, 4 Months, 3 Weeks and 2 Days, and Land of Mine. The international overlay covers 328 films, 1968 alternative-specific consequences and 10496 localized depth texts. Combined with 32 Norwegian canon workshops: 360/646 and 2160 consequences. Revises 15 generic alternative-b labels across Bombón: El Perro, Last Life in the Universe, Unknown Pleasures, Shiri and A Hero (60 localized labels), preserving answer IDs, ordering, recommended answers and sources. Adds targeted test. Previous CI cancelled; runtime and independent editorial/language/iPad review pending. Remaining international workshops: 286.
