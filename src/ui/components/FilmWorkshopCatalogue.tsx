@@ -212,7 +212,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   }
   function areaLabel(area: keyof typeof ui) { return ui[area]; }
 
-  if (selected) return <section className="film-info-catalogue film-workshop-catalogue">
+  if (selected) return <section className="film-info-catalogue film-workshop-catalogue" data-active-academy-workshop={selected.workshop.scenarioId}>
     <button type="button" className="filmverket-secondary-action" onClick={() => setSelectedId(null)}>← {ui.back}</button>
     <h2>{selected.title} ({selected.year})</h2>
     <p>{selected.directors.join(", ")}</p>
@@ -255,7 +255,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
 
     <FilmWorkshopPortfolio rows={portfolioRows} progress={saved.data} language={language} onOpen={openWorkshop} onMerge={incoming => save(current => mergeWorkshopPortfolioBackup(current, incoming, portfolioRows).progress)} />
     </div>
-    {enableNotebook && <div className="film-academy-module" data-academy-section="studio" hidden={!show("studio")}><FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} projects={projects} onProjectsChange={next=>{setProjects(next);setProjectTransferFailed(false);}} initialProjectId={studioProjectId} transferFailed={projectTransferFailed} /></div>}
+    {enableNotebook && <div className="film-academy-module" data-academy-section="studio" hidden={!show("studio")}><FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} projects={projects} onProjectsChange={next=>{setProjects(next);setProjectTransferFailed(false);}} initialProjectId={studioProjectId} onActiveProjectChange={setStudioProjectId} transferFailed={projectTransferFailed} /></div>}
     {enableNotebook && <div className="film-academy-module" data-academy-section="library" hidden={!show("library")}><FilmAcademyLibrary language={language} scenarios={scenarios} workshopRows={studyPlanRows} entries={filmLibrary} projects={projects} onChange={changeFilmLibrary} onOpenWorkshop={openWorkshop} {...(onOpenFilm?{onOpenFilm}:{})} failed={filmLibraryFailed}/></div>}
     {enableNotebook && <div className="film-academy-module" data-academy-section="calendar" hidden={!show("calendar")}><FilmAcademyCalendar language={language} scenarios={scenarios} rows={studyPlanRows} library={filmLibrary} plan={studyPlan} projects={projects} events={filmCalendar} onChange={changeFilmCalendar} onOpenWorkshop={openWorkshop} {...(onOpenFilm?{onOpenFilm}:{})} onStudio={()=>setAcademyView("studio")} failed={filmCalendarFailed}/></div>}
     <div className="film-academy-module" data-academy-section="study" hidden={!show("study")}>

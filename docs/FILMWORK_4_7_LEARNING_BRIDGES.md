@@ -12,3 +12,6 @@ Notebook-enabled canonical workshop pages offer an explicit project picker and t
 
 ## 4.7.4 — personal practical filmmaking exercises
 Five craft exercises combine with four format-specific contexts (20 combinations, four languages). Focus and canonical references prioritize relevant exercises; all five remain available. Reversible self-reported completion is saved in an optional validated project field and shown in the portfolio. No new local storage key, typed gameplay answers, scoring or media uploads. Four focused unit tests and an extended four-language browser regression cover isolation, reload and portfolio display. CI and physical iPad validation remain required.
+
+## 4.7.5 — release quality review
+The 4.7.4 revision passed full verification (1,351 core tests, production build and Studio Career lifecycle). Prior 4.7.3 Chromium and WebKit focused regressions stopped on a broad selector matching two workshop panels, not a failed craft answer assertion. Scope the focused regression to the explicitly identified active catalogue workshop; verify the actual portfolio reference and preserve active project selection on a studio → workshop → studio round trip. No deployment or changes to gameplay. All latest-revision CI checks and physical iPad review are still required before merge.

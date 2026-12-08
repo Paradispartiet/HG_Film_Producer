@@ -91,7 +91,8 @@ try{
    await filters.nth(1).click(); // camera
    assert.equal(await cards.count(),1);
    await cards.locator("button").click();
-   const panel=page.locator(".scenario-source-workshop");
+   const activeWorkshop=page.locator(".film-workshop-catalogue[data-active-academy-workshop]:visible");
+   const panel=activeWorkshop.locator(".scenario-source-workshop");
    await panel.waitFor({state:"visible"});
    const row=panel.locator(".scenario-source-workshop__question").nth(index);
    const choices=row.locator(".scenario-source-workshop__choice");
@@ -99,7 +100,7 @@ try{
    await choices.nth(supported).click();
    await row.locator(".scenario-source-workshop__feedback").waitFor({state:"visible"});
    assert.equal(await choices.nth(supported).getAttribute("aria-pressed"),"true");
-   await page.locator(".film-workshop-catalogue > button").first().click();
+   await activeWorkshop.locator(":scope > button").first().click();
    await review.waitFor({state:"visible"});
    assert.equal(await cards.count(),0);
    await page.reload({waitUntil:"domcontentloaded"});
@@ -169,7 +170,7 @@ try{
    await films.locator("button").click();
    await panel.waitFor({state:"visible"});
    assert.equal(await choices.nth(supported).getAttribute("aria-pressed"),"true");
-   await page.locator(".film-workshop-catalogue > button").first().click();
+   await activeWorkshop.locator(":scope > button").first().click();
    await timeline.waitFor({state:"visible"});
    assert.equal(await films.count(),1);
    const dimensions=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
@@ -209,7 +210,7 @@ try{
     assert.ok(best>=0);
     await panel.locator(".scenario-source-workshop__question").nth(i).locator(".scenario-source-workshop__choice").nth(best).click();
    }
-   await page.locator(".film-workshop-catalogue > button").first().click();
+   await activeWorkshop.locator(":scope > button").first().click();
    await dashboard.waitFor({state:"visible"});
    await selectView("goals");
    await goals.waitFor({state:"visible"});
@@ -240,17 +241,17 @@ try{
    await selectView("timeline");
    await timeline.locator("ol > li button").click();
    await panel.waitFor({state:"visible"});
-   const filmTitle=await page.locator(".film-workshop-catalogue h2").textContent();
-   await page.locator("[data-learning-film]").click();
+   const filmTitle=await activeWorkshop.locator("h2").textContent();
+   await activeWorkshop.locator("[data-learning-film]").click();
    const bridge=page.locator(".film-learning-bridge");
    await bridge.waitFor({state:"visible"});
    assert.equal(await bridge.locator("button").count(),3);
    await bridge.locator("[data-learning-destination=workshop]").click();
    await panel.waitFor({state:"visible"});
-   assert.equal(await page.locator(".film-workshop-catalogue h2").textContent(),filmTitle);
+   assert.equal(await activeWorkshop.locator("h2").textContent(),filmTitle);
    assert.equal(await choices.nth(supported).getAttribute("aria-pressed"),"true");
    assert.deepEqual(await readUntouched(),untouched);
-   await page.locator("[data-learning-film]").click();
+   await activeWorkshop.locator("[data-learning-film]").click();
    await bridge.locator("[data-learning-destination=school]").click();
    const cameraCount=workshop.questions.filter(q=>q.area==="camera").length;
    const editingSoundCount=workshop.questions.filter(q=>q.area==="editing"||q.area==="sound").length;
@@ -275,7 +276,7 @@ try{
    await selectView("timeline");
    await timeline.locator("ol > li button").click();
    await panel.waitFor({state:"visible"});
-   const transfer=page.locator(".film-workshop-project-bridge");
+   const transfer=activeWorkshop.locator(".film-workshop-project-bridge");
    const projectPicker=transfer.locator("[data-workshop-project]");
    const transferButton=transfer.locator("[data-workshop-transfer]");
    assert.equal(await transferButton.isEnabled(),false);
@@ -302,7 +303,11 @@ try{
    await selectView("portfolio");
    const portfolio=page.locator(".film-academy-portfolio");
    await portfolio.waitFor({state:"visible"});
-   assert.equal(await portfolio.locator("details").filter({has:page.locator("summary")}).count()>=1,true);
+   const transferredProject=portfolio.locator('[data-project-practice="transfer-target"]');
+   await transferredProject.locator("xpath=ancestor::details[1]/summary").click();
+   const projectCard=transferredProject.locator("xpath=ancestor::article[1]");
+   assert.equal(await projectCard.locator("button").count(),1);
+   assert.equal((await projectCard.locator("button").textContent()).trim(),filmTitle.trim());
    assert.deepEqual(await readUntouched(),afterTransfer);
    await selectView("studio");
    await studio.locator("[data-studio-project]").selectOption("transfer-target");
@@ -324,11 +329,19 @@ try{
    await selectView("studio");
    await studio.locator("[data-studio-project]").selectOption("transfer-target");
    assert.equal(await practice.locator("progress").getAttribute("value"),"1");
+   await studio.locator(".film-studio-references").first().locator("article button").first().click();
+   await panel.waitFor({state:"visible"});
+   assert.equal(await activeWorkshop.getAttribute("data-active-academy-workshop"),workshop.scenarioId);
+   await activeWorkshop.locator(":scope > button").first().click();
+   await studio.waitFor({state:"visible"});
+   assert.equal(await studio.locator("[data-studio-project]").inputValue(),"transfer-target");
+   assert.equal(await practice.locator("progress").getAttribute("value"),"1");
    await soundExercise.locator("summary").click();
    assert.equal(await completedBox.isChecked(),true);
    await selectView("portfolio");
    const projectPractice=portfolio.locator('[data-project-practice="transfer-target"]');
-   await projectPractice.locator("xpath=ancestor::details[1]/summary").click();
+   const practiceDetails=projectPractice.locator("xpath=ancestor::details[1]");
+   if(await practiceDetails.getAttribute("open")===null)await practiceDetails.locator("summary").click();
    assert.ok((await projectPractice.innerText()).startsWith("1/5"));
    await selectView("studio");
    await completedBox.uncheck();
