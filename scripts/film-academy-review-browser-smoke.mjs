@@ -639,6 +639,18 @@ try{
    assert.deepEqual((await projectStorage())[1].poster,posterSaved);
    await poster.locator("[data-reset-poster]").click();
    assert.equal((await projectStorage())[1].poster.palette,"format");
+   const pngSource=await page.evaluate(()=>{const c=document.createElement("canvas");c.width=20;c.height=30;const ctx=c.getContext("2d");ctx.fillStyle="#225588";ctx.fillRect(0,0,20,30);return c.toDataURL("image/png").split(",")[1];});
+   await poster.locator("[data-poster-file]").setInputFiles({name:"poster.png",mimeType:"image/png",buffer:Buffer.from(pngSource,"base64")});
+   await poster.locator("[data-apply-poster]").click();
+   assert.ok((await projectStorage())[1].poster.image.startsWith("data:image/jpeg;base64,"));
+   const posterDownload=page.waitForEvent("download");await poster.locator("[data-download-poster]").click();const posterFile=await posterDownload;
+   assert.equal(await posterFile.failure(),null);assert.equal(posterFile.suggestedFilename(),"filmwork-poster-transfer-target.png");
+   const png=await readFile(await posterFile.path());assert.equal(png.toString("hex",0,8),"89504e470d0a1a0a");assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),1800);
+   await studioSection("export");const presentation=studio.locator(".film-project-presentation");
+   await presentation.locator("[data-project-pitch]").fill("QA_PRIVATE_PITCH");await presentation.locator("[data-project-credits]").fill("QA_PRIVATE_CREDITS");
+   const presentationDownload=page.waitForEvent("download");await presentation.locator("[data-download-presentation]").click();const presentationFile=await presentationDownload;
+   const presentationRaw=await readFile(await presentationFile.path(),"utf8");assert.ok(presentationRaw.includes("QA_PRIVATE_PITCH")&&presentationRaw.includes("QA_PRIVATE_CREDITS"));
+   assert.equal((await projectStorage())[0].presentation,undefined);
    assert.deepEqual(errors,[]);
    console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}
