@@ -14,9 +14,9 @@ const copy={
 const craftCopy={nb:{editing:"Klipping",research:"Research og produksjon"},en:{editing:"Editing",research:"Research and production"},fr:{editing:"Montage",research:"Recherche et production"},pt:{editing:"Montagem",research:"Investigação e produção"}};
 type Row=InspirationFilm & {readonly directors:readonly string[]};
 
-export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChange}:{readonly rows:readonly Row[];readonly language:FilmWorkLanguage;readonly onOpen:(id:string)=>void;readonly projects:readonly FilmProject[];readonly onProjectsChange:(projects:readonly FilmProject[])=>void}){
+export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChange,initialProjectId="",transferFailed=false}:{readonly rows:readonly Row[];readonly language:FilmWorkLanguage;readonly onOpen:(id:string)=>void;readonly projects:readonly FilmProject[];readonly onProjectsChange:(projects:readonly FilmProject[])=>void;readonly initialProjectId?:string;readonly transferFailed?:boolean}){
  const ui=copy[language];
- const [active,setActive]=useState("");
+ const [active,setActive]=useState(initialProjectId);
  const [format,setFormat]=useState<ProjectFormat>("short");
  const [query,setQuery]=useState("");
  const [candidate,setCandidate]=useState("");
@@ -40,7 +40,7 @@ export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChan
  }
  return <section className="film-workshop-progress film-personal-studio"><h3>{ui.title}</h3><p>{ui.intro}</p><p className="film-workshop-notice">{ui.local}</p>
  <div className="film-study-picker"><label>{ui.format}<select value={format} onChange={e=>{const v=PROJECT_FORMATS.find(f=>f===e.target.value);if(v)setFormat(v);}}>{PROJECT_FORMATS.map(f=><option key={f} value={f}>{ui[f]}</option>)}</select></label><button type="button" className="filmverket-secondary-action" disabled={projects.length>=MAX_PROJECTS} onClick={()=>{const id="p_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,10);persist(addFilmProject(projects,id,format));setActive(id);setConfirmDelete(false);setCandidate("");}}>{ui.create} ({projects.length}/{MAX_PROJECTS})</button></div>
- {projects.length>0&&<label className="film-study-picker">{ui.project}<select value={selected?.id??""} onChange={e=>{setActive(e.target.value);setConfirmDelete(false);setCandidate("");}}>{projects.map((p,i)=><option key={p.id} value={p.id}>{ui.project} {i+1} · {ui[p.format]}</option>)}</select></label>}
+ {projects.length>0&&<label className="film-study-picker">{ui.project}<select data-studio-project="true" value={selected?.id??""} onChange={e=>{setActive(e.target.value);setConfirmDelete(false);setCandidate("");}}>{projects.map((p,i)=><option key={p.id} value={p.id}>{ui.project} {i+1} · {ui[p.format]}</option>)}</select></label>}
  {!selected?<p>{ui.none}</p>:<>
  <div className="film-study-picker"><label>{ui.phase}<select value={selected.phase} onChange={e=>{const phase=PROJECT_PHASES.find(p=>p===e.target.value);if(phase)edit({phase});}}>{PROJECT_PHASES.map(p=><option key={p} value={p}>{ui[p]}</option>)}</select></label></div>
  <h4>{ui.focus}</h4><div className="film-guide-filters">{WORKSHOP_AREAS.map(a=><button type="button" key={a} aria-pressed={selected.areas.includes(a)} onClick={()=>edit({areas:selected.areas.includes(a)?selected.areas.filter(x=>x!==a):[...selected.areas,a]})}>{craft(a)}</button>)}</div>
@@ -52,5 +52,5 @@ export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChan
  <FilmAcademyCapstone key={selected.id} project={selected} language={language} rows={rows} onOpen={onOpen} onChange={capstone=>edit({capstone})}/>
  <button type="button" className="filmverket-secondary-action" onClick={exportPlan}>{ui.export}</button>{exportFailed&&<p role="alert">{ui.downloadError}</p>}
  <div className="film-guide-filters">{confirmDelete?<><button type="button" onClick={()=>{persist(projects.filter(p=>p.id!==selected.id));setActive("");setConfirmDelete(false);setCandidate("");}}>{ui.confirm}</button><button type="button" onClick={()=>setConfirmDelete(false)}>{ui.cancel}</button></>:<button type="button" onClick={()=>setConfirmDelete(true)}>{ui.del}</button>}</div>
- </>}{failed&&<p role="alert">{ui.failed}</p>}</section>;
+ </>}{(failed||transferFailed)&&<p role="alert">{ui.failed}</p>}</section>;
 }

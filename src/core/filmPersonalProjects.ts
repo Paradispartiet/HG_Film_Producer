@@ -51,3 +51,10 @@ export function recommendProjectReferences<T extends InspirationFilm>(project: F
     .sort((a,b)=>b.score-a.score || a.f.year-b.f.year || a.f.title.localeCompare(b.f.title) || a.f.workshopId.localeCompare(b.f.workshopId))
     .slice(0,Math.max(0,limit)).map(x=>x.f);
 }
+
+/** Attach an explicitly selected canonical workshop reference without changing other projects. */
+export function attachWorkshopReference(projects: readonly FilmProject[], projectId: string, workshopId: string): readonly FilmProject[] {
+  const project = projects.find(p => p.id === projectId);
+  if (!project || !safeId(workshopId) || project.references.includes(workshopId) || project.references.length >= MAX_REFERENCES) return projects;
+  return updateFilmProject(projects, projectId, {references: [...project.references, workshopId]});
+}

@@ -263,6 +263,47 @@ try{
    await page.locator(".film-history-book-reader").waitFor({state:"visible"});
    const chapterId=new URL(page.url()).hash.split("/")[3];
    if(chapterId) assert.equal(await page.locator(".film-history-book-reader").getAttribute("data-history-chapter"),decodeURIComponent(chapterId));
+   // Transfer an existing canonical reference to a second, explicitly chosen project.
+   await page.evaluate(()=>{
+    const key="hg_filmwork_personal_projects_v1";
+    const projects=JSON.parse(localStorage.getItem(key)??"[]");
+    localStorage.setItem(key,JSON.stringify([...projects,{id:"transfer-target",format:"feature",phase:"planning",areas:["sound"],references:[]}]));
+   });
+   await page.goto(new URL("#/atlas",site).href,{waitUntil:"domcontentloaded"});
+   await page.reload({waitUntil:"domcontentloaded"});
+   await openReview();
+   await selectView("timeline");
+   await timeline.locator("ol > li button").click();
+   await panel.waitFor({state:"visible"});
+   const transfer=page.locator(".film-workshop-project-bridge");
+   const projectPicker=transfer.locator("[data-workshop-project]");
+   const transferButton=transfer.locator("[data-workshop-transfer]");
+   assert.equal(await transferButton.isEnabled(),false);
+   assert.equal(await projectPicker.locator('option[value="QA_SECRET_PROJECT_ID"]').isDisabled(),true);
+   const beforeTransfer=await readUntouched();
+   const beforeProgress=await page.evaluate(()=>localStorage.getItem("hg_filmwork_workshop_progress_v1"));
+   await projectPicker.selectOption("transfer-target");
+   await transferButton.click();
+   const studio=page.locator(".film-personal-studio");
+   await studio.waitFor({state:"visible"});
+   assert.equal(await studio.locator("[data-studio-project]").inputValue(),"transfer-target");
+   const afterTransfer=await readUntouched();
+   const beforeProjects=JSON.parse(beforeTransfer.hg_filmwork_personal_projects_v1);
+   const afterProjects=JSON.parse(afterTransfer.hg_filmwork_personal_projects_v1);
+   assert.deepEqual(afterProjects,[beforeProjects[0],{...beforeProjects[1],references:[workshop.scenarioId]}]);
+   assert.equal(afterTransfer.hg_filmwork_film_notes_v1,beforeTransfer.hg_filmwork_film_notes_v1);
+   assert.equal(afterTransfer.hg_filmwork_academy_weekly_plan_v1,beforeTransfer.hg_filmwork_academy_weekly_plan_v1);
+   assert.equal(await page.evaluate(()=>localStorage.getItem("hg_filmwork_workshop_progress_v1")),beforeProgress);
+   await page.reload({waitUntil:"domcontentloaded"});
+   await openReview();
+   await selectView("studio");
+   await studio.locator("[data-studio-project]").selectOption("transfer-target");
+   assert.equal(await studio.locator(".film-studio-references").first().locator("article").count(),1);
+   await selectView("portfolio");
+   const portfolio=page.locator(".film-academy-portfolio");
+   await portfolio.waitFor({state:"visible"});
+   assert.equal(await portfolio.locator("details").filter({has:page.locator("summary")}).count()>=1,true);
+   assert.deepEqual(await readUntouched(),afterTransfer);
    assert.deepEqual(errors,[]);
    console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}

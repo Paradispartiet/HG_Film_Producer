@@ -6,3 +6,6 @@ The existing four-language Chromium/WebKit regression is extended with film → 
 
 ## 4.7.2
 Separate the new bridge button class from existing production-case actions to preserve the fresh Studio Career test's selector. Explicit history chapter links use existing references; school course links use camera/editing/sound question areas only, with general fallback for unsupported areas. Candidate chapter metadata is reused. New chapter/course hashes preserve plain section URLs. No storage or scoring changes. CI and physical iPad validation still required.
+
+## 4.7.3 — workshop to personal project
+Notebook-enabled canonical workshop pages offer an explicit project picker and transfer action. The existing reference ID is attached only to the chosen project and opens that project in My film studio. Already attached and full projects are disabled; no project is created implicitly. The existing portfolio reflects the reference automatically. No automatic craft changes, no scoring changes, no new storage key, and no copy of private reflections. Local storage failures are shown in the studio. Two focused unit cases and an extended four-language Chromium/WebKit transfer/reload regression are included; CI and physical iPad verification remain required.
