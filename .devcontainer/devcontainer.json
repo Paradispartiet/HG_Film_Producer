@@ -1,13 +1,19 @@
 {
-  "name": "HG Film Producer",
-  "features": {
-    "ghcr.io/devcontainers/features/github-cli:1": {}
+  "name": "FilmWork 4.7.5 isolated iPad preview",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "npm ci && npm run build:ui",
+  "postStartCommand": "bash .devcontainer/start-filmwork-preview.sh",
+  "forwardPorts": [
+    4173
+  ],
+  "portsAttributes": {
+    "4173": {
+      "label": "FilmWork 4.7.5",
+      "onAutoForward": "openBrowser",
+      "protocol": "http"
+    }
   },
-  "containerEnv": {
-    "NODE_EXTRA_CA_CERTS": "/etc/ssl/certs/ca-certificates.crt",
-    "SSL_CERT_FILE": "/etc/ssl/certs/ca-certificates.crt",
-    "PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT": "180000"
-  },
-  "postCreateCommand": "bash .devcontainer/setup-tools.sh",
-  "postStartCommand": "bash .devcontainer/ensure-gh.sh"
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  }
 }
