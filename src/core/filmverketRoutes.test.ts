@@ -71,3 +71,11 @@ test("compares routes including selected films", () => {
     false,
   );
 });
+
+ test("round trips chapter and school course routes without altering section routes", () => {
+  assert.deepEqual(parseFilmverketHash(formatFilmverketHash({section:"history",chapterId:"motion-before-cinema"})),{section:"history",chapterId:"motion-before-cinema"});
+  assert.deepEqual(parseFilmverketHash(formatFilmverketHash({section:"school",courseId:"editingSound"})),{section:"school",courseId:"editingSound"});
+  assert.deepEqual(parseFilmverketHash("#/school/course/unknown"),{section:"school"});
+  assert.equal(filmverketRoutesEqual({section:"history"},{section:"history",chapterId:"motion-before-cinema"}),false);
+  assert.equal(filmverketRoutesEqual({section:"school",courseId:"camera"},{section:"school",courseId:"editingSound"}),false);
+});

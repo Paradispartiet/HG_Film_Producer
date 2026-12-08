@@ -1,3 +1,4 @@
+import { getSourceBackedCaseWorkshop } from "../data/scenarioProductionSourceWorkshops";
 import { FilmWorkshopCatalogue, WORKSHOP_TITLE } from "./FilmWorkshopCatalogue";
 import { FilmInfoPanel } from "./FilmInfoPanel";
 import { FilmInfoCatalogue, FILM_GUIDE_TITLE } from "./FilmInfoCatalogue";
@@ -24,6 +25,9 @@ import { FILM_STUDY_COPY } from "../../core/filmStudyCopy";
 import { ScenarioFilmStudyPanel } from "./ScenarioFilmStudyPanel";
 import { FilmAtlasTimeline } from "./FilmAtlasTimeline";
 import { FilmverketKnowledgeShell } from "./FilmverketKnowledgeShell";
+import { findFilmHistoryChapterForFilm, filmHistoryBookChapters } from "../../core/filmHistoryBook";
+import { schoolCourseForWorkshop } from "../../core/filmLearningBridge";
+import { FilmLearningBridge } from "./FilmLearningBridge";
 import { FilmStudyCandidatePage, candidateLinkLabel } from "./FilmStudyCandidatePage";
 import { getFilmStudyCandidateBySlug, getFilmStudyCandidates } from "../data/filmStudyCandidates";
 
@@ -108,7 +112,7 @@ export function FilmAtlasExperience({
   return (
     <FilmverketKnowledgeShell activeSection="atlas" onNavigate={navigateSection}>
       {candidateRoute ? (
-        <FilmStudyCandidatePage key={candidateRoute.candidateId} candidate={candidateRoute} language={language} onBack={() => navigate({ section: "atlas" })} onHistory={() => navigate({ section: "history" })} />
+        <FilmStudyCandidatePage key={candidateRoute.candidateId} candidate={candidateRoute} language={language} onBack={() => navigate({ section: "atlas" })} onHistory={() => { const chapter = filmHistoryBookChapters.find(c => c.number === candidateRoute.book.chapter); navigate(chapter ? {section:"history",chapterId:chapter.id} : {section:"history"}); }} onSchool={() => {const courseId = schoolCourseForWorkshop(candidateRoute.questions); navigate(courseId ? {section:"school",courseId} : {section:"school"}); }} />
       ) : missingFilm ? (
         <main className="filmverket-page film-route-not-found">
           <span className="filmverket-kicker">{copy.notFound.kicker}</span>
@@ -124,6 +128,8 @@ export function FilmAtlasExperience({
           onChangeTab={setActiveTab}
           onOpenHistory={() => navigate({ section: "history" })}
           onOpenSchool={() => navigate({ section: "school" })}
+          onOpenFilmHistory={(scenario) => {const chapter = findFilmHistoryChapterForFilm(scenario.id,scenario.film.title,scenario.film.year); navigate(chapter ? {section:"history",chapterId:chapter.id} : {section:"history"});}}
+          onOpenFilmSchool={(scenario) => {const courseId = schoolCourseForWorkshop(getSourceBackedCaseWorkshop(scenario.id)?.questions ?? []); navigate(courseId ? {section:"school",courseId} : {section:"school"});}}
           onOpenDirector={(scenario) => navigate({ section: "director", filmSlug: getScenarioSlug(scenario) })}
           onPlayCase={onProductionCases}
           onOpenCandidate={(slug) => { setActiveTab("analysis"); navigate({ section: "atlas", filmSlug: slug }); }}
@@ -143,6 +149,8 @@ function FilmAtlas({
   onChangeTab,
   onOpenHistory,
   onOpenSchool,
+  onOpenFilmHistory,
+  onOpenFilmSchool,
   onOpenDirector,
   onPlayCase,
   onOpenCandidate,
@@ -156,6 +164,8 @@ function FilmAtlas({
   readonly onChangeTab: (tab: AtlasTab) => void;
   readonly onOpenHistory: () => void;
   readonly onOpenSchool: () => void;
+  readonly onOpenFilmHistory: (scenario: FilmScenarioSeed) => void;
+  readonly onOpenFilmSchool: (scenario: FilmScenarioSeed) => void;
   readonly onOpenDirector: (scenario: FilmScenarioSeed) => void;
   readonly onPlayCase: () => void;
   readonly onOpenCandidate: (slug: string) => void;
@@ -164,6 +174,7 @@ function FilmAtlas({
   readonly selectedScenario: FilmScenarioSeed;
 }) {
   const copy = FILM_ATLAS_COPY[language];
+  const [initialWorkshopId, setInitialWorkshopId] = useState<string>();
   const [query, setQuery] = useState("");
   const [genre, setGenre] = useState("all");
   const [sortOrder, setSortOrder] = useState<FilmAtlasSortId>("catalogue");
@@ -193,11 +204,11 @@ function FilmAtlas({
       <nav className="film-atlas-tabs" aria-label={copy.viewsAria}>
         <button className={activeTab === "analysis" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("analysis")} type="button">{copy.tabs.analysis}</button>
         <button className={activeTab === "guide" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("guide")} type="button">{FILM_GUIDE_TITLE[language]}</button>
-        <button aria-pressed={activeTab === "workshops"} className={activeTab === "workshops" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("workshops")} type="button">{WORKSHOP_TITLE[language]}</button>
+        <button aria-pressed={activeTab === "workshops"} className={activeTab === "workshops" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => { setInitialWorkshopId(undefined); onChangeTab("workshops"); }} type="button">{WORKSHOP_TITLE[language]}</button>
         <button className={activeTab === "timeline" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("timeline")} type="button">{copy.tabs.timeline}</button>
       </nav>
       {activeTab === "workshops" ? (
-        <FilmWorkshopCatalogue scenarios={scenarios} language={language} onOpenFilm={onSelectFilm} enableNotebook onOpenHistory={onOpenHistory} onOpenSchool={onOpenSchool} />
+        <FilmWorkshopCatalogue scenarios={scenarios} language={language} onOpenFilm={onSelectFilm} enableNotebook {...(initialWorkshopId ? {initialWorkshopId} : {})} onOpenHistory={onOpenHistory} onOpenSchool={onOpenSchool} />
       ) : activeTab === "guide" ? (
         <FilmInfoCatalogue scenarios={scenarios} language={language} onOpen={onOpenCandidate} />
       ) : activeTab === "timeline" ? (
@@ -220,17 +231,20 @@ function FilmAtlas({
               {filteredScenarios.length === 0 && <p className="atlas-no-results">{copy.noResults}</p>}
             </div>
           </aside>
-          <FilmAnalysisPage brief={brief} language={language} onOpenDirector={() => onOpenDirector(selectedScenario)} onPlayCase={onPlayCase} onSelectFilm={onSelectFilm} scenario={selectedScenario} scenarios={scenarios} />
+          <FilmAnalysisPage brief={brief} language={language} onOpenHistory={() => onOpenFilmHistory(selectedScenario)} onOpenSchool={() => onOpenFilmSchool(selectedScenario)} onOpenWorkshop={(id) => { setInitialWorkshopId(id); onChangeTab("workshops"); window.scrollTo({top: 0, behavior: "auto"}); }} onOpenDirector={() => onOpenDirector(selectedScenario)} onPlayCase={onPlayCase} onSelectFilm={onSelectFilm} scenario={selectedScenario} scenarios={scenarios} />
         </section>
       )}
     </main>
   );
 }
 
-function FilmAnalysisPage({ brief, language, onOpenDirector, onPlayCase, onSelectFilm, scenario, scenarios }: {
+function FilmAnalysisPage({ brief, language, onOpenDirector, onPlayCase, onSelectFilm, scenario, scenarios, onOpenHistory, onOpenSchool, onOpenWorkshop }: {
   readonly brief: ScenarioProductionBrief;
   readonly language: FilmWorkLanguage;
   readonly onOpenDirector: () => void;
+  readonly onOpenHistory: () => void;
+  readonly onOpenSchool: () => void;
+  readonly onOpenWorkshop: (id: string) => void;
   readonly onPlayCase: () => void;
   readonly onSelectFilm: (scenario: FilmScenarioSeed) => void;
   readonly scenario: FilmScenarioSeed;
@@ -242,6 +256,7 @@ function FilmAnalysisPage({ brief, language, onOpenDirector, onPlayCase, onSelec
   const previousFilm = historicalIndex > 0 ? sorted[historicalIndex - 1] : undefined;
   const nextFilm = historicalIndex >= 0 && historicalIndex < sorted.length - 1 ? sorted[historicalIndex + 1] : undefined;
   const [copied, setCopied] = useState(false);
+  const workshop = getSourceBackedCaseWorkshop(scenario.id);
 
   async function copyFilmLink() {
     try {
@@ -258,6 +273,7 @@ function FilmAnalysisPage({ brief, language, onOpenDirector, onPlayCase, onSelec
       <header className="film-analysis-hero"><div className="film-analysis-index" aria-hidden="true">{String(Math.max(1, historicalIndex + 1)).padStart(3, "0")}</div><div className="film-analysis-title"><span>{scenario.film.year} · {scenario.film.runtime_mins > 0 ? `${scenario.film.runtime_mins} min` : copy.runtimeNotRegistered}</span><h2>{scenario.film.title}</h2>{scenario.film.original_title && scenario.film.original_title !== scenario.film.title && <p className="film-original-title">{scenario.film.original_title}</p>}<p>{scenario.film.directors.join(", ") || copy.directorNotRegistered}</p></div><div className="film-analysis-rating"><small>{copy.catalogueRating}</small><strong>{scenario.film.imdb_rating > 0 ? scenario.film.imdb_rating.toFixed(1) : "—"}</strong><span>/ 10</span></div></header>
       <div className="film-analysis-tags">{scenario.film.genres.map((item) => <span key={item}>{presentFilmGenreLabel(language, item)}</span>)}<span>{getFilmAtlasVerificationLabel(language, brief.verificationStatus)}</span></div>
       <p className="film-analysis-logline">{presentFilmCaseContent(language, brief.briefType, brief.scenarioId, brief.logline)}</p>
+      <FilmLearningBridge language={language} onHistory={onOpenHistory} onSchool={onOpenSchool} {...(workshop ? {onWorkshop: () => onOpenWorkshop(workshop.scenarioId)} : {})} />
       <FilmInfoPanel filmId={scenario.id} title={scenario.film.title} year={scenario.film.year} language={language} />
       <section className="film-analysis-overview-grid"><AnalysisList title={copy.analysis.genreConstruction} items={brief.genreTargets.map((item) => presentFilmCaseContent(language, brief.briefType, brief.scenarioId, item))} /><AnalysisList title={copy.analysis.toneAndAffect} items={brief.toneTargets.map((item) => presentFilmCaseContent(language, brief.briefType, brief.scenarioId, item))} /></section>
       <section className="film-craft-grid">{craftLenses.map((lens) => <AnalysisList key={lens.id} title={copy.analysis.craftLenses[lens.id]} items={brief[lens.briefKey].map((item) => presentFilmCaseContent(language, brief.briefType, brief.scenarioId, item))} />)}</section>

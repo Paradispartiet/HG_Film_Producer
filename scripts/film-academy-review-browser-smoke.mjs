@@ -91,15 +91,24 @@ try{
    await filters.nth(1).click(); // camera
    assert.equal(await cards.count(),1);
    await cards.locator("button").click();
-   const panel=page.locator(".scenario-source-workshop");
-   await panel.waitFor({state:"visible"});
+   const activeWorkshop=page.locator(".film-workshop-catalogue[data-active-academy-workshop]:visible");
+   const panel=activeWorkshop.locator(".scenario-source-workshop");
+   async function assertActiveWorkshop(){
+    await activeWorkshop.waitFor({state:"visible"});
+    assert.equal(await activeWorkshop.getAttribute("data-active-academy-workshop"),workshop.scenarioId);
+    assert.equal(await page.locator(".scenario-source-workshop").count(),1,"Exactly one workshop panel must be mounted");
+    assert.equal(await panel.count(),1);
+    assert.equal(await activeWorkshop.locator(".film-workshop-project-bridge").count(),1);
+    await panel.waitFor({state:"visible"});
+   }
+   await assertActiveWorkshop();
    const row=panel.locator(".scenario-source-workshop__question").nth(index);
    const choices=row.locator(".scenario-source-workshop__choice");
    assert.equal(await choices.nth(other).getAttribute("aria-pressed"),"true");
    await choices.nth(supported).click();
    await row.locator(".scenario-source-workshop__feedback").waitFor({state:"visible"});
    assert.equal(await choices.nth(supported).getAttribute("aria-pressed"),"true");
-   await page.locator(".film-workshop-catalogue > button").first().click();
+   await activeWorkshop.locator(":scope > button").first().click();
    await review.waitFor({state:"visible"});
    assert.equal(await cards.count(),0);
    await page.reload({waitUntil:"domcontentloaded"});
@@ -167,9 +176,9 @@ try{
    assert.equal(await films.count(),1);
    assert.ok(!(await timeline.innerText()).includes("QA_SECRET_"));
    await films.locator("button").click();
-   await panel.waitFor({state:"visible"});
+   await assertActiveWorkshop();
    assert.equal(await choices.nth(supported).getAttribute("aria-pressed"),"true");
-   await page.locator(".film-workshop-catalogue > button").first().click();
+   await activeWorkshop.locator(":scope > button").first().click();
    await timeline.waitFor({state:"visible"});
    assert.equal(await films.count(),1);
    const dimensions=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
@@ -203,13 +212,13 @@ try{
    await selectView("timeline");
    await timeline.waitFor({state:"visible"});
    await films.locator("button").click();
-   await panel.waitFor({state:"visible"});
+   await assertActiveWorkshop();
    for(const [i,question] of workshop.questions.entries()){
     const best=question.options.findIndex(o=>o.id===question.bestSupportedOptionId);
     assert.ok(best>=0);
     await panel.locator(".scenario-source-workshop__question").nth(i).locator(".scenario-source-workshop__choice").nth(best).click();
    }
-   await page.locator(".film-workshop-catalogue > button").first().click();
+   await activeWorkshop.locator(":scope > button").first().click();
    await dashboard.waitFor({state:"visible"});
    await selectView("goals");
    await goals.waitFor({state:"visible"});
@@ -236,6 +245,120 @@ try{
    assert.equal(updatedReport.current.completed,1);
    assert.equal(updatedReport.current.answered,workshop.questions.length);
    assert.equal(updatedReport.current.explored,1);
+   // Analysis -> same canonical workshop -> analysis; persisted choices must survive.
+   await selectView("timeline");
+   await timeline.locator("ol > li button").click();
+   await assertActiveWorkshop();
+   const filmTitle=await activeWorkshop.locator("h2").textContent();
+   await activeWorkshop.locator("[data-learning-film]").click();
+   const bridge=page.locator(".film-learning-bridge");
+   await bridge.waitFor({state:"visible"});
+   assert.equal(await bridge.locator("button").count(),3);
+   await bridge.locator("[data-learning-destination=workshop]").click();
+   await assertActiveWorkshop();
+   assert.equal(await activeWorkshop.locator("h2").textContent(),filmTitle);
+   assert.equal(await choices.nth(supported).getAttribute("aria-pressed"),"true");
+   assert.deepEqual(await readUntouched(),untouched);
+   await activeWorkshop.locator("[data-learning-film]").click();
+   await bridge.locator("[data-learning-destination=school]").click();
+   const cameraCount=workshop.questions.filter(q=>q.area==="camera").length;
+   const editingSoundCount=workshop.questions.filter(q=>q.area==="editing"||q.area==="sound").length;
+   await page.waitForURL("**/#/school/course/"+(cameraCount>=editingSoundCount?"camera":"editingSound"));
+   await page.locator(".school-course-selector").waitFor({state:"visible"});
+   await page.goBack();
+   await bridge.waitFor({state:"visible"});
+   await bridge.locator("[data-learning-destination=history]").click();
+   await page.waitForURL(/#\/history(?:\/chapter\/[^/]+)?$/);
+   await page.locator(".film-history-book-reader").waitFor({state:"visible"});
+   const chapterId=new URL(page.url()).hash.split("/")[3];
+   if(chapterId) assert.equal(await page.locator(".film-history-book-reader").getAttribute("data-history-chapter"),decodeURIComponent(chapterId));
+   // Transfer an existing canonical reference to a second, explicitly chosen project.
+   await page.evaluate(()=>{
+    const key="hg_filmwork_personal_projects_v1";
+    const projects=JSON.parse(localStorage.getItem(key)??"[]");
+    localStorage.setItem(key,JSON.stringify([...projects,{id:"transfer-target",format:"feature",phase:"planning",areas:["sound"],references:[]}]));
+   });
+   await page.goto(new URL("#/atlas",site).href,{waitUntil:"domcontentloaded"});
+   await page.reload({waitUntil:"domcontentloaded"});
+   await openReview();
+   await selectView("timeline");
+   await timeline.locator("ol > li button").click();
+   await assertActiveWorkshop();
+   const transfer=activeWorkshop.locator(".film-workshop-project-bridge");
+   const projectPicker=transfer.locator("[data-workshop-project]");
+   const transferButton=transfer.locator("[data-workshop-transfer]");
+   assert.equal(await transferButton.isEnabled(),false);
+   // An option inside a wrapping label can be retargeted to the enabled
+   // select by Playwright's isDisabled(). Inspect the native option itself.
+   assert.equal(await projectPicker.locator('option[value="QA_SECRET_PROJECT_ID"]').evaluate(option=>option.disabled),true,
+    "The already-linked project must not be an available transfer target");
+   assert.equal(await projectPicker.locator('option[value="transfer-target"]').evaluate(option=>option.disabled),false,
+    "The unlinked project must remain an available transfer target");
+   const beforeTransfer=await readUntouched();
+   const beforeProgress=await page.evaluate(()=>localStorage.getItem("hg_filmwork_workshop_progress_v1"));
+   await projectPicker.selectOption("transfer-target");
+   await transferButton.click();
+   const studio=page.locator(".film-personal-studio");
+   await studio.waitFor({state:"visible"});
+   assert.equal(await studio.locator("[data-studio-project]").inputValue(),"transfer-target");
+   const afterTransfer=await readUntouched();
+   const beforeProjects=JSON.parse(beforeTransfer.hg_filmwork_personal_projects_v1);
+   const afterProjects=JSON.parse(afterTransfer.hg_filmwork_personal_projects_v1);
+   assert.deepEqual(afterProjects,[beforeProjects[0],{...beforeProjects[1],references:[workshop.scenarioId]}]);
+   assert.equal(afterTransfer.hg_filmwork_film_notes_v1,beforeTransfer.hg_filmwork_film_notes_v1);
+   assert.equal(afterTransfer.hg_filmwork_academy_weekly_plan_v1,beforeTransfer.hg_filmwork_academy_weekly_plan_v1);
+   assert.equal(await page.evaluate(()=>localStorage.getItem("hg_filmwork_workshop_progress_v1")),beforeProgress);
+   await page.reload({waitUntil:"domcontentloaded"});
+   await openReview();
+   await selectView("studio");
+   await studio.locator("[data-studio-project]").selectOption("transfer-target");
+   assert.equal(await studio.locator(".film-studio-references").first().locator("article").count(),1);
+   await selectView("portfolio");
+   const portfolio=page.locator(".film-academy-portfolio");
+   await portfolio.waitFor({state:"visible"});
+   const transferredProject=portfolio.locator('[data-project-practice="transfer-target"]');
+   await transferredProject.locator("xpath=ancestor::details[1]/summary").click();
+   const projectCard=transferredProject.locator("xpath=ancestor::article[1]");
+   assert.equal(await projectCard.locator("button").count(),1);
+   assert.equal((await projectCard.locator("button").textContent()).trim(),filmTitle.trim());
+   assert.deepEqual(await readUntouched(),afterTransfer);
+   await selectView("studio");
+   await studio.locator("[data-studio-project]").selectOption("transfer-target");
+   const practice=studio.locator(".film-project-practice");
+   await practice.waitFor({state:"visible"});
+   assert.equal(await practice.locator("details").count(),5);
+   const soundExercise=practice.locator('[data-practice-area="sound"]');
+   await soundExercise.locator("summary").click();
+   const completedBox=soundExercise.locator("input[type=checkbox]");
+   await completedBox.check();
+   assert.equal(await practice.locator("progress").getAttribute("value"),"1");
+   const practiceSaved=await readUntouched();
+   assert.deepEqual(JSON.parse(practiceSaved.hg_filmwork_personal_projects_v1),[afterProjects[0],{...afterProjects[1],practiceCompleted:["sound"]}]);
+   assert.equal(practiceSaved.hg_filmwork_film_notes_v1,afterTransfer.hg_filmwork_film_notes_v1);
+   assert.equal(practiceSaved.hg_filmwork_academy_weekly_plan_v1,afterTransfer.hg_filmwork_academy_weekly_plan_v1);
+   assert.equal(await page.evaluate(()=>localStorage.getItem("hg_filmwork_workshop_progress_v1")),beforeProgress);
+   await page.reload({waitUntil:"domcontentloaded"});
+   await openReview();
+   await selectView("studio");
+   await studio.locator("[data-studio-project]").selectOption("transfer-target");
+   assert.equal(await practice.locator("progress").getAttribute("value"),"1");
+   await studio.locator(".film-studio-references").first().locator("article button").first().click();
+   await assertActiveWorkshop();
+   assert.equal(await activeWorkshop.getAttribute("data-active-academy-workshop"),workshop.scenarioId);
+   await activeWorkshop.locator(":scope > button").first().click();
+   await studio.waitFor({state:"visible"});
+   assert.equal(await studio.locator("[data-studio-project]").inputValue(),"transfer-target");
+   assert.equal(await practice.locator("progress").getAttribute("value"),"1");
+   await soundExercise.locator("summary").click();
+   assert.equal(await completedBox.isChecked(),true);
+   await selectView("portfolio");
+   const projectPractice=portfolio.locator('[data-project-practice="transfer-target"]');
+   const practiceDetails=projectPractice.locator("xpath=ancestor::details[1]");
+   if(await practiceDetails.getAttribute("open")===null)await practiceDetails.locator("summary").click();
+   assert.ok((await projectPractice.innerText()).startsWith("1/5"));
+   await selectView("studio");
+   await completedBox.uncheck();
+   assert.equal(await practice.locator("progress").getAttribute("value"),"0");
    assert.deepEqual(errors,[]);
    console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}

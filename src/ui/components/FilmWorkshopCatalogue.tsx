@@ -21,6 +21,7 @@ import { PROJECTS_KEY, parseFilmProjects, type FilmProject } from "../../core/fi
 import { FilmAcademyDashboard } from "./FilmAcademyDashboard";
 import { academyShows, buildAcademySummary, type AcademyView } from "../../core/filmAcademy";
 import { FilmPersonalStudio } from "./FilmPersonalStudio";
+import { FilmWorkshopProjectBridge } from "./FilmWorkshopProjectBridge";
 import { FilmStudyWorkspace } from "./FilmStudyWorkspace";
 import { FilmAcademyHandbook } from "./FilmAcademyHandbook";
 import { FilmAcademyLibrary } from "./FilmAcademyLibrary";
@@ -81,11 +82,12 @@ function loadInterests(): WorkshopArea[] {
 const PAGE_SIZE = 48;
 const initialFilters = { query: "", decade: "all", area: "all", director: "all" };
 
-export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initialArea, enableNotebook = false, onOpenHistory, onOpenSchool }: {
+export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initialArea, initialWorkshopId, enableNotebook = false, onOpenHistory, onOpenSchool }: {
   readonly scenarios: readonly FilmScenarioSeed[];
   readonly language: FilmWorkLanguage;
   readonly onOpenFilm?: (scenario: FilmScenarioSeed) => void;
   readonly initialArea?: WorkshopArea;
+  readonly initialWorkshopId?: string;
   readonly enableNotebook?: boolean;
   readonly onOpenHistory?: () => void;
   readonly onOpenSchool?: () => void;
@@ -119,7 +121,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const [progressFilter, setProgressFilter] = useState<WorkshopStatus | "all">("all");
   const [filters, setFilters] = useState(() => ({ ...initialFilters, area: initialArea ?? "all" }));
   const [limit, setLimit] = useState(PAGE_SIZE);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(initialWorkshopId ?? null);
   const [academyView, setAcademyView] = useState<AcademyView>("overview");
   const [studyPlan,setStudyPlan] = useState<StudyPlan|null>(()=>{try{return enableNotebook?parseStudyPlan(window.localStorage.getItem(STUDY_PLAN_KEY)):null;}catch{return null;}});
   const [studyPlanFailed,setStudyPlanFailed] = useState(false);
@@ -129,6 +131,8 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   function chooseSpecialization(area:WorkshopArea){setSpecialization(area);try{window.localStorage.setItem(SPECIALIZATION_KEY,area);setSpecializationFailed(false);}catch{setSpecializationFailed(true);}}
   const [checkins,setCheckins] = useState<JourneyCheckin[]>(()=>{try{return enableNotebook?parseJourneyCheckins(window.localStorage.getItem(JOURNEY_KEY)):[];}catch{return [];}});
   const [journeyFailed,setJourneyFailed] = useState(false);
+  const [studioProjectId,setStudioProjectId] = useState("");
+  const [projectTransferFailed,setProjectTransferFailed] = useState(false);
   const [projects,setProjects] = useState<readonly FilmProject[]>(()=>{try{return enableNotebook?parseFilmProjects(window.localStorage.getItem(PROJECTS_KEY)):[];}catch{return [];}});
   function toggleCheckin(id:JourneyCheckin){const next=checkins.includes(id)?checkins.filter(x=>x!==id):[...checkins,id];setCheckins(next);try{window.localStorage.setItem(JOURNEY_KEY,JSON.stringify(next));setJourneyFailed(false);}catch{setJourneyFailed(true);}}
   const show = (section: Exclude<AcademyView,"overview">) => !enableNotebook || academyShows(academyView, section);
@@ -201,29 +205,35 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     setSelectedId(id);
     window.scrollTo({ top: 0, behavior: "auto" });
   }
-  const selected = rows.find(row => row.id === selectedId);
+  const selected = rows.find(row => row.id === selectedId || row.workshop.scenarioId === selectedId);
   function change<K extends keyof typeof initialFilters>(key: K, value: string) {
     setFilters(old => ({ ...old, [key]: value }));
     setLimit(PAGE_SIZE);
   }
   function areaLabel(area: keyof typeof ui) { return ui[area]; }
 
-  if (selected) return <section className="film-info-catalogue film-workshop-catalogue">
+  if (selected) return <section key={"workshop:"+selected.workshop.scenarioId} className="film-info-catalogue film-workshop-catalogue" data-active-academy-workshop={selected.workshop.scenarioId}>
     <button type="button" className="filmverket-secondary-action" onClick={() => setSelectedId(null)}>← {ui.back}</button>
     <h2>{selected.title} ({selected.year})</h2>
     <p>{selected.directors.join(", ")}</p>
     <p role="status">{statusById.get(selected.id)?.answered ?? 0} / {selected.workshop.questions.length} {pc.answered}</p>
     <progress value={statusById.get(selected.id)?.answered ?? 0} max={selected.workshop.questions.length} aria-label={pc.heading} />
     <p className="film-workshop-notice">{saved.available ? pc.local : pc.unavailable}</p>
-    {enableNotebook && <FilmNoteEditor key={selected.workshop.scenarioId} id={selected.workshop.scenarioId} notes={notes} language={language} onSave={saveNote} />}
-    <ScenarioProductionSourceWorkshop key={selected.id} scenarioId={selected.id} language={language}
+    {enableNotebook && <FilmNoteEditor key={"note:"+selected.workshop.scenarioId} id={selected.workshop.scenarioId} notes={notes} language={language} onSave={saveNote} />}
+    <ScenarioProductionSourceWorkshop key={"questions:"+selected.workshop.scenarioId} scenarioId={selected.id} language={language}
       savedSelections={validWorkshopAnswers(saved.data[selected.workshop.scenarioId], selected.workshop.questions)}
       onSelectOption={(questionId, optionId) => save(current => recordWorkshopAnswer(current, selected.workshop.scenarioId, selected.workshop.questions, questionId, optionId))} />
+    {enableNotebook && <FilmWorkshopProjectBridge key={"project:"+selected.workshop.scenarioId} language={language} projects={projects} workshopId={selected.workshop.scenarioId}
+      onTransfer={(next,projectId)=>{
+        setProjects(next);
+        try{window.localStorage.setItem(PROJECTS_KEY,JSON.stringify(next));setProjectTransferFailed(false);}catch{setProjectTransferFailed(true);}
+        setStudioProjectId(projectId);setSelectedId(null);setAcademyView("studio");window.scrollTo({top:0,behavior:"auto"});
+      }} onStudio={()=>{setSelectedId(null);setAcademyView("studio");window.scrollTo({top:0,behavior:"auto"});}}/>}
     <button type="button" className="filmverket-secondary-action" onClick={() => save(current => resetWorkshopAnswers(current, selected.workshop.scenarioId))} disabled={!statusById.get(selected.id)?.answered}>{pc.reset}</button>
-    {onOpenFilm && <button type="button" className="filmverket-secondary-action" onClick={() => onOpenFilm(selected.scenario)}>{ui.film}</button>}
+    {onOpenFilm && <button type="button" className="filmverket-secondary-action" data-learning-film="true" onClick={() => onOpenFilm(selected.scenario)}>{ui.film}</button>}
   </section>;
 
-  return <section className="film-info-catalogue film-workshop-catalogue">
+  return <section key="catalogue" className="film-info-catalogue film-workshop-catalogue">
     {enableNotebook && <FilmAcademyDashboard language={language} view={academyView} onView={setAcademyView} summary={academySummary} next={nextRecommendation ? {id:nextRecommendation.row.id,title:nextRecommendation.row.title,started:nextRecommendation.started} : undefined} onOpen={openWorkshop} {...(onOpenHistory ? {history:onOpenHistory} : {})} {...(onOpenSchool ? {school:onOpenSchool} : {})} />}
     {enableNotebook && academyView==="overview" && <FilmAcademyStudyPlan language={language} rows={studyPlanRows} plan={studyPlan} defaultArea={specialization} onCreate={makeStudyPlan} onOpen={openWorkshop} areaLabel={areaLabel} failed={studyPlanFailed}/>}
     {enableNotebook && academyView==="overview" && <FilmAcademyJournal language={language} journal={studyJournal} plan={studyPlan} onChange={changeJournal} areaLabel={areaLabel} failed={studyPlanFailed}/>}
@@ -245,7 +255,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
 
     <FilmWorkshopPortfolio rows={portfolioRows} progress={saved.data} language={language} onOpen={openWorkshop} onMerge={incoming => save(current => mergeWorkshopPortfolioBackup(current, incoming, portfolioRows).progress)} />
     </div>
-    {enableNotebook && <div className="film-academy-module" data-academy-section="studio" hidden={!show("studio")}><FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} projects={projects} onProjectsChange={setProjects} /></div>}
+    {enableNotebook && <div className="film-academy-module" data-academy-section="studio" hidden={!show("studio")}><FilmPersonalStudio rows={studyRows} language={language} onOpen={openWorkshop} projects={projects} onProjectsChange={next=>{setProjects(next);setProjectTransferFailed(false);}} initialProjectId={studioProjectId} onActiveProjectChange={setStudioProjectId} transferFailed={projectTransferFailed} /></div>}
     {enableNotebook && <div className="film-academy-module" data-academy-section="library" hidden={!show("library")}><FilmAcademyLibrary language={language} scenarios={scenarios} workshopRows={studyPlanRows} entries={filmLibrary} projects={projects} onChange={changeFilmLibrary} onOpenWorkshop={openWorkshop} {...(onOpenFilm?{onOpenFilm}:{})} failed={filmLibraryFailed}/></div>}
     {enableNotebook && <div className="film-academy-module" data-academy-section="calendar" hidden={!show("calendar")}><FilmAcademyCalendar language={language} scenarios={scenarios} rows={studyPlanRows} library={filmLibrary} plan={studyPlan} projects={projects} events={filmCalendar} onChange={changeFilmCalendar} onOpenWorkshop={openWorkshop} {...(onOpenFilm?{onOpenFilm}:{})} onStudio={()=>setAcademyView("studio")} failed={filmCalendarFailed}/></div>}
     <div className="film-academy-module" data-academy-section="study" hidden={!show("study")}>
