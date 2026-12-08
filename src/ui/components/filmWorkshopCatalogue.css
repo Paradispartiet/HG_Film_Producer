@@ -190,3 +190,27 @@
 .film-storyboard-card button{min-height:44px;}
 .film-storyboard-meta{display:flex;flex-wrap:wrap;gap:.35rem;}
 .film-storyboard-meta small{padding:.3rem .45rem;background:#35475a;color:#e3eaf2;border-radius:.25rem;}
+
+/* 4.9.3: project library with private, locally rendered typographic covers. */
+.film-project-library{display:grid;gap:.65rem;min-width:0;border:1px solid #465364;background:#1b2530;border-radius:.65rem;padding:.8rem;}
+.film-project-library-heading{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;}
+.film-project-library-heading h4{margin:0;}
+.film-project-library-heading button,.film-project-library-card button{min-height:44px;white-space:normal;overflow-wrap:anywhere;}
+.film-project-library-body{display:grid;gap:.65rem;min-width:0;}
+.film-project-library-body[hidden]{display:none!important;}
+.film-project-library-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:.5rem;min-width:0;}
+.film-project-library-filters label{display:grid;gap:.3rem;min-width:0;}
+.film-project-library-filters input,.film-project-library-filters select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;}
+.film-project-library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:.65rem;max-height:36rem;overflow-y:auto;min-width:0;overscroll-behavior-y:contain;}
+.film-project-library-card{display:grid;gap:.4rem;align-content:start;padding:.5rem;min-width:0;overflow-wrap:anywhere;background:#263343;border:1px solid #506174;border-radius:.45rem;}
+.film-project-library-card[data-active="true"]{border-color:#a5cae7;}
+.film-project-cover{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;aspect-ratio:2/3;padding:.8rem;background:#314a5c;color:#f8f7f4;overflow:hidden;border-radius:.25rem;box-sizing:border-box;min-width:0;}
+.film-project-cover[data-format="feature"]{background:#343c5c;}
+.film-project-cover[data-format="documentary"]{background:#344c43;}
+.film-project-cover[data-format="animation"]{background:#61465b;}
+.film-project-cover svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;}
+.film-project-cover strong{font-size:clamp(.9rem,2vw,1.2rem);line-height:1.25;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;}
+.film-project-cover small{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;}
+.film-project-card-phase{font-size:.85rem;margin:0;}
+.film-project-library-card label{display:grid;gap:.2rem;font-size:.8rem;}
+.film-project-library-card progress{width:100%;height:.5rem;accent-color:#9bbddb;}
