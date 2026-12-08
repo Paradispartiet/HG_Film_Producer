@@ -17063,6 +17063,318 @@ export const internationalWorkshopDepth: Readonly<Partial<Record<string, Worksho
         "pt": "Remover todo som entre falas pode quebrar continuidade espacial e privar o silêncio do contraste criado pelo ambiente natural."
       }
     }
+  },
+  "scenario_psychobitch_2019": {
+    "reflection": {
+      "nb": "Hvordan kan nyansert ungdomsresearch, individuelle prøvemetoder og vintermiljø støtte en fortelling om tilhørighet?",
+      "en": "How can nuanced youth research, individual rehearsal methods and winter settings support a story about belonging?",
+      "fr": "Comment recherche nuancée sur la jeunesse, répétitions individuelles et décors hivernaux soutiennent-ils un récit d’appartenance ?",
+      "pt": "Como podem pesquisa aprofundada sobre jovens, ensaios individuais e ambientes de inverno apoiar uma história de pertença?"
+    },
+    "reference": {
+      "nb": "Utform to sammensatte fiktive karakterer med anonymiserte referanser, prøv ulike forberedelser til en felles scene og lag en trygg vinterplan med reservealternativer.",
+      "en": "Develop two complex fictional characters using anonymized references, test different preparations for a shared scene and make a safe winter schedule with alternatives.",
+      "fr": "Développez deux personnages fictifs complexes à partir de références anonymisées, essayez différentes préparations pour une scène commune et prévoyez un calendrier hivernal sûr avec des alternatives.",
+      "pt": "Desenvolva duas personagens fictícias complexas com referências anonimizadas, teste preparações distintas para uma cena comum e crie um plano de inverno seguro com alternativas."
+    },
+    "consequences": {
+      "psychobitch-research/alternative-a": {
+        "nb": "En stereotypi kan gjøre karakterens valg forutsigbare og skjule motstridende ønsker og sosialt press som skaper dramatisk kompleksitet.",
+        "en": "A stereotype can make a character's choices predictable and obscure conflicting desires and social pressures that create dramatic complexity.",
+        "fr": "Un stéréotype peut rendre les choix prévisibles et masquer les désirs contradictoires et pressions sociales qui créent la complexité dramatique.",
+        "pt": "Um estereótipo pode tornar escolhas previsíveis e ocultar desejos contraditórios e pressões sociais que criam complexidade dramática."
+      },
+      "psychobitch-research/alternative-b": {
+        "nb": "Ett intervju kan belyse en individuell erfaring, men gir ikke grunnlag for å tilskrive samme erfaring til alle ungdommer.",
+        "en": "One interview can illuminate an individual experience but cannot establish that every young person shares it.",
+        "fr": "Un entretien peut éclairer une expérience individuelle sans établir qu’elle est commune à tous les jeunes.",
+        "pt": "Uma entrevista pode esclarecer uma experiência individual sem estabelecer que todos os jovens a partilham."
+      },
+      "psychobitch-actors/alternative-a": {
+        "nb": "Identiske prøver kan overse at utøverne trenger ulike innganger til presisjon, spontanitet og trygghet i den samme scenen.",
+        "en": "Identical rehearsals may overlook performers' different routes to precision, spontaneity and comfort in the same scene.",
+        "fr": "Des répétitions identiques peuvent négliger les différentes voies vers la précision, la spontanéité et l’aisance des interprètes.",
+        "pt": "Ensaios idênticos podem ignorar caminhos diferentes para precisão, espontaneidade e conforto dos intérpretes."
+      },
+      "psychobitch-actors/alternative-b": {
+        "nb": "Uten et felles dramatisk mål kan forskjellige prøvemetoder føre til uforenlige handlinger og rytmer i den ferdige scenen.",
+        "en": "Without a shared dramatic objective, different rehearsal methods may produce incompatible actions and rhythms in the final scene.",
+        "fr": "Sans objectif dramatique commun, des méthodes distinctes peuvent produire des actions et rythmes incompatibles dans la scène finale.",
+        "pt": "Sem objetivo dramático comum, métodos distintos podem produzir ações e ritmos incompatíveis na cena final."
+      },
+      "psychobitch-snow/alternative-a": {
+        "nb": "Snødekke og lys kan forandre seg mellom tagninger og skape utilsiktede sprang i en fortelling som skal oppleves som sammenhengende.",
+        "en": "Snow cover and light may change between takes, creating unintended jumps in a narrative meant to feel continuous.",
+        "fr": "Enneigement et lumière peuvent changer entre prises et créer des ruptures involontaires dans un récit censé être continu.",
+        "pt": "Neve e luz podem mudar entre tomadas, criando saltos involuntários numa narrativa que deve parecer contínua."
+      },
+      "psychobitch-snow/alternative-b": {
+        "nb": "En låst uteplan kan utsette teamet for uforsvarlig adkomst eller føre til bortkastede opptaksdager; reserveplaner gir trygg fleksibilitet.",
+        "en": "A fixed outdoor schedule can expose the crew to unsafe access or waste shooting days; alternatives provide safe flexibility.",
+        "fr": "Un calendrier extérieur figé peut exposer l’équipe à des accès dangereux ou faire perdre des journées ; des alternatives offrent une souplesse sûre.",
+        "pt": "Um calendário exterior fixo pode expor a equipa a acessos inseguros ou desperdiçar dias; alternativas oferecem flexibilidade segura."
+      }
+    }
+  },
+  "scenario_homesick_2015": {
+    "reflection": {
+      "nb": "Hvordan kan undertekst, tydelige grenser og kontrasterende bildekomposisjon uttrykke skam og ønsket om tilhørighet?",
+      "en": "How can subtext, clear boundaries and contrasting compositions express shame and the desire to belong?",
+      "fr": "Comment sous-texte, limites claires et compositions contrastées expriment-ils la honte et le désir d’appartenance ?",
+      "pt": "Como podem subtexto, limites claros e composições contrastantes expressar vergonha e desejo de pertença?"
+    },
+    "reference": {
+      "nb": "Skriv en nøytral fiktiv avvisningsscene, avtal utøvernes grenser, prøv en dialogversjon med mindre forklaring og sammenlign to trygge kamerauttrykk.",
+      "en": "Write a neutral fictional scene of rejection, agree on performer boundaries, test a less explanatory dialogue version and compare two safe camera approaches.",
+      "fr": "Écrivez une scène fictive neutre de rejet, convenez des limites des interprètes, essayez un dialogue moins explicatif et comparez deux approches caméra sûres.",
+      "pt": "Escreva uma cena fictícia neutra de rejeição, acorde limites dos intérpretes, teste diálogo menos explicativo e compare duas abordagens de câmara seguras."
+    },
+    "consequences": {
+      "homesick-rewrite/alternative-a": {
+        "nb": "Direkte forklaring av alle følelser kan gjøre pauser, kroppsspråk og motstridende handlinger overflødige og redusere publikums tolkningsrom.",
+        "en": "Directly explaining every feeling can make pauses, gestures and contradictory actions redundant and reduce viewers' interpretive space.",
+        "fr": "Expliquer directement chaque émotion peut rendre pauses, gestes et actions contradictoires redondants et réduire l’espace d’interprétation.",
+        "pt": "Explicar diretamente cada emoção pode tornar pausas, gestos e ações contraditórias redundantes e reduzir espaço de interpretação."
+      },
+      "homesick-rewrite/alternative-b": {
+        "nb": "Isolerte omskrivinger kan bryte karakterens følelsesmessige utvikling dersom endringer i tidligere og senere scener ikke vurderes sammen.",
+        "en": "Isolated rewrites can disrupt emotional development when changes in earlier and later scenes are not considered together.",
+        "fr": "Des réécritures isolées peuvent rompre l’évolution émotionnelle si les scènes précédentes et suivantes ne sont pas examinées ensemble.",
+        "pt": "Reescritas isoladas podem quebrar evolução emocional se cenas anteriores e posteriores não forem consideradas em conjunto."
+      },
+      "homesick-consent/alternative-a": {
+        "nb": "Overraskelser som bryter avtalte grenser kan skade tillit og trygghet; spontanitet må utvikles innenfor en samtykkebasert prøveform.",
+        "en": "Surprises that breach agreed boundaries can damage trust and safety; spontaneity must develop within consensual rehearsal.",
+        "fr": "Des surprises dépassant les limites convenues peuvent nuire à la confiance et à la sécurité ; la spontanéité doit se développer dans un cadre consenti.",
+        "pt": "Surpresas que ultrapassam limites acordados podem prejudicar confiança e segurança; espontaneidade deve desenvolver-se em ensaios consentidos."
+      },
+      "homesick-consent/alternative-b": {
+        "nb": "Endret koreografi eller nærhet krever ny avklaring; et tidligere samtykke dekker ikke automatisk en vesentlig endret scene.",
+        "en": "Changed choreography or proximity requires renewed agreement; earlier consent does not automatically cover a substantially changed scene.",
+        "fr": "Une chorégraphie ou proximité modifiée exige un nouvel accord ; le consentement antérieur ne couvre pas automatiquement une scène profondément modifiée.",
+        "pt": "Coreografia ou proximidade alteradas exigem novo acordo; consentimento anterior não cobre automaticamente uma cena substancialmente modificada."
+      },
+      "homesick-visual/alternative-a": {
+        "nb": "Konstant håndholdt bevegelse kan svekke kontrasten mellom nærhet og avstand og gjøre et motivert skifte i kamerauttrykk mindre tydelig.",
+        "en": "Constant handheld movement can weaken contrasts between intimacy and distance and make a motivated shift in camera style less distinct.",
+        "fr": "Une caméra portée constamment peut affaiblir les contrastes entre proximité et distance et rendre moins perceptible un changement motivé de style.",
+        "pt": "Movimento constante de câmara à mão pode enfraquecer contrastes entre proximidade e distância e tornar menos percetível uma mudança motivada de estilo."
+      },
+      "homesick-visual/alternative-b": {
+        "nb": "Komposisjon som ikke tar hensyn til utøvernes bevegelser kan skjule blikk, reaksjoner og avstander som bærer scenens emosjonelle utvikling.",
+        "en": "Composition that disregards performers' movements may conceal glances, reactions and distances carrying the scene's emotional development.",
+        "fr": "Un cadre ignorant les mouvements des interprètes peut masquer regards, réactions et distances qui portent l’évolution émotionnelle.",
+        "pt": "Composição que ignora movimentos dos intérpretes pode ocultar olhares, reações e distâncias que sustentam evolução emocional."
+      }
+    }
+  },
+  "scenario_broker_2022": {
+    "reflection": {
+      "nb": "Hvordan kan en fleksibel reiseplan, parallell klipping og tilbakevendende værmotiver støtte en fortelling i bevegelse?",
+      "en": "How can a flexible travel schedule, parallel editing and recurring weather motifs support a narrative in motion?",
+      "fr": "Comment itinéraire flexible, montage parallèle et motifs météorologiques récurrents soutiennent-ils un récit en mouvement ?",
+      "pt": "Como podem percurso flexível, montagem paralela e motivos meteorológicos recorrentes apoiar uma narrativa em movimento?"
+    },
+    "reference": {
+      "nb": "Planlegg en trygg lokal reise med tre stopp, grupper opptak etter sted, gjennomgå et tidlig grovklipp og dokumenter refleksjoner og lys mellom scener.",
+      "en": "Plan a safe local journey with three stops, group shooting by location, review an early rough cut and document reflections and light between scenes.",
+      "fr": "Planifiez un trajet local sûr à trois arrêts, regroupez les prises par lieu, examinez un premier montage et documentez reflets et lumière entre scènes.",
+      "pt": "Planeie um percurso local seguro com três paragens, agrupe filmagens por local, reveja uma primeira montagem e documente reflexos e luz entre cenas."
+    },
+    "consequences": {
+      "broker-route/alternative-a": {
+        "nb": "Streng manusrekkefølge kan føre til gjentatte reiser og unødvendig rigging når flere ikke-sammenhengende scener bruker samme opptakssted.",
+        "en": "Strict script order may cause repeated journeys and unnecessary setups when several nonconsecutive scenes use the same location.",
+        "fr": "Un ordre strict du scénario peut imposer des déplacements répétés et installations inutiles si plusieurs scènes non consécutives utilisent le même lieu.",
+        "pt": "Ordem estrita do argumento pode impor deslocações repetidas e montagens desnecessárias quando cenas não consecutivas usam o mesmo local."
+      },
+      "broker-route/alternative-b": {
+        "nb": "Ulike steder kan kreve forskjellige tillatelser, transportløsninger og opptakstider; en felles logistikkmal uten tilpasning kan skjule slike behov.",
+        "en": "Locations may require different permits, transport arrangements and shooting times; an unadapted logistics template can obscure these needs.",
+        "fr": "Les lieux peuvent exiger des autorisations, transports et horaires différents ; un modèle logistique uniforme peut masquer ces besoins.",
+        "pt": "Locais podem exigir autorizações, transportes e horários distintos; um modelo logístico uniforme pode ocultar essas necessidades."
+      },
+      "broker-rewrite/alternative-a": {
+        "nb": "Hvis klipperen holdes utenfor under innspilling, kan manglende overgangsbilder eller uavklarte karakterforløp oppdages først etter avsluttet opptak.",
+        "en": "Excluding the editor during shooting may delay discovery of missing transitions or unresolved character arcs until filming ends.",
+        "fr": "Écarter le monteur pendant le tournage peut retarder la découverte de transitions manquantes ou d’arcs narratifs non résolus jusqu’à la fin des prises.",
+        "pt": "Excluir o montador durante a rodagem pode atrasar descoberta de transições em falta ou trajetórias narrativas por resolver até ao fim das filmagens."
+      },
+      "broker-rewrite/alternative-b": {
+        "nb": "Slettede kontinuitetsnotater gjør det vanskeligere å knytte en ny avslutning til tidligere handlinger, rekvisitter og emosjonelle vendepunkter.",
+        "en": "Deleted continuity notes make it harder to connect a new ending to earlier actions, props and emotional turning points.",
+        "fr": "Supprimer les notes de raccord complique les liens entre une nouvelle fin et les actions, accessoires et tournants émotionnels antérieurs.",
+        "pt": "Apagar notas de continuidade dificulta ligar um novo final a ações, objetos e viragens emocionais anteriores."
+      },
+      "broker-weather/alternative-a": {
+        "nb": "Å fjerne vannmotiver før utprøving kan eliminere visuelle gjentakelser som gir reisen sammenheng eller understreker karakterenes skiftende situasjon.",
+        "en": "Removing water motifs before testing can eliminate visual repetitions that unify the journey or emphasize changing circumstances.",
+        "fr": "Supprimer les motifs aquatiques avant les essais peut éliminer des répétitions visuelles qui unifient le trajet ou soulignent l’évolution des situations.",
+        "pt": "Eliminar motivos aquáticos antes dos testes pode apagar repetições visuais que unificam o percurso ou realçam situações em mudança."
+      },
+      "broker-weather/alternative-b": {
+        "nb": "Vær påvirker overflater, kostymer og lysretning; uten kontinuitetskontroll kan bilder fra ulike dager fremstå som et utilsiktet tidssprang.",
+        "en": "Weather affects surfaces, costumes and light direction; without continuity checks, shots from different days may appear to introduce an unintended time jump.",
+        "fr": "La météo modifie surfaces, costumes et direction lumineuse ; sans contrôle des raccords, des prises de jours différents peuvent suggérer un saut temporel involontaire.",
+        "pt": "O tempo afeta superfícies, figurinos e direção da luz; sem controlo de continuidade, imagens de dias diferentes podem sugerir salto temporal involuntário."
+      }
+    }
+  },
+  "scenario_compartment_no_6_2021": {
+    "reflection": {
+      "nb": "Hvordan kan begrenset plass, bevisst valg av filmformat og lagdelt toglyd forme en intim samtalescene?",
+      "en": "How can limited space, deliberate film format choice and layered train sound shape an intimate dialogue scene?",
+      "fr": "Comment espace limité, choix réfléchi du format et sons ferroviaires superposés façonnent-ils une scène de dialogue intime ?",
+      "pt": "Como podem espaço limitado, escolha ponderada do formato e camadas de som ferroviário moldar uma cena de diálogo íntima?"
+    },
+    "reference": {
+      "nb": "Bygg en trygg kupéskisse, prøv to kameravinkler med fri passasje, sammenlign fiktive filmforbruksplaner og miks egne ufarlige rom- og bevegelseslyder.",
+      "en": "Build a safe compartment mockup, test two camera angles with clear access, compare fictional stock-use plans and mix original harmless room and movement sounds.",
+      "fr": "Construisez une maquette sûre de compartiment, testez deux angles avec passage libre, comparez des plans fictifs de consommation de pellicule et mixez vos propres sons inoffensifs.",
+      "pt": "Construa uma maquete segura de compartimento, teste dois ângulos com passagem livre, compare planos fictícios de consumo de película e misture sons próprios inofensivos."
+    },
+    "consequences": {
+      "compartment-space/alternative-a": {
+        "nb": "En full stab i et trangt rom kan begrense skuespillernes bevegelse, blokkere kameraets sikt og gjøre sikker adkomst vanskeligere.",
+        "en": "A full crew in a confined room may restrict performers' movement, obstruct camera sightlines and make safe access harder.",
+        "fr": "Une équipe complète dans un espace exigu peut limiter les mouvements, obstruer le champ caméra et compliquer les accès sûrs.",
+        "pt": "Uma equipa completa num espaço apertado pode limitar movimentos, obstruir visão da câmara e dificultar acessos seguros."
+      },
+      "compartment-space/alternative-b": {
+        "nb": "Vinkler som fungerer på en plantegning kan være umulige med faktiske vegger, seter og kameraets fysiske størrelse; praktiske prøver avklarer plassbehov.",
+        "en": "Angles that work on a floor plan may be impossible with real walls, seats and camera dimensions; physical tests establish space requirements.",
+        "fr": "Des angles valables sur plan peuvent être impossibles avec murs, sièges et dimensions réelles de la caméra ; les essais précisent l’espace nécessaire.",
+        "pt": "Ângulos válidos numa planta podem ser impossíveis com paredes, bancos e dimensões reais da câmara; testes esclarecem o espaço necessário."
+      },
+      "compartment-stock/alternative-a": {
+        "nb": "Spilletid angir ikke mengden eksponert film; opptaksforhold, antall tagninger og perforeringer per bilde påvirker det faktiske forbruket.",
+        "en": "Runtime does not indicate exposed stock quantity; shooting ratio, number of takes and perforations per frame affect actual consumption.",
+        "fr": "La durée finale n’indique pas la quantité de pellicule exposée ; ratio de tournage, prises et perforations par image influencent la consommation.",
+        "pt": "Duração final não indica quantidade de película exposta; relação de rodagem, tomadas e perfurações por fotograma afetam o consumo."
+      },
+      "compartment-stock/alternative-b": {
+        "nb": "Ulike 35 mm-opptaksformater bruker forskjellig mengde film per bilde og kan kreve ulike overføringsprosesser; felles bredde betyr ikke identisk arbeidsflyt.",
+        "en": "Different 35 mm formats consume different stock lengths per frame and may require different transfer processes; shared width does not mean identical workflows.",
+        "fr": "Les formats 35 mm consomment des longueurs différentes par image et peuvent exiger des transferts distincts ; une largeur commune n’implique pas un flux identique.",
+        "pt": "Formatos de 35 mm consomem comprimentos distintos por fotograma e podem exigir transferências diferentes; largura comum não implica fluxo idêntico."
+      },
+      "compartment-sound/alternative-a": {
+        "nb": "Et visningsformat beskriver lydleveransen, men fastslår ikke hvilke mikrofoner som ble brukt eller hvordan dialogen ble registrert.",
+        "en": "An exhibition sound format describes delivery but does not establish which microphones were used or how dialogue was recorded.",
+        "fr": "Un format sonore de projection décrit la livraison sans établir quels microphones ont été utilisés ni comment le dialogue a été enregistré.",
+        "pt": "Um formato sonoro de exibição descreve a entrega sem estabelecer que microfones foram usados nem como se gravou o diálogo."
+      },
+      "compartment-sound/alternative-b": {
+        "nb": "Fjernes all toglyd, kan kupéen miste bevegelsesfølelse og romlig troverdighet; en balansert miks kan bevare miljø uten å skjule replikkene.",
+        "en": "Removing all train sound can deprive the compartment of movement and spatial credibility; a balanced mix preserves ambience without masking dialogue.",
+        "fr": "Supprimer tous les sons du train peut priver le compartiment de mouvement et de crédibilité spatiale ; un mixage équilibré préserve l’ambiance sans masquer le dialogue.",
+        "pt": "Remover todo o som do comboio pode retirar sensação de movimento e credibilidade espacial; mistura equilibrada preserva ambiente sem mascarar diálogo."
+      }
+    }
+  },
+  "scenario_the_eight_mountains_2022": {
+    "reflection": {
+      "nb": "Hvordan kan trygg fjellogistikk, vertikal komposisjon og læring mellom opptaksblokker støtte en fortelling om mennesker i landskapet?",
+      "en": "How can safe mountain logistics, vertical composition and learning between shooting blocks support a story of people in the landscape?",
+      "fr": "Comment logistique montagnarde sûre, composition verticale et apprentissage entre blocs de tournage soutiennent-ils un récit de personnes dans le paysage ?",
+      "pt": "Como podem logística de montanha segura, composição vertical e aprendizagem entre blocos de rodagem apoiar uma história de pessoas na paisagem?"
+    },
+    "reference": {
+      "nb": "Bruk et trygt tilgjengelig landskap eller en modell, planlegg værmarginer, sammenlign smale og brede utsnitt og før en kontinuitetslogg mellom to opptaksøkter.",
+      "en": "Use a safely accessible landscape or model, plan weather margins, compare narrow and wide frames and keep a continuity log between two shooting sessions.",
+      "fr": "Utilisez un paysage accessible sans danger ou une maquette, prévoyez des marges météo, comparez cadres étroits et larges et tenez un registre de raccord entre deux séances.",
+      "pt": "Use uma paisagem de acesso seguro ou maquete, planeie margens meteorológicas, compare quadros estreitos e largos e mantenha um registo de continuidade entre duas sessões."
+    },
+    "consequences": {
+      "eightmountains-access/alternative-a": {
+        "nb": "Manglende værmargin kan presse teamet til uforsvarlige opptak eller føre til at viktige scener må utelates når forholdene skifter.",
+        "en": "Lacking weather margins may pressure the crew into unsafe filming or cause important scenes to be omitted when conditions change.",
+        "fr": "Sans marge météo, l’équipe peut subir une pression à filmer dangereusement ou perdre des scènes importantes quand les conditions changent.",
+        "pt": "Sem margem meteorológica, a equipa pode sofrer pressão para filmar sem segurança ou perder cenas importantes quando condições mudam."
+      },
+      "eightmountains-access/alternative-b": {
+        "nb": "En antakelse om veiadkomst kan gi urealistiske transport- og tidsplaner; lovlig, sikker adkomst må undersøkes før utstyr og personell disponeres.",
+        "en": "Assuming road access may produce unrealistic transport and timing plans; legal, safe access must be checked before allocating crew and equipment.",
+        "fr": "Supposer un accès routier peut fausser les plans de transport et horaires ; l’accès légal et sûr doit être vérifié avant d’affecter équipe et matériel.",
+        "pt": "Presumir acesso rodoviário pode gerar planos irreais de transporte e horários; acesso legal e seguro deve ser verificado antes de distribuir equipa e equipamento."
+      },
+      "eightmountains-ratio/alternative-a": {
+        "nb": "Et bredt format kan fremheve horisontal utstrekning, men redusere høydefølelsen; prøver viser hvordan mennesker og fjell kan balanseres i bildet.",
+        "en": "A wide ratio may emphasize horizontal extent but diminish perceived height; tests reveal how people and mountains can be balanced in frame.",
+        "fr": "Un format large peut privilégier l’étendue horizontale mais réduire la hauteur perçue ; les essais montrent comment équilibrer personnes et montagnes.",
+        "pt": "Um formato largo pode privilegiar extensão horizontal mas reduzir altura percebida; testes mostram como equilibrar pessoas e montanhas."
+      },
+      "eightmountains-ratio/alternative-b": {
+        "nb": "Vilkårlig beskjæring kan fjerne uttrykk og blikkretninger som gir landskapet menneskelig betydning; begge hensyn bør inngå i komposisjonen.",
+        "en": "Arbitrary cropping may remove expressions and eyelines that give the landscape human significance; both concerns belong in composition planning.",
+        "fr": "Un recadrage arbitraire peut supprimer expressions et regards qui donnent au paysage sa dimension humaine ; les deux aspects doivent guider la composition.",
+        "pt": "Recorte arbitrário pode eliminar expressões e olhares que dão dimensão humana à paisagem; ambos os aspetos devem orientar a composição."
+      },
+      "eightmountains-blocks/alternative-a": {
+        "nb": "Sen gjennomgang gjør at feil i utsnitt og lys først oppdages når sesongen eller stedet ikke lenger er tilgjengelig for korrigering.",
+        "en": "Late review may reveal framing and lighting problems only when the season or location is no longer available for correction.",
+        "fr": "Une revue tardive peut révéler des problèmes de cadrage et lumière lorsque saison ou lieu ne permettent plus de correction.",
+        "pt": "Revisão tardia pode revelar problemas de enquadramento e luz quando estação ou local já não permitem correção."
+      },
+      "eightmountains-blocks/alternative-b": {
+        "nb": "Udokumenterte stilendringer kan skape brudd mellom opptaksblokker og gjøre det vanskelig å skille bevisst utvikling fra kontinuitetsfeil.",
+        "en": "Undocumented stylistic changes may create breaks between shooting blocks and obscure the distinction between deliberate development and continuity errors.",
+        "fr": "Des changements stylistiques non documentés peuvent créer des ruptures entre blocs et brouiller la distinction entre évolution voulue et erreurs de raccord.",
+        "pt": "Mudanças estilísticas não documentadas podem criar ruturas entre blocos e confundir evolução deliberada com erros de continuidade."
+      }
+    }
+  },
+  "scenario_tori_and_lokita_2022": {
+    "reflection": {
+      "nb": "Hvordan kan trygg forberedelse av unge utøvere, samordnet kamerabevegelse og diegetisk lyd formidle karakterenes perspektiv?",
+      "en": "How can safe preparation of young performers, coordinated camera movement and diegetic sound convey character viewpoint?",
+      "fr": "Comment préparation protectrice des jeunes interprètes, mouvement caméra coordonné et son diégétique transmettent-ils le point de vue des personnages ?",
+      "pt": "Como podem preparação segura de jovens intérpretes, movimento coordenado da câmara e som diegético transmitir a perspetiva das personagens?"
+    },
+    "reference": {
+      "nb": "Planlegg en alderstilpasset, frivillig sceneøvelse med avtalte grenser, prøv kamerahøyde og bevegelse i et trygt rom og samle egne hverdagslyder.",
+      "en": "Plan an age-appropriate voluntary scene exercise with agreed boundaries, test camera height and movement in a safe room and collect original everyday sounds.",
+      "fr": "Préparez un exercice volontaire adapté à l’âge avec limites convenues, testez hauteur et mouvement caméra dans un lieu sûr et recueillez vos propres sons quotidiens.",
+      "pt": "Planeie um exercício voluntário adequado à idade com limites acordados, teste altura e movimento da câmara num espaço seguro e recolha sons quotidianos próprios."
+    },
+    "consequences": {
+      "torilokita-casting/alternative-a": {
+        "nb": "Stressende overraskelser kan svekke tryggheten og tilliten til voksne i produksjonen; alderstilpassede prøver gir rom for utvikling uten reell belastning.",
+        "en": "Stressful surprises can undermine safety and trust in production adults; age-appropriate rehearsals allow development without real distress.",
+        "fr": "Des surprises stressantes peuvent compromettre sécurité et confiance envers les adultes ; des répétitions adaptées à l’âge permettent de progresser sans détresse réelle.",
+        "pt": "Surpresas stressantes podem comprometer segurança e confiança nos adultos; ensaios adequados à idade permitem desenvolvimento sem sofrimento real."
+      },
+      "torilokita-casting/alternative-b": {
+        "nb": "Tidligere filmroller sier ikke alt om en kandidats evne til samspill, lytting og utvikling; frivillige prøver kan gi et mer relevant vurderingsgrunnlag.",
+        "en": "Previous roles do not establish a candidate's ability to interact, listen and develop; voluntary auditions can provide more relevant evidence.",
+        "fr": "Les rôles antérieurs ne suffisent pas à établir la capacité d’interaction, d’écoute et de progression ; des auditions volontaires offrent des éléments plus pertinents.",
+        "pt": "Papéis anteriores não estabelecem capacidade de interação, escuta e desenvolvimento; audições voluntárias oferecem informação mais pertinente."
+      },
+      "torilokita-height/alternative-a": {
+        "nb": "En fjern posisjon ovenfra kan gjøre karakterene mindre nærværende og svekke tilgangen til deres blikk, bevegelser og opplevelse av rommet.",
+        "en": "A distant high angle may reduce characters' presence and weaken access to their glances, movements and experience of space.",
+        "fr": "Un angle haut et distant peut réduire la présence des personnages et l’accès à leurs regards, mouvements et perception de l’espace.",
+        "pt": "Um ângulo alto e distante pode reduzir presença das personagens e acesso a olhares, movimentos e experiência espacial."
+      },
+      "torilokita-height/alternative-b": {
+        "nb": "Umotiverte høydeendringer kan skape utilsiktede maktforskyvninger eller brudd i det visuelle perspektivet mellom sammenhengende bilder.",
+        "en": "Unmotivated height changes can create unintended shifts in power or breaks in visual viewpoint between connected shots.",
+        "fr": "Des changements de hauteur non motivés peuvent créer des déplacements de pouvoir involontaires ou des ruptures de point de vue entre plans liés.",
+        "pt": "Mudanças de altura sem motivo podem criar alterações involuntárias de poder ou ruturas de perspetiva entre planos ligados."
+      },
+      "torilokita-sound/alternative-a": {
+        "nb": "Musikk ved hvert følelsesskifte kan styre tolkningen for sterkt og maskere de naturlige lydene som forankrer handlingen i omgivelsene.",
+        "en": "Music at every emotional shift may overdirect interpretation and mask natural sounds that ground action in its surroundings.",
+        "fr": "Une musique à chaque changement émotionnel peut orienter excessivement l’interprétation et masquer les sons naturels qui ancrent l’action.",
+        "pt": "Música em cada mudança emocional pode dirigir excessivamente interpretação e mascarar sons naturais que ancoram a ação."
+      },
+      "torilokita-sound/alternative-b": {
+        "nb": "Uvedkommende standardeffekter kan bryte forbindelsen mellom sted og handling; selektive opptak fra miljøet gir større lydmessig kontinuitet.",
+        "en": "Unrelated stock effects may break the link between setting and action; selected location recordings provide stronger sonic continuity.",
+        "fr": "Des effets génériques sans rapport peuvent rompre le lien entre lieu et action ; des prises sélectionnées sur place renforcent la continuité sonore.",
+        "pt": "Efeitos genéricos sem relação podem quebrar ligação entre local e ação; gravações selecionadas do ambiente reforçam continuidade sonora."
+      }
+    }
   }
 };
 

@@ -311,3 +311,7 @@ Adds RRR, Boy from Heaven, Bombón: El Perro, Last Life in the Universe, Unknown
 ### International depth (4.2, batch 45)
 
 Adds Sátántangó, 4 Months, 3 Weeks and 2 Days, and Land of Mine. The international overlay covers 328 films, 1968 alternative-specific consequences and 10496 localized depth texts. Combined with 32 Norwegian canon workshops: 360/646 and 2160 consequences. Revises 15 generic alternative-b labels across Bombón: El Perro, Last Life in the Universe, Unknown Pleasures, Shiri and A Hero (60 localized labels), preserving answer IDs, ordering, recommended answers and sources. Adds targeted test. Previous CI cancelled; runtime and independent editorial/language/iPad review pending. Remaining international workshops: 286.
+
+### International depth (4.2, batch 46)
+
+Adds Psychobitch, Homesick, Broker, Compartment No. 6, The Eight Mountains and Tori and Lokita. The international overlay covers 334 films, 2004 alternative-specific consequences, 334 reflection prompts and 334 reference strategies (10688 localized texts). Combined with 32 Norwegian canon workshops, this reaches 366/646 enriched workshops (2196 alternative-specific consequences). All 36 new alternative IDs checked against existing definitions; original questions, answer keys and sources preserved. Previous CI queued; runtime and independent language/editorial/iPad review pending. Remaining international workshops: 280.
