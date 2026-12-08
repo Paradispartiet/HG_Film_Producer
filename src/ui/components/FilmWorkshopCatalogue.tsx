@@ -212,18 +212,18 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   }
   function areaLabel(area: keyof typeof ui) { return ui[area]; }
 
-  if (selected) return <section className="film-info-catalogue film-workshop-catalogue" data-active-academy-workshop={selected.workshop.scenarioId}>
+  if (selected) return <section key={"workshop:"+selected.workshop.scenarioId} className="film-info-catalogue film-workshop-catalogue" data-active-academy-workshop={selected.workshop.scenarioId}>
     <button type="button" className="filmverket-secondary-action" onClick={() => setSelectedId(null)}>← {ui.back}</button>
     <h2>{selected.title} ({selected.year})</h2>
     <p>{selected.directors.join(", ")}</p>
     <p role="status">{statusById.get(selected.id)?.answered ?? 0} / {selected.workshop.questions.length} {pc.answered}</p>
     <progress value={statusById.get(selected.id)?.answered ?? 0} max={selected.workshop.questions.length} aria-label={pc.heading} />
     <p className="film-workshop-notice">{saved.available ? pc.local : pc.unavailable}</p>
-    {enableNotebook && <FilmNoteEditor key={selected.workshop.scenarioId} id={selected.workshop.scenarioId} notes={notes} language={language} onSave={saveNote} />}
-    <ScenarioProductionSourceWorkshop key={selected.id} scenarioId={selected.id} language={language}
+    {enableNotebook && <FilmNoteEditor key={"note:"+selected.workshop.scenarioId} id={selected.workshop.scenarioId} notes={notes} language={language} onSave={saveNote} />}
+    <ScenarioProductionSourceWorkshop key={"questions:"+selected.workshop.scenarioId} scenarioId={selected.id} language={language}
       savedSelections={validWorkshopAnswers(saved.data[selected.workshop.scenarioId], selected.workshop.questions)}
       onSelectOption={(questionId, optionId) => save(current => recordWorkshopAnswer(current, selected.workshop.scenarioId, selected.workshop.questions, questionId, optionId))} />
-    {enableNotebook && <FilmWorkshopProjectBridge key={selected.workshop.scenarioId} language={language} projects={projects} workshopId={selected.workshop.scenarioId}
+    {enableNotebook && <FilmWorkshopProjectBridge key={"project:"+selected.workshop.scenarioId} language={language} projects={projects} workshopId={selected.workshop.scenarioId}
       onTransfer={(next,projectId)=>{
         setProjects(next);
         try{window.localStorage.setItem(PROJECTS_KEY,JSON.stringify(next));setProjectTransferFailed(false);}catch{setProjectTransferFailed(true);}
@@ -233,7 +233,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     {onOpenFilm && <button type="button" className="filmverket-secondary-action" data-learning-film="true" onClick={() => onOpenFilm(selected.scenario)}>{ui.film}</button>}
   </section>;
 
-  return <section className="film-info-catalogue film-workshop-catalogue">
+  return <section key="catalogue" className="film-info-catalogue film-workshop-catalogue">
     {enableNotebook && <FilmAcademyDashboard language={language} view={academyView} onView={setAcademyView} summary={academySummary} next={nextRecommendation ? {id:nextRecommendation.row.id,title:nextRecommendation.row.title,started:nextRecommendation.started} : undefined} onOpen={openWorkshop} {...(onOpenHistory ? {history:onOpenHistory} : {})} {...(onOpenSchool ? {school:onOpenSchool} : {})} />}
     {enableNotebook && academyView==="overview" && <FilmAcademyStudyPlan language={language} rows={studyPlanRows} plan={studyPlan} defaultArea={specialization} onCreate={makeStudyPlan} onOpen={openWorkshop} areaLabel={areaLabel} failed={studyPlanFailed}/>}
     {enableNotebook && academyView==="overview" && <FilmAcademyJournal language={language} journal={studyJournal} plan={studyPlan} onChange={changeJournal} areaLabel={areaLabel} failed={studyPlanFailed}/>}

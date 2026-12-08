@@ -93,7 +93,15 @@ try{
    await cards.locator("button").click();
    const activeWorkshop=page.locator(".film-workshop-catalogue[data-active-academy-workshop]:visible");
    const panel=activeWorkshop.locator(".scenario-source-workshop");
-   await panel.waitFor({state:"visible"});
+   async function assertActiveWorkshop(){
+    await activeWorkshop.waitFor({state:"visible"});
+    assert.equal(await activeWorkshop.getAttribute("data-active-academy-workshop"),workshop.scenarioId);
+    assert.equal(await page.locator(".scenario-source-workshop").count(),1,"Exactly one workshop panel must be mounted");
+    assert.equal(await panel.count(),1);
+    assert.equal(await activeWorkshop.locator(".film-workshop-project-bridge").count(),1);
+    await panel.waitFor({state:"visible"});
+   }
+   await assertActiveWorkshop();
    const row=panel.locator(".scenario-source-workshop__question").nth(index);
    const choices=row.locator(".scenario-source-workshop__choice");
    assert.equal(await choices.nth(other).getAttribute("aria-pressed"),"true");
@@ -168,7 +176,7 @@ try{
    assert.equal(await films.count(),1);
    assert.ok(!(await timeline.innerText()).includes("QA_SECRET_"));
    await films.locator("button").click();
-   await panel.waitFor({state:"visible"});
+   await assertActiveWorkshop();
    assert.equal(await choices.nth(supported).getAttribute("aria-pressed"),"true");
    await activeWorkshop.locator(":scope > button").first().click();
    await timeline.waitFor({state:"visible"});
@@ -204,7 +212,7 @@ try{
    await selectView("timeline");
    await timeline.waitFor({state:"visible"});
    await films.locator("button").click();
-   await panel.waitFor({state:"visible"});
+   await assertActiveWorkshop();
    for(const [i,question] of workshop.questions.entries()){
     const best=question.options.findIndex(o=>o.id===question.bestSupportedOptionId);
     assert.ok(best>=0);
@@ -240,14 +248,14 @@ try{
    // Analysis -> same canonical workshop -> analysis; persisted choices must survive.
    await selectView("timeline");
    await timeline.locator("ol > li button").click();
-   await panel.waitFor({state:"visible"});
+   await assertActiveWorkshop();
    const filmTitle=await activeWorkshop.locator("h2").textContent();
    await activeWorkshop.locator("[data-learning-film]").click();
    const bridge=page.locator(".film-learning-bridge");
    await bridge.waitFor({state:"visible"});
    assert.equal(await bridge.locator("button").count(),3);
    await bridge.locator("[data-learning-destination=workshop]").click();
-   await panel.waitFor({state:"visible"});
+   await assertActiveWorkshop();
    assert.equal(await activeWorkshop.locator("h2").textContent(),filmTitle);
    assert.equal(await choices.nth(supported).getAttribute("aria-pressed"),"true");
    assert.deepEqual(await readUntouched(),untouched);
@@ -275,7 +283,7 @@ try{
    await openReview();
    await selectView("timeline");
    await timeline.locator("ol > li button").click();
-   await panel.waitFor({state:"visible"});
+   await assertActiveWorkshop();
    const transfer=activeWorkshop.locator(".film-workshop-project-bridge");
    const projectPicker=transfer.locator("[data-workshop-project]");
    const transferButton=transfer.locator("[data-workshop-transfer]");
@@ -330,7 +338,7 @@ try{
    await studio.locator("[data-studio-project]").selectOption("transfer-target");
    assert.equal(await practice.locator("progress").getAttribute("value"),"1");
    await studio.locator(".film-studio-references").first().locator("article button").first().click();
-   await panel.waitFor({state:"visible"});
+   await assertActiveWorkshop();
    assert.equal(await activeWorkshop.getAttribute("data-active-academy-workshop"),workshop.scenarioId);
    await activeWorkshop.locator(":scope > button").first().click();
    await studio.waitFor({state:"visible"});

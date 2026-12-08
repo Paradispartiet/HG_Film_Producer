@@ -15,3 +15,6 @@ Five craft exercises combine with four format-specific contexts (20 combinations
 
 ## 4.7.5 — release quality review
 The 4.7.4 revision passed full verification (1,351 core tests, production build and Studio Career lifecycle). Prior 4.7.3 Chromium and WebKit focused regressions stopped on a broad selector matching two workshop panels, not a failed craft answer assertion. Scope the focused regression to the explicitly identified active catalogue workshop; verify the actual portfolio reference and preserve active project selection on a studio → workshop → studio round trip. No deployment or changes to gameplay. All latest-revision CI checks and physical iPad review are still required before merge.
+
+### 4.7.5 follow-up — duplicate mounted panels
+Both shard-zero browser runs on 2d4e0df still reported two production workshop panels inside the active catalogue. The selected notebook, questions and project bridge were using duplicate sibling React keys whenever the scenario ID equalled the canonical workshop ID. Namespace keys by component role and distinguish the catalogue and selected-workshop roots. Keep strict regression assertions for exactly one mounted workshop and project bridge, with canonical ID verification on every opening. This addresses a concrete reconciliation risk rather than selecting the first duplicate; browser confirmation remains required.
