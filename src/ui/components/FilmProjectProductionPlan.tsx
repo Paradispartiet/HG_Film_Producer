@@ -1,7 +1,7 @@
 import type {FilmWorkLanguage} from "../../core/filmWorkLanguage";
 import type {FilmProject} from "../../core/filmPersonalProjects";
 import {productionFormatGuidance} from "../../core/filmProductionFormatGuidance";
-import {PRODUCTION_PLAN,productionProgress,toggleProductionTask,type ProductionTask} from "../../core/filmProjectProductionPlan";
+import {PRODUCTION_PLAN,productionSummary,toggleProductionTask,type ProductionTask} from "../../core/filmProjectProductionPlan";
 const copy={
   "nb": {
     "title": "Min produksjonsplan",
@@ -192,14 +192,57 @@ const copy={
     ]
   }
 } as const;
+const milestoneCopy={
+  "nb": {
+    "milestones": "Fullførte milepæler",
+    "next": "Første uferdige fase",
+    "all": "Alle planoppgaver er markert ferdig",
+    "complete": "Markert ferdig",
+    "started": "Påbegynt",
+    "pending": "Ikke påbegynt",
+    "heading": "Prosjektets milepæler"
+  },
+  "en": {
+    "milestones": "Completed milestones",
+    "next": "First unfinished phase",
+    "all": "All planning tasks are marked complete",
+    "complete": "Marked complete",
+    "started": "Started",
+    "pending": "Not started",
+    "heading": "Project milestones"
+  },
+  "fr": {
+    "milestones": "Jalons terminés",
+    "next": "Première phase inachevée",
+    "all": "Toutes les tâches du plan sont marquées terminées",
+    "complete": "Marqué terminé",
+    "started": "En cours",
+    "pending": "Non commencé",
+    "heading": "Jalons du projet"
+  },
+  "pt": {
+    "milestones": "Marcos concluídos",
+    "next": "Primeira fase por concluir",
+    "all": "Todas as tarefas do plano estão assinaladas como concluídas",
+    "complete": "Assinalado como concluído",
+    "started": "Iniciado",
+    "pending": "Não iniciado",
+    "heading": "Marcos do projeto"
+  }
+} as const;
 export function productionPlanExportLines(project:FilmProject,language:FilmWorkLanguage):string[]{
- const t=copy[language];
- return ["",t.title,t.local,...PRODUCTION_PLAN.flatMap((row,i)=>[t.phases[i]??row.phase,productionFormatGuidance(language,project.format,row.phase),...row.tasks.map((id,j)=>(project.productionTasks?.includes(id)?"[x] ":"[ ] ")+(t.tasks[i]?.[j]??id))])];
+ const t=copy[language],m=milestoneCopy[language],s=productionSummary(project);
+ const next=s.nextPhase?t.phases[PRODUCTION_PLAN.findIndex(row=>row.phase===s.nextPhase)]:null;
+ return ["",t.title,t.local,s.completed+"/"+s.total+" · "+t.progress,s.milestones+"/"+s.milestoneTotal+" · "+m.milestones,next?m.next+": "+next:m.all,...PRODUCTION_PLAN.flatMap((row,i)=>[t.phases[i]??row.phase,productionFormatGuidance(language,project.format,row.phase),...row.tasks.map((id,j)=>(project.productionTasks?.includes(id)?"[x] ":"[ ] ")+(t.tasks[i]?.[j]??id))])];
 }
 export function FilmProjectProductionPlan({project,language,onChange}:{readonly project:FilmProject;readonly language:FilmWorkLanguage;readonly onChange:(tasks:readonly ProductionTask[])=>void}){
- const t=copy[language],progress=productionProgress(project),done=progress.reduce((n,r)=>n+r.completed,0),total=progress.reduce((n,r)=>n+r.total,0);
+ const t=copy[language],m=milestoneCopy[language],s=productionSummary(project),progress=s.phases,done=s.completed,total=s.total;
+ const next=s.nextPhase?t.phases[PRODUCTION_PLAN.findIndex(row=>row.phase===s.nextPhase)]:null;
  return <section className="film-capstone film-project-production-plan" data-production-format={project.format}><h3>{t.title}</h3><p>{t.intro}</p>
  <p role="status">{done}/{total} · {t.progress}</p><progress value={done} max={total} aria-label={t.progress}/>
+ <h4>{m.heading}</h4><p data-production-milestones="true">{s.milestones}/{s.milestoneTotal} · {m.milestones}</p>
+ <p data-next-production-phase={s.nextPhase??"complete"}>{next?m.next+": "+next:m.all}</p>
+ <div className="film-academy-journey-grid">{progress.map((row,i)=><article key={row.phase} data-production-milestone={row.phase} data-milestone-status={row.status}><strong>{t.phases[i]}</strong><span>{row.completed}/{row.total} · {m[row.status]}</span></article>)}</div>
  {PRODUCTION_PLAN.map((row,i)=><details key={row.phase} data-production-phase={row.phase} open={project.phase===row.phase||undefined}>
  <summary>{t.phases[i]} · {progress[i]?.completed}/{row.tasks.length}{project.phase===row.phase?" · "+t.current:""}</summary>
  <p data-format-guidance={row.phase}>{productionFormatGuidance(language,project.format,row.phase)}</p>

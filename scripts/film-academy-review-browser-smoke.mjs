@@ -390,6 +390,25 @@ try{
    await scheduleTask.uncheck();
    assert.equal(await production.locator("progress").getAttribute("value"),"0");
    assert.deepEqual((await projectStorage())[1].productionTasks,[]);
+   const ideaPhase=production.locator('[data-production-phase="idea"]');
+   if(await ideaPhase.getAttribute("open")===null)await ideaPhase.locator("summary").click();
+   for(const task of ["premise","audience","scope"])await ideaPhase.locator('[data-production-task="'+task+'"]').check();
+   assert.equal(await production.locator("[data-production-milestone]").count(),6);
+   assert.equal(await production.locator('[data-production-milestone="idea"]').getAttribute("data-milestone-status"),"complete");
+   assert.equal(await production.locator("[data-next-production-phase]").getAttribute("data-next-production-phase"),"research");
+   assert.ok((await production.locator("[data-production-milestones]").innerText()).startsWith("1/6"));
+   await selectView("portfolio");
+   const planCount=portfolio.locator('[data-project-production="transfer-target"]');
+   const planDetails=planCount.locator("xpath=ancestor::details[1]");
+   if(await planDetails.getAttribute("open")===null)await planDetails.locator("summary").click();
+   assert.ok((await planCount.innerText()).startsWith("3/18"));
+   assert.ok((await portfolio.locator('[data-project-milestones="transfer-target"]').innerText()).startsWith("1/6"));
+   await selectView("studio");
+   await studio.locator("[data-studio-project]").selectOption("transfer-target");
+   if(await ideaPhase.getAttribute("open")===null)await ideaPhase.locator("summary").click();
+   await ideaPhase.locator('[data-production-task="scope"]').uncheck();
+   assert.equal(await production.locator("[data-next-production-phase]").getAttribute("data-next-production-phase"),"idea");
+   assert.equal(await production.locator('[data-production-milestone="idea"]').getAttribute("data-milestone-status"),"started");
    assert.deepEqual(errors,[]);
    console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}
