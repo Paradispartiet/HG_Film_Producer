@@ -62,3 +62,11 @@ export function toggleProductionTask(project:Pick<FilmProject,"productionTasks">
  const current=parseProductionTasks(project.productionTasks);
  return parseProductionTasks(done?[...current,id]:current.filter(x=>x!==id));
 }
+
+/** Derived self-reported milestones, never a score or an automatic phase change. */
+export function productionSummary(project:Pick<FilmProject,"productionTasks">){
+ const phases=productionProgress(project).map(row=>({...row,status:row.completed===row.total?"complete" as const:row.completed>0?"started" as const:"pending" as const}));
+ const completed=phases.reduce((sum,row)=>sum+row.completed,0);
+ const total=phases.reduce((sum,row)=>sum+row.total,0);
+ return {completed,total,milestones:phases.filter(row=>row.status==="complete").length,milestoneTotal:phases.length,nextPhase:phases.find(row=>row.status!=="complete")?.phase??null,phases};
+}
