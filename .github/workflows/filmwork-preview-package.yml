@@ -1,0 +1,67 @@
+name: Build isolated FilmWork 4.7.5 test package
+on:
+  push:
+    branches: [preview/filmwork-4-7-5]
+permissions:
+  contents: read
+jobs:
+  preview-package:
+    if: github.ref == 'refs/heads/preview/filmwork-4-7-5'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build:ui
+      - name: Prepare static preview with original Vite base
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f dist/index.html
+          grep -Fq '/HG_Film_Producer/assets/' dist/index.html
+          mkdir -p preview-package/HG_Film_Producer
+          cp -R dist/. preview-package/HG_Film_Producer/
+          printf '%s\n' '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=./HG_Film_Producer/"><a href="./HG_Film_Producer/">FilmWork 4.7.5</a>' > preview-package/index.html
+          printf '%s\n' "Application source: 3a049516e27d1ff04ec2dbc778c96f3c4433e591" "Package commit: $GITHUB_SHA" > preview-package/BUILD.txt
+          printf '%s\n' 'Serve this directory over HTTP, e.g. python3 -m http.server 8080. Open /HG_Film_Producer/#/atlas on the preview server. Do not open index.html as a local file. Use a separate origin from production. This archive is not a live website.' > preview-package/README.txt
+      - name: Validate referenced assets over a local HTTP server
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory preview-package > /tmp/filmwork-preview-http.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8765/HG_Film_Producer/ > /tmp/filmwork-preview.html; then break; fi
+            sleep 1
+          done
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.request import urlopen
+          class Assets(HTMLParser):
+              urls = []
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key in ("href", "src") and value and value.startswith("/HG_Film_Producer/assets/"):
+                          self.urls.append(value)
+          parser = Assets()
+          parser.feed(Path("/tmp/filmwork-preview.html").read_text())
+          assert parser.urls, "No built assets found"
+          for url in set(parser.urls):
+              with urlopen("http://127.0.0.1:8765" + url, timeout=10) as response:
+                  assert response.status == 200 and response.read(1), url
+          print("Preview HTML and referenced assets verified")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: filmwork-4-7-5-static-preview
+          path: preview-package/
+          if-no-files-found: error
+          retention-days: 7
