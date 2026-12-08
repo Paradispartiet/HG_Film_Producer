@@ -1,4 +1,5 @@
 import {useState,useRef} from "react";
+import {downloadLocalBlob,renderPosterPng} from "./filmPosterDownload";
 import type {FilmWorkLanguage} from "../../core/filmWorkLanguage";
 import type {FilmProject,ProjectFormat} from "../../core/filmPersonalProjects";
 import {DEFAULT_POSTER,POSTER_PALETTES,POSTER_TYPE,POSTER_LAYOUTS,POSTER_MOTIFS,MAX_POSTER_INPUT_BYTES,validPosterImage,type ProjectPoster} from "../../core/filmProjectPoster";
@@ -185,6 +186,9 @@ export function FilmProjectPoster({project,language,title,formatLabel,onChange}:
  const t=copy[language],poster=project.poster??DEFAULT_POSTER;
  const [pending,setPending]=useState(""),[error,setError]=useState(false),[busy,setBusy]=useState(false);
  const request=useRef(0);
+ const [exporting,setExporting]=useState(false),[exportError,setExportError]=useState(false);
+ const exportText={nb:["Last ned plakat som PNG","Kunne ikke eksportere plakaten."],en:["Download poster as PNG","Could not export poster."],fr:["Télécharger l’affiche PNG","Impossible d’exporter l’affiche."],pt:["Descarregar cartaz PNG","Não foi possível exportar o cartaz."]}[language];
+ async function exportPoster(){setExporting(true);setExportError(false);try{downloadLocalBlob(await renderPosterPng(title,project.format,formatLabel,poster),"filmwork-poster-"+project.id+".png");}catch{setExportError(true);}finally{setExporting(false);}}
  async function choose(file:File){
   const current=++request.current;setPending("");setError(false);setBusy(true);
   try{const data=await compressPoster(file);if(current===request.current)setPending(data);}
@@ -203,6 +207,8 @@ export function FilmProjectPoster({project,language,title,formatLabel,onChange}:
  {pending&&<><p role="status">{t.pending}</p><button type="button" data-apply-poster="true" onClick={()=>{onChange({...poster,image:pending});clear();}}>{t.apply}</button></>}
  {error&&<p role="alert">{t.error}</p>}
  {poster.image&&<button type="button" data-remove-poster-image="true" onClick={()=>{clear();onChange({...poster,image:""});}}>{t.remove}</button>}
+ <button type="button" data-download-poster="true" disabled={exporting||!!pending||busy} onClick={()=>void exportPoster()}>{exportText[0]}</button>
+ {exportError&&<p role="alert">{exportText[1]}</p>}
  <button type="button" data-reset-poster="true" onClick={()=>{clear();onChange(DEFAULT_POSTER);}}>{t.reset}</button>
  </div></div><p className="film-workshop-notice">{t.local}</p></section>;
 }

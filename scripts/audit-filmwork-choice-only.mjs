@@ -22,6 +22,7 @@ const academyFields = {
   "FilmProjectShootingSchedule.tsx": { notes: ["maxLength={SHOOT_CAST_LIMIT}", "maxLength={SHOOT_EQUIPMENT_LIMIT}"], inputs: ["maxLength={SHOOT_LOCATION_LIMIT}"] },
   "FilmProjectBudget.tsx": { notes: [], inputs: ["maxLength={BUDGET_LABEL_LIMIT}"] },
   "FilmProjectEditPlan.tsx": { notes: ["maxLength={EDIT_NOTE_LIMIT}"], inputs: [] },
+  "FilmProjectPresentation.tsx": { notes: ["maxLength={PROJECT_CREDITS_LIMIT}", "maxLength={PROJECT_PITCH_LIMIT}"], inputs: [] },
 };
 for (const filename of components) {
   const source = readFileSync(join(root, filename), "utf8");
@@ -97,6 +98,7 @@ const personalParents = {
   FilmProjectBudget: "FilmPersonalStudio.tsx",
   FilmProjectEditPlan: "FilmPersonalStudio.tsx",
   FilmProjectPoster: "FilmPersonalStudio.tsx",
+  FilmProjectPresentation: "FilmPersonalStudio.tsx",
   FilmWorkshopProjectBridge: "FilmWorkshopCatalogue.tsx",
 };
 for (const [name, parent] of Object.entries(personalParents)) {

@@ -17,6 +17,7 @@ import {countProjectShots} from "../../core/filmProjectShots";
 import {shootingCoverage} from "../../core/filmProjectShootingSchedule";
 import {FilmProjectLibrary} from "./FilmProjectLibrary";
 import {FilmProjectPoster} from "./FilmProjectPoster";
+import {FilmProjectPresentation} from "./FilmProjectPresentation";
 
 const copy={
  nb:{title:"Mitt filmstudio",intro:"Planlegg egne filmer og samle historiske referanser. Dine valg er en kreativ plan, ikke en spilloppgave.",create:"Nytt prosjekt",project:"Prosjekt",format:"Format",phase:"Produksjonsfase",focus:"Faglige fokusområder",refs:"Mine inspirasjonsfilmer",suggest:"Forslag fra filmhistorien",why:"Forslag basert på valgte fagområder i verkstedene.",search:"Søk film, år eller regissør",pick:"Velg inspirasjonsfilm",add:"Legg til",remove:"Fjern",open:"Åpne verksted",del:"Slett prosjekt",confirm:"Bekreft sletting",cancel:"Avbryt",none:"Ingen prosjekter ennå.",noRefs:"Ingen inspirasjonsfilmer ennå.",local:"Lagres lokalt på denne enheten. Påvirker ikke karrierespillet.",failed:"Lokal lagring mislyktes. Endringene beholdes i denne økten.",unavailable:"Filmen finnes ikke i denne katalogen.",short:"Kortfilm",feature:"Spillefilm",documentary:"Dokumentar",animation:"Animasjon",idea:"Idé",research:"Research",planning:"Planlegging",production:"Opptak",editing:"Etterarbeid",finished:"Ferdig",camera:"Filmfoto",sound:"Lyd",export:"Eksporter prosjektplan",downloadError:"Kunne ikke eksportere planen."},
@@ -189,6 +190,7 @@ export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChan
  <label className="capstone-check"><input type="checkbox" data-export-shooting="true" checked={shootingExportProjectId===selected.id} onChange={e=>setShootingExportProjectId(e.target.checked?selected.id:"")}/>{shootingCopy[language].include}</label>
  <label className="capstone-check"><input type="checkbox" data-export-screenplay="true" checked={sceneExportProjectId===selected.id} onChange={e=>setSceneExportProjectId(e.target.checked?selected.id:"")}/>{screenplayCopy[language].include}</label>
  <label className="capstone-check"><input type="checkbox" data-export-project-identity="true" checked={identityExportProjectId===selected.id} onChange={e=>setIdentityExportProjectId(e.target.checked?selected.id:"")}/>{projectIdentityCopy[language].include}</label>
+ <FilmProjectPresentation key={"presentation:"+selected.id} project={selected} language={language} title={projectDisplayTitle(selected)||t.untitled} formatLabel={ui[selected.format]} onChange={presentation=>edit({presentation})}/>
  <button type="button" className="filmverket-secondary-action" onClick={exportPlan}>{ui.export}</button>{exportFailed&&<p role="alert">{ui.downloadError}</p>}
  <div className="film-guide-filters">{confirmDelete?<><button type="button" onClick={()=>{persist(projects.filter(p=>p.id!==selected.id));selectProject("");setConfirmDelete(false);setCandidate("");}}>{ui.confirm}</button><button type="button" onClick={()=>setConfirmDelete(false)}>{ui.cancel}</button></>:<button type="button" onClick={()=>setConfirmDelete(true)}>{ui.del}</button>}</div>
  </div></div></div>
