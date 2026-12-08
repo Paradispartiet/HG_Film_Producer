@@ -1,4 +1,6 @@
 import {useState} from "react";
+import {countProjectShots} from "../../core/filmProjectShots";
+import {FilmProjectStoryboard,storyboardExportLines} from "./FilmProjectStoryboard";
 import type {FilmWorkLanguage} from "../../core/filmWorkLanguage";
 import type {FilmProject} from "../../core/filmPersonalProjects";
 import {MAX_PROJECT_SCENES,SCENE_TITLE_LIMIT,SCENE_DESCRIPTION_LIMIT,SCENE_BEATS,addProjectScene,updateProjectScene,moveProjectScene,sceneOutlineForExport,type ProjectScene} from "../../core/filmProjectScenes";
@@ -110,7 +112,7 @@ export const screenplayCopy={
 } as const;
 export function screenplayExportLines(project:FilmProject,language:FilmWorkLanguage,include:boolean):string[]{
  const scenes=sceneOutlineForExport(project.scenes,include),t=screenplayCopy[language];
- return scenes?.length?["",t.title,...scenes.flatMap((s,i)=>["",t.scene+" "+(i+1)+(s.title.trim()?" — "+s.title:""),t.beat+": "+t.beats[s.beat],s.description])]:[];
+ return scenes?.length?["",t.title,...scenes.flatMap((s,i)=>["",t.scene+" "+(i+1)+(s.title.trim()?" — "+s.title:""),t.beat+": "+t.beats[s.beat],s.description,...storyboardExportLines(s.shots,language)])]:[];
 }
 export function FilmProjectScreenplay({project,language,onChange}:{readonly project:FilmProject;readonly language:FilmWorkLanguage;readonly onChange:(scenes:readonly ProjectScene[])=>void}){
  const t=screenplayCopy[language],scenes=project.scenes??[];
@@ -124,6 +126,7 @@ export function FilmProjectScreenplay({project,language,onChange}:{readonly proj
  <label>{t.name}<input type="text" data-scene-title="true" maxLength={SCENE_TITLE_LIMIT} value={s.title} onChange={e=>onChange(updateProjectScene(scenes,s.id,{title:e.target.value}))}/></label>
  <label>{t.beat}<select data-scene-beat="true" value={s.beat} onChange={e=>{const beat=SCENE_BEATS.find(b=>b===e.target.value);if(beat)onChange(updateProjectScene(scenes,s.id,{beat}));}}>{SCENE_BEATS.map(b=><option key={b} value={b}>{t.beats[b]}</option>)}</select></label>
  <label>{t.description}<textarea data-scene-description="true" maxLength={SCENE_DESCRIPTION_LIMIT} value={s.description} onChange={e=>onChange(updateProjectScene(scenes,s.id,{description:e.target.value}))}/></label><p>{t.hint}</p>
+ <FilmProjectStoryboard key={s.id} shots={s.shots??[]} projectCount={countProjectShots(scenes)} language={language} onChange={shots=>onChange(updateProjectScene(scenes,s.id,{shots}))}/>
  <div className="film-guide-filters"><button type="button" data-scene-up="true" disabled={i===0} onClick={()=>onChange(moveProjectScene(scenes,s.id,-1))}>{t.up}</button><button type="button" data-scene-down="true" disabled={i===scenes.length-1} onClick={()=>onChange(moveProjectScene(scenes,s.id,1))}>{t.down}</button>
  {confirm===s.id?<><button type="button" data-confirm-scene-delete="true" onClick={()=>{onChange(scenes.filter(x=>x.id!==s.id));setConfirm("");setExpanded("");}}>{t.confirm}</button><button type="button" onClick={()=>setConfirm("")}>{t.cancel}</button></>:<button type="button" data-delete-scene="true" onClick={()=>setConfirm(s.id)}>{t.remove}</button>}</div>
  </>}</article>)}
