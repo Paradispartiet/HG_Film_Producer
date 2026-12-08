@@ -141,3 +141,26 @@
 .film-academy-timeline-list>li button{justify-self:start;max-width:100%;white-space:normal;}
 .film-academy-timeline label{display:grid;gap:.35rem;min-width:0;}
 .film-academy-timeline select{max-width:100%;min-width:0;}
+
+/* FilmWork 4.9: project workspace, with mounted but hidden inactive modules. */
+.film-personal-studio .film-studio-project-header{display:grid;gap:.65rem;padding:1rem;background:#1d2631;border:1px solid #465364;border-radius:.75rem;min-width:0;overflow-wrap:anywhere;}
+.film-studio-project-header h3,.film-studio-project-header p{margin:0;}
+.film-studio-project-header small{color:#c5cdd7;}
+.film-studio-project-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));gap:.5rem;}
+.film-studio-project-metrics span{display:grid;align-content:start;gap:.25rem;padding:.6rem;border-top:1px solid #536071;min-width:0;font-size:.82rem;color:#d7dce4;}
+.film-studio-project-metrics strong{font-size:1.2rem;font-variant-numeric:tabular-nums;color:#fff;}
+.film-studio-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;min-width:0;}
+.film-studio-workspace-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;align-content:start;min-width:0;}
+.film-studio-workspace-nav button{box-sizing:border-box;display:flex;align-items:center;gap:.5rem;text-align:left;min-width:0;min-height:44px;padding:.65rem;background:#242e3a;color:#e9edf3;border:1px solid #556270;border-radius:.4rem;white-space:normal;overflow-wrap:anywhere;font:inherit;}
+.film-studio-workspace-nav button small{color:#b2c0d1;font-variant-numeric:tabular-nums;}
+.film-studio-workspace-nav button[aria-current="page"]{background:#34475b;border-color:#91b7d6;color:#fff;box-shadow:inset 3px 0 #91b7d6;}
+.film-studio-workspace-nav button:focus-visible{outline:2px solid #b7dafa;outline-offset:2px;}
+.film-studio-workspace-content,.film-studio-section{min-width:0;overflow-wrap:anywhere;}
+.film-studio-section{display:grid;gap:.8rem;align-content:start;}
+.film-studio-section[hidden]{display:none!important;}
+.film-studio-section .film-capstone{border-top:0;padding-top:0;}
+.film-studio-section .film-capstone .film-capstone{border-top:1px solid #454b55;padding-top:.8rem;}
+.film-studio-section input,.film-studio-section select,.film-studio-section textarea{max-width:100%;box-sizing:border-box;min-width:0;}
+.film-studio-section button{max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+@media(min-width:1024px){.film-studio-workspace{grid-template-columns:minmax(150px,190px) minmax(0,1fr);}.film-studio-workspace-nav{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:360px){.film-studio-workspace-nav{grid-template-columns:minmax(0,1fr);}}
