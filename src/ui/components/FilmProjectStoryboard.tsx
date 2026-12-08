@@ -154,14 +154,14 @@ export function storyboardExportLines(shots:readonly ProjectShot[]|undefined,lan
  const t=copy[language];
  return shots?.length?[t.title,...shots.flatMap((s,i)=>[t.shot+" "+(i+1)+" · "+framingLabel(t,s)+" · "+angleLabel(t,s)+" · "+movementLabel(t,s),s.note])]:[];
 }
-const scale={extremeWide:0.3,wide:0.6,medium:1.1,close:2.0,extremeClose:3.6};
+const frameLayout={extremeWide:{size:.32,y:38},wide:{size:.82,y:13},medium:{size:1.55,y:19},close:{size:2.8,y:36},extremeClose:{size:6,y:45}};
 function Frame({shot,label}:{readonly shot:ProjectShot;readonly label:string}){
- const size=scale[shot.framing];
+ const {size,y}=frameLayout[shot.framing];
  // Diagram only: a centered generic silhouette with a framing-dependent crop.
- return <svg viewBox="0 0 160 90" role="img" aria-label={label} data-shot-frame={shot.framing} style={{display:"block",width:"100%",maxWidth:280,height:"auto",background:"#e8edf0",borderRadius:6}}>
+ return <svg viewBox="0 0 160 90" role="img" aria-label={label} data-shot-frame={shot.framing} className="film-storyboard-frame">
  <svg x="0" y="0" width="160" height="90" viewBox="0 0 160 90" overflow="hidden">
- <path d="M53 0 V90 M107 0 V90 M0 30 H160 M0 60 H160" stroke="#a2aab0" strokeWidth=".6" strokeDasharray="3 3" fill="none"/>
- <g transform={"translate(80 "+(shot.framing==="extremeClose"?45:shot.framing==="close"?33:shot.framing==="medium"?26:shot.framing==="wide"?23:38)+") scale("+size+")"} fill="#40505d">
+ <rect width="160" height="90" fill="#dfe7ed"/><path d="M0 62 H160 V90 H0 Z" fill="#c4ced6"/><path d="M53 0 V90 M107 0 V90 M0 30 H160 M0 60 H160" stroke="#8e9da8" strokeWidth=".6" strokeDasharray="3 3" fill="none"/>
+ <g transform={"translate(80 "+y+") scale("+size+")"} fill="#40505d">
  <circle cx="0" cy="0" r="10"/><path d="M-19 25 Q-19 12 0 12 Q19 12 19 25 L14 48 L9 48 L9 78 L1 78 L0 49 L-1 78 L-9 78 L-9 48 L-14 48 Z"/>
  </g>
  </svg><rect x=".5" y=".5" width="159" height="89" rx="5" stroke="#657581" fill="none"/>
@@ -173,10 +173,10 @@ export function FilmProjectStoryboard({shots,projectCount,language,onChange}:{re
  <p>{projectCount}/{MAX_PROJECT_SHOTS} · {t.project}</p>
  <button type="button" className="filmverket-secondary-action" data-add-shot="true" disabled={shots.length>=MAX_SCENE_SHOTS||projectCount>=MAX_PROJECT_SHOTS} onClick={()=>{const id="shot_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,10);const next=addProjectShot(shots,id,projectCount);if(next!==shots){onChange(next);setExpanded(id);setConfirm("");}}}>{t.add} ({shots.length}/{MAX_SCENE_SHOTS})</button>
  {!shots.length&&<p>{t.empty}</p>}
- <div className="film-studio-references">{shots.map((s,i)=><article key={s.id} data-storyboard-shot={s.id} style={{minWidth:0,overflowWrap:"anywhere"}}>
+ <div className="film-storyboard-grid">{shots.map((s,i)=><article key={s.id} data-storyboard-shot={s.id} className="film-storyboard-card" data-expanded={expanded===s.id}>
  <Frame shot={s} label={framingLabel(t,s)??s.framing}/>
  <button type="button" className="filmverket-secondary-action" data-open-shot="true" aria-expanded={expanded===s.id} onClick={()=>{setExpanded(expanded===s.id?"":s.id);setConfirm("");}}>{t.shot} {i+1} · {framingLabel(t,s)}</button>
- <small>{angleLabel(t,s)} · {movementLabel(t,s)}</small>
+ <div className="film-storyboard-meta"><small>{angleLabel(t,s)}</small><small>{movementLabel(t,s)}</small></div>
  {expanded===s.id&&<>
  <label>{t.framing}<select data-shot-framing="true" value={s.framing} onChange={e=>{const framing=SHOT_FRAMINGS.find(v=>v===e.target.value);if(framing)onChange(updateProjectShot(shots,s.id,{framing}));}}>{SHOT_FRAMINGS.map((v,j)=><option key={v} value={v}>{t.framings[j]}</option>)}</select></label>
  <label>{t.angle}<select data-shot-angle="true" value={s.angle} onChange={e=>{const angle=SHOT_ANGLES.find(v=>v===e.target.value);if(angle)onChange(updateProjectShot(shots,s.id,{angle}));}}>{SHOT_ANGLES.map((v,j)=><option key={v} value={v}>{t.angles[j]}</option>)}</select></label>

@@ -43,3 +43,14 @@ export function editPlanSummary(clips:readonly EditClip[],scenes:readonly Projec
  return {seconds:clips.reduce((sum,c)=>sum+c.seconds,0),timed:clips.filter(c=>c.seconds>0).length,total:clips.length,missing:clips.filter(c=>!c.source||!sources.has(c.source)).length};
 }
 export function editClipsForExport(clips:readonly EditClip[]|undefined,include:boolean){return include?parseEditClips(clips):undefined;}
+
+/** Known starts exclude clips with unknown durations; transition overlap is not modelled. */
+export function editTimeline(clips:readonly EditClip[]){
+ let recorded=0,exact=true;
+ return clips.map((clip,index)=>{
+  const known=clip.seconds>0;
+  const row={id:clip.id,index,knownStart:exact?recorded:null,seconds:known?clip.seconds:null};
+  if(known)recorded+=clip.seconds;else exact=false;
+  return row;
+ });
+}

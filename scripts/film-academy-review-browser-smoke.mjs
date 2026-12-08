@@ -593,6 +593,16 @@ try{
    assert.deepEqual((await projectStorage())[1].editClips,savedClips);
    await studioSection("editing");
    assert.equal(await editPlan.isVisible(),true);
+   const timeline=editPlan.locator("[data-edit-timeline]");
+   assert.equal(await timeline.locator("[data-timeline-clip]").count(),2);
+   assert.equal(await timeline.locator("[data-timeline-clip]").first().getAttribute("data-clip-seconds"),"unknown");
+   assert.equal(await timeline.locator("[data-timeline-clip]").nth(1).getAttribute("data-clip-start"),"unknown");
+   assert.equal(await timeline.locator("[data-timeline-clip]").nth(1).getAttribute("data-audio-type"),"music");
+   await timeline.locator("[data-timeline-clip]").nth(1).click();
+   assert.equal(await editPlan.locator("[data-edit-note]").inputValue(),"QA_PRIVATE_EDIT_NOTE");
+   await editPlan.locator("[data-edit-zoom]").click();
+   assert.equal(await editPlan.locator("[data-edit-zoom]").getAttribute("aria-pressed"),"true");
+   assert.deepEqual((await projectStorage())[1].editClips,savedClips);
    const beforeNav=await projectStorage();
    for(const id of ["overview","screenplay","shooting","budget","editing","references","learning","export"])await studioSection(id);
    assert.deepEqual(await projectStorage(),beforeNav);
