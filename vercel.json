@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build:ui && test -f dist/index.html && mkdir -p preview-dist/HG_Film_Producer && cp -R dist/. preview-dist/HG_Film_Producer/ && test -f preview-dist/HG_Film_Producer/index.html",
+  "outputDirectory": "preview-dist",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/HG_Film_Producer/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}
