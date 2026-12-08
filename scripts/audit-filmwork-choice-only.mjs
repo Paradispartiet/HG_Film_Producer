@@ -80,6 +80,8 @@ const personalParents = {
   FilmAcademyCalendar: "FilmWorkshopCatalogue.tsx",
   FilmPersonalStudio: "FilmWorkshopCatalogue.tsx",
   FilmAcademyCapstone: "FilmPersonalStudio.tsx",
+  FilmProjectPractice: "FilmPersonalStudio.tsx",
+  FilmWorkshopProjectBridge: "FilmWorkshopCatalogue.tsx",
 };
 for (const [name, parent] of Object.entries(personalParents)) {
   for (const filename of components) {
