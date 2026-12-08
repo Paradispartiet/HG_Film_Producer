@@ -96,6 +96,7 @@ const personalParents = {
   FilmProjectShootingSchedule: "FilmPersonalStudio.tsx",
   FilmProjectBudget: "FilmPersonalStudio.tsx",
   FilmProjectEditPlan: "FilmPersonalStudio.tsx",
+  FilmProjectPoster: "FilmPersonalStudio.tsx",
   FilmWorkshopProjectBridge: "FilmWorkshopCatalogue.tsx",
 };
 for (const [name, parent] of Object.entries(personalParents)) {

@@ -16,6 +16,7 @@ import {productionSummary} from "../../core/filmProjectProductionPlan";
 import {countProjectShots} from "../../core/filmProjectShots";
 import {shootingCoverage} from "../../core/filmProjectShootingSchedule";
 import {FilmProjectLibrary} from "./FilmProjectLibrary";
+import {FilmProjectPoster} from "./FilmProjectPoster";
 
 const copy={
  nb:{title:"Mitt filmstudio",intro:"Planlegg egne filmer og samle historiske referanser. Dine valg er en kreativ plan, ikke en spilloppgave.",create:"Nytt prosjekt",project:"Prosjekt",format:"Format",phase:"Produksjonsfase",focus:"Faglige fokusområder",refs:"Mine inspirasjonsfilmer",suggest:"Forslag fra filmhistorien",why:"Forslag basert på valgte fagområder i verkstedene.",search:"Søk film, år eller regissør",pick:"Velg inspirasjonsfilm",add:"Legg til",remove:"Fjern",open:"Åpne verksted",del:"Slett prosjekt",confirm:"Bekreft sletting",cancel:"Avbryt",none:"Ingen prosjekter ennå.",noRefs:"Ingen inspirasjonsfilmer ennå.",local:"Lagres lokalt på denne enheten. Påvirker ikke karrierespillet.",failed:"Lokal lagring mislyktes. Endringene beholdes i denne økten.",unavailable:"Filmen finnes ikke i denne katalogen.",short:"Kortfilm",feature:"Spillefilm",documentary:"Dokumentar",animation:"Animasjon",idea:"Idé",research:"Research",planning:"Planlegging",production:"Opptak",editing:"Etterarbeid",finished:"Ferdig",camera:"Filmfoto",sound:"Lyd",export:"Eksporter prosjektplan",downloadError:"Kunne ikke eksportere planen."},
@@ -154,6 +155,7 @@ export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChan
  <div className="film-studio-section" data-studio-panel="overview" hidden={section!=="overview"}>
  <h4 className="film-studio-section-title">{t.overview}</h4>
  <FilmProjectIdentity key={"identity:"+selected.id} project={selected} language={language} onChange={identity=>edit({identity})}/>
+ <FilmProjectPoster key={"poster:"+selected.id} project={selected} language={language} title={projectDisplayTitle(selected)||t.untitled} formatLabel={ui[selected.format]} onChange={poster=>edit({poster})}/>
  <div className="film-study-picker"><label>{ui.phase}<select value={selected.phase} onChange={e=>{const phase=PROJECT_PHASES.find(p=>p===e.target.value);if(phase)edit({phase});}}>{PROJECT_PHASES.map(p=><option key={p} value={p}>{ui[p]}</option>)}</select></label></div>
  <FilmProjectProductionPlan key={"plan:"+selected.id} project={selected} language={language} onChange={productionTasks=>edit({productionTasks})}/>
  </div>

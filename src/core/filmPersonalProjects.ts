@@ -7,6 +7,7 @@ import {parseProjectScenes,type ProjectScene} from "./filmProjectScenes.js";
 import {parseShootingDays,type ShootingDay} from "./filmProjectShootingSchedule.js";
 import {parseProjectBudget,type ProjectBudget} from "./filmProjectBudget.js";
 import {parseEditClips,type EditClip} from "./filmProjectEditPlan.js";
+import {parseProjectPoster,type ProjectPoster} from "./filmProjectPoster.js";
 
 export const PROJECTS_KEY = "hg_filmwork_personal_projects_v1";
 export const PROJECT_FORMATS = ["short", "feature", "documentary", "animation"] as const;
@@ -15,7 +16,7 @@ export const MAX_PROJECTS = 40;
 export const MAX_REFERENCES = 20;
 export type ProjectFormat = typeof PROJECT_FORMATS[number];
 export type ProjectPhase = typeof PROJECT_PHASES[number];
-export type FilmProject = { readonly id: string; readonly format: ProjectFormat; readonly phase: ProjectPhase; readonly areas: readonly WorkshopArea[]; readonly references: readonly string[]; readonly capstone?:Capstone; readonly practiceCompleted?:readonly WorkshopArea[]; readonly productionTasks?:readonly ProductionTask[]; readonly identity?:ProjectIdentity; readonly scenes?:readonly ProjectScene[]; readonly shootingDays?:readonly ShootingDay[]; readonly budget?:ProjectBudget; readonly editClips?:readonly EditClip[] };
+export type FilmProject = { readonly id: string; readonly format: ProjectFormat; readonly phase: ProjectPhase; readonly areas: readonly WorkshopArea[]; readonly references: readonly string[]; readonly capstone?:Capstone; readonly practiceCompleted?:readonly WorkshopArea[]; readonly productionTasks?:readonly ProductionTask[]; readonly identity?:ProjectIdentity; readonly scenes?:readonly ProjectScene[]; readonly shootingDays?:readonly ShootingDay[]; readonly budget?:ProjectBudget; readonly editClips?:readonly EditClip[]; readonly poster?:ProjectPoster };
 const safeId = (value: unknown): value is string => typeof value === "string" && /^[a-zA-Z0-9_-]{1,160}$/.test(value) && !["__proto__","constructor","prototype"].includes(value);
 function oneOf<T extends string>(values: readonly T[], value: unknown): value is T { return typeof value === "string" && values.some(v => v === value); }
 export function parseFilmProjects(raw: string | null): FilmProject[] {
@@ -33,7 +34,8 @@ export function parseFilmProjects(raw: string | null): FilmProject[] {
       const identity=parseProjectIdentity(p.identity);
       const scenes=Array.isArray(p.scenes)?parseProjectScenes(p.scenes):undefined;
       const budget=parseProjectBudget(p.budget);
-      projects.push({id:p.id,format:p.format,phase:p.phase,areas,references,...(identity?{identity}:{}),...(scenes?{scenes}:{}),...(budget?{budget}:{}),...(Array.isArray(p.editClips)?{editClips:parseEditClips(p.editClips)}:{}),...(Array.isArray(p.shootingDays)?{shootingDays:parseShootingDays(p.shootingDays,scenes??[])}:{}),...(capstone?{capstone}:{}),...(Array.isArray(p.practiceCompleted)?{practiceCompleted:parsePracticeCompleted(p.practiceCompleted)}:{}),...(Array.isArray(p.productionTasks)?{productionTasks:parseProductionTasks(p.productionTasks)}:{})});
+      const poster=parseProjectPoster(p.poster);
+      projects.push({id:p.id,format:p.format,phase:p.phase,areas,references,...(identity?{identity}:{}),...(scenes?{scenes}:{}),...(budget?{budget}:{}),...(poster?{poster}:{}),...(Array.isArray(p.editClips)?{editClips:parseEditClips(p.editClips)}:{}),...(Array.isArray(p.shootingDays)?{shootingDays:parseShootingDays(p.shootingDays,scenes??[])}:{}),...(capstone?{capstone}:{}),...(Array.isArray(p.practiceCompleted)?{practiceCompleted:parsePracticeCompleted(p.practiceCompleted)}:{}),...(Array.isArray(p.productionTasks)?{productionTasks:parseProductionTasks(p.productionTasks)}:{})});
       if (projects.length >= MAX_PROJECTS) break;
     }
     return projects;
@@ -43,9 +45,10 @@ export function addFilmProject(projects: readonly FilmProject[], id: string, for
   if (!safeId(id) || !oneOf(PROJECT_FORMATS,format) || projects.length >= MAX_PROJECTS || projects.some(p=>p.id===id)) return projects;
   return [...projects,{id,format,phase:"idea",areas:[],references:[]}];
 }
-export function updateFilmProject(projects: readonly FilmProject[], id: string, change: Partial<Pick<FilmProject,"phase"|"areas"|"references"|"capstone"|"practiceCompleted"|"productionTasks"|"identity"|"scenes"|"shootingDays"|"budget"|"editClips">>): readonly FilmProject[] {
+export function updateFilmProject(projects: readonly FilmProject[], id: string, change: Partial<Pick<FilmProject,"phase"|"areas"|"references"|"capstone"|"practiceCompleted"|"productionTasks"|"identity"|"scenes"|"shootingDays"|"budget"|"editClips"|"poster">>): readonly FilmProject[] {
   return projects.map(p => p.id !== id ? p : {
     ...p,
+    ...(change.poster!==undefined&&parseProjectPoster(change.poster)?{poster:parseProjectPoster(change.poster)!}:{}),
     ...(change.editClips!==undefined?{editClips:parseEditClips(change.editClips)}:{}),
     ...(change.budget!==undefined&&parseProjectBudget(change.budget)?{budget:parseProjectBudget(change.budget)!}:{}),
     ...(change.scenes!==undefined?{scenes:parseProjectScenes(change.scenes)}:{}),

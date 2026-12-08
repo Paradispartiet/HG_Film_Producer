@@ -214,3 +214,23 @@
 .film-project-card-phase{font-size:.85rem;margin:0;}
 .film-project-library-card label{display:grid;gap:.2rem;font-size:.8rem;}
 .film-project-library-card progress{width:100%;height:.5rem;accent-color:#9bbddb;}
+
+/* 4.9.4: local poster composition. No external fonts or image resources. */
+.film-poster-editor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem;min-width:0;align-items:start;}
+.film-poster-preview{width:100%;max-width:280px;margin-inline:auto;min-width:0;}
+.film-poster-controls{display:grid;gap:.55rem;min-width:0;}
+.film-poster-controls button{min-height:44px;}
+.film-custom-poster[data-palette="ink"]{background:#15191f;color:#f5f3ee;}
+.film-custom-poster[data-palette="paper"]{background:#e6dfcd;color:#23252a;}
+.film-custom-poster[data-palette="rust"]{background:#793d33;color:#fff4e7;}
+.film-custom-poster[data-palette="ocean"]{background:#164d66;color:#f4fbff;}
+.film-custom-poster[data-typography="serif"] strong{font-family:Georgia,serif;}
+.film-custom-poster[data-typography="mono"] strong{font-family:ui-monospace,monospace;}
+.film-custom-poster[data-layout="top"]{justify-content:flex-start;}
+.film-custom-poster[data-layout="center"]{justify-content:center;text-align:center;}
+.film-custom-poster[data-layout="bottom"]{justify-content:space-between;}
+.film-custom-poster[data-has-image="true"]{color:#fff;}
+.film-custom-poster .film-poster-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
+.film-custom-poster[data-has-image="true"]::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.35),rgba(0,0,0,.85));z-index:-1;}
+.film-custom-poster[data-has-image="true"] svg{z-index:-1;}
+.film-poster-preview .film-custom-poster strong{font-size:clamp(1rem,3vw,1.8rem);}

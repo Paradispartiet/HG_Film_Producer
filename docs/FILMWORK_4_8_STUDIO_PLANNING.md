@@ -34,3 +34,6 @@ Scrollable picture and planned-audio timeline, selectable clip cards, compact/ex
 
 ## 4.9.3 — project library
 Collapsible private project library with local typographic portrait covers for four film formats, search by working title, format and phase filters, active-project state, derived progress, milestone, scene, shot and scheduling counts. A card opens the project overview and closes the library. No image files, external requests, new storage fields, or production deployment. Four languages. Added filtering, derived metrics and browser regressions. Stacked on 4.9.2.
+
+## 4.9.4 — film poster workshop
+Five palettes, three local typography choices, three title placements, four schematic motifs and optional private JPEG/PNG/WebP image selection. Image is decoded and center-cropped locally, compressed to at most 64,000 data characters (up to 480 x 720), with explicit apply. Existing covers remain the defaults; same live cover in library and editor. No remote image requests, server uploads or poster content in existing text/portfolio exports. Browser local storage quotas still apply. Unit and focused browser tests cover settings, isolation, persistence and rejection of invalid file types. Successful image upload path and physical iPad remain to be verified. No production deployment.

@@ -1,3 +1,5 @@
+import {DEFAULT_POSTER} from "../../core/filmProjectPoster";
+import {FilmPosterCover} from "./FilmProjectPoster";
 import {useState} from "react";
 import type {FilmWorkLanguage} from "../../core/filmWorkLanguage";
 import {PROJECT_FORMATS,PROJECT_PHASES,type FilmProject,type ProjectFormat,type ProjectPhase} from "../../core/filmPersonalProjects";
@@ -147,7 +149,7 @@ export function FilmProjectLibrary({projects,selectedId,language,onOpen}:{readon
  <p role="status">{rows.length}/{projects.length} · {t.matches}</p>
  {!rows.length&&<p>{t.empty}</p>}
  <div className="film-project-library-grid">{rows.map(row=><article key={row.id} className="film-project-library-card" data-project-card={row.id} data-active={row.id===selectedId}>
- <div className="film-project-cover" data-format={row.format}><svg viewBox="0 0 120 160" aria-hidden="true" focusable="false"><rect x="8" y="8" width="104" height="144" rx="2" fill="none" stroke="currentColor" strokeWidth=".7" opacity=".45"/><path d="M8 108L112 24M8 132L112 48" fill="none" stroke="currentColor" strokeWidth="2" opacity=".15"/><circle cx="93" cy="36" r="21" fill="currentColor" opacity=".1"/></svg><small>{t.formats[PROJECT_FORMATS.indexOf(row.format)]}</small><strong>{row.title||t.untitled+" "+(row.index+1)}</strong></div>
+ <FilmPosterCover title={row.title||t.untitled+" "+(row.index+1)} format={row.format} formatLabel={t.formats[PROJECT_FORMATS.indexOf(row.format)]??row.format} poster={projects.find(p=>p.id===row.id)?.poster??DEFAULT_POSTER}/>
  <p className="film-project-card-phase">{t.phases[PROJECT_PHASES.indexOf(row.phase)]}</p><label>{t.tasks}: {row.completed}/{row.total}<progress value={row.completed} max={row.total}/></label><small>{row.milestones}/{row.milestoneTotal} · {t.milestones}</small><small>{row.scenes} · {t.scenes} / {row.shots} · {t.shots}</small><small>{row.scheduled}/{row.scenes} · {t.scheduled}</small>
  <button type="button" className="filmverket-secondary-action" data-open-project-card={row.id} aria-current={row.id===selectedId?"true":undefined} onClick={()=>{onOpen(row.id);setOpen(false);}}>{row.id===selectedId?t.selected:t.open}</button></article>)}</div>
  </div></section>;
