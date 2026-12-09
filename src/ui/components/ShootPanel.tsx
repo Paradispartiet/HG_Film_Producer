@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import {assignProductionEvent} from "../../core/studioCareerDynamicEvents";
 import {SHOOT_SCENES,SHOOT_SCENE_COPY,nextShootScene,previousShootScene,type ShootScene} from "../../core/studioCareerShootSceneCopy";
 import type { ShootStrategyId } from "../../core/applyShootStrategy.js";
 import type { ProducerPriorityId } from "../../core/applyProducerPriority.js";
@@ -38,6 +39,7 @@ interface ShootPanelProps {
   readonly developmentResults?: readonly DevelopmentStepResult[];
   readonly preProductionResult: PreProductionStepResult;
   readonly selectedProductionEventId: string;
+  readonly eventMode?:"manual"|"simulation";
   readonly selectedShootStrategyId?: ShootStrategyId;
   readonly selectedProducerPriorityId?: ProducerPriorityId;
   readonly shootDayResults: readonly ShootDayStepResult[];
@@ -56,6 +58,7 @@ export function ShootPanel({
   developmentResults = [],
   preProductionResult,
   selectedProductionEventId,
+  eventMode="manual",
   selectedShootStrategyId = "steady",
   selectedProducerPriorityId = "crew_coordination",
   shootDayResults,
@@ -83,14 +86,19 @@ export function ShootPanel({
   const sceneCopy=SHOOT_SCENE_COPY[language];
   const [screen,setScreen]=useState<{day:number;scene:ShootScene|"result"}>({day:shootDayResults.length,scene:"event"});
   const scene=screen.day===shootDayResults.length?screen.scene:"result";
-  const activeScene=scene==="result"&&latestDay?"result":scene==="result"?"event":!selectedProductionEventId?"event":scene;
+  const actualBudget=calculateShootBudgetPosition(preparation.productionSchedule,shootDayResults.map(day=>day.shootDayResult));
+  const assigned=currentDay&&eventMode==="simulation"?assignProductionEvent(preparation.availableProductionEvents.map(option=>option.event),{projectId:preparation.projectState.id,dayId:currentDay.id,risk:actualBudget.actual.risk,previousEventId:latestDay?.selectedEventId,previousSupport:latestDay?.producerPrioritySummary}):undefined;
+  // Preserve an already selected, valid legacy event; otherwise use the assigned daily event.
+  const savedEvent=preparation.availableProductionEvents.find(option=>option.event.id===selectedProductionEventId)?.event;
+  const effectiveEventId=savedEvent?.id??assigned?.id??"";
+  const activeScene=scene==="result"&&latestDay?"result":scene==="result"?"event":!effectiveEventId?"event":scene;
   function goScene(next:ShootScene|"result"){setScreen({day:shootDayResults.length,scene:next});}
 
   const earlierDays = shootDayResults.slice(0, -1);
   // Preview uses the very same deterministic resolver as the confirmation action.
   // It does not change save state or book any costs before the player confirms.
-  const previewResolution = currentDay && selectedProductionEventId
-    ? resolveNextShootDay(preparation, shootDayResults, { selectedProductionEventId, selectedShootStrategyId, selectedProducerPriorityId })
+  const previewResolution = currentDay && effectiveEventId
+    ? resolveNextShootDay(preparation, shootDayResults, { selectedProductionEventId:effectiveEventId, selectedShootStrategyId, selectedProducerPriorityId })
     : undefined;
   const previewDay = previewResolution?.shootDayResult;
   const budgetPosition = calculateShootBudgetPosition(
@@ -100,8 +108,8 @@ export function ShootPanel({
   );
 
   function resolveDay() {
-    if (!selectedProductionEventId) return;
-    onResolveShootDay(resolveNextShootDay(preparation, shootDayResults, { selectedProductionEventId, selectedShootStrategyId, selectedProducerPriorityId }));
+    if (!effectiveEventId) return;
+    onResolveShootDay(resolveNextShootDay(preparation, shootDayResults, { selectedProductionEventId:effectiveEventId, selectedShootStrategyId, selectedProducerPriorityId }));
   }
 
   return (
@@ -142,31 +150,32 @@ export function ShootPanel({
       {currentDay && (
         <div className="shoot-scene-workspace" data-shoot-scene={activeScene}>
           <nav className="shoot-scene-track" aria-label={sceneCopy.nav}>{SHOOT_SCENES.map((step,index)=><span key={step} aria-current={activeScene===step?"step":undefined} data-scene-status={activeScene===step?"active":activeScene==="result"||SHOOT_SCENES.indexOf(activeScene)>index?"complete":"pending"}>{index+1}. {sceneCopy[step]}</span>)}</nav>
-          <div data-shoot-scene-panel="event" hidden={activeScene!=="event"}><h3 className="shoot-scene-title">{sceneCopy.situation}</h3>
+          <div data-shoot-scene-panel="event" hidden={activeScene!=="event"}><h3 className="shoot-scene-title">{eventMode==="simulation"?sceneCopy.assigned:sceneCopy.situation}</h3>
           <ProductionEventPanel
             inputName={`${projectContext.filmProjectState.id}-production-event`}
             onSelect={onSelectProductionEvent}
-            options={preparation.availableProductionEvents}
+            options={eventMode==="simulation"?preparation.availableProductionEvents.filter(option=>option.event.id===effectiveEventId):preparation.availableProductionEvents}
+            assigned={eventMode==="simulation"}
             projectLabel={projectLabel}
-            selectedProductionEventId={selectedProductionEventId}
+            selectedProductionEventId={effectiveEventId}
           />
           </div><div data-shoot-scene-panel="team" hidden={activeScene!=="team"}><h3 className="shoot-scene-title">{sceneCopy.teamIntro}</h3>
           {previewResolution?.producerPrioritySummary && (
             <OnSetDialoguePanel
               phase="briefing"
               practicalActionVersion={2}
-              eventId={selectedProductionEventId}
+              eventId={effectiveEventId}
               priority={selectedProducerPriorityId}
               summary={previewResolution.producerPrioritySummary}
               continuity={previewResolution.teamContinuity}
             />
           )}
-          <ProducerPriorityPanel eventId={selectedProductionEventId} inputName={`${projectContext.filmProjectState.id}-producer-priority`} onSelect={onSelectProducerPriority} selectedId={selectedProducerPriorityId} />
+          <ProducerPriorityPanel eventId={effectiveEventId} inputName={`${projectContext.filmProjectState.id}-producer-priority`} onSelect={onSelectProducerPriority} selectedId={selectedProducerPriorityId} />
           {previewResolution?.producerPrioritySummary && (
             <OnSetDialoguePanel
               phase="response"
               practicalActionVersion={2}
-              eventId={selectedProductionEventId}
+              eventId={effectiveEventId}
               priority={selectedProducerPriorityId}
               summary={previewResolution.producerPrioritySummary}
               continuity={previewResolution.teamContinuity}
@@ -179,13 +188,13 @@ export function ShootPanel({
           <div className="shoot-actions">
             <div>
               <span className="inline-message" role="status">
-                {selectedProductionEventId ? copy.panel.eventSelected : copy.panel.selectEvent}
+                {effectiveEventId ? copy.panel.eventSelected : copy.panel.selectEvent}
               </span>
               <small>{copy.panel.dayProgress(currentDay.dayNumber, totalDays, projectLabel)}</small>
             </div>
-            <button className="primary-button" disabled={!selectedProductionEventId} onClick={resolveDay} type="button">{copy.panel.resolveDay(currentDay.dayNumber)}</button>
+            <button className="primary-button" disabled={!effectiveEventId} onClick={resolveDay} type="button">{copy.panel.resolveDay(currentDay.dayNumber)}</button>
           </div></div>
-          {activeScene!=="result"&&<div className="shoot-scene-controls">{activeScene!=="event"&&<button type="button" className="secondary-button" data-shoot-scene-back="true" onClick={()=>goScene(previousShootScene(activeScene))}>{sceneCopy.back}</button>}{activeScene!=="review"&&<button type="button" className="primary-button" data-shoot-scene-next="true" disabled={!selectedProductionEventId} onClick={()=>goScene(nextShootScene(activeScene,Boolean(selectedProductionEventId)))}>{sceneCopy.next}</button>}</div>}
+          {activeScene!=="result"&&<div className="shoot-scene-controls">{activeScene!=="event"&&<button type="button" className="secondary-button" data-shoot-scene-back="true" onClick={()=>goScene(previousShootScene(activeScene))}>{sceneCopy.back}</button>}{activeScene!=="review"&&<button type="button" className="primary-button" data-shoot-scene-next="true" disabled={!effectiveEventId} onClick={()=>goScene(nextShootScene(activeScene,Boolean(effectiveEventId)))}>{sceneCopy.next}</button>}</div>}
         </div>
       )}
       {latestDay && <div data-shoot-scene-panel="result" hidden={Boolean(currentDay)&&activeScene!=="result"}><h3 className="shoot-scene-title">{sceneCopy.result}</h3><p>{sceneCopy.resultIntro}</p>
