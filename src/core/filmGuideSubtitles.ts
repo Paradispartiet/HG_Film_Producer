@@ -3,7 +3,7 @@ import { isFullFilm } from "./filmViewingSources.js";
 
 type SubtitleOffer = {
   readonly confirmed: boolean;
-  readonly availability?: { readonly norwegianSubtitles?: boolean } | null;
+  readonly availability?: { readonly norwegianSubtitles?: boolean } | null | undefined;
   readonly norwegianSubtitlesCatalogRetrievedOn?: string;
 };
 
