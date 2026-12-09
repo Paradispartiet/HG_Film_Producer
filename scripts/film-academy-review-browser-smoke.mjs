@@ -593,12 +593,12 @@ try{
    assert.deepEqual((await projectStorage())[1].editClips,savedClips);
    await studioSection("editing");
    assert.equal(await editPlan.isVisible(),true);
-   const timeline=editPlan.locator("[data-edit-timeline]");
-   assert.equal(await timeline.locator("[data-timeline-clip]").count(),2);
-   assert.equal(await timeline.locator("[data-timeline-clip]").first().getAttribute("data-clip-seconds"),"unknown");
-   assert.equal(await timeline.locator("[data-timeline-clip]").nth(1).getAttribute("data-clip-start"),"unknown");
-   assert.equal(await timeline.locator("[data-timeline-clip]").nth(1).getAttribute("data-audio-type"),"music");
-   await timeline.locator("[data-timeline-clip]").nth(1).click();
+   const editTimeline=editPlan.locator("[data-edit-timeline]");
+   assert.equal(await editTimeline.locator("[data-timeline-clip]").count(),2);
+   assert.equal(await editTimeline.locator("[data-timeline-clip]").first().getAttribute("data-clip-seconds"),"unknown");
+   assert.equal(await editTimeline.locator("[data-timeline-clip]").nth(1).getAttribute("data-clip-start"),"unknown");
+   assert.equal(await editTimeline.locator("[data-timeline-clip]").nth(1).getAttribute("data-audio-type"),"music");
+   await editTimeline.locator("[data-timeline-clip]").nth(1).click();
    assert.equal(await editPlan.locator("[data-edit-note]").inputValue(),"QA_PRIVATE_EDIT_NOTE");
    await editPlan.locator("[data-edit-zoom]").click();
    assert.equal(await editPlan.locator("[data-edit-zoom]").getAttribute("aria-pressed"),"true");
@@ -651,6 +651,28 @@ try{
    const presentationDownload=page.waitForEvent("download");await presentation.locator("[data-download-presentation]").click();const presentationFile=await presentationDownload;
    const presentationRaw=await readFile(await presentationFile.path(),"utf8");assert.ok(presentationRaw.includes("QA_PRIVATE_PITCH")&&presentationRaw.includes("QA_PRIVATE_CREDITS"));
    assert.equal((await projectStorage())[0].presentation,undefined);
+   // Release gate: explicit personal downloads must not change the default project export.
+   for(const flag of ["edit","budget","shooting","screenplay","project-identity"])assert.equal(await studio.locator("[data-export-"+flag+"]").isChecked(),false);
+   const defaultPlanDownload=page.waitForEvent("download");
+   await studio.locator("[data-export-project-plan]").click();
+   const defaultPlanFile=await defaultPlanDownload;
+   assert.equal(await defaultPlanFile.failure(),null);
+   const defaultPlanText=await readFile(await defaultPlanFile.path(),"utf8");
+   for(const secret of ["QA_PRIVATE_WORKING_TITLE","QA_PRIVATE_PROJECT_DESCRIPTION","QA_PRIVATE_LOCATION","QA_PRIVATE_CAST","QA_PRIVATE_EQUIPMENT","QA_PRIVATE_COST","QA_PRIVATE_EDIT_NOTE","QA_PRIVATE_PITCH","QA_PRIVATE_CREDITS","data:image/"])assert.ok(!defaultPlanText.includes(secret),"Default plan leaked "+secret);
+   await studio.locator("[data-export-project-identity]").check();
+   const explicitPlanDownload=page.waitForEvent("download");
+   await studio.locator("[data-export-project-plan]").click();
+   const explicitPlanText=await readFile(await (await explicitPlanDownload).path(),"utf8");
+   assert.ok(explicitPlanText.includes("QA_PRIVATE_WORKING_TITLE"));
+   assert.ok(!explicitPlanText.includes("QA_PRIVATE_PITCH"));
+   assert.ok(!explicitPlanText.includes("data:image/"));
+   const finalProject=(await projectStorage())[1];
+   await page.reload({waitUntil:"domcontentloaded"});await openReview();await selectView("studio");await studio.locator("[data-studio-project]").selectOption("transfer-target");
+   assert.deepEqual((await projectStorage())[1],finalProject);
+   assert.equal(await poster.locator(".film-custom-poster").getAttribute("data-has-image"),"true");
+   await studioSection("export");
+   assert.equal(await presentation.locator("[data-project-pitch]").inputValue(),"QA_PRIVATE_PITCH");
+   assert.equal(await studio.locator("[data-export-project-identity]").isChecked(),false);
    assert.deepEqual(errors,[]);
    console.log("PASS "+language+" "+(tablet?"WebKit":"Chromium")+" review filtering, workshop feedback, live removal, reload, private aggregate report export, film-history timeline and persistent learning goals");
   }finally{await context.close();}

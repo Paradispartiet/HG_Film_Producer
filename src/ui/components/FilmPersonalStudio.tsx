@@ -191,7 +191,7 @@ export function FilmPersonalStudio({rows,language,onOpen,projects,onProjectsChan
  <label className="capstone-check"><input type="checkbox" data-export-screenplay="true" checked={sceneExportProjectId===selected.id} onChange={e=>setSceneExportProjectId(e.target.checked?selected.id:"")}/>{screenplayCopy[language].include}</label>
  <label className="capstone-check"><input type="checkbox" data-export-project-identity="true" checked={identityExportProjectId===selected.id} onChange={e=>setIdentityExportProjectId(e.target.checked?selected.id:"")}/>{projectIdentityCopy[language].include}</label>
  <FilmProjectPresentation key={"presentation:"+selected.id} project={selected} language={language} title={projectDisplayTitle(selected)||t.untitled} formatLabel={ui[selected.format]} onChange={presentation=>edit({presentation})}/>
- <button type="button" className="filmverket-secondary-action" onClick={exportPlan}>{ui.export}</button>{exportFailed&&<p role="alert">{ui.downloadError}</p>}
+ <button type="button" className="filmverket-secondary-action" data-export-project-plan="true" onClick={exportPlan}>{ui.export}</button>{exportFailed&&<p role="alert">{ui.downloadError}</p>}
  <div className="film-guide-filters">{confirmDelete?<><button type="button" onClick={()=>{persist(projects.filter(p=>p.id!==selected.id));selectProject("");setConfirmDelete(false);setCandidate("");}}>{ui.confirm}</button><button type="button" onClick={()=>setConfirmDelete(false)}>{ui.cancel}</button></>:<button type="button" onClick={()=>setConfirmDelete(true)}>{ui.del}</button>}</div>
  </div></div></div>
  </>}{(failed||transferFailed)&&<p role="alert">{ui.failed}</p>}</section>;

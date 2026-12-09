@@ -98,6 +98,7 @@ const personalParents = {
   FilmProjectBudget: "FilmPersonalStudio.tsx",
   FilmProjectEditPlan: "FilmPersonalStudio.tsx",
   FilmProjectPoster: "FilmPersonalStudio.tsx",
+  FilmProjectLibrary: "FilmPersonalStudio.tsx",
   FilmProjectPresentation: "FilmPersonalStudio.tsx",
   FilmWorkshopProjectBridge: "FilmWorkshopCatalogue.tsx",
 };
