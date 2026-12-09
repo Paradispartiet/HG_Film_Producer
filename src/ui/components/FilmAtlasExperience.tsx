@@ -63,7 +63,7 @@ export function FilmAtlasExperience({
   const [tab, setActiveTab] = useState<AtlasTab>("analysis");
   const activeTab=route.academyView?"workshops":tab;
   function changeTab(next:AtlasTab){setActiveTab(next);if(route.academyView&&next!=="workshops")navigate({section:"atlas"});}
-  function openAcademy(academyView:"overview"|"studio"){setActiveTab("workshops");navigate({section:"atlas",academyView});}
+  function openAcademy(academyView:"overview"|"studio"){setActiveTab("analysis");navigate({section:"atlas",academyView});}
   const requestedScenario = route.filmSlug
     ? scenarios.find((scenario) => getScenarioSlug(scenario) === route.filmSlug)
     : undefined;
