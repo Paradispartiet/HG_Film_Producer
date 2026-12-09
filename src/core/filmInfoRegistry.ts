@@ -14,6 +14,8 @@ export type RegisteredFilmOffer = {
 };
 // Indexed provider pages only. Availability stays unverified until separately evidenced.
 export const registeredOffers: readonly RegisteredFilmOffer[] = [
+  {"filmId":"scenario_cleo_from_5_to_7_1962","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/cleo-from-5-to-7","verifiedOn":"2026-12-09","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},
+  {"filmId":"scenario_hiroshima_mon_amour_1959","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/hiroshima-mon-amour","verifiedOn":"2026-12-09","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},
   {"filmId":"scenario_rumble_fish_1983","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/rumble-fish/umc.cmc.6ae2qwshdg0kq37wdtd214kpa","verifiedOn":"2026-12-09","partner":"apple"},
   {"filmId":"scenario_a_man_escaped_1956","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/a-man-escaped","verifiedOn":"2026-12-09","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},
   {"filmId":"scenario_never_rarely_sometimes_always_2020","market":"no","provider":"Viaplay","url":"https://viaplay.no/store/never-rarely-sometimes-always-2020","verifiedOn":"2026-12-09","partner":"viaplay","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},
