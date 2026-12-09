@@ -14,6 +14,8 @@ export type RegisteredFilmOffer = {
 };
 // Indexed provider pages only. Availability stays unverified until separately evidenced.
 export const registeredOffers: readonly RegisteredFilmOffer[] = [
+  {"filmId":"scenario_a_man_escaped_1956","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/a-man-escaped","verifiedOn":"2026-12-09","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},
+  {"filmId":"scenario_never_rarely_sometimes_always_2020","market":"no","provider":"Viaplay","url":"https://viaplay.no/store/never-rarely-sometimes-always-2020","verifiedOn":"2026-12-09","partner":"viaplay","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},
   {"filmId":"scenario_broker_2022","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/broker/umc.cmc.1cw8v3zy9blmohnlzvm2r7xub","verifiedOn":"2026-12-09","partner":"apple","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},
   {"filmId":"scenario_cold_tracks_1962","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/kalde-spor","verifiedOn":"2026-12-09","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},
   {"filmId":"scenario_uno_2004","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/uno","verifiedOn":"2026-12-09","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},
