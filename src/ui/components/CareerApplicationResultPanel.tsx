@@ -1,3 +1,4 @@
+import {AMBITION_COPY} from "../../core/studioCareerAmbitions";
 import type { StrategicGoal } from "../../domain/career";
 import { getStudioIdentityTagLabel } from "../../core/studioCareerCarryoverCopy.js";
 import { STUDIO_CAREER_REVIEW_COPY } from "../../core/studioCareerReviewCopy.js";
@@ -28,6 +29,7 @@ export function CareerApplicationResultPanel({
 }: CareerApplicationResultPanelProps) {
   const [language] = useFilmWorkLanguage();
   const copy = STUDIO_CAREER_REVIEW_COPY[language].result;
+  const ambition=AMBITION_COPY[language];
   const unlockedMilestones = result.milestoneResults.filter((milestone) => milestone.rewardsApplied);
   const projectNumber = projectLabel === "first film" ? 1 : projectLabel === "film 2" ? 2 : 3;
   const strongestIdentityTags = result.studioIdentityEvaluation.strongestTags;
@@ -35,6 +37,7 @@ export function CareerApplicationResultPanel({
   return (
     <div className="career-application-results">
       <StudioDeltaPanel result={result} />
+      {Boolean(result.ambitionReviews?.length)&&<details className="career-ambition-review"><summary>{ambition.title}</summary><div>{result.ambitionReviews?.map(review=><article key={review.personId} data-ambition-result={review.ambition}><strong>{review.name}</strong><p>{ambition[review.ambition]}</p><span>{review.value===null?ambition.unassessed:`${review.value}/100 · ${ambition.target} ${review.threshold} · ${review.trustDelta>0?ambition.met:ambition.missed}`}</span><small>{ambition.effect}: {review.trustDelta>0?"+":""}{review.trustDelta}</small></article>)}</div></details>}
       <div className="career-review-grid">
         <CompletedFilmPanel projectContext={projectContext} releaseResult={releaseResult} result={result} />
         <CareerYearPanel result={result} />

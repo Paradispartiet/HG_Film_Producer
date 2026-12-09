@@ -1,3 +1,4 @@
+import {personAmbition,evaluateAmbition,type AmbitionDay,type AmbitionReview} from "../../core/studioCareerAmbitions.js";
 import {relationshipDelta,type RelationshipDay} from "../../core/studioCareerRelationships.js";
 import careerMilestonesJson from "../../../data/film/career_milestones.json";
 import studioExpensesJson from "../../../data/film/studio_expenses.json";
@@ -39,6 +40,7 @@ export interface CareerApplicationChoices {
 
 export interface CareerApplicationStepResult {
   readonly choices: CareerApplicationChoices;
+  readonly ambitionReviews?:readonly (AmbitionReview&{readonly personId:string;readonly name:string})[];
   readonly previousStudio: Studio;
   readonly updatedStudio: Studio;
   readonly updatedCareerState: CareerState;
@@ -60,7 +62,7 @@ export function createCareerApplicationStepResult(
   releaseResult: ReleaseStepResult,
   preProductionResult: PreProductionStepResult,
   choices: CareerApplicationChoices,
-  resolvedDays?:readonly RelationshipDay[]
+  resolvedDays?:readonly (RelationshipDay&AmbitionDay)[]
 ): CareerApplicationStepResult {
   if (!choices.closeFilmYear) {
     throw new Error("Close the film year before applying the release result.");
@@ -124,12 +126,14 @@ export function createCareerApplicationStepResult(
     careerWithIdentity = milestoneResult.careerState;
   }
 
+  const ambitionReviews=resolvedDays?[...preProductionResult.crew.hired,...preProductionResult.casting.actors].flatMap(person=>{const ambition=personAmbition(person.id);return ambition?[{personId:person.id,name:person.name,...evaluateAmbition(ambition,resolvedDays,releaseResult.filmResult)}]:[];}):undefined;
+  const ambitionDelta=(id:string)=>ambitionReviews?.find(review=>review.personId===id)?.trustDelta??0;
   const careerWithRoster = recordCareerRosterFilm(
     careerWithIdentity,
     completedFilmRecord.title,
     preProductionResult.crew.hired.map((crewMember) => asCrewMemberId(crewMember.id)),
     preProductionResult.casting.actors.map((actor) => asActorId(actor.id)),
-    resolvedDays?{crew:Object.fromEntries(preProductionResult.crew.hired.map(person=>[person.id,relationshipDelta(resolvedDays,person.discipline)])),cast:Object.fromEntries(preProductionResult.casting.actors.map(person=>[person.id,relationshipDelta(resolvedDays,"actor")]))}:undefined
+    resolvedDays?{crew:Object.fromEntries(preProductionResult.crew.hired.map(person=>[person.id,relationshipDelta(resolvedDays,person.discipline)+ambitionDelta(person.id)])),cast:Object.fromEntries(preProductionResult.casting.actors.map(person=>[person.id,relationshipDelta(resolvedDays,"actor")+ambitionDelta(person.id)]))}:undefined
   );
 
   const { careerState: careerWithExpenses, appliedExpenses: appliedStudioExpenses } =
@@ -141,6 +145,7 @@ export function createCareerApplicationStepResult(
 
   return {
     choices,
+    ...(ambitionReviews?{ambitionReviews}:{}),
     previousStudio,
     updatedStudio,
     updatedCareerState,

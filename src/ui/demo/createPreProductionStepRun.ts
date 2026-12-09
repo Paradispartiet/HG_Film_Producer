@@ -1,3 +1,4 @@
+import {personAmbition,type AmbitionId} from "../../core/studioCareerAmbitions.js";
 import {rosterTrust} from "../../core/studioCareerRelationships.js";
 import actorsJson from "../../../data/film/actors.json";
 import crewMembersJson from "../../../data/film/crew_members.json";
@@ -76,6 +77,7 @@ export interface CrewCandidateOption {
   readonly styleTags: readonly string[];
   readonly score: CrewFitScore;
   readonly previousFilmsTogether: number;
+  readonly ambition?:AmbitionId|undefined;
   readonly studioTrust?:number;
   readonly lastTrustDelta?:number;
 }
@@ -96,6 +98,7 @@ export interface ActorCandidateOption {
   readonly chemistryTags: readonly string[];
   readonly score: CastingFitScore;
   readonly previousFilmsTogether: number;
+  readonly ambition?:AmbitionId|undefined;
   readonly studioTrust?:number;
   readonly lastTrustDelta?:number;
 }
@@ -184,6 +187,7 @@ export function getActorCandidates(
         chemistryTags: grownActor.chemistryTags,
         score: scoreActorForProject(developmentResult.projectState, grownActor),
         previousFilmsTogether: careerState?.castRoster[actor.id]?.filmsWorked ?? 0,
+        ambition:personAmbition(actor.id),
         studioTrust:rosterTrust(careerState?.castRoster[actor.id]),
         lastTrustDelta:careerState?.castRoster[actor.id]?.lastTrustDelta??0
       };
@@ -323,6 +327,7 @@ function toCrewCandidate(
     styleTags: grownCrewMember.styleTags,
     score: scoreCrewMemberForProject(project, grownCrewMember),
     previousFilmsTogether: careerState?.crewRoster[crewMember.id]?.filmsWorked ?? 0,
+    ambition:personAmbition(crewMember.id),
     studioTrust:rosterTrust(careerState?.crewRoster[crewMember.id]),
     lastTrustDelta:careerState?.crewRoster[crewMember.id]?.lastTrustDelta??0
   };
