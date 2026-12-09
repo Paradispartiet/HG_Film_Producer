@@ -1,5 +1,6 @@
 import { getSourceBackedCaseWorkshop } from "../data/scenarioProductionSourceWorkshops";
-import { FilmWorkshopCatalogue, WORKSHOP_TITLE } from "./FilmWorkshopCatalogue";
+import { FilmWorkshopCatalogue } from "./FilmWorkshopCatalogue";
+import { EXPERIENCE_COPY } from "../../core/filmworkExperienceCopy";
 import { FilmInfoPanel } from "./FilmInfoPanel";
 import { FilmInfoCatalogue, FILM_GUIDE_TITLE } from "./FilmInfoCatalogue";
 import { presentFilmCaseContent } from "../../core/productionCaseFilmStatementCopy";
@@ -59,7 +60,10 @@ export function FilmAtlasExperience({
   const [language] = useFilmWorkLanguage();
   const copy = FILM_ATLAS_COPY[language];
   const scenarios = useMemo(() => getClassicFilmScenarios(), []);
-  const [activeTab, setActiveTab] = useState<AtlasTab>("analysis");
+  const [tab, setActiveTab] = useState<AtlasTab>("analysis");
+  const activeTab=route.academyView?"workshops":tab;
+  function changeTab(next:AtlasTab){setActiveTab(next);if(route.academyView&&next!=="workshops")navigate({section:"atlas"});}
+  function openAcademy(academyView:"overview"|"studio"){setActiveTab("analysis");navigate({section:"atlas",academyView});}
   const requestedScenario = route.filmSlug
     ? scenarios.find((scenario) => getScenarioSlug(scenario) === route.filmSlug)
     : undefined;
@@ -87,10 +91,10 @@ export function FilmAtlasExperience({
       document.title = `${copy.productTitle} · FilmWork`;
       return;
     }
-    document.title = activeTab === "workshops" ? `${WORKSHOP_TITLE[language]} · FilmWork` : activeTab === "guide" ? `${FILM_GUIDE_TITLE[language]} · FilmWork` : activeTab === "timeline"
+    document.title = activeTab === "workshops" ? `${route.academyView==="studio"?EXPERIENCE_COPY[language].studio:EXPERIENCE_COPY[language].academy} · FilmWork` : activeTab === "guide" ? `${FILM_GUIDE_TITLE[language]} · FilmWork` : activeTab === "timeline"
       ? `${copy.documentTimeline} · ${copy.productTitle} · FilmWork`
       : `${selectedScenario.film.title} · ${copy.productTitle} · FilmWork`;
-  }, [activeTab, candidateRoute, copy, language, missingFilm, selectedScenario]);
+  }, [activeTab, candidateRoute, copy, language, missingFilm, selectedScenario, route.academyView]);
 
   function navigateSection(section: FilmverketSection) {
     navigate(routeForSection(section));
@@ -125,7 +129,9 @@ export function FilmAtlasExperience({
           activeTab={activeTab}
           filmRouteActive={Boolean(route.filmSlug)}
           language={language}
-          onChangeTab={setActiveTab}
+          onChangeTab={changeTab}
+          academyView={route.academyView??"overview"}
+          onOpenAcademy={openAcademy}
           onOpenHistory={() => navigate({ section: "history" })}
           onOpenSchool={() => navigate({ section: "school" })}
           onOpenFilmHistory={(scenario) => {const chapter = findFilmHistoryChapterForFilm(scenario.id,scenario.film.title,scenario.film.year); navigate(chapter ? {section:"history",chapterId:chapter.id} : {section:"history"});}}
@@ -144,6 +150,8 @@ export function FilmAtlasExperience({
 
 function FilmAtlas({
   activeTab,
+  academyView,
+  onOpenAcademy,
   filmRouteActive,
   language,
   onChangeTab,
@@ -159,6 +167,8 @@ function FilmAtlas({
   selectedScenario,
 }: {
   readonly activeTab: AtlasTab;
+  readonly academyView:"overview"|"studio";
+  readonly onOpenAcademy:(view:"overview"|"studio")=>void;
   readonly filmRouteActive: boolean;
   readonly language: FilmWorkLanguage;
   readonly onChangeTab: (tab: AtlasTab) => void;
@@ -175,6 +185,7 @@ function FilmAtlas({
 }) {
   const copy = FILM_ATLAS_COPY[language];
   const [initialWorkshopId, setInitialWorkshopId] = useState<string>();
+  const experience=EXPERIENCE_COPY[language];
   const [query, setQuery] = useState("");
   const [genre, setGenre] = useState("all");
   const [sortOrder, setSortOrder] = useState<FilmAtlasSortId>("catalogue");
@@ -200,15 +211,16 @@ function FilmAtlas({
         <div><span className="filmverket-kicker">{copy.pageKicker}</span><h1>{copy.productTitle}</h1></div>
         <p>{copy.pageIntro}</p>
       </section>
-      {getFilmStudyCandidates().map(candidate => <button className="filmverket-primary-action film-study-candidate-link" key={candidate.candidateId} data-candidate-id={candidate.candidateId} type="button" onClick={() => onOpenCandidate(candidate.routeSlug)}>{candidateLinkLabel(language, candidate)}</button>)}
+
       <nav className="film-atlas-tabs" aria-label={copy.viewsAria}>
         <button className={activeTab === "analysis" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("analysis")} type="button">{copy.tabs.analysis}</button>
         <button className={activeTab === "guide" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("guide")} type="button">{FILM_GUIDE_TITLE[language]}</button>
-        <button aria-pressed={activeTab === "workshops"} className={activeTab === "workshops" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => { setInitialWorkshopId(undefined); onChangeTab("workshops"); }} type="button">{WORKSHOP_TITLE[language]}</button>
+        <button aria-pressed={activeTab === "workshops"} className={activeTab === "workshops" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => { setInitialWorkshopId(undefined); onOpenAcademy("overview"); }} type="button">{experience.academy}</button>
         <button className={activeTab === "timeline" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("timeline")} type="button">{copy.tabs.timeline}</button>
+        <button className="film-atlas-tab film-atlas-studio-entry" data-atlas-open-studio="true" type="button" onClick={()=>{setInitialWorkshopId(undefined);onOpenAcademy("studio");}}>{experience.studio} <span aria-hidden="true">↗</span></button>
       </nav>
       {activeTab === "workshops" ? (
-        <FilmWorkshopCatalogue scenarios={scenarios} language={language} onOpenFilm={onSelectFilm} enableNotebook {...(initialWorkshopId ? {initialWorkshopId} : {})} onOpenHistory={onOpenHistory} onOpenSchool={onOpenSchool} />
+        <FilmWorkshopCatalogue key={academyView+":"+(initialWorkshopId??"")} initialAcademyView={academyView} scenarios={scenarios} language={language} onOpenFilm={onSelectFilm} enableNotebook {...(initialWorkshopId ? {initialWorkshopId} : {})} onOpenHistory={onOpenHistory} onOpenSchool={onOpenSchool} />
       ) : activeTab === "guide" ? (
         <FilmInfoCatalogue scenarios={scenarios} language={language} onOpen={onOpenCandidate} />
       ) : activeTab === "timeline" ? (
@@ -234,6 +246,7 @@ function FilmAtlas({
           <FilmAnalysisPage brief={brief} language={language} onOpenHistory={() => onOpenFilmHistory(selectedScenario)} onOpenSchool={() => onOpenFilmSchool(selectedScenario)} onOpenWorkshop={(id) => { setInitialWorkshopId(id); onChangeTab("workshops"); window.scrollTo({top: 0, behavior: "auto"}); }} onOpenDirector={() => onOpenDirector(selectedScenario)} onPlayCase={onPlayCase} onSelectFilm={onSelectFilm} scenario={selectedScenario} scenarios={scenarios} />
         </section>
       )}
+      {activeTab==="analysis"&&!filmRouteActive&&<section className="atlas-research-candidates"><header><h2>{experience.candidates}</h2><p>{experience.candidateDesc}</p></header><div className="atlas-research-candidate-grid">{getFilmStudyCandidates().map(candidate=><button className="film-study-candidate-link" key={candidate.candidateId} data-candidate-id={candidate.candidateId} aria-label={candidateLinkLabel(language,candidate)} type="button" onClick={()=>onOpenCandidate(candidate.routeSlug)}>{candidate.identity.title} <small>{candidate.identity.year}</small></button>)}</div></section>}
     </main>
   );
 }

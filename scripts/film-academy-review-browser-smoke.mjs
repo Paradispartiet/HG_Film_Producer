@@ -61,7 +61,18 @@ try{
     assert.equal((await review.locator("h3").textContent()).trim(),titles[language]);
     assert.equal(await page.locator(".film-academy-competence").isVisible(),false);
    }
+   await page.goto(new URL("#/",site).href,{waitUntil:"domcontentloaded"});
+   await page.locator("[data-home-studio]").click();
+   await page.locator(".film-personal-studio").waitFor({state:"visible"});
+   assert.ok(page.url().endsWith("#/atlas/studio"));
+   await page.reload({waitUntil:"domcontentloaded"});
+   await page.locator(".film-personal-studio").waitFor({state:"visible"});
    await page.goto(new URL("#/atlas",site).href,{waitUntil:"domcontentloaded"});
+   const atlasTabs=page.locator(".film-atlas-tabs"),candidates=page.locator(".atlas-research-candidates");
+   assert.ok(await atlasTabs.evaluate((el)=>el.getBoundingClientRect().top<500),"Atlas tabs buried below candidate buttons");
+   assert.equal(await candidates.locator(".filmverket-primary-action").count(),0);
+   await page.locator("[data-atlas-open-studio]").click();
+   await page.locator(".film-personal-studio").waitFor({state:"visible"});
    await openReview();
    assert.equal(await groups.count(),6);
    assert.deepEqual((await destinations.evaluateAll(buttons=>buttons.map(b=>b.dataset.academyView))).sort(),["overview",...Object.keys(groupFor)].sort());

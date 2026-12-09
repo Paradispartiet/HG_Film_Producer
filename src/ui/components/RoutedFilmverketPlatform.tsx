@@ -1,3 +1,4 @@
+import {EXPERIENCE_COPY} from "../../core/filmworkExperienceCopy";
 import { useEffect, useMemo, useState, type ChangeEvent } from "react";
 
 import { createCareerRunBackup, previewCareerRunBackup, type CareerBackupPreview } from "../../core/careerRunBackup";
@@ -134,7 +135,7 @@ export function RoutedFilmverketPlatform({
         <FilmRouteNotFound onOpenAtlas={() => navigate({ section: "atlas" })} requestedSlug={requestedFilmSlug ?? ""} />
       ) : (
         <>
-          {route.section === "home" && <PlatformHome hasSave={hasSave} savedProjectTitle={savedProjectTitle} onContinue={onContinue} onNavigate={navigateSection} scenarios={scenarios} />}
+          {route.section === "home" && <PlatformHome hasSave={hasSave} savedProjectTitle={savedProjectTitle} onContinue={onContinue} onNavigate={navigateSection} onOpenAcademy={academyView=>navigate({section:"atlas",academyView})} scenarios={scenarios} />}
           {route.section === "producer" && (
             <ProducerGateway hasSave={hasSave} savedCareerState={savedCareerState} onRestoreCareer={onRestoreCareer} onContinue={onContinue} onProductionCases={onProductionCases} onStart={onStart} />
           )}
@@ -199,15 +200,17 @@ function PlatformHeader({ activeSection, onNavigate }: {
   );
 }
 
-function PlatformHome({ hasSave, savedProjectTitle, onContinue, onNavigate, scenarios }: {
+function PlatformHome({ hasSave, savedProjectTitle, onContinue, onNavigate, onOpenAcademy, scenarios }: {
   readonly hasSave: boolean;
   readonly savedProjectTitle?: string | undefined;
   readonly onContinue: () => void;
   readonly onNavigate: (section: FilmverketSection) => void;
+  readonly onOpenAcademy:(view:"overview"|"studio")=>void;
   readonly scenarios: readonly FilmScenarioSeed[];
 }) {
   const [language] = useFilmWorkLanguage();
   const copy = FILMWORK_PLATFORM_COPY[language].home;
+  const experience=EXPERIENCE_COPY[language];
   const years = scenarios.map((scenario) => scenario.film.year).filter((year) => year > 0);
   const firstYear = years.length > 0 ? Math.min(...years) : 1895;
   const lastYear = years.length > 0 ? Math.max(...years) : new Date().getFullYear();
@@ -237,6 +240,7 @@ function PlatformHome({ hasSave, savedProjectTitle, onContinue, onNavigate, scen
           <button className="filmverket-primary-action" onClick={onContinue} type="button">{copy.resumeAction} <span aria-hidden="true">→</span></button>
         </section>
       )}
+      <section className="filmwork-academy-entries" aria-label={experience.academy}><button type="button" data-home-academy="true" onClick={()=>onOpenAcademy("overview")}><strong>{experience.academy}</strong><span>{experience.academyDesc}</span></button><button type="button" data-home-studio="true" onClick={()=>onOpenAcademy("studio")}><strong>{experience.studio}</strong><span>{experience.studioDesc}</span></button></section>
       <section className="filmverket-gateway-grid" aria-label={copy.entrancesAria}>
         {gateways.map((gateway, index) => (
           <button className={index === 0 ? "filmverket-gateway filmverket-gateway--primary" : "filmverket-gateway"} key={gateway.id} onClick={() => onNavigate(gateway.id)} type="button">

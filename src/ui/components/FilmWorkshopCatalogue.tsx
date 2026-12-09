@@ -82,12 +82,13 @@ function loadInterests(): WorkshopArea[] {
 const PAGE_SIZE = 48;
 const initialFilters = { query: "", decade: "all", area: "all", director: "all" };
 
-export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initialArea, initialWorkshopId, enableNotebook = false, onOpenHistory, onOpenSchool }: {
+export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initialArea, initialWorkshopId, initialAcademyView = "overview", enableNotebook = false, onOpenHistory, onOpenSchool }: {
   readonly scenarios: readonly FilmScenarioSeed[];
   readonly language: FilmWorkLanguage;
   readonly onOpenFilm?: (scenario: FilmScenarioSeed) => void;
   readonly initialArea?: WorkshopArea;
   readonly initialWorkshopId?: string;
+  readonly initialAcademyView?: AcademyView;
   readonly enableNotebook?: boolean;
   readonly onOpenHistory?: () => void;
   readonly onOpenSchool?: () => void;
@@ -122,7 +123,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
   const [filters, setFilters] = useState(() => ({ ...initialFilters, area: initialArea ?? "all" }));
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [selectedId, setSelectedId] = useState<string | null>(initialWorkshopId ?? null);
-  const [academyView, setAcademyView] = useState<AcademyView>("overview");
+  const [academyView, setAcademyView] = useState<AcademyView>(initialAcademyView);
   const [studyPlan,setStudyPlan] = useState<StudyPlan|null>(()=>{try{return enableNotebook?parseStudyPlan(window.localStorage.getItem(STUDY_PLAN_KEY)):null;}catch{return null;}});
   const [studyPlanFailed,setStudyPlanFailed] = useState(false);
   const [studyJournal,setStudyJournal] = useState<StudyJournal>(()=>{try{return parseStudyJournal(enableNotebook?window.localStorage.getItem(STUDY_PLAN_KEY):null);}catch{return parseStudyJournal(null);}});

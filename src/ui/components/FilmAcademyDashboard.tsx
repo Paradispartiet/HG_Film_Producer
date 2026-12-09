@@ -23,7 +23,7 @@ export function FilmAcademyDashboard({language,view,onView,summary,next,onOpen,h
  const viewLabel=(v:AcademyView)=>v==="review"?ui.reviewRoom:ui[v];
  const destination=(v:AcademyView)=><button type="button" key={v} data-academy-view={v} aria-pressed={view===v} className="filmverket-secondary-action" onClick={()=>{onView(v);if(v==="overview")setOpenGroup(null);}}>{viewLabel(v)}</button>;
  return <section className="film-workshop-progress film-academy-dashboard" aria-label={ACADEMY_TITLE[language]}>
-  <span className="filmverket-kicker">FilmWork 4.6</span><h2>{ACADEMY_TITLE[language]}</h2><p>{ui.intro}</p>
+  <span className="filmverket-kicker">FilmWork 5.1</span><h2>{ACADEMY_TITLE[language]}</h2><p>{ui.intro}</p>
   <div className="film-academy-metrics">
     <div><strong>{summary.answered}/{summary.total}</strong><small>{ui.answered}</small></div>
     <div><strong>{summary.completed}/{summary.workshops}</strong><small>{ui.completed}</small></div>
