@@ -1140,3 +1140,8 @@
 .shoot-scene-workspace .production-event-card strong,.shoot-scene-workspace .producer-priority-card strong,.shoot-scene-workspace .shoot-strategy-card strong{font-size:17px;}
 .shoot-scene-workspace .on-set-dialogue-turn p{font-size:16px;line-height:1.55;}
 @media(max-width:480px){.shoot-scene-track{grid-template-columns:repeat(2,minmax(0,1fr));}.shoot-scene-controls button{flex:1;}}
+
+.production-event-grid--assigned{grid-template-columns:minmax(0,1fr)!important;}
+.production-event-grid--assigned .production-event-card{cursor:default;padding:clamp(16px,3vw,28px);border-radius:12px;background:#202e3b;border-color:#7299b8;display:grid;gap:12px;}
+.production-event-grid--assigned .production-event-card>strong{font-size:clamp(20px,3vw,28px);}
+.production-event-grid--assigned .production-event-card>p{display:block;font-size:16px;line-height:1.6;}
