@@ -1,3 +1,7 @@
+import {choosePersonalSpeaker,strategyPerspectives,type ProductionPerson,type StrategyPerspective} from "../../core/studioCareerPersonalDialogue.js";
+import {personAmbition} from "../../core/studioCareerAmbitions.js";
+import {rosterTrust} from "../../core/studioCareerRelationships.js";
+import {asActorId,asCrewMemberId} from "../../domain/ids.js";
 import productionEventsJson from "../../../data/film/production_events.json";
 import locationsJson from "../../../data/film/locations.json";
 import sceneFunctionsJson from "../../../data/film/scene_functions.json";
@@ -75,6 +79,7 @@ export interface ShootStepPreparation {
   readonly availableProductionEvents: readonly ProductionEventOption[];
   readonly scheduleSummary: ShootScheduleSummary;
   readonly locationName: string;
+  readonly people?:readonly ProductionPerson[];
   /** Only present when a new, approved producer script note shaped the shoot. */
   readonly scriptRevision?: {
     readonly noteId: ScriptProducerNoteId;
@@ -92,6 +97,8 @@ export interface ShootStepChoices {
 export interface ShootDayStepResult {
   /** Stored for playback of the producer's conversation; absent in earlier saves. */
   readonly selectedEventId?: string;
+  readonly personalSpeaker?:ProductionPerson;
+  readonly personalPerspectives?:readonly StrategyPerspective[];
   /** Present only for newly recorded specific producer actions; legacy reports omit it. */
   readonly practicalActionVersion?: 1 | 2;
   /** The previous day as it was known when this decision was made. */
@@ -156,6 +163,7 @@ export function getShootPreparation(
       contingencyBudget: productionSchedule.contingencyBudget
     },
     locationName: preProductionResult.location.name,
+    people:[...preProductionResult.crew.hired.map(person=>{const entry=projectContext.careerState.crewRoster[asCrewMemberId(person.id)];return {id:person.id,name:person.name,role:person.discipline,ambition:personAmbition(person.id),trust:rosterTrust(entry),filmsTogether:entry?.filmsWorked??0};}),...preProductionResult.casting.actors.map(person=>{const entry=projectContext.careerState.castRoster[asActorId(person.id)];return {id:person.id,name:person.name,role:"actor" as const,ambition:personAmbition(person.id),trust:rosterTrust(entry),filmsTogether:entry?.filmsWorked??0};})],
     ...(scriptRevision ? { scriptRevision } : {})
   };
 }
@@ -214,8 +222,12 @@ export function resolveNextShootDay(
     notes: [...application.shootDay.notes, ...shootDayResult.notes]
   };
 
+  const personalSpeaker=choosePersonalSpeaker(selectedEvent.id,preparation.people??[]);
+  const personalPerspectives=strategyPerspectives(preparation.people??[],strategySummary);
   return {
     selectedEventId: selectedEvent.id,
+    ...(personalSpeaker?{personalSpeaker}:{}),
+    ...(personalPerspectives.length?{personalPerspectives}:{}),
     practicalActionVersion: 2,
     ...(teamContinuity ? { teamContinuity } : {}),
     updatedShootDay: resolvedShootDay,
