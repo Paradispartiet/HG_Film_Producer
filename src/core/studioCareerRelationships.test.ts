@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {relationshipDelta,rosterTrust,collaborationReliability} from "./studioCareerRelationships.js";
+import {recordCareerRosterFilm} from "./recordCareerRosterFilm.js";
+import {createCareerState} from "./createCareerState.js";
+import {createStudio} from "./createStudio.js";
+import {asActorId,asCrewMemberId} from "../domain/ids.js";
+import type {ProducerPrioritySummary} from "./applyProducerPriority.js";
+const matched:ProducerPrioritySummary={id:"performance_trust",recommendedId:"performance_trust",approachFits:true,interrupted:false,takeQualityDelta:8};
+const missed:ProducerPrioritySummary={...matched,id:"crew_coordination",approachFits:false,takeQualityDelta:2};
+test("only relevant non-interrupted department support changes trust, bounded per film",()=>{assert.equal(relationshipDelta([{producerPrioritySummary:matched}],"actor"),3);assert.equal(relationshipDelta([{producerPrioritySummary:missed}],"actor"),-4);assert.equal(relationshipDelta([{producerPrioritySummary:missed}],"cinematography"),0);assert.equal(relationshipDelta([{producerPrioritySummary:{...missed,interrupted:true}}],"actor"),0);assert.equal(relationshipDelta(Array.from({length:20},()=>({producerPrioritySummary:matched})),"directing"),12);assert.equal(relationshipDelta(Array.from({length:20},()=>({producerPrioritySummary:missed})),"actor"),-12);assert.equal(relationshipDelta([],"actor"),0);});
+test("roster carries actual trust separately from experience and preserves legacy entries",()=>{const s=createCareerState(createStudio({name:"Test",startingMoney:500000}));const a=asActorId("actor_test"),d=asCrewMemberId("director_test");const one=recordCareerRosterFilm(s,"One",[d],[a,a],{crew:{[d]:3},cast:{[a]:-4}});assert.equal(one.castRoster[a]?.filmsWorked,1);assert.equal(one.castRoster[a]?.trust,46);assert.equal(one.crewRoster[d]?.trust,53);const two=recordCareerRosterFilm(one,"Two",[d],[a],{crew:{[d]:0},cast:{[a]:3}});assert.equal(two.castRoster[a]?.trust,49);assert.equal(two.castRoster[a]?.lastTrustDelta,3);assert.equal(two.castRoster[a]?.filmsWorked,2);assert.equal(rosterTrust({filmsWorked:5,lastFilmTitle:"Legacy"}),50);assert.equal(collaborationReliability(80,{filmsWorked:5,lastFilmTitle:"Legacy"}),80);assert.equal(collaborationReliability(100,{filmsWorked:5,lastFilmTitle:"Test",trust:100}),100);assert.deepEqual(s.castRoster,{});});

@@ -77,3 +77,5 @@ test("applyRosterGrowth does not mutate the original crew member or actor", () =
   assert.equal(crewMember.experience, 70);
   assert.equal(actor.experience, 65);
 });
+
+test("experience and studio-specific trust can move independently",()=>{const low=applyCrewRosterGrowth(crewMember,{filmsWorked:2,lastFilmTitle:"Two",trust:30});const high=applyCrewRosterGrowth(crewMember,{filmsWorked:2,lastFilmTitle:"Two",trust:70});assert.equal(low.experience,high.experience);assert.equal(low.reliability,76);assert.equal(high.reliability,84);assert.equal(crewMember.reliability,80);assert.equal(applyActorRosterGrowth(actor,{filmsWorked:2,lastFilmTitle:"Two",trust:30}).reliability,81);});

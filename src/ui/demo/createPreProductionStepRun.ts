@@ -1,3 +1,4 @@
+import {rosterTrust} from "../../core/studioCareerRelationships.js";
 import actorsJson from "../../../data/film/actors.json";
 import crewMembersJson from "../../../data/film/crew_members.json";
 import locationScoutingBriefsJson from "../../../data/film/location_scouting_briefs.json";
@@ -75,6 +76,8 @@ export interface CrewCandidateOption {
   readonly styleTags: readonly string[];
   readonly score: CrewFitScore;
   readonly previousFilmsTogether: number;
+  readonly studioTrust?:number;
+  readonly lastTrustDelta?:number;
 }
 
 export interface CrewCandidateGroup {
@@ -93,6 +96,8 @@ export interface ActorCandidateOption {
   readonly chemistryTags: readonly string[];
   readonly score: CastingFitScore;
   readonly previousFilmsTogether: number;
+  readonly studioTrust?:number;
+  readonly lastTrustDelta?:number;
 }
 
 export interface HiredCrewResult {
@@ -174,11 +179,13 @@ export function getActorCandidates(
         name: actor.name,
         actingStyle: formatLabel(actor.actingStyle),
         starPower: actor.starPower,
-        reliability: actor.reliability,
+        reliability: grownActor.reliability,
         fee: actor.fee,
         chemistryTags: grownActor.chemistryTags,
         score: scoreActorForProject(developmentResult.projectState, grownActor),
-        previousFilmsTogether: careerState?.castRoster[actor.id]?.filmsWorked ?? 0
+        previousFilmsTogether: careerState?.castRoster[actor.id]?.filmsWorked ?? 0,
+        studioTrust:rosterTrust(careerState?.castRoster[actor.id]),
+        lastTrustDelta:careerState?.castRoster[actor.id]?.lastTrustDelta??0
       };
     })
     .sort((left, right) => right.score.totalScore - left.score.totalScore);
@@ -311,11 +318,13 @@ function toCrewCandidate(
     discipline,
     roleLabel: formatDiscipline(discipline),
     experience: grownCrewMember.experience,
-    reliability: crewMember.reliability,
+    reliability: grownCrewMember.reliability,
     fee: crewMember.fee,
     styleTags: grownCrewMember.styleTags,
     score: scoreCrewMemberForProject(project, grownCrewMember),
-    previousFilmsTogether: careerState?.crewRoster[crewMember.id]?.filmsWorked ?? 0
+    previousFilmsTogether: careerState?.crewRoster[crewMember.id]?.filmsWorked ?? 0,
+    studioTrust:rosterTrust(careerState?.crewRoster[crewMember.id]),
+    lastTrustDelta:careerState?.crewRoster[crewMember.id]?.lastTrustDelta??0
   };
 }
 

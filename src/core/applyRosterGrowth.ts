@@ -1,3 +1,4 @@
+import {collaborationReliability} from "./studioCareerRelationships.js";
 import type { CareerRosterEntry } from "../domain/career.js";
 import type { Actor, CrewMember } from "../domain/crew.js";
 
@@ -12,6 +13,7 @@ export function applyCrewRosterGrowth(crewMember: CrewMember, rosterEntry: Caree
   return {
     ...crewMember,
     experience: growExperience(crewMember.experience, rosterEntry.filmsWorked),
+    reliability: collaborationReliability(crewMember.reliability,rosterEntry),
     styleTags: addRegularTag(crewMember.styleTags, rosterEntry.filmsWorked)
   };
 }
@@ -23,6 +25,7 @@ export function applyActorRosterGrowth(actor: Actor, rosterEntry: CareerRosterEn
   return {
     ...actor,
     experience: growExperience(actor.experience, rosterEntry.filmsWorked),
+    reliability: collaborationReliability(actor.reliability,rosterEntry),
     chemistryTags: addRegularTag(actor.chemistryTags, rosterEntry.filmsWorked)
   };
 }
