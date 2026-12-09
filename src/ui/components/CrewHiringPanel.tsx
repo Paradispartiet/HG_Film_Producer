@@ -1,3 +1,4 @@
+import {AMBITION_COPY} from "../../core/studioCareerAmbitions";
 import {RELATIONSHIP_COPY} from "../../core/studioCareerRelationships";
 import { getFilmWorkIntlLocale } from "../../core/filmWorkLanguage";
 import { STUDIO_CAREER_PRE_PRODUCTION_COPY } from "../../core/studioCareerPreProductionCopy";
@@ -15,6 +16,7 @@ export function CrewHiringPanel({ groups, selectedCrewIds, onChange }: CrewHirin
   const copy = STUDIO_CAREER_PRE_PRODUCTION_COPY[language];
   const locale = getFilmWorkIntlLocale(language);
   const relationship=RELATIONSHIP_COPY[language];
+  const ambition=AMBITION_COPY[language];
 
   function selectCandidate(group: CrewCandidateGroup, candidateId: string) {
     const groupIds = new Set(group.candidates.map((candidate) => candidate.id));
@@ -47,6 +49,7 @@ export function CrewHiringPanel({ groups, selectedCrewIds, onChange }: CrewHirin
                       {candidate.styleTags.includes("studio_regular") && ` · ${copy.returning.studioRegular}`}
                     </span>
                   )}
+                  {candidate.ambition&&<p className="candidate-ambition" data-ambition={candidate.ambition}><strong>{ambition.label}:</strong> {ambition[candidate.ambition]}</p>}
                   {candidate.previousFilmsTogether>0&&<div className="candidate-trust" data-person-trust={candidate.studioTrust??50}><span>{relationship.trust}</span><strong>{candidate.studioTrust??50}/100</strong><progress value={candidate.studioTrust??50} max={100} aria-label={relationship.trust}/>{Boolean(candidate.lastTrustDelta)&&<small>{relationship.lastChange}: {(candidate.lastTrustDelta??0)>0?"+":""}{candidate.lastTrustDelta}</small>}</div>}
                   <p>{candidate.styleTags.slice(0, 3).map(formatLabel).join(" · ")}</p>
                   <dl className="candidate-stats">

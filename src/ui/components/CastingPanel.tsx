@@ -1,3 +1,4 @@
+import {AMBITION_COPY} from "../../core/studioCareerAmbitions";
 import {RELATIONSHIP_COPY} from "../../core/studioCareerRelationships";
 import { getFilmWorkIntlLocale } from "../../core/filmWorkLanguage";
 import { STUDIO_CAREER_PRE_PRODUCTION_COPY } from "../../core/studioCareerPreProductionCopy";
@@ -18,6 +19,7 @@ export function CastingPanel({ candidates, selectedActorIds, chemistryPreview, o
   const copy = STUDIO_CAREER_PRE_PRODUCTION_COPY[language];
   const locale = getFilmWorkIntlLocale(language);
   const relationship=RELATIONSHIP_COPY[language];
+  const ambition=AMBITION_COPY[language];
   const previewCopy = STUDIO_CAREER_CASTING_PREVIEW_COPY[language];
   const previewSummary = chemistryPreview.chemistryScore >= 75
     ? previewCopy.strong
@@ -46,7 +48,8 @@ export function CastingPanel({ candidates, selectedActorIds, chemistryPreview, o
                 {candidate.chemistryTags.includes("studio_regular") && ` · ${copy.returning.studioRegular}`}
               </span>
             )}
-            {candidate.previousFilmsTogether>0&&<div className="candidate-trust" data-person-trust={candidate.studioTrust??50}><span>{relationship.trust}</span><strong>{candidate.studioTrust??50}/100</strong><progress value={candidate.studioTrust??50} max={100} aria-label={relationship.trust}/>{Boolean(candidate.lastTrustDelta)&&<small>{relationship.lastChange}: {(candidate.lastTrustDelta??0)>0?"+":""}{candidate.lastTrustDelta}</small>}</div>}
+            {candidate.ambition&&<p className="candidate-ambition" data-ambition={candidate.ambition}><strong>{ambition.label}:</strong> {ambition[candidate.ambition]}</p>}
+                  {candidate.previousFilmsTogether>0&&<div className="candidate-trust" data-person-trust={candidate.studioTrust??50}><span>{relationship.trust}</span><strong>{candidate.studioTrust??50}/100</strong><progress value={candidate.studioTrust??50} max={100} aria-label={relationship.trust}/>{Boolean(candidate.lastTrustDelta)&&<small>{relationship.lastChange}: {(candidate.lastTrustDelta??0)>0?"+":""}{candidate.lastTrustDelta}</small>}</div>}
                   <p>{candidate.actingStyle} · {candidate.chemistryTags.slice(0, 2).join(" · ")}</p>
             <dl className="candidate-stats">
               <div><dt>{copy.casting.starPower}</dt><dd>{candidate.starPower}</dd></div>
