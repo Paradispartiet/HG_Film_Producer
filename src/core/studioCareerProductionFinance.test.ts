@@ -1,0 +1,6 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {calculateProductionFinance} from "./studioCareerProductionFinance.js";
+test("base budget includes shoot spending and reserve, extras counted once",()=>{const f=calculateProductionFinance({startingCash:200000,baseBudget:150000,shootCost:144000,preparationCost:9000,contractPremium:4000,marketingCost:15000});assert.equal(f.shootOverrun,0);assert.equal(f.additionalProductionSpend,13000);assert.equal(f.fundingRequired,178000);assert.equal(f.cashAfterFunding,22000);});
+test("actual overrun increases release expenditure and funding gap dollar for dollar",()=>{const a=calculateProductionFinance({startingCash:160000,baseBudget:150000,shootCost:150000,marketingCost:15000});const b=calculateProductionFinance({startingCash:160000,baseBudget:150000,shootCost:175000,marketingCost:15000});assert.equal(b.additionalProductionSpend-a.additionalProductionSpend,25000);assert.equal(b.fundingGap,30000);assert.equal(b.cashAfterFunding,-30000);});
+test("negative cash is permitted, invalid expenses are rejected",()=>{assert.equal(calculateProductionFinance({startingCash:-100,baseBudget:1000,shootCost:500}).fundingGap,1100);assert.throws(()=>calculateProductionFinance({startingCash:0,baseBudget:100,shootCost:-1}));});

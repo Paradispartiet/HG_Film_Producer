@@ -1,3 +1,6 @@
+import {calculateProductionFinance} from "../../core/studioCareerProductionFinance";
+import {createReleasePlan} from "../../core/createReleasePlan";
+import {ProductionFinancePanel} from "./ProductionFinancePanel";
 import { useState } from "react";
 import { getStudioCareerFestivalInputName, getStudioCareerReleaseStrategyInputName } from "../../core/studioCareerFlow.js";
 import { STUDIO_CAREER_RELEASE_COPY } from "../../core/studioCareerReleaseCopy.js";
@@ -53,6 +56,8 @@ export function ReleaseStepPanel({
   const [language] = useFilmWorkLanguage();
   const copy = STUDIO_CAREER_RELEASE_COPY[language];
   const handoffCopy = STUDIO_CAREER_RELEASE_HANDOFF_COPY[language];
+  const selectedStrategy=options.releaseStrategies.find(strategy=>strategy.id===choices.releaseStrategyId);
+  const finance=result?.productionFinance??(!result?calculateProductionFinance({startingCash:projectContext.studioState.money,baseBudget:preProductionResult.projectState.budget,shootCost:shootResult.shootEvaluation.totalCostSpent,preparationCost:preProductionResult.budgetPriority?.investmentCost??0,contractPremium:preProductionResult.contractPremium??0,marketingCost:selectedStrategy?createReleasePlan(preProductionResult.projectState,selectedStrategy).marketingBudget:0}):undefined);
 
   function releaseFilm() {
     const message = validateChoices(choices, copy.panel.validation);
@@ -115,6 +120,7 @@ export function ReleaseStepPanel({
         {...(result ? { result: result.festivalSubmissionResult } : {})}
       />
 
+      {finance&&<ProductionFinancePanel finance={finance} estimate={!result&&!selectedStrategy}/>}
       {!result && (
         <div className="release-actions">
           <div><strong>{copy.panel.ready}</strong><span>{copy.panel.readyHint}</span>{validationMessage && <p role="alert">{validationMessage}</p>}</div>
