@@ -22,15 +22,33 @@
 .game{max-width:none}.controls{align-content:start}.choices:empty{display:none}.heading{gap:8px}.heading p{font-size:18px}.stage{background:#07090c}.stage svg{max-height:100%}.actions{align-items:center}.actions #next{flex:1;max-width:230px}.camera-tools{gap:8px}.camera-tools button{border-radius:8px}.game[data-cinema="true"]{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);padding:0;gap:0}.game[data-cinema="true"] .top,.game[data-cinema="true"] .controls,.game[data-cinema="true"] .light-hud,.game[data-cinema="true"] .stage-label,.game[data-cinema="true"] #compare{display:none}.game[data-cinema="true"] .stage{border-radius:0;grid-column:1;grid-row:1}.game[data-cinema="true"] .camera-tools{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}.game[data-cinema="true"] .stage svg{width:100%;height:100%}.game[data-cinema="true"] .play-progress{height:5px}#theory{display:grid;gap:12px}#theoryHeading{font-size:20px;margin:0}#theoryNext{justify-self:start;min-height:48px}.controls{min-width:0}
 @media(min-width:760px) and (orientation:landscape){.controls{align-content:center}.game:not([data-cinema="true"]){grid-template-columns:minmax(0,2.4fr) minmax(290px,1fr)}}
 @media(max-width:480px){.heading p{font-size:17px}.camera-tools button{font-size:14px}.camera-tools{gap:4px}.actions{gap:5px}.actions button{padding:8px 9px}}
+
+/* Keep every visible camera pixel and the camera tools inside one true 16:9 frame. */
+.stage{container-type:size;background:transparent;border-radius:0;overflow:hidden}
+.camera-view{position:relative;isolation:isolate;width:100%;aspect-ratio:16/9;max-height:100%;overflow:hidden;background:#080a0f;border-radius:12px}
+@supports(width:1cqh){.camera-view{width:min(100cqw,177.7778cqh);height:auto;max-height:100cqh}}
+.camera-view svg{display:block;width:100%;height:100%;overflow:hidden}
+.camera-tools{top:8px;right:8px}.stage-label,.light-hud{bottom:8px}
+.game[data-cinema="true"] .stage{background:#030405}
+.game[data-cinema="true"] .camera-view{border-radius:0}
+.game[data-cinema="true"] .camera-tools{top:8px;right:8px}
+@media(orientation:portrait) and (min-height:650px){
+  .game:not([data-cinema="true"]){grid-template-rows:auto minmax(180px,1fr) minmax(220px,1fr)}
+  .game:not([data-cinema="true"]) .controls{width:100%;max-width:760px;justify-self:center;align-content:center;padding:0 4px 12px;gap:16px}
+  .game:not([data-cinema="true"]) .heading{display:grid;gap:8px}
+  .game:not([data-cinema="true"]) .stage{align-items:end}
+  .game:not([data-cinema="true"]) .actions #next{max-width:none}
+}
+@media(max-width:480px){.camera-view{border-radius:8px}.camera-tools{top:4px;right:4px;max-width:calc(100% - 8px)}.camera-tools button{min-height:44px;padding:4px 6px;font-size:14px}.stage-label,.light-hud{bottom:5px}.stage-label{font-size:10px}.light-hud{font-size:11px}}
 </style>
 </head>
 <body>
 <main class="game" id="game">
 <header class="top"><a href="./#/school" aria-label="Tilbake til Filmakademiet">‹ Akademiet</a><span class="brand">Filmstudio</span><span class="counter" id="counter">1 / 9</span></header>
-<section class="stage" aria-label="Interaktiv kameravisning">
-<svg viewBox="0 0 960 540" role="img" aria-labelledby="scene-title" preserveAspectRatio="xMidYMid meet">
+<section class="stage" aria-label="Interaktiv kameravisning"><div class="camera-view">
+<svg id="cameraImage" viewBox="0 0 960 540" role="img" aria-labelledby="scene-title" preserveAspectRatio="xMidYMid meet">
 <title id="scene-title">En ensom person i et mørkt industrirom. Lys og kamerautsnitt endres med valgene.</title>
-<defs>
+<defs><clipPath id="frameClip" clipPathUnits="userSpaceOnUse"><rect width="960" height="540"/></clipPath>
 <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#343a42"/><stop offset="1" stop-color="#101217"/></linearGradient>
 <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#292d34"/><stop offset="1" stop-color="#0b0e12"/></linearGradient>
 <radialGradient id="halo"><stop stop-color="#f0d6a2" stop-opacity=".88"/><stop offset="1" stop-color="#f0d6a2" stop-opacity="0"/></radialGradient>
@@ -47,7 +65,7 @@
 <radialGradient id="vignette"><stop offset=".45" stop-color="#08090c" stop-opacity="0"/><stop offset="1" stop-color="#08090c" stop-opacity=".8"/></radialGradient>
 <pattern id="panes" width="64" height="82" patternUnits="userSpaceOnUse"><rect width="60" height="78" fill="#8295a2" opacity=".2"/><path d="M0 0H64V82" fill="none" stroke="#11151c" stroke-width="6"/></pattern>
 </defs>
-<g id="cameraMotion"><g id="cameraFrame"><g id="subjectFraming">
+<g clip-path="url(#frameClip)"><g id="cameraMotion"><g id="cameraFrame"><g id="subjectFraming">
 <rect width="960" height="540" fill="url(#wall)"/>
 <path d="M0 390H960V540H0Z" fill="url(#floor)"/>
 <path d="M0 390L250 260H710L960 390M160 0V390M805 0V390M310 0V335M650 0V335" stroke="#0d1015" stroke-width="12" fill="none" opacity=".65"/>
@@ -72,9 +90,9 @@
 <rect width="960" height="540" fill="url(#vignette)"/>
 <rect width="960" height="540" filter="url(#texture)" opacity=".055" style="mix-blend-mode:soft-light" pointer-events="none"/>
 <g fill="none" stroke="#eae8e3" opacity=".5" stroke-width="2"><path d="M22 58V22H58M902 22H938V58M22 482V518H58M902 518H938V482"/></g>
-</svg>
+</g></svg>
 <span class="stage-label" id="cameraLabel">KAMERATEST · HALVNÆRT</span>
-<progress class="play-progress" id="playProgress" max="1" value="0" aria-label="Avspilling" hidden></progress><span class="light-hud" id="lightHud">LYS · 70 %</span><div class="camera-tools"><button id="playShot" type="button" hidden>Spill av scenen</button><button id="cinema" type="button" aria-pressed="false" hidden>Kino</button><button id="compare" type="button" aria-pressed="false" hidden>Før / etter</button></div>
+<progress class="play-progress" id="playProgress" max="1" value="0" aria-label="Avspilling" hidden></progress><span class="light-hud" id="lightHud">LYS · 70 %</span><div class="camera-tools"><button id="playShot" type="button" hidden>Spill av scenen</button><button id="cinema" type="button" aria-pressed="false" hidden>Kino</button><button id="compare" type="button" aria-pressed="false" hidden>Før / etter</button></div></div>
 </section>
 <section class="controls" aria-label="Regivalg">
 <div class="heading"><h1 id="heading" tabindex="-1">Skap uro</h1><p id="brief">En mann er alene på en fabrikk. Hvordan skal lyset treffe ham?</p></div>
@@ -152,10 +170,10 @@ function stopShot(){
 }
 function applyMotion(t,move,acting){
  const smooth=t*t*(3-2*t);
- const zoom=move==="push"?1+.18*smooth:move==="pull"?1.18-.18*smooth:1;
+ const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+ const zoom=reduced?1:move==="push"?1+.18*smooth:move==="pull"?1.18-.18*smooth:1;
  el("cameraMotion").setAttribute("transform","translate("+((1-zoom)*480)+" "+((1-zoom)*270)+") scale("+zoom+")");
  const beat=Math.max(0,Math.min(1,(t-.25)/.16));const reaction=beat*beat*(3-2*beat);
- const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
  if(!reduced&&acting==="recoil"){el("actor").setAttribute("transform","translate("+(-16*reaction)+" "+(7*reaction)+") rotate("+(-3*reaction)+" 480 400)");}
  if(acting==="glance")el("eyes").setAttribute("transform","translate("+(10*reaction)+" 0)");
 }
@@ -203,7 +221,7 @@ function renderScene(){
  el("lightHud").textContent="LYS · "+power+" %";
  const shot=comparing?"room":camera[0]||"room";
  const position=comparing?"center":camera[1]||"center";
- const scale=shot==="room"?(position==="center"?1:1.34):shot==="close"?1.65:2.65;
+ const scale=shot==="room"?(position==="center"?1:1.34):shot==="close"?1.65:4.4;
  const cx=480,cy=shot==="room"?270:shot==="close"?240:246;
  const offset=position==="left"?-145:position==="right"?145:0;
  // Move the framed view, retaining the same simulated camera position.
