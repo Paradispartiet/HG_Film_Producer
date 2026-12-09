@@ -1145,3 +1145,5 @@
 .production-event-grid--assigned .production-event-card{cursor:default;padding:clamp(16px,3vw,28px);border-radius:12px;background:#202e3b;border-color:#7299b8;display:grid;gap:12px;}
 .production-event-grid--assigned .production-event-card>strong{font-size:clamp(20px,3vw,28px);}
 .production-event-grid--assigned .production-event-card>p{display:block;font-size:16px;line-height:1.6;}
+
+.candidate-trust{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;margin:8px 0;padding:10px;border:1px solid #465b6f;border-radius:8px;font-size:14px;color:#dce6ee;}.candidate-trust progress{grid-column:1/-1;width:100%;height:8px;accent-color:#83b1d5;}.candidate-trust small{grid-column:1/-1;font-size:13px;}.candidate-trust strong{font-variant-numeric:tabular-nums;}

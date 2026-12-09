@@ -67,6 +67,9 @@ export interface CareerState {
 export interface CareerRosterEntry {
   readonly filmsWorked: number;
   readonly lastFilmTitle: string;
+  /** Optional: older careers have neutral trust. */
+  readonly trust?:number;
+  readonly lastTrustDelta?:number;
 }
 
 export interface CareerYear {

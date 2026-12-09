@@ -1,3 +1,4 @@
+import {relationshipDelta,type RelationshipDay} from "../../core/studioCareerRelationships.js";
 import careerMilestonesJson from "../../../data/film/career_milestones.json";
 import studioExpensesJson from "../../../data/film/studio_expenses.json";
 import { advanceCareerQuarter } from "../../core/advanceCareerQuarter.js";
@@ -58,7 +59,8 @@ export function createCareerApplicationStepResult(
   projectContext: ProjectRunContext,
   releaseResult: ReleaseStepResult,
   preProductionResult: PreProductionStepResult,
-  choices: CareerApplicationChoices
+  choices: CareerApplicationChoices,
+  resolvedDays?:readonly RelationshipDay[]
 ): CareerApplicationStepResult {
   if (!choices.closeFilmYear) {
     throw new Error("Close the film year before applying the release result.");
@@ -126,7 +128,8 @@ export function createCareerApplicationStepResult(
     careerWithIdentity,
     completedFilmRecord.title,
     preProductionResult.crew.hired.map((crewMember) => asCrewMemberId(crewMember.id)),
-    preProductionResult.casting.actors.map((actor) => asActorId(actor.id))
+    preProductionResult.casting.actors.map((actor) => asActorId(actor.id)),
+    resolvedDays?{crew:Object.fromEntries(preProductionResult.crew.hired.map(person=>[person.id,relationshipDelta(resolvedDays,person.discipline)])),cast:Object.fromEntries(preProductionResult.casting.actors.map(person=>[person.id,relationshipDelta(resolvedDays,"actor")]))}:undefined
   );
 
   const { careerState: careerWithExpenses, appliedExpenses: appliedStudioExpenses } =
