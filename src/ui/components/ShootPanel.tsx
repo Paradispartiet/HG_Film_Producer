@@ -1,3 +1,4 @@
+import {PersonalStrategyPerspectives} from "./PersonalStrategyPerspectives";
 import { useMemo, useState } from "react";
 import {assignProductionEvent} from "../../core/studioCareerDynamicEvents";
 import {SHOOT_SCENES,SHOOT_SCENE_COPY,nextShootScene,previousShootScene,type ShootScene} from "../../core/studioCareerShootSceneCopy";
@@ -163,6 +164,7 @@ export function ShootPanel({
           {previewResolution?.producerPrioritySummary && (
             <OnSetDialoguePanel
               phase="briefing"
+              person={previewResolution.personalSpeaker}
               practicalActionVersion={2}
               eventId={effectiveEventId}
               priority={selectedProducerPriorityId}
@@ -174,6 +176,7 @@ export function ShootPanel({
           {previewResolution?.producerPrioritySummary && (
             <OnSetDialoguePanel
               phase="response"
+              person={previewResolution.personalSpeaker}
               practicalActionVersion={2}
               eventId={effectiveEventId}
               priority={selectedProducerPriorityId}
@@ -183,6 +186,7 @@ export function ShootPanel({
           )}
           </div><div data-shoot-scene-panel="strategy" hidden={activeScene!=="strategy"}><h3 className="shoot-scene-title">{sceneCopy.strategyIntro}</h3>
           <ShootStrategyPanel budgetRisk={budgetPosition.projected?.risk ?? budgetPosition.actual.risk} onSelect={onSelectShootStrategy} plannedCost={currentDay.plannedCost} selectedId={selectedShootStrategyId} />
+          <PersonalStrategyPerspectives perspectives={previewResolution?.personalPerspectives}/>
           </div><div data-shoot-scene-panel="review" hidden={activeScene!=="review"}><h3 className="shoot-scene-title">{sceneCopy.reviewIntro}</h3>
           {previewResolution && <ShootDecisionPreview result={previewResolution} />}
           <div className="shoot-actions">

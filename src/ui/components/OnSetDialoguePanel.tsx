@@ -1,3 +1,5 @@
+import {PERSONAL_DIALOGUE_COPY,type ProductionPerson} from "../../core/studioCareerPersonalDialogue";
+import {AMBITION_COPY} from "../../core/studioCareerAmbitions";
 import type { ProducerPriorityId, ProducerPrioritySummary } from "../../core/applyProducerPriority.js";
 import { getOnSetConversation, ON_SET_DIALOGUE_COPY } from "../../core/studioCareerOnSetDialogue.js";
 import { ON_SET_DIALOGUE_VIEW_COPY } from "../../core/studioCareerDialogueViewCopy.js";
@@ -8,6 +10,7 @@ import { useFilmWorkLanguage } from "../filmWorkLanguage.js";
 
 interface OnSetDialoguePanelProps {
   readonly eventId: string;
+  readonly person?:ProductionPerson|undefined;
   readonly priority: ProducerPriorityId;
   readonly summary: ProducerPrioritySummary;
   readonly continuity?: TeamContinuity | undefined;
@@ -17,10 +20,12 @@ interface OnSetDialoguePanelProps {
 }
 
 /** An existing producer choice and resolver outcome, presented as a three-turn conversation. */
-export function OnSetDialoguePanel({ eventId, priority, summary, continuity, confirmed = false, phase = "full", practicalActionVersion }: OnSetDialoguePanelProps) {
+export function OnSetDialoguePanel({ eventId, person, priority, summary, continuity, confirmed = false, phase = "full", practicalActionVersion }: OnSetDialoguePanelProps) {
   const [language] = useFilmWorkLanguage();
   const copy = ON_SET_DIALOGUE_COPY[language];
   const view = ON_SET_DIALOGUE_VIEW_COPY[language];
+  const personal=PERSONAL_DIALOGUE_COPY[language];
+  const ambition=AMBITION_COPY[language];
   const conversation = getOnSetConversation(language, eventId, priority, summary, practicalActionVersion);
   const previousDay = continuity ? describeTeamContinuity(language, continuity) : undefined;
   const spokenFollowUp = describeOnSetFollowUp(language, eventId, continuity);
@@ -30,10 +35,11 @@ export function OnSetDialoguePanel({ eventId, priority, summary, continuity, con
   const openNeed = continuity?.shiftedPriority
     ? PRODUCER_PRIORITY_COPY[language].options[continuity.recommendedId].title : undefined;
   if (!conversation) return null;
+  const speaker=person?`${person.name} · ${conversation.speaker}`:conversation.speaker;
   return (
-    <section className="shoot-desk-section on-set-dialogue" aria-live={confirmed || phase === "briefing" ? "off" : "polite"} data-dialogue-phase={phase} data-dialogue-state={status} data-dialogue-status-mode={confirmed ? "confirmed" : "preview"}>
+    <section className="shoot-desk-section on-set-dialogue" aria-live={confirmed || phase === "briefing" ? "off" : "polite"} data-person-id={person?.id} data-dialogue-phase={phase} data-dialogue-state={status} data-dialogue-status-mode={confirmed ? "confirmed" : "preview"}>
       <div className="shoot-section-heading">
-        <div><span className="eyebrow">{copy.heading}</span><h3>{showBriefing ? conversation.speaker : view.response}</h3></div>
+        <div><span className="eyebrow">{copy.heading}</span><h3>{showBriefing ? speaker : view.response}</h3></div>
         {!confirmed && showResponse && <p>{copy.forecast}</p>}
       </div>
       {showBriefing && previousDay && (
@@ -47,7 +53,8 @@ export function OnSetDialoguePanel({ eventId, priority, summary, continuity, con
       <div className={`on-set-dialogue-steps on-set-dialogue-steps--${phase}`}>
         {showBriefing && <div className="on-set-dialogue-turn on-set-dialogue-concern">
           <span className="on-set-dialogue-step">{view.concern}</span>
-          <strong>{conversation.speaker}</strong><p>{conversation.concern}</p>
+          <strong>{speaker}</strong><p>{conversation.concern}</p>
+          {person&&<div className="on-set-person-context">{person.ambition&&<span>{ambition.label}: {ambition[person.ambition]}</span>}{person.filmsTogether>0&&<span>{personal.trust}: {person.trust}/100 · {personal.films}: {person.filmsTogether}</span>}</div>}
           {spokenFollowUp && <p className="on-set-dialogue-follow-up">{spokenFollowUp}</p>}
         </div>}
         {showResponse && <>

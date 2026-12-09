@@ -363,6 +363,11 @@ async function run(browser, spec) {
       const conversation = page.locator('.shoot-panel .on-set-dialogue[data-dialogue-phase="response"]');
       await briefing.waitFor({ state: "visible" });
       await conversation.waitFor({ state: "visible" });
+      const namedSpeaker=await briefing.getAttribute("data-person-id");
+      const roster=(await readSaved(page)).projects[0].preProductionResult;
+      const hiredIds=[...roster.crew.hired,...roster.casting.actors].map(person=>person.id);
+      if(namedSpeaker)assert.ok(hiredIds.includes(namedSpeaker),"Named speaker must belong to hired roster");
+      assert.equal(await conversation.getAttribute("data-person-id"),namedSpeaker);
       assert.equal(await briefing.locator(".on-set-dialogue-turn").count(), 1,
         "The crew concern is shown once before the producer decides");
       assert.equal(await conversation.locator(".on-set-dialogue-turn").count(), 2,
@@ -448,6 +453,8 @@ async function run(browser, spec) {
       assert.deepEqual((await readSaved(page)).projects[0].shootDayResults,beforeSceneNavigation);
       // The review must echo actual selected choices rather than fixed copy
       // or a separate simulation, on every language and phone size.
+      const perspectives=await page.locator('.shoot-panel [data-perspective-mode="preview"] [data-perspective-person]').evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.perspectivePerson,reaction:n.dataset.perspectiveReaction})));
+      assert.ok(perspectives.every(p=>hiredIds.includes(p.id)),"Strategy perspectives are from actual hired people");
       const decisionReview = outcome.locator(".shoot-decision-preview-selections");
       assert.equal(await decisionReview.locator("div[data-decision]").count(), 3,
         "The confirmation review names event, producer support and shoot response");
@@ -496,6 +503,8 @@ async function run(browser, spec) {
       assert.equal(savedDay.producerPrioritySummary?.id, chosenPriority, "Creative producer choice is persisted with the day");
       assert.equal(savedDay.practicalActionVersion, 2, "New reports record the practical action version without changing the priority engine");
       assert.equal(savedDay.selectedEventId,assignedId,"Assigned dilemma survives into the saved report");
+      assert.equal(savedDay.personalSpeaker?.id??null,namedSpeaker,"The confirmed speaker matches the preview");
+      assert.deepEqual((savedDay.personalPerspectives??[]).map(p=>({id:p.person.id,reaction:p.reaction})),perspectives,"Confirmed perspectives match the strategy preview");
       if (days > 1) {
         assert.equal(savedDay.teamContinuity?.previousEventId,priorId,"Continuation remembers the prior assigned challenge");
       } else {
@@ -525,6 +534,7 @@ async function run(browser, spec) {
         assert.equal(await savedConversation.count(), 1, "Completed day retains a replayable team conversation");
         await savedConversation.locator("summary").click();
         await savedConversation.locator(".on-set-dialogue-producer").waitFor({ state: "visible" });
+        assert.equal(await savedConversation.locator(".on-set-dialogue").getAttribute("data-person-id"),namedSpeaker,"Saved conversation preserves the actual named speaker");
         assert.equal(await savedConversation.locator(".on-set-dialogue").getAttribute("data-dialogue-status-mode"), "confirmed",
           "Saved dialogue must be identified as a confirmed result rather than a forecast");
         assert.notEqual(await savedConversation.locator(".on-set-dialogue-state").innerText(), forecastStatusLabel,

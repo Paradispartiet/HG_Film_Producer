@@ -1,3 +1,4 @@
+import {PersonalStrategyPerspectives} from "./PersonalStrategyPerspectives";
 import { getFilmWorkIntlLocale } from "../../core/filmWorkLanguage";
 import { STUDIO_CAREER_SHOOT_COPY } from "../../core/studioCareerShootCopy";
 import { SHOOT_STRATEGY_COPY } from "../../core/studioCareerShootStrategyCopy";
@@ -60,6 +61,7 @@ export function ShootDayResultPanel({ preparation, result, dayNumber, projectLab
           <summary>{ON_SET_DIALOGUE_COPY[language].review}</summary>
           <OnSetDialoguePanel
             confirmed
+            person={result.personalSpeaker}
             practicalActionVersion={result.practicalActionVersion}
             eventId={result.selectedEventId}
             priority={result.producerPrioritySummary.id}
@@ -68,6 +70,7 @@ export function ShootDayResultPanel({ preparation, result, dayNumber, projectLab
           />
         </details>
       )}
+      {Boolean(result.personalPerspectives?.length)&&<PersonalStrategyPerspectives perspectives={result.personalPerspectives} confirmed/>}
       <div className="shoot-result-grid">
         <ResultMetric label={copy.dayResult.completedScenes} value={`${result.shootDayResult.completedSceneIds.length}`} detail={sceneTitles(result.shootDayResult.completedSceneIds, preparation)} />
         <ResultMetric label={copy.dayResult.delayedScenes} value={`${result.shootDayResult.delayedSceneIds.length}`} detail={sceneTitles(result.shootDayResult.delayedSceneIds, preparation) || copy.dayResult.noScenesDelayed} />
