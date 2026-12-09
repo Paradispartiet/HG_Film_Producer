@@ -17,3 +17,28 @@
 .school-lighting-design-course-shell .school-film-example {
   border-color: rgba(255, 103, 147, 0.24);
 }
+
+/* Optional pilot: clear, touch-friendly action, not another dashboard panel. */
+.school-lighting-pilot-launch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 52px;
+  margin-top: 1rem;
+  padding: .7rem 1rem;
+  border-radius: 8px;
+  background: #ece8df;
+  color: #13161b;
+  font-size: 1.125rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.school-lighting-pilot-launch:focus-visible {
+  outline: 3px solid #9ebfff;
+  outline-offset: 4px;
+}
+.school-lighting-pilot-note {
+  font-size: 1rem;
+  margin: .5rem 0 1rem;
+}
