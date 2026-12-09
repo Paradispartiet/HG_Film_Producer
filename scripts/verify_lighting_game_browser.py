@@ -16,6 +16,13 @@ def check_layout(page, name):
     assert sizes["document"] <= sizes["viewport"] + 2, (name, sizes)
     assert sizes["controlsScroll"] <= sizes["controlsHeight"] + 3, (name, sizes)
     assert sizes["stage"] >= 180, (name, sizes)
+    frame = page.locator(".camera-view").bounding_box()
+    image = page.locator("#cameraImage").bounding_box()
+    assert frame and image, (name, frame, image)
+    assert abs(frame["width"] / frame["height"] - 16 / 9) < .025, (name, frame)
+    assert abs(frame["width"] - image["width"]) <= 2, (name, frame, image)
+    assert abs(frame["height"] - image["height"]) <= 2, (name, frame, image)
+    assert page.locator('g[clip-path="url(#frameClip)"]').count() == 1
     for button in page.locator("button:visible").all():
         box = button.bounding_box()
         assert box and box["height"] >= 44, (name, box)
@@ -54,6 +61,7 @@ with sync_playwright() as p:
                 page.locator("#cinema").click()
                 expect(page.locator("#game")).to_have_attribute("data-cinema", "true")
                 expect(page.locator(".controls")).not_to_be_visible()
+                check_layout(page, tag + "-cinema")
                 expect(page.locator("#playShot")).to_have_text("Stopp")
                 page.wait_for_function("Number(document.querySelector('#playProgress').value) > 0.1")
                 page.screenshot(path=str(out / (tag + "-cinema.png")))
