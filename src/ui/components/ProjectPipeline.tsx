@@ -1,3 +1,4 @@
+import {STUDIO_FOCUS_COPY} from "../../core/studioCareerFocusCopy";
 import { getStudioCareerPhaseStatus } from "../../core/studioCareerFlow";
 import { STUDIO_CAREER_WORKSPACE_COPY } from "../../core/studioCareerWorkspaceCopy";
 import { STUDIO_SETUP_COPY, STUDIO_SETUP_SCALE_IDS, type StudioSetupScaleId } from "../../core/studioSetupCopy";
@@ -48,7 +49,7 @@ export function ProjectPipeline({ project, steps, currentPhase = 0, onNextAction
           <div className="project-meta"><span>{project.genre}</span><span>{scaleLabel}</span></div>
         </div>
         <h2>{project.title}</h2>
-        <p>{project.logline}</p>
+        {focused ? <details className="studio-focus-film-context"><summary>{STUDIO_FOCUS_COPY[language].context}</summary><p>{project.logline}</p></details> : <p>{project.logline}</p>}
         <div className="current-phase" aria-live="polite">
           <div>
             <span>{copy.pipeline.whatToDoNow}</span>

@@ -1097,3 +1097,27 @@
 @media (max-width: 760px) {
   .on-set-dialogue-steps--response { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* 5.2: current production vs separate management screen. Keep game state and phase controls intact. */
+.studio-focus-nav{display:flex;gap:8px;margin:12px 0 18px;max-width:600px;}
+.studio-focus-nav button{flex:1;min-height:48px;padding:10px 16px;border:1px solid #465566;border-radius:10px;background:#151f2a;color:#dce6f0;font-size:16px;font-weight:650;cursor:pointer;}
+.studio-focus-nav button[aria-pressed="true"]{background:#294961;border-color:#85b0d0;color:#fff;}
+.custom-dashboard-grid.studio-focus-grid{display:block;min-width:0;}
+.studio-focus-grid [data-career-screen][hidden]{display:none!important;}
+.studio-focus-grid .active-workspace,.studio-focus-summary{width:100%;min-width:0;}
+.studio-focus-grid .next-project-panel{min-width:0;}
+.studio-focus-support,.studio-focus-film-context{border:1px solid #3b4d60;border-radius:9px;margin:10px 0;background:#151e28;}
+.studio-focus-support>summary,.studio-focus-film-context>summary{min-height:44px;box-sizing:border-box;padding:12px 14px;cursor:pointer;font-size:15px;font-weight:600;color:#d5e4f2;}
+.studio-focus-support>summary small{font-size:13px;color:#adbdcb;font-weight:400;margin-left:8px;}
+.studio-focus-support .studio-career-workshop-panel{margin:8px;}
+.studio-focus-film-context p{padding:0 14px 12px;margin:0;line-height:1.5;}
+.studio-focus-grid .project-hero--focused{grid-template-columns:minmax(112px,.26fr) minmax(0,1fr);}
+.studio-focus-grid .project-hero--focused .project-poster{min-height:180px;}
+.studio-focus-grid .project-hero--focused .project-hero-content{padding:16px;}
+.studio-focus-grid .project-hero--focused .current-phase p{font-size:14px;line-height:1.45;}
+.studio-focus-grid .studio-career-phase-step strong{font-size:13px;}
+.studio-focus-grid .studio-career-phase-step small{font-size:11px;}
+.studio-focus-grid .development-path{min-height:110px;border-radius:10px;}
+.studio-focus-grid .development-path strong{font-size:17px;}
+.studio-focus-grid .development-path small,.studio-focus-grid .development-path>span:not(.development-path-number){font-size:14px;line-height:1.5;}
+@media(max-width:760px){.studio-focus-grid .project-hero--focused{grid-template-columns:minmax(0,1fr);}.studio-focus-grid .project-hero--focused .project-poster{display:none;}.studio-focus-grid .project-hero--focused .current-phase{flex-wrap:wrap;}.studio-focus-grid .project-hero--focused .current-phase>div{flex-basis:100%;}.studio-focus-grid .project-hero--focused .current-phase .studio-career-primary-action{width:100%;}.studio-focus-grid .project-hero--focused .project-hero-content{padding:12px;}}

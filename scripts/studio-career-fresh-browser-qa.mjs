@@ -164,11 +164,20 @@ async function run(browser, spec) {
     assert.deepEqual(await readSaved(page), originalSave, "Dashboard reset prompt preserves the saved career");
     await inGameWarning.locator("button.secondary-button").click();
     assert.equal(await inGameWarning.count(), 0, "Dashboard reset cancellation closes the prompt");
+    assert.equal(await page.locator('[data-career-screen="summary"]').isVisible(),false);
+    const focusSave=await readSaved(page);
+    await page.locator('[data-career-view="summary"]').click();
+    assert.equal(await page.locator('[data-career-screen="play"]').isVisible(),false);
+    assert.equal(await page.locator('[data-career-screen="summary"]').isVisible(),true);
+    assert.deepEqual(await readSaved(page),focusSave,"Switching screens must not alter saved career");
     await page.locator(".run-summary-panel .panel-heading button.secondary-button").click();
     await inGameWarning.waitFor({ state: "visible" });
     assert.deepEqual(await readSaved(page), originalSave, "Edit setup cannot silently reset the career");
     await inGameWarning.locator("button.secondary-button").click();
     assert.deepEqual(await readSaved(page), originalSave, "Both reset cancel paths leave the save unchanged");
+    await page.locator('[data-career-view="play"]').click();
+    assert.equal(await page.locator('[data-career-screen="play"]').isVisible(),true);
+    assert.equal(await page.locator('[data-career-screen="summary"]').isVisible(),false);
     // The running career is an in-app view: a hash-only page.goto does not
     // unmount it. Use the actual game Home control, then the FilmWork home tab.
     await page.locator(".game-navigation .game-brand").click();
