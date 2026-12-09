@@ -1,0 +1,67 @@
+"""Browser checks for the isolated FilmWork game. Run: python scripts/verify_lighting_game_browser.py"""
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+url = (Path(__file__).resolve().parents[1] / "public" / "lighting-game.html").as_uri()
+out = Path("lighting-game-browser-artifacts")
+out.mkdir(exist_ok=True)
+
+def check_layout(page, name):
+    sizes = page.evaluate("""() => ({
+      viewport: innerHeight, document: document.documentElement.scrollHeight,
+      controlsHeight: document.querySelector('.controls').clientHeight,
+      controlsScroll: document.querySelector('.controls').scrollHeight,
+      stage: document.querySelector('.stage').getBoundingClientRect().height
+    })""")
+    assert sizes["document"] <= sizes["viewport"] + 2, (name, sizes)
+    assert sizes["controlsScroll"] <= sizes["controlsHeight"] + 3, (name, sizes)
+    assert sizes["stage"] >= 180, (name, sizes)
+    for button in page.locator("button:visible").all():
+        box = button.bounding_box()
+        assert box and box["height"] >= 44, (name, box)
+
+with sync_playwright() as p:
+    for browser_type in (p.chromium, p.webkit):
+        with browser_type.launch() as browser:
+            for width, height in ((1194, 834), (834, 1194), (390, 844)):
+                tag = f"{browser_type.name}-{width}x{height}"
+                page = browser.new_page(viewport={"width": width, "height": height}, has_touch=True)
+                errors = []
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.goto(url)
+                expect(page.locator("#next")).to_be_disabled()
+                check_layout(page, tag + "-start")
+                page.screenshot(path=str(out / (tag + "-start.png")))
+                for step in range(9):
+                    if step == 3:
+                        page.locator("#intensity").fill("42")
+                        expect(page.locator("#intensityValue")).to_have_text("42 %")
+                    else:
+                        page.locator("#choices button").last.click()
+                    check_layout(page, tag + f"-step{step+1}")
+                    page.locator("#next").click()
+                expect(page.locator("#heading")).to_have_text("Din kameratest")
+                check_layout(page, tag + "-result")
+                page.screenshot(path=str(out / (tag + "-result.png")))
+                page.locator("#knowledge").click()
+                for title in ("Lys", "Kamera", "Skuespill", "Lyd"):
+                    expect(page.locator("#theoryHeading")).to_contain_text(title)
+                    check_layout(page, tag + "-theory-" + title)
+                    page.locator("#theoryNext").click()
+                page.locator("#knowledge").click()
+                page.locator("#compare").click()
+                expect(page.locator("#playShot")).to_be_disabled()
+                page.locator("#cinema").click()
+                expect(page.locator("#game")).to_have_attribute("data-cinema", "true")
+                expect(page.locator(".controls")).not_to_be_visible()
+                expect(page.locator("#playShot")).to_have_text("Stopp")
+                page.wait_for_function("Number(document.querySelector('#playProgress').value) > 0.1")
+                page.screenshot(path=str(out / (tag + "-cinema.png")))
+                page.locator("#cinema").click()
+                expect(page.locator("#game")).to_have_attribute("data-cinema", "false")
+                expect(page.locator(".controls")).to_be_visible()
+                page.locator("#next").click()
+                expect(page.locator("#heading")).to_have_text("Skap uro")
+                assert not errors, (tag, errors)
+                page.close()
+                print("PASS", tag, flush=True)
