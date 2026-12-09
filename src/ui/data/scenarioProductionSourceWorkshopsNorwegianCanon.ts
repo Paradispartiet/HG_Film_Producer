@@ -64,16 +64,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Use wide landscape views without connecting them to the characters.",
-              "nb": "Bruk vide landskapsbilder uten å knytte dem til personene.",
-              "fr": "Utiliser des paysages larges sans lien avec les personnages.",
-              "pt": "Usar planos amplos da paisagem sem ligação às personagens."
+              "en": "Follow Josefa in tight facial close-ups, keeping much of the boat outside the frame.",
+              "nb": "Følg Josefa i tette ansiktsutsnitt og la båten forbli delvis utenfor bildet.",
+              "fr": "Suivez Josefa en gros plans serrés, en laissant une grande partie du bateau hors champ.",
+              "pt": "Acompanhe Josefa em grandes planos do rosto, deixando grande parte do barco fora de campo."
             },
             "consequence": {
-              "en": "Landscape can establish geography, but Josefa's physical confinement remains unseen.",
-              "nb": "Landskapet etablerer geografien, men Josefas fysiske ufrihet blir usynlig.",
-              "fr": "Le paysage situe l’action, mais l’enfermement physique de Josefa reste invisible.",
-              "pt": "A paisagem situa a ação, mas o confinamento físico de Josefa permanece invisível."
+              "en": "Close-ups can communicate anxiety and intimacy when reaction matters most, but offer fewer spatial clues to what restricts her movement.",
+              "nb": "Bruk nærbilder for å vise uro og intimitet. De kan fungere når reaksjonen er viktigst, men gir seeren færre romlige holdepunkter for å forstå hva som begrenser bevegelsen hennes.",
+              "fr": "Les gros plans peuvent exprimer l’inquiétude et l’intimité lorsque la réaction prime, mais donnent moins de repères spatiaux sur les limites de ses mouvements.",
+              "pt": "Os grandes planos podem transmitir inquietação e intimidade quando a reação é prioritária, mas dão menos referências espaciais sobre o que limita os seus movimentos."
             }
           }
         ],
@@ -116,16 +116,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Remove Oscar's search from the narrative.",
-              "nb": "Fjern Oscars leting fra fortellingen.",
-              "fr": "Supprimer la recherche d’Oscar du récit.",
-              "pt": "Eliminar a procura de Oscar da narrativa."
+              "en": "Stay with Josefa in longer uninterrupted scenes, revealing Oscar’s search through clues she discovers.",
+              "nb": "Bli hos Josefa gjennom lengre sammenhengende scener, og la Oscars leting komme fram gjennom spor hun oppdager.",
+              "fr": "Restez auprès de Josefa dans des scènes plus longues et continues, en révélant les recherches d’Oscar par les indices qu’elle découvre.",
+              "pt": "Acompanhe Josefa em cenas mais longas e contínuas, revelando a procura de Oscar através de pistas que ela descobre."
             },
             "consequence": {
-              "en": "Removing the search eliminates a second line of tension and the possibility of convergence.",
-              "nb": "Å fjerne letingen tar bort en annen spenningslinje og muligheten for at de møtes.",
-              "fr": "Supprimer les recherches élimine une seconde ligne de tension et la possibilité de convergence.",
-              "pt": "Eliminar a procura retira uma segunda linha de tensão e a possibilidade de convergência."
+              "en": "This strengthens identification with Josefa and may suit a subjective thriller. In exchange, Oscar’s simultaneous progress is less visible, weakening anticipation of the two storylines converging.",
+              "nb": "Det gir sterkere identifikasjon med Josefa og kan passe en subjektiv thriller. Til gjengjeld blir Oscars samtidige framdrift mindre synlig, slik at forventningen om at de to handlingslinjene møtes, svekkes.",
+              "fr": "Cette approche renforce l’identification à Josefa et peut convenir à un thriller subjectif. En revanche, la progression simultanée d’Oscar devient moins visible, ce qui réduit l’attente de la convergence des deux récits.",
+              "pt": "A abordagem reforça a identificação com Josefa e pode servir um thriller subjetivo. Em contrapartida, a progressão simultânea de Oscar torna-se menos visível, reduzindo a expectativa de convergência das duas linhas narrativas."
             }
           },
           {
@@ -2339,16 +2339,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Prohibit every acknowledgment of the camera.",
-              "nb": "Forby enhver erkjennelse av kameraet.",
-              "fr": "Interdire toute reconnaissance de la caméra.",
-              "pt": "Proibir qualquer reconhecimento da câmara."
+              "en": "Film the event from several characters’ subjective viewpoints, retaining an invisible narrator without direct address.",
+              "nb": "Film hendelsen fra flere personers subjektive synsvinkel, men behold en usynlig forteller uten direkte kamerahenvendelser.",
+              "fr": "Filmez l’événement selon les points de vue subjectifs de plusieurs personnages, en conservant une narration invisible sans adresse directe à la caméra.",
+              "pt": "Filme o acontecimento segundo os pontos de vista subjetivos de várias personagens, mantendo uma narração invisível sem olhar direto para a câmara."
             },
             "consequence": {
-              "en": "A ban on direct acknowledgment removes a formal way to challenge the constructed narration.",
-              "nb": "Et forbud mot direkte henvendelse fjerner en formmessig mulighet til å utfordre den konstruerte fortellingen.",
-              "fr": "Interdire l’adresse directe supprime un moyen formel de questionner la narration construite.",
-              "pt": "Proibir o discurso direto elimina um meio formal de questionar a narração construída."
+              "en": "Subjective framing can make witnesses’ experiences clearly distinct. It challenges the act of narration less directly, however, and is better suited to preserving the fictional illusion.",
+              "nb": "Subjektive utsnitt kan gjøre vitnenes erfaringer tydelig forskjellige. De utfordrer likevel ikke like direkte selve fortellerposisjonen; løsningen passer bedre når målet er å bevare fiksjonsillusjonen.",
+              "fr": "Les cadrages subjectifs peuvent différencier nettement les expériences des témoins. Ils contestent toutefois moins directement l’acte de narration et conviennent mieux au maintien de l’illusion fictionnelle.",
+              "pt": "Os enquadramentos subjetivos podem distinguir claramente as experiências das testemunhas. Contudo, questionam menos diretamente o ato de narrar e são mais adequados para preservar a ilusão ficcional."
             }
           },
           {
@@ -2415,16 +2415,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Resolve all uncertainty before the conflict starts.",
-              "nb": "Avklar all usikkerhet før konflikten starter.",
-              "fr": "Résoudre toute incertitude avant le conflit.",
-              "pt": "Resolver toda a incerteza antes do conflito."
+              "en": "Present both versions, adding a third, apparently neutral viewpoint to orient the viewer.",
+              "nb": "Vis de to versjonene, men legg inn et tredje, tilsynelatende nøytralt perspektiv som gir seeren et holdepunkt.",
+              "fr": "Présentez les deux versions en ajoutant un troisième point de vue apparemment neutre pour orienter le public.",
+              "pt": "Apresente as duas versões, acrescentando um terceiro ponto de vista aparentemente neutro para orientar o espectador."
             },
             "consequence": {
-              "en": "Resolving uncertainty in advance removes the interpretive conflict the scene is designed to test.",
-              "nb": "Å løse usikkerheten på forhånd fjerner tolkningskonflikten scenen skal undersøke.",
-              "fr": "Résoudre l’incertitude d’avance supprime le conflit interprétatif étudié par la scène.",
-              "pt": "Resolver a incerteza antecipadamente elimina o conflito interpretativo que a cena investiga."
+              "en": "A third viewpoint can make the conflict easier to follow. If perceived as objective, however, it may gain greater credibility than the other two and weaken the unresolved contradiction.",
+              "nb": "Et tredje perspektiv kan gjøre konflikten lettere å følge. Dersom det oppfattes som objektivt, kan det imidlertid få større troverdighet enn de to andre og svekke den åpne motsetningen.",
+              "fr": "Un troisième regard peut faciliter la compréhension du conflit. S’il paraît objectif, il risque toutefois de devenir plus crédible que les deux autres et d’affaiblir la contradiction ouverte.",
+              "pt": "Um terceiro ponto de vista pode facilitar a compreensão do conflito. Se for entendido como objetivo, poderá ganhar mais credibilidade do que os restantes e enfraquecer a contradição em aberto."
             }
           },
           {
@@ -4091,16 +4091,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Use narration only to name visible objects.",
-              "nb": "Bruk fortellerstemmen bare til å navngi synlige gjenstander.",
-              "fr": "Utiliser la narration uniquement pour nommer les objets visibles.",
-              "pt": "Usar a narração apenas para nomear objetos visíveis."
+              "en": "Let the narrator describe the characters’ hopes in the present tense while the images remain in the immediate situation.",
+              "nb": "La fortellerstemmen beskrive hovedpersonenes håp i presens, mens bildene blir værende i den konkrete situasjonen.",
+              "fr": "Faites décrire au narrateur les espoirs des personnages au présent, tandis que les images restent dans la situation immédiate.",
+              "pt": "Deixe o narrador descrever no presente as esperanças das personagens, enquanto as imagens permanecem na situação imediata."
             },
             "consequence": {
-              "en": "Naming visible objects duplicates the image rather than opening another possible narrative trajectory.",
-              "nb": "Å navngi synlige gjenstander gjentar bildet fremfor å åpne et annet mulig fortellerforløp.",
-              "fr": "Nommer les objets visibles répète l’image au lieu d’ouvrir une autre trajectoire narrative possible.",
-              "pt": "Nomear objetos visíveis repete a imagem em vez de abrir outra trajetória narrativa possível."
+              "en": "Such a voice can bring us closer to the characters’ current expectations. It opens fewer concrete alternative futures than a narration that allows imagined events to unfold.",
+              "nb": "En slik stemme kan skape nærhet til personenes nåværende forventninger. Den åpner færre konkrete alternative framtidsforløp enn en forteller som lar forestilte hendelser utspille seg.",
+              "fr": "Cette voix peut rapprocher le public des attentes présentes des personnages. Elle ouvre moins d’avenirs alternatifs concrets qu’une narration laissant se déployer des événements imaginés.",
+              "pt": "Essa voz pode aproximar-nos das expectativas atuais das personagens. Abre menos futuros alternativos concretos do que uma narração que permite desenvolver acontecimentos imaginados."
             }
           },
           {
@@ -4168,16 +4168,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Remove every distinction between imagination and observation without a dramatic purpose.",
-              "nb": "Fjern alle skiller mellom fantasi og observasjon uten dramatisk formål.",
-              "fr": "Supprimer toute distinction entre imagination et observation sans intention dramatique.",
-              "pt": "Eliminar toda distinção entre imaginação e observação sem intenção dramática."
+              "en": "Use the same lenses and lighting for present and future images, marking temporal levels with graphic intertitles.",
+              "nb": "Bruk samme optikk og lys i nåtid og framtidsbilder, men marker tidsnivåene med grafiske mellomtitler.",
+              "fr": "Employez la même optique et la même lumière pour le présent et les images du futur, en signalant les niveaux temporels par des intertitres graphiques.",
+              "pt": "Use a mesma ótica e iluminação no presente e nas imagens do futuro, assinalando os níveis temporais com intertítulos gráficos."
             },
             "consequence": {
-              "en": "Removing distinctions without a clear dramatic reason risks making fantasy and observation accidentally indistinguishable.",
-              "nb": "Å fjerne skillet uten et tydelig dramatisk formål risikerer å gjøre fantasi og observasjon utilsiktet uatskillelige.",
-              "fr": "Supprimer les distinctions sans raison dramatique risque de rendre involontairement indiscernables fantasme et observation.",
-              "pt": "Eliminar distinções sem razão dramática arrisca tornar involuntariamente indistinguíveis fantasia e observação."
+              "en": "Intertitles can offer clear orientation and a literary style. The visual treatment itself, however, carries less responsibility for distinguishing the narrative possibilities.",
+              "nb": "Mellomtitlene kan gi svært tydelig orientering og skape litterær stil. Det visuelle uttrykket får imidlertid mindre selvstendig ansvar for å skille fortellermulighetene.",
+              "fr": "Les intertitres peuvent fournir des repères clairs et un style littéraire. Le traitement visuel lui-même joue toutefois un rôle moindre dans la distinction des possibilités narratives.",
+              "pt": "Os intertítulos podem oferecer uma orientação clara e um estilo literário. Contudo, o tratamento visual assume menor responsabilidade na distinção das possibilidades narrativas."
             }
           }
         ],
@@ -4441,16 +4441,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Assume spherical and anamorphic optics necessarily produce identical images.",
-              "nb": "Anta at sfærisk og anamorfisk optikk nødvendigvis gir identiske bilder.",
-              "fr": "Supposer que les optiques sphériques et anamorphiques produisent toujours des images identiques.",
-              "pt": "Supor que óticas esféricas e anamórficas produzem sempre imagens idênticas."
+              "en": "Test spherical lenses with a wide crop for establishing shots, retaining the same lens family for portraits.",
+              "nb": "Test sfærisk optikk med bred beskjæring i totalbildene, og behold samme objektivserie til portrettene.",
+              "fr": "Testez des objectifs sphériques avec un recadrage large pour les plans d’ensemble, en gardant la même famille d’objectifs pour les portraits.",
+              "pt": "Teste objetivas esféricas com recorte panorâmico nos planos gerais e mantenha a mesma família de objetivas nos retratos."
             },
             "consequence": {
-              "en": "Assuming identical optical behavior prevents a meaningful comparison of distortion and composition.",
-              "nb": "Å anta identiske optiske egenskaper hindrer en meningsfull sammenligning av forvrengning og komposisjon.",
-              "fr": "Supposer des comportements optiques identiques empêche de comparer distorsion et composition.",
-              "pt": "Supor comportamentos óticos idênticos impede comparar distorção e composição."
+              "en": "Cropped spherical photography can provide a wide format and efficient lens continuity. Without a parallel anamorphic test, the crew learns less about how distinct optical characteristics affect space and faces.",
+              "nb": "Sfærisk optikk med beskjæring kan gi et bredt format og effektiv objektivkontinuitet. Uten en parallell anamorfisk test får teamet mindre kunnskap om hvordan optikkens særegne egenskaper påvirker rom og ansikter.",
+              "fr": "Le recadrage sphérique peut offrir un format large et une continuité optique efficace. Sans essai anamorphique parallèle, l’équipe comprend moins bien les effets des caractéristiques optiques sur l’espace et les visages.",
+              "pt": "A fotografia esférica recortada pode oferecer um formato amplo e continuidade ótica eficiente. Sem um teste anamórfico paralelo, a equipa aprende menos sobre os efeitos das características óticas no espaço e nos rostos."
             }
           },
           {
@@ -4503,16 +4503,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Leave all effects planning until after filming at restricted locations.",
-              "nb": "Utsett all effektplanlegging til etter opptak på steder med begrenset tilgang.",
-              "fr": "Reporter toute préparation des effets après le tournage dans des lieux à accès limité.",
-              "pt": "Adiar todo o planeamento de efeitos até depois de filmar em locais de acesso limitado."
+              "en": "Build a simple digital previsualization and schedule extra coverage on location, leaving the lighting test until the final stage.",
+              "nb": "Bygg en enkel digital forhåndsvisualisering og planlegg ekstra dekningsbilder på location, med lysprøven som siste avklaring.",
+              "fr": "Créez une prévisualisation numérique simple et prévoyez des plans de couverture supplémentaires sur le lieu de tournage, en réservant l’essai lumière à la dernière étape.",
+              "pt": "Crie uma pré-visualização digital simples e planeie cobertura adicional no local de rodagem, deixando o teste de luz para a última etapa."
             },
             "consequence": {
-              "en": "Postponing effects planning can force costly compromises or inaccessible reshoots once a location is no longer available.",
-              "nb": "Å utsette effektplanlegging kan tvinge fram kostbare kompromisser eller umulige nyopptak når stedet ikke lenger er tilgjengelig.",
-              "fr": "Reporter les effets peut imposer des compromis coûteux ou des reprises impossibles lorsque le lieu n’est plus disponible.",
-              "pt": "Adiar efeitos pode impor compromissos dispendiosos ou novas filmagens impossíveis quando o local deixa de estar disponível."
+              "en": "Previsualization and extra coverage can provide flexibility under time pressure. A late lighting test nonetheless raises the risk of costly adjustments between the effect and real lighting in postproduction.",
+              "nb": "Forhåndsvisualisering og dekningsbilder kan gi fleksibilitet ved tidspress. En sen lysavklaring øker likevel risikoen for at effekten og den virkelige belysningen må tilpasses hverandre dyrt i etterarbeidet.",
+              "fr": "La prévisualisation et la couverture supplémentaire offrent de la souplesse sous pression temporelle. Un essai lumière tardif augmente néanmoins le risque d’ajustements coûteux entre l’effet et l’éclairage réel en postproduction.",
+              "pt": "A pré-visualização e a cobertura adicional podem dar flexibilidade sob pressão de tempo. Um teste de luz tardio aumenta, contudo, o risco de ajustes dispendiosos entre o efeito e a iluminação real na pós-produção."
             }
           },
           {
@@ -5587,16 +5587,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Prevent the animator from viewing the live-action sequence.",
-              "nb": "Hindre animatøren i å se realfilmsekvensen.",
-              "fr": "Empêcher l’animatrice de voir la séquence réelle.",
-              "pt": "Impedir a animadora de ver a sequência real."
+              "en": "Make a precisely timed animatic before shooting and have the actors perform against the planned interruptions.",
+              "nb": "Lag en animatic med nøyaktig timing før opptak, og la skuespillerne spille mot de planlagte avbruddene.",
+              "fr": "Réalisez une animatique minutée avant le tournage et faites jouer les acteurs en fonction des interruptions prévues.",
+              "pt": "Crie um animático com tempos precisos antes da rodagem e faça os atores interpretar em função das interrupções planeadas."
             },
             "consequence": {
-              "en": "Keeping the live-action footage from the animator removes essential reference for the animated response.",
-              "nb": "Å holde realfilmopptakene unna animatøren fjerner en vesentlig referanse for den animerte reaksjonen.",
-              "fr": "Priver l’animateur des prises réelles retire une référence essentielle à la réaction animée.",
-              "pt": "Privar o animador da imagem real retira uma referência essencial à reação animada."
+              "en": "A precise animatic can reduce costs and give actors a clear rhythmic reference. If an unexpected reaction works better on set, the team still needs freedom to adjust both the drawing and the live-action edit.",
+              "nb": "En presis animatic kan redusere kostnader og gi skuespillerne et tydelig rytmisk holdepunkt. Hvis en uventet reaksjon fungerer bedre i opptak, må teamet likevel kunne justere både tegningen og realfilmklippet.",
+              "fr": "Une animatique précise peut réduire les coûts et offrir aux acteurs un repère rythmique clair. Si une réaction imprévue fonctionne mieux au tournage, l’équipe doit cependant pouvoir ajuster le dessin et le montage des prises de vues réelles.",
+              "pt": "Um animático preciso pode reduzir custos e dar aos atores uma referência rítmica clara. Se uma reação inesperada funcionar melhor na rodagem, a equipa precisa ainda de liberdade para ajustar o desenho e a montagem das imagens reais."
             }
           }
         ],
@@ -5625,16 +5625,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Choose the animated voice without listening to its interaction with Rakel.",
-              "nb": "Velg animasjonsstemmen uten å lytte til samspillet med Rakel.",
-              "fr": "Choisir la voix animée sans écouter son interaction avec Rakel.",
-              "pt": "Escolher a voz animada sem ouvir a interação com Rakel."
+              "en": "Record temporary animated dialogue with the editor and use its rhythm as the basis for final casting.",
+              "nb": "Spill inn midlertidig animasjonsdialog med klipperen og bruk denne rytmen som grunnlag for den endelige rollebesetningen.",
+              "fr": "Enregistrez un dialogue animé provisoire avec le monteur et utilisez son rythme comme base du choix définitif de la voix.",
+              "pt": "Grave diálogo provisório da animação com o montador e use o ritmo como base para a escolha definitiva da voz."
             },
             "consequence": {
-              "en": "Casting a voice in isolation can miss the contrast in delivery that makes its interruptions work with Rakel.",
-              "nb": "Å velge en stemme isolert kan overse kontrasten i framføring som får avbruddene til å fungere sammen med Rakel.",
-              "fr": "Choisir une voix isolément peut manquer le contraste de jeu qui fait fonctionner ses interruptions avec Rakel.",
-              "pt": "Escolher uma voz isoladamente pode perder o contraste de interpretação que faz funcionar as interrupções com Rakel."
+              "en": "A scratch voice is inexpensive and useful for finding rhythm. It can, however, make the edit dependent on a single performance; testing different voices against Rakel’s dialogue may reveal other comic possibilities.",
+              "nb": "En prøvestemme er rimelig og nyttig for å finne rytmen. Den kan imidlertid gjøre klippet avhengig av én bestemt framføring; ulike stemmer mot Rakels dialog kan avsløre andre komiske muligheter.",
+              "fr": "Une voix témoin coûte peu et aide à trouver le rythme. Elle peut toutefois rendre le montage dépendant d’une seule interprétation ; essayer différentes voix face au dialogue de Rakel peut révéler d’autres possibilités comiques.",
+              "pt": "Uma voz provisória é económica e útil para encontrar o ritmo. Pode, contudo, tornar a montagem dependente de uma única interpretação; testar diferentes vozes face ao diálogo de Rakel pode revelar outras possibilidades cómicas."
             }
           },
           {
@@ -6355,16 +6355,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Schedule solely by actor availability without tracking emotional progression.",
-              "nb": "Planlegg bare etter skuespillernes tilgjengelighet uten å følge følelsesutviklingen.",
-              "fr": "Planifier uniquement selon la disponibilité des acteurs sans suivre la progression émotionnelle.",
-              "pt": "Planear apenas pela disponibilidade dos atores sem acompanhar a progressão emocional."
+              "en": "Choose a hybrid schedule, shooting key confrontation scenes in order and grouping the remainder by availability.",
+              "nb": "Velg en hybridplan med kronologisk opptak av konfrontasjonens nøkkelscener og grupper resten etter tilgjengelighet.",
+              "fr": "Choisissez un plan hybride : tournez les scènes clés de confrontation dans l’ordre et regroupez le reste selon les disponibilités.",
+              "pt": "Escolha um plano híbrido, rodando as cenas-chave de confronto por ordem e agrupando as restantes segundo as disponibilidades."
             },
             "consequence": {
-              "en": "Availability-based scheduling may reduce costs but gives no assurance that emotional escalation can be maintained across nonconsecutive scenes.",
-              "nb": "Planlegging etter tilgjengelighet kan redusere kostnader, men sikrer ikke følelsesmessig eskalering på tvers av scener som filmes ute av rekkefølge.",
-              "fr": "Planifier selon les disponibilités réduit les coûts mais ne garantit pas la continuité de l’escalade émotionnelle entre scènes non successives.",
-              "pt": "Planear segundo disponibilidades reduz custos mas não garante continuidade da escalada emocional entre cenas não consecutivas."
+              "en": "A hybrid schedule can preserve progression in key scenes and reduce waiting time. Before choosing it, the producer should assess whether breaks in sequence affect ensemble continuity more than the savings justify.",
+              "nb": "En hybridplan kan bevare utviklingen i de viktigste scenene og redusere ventetid. Før den velges, bør produsenten undersøke om bruddene i rekkefølgen påvirker ensemblets følelsesmessige kontinuitet mer enn besparelsen forsvarer.",
+              "fr": "Un plan hybride peut préserver la progression des scènes essentielles et réduire l’attente. Avant de l’adopter, la production devrait examiner si les ruptures de chronologie nuisent à la continuité du jeu au-delà des économies réalisées.",
+              "pt": "Um plano híbrido pode preservar a progressão das cenas-chave e reduzir tempos de espera. Antes de o escolher, a produção deve avaliar se as quebras de sequência prejudicam a continuidade emocional do elenco mais do que as poupanças justificam."
             }
           },
           {
@@ -6417,16 +6417,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Choose a location without considering the confrontation's spatial development.",
-              "nb": "Velg opptakssted uten å vurdere konfliktens romlige utvikling.",
-              "fr": "Choisir un lieu sans considérer l’évolution spatiale du conflit.",
-              "pt": "Escolher local sem considerar a evolução espacial do conflito."
+              "en": "Prioritize a flexible classroom with room for lighting rigs and camera movement, creating spatial tension through blocking and production design.",
+              "nb": "Prioriter et fleksibelt klasserom med plass til lysrigg og kamerabevegelse, og skap romlig spenning gjennom blokkering og scenografi.",
+              "fr": "Privilégiez une salle de classe flexible offrant de la place pour la lumière et les mouvements de caméra, en créant la tension spatiale par les placements et les décors.",
+              "pt": "Privilegie uma sala de aula flexível com espaço para iluminação e movimentos de câmara, criando tensão espacial através da marcação dos atores e da cenografia."
             },
             "consequence": {
-              "en": "Ignoring spatial progression during location selection may leave the blocking unable to support the confrontation's escalation.",
-              "nb": "Å overse romlig utvikling ved valg av opptakssted kan gjøre plasseringen ute av stand til å støtte konfrontasjonens eskalering.",
-              "fr": "Ignorer la progression spatiale au repérage peut empêcher la mise en place de soutenir l’escalade de la confrontation.",
-              "pt": "Ignorar progressão espacial na escolha do local pode impedir a disposição de apoiar a escalada da confrontação."
+              "en": "A flexible space makes repeated takes and repositioning easier. It can work when control is paramount, but the crew must create tension rather than investigate what the existing architecture contributes.",
+              "nb": "Et fleksibelt rom gjør gjentatte opptak og omplasseringer enklere. Det kan fungere når kontroll er viktigst, men teamet må da skape spenningen selv fremfor å undersøke hva den eksisterende arkitekturen tilfører.",
+              "fr": "Un espace flexible facilite les prises répétées et les changements de placement. Il convient lorsque le contrôle prime, mais l’équipe doit alors créer la tension plutôt qu’examiner l’apport de l’architecture existante.",
+              "pt": "Um espaço flexível facilita a repetição de planos e mudanças de posição. Pode funcionar quando o controlo é prioritário, mas a equipa terá de criar a tensão em vez de investigar o contributo da arquitetura existente."
             }
           },
           {
