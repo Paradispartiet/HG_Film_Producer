@@ -313,9 +313,11 @@ async function run(browser, spec) {
 
     await expectPhase(page, ".shoot-panel", "shoot", milestones);
     const storyHandoff = page.locator(".shoot-panel .script-to-shoot-handoff");
+    await page.locator(".shoot-scene-background>summary").click();
     await storyHandoff.waitFor({ state: "visible" });
     assert.ok((await storyHandoff.innerText()).includes("100"), "Approved screenplay note changes visible shooting pressure");
     assert.ok((await storyHandoff.innerText()).length > 60, "The producer learns the film-craft consequences");
+    await page.locator(".shoot-scene-background>summary").click();
     const planDisclosure = page.locator(".shoot-panel .shoot-context-details");
     assert.equal(await planDisclosure.getAttribute("open"), null, "Planning background should start collapsed so decisions appear first");
     assert.ok(await page.locator(".shoot-panel .shoot-day-context-strip").isVisible(), "Current shooting day remains visible above playable choices");
@@ -369,6 +371,13 @@ async function run(browser, spec) {
       // Exercise the producer role against a real artistic obstacle rather than
       // just selecting a day-stopping weather event in every run.
       await page.locator('.shoot-panel .production-event-grid input[type="radio"]').nth(days % 2 === 0 ? 4 : 3).check();
+      const shootScene=page.locator(".shoot-scene-workspace");
+      assert.equal(await shootScene.getAttribute("data-shoot-scene"),"event");
+      const beforeSceneNavigation=(await readSaved(page)).projects[0].shootDayResults;
+      await page.locator("[data-shoot-scene-next]").click();
+      assert.equal(await shootScene.getAttribute("data-shoot-scene"),"team");
+      assert.equal(await page.locator("[data-shoot-scene-panel]:visible").count(),1);
+      assert.deepEqual((await readSaved(page)).projects[0].shootDayResults,beforeSceneNavigation);
       const briefing = page.locator('.shoot-panel .on-set-dialogue[data-dialogue-phase="briefing"]');
       const conversation = page.locator('.shoot-panel .on-set-dialogue[data-dialogue-phase="response"]');
       await briefing.waitFor({ state: "visible" });
@@ -437,9 +446,10 @@ async function run(browser, spec) {
       const forecastStatusLabel = await conversation.locator(".on-set-dialogue-state").innerText();
       const expectedSteadyCost = Number(await monitor.locator(".shoot-budget-projection").getAttribute("data-forecast-cost"));
       const outcome = page.locator(".shoot-panel .shoot-decision-preview");
-      await outcome.waitFor({ state: "visible" });
       assert.equal(Number(await outcome.getAttribute("data-cost-spent")), expectedSteadyCost, "Visible outcome and budget estimate use the same engine before changing strategy");
       assert.ok(Number.isFinite(expectedSteadyCost) && expectedSteadyCost >= 0, "Event selection provides a real projected day cost");
+      await page.locator("[data-shoot-scene-next]").click();
+      assert.equal(await shootScene.getAttribute("data-shoot-scene"),"strategy");
       const responseRadios = page.locator('.shoot-panel .shoot-strategy-grid input[type="radio"]');
       assert.equal(await responseRadios.count(), 5, "Five actionable shoot responses");
       const chosenResponse = days === 0 ? "extra_takes" : days === 1 ? "trim_scope" : days === 2 ? "replan_shoot" : "steady";
@@ -450,6 +460,11 @@ async function run(browser, spec) {
           return state?.projects?.[0]?.selectedShootStrategyId === id;
         }, { key: SAVE_KEY, id: chosenResponse });
       }
+      await page.locator("[data-shoot-scene-next]").click();
+      assert.equal(await shootScene.getAttribute("data-shoot-scene"),"review");
+      await outcome.waitFor({state:"visible"});
+      assert.equal(await page.locator("[data-shoot-scene-panel]:visible").count(),1);
+      assert.deepEqual((await readSaved(page)).projects[0].shootDayResults,beforeSceneNavigation);
       // The review must echo actual selected choices rather than fixed copy
       // or a separate simulation, on every language and phone size.
       const decisionReview = outcome.locator(".shoot-decision-preview-selections");
@@ -524,6 +539,8 @@ async function run(browser, spec) {
       // The day feedback is therefore verified while another shoot day remains.
       const liveShoot = !(await readSaved(page)).projects[0].shootResult;
       if (liveShoot) {
+        assert.equal(await shootScene.getAttribute("data-shoot-scene"),"result");
+        assert.equal(await page.locator("[data-shoot-scene-panel]:visible").count(),1);
         const savedConversation = page.locator(".shoot-panel details.on-set-conversation-review").first();
         assert.equal(await savedConversation.count(), 1, "Completed day retains a replayable team conversation");
         await savedConversation.locator("summary").click();
@@ -551,6 +568,7 @@ async function run(browser, spec) {
           assert.equal(await past.getAttribute("open"), null, "Older reports start collapsed");
         }
       }
+      if(liveShoot){await page.locator("[data-shoot-next-day]").click();assert.equal(await shootScene.getAttribute("data-shoot-scene"),"event");}
       if (days === 1) {
         await page.reload();
         await page.locator(".producer-mode-card:not(.producer-mode-card--recommended) .filmverket-primary-action").click();
