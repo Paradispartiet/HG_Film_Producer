@@ -1,3 +1,12 @@
+import { NORWEGIAN_STORYBOARD_ART, getNorwegianStoryboardArt } from "./norwegianCanonStoryboardArt.js";
+import { getNorwegianComparisonLab, comparisonLayout, NORWEGIAN_COMPARISON_LABS } from "./norwegianCanonComparisonLab.js";
+import { getNorwegianSoundLab, soundLabSamples, soundLabWav, soundLabCueStart, SOUND_LAB_RATE, SOUND_LAB_SECONDS } from "./norwegianCanonSoundLab.js";
+import { getNorwegianEditingLab, ORIGINAL_EDIT, moveEditingShot, editingOrderKey } from "./norwegianCanonEditingLab.js";
+import { getNorwegianLightLab, lightLabScene } from "./norwegianCanonLightLab.js";
+import { getNorwegianCameraLab, cameraLabScene } from "./norwegianCanonCameraLab.js";
+import { getNorwegianVisualLab, clampVisualLabFrame, motionPosition, timingState, VISUAL_LAB_FRAME_COUNT } from "./norwegianCanonVisualLab.js";
+import { norwegianCanonPracticalExercises, getNorwegianCanonPracticalExercise } from "../ui/data/norwegianCanonPracticalExercises.js";
+import { norwegianCanonSourceWorkshops } from "../ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -624,15 +633,16 @@ const ids = [
   "scenario_apocalypto_2006",
   "scenario_eo_2022",
 ] as const;
+const auditedCoreWorkshops = SOURCE_BACKED_CASE_WORKSHOPS.filter(workshop => !norwegianCanonSourceWorkshops.some(candidate => candidate.scenarioId === workshop.scenarioId));
 const seeds = JSON.parse(readFileSync("data/film/scenarios/film_scenarios_seed.json", "utf8"));
 const panel = readFileSync("src/ui/components/ScenarioProductionBriefPanel.tsx", "utf8");
 const sourcePanel = readFileSync("src/ui/components/ScenarioProductionSourceWorkshop.tsx", "utf8");
 
 test("Exactly 614 existing cases have 1842 original, source-backed decisions", () => {
-  assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId), ids);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 614);
-  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n, w) => n + w.questions.length, 0), 1842);
-  for (const workshop of SOURCE_BACKED_CASE_WORKSHOPS) {
+  assert.deepEqual(auditedCoreWorkshops.map(w => w.scenarioId), ids);
+  assert.equal(auditedCoreWorkshops.length, 614);
+  assert.equal(auditedCoreWorkshops.reduce((n, w) => n + w.questions.length, 0), 1842);
+  for (const workshop of auditedCoreWorkshops) {
     assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
     assert.equal(workshop.questions.length, 3);
     assert.ok(workshop.sources.length >= 2);
@@ -2613,5 +2623,268 @@ test("All 614 audited representation-core cases resolve a unique workshop", () =
     return workshop;
   });
   assert.equal(new Set(workshops).size, 614);
-  assert.deepEqual(new Set(workshops), new Set(SOURCE_BACKED_CASE_WORKSHOPS));
+  assert.deepEqual(new Set(workshops), new Set(auditedCoreWorkshops));
+});
+
+
+test("Norwegian canon adds 32 explicitly provisional workshops without changing the 614 audited cases", () => {
+  assert.equal(norwegianCanonSourceWorkshops.length, 32);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.length, 646);
+  assert.equal(SOURCE_BACKED_CASE_WORKSHOPS.reduce((n,w) => n+w.questions.length,0),1938);
+  assert.equal(new Set(SOURCE_BACKED_CASE_WORKSHOPS.map(w => w.scenarioId)).size, 646);
+  assert.deepEqual(SOURCE_BACKED_CASE_WORKSHOPS.map(w=>w.scenarioId), [...ids, ...norwegianCanonSourceWorkshops.map(w=>w.scenarioId)]);
+  const definitions = readFileSync("src/core/norwegianCanonExpansion.ts", "utf8");
+  for (const workshop of norwegianCanonSourceWorkshops) {
+    assert.ok(definitions.includes(workshop.scenarioId));
+    assert.equal(getSourceBackedCaseWorkshop(workshop.scenarioId), workshop);
+    assert.equal(workshop.status, "editorial_learning_exercise_not_case_verified");
+    assert.equal(workshop.questions.length, 3);
+    assert.equal(new Set(workshop.questions.map(q=>q.id)).size, 3);
+    assert.ok(workshop.sources.length >= 2, "Norwegian draft requires two distinct contextual source records");
+    assert.equal(new Set(workshop.sources.map(s=>s.url)).size, workshop.sources.length);
+    const sourceIds = new Set(workshop.sources.map(s=>s.id));
+    assert.equal(sourceIds.size, workshop.sources.length);
+    for (const source of workshop.sources) {
+      assert.match(source.url,/^https:\/\//);
+      assert.ok(source.title.trim() && source.publisher.trim());
+    }
+    for (const question of workshop.questions) {
+      assert.equal(question.options.length, 3);
+      assert.equal(new Set(question.options.map(o=>o.id)).size, 3);
+      assert.equal(question.options.filter(o=>isBestSupportedWorkshopOption(question,o.id)).length,1);
+      assert.ok(question.sourceIds.length > 0);
+      for (const id of question.sourceIds) assert.ok(sourceIds.has(id));
+      for (const language of FILMWORK_LANGUAGES) {
+        assert.ok(workshop.introduction[language].trim().length > 20);
+        assert.ok(question.prompt[language].trim().length > 20);
+        assert.ok(question.explanation[language].trim().length > 45);
+        for (const option of question.options) assert.ok(option.label[language].trim().length > 12);
+      }
+    }
+  }
+});
+
+
+test("Norwegian provisional film exercises have distinct localized alternatives and balanced correct-answer placement", () => {
+  const questions = norwegianCanonSourceWorkshops.flatMap(workshop => [...workshop.questions]);
+  assert.equal(questions.length, 96);
+  assert.deepEqual([0, 1, 2].map(index =>
+    questions.filter(question => question.options[index]?.id === question.bestSupportedOptionId).length), [32, 32, 32]);
+  for (const language of FILMWORK_LANGUAGES) {
+    const alternativeLabels = questions.map(question => {
+      const option = question.options.find(candidate => candidate.id === "alternative-b");
+      assert.ok(option, question.id + ": missing second alternative");
+      return option.label[language].trim();
+    });
+    assert.equal(new Set(alternativeLabels).size, questions.length, language + ": generic repeated production alternative");
+    assert.equal(new Set(questions.map(question => question.prompt[language].trim())).size, questions.length,
+      language + ": repeated generic question prompt");
+    assert.equal(new Set(questions.map(question => question.explanation[language].trim())).size, questions.length,
+      language + ": repeated feedback");
+    for (const question of questions) {
+      assert.ok(question.prompt[language].trim().endsWith("?"), question.id + ":" + language + ": expected a question");
+    }
+    for (const question of questions) {
+      assert.equal(new Set(question.options.map(option => option.label[language].trim())).size, 3,
+        question.id + ":" + language + ": choices must have distinct labels");
+    }
+  }
+});
+
+test("Norwegian workshop answer positions cannot be inferred by elimination across questions", () => {
+  const questions = norwegianCanonSourceWorkshops.flatMap(workshop => [...workshop.questions]);
+  const permutations = new Set(questions.map(question => question.options.map(option => option.id).join(",")));
+  assert.equal(permutations.size, 6, "all six option orders must occur");
+  const repeatedPositions = norwegianCanonSourceWorkshops.filter(workshop =>
+    new Set(workshop.questions.map(question =>
+      question.options.findIndex(option => option.id === question.bestSupportedOptionId))).size < 3
+  );
+  assert.ok(repeatedPositions.length >= 16, "do not enforce one recommended answer per position within each film");
+  for (const position of [0, 1, 2]) {
+    assert.ok(norwegianCanonSourceWorkshops.some(workshop => workshop.questions.filter(question =>
+      question.options[position]?.id === question.bestSupportedOptionId).length >= 2),
+      "each answer position may repeat within a film");
+  }
+});
+
+test("Every Norwegian alternative has distinct localized choice consequences without changing the recommended answer", () => {
+  const questions = norwegianCanonSourceWorkshops.flatMap(workshop => [...workshop.questions]);
+  assert.equal(questions.length, 96);
+  for (const language of FILMWORK_LANGUAGES) {
+    const consequences: string[] = [];
+    for (const question of questions) {
+      for (const option of question.options) {
+        if (option.id === question.bestSupportedOptionId) {
+          assert.ok(!("consequence" in option), question.id + ": recommended answer uses the common rationale");
+        } else {
+          assert.ok("consequence" in option, question.id + ":" + option.id + ": missing consequence");
+          const localized = option.consequence[language].trim();
+          assert.ok(localized.length >= 35, question.id + ":" + language + ": missing substantive consequence");
+          assert.notEqual(localized, option.label[language].trim(), question.id + ": consequence must explain rather than repeat the choice");
+          consequences.push(localized);
+        }
+      }
+    }
+    assert.equal(consequences.length, 192);
+    assert.equal(new Set(consequences).size, 192, language + ": repeated consequence feedback");
+  }
+});
+
+
+test("Practical experiments cover every Norwegian workshop in four languages", () => {
+  const entries = Object.entries(norwegianCanonPracticalExercises);
+  assert.equal(entries.length, 32);
+  assert.deepEqual(entries.map(([id]) => id).sort(), norwegianCanonSourceWorkshops.map(w => w.scenarioId).sort());
+  for (const [id, exercise] of entries) {
+    assert.ok(norwegianCanonSourceWorkshops.some(w => w.scenarioId === id));
+    assert.equal(getNorwegianCanonPracticalExercise(id), exercise);
+    assert.deepEqual(Object.keys(exercise).sort(), [...FILMWORK_LANGUAGES].sort());
+    for (const language of FILMWORK_LANGUAGES) assert.ok(exercise[language].length > 80);
+  }
+  for (const language of FILMWORK_LANGUAGES) assert.equal(new Set(entries.map(([, e]) => e[language])).size, 32);
+  assert.equal(getNorwegianCanonPracticalExercise("scenario_the_celebration_1998"), undefined);
+  assert.equal(getNorwegianCanonPracticalExercise("toString"), undefined);
+});
+
+test("Norwegian visual lab preserves endpoints, controls frame bounds and separates gesture from reaction", () => {
+  assert.equal(VISUAL_LAB_FRAME_COUNT,12);
+  assert.equal(getNorwegianVisualLab("scenario_pinchcliffe_grand_prix_1975"), "motion");
+  assert.equal(getNorwegianVisualLab("scenario_ninjababy_2021"), "timing");
+  assert.equal(norwegianCanonSourceWorkshops.filter(w => getNorwegianVisualLab(w.scenarioId)).length,2);
+  assert.equal(getNorwegianVisualLab("toString"),undefined);
+  assert.equal(clampVisualLabFrame(-1),0);
+  assert.equal(clampVisualLabFrame(12),11);
+  assert.equal(clampVisualLabFrame(NaN),0);
+  for (const v of ["a","b"] as const) {
+    assert.equal(motionPosition(0,v),20);
+    assert.equal(motionPosition(11,v),220);
+  }
+  assert.ok(motionPosition(3,"b") < motionPosition(3,"a"));
+  const diffs = (v: "a"|"b") => Array.from({length:11},(_,i)=>motionPosition(i+1,v)-motionPosition(i,v));
+  assert.ok(diffs("a").every(d=>Math.abs(d-200/11)<1e-9));
+  assert.ok(diffs("b").every((d,i,a)=>i===0||d>a[i-1]!));
+  assert.deepEqual(Array.from({length:12},(_,i)=>timingState(i,"a").reaction),Array.from({length:12},(_,i)=>timingState(i,"b").reaction));
+  assert.deepEqual(Array.from({length:12},(_,i)=>i).filter(i=>timingState(i,"a").gesture),[3,4]);
+  assert.deepEqual(Array.from({length:12},(_,i)=>i).filter(i=>timingState(i,"b").gesture),[8,9]);
+});
+
+test("Norwegian camera labs compare isolated framing variables on three films", () => {
+ assert.equal(getNorwegianCameraLab("scenario_fant_1937"),"framing");
+ assert.equal(getNorwegianCameraLab("scenario_betrayal_1981"),"height");
+ assert.equal(getNorwegianCameraLab("scenario_armand_2024"),"distance");
+ assert.equal(norwegianCanonSourceWorkshops.filter(w=>getNorwegianCameraLab(w.scenarioId)).length,3);
+ assert.equal(getNorwegianCameraLab("toString"),undefined);
+ assert.deepEqual(cameraLabScene("framing","a"),{viewBox:"0 0 320 180",occluded:true,horizon:65});
+ assert.deepEqual(cameraLabScene("framing","b"),{viewBox:"0 0 320 180",occluded:false,horizon:65});
+ assert.equal(cameraLabScene("height","a").horizon,116);
+ assert.equal(cameraLabScene("height","b").horizon,65);
+ assert.equal(cameraLabScene("height","a").viewBox,cameraLabScene("height","b").viewBox);
+ assert.notEqual(cameraLabScene("distance","a").viewBox,cameraLabScene("distance","b").viewBox);
+ assert.equal(cameraLabScene("distance","a").horizon,cameraLabScene("distance","b").horizon);
+});
+
+test("Norwegian light labs isolate direction and fill in two film workshops", () => {
+ assert.equal(getNorwegianLightLab("scenario_death_is_a_caress_1949"),"direction");
+ assert.equal(getNorwegianLightLab("scenario_the_ugly_stepsister_2025"),"contrast");
+ assert.equal(norwegianCanonSourceWorkshops.filter(w=>getNorwegianLightLab(w.scenarioId)).length,2);
+ assert.equal(getNorwegianLightLab("toString"),undefined);
+ assert.equal(lightLabScene("direction","a").direction,"front");
+ assert.equal(lightLabScene("direction","b").direction,"side");
+ assert.equal(lightLabScene("direction","a").shadowOpacity,lightLabScene("direction","b").shadowOpacity);
+ assert.equal(lightLabScene("contrast","a").direction,lightLabScene("contrast","b").direction);
+ assert.ok(lightLabScene("contrast","a").shadowOpacity<lightLabScene("contrast","b").shadowOpacity);
+});
+
+test("Norwegian editing lab preserves shots and permits all six permutations", () => {
+ assert.equal(getNorwegianEditingLab("scenario_reprise_2006"),"chronology");
+ assert.equal(getNorwegianEditingLab("scenario_cold_tracks_1962"),"suspense");
+ assert.equal(norwegianCanonSourceWorkshops.filter(w=>getNorwegianEditingLab(w.scenarioId)).length,2);
+ assert.equal(getNorwegianEditingLab("toString"),undefined);
+ assert.equal(moveEditingShot(ORIGINAL_EDIT,0,-1),ORIGINAL_EDIT);
+ assert.equal(moveEditingShot(ORIGINAL_EDIT,2,1),ORIGINAL_EDIT);
+ assert.equal(moveEditingShot(ORIGINAL_EDIT,NaN,1),ORIGINAL_EDIT);
+ const seen = new Set<string>();
+ const walk = (order: typeof ORIGINAL_EDIT) => {
+   const key=editingOrderKey(order);
+   if(seen.has(key)) return;
+   seen.add(key);
+   assert.deepEqual([...order].sort(),["a","b","c"]);
+   for(let i=0;i<3;i++) for(const dir of [-1,1] as const) walk(moveEditingShot(order,i,dir));
+ };
+ walk(ORIGINAL_EDIT);
+ assert.deepEqual([...seen].sort(),["abc","acb","bac","bca","cab","cba"]);
+ assert.equal(editingOrderKey(ORIGINAL_EDIT),"abc");
+});
+
+test("Norwegian sound labs generate bounded deterministic four-second original PCM samples", () => {
+ assert.equal(getNorwegianSoundLab("scenario_nine_lives_1957"),"effort");
+ assert.equal(getNorwegianSoundLab("scenario_thelma_2017"),"cue");
+ assert.equal(norwegianCanonSourceWorkshops.filter(w=>getNorwegianSoundLab(w.scenarioId)).length,2);
+ assert.equal(getNorwegianSoundLab("toString"),undefined);
+ for(const kind of ["effort","cue"] as const) for(const v of ["a","b"] as const){
+   const samples=soundLabSamples(kind,v);
+   assert.equal(samples.length,SOUND_LAB_RATE*SOUND_LAB_SECONDS);
+   assert.ok(samples.some(n=>n!==0));
+   assert.ok(samples.every(n=>Math.abs(n)<=7210));
+   assert.deepEqual(samples,soundLabSamples(kind,v));
+   const bytes=soundLabWav(kind,v), view=new DataView(bytes.buffer);
+   assert.equal(String.fromCharCode(...bytes.slice(0,4)),"RIFF");
+   assert.equal(String.fromCharCode(...bytes.slice(8,12)),"WAVE");
+   assert.equal(view.getUint32(24,true),SOUND_LAB_RATE);
+   assert.equal(view.getUint32(40,true),samples.length*2);
+   assert.equal(view.getInt16(44+SOUND_LAB_RATE*2,true),samples[SOUND_LAB_RATE]);
+ }
+ const cueLength=Math.round(0.8*SOUND_LAB_RATE);
+ const cueA=Math.round(soundLabCueStart("a")*SOUND_LAB_RATE),cueB=Math.round(soundLabCueStart("b")*SOUND_LAB_RATE);
+ assert.deepEqual(soundLabSamples("cue","a").slice(cueA,cueA+cueLength),soundLabSamples("cue","b").slice(cueB,cueB+cueLength));
+ const a=soundLabSamples("effort","a"),b=soundLabSamples("effort","b");
+ assert.notDeepEqual(a,b);
+ assert.deepEqual(a.slice(0,SOUND_LAB_RATE/2),b.slice(0,SOUND_LAB_RATE/2));
+ for(const v of ["a","b"] as const){
+   const cue=soundLabSamples("cue",v), onset=Math.round(soundLabCueStart(v)*SOUND_LAB_RATE);
+   assert.ok(cue.slice(0,onset).every(n=>n===0));
+   assert.ok(cue.slice(onset,onset+SOUND_LAB_RATE).some(n=>n!==0));
+ }
+});
+
+test("Every Norwegian workshop has exactly one interactive laboratory and all 21 new comparisons change a visible parameter",()=>{
+ assert.equal(Object.keys(NORWEGIAN_COMPARISON_LABS).length,21);
+ for(const w of norwegianCanonSourceWorkshops){
+   const id=w.scenarioId;
+   const labs=[getNorwegianVisualLab(id),getNorwegianCameraLab(id),getNorwegianLightLab(id),getNorwegianEditingLab(id),getNorwegianSoundLab(id),getNorwegianComparisonLab(id)];
+   assert.equal(labs.filter(Boolean).length,1,id);
+ }
+ assert.equal(getNorwegianComparisonLab("toString"),undefined);
+ for(const [id,lab] of Object.entries(NORWEGIAN_COMPARISON_LABS)){
+   assert.ok(norwegianCanonSourceWorkshops.some(w=>w.scenarioId===id));
+   assert.notDeepEqual(comparisonLayout(lab.mode,"a"),comparisonLayout(lab.mode,"b"),id);
+   for(const lang of FILMWORK_LANGUAGES){
+     assert.equal(lab.copy[lang].shots.length,3);
+     assert.ok(lab.copy[lang].shots.every(s=>s.trim().length>0));
+     assert.ok(lab.copy[lang].reflection.length>40);
+   }
+ }
+ for(const lang of FILMWORK_LANGUAGES)assert.equal(new Set(Object.values(NORWEGIAN_COMPARISON_LABS).map(l=>l.copy[lang].reflection)).size,21);
+});
+
+test("All 21 comparison labs have 63 distinct stable frame compositions",()=>{
+ const entries=Object.entries(NORWEGIAN_STORYBOARD_ART);
+ assert.equal(entries.length,21);
+ assert.deepEqual(entries.map(([id])=>id).sort(),Object.keys(NORWEGIAN_COMPARISON_LABS).sort());
+ const seen=new Set<string>();
+ for(const [id,art] of entries){
+   const lab=getNorwegianComparisonLab(id);
+   assert.ok(lab,id);
+   assert.ok(["hide","order","focus","overlap","mix","pause"].includes(lab.mode));
+   assert.equal(getNorwegianStoryboardArt(id),art);
+   assert.equal(art.palette.length,4);
+   assert.ok(art.palette.every(c=>/^#[0-9a-f]{6}$/i.test(c)));
+   assert.equal(art.frames.length,3);
+   for(const frame of art.frames){
+     for(const path of Object.values(frame))assert.ok(path.length>4 && path.startsWith("M"));
+     seen.add(JSON.stringify(frame));
+   }
+ }
+ assert.equal(seen.size,63);
+ assert.equal(getNorwegianStoryboardArt("toString"),undefined);
 });
