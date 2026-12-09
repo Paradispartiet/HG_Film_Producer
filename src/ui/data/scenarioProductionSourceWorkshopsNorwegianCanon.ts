@@ -334,16 +334,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Make the visual sources indistinguishable and conceal their origin.",
-              "nb": "Gjør bildekildene uatskillelige og skjul opphavet.",
-              "fr": "Rendre les sources visuelles indiscernables et cacher leur origine.",
-              "pt": "Tornar as fontes visuais indistinguíveis e ocultar a origem."
+              "en": "Use a consistent visual style, but mark the transition into reconstruction with a clear title card.",
+              "nb": "Bruk et sammenhengende visuelt uttrykk, men marker overgangen til rekonstruksjon med en tydelig tekstplakat.",
+              "fr": "Adoptez un style visuel cohérent, mais signalez le passage à la reconstitution par un carton explicite.",
+              "pt": "Use um estilo visual coerente, mas assinale a passagem à reconstituição com um intertítulo explícito."
             },
             "consequence": {
-              "en": "Hiding image provenance removes the viewer's ability to distinguish evidence from dramatization.",
-              "nb": "Å skjule bildenes opphav fjerner seerens mulighet til å skille bevis fra dramatisering.",
-              "fr": "Masquer la provenance empêche de distinguer document et dramatisation.",
-              "pt": "Ocultar a proveniência impede distinguir documento e dramatização."
+              "en": "A shared visual style can preserve immersion, and the title card identifies the footage's status. Rapid alternation may nevertheless require repeated markers to keep the distinction clear.",
+              "nb": "En felles bildestil kan bevare innlevelsen, og tekstplakaten opplyser om opptakenes status. Ved raske vekslinger kan det likevel være nødvendig med gjentatte markører slik at skillet ikke blir uklart.",
+              "fr": "Un style commun peut préserver l’immersion, et le carton précise le statut des images. Des alternances rapides peuvent néanmoins nécessiter des repères répétés pour maintenir la distinction.",
+              "pt": "Um estilo comum pode preservar a imersão, e o intertítulo esclarece o estatuto das imagens. Alternâncias rápidas poderão, contudo, exigir marcadores repetidos para manter a distinção."
             }
           }
         ],
@@ -380,16 +380,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Reorder historical events without acknowledging the change.",
-              "nb": "Endre rekkefølgen på historiske hendelser uten å opplyse om det.",
-              "fr": "Réordonner les événements historiques sans signaler ce changement.",
-              "pt": "Reordenar acontecimentos históricos sem indicar a alteração."
+              "en": "Organize episodes around participants' recollections, with a dated timeline between major chapters.",
+              "nb": "Organiser episoder etter deltakernes erindringer, med en datert tidslinje mellom hovedkapitlene.",
+              "fr": "Organisez les épisodes selon les souvenirs des participants, avec une chronologie datée entre les grands chapitres.",
+              "pt": "Organize os episódios segundo as recordações dos participantes, com uma cronologia datada entre os capítulos principais."
             },
             "consequence": {
-              "en": "Unannounced rearrangement can suggest a sequence of historical causes that did not occur.",
-              "nb": "Uvarslet omstokking kan antyde et historisk årsaksforløp som ikke fant sted.",
-              "fr": "Un réordonnancement non signalé peut suggérer une chaîne causale historique inexistante.",
-              "pt": "Reordenar sem aviso pode sugerir uma sequência causal histórica inexistente."
+              "en": "A memory-based structure can clarify personal perspectives. A timeline between chapters aids orientation but may need local time markers if events within chapters are rearranged.",
+              "nb": "En erindringsbasert struktur kan tydeliggjøre personlige perspektiver. En tidslinje mellom kapitlene hjelper orienteringen, men kan trenge lokale tidsmarkører dersom hendelser innenfor hvert kapittel omorganiseres.",
+              "fr": "Une structure fondée sur les souvenirs peut clarifier les perspectives personnelles. La chronologie entre les chapitres facilite le repérage, mais des indications temporelles locales peuvent être nécessaires si les événements sont réordonnés.",
+              "pt": "Uma estrutura baseada na memória pode esclarecer as perspetivas pessoais. A cronologia entre capítulos facilita a orientação, mas poderão ser necessárias marcas temporais locais se os acontecimentos forem reordenados."
             }
           },
           {
@@ -1379,16 +1379,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Treat the landscape as an interchangeable backdrop.",
-              "nb": "Behandle landskapet som en utskiftbar kulisse.",
-              "fr": "Traiter le paysage comme un décor interchangeable.",
-              "pt": "Tratar a paisagem como cenário intercambiável."
+              "en": "Use long wide shots of Aigin moving through the landscape, gradually revealing direction and distance.",
+              "nb": "Bruk lange totalbilder der Aigin beveger seg gjennom landskapet, og la retning og avstand avtegne seg gradvis.",
+              "fr": "Utilisez de longs plans larges d’Aigin traversant le paysage, révélant progressivement la direction et la distance.",
+              "pt": "Use planos gerais longos de Aigin a atravessar a paisagem, revelando progressivamente a direção e a distância."
             },
             "consequence": {
-              "en": "An interchangeable backdrop removes the terrain's role in making the character's choices understandable.",
-              "nb": "En utskiftbar bakgrunn fjerner terrengets rolle i å gjøre figurens valg forståelige.",
-              "fr": "Un décor interchangeable retire au terrain son rôle dans la compréhension des choix du personnage.",
-              "pt": "Um cenário intercambiável retira ao terreno o papel de tornar compreensíveis as escolhas da personagem."
+              "en": "Wide shots can show the terrain's scale and the character's embodied knowledge without explanation. When a key decision depends on a small detail, eyelines and closer framing can clarify the connection.",
+              "nb": "Totalbilder kan vise terrengets skala og figurens kroppslige kunnskap uten forklaring. Når et avgjørende valg avhenger av en liten detalj, kan blikkretning og nærmere utsnitt gjøre sammenhengen mer lesbar.",
+              "fr": "Les plans larges peuvent montrer l’échelle du terrain et le savoir corporel du personnage sans explication. Lorsqu’une décision dépend d’un détail, les regards et des cadrages plus rapprochés peuvent clarifier le lien.",
+              "pt": "Os planos gerais podem mostrar a escala do terreno e o conhecimento corporal da personagem sem explicação. Quando uma decisão depende de um pormenor, os olhares e enquadramentos mais próximos podem esclarecer a ligação."
             }
           }
         ],
@@ -1440,16 +1440,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Replace the language with invented syllables.",
-              "nb": "Erstatt språket med oppdiktede stavelser.",
-              "fr": "Remplacer la langue par des syllabes inventées.",
-              "pt": "Substituir a língua por sílabas inventadas."
+              "en": "Preserve Northern Sámi dialogue and try a sparse instrumental score developed with Sámi specialists.",
+              "nb": "Bevar nordsamisk dialog, og prøv et sparsomt instrumentalt partitur utviklet i samarbeid med samiske fagpersoner.",
+              "fr": "Préservez les dialogues en same du Nord et essayez une musique instrumentale discrète élaborée avec des spécialistes sames.",
+              "pt": "Preserve o diálogo em sámi setentrional e experimente uma banda sonora instrumental discreta desenvolvida com especialistas sámi."
             },
             "consequence": {
-              "en": "Invented syllables erase the specific language and its expressive resources.",
-              "nb": "Oppdiktede stavelser visker ut det konkrete språket og dets uttrykksmuligheter.",
-              "fr": "Des syllabes inventées effacent la langue spécifique et ses ressources expressives.",
-              "pt": "Sílabas inventadas apagam a língua específica e os seus recursos expressivos."
+              "en": "A sparse score can provide dramatic continuity without overpowering dialogue. Collaboration must also clarify music's cultural significance and when the absence of music better respects speech rhythm.",
+              "nb": "Et sparsomt partitur kan gi dramaturgisk sammenheng uten å overstyre dialogen. Samarbeidet må også avklare musikkens kulturelle betydning og når fravær av musikk bedre ivaretar talens rytme.",
+              "fr": "Une musique discrète peut assurer la continuité dramatique sans dominer les dialogues. La collaboration doit aussi éclairer sa signification culturelle et les moments où son absence respecte mieux le rythme de la parole.",
+              "pt": "Uma música discreta pode garantir continuidade dramática sem dominar o diálogo. A colaboração deve também esclarecer o significado cultural da música e os momentos em que a sua ausência respeita melhor o ritmo da fala."
             }
           }
         ],
@@ -1721,16 +1721,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Rely on recorded explanatory dialogue.",
-              "nb": "Stol på innspilt forklarende dialog.",
-              "fr": "S’appuyer sur des dialogues explicatifs enregistrés.",
-              "pt": "Depender de diálogos explicativos gravados."
+              "en": "Use graphic contrast between two separated spaces, with the same object as a visual link.",
+              "nb": "Bruk grafisk kontrast mellom to adskilte rom, med samme gjenstand som visuelt bindeledd.",
+              "fr": "Utilisez un contraste graphique entre deux espaces séparés, avec un même objet comme lien visuel.",
+              "pt": "Use um contraste gráfico entre dois espaços separados, com o mesmo objeto como ligação visual."
             },
             "consequence": {
-              "en": "Recorded explanatory dialogue would abandon the exercise's silent-film constraints.",
-              "nb": "Innspilt forklarende dialog bryter med øvelsens stumfilmpremiss.",
-              "fr": "Le dialogue explicatif enregistré abandonne la contrainte du cinéma muet.",
-              "pt": "Diálogo explicativo gravado abandona a restrição do cinema mudo."
+              "en": "A recurring object can create a poetic connection between locations. If gestures and glances receive less attention, viewers may understand the spatial link more readily than the characters' emotional reactions.",
+              "nb": "En gjentatt gjenstand kan skape en poetisk forbindelse mellom stedene. Dersom gestene og blikkene får mindre plass, kan seeren lettere forstå forbindelsen mellom rommene enn personenes følelsesmessige reaksjoner.",
+              "fr": "Un objet récurrent peut créer un lien poétique entre les lieux. Si les gestes et les regards occupent moins de place, le public risque de mieux comprendre le lien spatial que les réactions émotionnelles des personnages.",
+              "pt": "Um objeto recorrente pode criar uma ligação poética entre os locais. Se os gestos e os olhares receberem menos atenção, o público poderá compreender melhor a ligação espacial do que as reações emocionais das personagens."
             }
           },
           {
@@ -1797,16 +1797,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Hide every relationship between the two locations.",
-              "nb": "Skjul alle forbindelser mellom de to stedene.",
-              "fr": "Masquer tout lien entre les deux lieux.",
-              "pt": "Ocultar todas as ligações entre os dois locais."
+              "en": "Connect the wedding and journey through graphic similarities between shots without cutting frequently between locations.",
+              "nb": "Knytt bryllupet og reisen sammen med grafiske likheter mellom bilder, uten å klippe ofte mellom stedene.",
+              "fr": "Reliez le mariage et le voyage par des similitudes graphiques entre les plans, sans alterner fréquemment les lieux.",
+              "pt": "Ligue o casamento e a viagem através de semelhanças gráficas entre planos, sem alternar frequentemente os locais."
             },
             "consequence": {
-              "en": "Without spatial connections, viewers may not recognize the relationship between the simultaneous events.",
-              "nb": "Uten romlige forbindelser kan seeren miste sammenhengen mellom de samtidige hendelsene.",
-              "fr": "Sans liens spatiaux, le public risque de perdre le rapport entre les événements simultanés.",
-              "pt": "Sem ligações espaciais, o público pode perder a relação entre acontecimentos simultâneos."
+              "en": "Graphic connections can create lyrical transitions and thematic coherence. Fewer alternations make it harder to build simultaneous anticipation about whether the arrival will happen in time.",
+              "nb": "Grafiske forbindelser kan gi en lyrisk overgang og tematisk sammenheng. Færre vekslinger gjør det vanskeligere å bygge den samtidige forventningen om hvorvidt ankomsten skjer i tide.",
+              "fr": "Les liens graphiques peuvent créer des transitions lyriques et une cohérence thématique. Des alternances moins fréquentes rendent plus difficile la construction d’une attente simultanée concernant l’arrivée à temps.",
+              "pt": "As ligações gráficas podem criar transições líricas e coerência temática. Menos alternâncias dificultam a construção da expectativa simultânea sobre a chegada a tempo."
             }
           }
         ],
@@ -2130,16 +2130,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Make every journey look effortless.",
-              "nb": "La hver reise framstå uanstrengt.",
-              "fr": "Faire paraître chaque trajet sans effort.",
-              "pt": "Fazer cada percurso parecer fácil."
+              "en": "Use a fixed camera and long shots in which the survivor gradually disappears into the snowy landscape.",
+              "nb": "Bruk et fast kamera med lange utsnitt der den overlevende gradvis forsvinner i snølandskapet.",
+              "fr": "Utilisez une caméra fixe et des plans longs où le survivant disparaît progressivement dans le paysage enneigé.",
+              "pt": "Use uma câmara fixa e planos longos em que o sobrevivente desaparece progressivamente na paisagem nevada."
             },
             "consequence": {
-              "en": "Effortless travel removes the bodily limits essential to the intended survival experience.",
-              "nb": "Uanstrengt ferdsel fjerner de kroppslige begrensningene som er sentrale for overlevelseserfaringen.",
-              "fr": "Un déplacement sans effort supprime les limites corporelles essentielles à l’expérience de survie.",
-              "pt": "Uma deslocação sem esforço elimina limites corporais essenciais à experiência de sobrevivência."
+              "en": "A fixed frame can express isolation and make exertion visible through duration. Closer framing and limited visibility offer more direct access to the exhausted person's perception of the surroundings.",
+              "nb": "Et fast utsnitt kan uttrykke isolasjon og gjøre anstrengelsen synlig gjennom varighet. Nærmere utsnitt og begrenset sikt gir imidlertid mer direkte tilgang til hvordan den utmattede personen selv oppfatter omgivelsene.",
+              "fr": "Un cadre fixe peut exprimer l’isolement et rendre l’effort perceptible par la durée. Des cadrages rapprochés et une visibilité réduite donnent un accès plus direct à la perception de la personne épuisée.",
+              "pt": "Um enquadramento fixo pode exprimir isolamento e tornar o esforço percetível pela duração. Enquadramentos mais próximos e visibilidade limitada dão acesso mais direto à perceção da pessoa exausta."
             }
           },
           {
@@ -2215,16 +2215,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Erase the civilian helpers from the narrative.",
-              "nb": "Fjern de sivile hjelperne fra fortellingen.",
-              "fr": "Effacer les civils qui apportent leur aide.",
-              "pt": "Eliminar da narrativa os civis que prestam ajuda."
+              "en": "Tell the story primarily from the helpers' perspective, using the survivor's progress as a connecting storyline.",
+              "nb": "Fortell primært fra hjelpernes perspektiv, med hovedpersonens framdrift som en sammenbindende handlingslinje.",
+              "fr": "Racontez principalement du point de vue des personnes qui apportent leur aide, en utilisant la progression du survivant comme fil conducteur.",
+              "pt": "Conte a história sobretudo da perspetiva de quem presta ajuda, usando a progressão do sobrevivente como fio condutor."
             },
             "consequence": {
-              "en": "Removing civilian helpers erases the collective effort that the story aims to recognize.",
-              "nb": "Å fjerne sivile hjelpere visker ut den kollektive innsatsen fortellingen vil anerkjenne.",
-              "fr": "Supprimer les civils venus en aide efface l’effort collectif que le récit veut reconnaître.",
-              "pt": "Eliminar os civis que prestam ajuda apaga o esforço coletivo que a narrativa quer reconhecer."
+              "en": "The helpers' perspective can make collective responsibility very clear. If the survivor's experience becomes merely transitional, the balance between his endurance and the helpers' independent decisions may be lost.",
+              "nb": "Hjelpernes perspektiv kan gjøre det kollektive ansvaret svært tydelig. Dersom hovedpersonens erfaring blir en ren overgang, kan balansen mellom hans utholdenhet og hjelpernes selvstendige valg gå tapt.",
+              "fr": "Leur perspective peut rendre la responsabilité collective très claire. Si l’expérience du survivant devient une simple transition, l’équilibre entre son endurance et leurs décisions autonomes risque de disparaître.",
+              "pt": "A perspetiva de quem ajuda pode tornar muito clara a responsabilidade coletiva. Se a experiência do sobrevivente se reduzir a uma transição, poderá perder-se o equilíbrio entre a sua resistência e as decisões autónomas dos outros."
             }
           }
         ],
@@ -3620,16 +3620,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Force every episode into a conventional detective plot.",
-              "nb": "Tving alle episodene inn i et konvensjonelt kriminalplott.",
-              "fr": "Forcer chaque épisode dans une intrigue policière classique.",
-              "pt": "Forçar cada episódio a uma intriga policial convencional."
+              "en": "Use a recurring walk through the city as a loose frame for the fragments, without giving every encounter a fixed causal chain.",
+              "nb": "La en tilbakevendende byvandring fungere som løs ramme rundt fragmentene, uten å gi hvert møte en fast årsakskjede.",
+              "fr": "Utilisez une déambulation urbaine récurrente comme cadre souple des fragments, sans imposer à chaque rencontre une chaîne causale fixe.",
+              "pt": "Use uma caminhada urbana recorrente como moldura flexível dos fragmentos, sem impor a cada encontro uma cadeia causal fixa."
             },
             "consequence": {
-              "en": "A conventional crime plot may suppress the associative and observational relationships between fragments.",
-              "nb": "Et konvensjonelt kriminalplott kan undertrykke de assosiative og observerende forbindelsene mellom fragmentene.",
-              "fr": "Une intrigue policière conventionnelle peut étouffer les liens associatifs et observationnels entre fragments.",
-              "pt": "Um enredo policial convencional pode suprimir ligações associativas e observacionais entre fragmentos."
+              "en": "A walk can provide orientation and rhythmic recognition without conventional plotting. The frame may nevertheless privilege one person's route over shifting associations between social settings.",
+              "nb": "En vandring kan skape orientering og rytmisk gjenkjennelse uten et konvensjonelt plott. Rammen kan likevel gi én persons rute større betydning enn de skiftende assosiasjonene mellom miljøene.",
+              "fr": "La déambulation peut fournir des repères et une reconnaissance rythmique sans intrigue conventionnelle. Le cadre risque toutefois de privilégier le parcours d’une personne au détriment des associations changeantes entre les milieux.",
+              "pt": "A caminhada pode oferecer orientação e reconhecimento rítmico sem uma intriga convencional. A moldura poderá, contudo, privilegiar o percurso de uma pessoa em detrimento das associações variáveis entre os meios sociais."
             }
           }
         ],
@@ -3658,16 +3658,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Choose music independently of the film's milieu and rhythm.",
-              "nb": "Velg musikk uavhengig av miljø og rytme.",
-              "fr": "Choisir la musique indépendamment du milieu et du rythme.",
-              "pt": "Escolher música independentemente do meio e do ritmo."
+              "en": "Present music from each setting as sound within the scene, keeping city ambience between musical passages.",
+              "nb": "La musikk fra hvert miljø høres som lyd i selve scenen, og behold byens reallyd mellom musikkinnslagene.",
+              "fr": "Faites entendre la musique de chaque milieu à l’intérieur de la scène, en conservant les sons urbains entre les passages musicaux.",
+              "pt": "Apresente a música de cada meio como som dentro da cena, mantendo o ambiente urbano entre as passagens musicais."
             },
             "consequence": {
-              "en": "Music detached from social context and rhythm loses the opportunity to comment on the urban images.",
-              "nb": "Musikk løsrevet fra sosial kontekst og rytme mister muligheten til å kommentere bybildene.",
-              "fr": "Une musique détachée du contexte social et du rythme perd la possibilité de commenter les images urbaines.",
-              "pt": "Música desligada do contexto social e do ritmo perde a oportunidade de comentar imagens urbanas."
+              "en": "Music grounded in the setting can give each milieu its own identity and preserve its acoustic character. Testing music across different images also lets learners investigate how sound changes interpretation independently of location.",
+              "nb": "Stedstilknyttet musikk kan gi miljøene egen identitet og bevare deres akustiske særpreg. Ved også å prøve musikken på tvers av bilder kan eleven undersøke hvordan lyd endrer tolkningen uavhengig av opptaksstedet.",
+              "fr": "Une musique ancrée dans le lieu peut donner à chaque milieu son identité et préserver son caractère acoustique. L’essayer sur différentes images permet aussi d’étudier comment le son transforme l’interprétation indépendamment du lieu.",
+              "pt": "A música ligada ao local pode dar identidade própria a cada meio e preservar o seu caráter acústico. Experimentá-la também sobre imagens diferentes permite estudar como o som altera a interpretação independentemente do local."
             }
           },
           {
@@ -3808,16 +3808,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Make both spaces equally detached from David's experience.",
-              "nb": "Gjør begge rom like frakoblet Davids opplevelse.",
-              "fr": "Rendre les deux espaces également détachés de l’expérience de David.",
-              "pt": "Tornar ambos os espaços igualmente desligados da experiência de David."
+              "en": "Use the same intimate handheld camera in both spaces, varying body language and distance from other people.",
+              "nb": "Bruk samme nære håndholdte kamera i begge rommene, men la kroppsspråk og avstand til andre personer variere.",
+              "fr": "Utilisez la même caméra portée et proche dans les deux espaces, en faisant varier le langage corporel et la distance aux autres.",
+              "pt": "Use a mesma câmara à mão e próxima nos dois espaços, variando a linguagem corporal e a distância às outras pessoas."
             },
             "consequence": {
-              "en": "Detached framing in both locations deprives the viewer of a visual connection to David's competing experiences.",
-              "nb": "Distanserte utsnitt begge steder fratar seeren en visuell forbindelse til Davids motstridende erfaringer.",
-              "fr": "Des cadres distants dans les deux lieux privent le public d’un lien visuel avec les expériences contradictoires de David.",
-              "pt": "Enquadramentos distantes nos dois locais retiram ao público a ligação visual às experiências contraditórias de David."
+              "en": "A shared camera approach can preserve closeness to David across settings. Greater variation in group placement and spatial expression can make conflicting pressures more visible without relying on performance alone.",
+              "nb": "Et felles kameraopplegg kan bevare nærheten til David på tvers av miljøene. En tydeligere variasjon i gruppenes plassering og romlige uttrykk kan gjøre det motstridende presset mer synlig uten å være avhengig av spillet alene.",
+              "fr": "Une approche commune peut préserver la proximité avec David dans les deux milieux. Une variation plus nette des placements collectifs et de l’espace peut rendre les pressions contradictoires plus visibles sans dépendre uniquement du jeu.",
+              "pt": "Uma abordagem comum pode preservar a proximidade com David nos dois meios. Uma maior variação da disposição dos grupos e do espaço pode tornar as pressões contraditórias mais visíveis sem depender apenas da interpretação."
             }
           },
           {
@@ -3879,16 +3879,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Resolve the family crisis before David has to choose.",
-              "nb": "Løs familiekrisen før David må velge.",
-              "fr": "Résoudre la crise familiale avant que David ne doive choisir.",
-              "pt": "Resolver a crise familiar antes de David ter de escolher."
+              "en": "Let one obligation dominate the turning point, revealing its consequences for the other in a subsequent scene.",
+              "nb": "La én forpliktelse dominere vendepunktet, og avslør konsekvensene for den andre i en etterfølgende scene.",
+              "fr": "Laissez une obligation dominer le tournant narratif, puis révélez ses conséquences pour l’autre dans une scène ultérieure.",
+              "pt": "Deixe uma obrigação dominar o ponto de viragem e revele as consequências para a outra numa cena posterior."
             },
             "consequence": {
-              "en": "Solving the family crisis before the decision removes one of the obligations that makes the choice difficult.",
-              "nb": "Å løse familiekrisen før beslutningen fjerner en av forpliktelsene som gjør valget vanskelig.",
-              "fr": "Résoudre la crise familiale avant la décision retire une obligation qui rend le choix difficile.",
-              "pt": "Resolver a crise familiar antes da decisão retira uma obrigação que torna a escolha difícil."
+              "en": "A delayed consequence can create surprise and give the decision new meaning retrospectively. Simultaneous deadlines, by contrast, make the impossible choice visible before David acts, not just afterward.",
+              "nb": "En forsinket konsekvens kan skape overraskelse og gi beslutningen en ny betydning i ettertid. Samtidige tidsfrister gjør derimot det umulige valget synlig før David handler, ikke bare etterpå.",
+              "fr": "Une conséquence différée peut créer une surprise et donner rétrospectivement un nouveau sens à la décision. Des échéances simultanées rendent au contraire le choix impossible perceptible avant l’action de David, et non seulement après.",
+              "pt": "Uma consequência adiada pode criar surpresa e atribuir retrospetivamente um novo sentido à decisão. Prazos simultâneos tornam, pelo contrário, a escolha impossível visível antes de David agir, e não apenas depois."
             }
           },
           {
@@ -4739,16 +4739,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Show the conflict exclusively through observers who control her movements.",
-              "nb": "Vis konflikten utelukkende gjennom dem som kontrollerer bevegelsene hennes.",
-              "fr": "Montrer le conflit uniquement par ceux qui contrôlent ses déplacements.",
-              "pt": "Mostrar o conflito exclusivamente por quem controla os seus movimentos."
+              "en": "Use recurring wide shots of Nisha in different spaces, with the same camera position as a visual reference.",
+              "nb": "Bruk tilbakevendende totalbilder av Nisha i ulike rom, med samme kameraposisjon som visuell referanse.",
+              "fr": "Utilisez des plans larges récurrents de Nisha dans différents espaces, avec la même position de caméra comme référence visuelle.",
+              "pt": "Use planos gerais recorrentes de Nisha em espaços diferentes, mantendo a mesma posição de câmara como referência visual."
             },
             "consequence": {
-              "en": "Centering those who restrict Nisha's movements displaces her experience and agency from the visual narrative.",
-              "nb": "Å sentrere dem som begrenser Nishas bevegelser fortrenger hennes erfaring og handlekraft fra den visuelle fortellingen.",
-              "fr": "Centrer ceux qui limitent les mouvements de Nisha déplace son expérience et son autonomie hors du récit visuel.",
-              "pt": "Centrar quem limita os movimentos de Nisha retira a sua experiência e autonomia da narrativa visual."
+              "en": "Repeated composition can make changes in freedom of movement comparable. Closer framing and her own eyelines can additionally show how she experiences restrictions, rather than merely where she is.",
+              "nb": "Gjentatt komposisjon kan gjøre endringer i bevegelsesfrihet sammenlignbare. Nærmere utsnitt og hennes egen blikkretning kan i tillegg vise hvordan hun opplever begrensningene, ikke bare hvor hun befinner seg.",
+              "fr": "La répétition du cadre peut rendre comparables les changements de liberté de mouvement. Des plans rapprochés et ses propres regards peuvent aussi montrer comment elle vit les contraintes, et non seulement où elle se trouve.",
+              "pt": "A repetição do enquadramento pode tornar comparáveis as mudanças na liberdade de movimento. Planos mais próximos e os seus próprios olhares podem também mostrar como vive as restrições, e não apenas onde se encontra."
             }
           }
         ],
@@ -4801,16 +4801,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Erase the distinction between Norwegian and Urdu without considering meaning.",
-              "nb": "Fjern skillet mellom norsk og urdu uten å vurdere betydningen.",
-              "fr": "Effacer la distinction entre norvégien et ourdou sans considérer le sens.",
-              "pt": "Apagar a distinção entre norueguês e urdu sem considerar o significado."
+              "en": "Preserve the original languages and use brief explanatory subtitles at language switches, with a consistent register for readability.",
+              "nb": "Bevar originalspråkene og bruk korte forklarende undertekster ved språkskifter, med et konsistent register for lesbarhet.",
+              "fr": "Préservez les langues originales et utilisez de courts sous-titres explicatifs lors des changements de langue, avec un registre cohérent pour la lisibilité.",
+              "pt": "Preserve as línguas originais e use legendas explicativas breves nas mudanças de língua, com um registo coerente para facilitar a leitura."
             },
             "consequence": {
-              "en": "Erasing the language distinction removes a dramatic resource for expressing intimacy, belonging and power.",
-              "nb": "Å viske ut språkskillet fjerner en dramatisk ressurs for å uttrykke nærhet, tilhørighet og makt.",
-              "fr": "Effacer la distinction linguistique supprime une ressource dramatique pour exprimer intimité, appartenance et pouvoir.",
-              "pt": "Apagar a distinção linguística elimina um recurso dramático para expressar intimidade, pertença e poder."
+              "en": "Short subtitles can help viewers follow rapid exchanges. A consistent register must nevertheless be reviewed with language specialists so that differences in politeness, intimacy and authority are not lost.",
+              "nb": "Korte undertekster kan hjelpe seeren å følge raske replikkvekslinger. Et konsistent register må likevel prøves mot språkkompetanse, slik at forskjeller i høflighet, nærhet og autoritet ikke forsvinner.",
+              "fr": "Des sous-titres courts peuvent faciliter le suivi des échanges rapides. Un registre cohérent doit néanmoins être vérifié avec des spécialistes des langues pour ne pas effacer les différences de politesse, de proximité et d’autorité.",
+              "pt": "Legendas curtas podem ajudar o público a acompanhar trocas rápidas de falas. Um registo coerente deve, contudo, ser revisto com especialistas linguísticos para não apagar diferenças de cortesia, proximidade e autoridade."
             }
           }
         ],
