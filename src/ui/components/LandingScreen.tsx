@@ -54,6 +54,7 @@ export function LandingScreen(props: LandingScreenProps) {
 
   function selectSchoolCourse(courseId: FilmSchoolCourseId) {
     setSchoolCourseId(courseId);
+    if (route.section === "school" && route.courseId) navigate({section:"school",courseId});
     try {
       window.localStorage.setItem(SCHOOL_ACTIVE_COURSE_STORAGE_KEY, courseId);
     } catch {
@@ -62,13 +63,14 @@ export function LandingScreen(props: LandingScreenProps) {
   }
 
   function renderFilmSchool() {
+    const activeCourse = route.section === "school" ? route.courseId ?? schoolCourseId : schoolCourseId;
     const sharedProps = {
       navigate,
       onOpenAtlas: (scenario: ReturnType<typeof getClassicFilmScenarios>[number]) => openScenario(scenario.id, "atlas"),
       onOpenDirector: (scenario: ReturnType<typeof getClassicFilmScenarios>[number]) => openScenario(scenario.id, "director"),
       scenarios,
     };
-    if (schoolCourseId === "overview") {
+    if (activeCourse === "overview") {
       return (
         <FilmSchoolOverview
           navigate={navigate}
@@ -78,16 +80,16 @@ export function LandingScreen(props: LandingScreenProps) {
         />
       );
     }
-    if (schoolCourseId === "performance") {
+    if (activeCourse === "performance") {
       return <FilmSchoolPerformanceCourse {...sharedProps} onSelectCourse={selectSchoolCourse} />;
     }
-    if (schoolCourseId === "camera") {
+    if (activeCourse === "camera") {
       return <FilmSchoolCameraCourse {...sharedProps} onSelectCourse={selectSchoolCourse} />;
     }
-    if (schoolCourseId === "lightingDesign") {
+    if (activeCourse === "lightingDesign") {
       return <FilmSchoolLightingDesignCourse {...sharedProps} onSelectCourse={selectSchoolCourse} />;
     }
-    if (schoolCourseId === "editingSound") {
+    if (activeCourse === "editingSound") {
       return <FilmSchoolEditingSoundCourse {...sharedProps} onSelectCourse={selectSchoolCourse} />;
     }
     return (
@@ -110,7 +112,7 @@ export function LandingScreen(props: LandingScreenProps) {
       ) : route.section === "atlas" ? (
         <FilmAtlasExperience navigate={navigate} onProductionCases={props.onProductionCases} route={route} />
       ) : route.section === "history" ? (
-        <FilmHistoryExperience navigate={navigate} />
+        <FilmHistoryExperience navigate={navigate} {...(route.chapterId ? {chapterId:route.chapterId} : {})} />
       ) : (
         <RoutedFilmverketPlatform {...props} navigate={navigate} route={route} />
       )}

@@ -11,8 +11,10 @@ import { FilmverketKnowledgeShell } from "./FilmverketKnowledgeShell";
 
 export function FilmHistoryExperience({
   navigate,
+  chapterId,
 }: {
   readonly navigate: (route: FilmverketRoute) => void;
+  readonly chapterId?: string;
 }) {
   const scenarios = useMemo(() => getClassicFilmScenarios(), []);
 
@@ -30,7 +32,7 @@ export function FilmHistoryExperience({
 
   return (
     <FilmverketKnowledgeShell activeSection="history" onNavigate={navigateSection}>
-      <FilmHistoryBook onOpenFilm={openFilm} onOpenStudyCandidate={(slug) => navigate({ section: "atlas", filmSlug: slug })} scenarios={scenarios} />
+      <FilmHistoryBook {...(chapterId ? {initialChapterId:chapterId} : {})} onOpenFilm={openFilm} onOpenStudyCandidate={(slug) => navigate({ section: "atlas", filmSlug: slug })} scenarios={scenarios} />
     </FilmverketKnowledgeShell>
   );
 }

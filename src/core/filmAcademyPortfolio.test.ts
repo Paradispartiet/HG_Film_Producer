@@ -34,3 +34,24 @@ test("empty portfolio does not create evidence or alter source data",()=>{
  const p=buildLearningPortfolio([],{},[],{entries:[],reflection:""});
  assert.equal(p.completed,0);assert.equal(p.evidence.length,0);assert.equal(p.craft.length,5);assert.equal(p.projects.length,0);
 });
+
+test("portfolio derives production counts without publishing private project notes or changing legacy data",()=>{
+ const legacy=projects[0]!;
+ const project:FilmProject={...legacy,productionTasks:["premise","audience","scope","schedule"],capstone:{title:"PRIVATE TITLE",steps:{concept:{done:true,note:"PRIVATE CAPSTONE"}}}};
+ const p=buildLearningPortfolio(rows,notes,[legacy, {...project,id:"second"}],journal);
+ assert.equal(p.projects[0]?.productionSummary.completed,0);
+ assert.equal(p.projects[1]?.productionSummary.completed,4);
+ assert.equal(p.projects[1]?.productionSummary.milestones,1);
+ const exported=JSON.parse(exportLearningPortfolio(p,"camera",false));
+ assert.equal(exported.projects[1].productionSummary.nextPhase,"research");
+ assert.ok(!JSON.stringify(exported).includes("PRIVATE TITLE"));
+ assert.ok(!JSON.stringify(exported).includes("PRIVATE CAPSTONE"));
+ assert.equal(legacy.productionTasks,undefined);
+});
+
+test("portfolio export requires explicit consent to include private project identity",()=>{
+ const p=buildLearningPortfolio(rows,notes,[{...projects[0]!,identity:{title:"PRIVATE WORKING TITLE",description:"PRIVATE PROJECT DESCRIPTION"}}],journal);
+ const safe=exportLearningPortfolio(p,"camera",false),full=exportLearningPortfolio(p,"camera",true);
+ assert.ok(!safe.includes("PRIVATE WORKING TITLE"));assert.ok(!safe.includes("PRIVATE PROJECT DESCRIPTION"));
+ assert.ok(full.includes("PRIVATE WORKING TITLE"));assert.ok(full.includes("PRIVATE PROJECT DESCRIPTION"));
+});

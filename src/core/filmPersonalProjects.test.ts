@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {addFilmProject,updateFilmProject,parseFilmProjects,recommendProjectReferences,MAX_PROJECTS,MAX_REFERENCES} from "./filmPersonalProjects.js";
+import {addFilmProject,updateFilmProject,parseFilmProjects,attachWorkshopReference,recommendProjectReferences,MAX_PROJECTS,MAX_REFERENCES} from "./filmPersonalProjects.js";
 test("projects are separate choice-only plans with unique ids",()=>{
  const p=addFilmProject([],"p1","short");
  assert.deepEqual(p,[{id:"p1",format:"short",phase:"idea",areas:[],references:[]}]);
@@ -30,4 +30,20 @@ test("reference suggestions match selected craft and exclude attached films",()=
  const films=[{id:"a",workshopId:"used",title:"A",year:1920,areas:["camera","sound"]},{id:"b",workshopId:"b",title:"B",year:2000,areas:["camera"]},{id:"c",workshopId:"c",title:"C",year:2020,areas:["camera","sound"]},{id:"d",workshopId:"d",title:"D",year:1900,areas:["editing"]}];
  assert.deepEqual(recommendProjectReferences(p,films).map(f=>f.id),["c","b"]);
  assert.deepEqual(recommendProjectReferences({...p,areas:[]},films),[]);
+});
+
+test("workshop transfer preserves project choices, capstone and other projects",()=>{
+ const projects=addFilmProject(addFilmProject([],"p1","short"),"p2","feature");
+ const original=updateFilmProject(projects,"p2",{phase:"production",areas:["sound"],capstone:{steps:{}}});
+ const next=attachWorkshopReference(original,"p2","workshop_a");
+ assert.equal(next[0],original[0]);
+ assert.deepEqual(next[1],{...original[1],references:["workshop_a"]});
+ assert.deepEqual(parseFilmProjects(JSON.stringify(next)),next);
+ assert.equal(attachWorkshopReference(next,"p2","workshop_a"),next);
+ assert.equal(attachWorkshopReference(next,"missing","workshop_a"),next);
+ assert.equal(attachWorkshopReference(next,"p2","__proto__"),next);
+});
+test("workshop transfer cannot displace references in a full project",()=>{
+ const projects=updateFilmProject(addFilmProject([],"p1","short"),"p1",{references:Array.from({length:MAX_REFERENCES},(_,i)=>"ref"+i)});
+ assert.equal(attachWorkshopReference(projects,"p1","another"),projects);
 });

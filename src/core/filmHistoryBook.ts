@@ -201,3 +201,9 @@ export const filmHistoryBookChapters = filmHistoryBookParts.flatMap((part) => pa
 export function getFilmHistoryBookChapter(chapterId: string): FilmHistoryBookChapter | undefined {
   return filmHistoryBookChapters.find((chapter) => chapter.id === chapterId);
 }
+
+/** Prefer explicit catalogue links, then exact title/year. Do not infer a chapter from release year alone. */
+export function findFilmHistoryChapterForFilm(scenarioId: string, title: string, year: number): FilmHistoryBookChapter | undefined {
+ const matches = filmHistoryBookChapters.flatMap(chapter => chapter.filmReferences.filter(ref => ref.atlasScenarioId === scenarioId || (!ref.atlasScenarioId && ref.title === title && ref.year === year)).map(ref => ({chapter, score: (ref.atlasScenarioId === scenarioId ? 4 : 0) + (ref.role === "anchor_film" ? 2 : 0)})));
+ return matches.sort((a,b) => b.score-a.score || a.chapter.number-b.chapter.number)[0]?.chapter;
+}

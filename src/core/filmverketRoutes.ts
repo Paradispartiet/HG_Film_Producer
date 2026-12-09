@@ -1,12 +1,15 @@
 export type FilmverketSection = "home" | "producer" | "atlas" | "director" | "school" | "history" | "research";
 
+export const FILM_SCHOOL_COURSE_IDS = ["overview", "screenplay", "performance", "camera", "lightingDesign", "editingSound"] as const;
+export type FilmSchoolRouteCourse = typeof FILM_SCHOOL_COURSE_IDS[number];
+
 export type FilmverketRoute =
   | { readonly section: "home" }
   | { readonly section: "producer" }
   | { readonly section: "atlas"; readonly filmSlug?: string }
   | { readonly section: "director"; readonly filmSlug?: string }
-  | { readonly section: "school" }
-  | { readonly section: "history" }
+  | { readonly section: "school"; readonly courseId?: FilmSchoolRouteCourse }
+  | { readonly section: "history"; readonly chapterId?: string }
   | { readonly section: "research" };
 
 const SIMPLE_SECTIONS = new Set<FilmverketSection>(["home", "producer", "school", "history", "research"]);
@@ -49,6 +52,11 @@ export function parseFilmverketHash(hash: string): FilmverketRoute {
     return filmSlug ? { section: "director", filmSlug } : { section: "director" };
   }
 
+  if (section === "history" && segments[1] === "chapter" && segments[2]) return {section, chapterId: segments[2]};
+  if (section === "school" && segments[1] === "course") {
+    const courseId = FILM_SCHOOL_COURSE_IDS.find(id => id === segments[2]);
+    return courseId ? {section, courseId} : {section};
+  }
   if (SIMPLE_SECTIONS.has(section as FilmverketSection)) {
     return { section } as FilmverketRoute;
   }
@@ -60,6 +68,8 @@ export function formatFilmverketHash(route: FilmverketRoute): string {
   if (route.section === "home") return "#/";
   if (route.section === "atlas" && route.filmSlug) return `#/atlas/film/${encodeURIComponent(route.filmSlug)}`;
   if (route.section === "director" && route.filmSlug) return `#/director/${encodeURIComponent(route.filmSlug)}`;
+  if (route.section === "history" && route.chapterId) return `#/history/chapter/${encodeURIComponent(route.chapterId)}`;
+  if (route.section === "school" && route.courseId) return `#/school/course/${route.courseId}`;
   return `#/${route.section}`;
 }
 
@@ -67,6 +77,8 @@ export function filmverketRoutesEqual(left: FilmverketRoute, right: FilmverketRo
   if (left.section !== right.section) return false;
   if (left.section === "atlas" && right.section === "atlas") return left.filmSlug === right.filmSlug;
   if (left.section === "director" && right.section === "director") return left.filmSlug === right.filmSlug;
+  if (left.section === "history" && right.section === "history") return left.chapterId === right.chapterId;
+  if (left.section === "school" && right.section === "school") return left.courseId === right.courseId;
   return true;
 }
 

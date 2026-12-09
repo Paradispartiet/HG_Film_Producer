@@ -1,3 +1,4 @@
+import { FilmLearningBridge } from "./FilmLearningBridge";
 import { FilmInfoPanel } from "./FilmInfoPanel";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import { createCandidateWorkshop, type FilmStudyCandidate } from "../data/filmStudyCandidates";
@@ -16,11 +17,12 @@ export function candidateLinkLabel(language: FilmWorkLanguage, candidate: FilmSt
 
 const phaseHeading: Record<FilmWorkLanguage, string> = { en: "Production phases — practice brief", nb: "Produksjonsfaser – øvingsoppdrag", fr: "Phases de production — exercice", pt: "Fases de produção — exercício" };
 
-export function FilmStudyCandidatePage({ candidate, language, onBack, onHistory }: {
+export function FilmStudyCandidatePage({ candidate, language, onBack, onHistory, onSchool }: {
   readonly candidate: FilmStudyCandidate;
   readonly language: FilmWorkLanguage;
   readonly onBack: () => void;
   readonly onHistory: () => void;
+  readonly onSchool: () => void;
 }) {
   const ui = labels[language];
   const candidateWorkshop = candidate.questions.length ? createCandidateWorkshop(candidate) : undefined;
@@ -42,6 +44,7 @@ export function FilmStudyCandidatePage({ candidate, language, onBack, onHistory 
       </nav>
       <article className="film-analysis">
         <header><h2>{ui.article}</h2><p>{candidate.identity.directors.join(", ")} · {candidate.identity.country} · {candidate.identity.year}</p></header>
+        <FilmLearningBridge language={language} onHistory={onHistory} onSchool={onSchool} {...(candidateWorkshop ? {onWorkshop: () => document.getElementById("candidate-learning-workshop")?.scrollIntoView({block: "start"})} : {})} />
         <FilmInfoPanel filmId={candidate.candidateId} title={candidate.identity.title} year={candidate.identity.year} language={language} />
         <section lang="en">
           <h3>{candidate.article.title}</h3>
@@ -59,7 +62,7 @@ export function FilmStudyCandidatePage({ candidate, language, onBack, onHistory 
           <h3>{phaseHeading[language]}</h3>
           <ol>{candidate.phases.map(phase => <li key={phase.id}><strong>{phase.title[language]}</strong><p>{phase.deliverable[language]}</p></li>)}</ol>
         </section>}
-        {candidateWorkshop && <ScenarioProductionSourceWorkshop key={candidate.candidateId} scenarioId={candidate.candidateId} language={language} workshopOverride={candidateWorkshop} />}
+        {candidateWorkshop && <div id="candidate-learning-workshop"><ScenarioProductionSourceWorkshop key={candidate.candidateId} scenarioId={candidate.candidateId} language={language} workshopOverride={candidateWorkshop} /></div>}
         <details><summary>{ui.sources} ({candidate.sources.length})</summary><ul>{candidate.sources.map(s => <li key={s.id}><a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> — {s.publisher}</li>)}</ul></details>
       </article>
     </main>
