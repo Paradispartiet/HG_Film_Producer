@@ -1,3 +1,4 @@
+import {quoteContract,contractPremium,type ContractOffer,type ContractQuote} from "../../core/studioCareerContracts.js";
 import {personAmbition,type AmbitionId} from "../../core/studioCareerAmbitions.js";
 import {rosterTrust} from "../../core/studioCareerRelationships.js";
 import actorsJson from "../../../data/film/actors.json";
@@ -49,6 +50,7 @@ const preProductionData = adaptFilmSeedData<PreProductionSeedData>({
 });
 
 export interface PreProductionChoices {
+  readonly contractOffers?:Readonly<Record<string,ContractOffer>>;
   readonly budgetPriorityId?: StudioCareerBudgetPriorityId;
   readonly locationId: string;
   readonly crewMemberIds: readonly string[];
@@ -118,6 +120,8 @@ export interface CastActorResult {
 }
 
 export interface PreProductionStepResult {
+  readonly contracts?:readonly ContractQuote[];
+  readonly contractPremium?:number;
   /** Optional on completed films saved before budget priorities existed. */
   readonly budgetPriority?: BudgetPriorityResult;
   readonly projectState: FilmProject;
@@ -227,6 +231,10 @@ export function createPreProductionResult(
     applyCrewRosterGrowth(crewMember, projectContext.careerState.crewRoster[crewMember.id]));
   const grownActors = preProductionData.actors.map((actor) =>
     applyActorRosterGrowth(actor, projectContext.careerState.castRoster[actor.id]));
+  // Omitted offers keep historical programmatic callers compatible; live career
+  // always supplies an explicit offer map, including when all terms are standard.
+  const contracts=choices.contractOffers?[...choices.crewMemberIds.map(id=>{const p=requireItem(grownCrewMembers,id,"crew member");return quoteContract({...p,studioTrust:rosterTrust(projectContext.careerState.crewRoster[p.id])},choices.contractOffers?.[id]);}),...choices.actorIds.map(id=>{const p=requireItem(grownActors,id,"actor");return quoteContract({...p,studioTrust:rosterTrust(projectContext.careerState.castRoster[p.id])},choices.contractOffers?.[id]);})]:undefined;
+  const premium=contracts?contractPremium(contracts):0;
 
   const hiredCrew = choices.crewMemberIds.map((crewMemberId) => {
     const crewMember = requireItem(grownCrewMembers, crewMemberId, "crew member");
@@ -252,6 +260,7 @@ export function createPreProductionResult(
   const { teamEvaluation, budgetPriority } = applyBudgetPriority(evaluatedTeam, project.budget, choices.budgetPriorityId);
 
   return {
+    ...(contracts?{contracts,contractPremium:premium}:{}),
     budgetPriority,
     projectState: project,
     location: {
