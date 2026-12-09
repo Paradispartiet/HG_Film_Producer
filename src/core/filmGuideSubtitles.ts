@@ -32,5 +32,6 @@ export function getFilmGuideSubtitleFlags(sources: readonly ArchiveFilm[], offer
     const current = offer.confirmed ? offer.availability?.norwegianSubtitles : undefined;
     return current === undefined ? Boolean(offer.norwegianSubtitlesCatalogRetrievedOn) : current;
   });
-  return { freeSubtitles, subtitles: freeSubtitles || paidSubtitles };
+  const subscriptionSubtitles = sources.some(source => source.access === "subscription" && !source.catalogueOnly && source.kind === "official" && source.norwegianSubtitlesListed === true);
+  return { freeSubtitles, subtitles: freeSubtitles || paidSubtitles || subscriptionSubtitles };
 }

@@ -9,6 +9,7 @@ const copy = {
   "nb": {
     "otherSources": "Andre visningskilder",
     "paid": "Leie eller kjøp (betalt)",
+    "subscription": "Betalt strømmeabonnement",
     "institution": "Institusjonsabonnement",
     "screening": "Visningslisens (betalt)",
     "cinema": "Kinokatalog – ingen nettvisning bekreftet",
@@ -30,6 +31,7 @@ const copy = {
   "en": {
     "otherSources": "Other viewing sources",
     "paid": "Paid rental or purchase",
+    "subscription": "Paid streaming subscription",
     "institution": "Institutional subscription",
     "screening": "Paid screening licence",
     "cinema": "Cinema catalogue – online viewing unconfirmed",
@@ -51,6 +53,7 @@ const copy = {
   "fr": {
     "otherSources": "Autres sources de visionnage",
     "paid": "Location ou achat payant",
+    "subscription": "Abonnement de streaming payant",
     "institution": "Abonnement institutionnel",
     "screening": "Licence de projection payante",
     "cinema": "Catalogue cinéma – visionnage en ligne non confirmé",
@@ -72,6 +75,7 @@ const copy = {
   "pt": {
     "otherSources": "Outras fontes de visualização",
     "paid": "Aluguer ou compra pagos",
+    "subscription": "Subscrição de streaming paga",
     "institution": "Assinatura institucional",
     "screening": "Licença de exibição paga",
     "cinema": "Catálogo de cinema – visualização online não confirmada",
