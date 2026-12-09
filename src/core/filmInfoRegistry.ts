@@ -14,6 +14,9 @@ export type RegisteredFilmOffer = {
 };
 // Indexed provider pages only. Availability stays unverified until separately evidenced.
 export const registeredOffers: readonly RegisteredFilmOffer[] = [
+  {"filmId":"scenario_cold_tracks_1962","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/kalde-spor","verifiedOn":"2026-12-09","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},
+  {"filmId":"scenario_uno_2004","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/uno","verifiedOn":"2026-12-09","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},
+  {"filmId":"scenario_reprise_2006","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/reprise","verifiedOn":"2026-12-09","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},
   {
     "filmId": "scenario_back_to_the_future_1985",
     "market": "no",
