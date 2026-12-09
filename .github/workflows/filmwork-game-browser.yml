@@ -1,0 +1,29 @@
+name: FilmWork game browser preview
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'public/lighting-game.html'
+      - 'scripts/verify_lighting_game_browser.py'
+      - '.github/workflows/filmwork-game-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: python scripts/verify_lighting_game_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: filmwork-game-screenshots
+          path: lighting-game-browser-artifacts/
+          if-no-files-found: ignore
