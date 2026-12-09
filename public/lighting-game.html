@@ -11,11 +11,13 @@
 /* iPad landscape: the camera is the main workspace, not a document. */
 @media(min-width:760px) and (orientation:landscape) and (min-height:561px){.game{grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px}.top{grid-column:1/-1}.controls{align-content:center;gap:16px}.heading{display:grid;gap:10px}.choices{grid-template-columns:1fr}.choices button{text-align:left;min-height:58px}.stage-label{font-size:15px}.actions{flex-wrap:wrap}}
 .actions{justify-content:flex-end}.actions #back{margin-right:auto}.stage-label{pointer-events:none}.heading h1:focus{outline:none}.result{font-size:clamp(16px,2vw,19px)}.choices button[aria-pressed=true]::before{content:"✓ ";font-weight:700}.term{color:#d8dce4}.camera-tools{position:absolute;right:12px;top:12px;display:flex;gap:6px}.camera-tools button{background:#101319dd;min-height:44px;font-size:16px}.camera-tools button[aria-pressed=true]{background:#e9e6df;color:#17191d}.stage svg{object-fit:contain}.actions button{min-width:0}.actions #next{min-width:112px}
+
+.fader{display:grid;gap:8px}.fader label{display:flex;justify-content:space-between;align-items:center;font-size:18px}.fader input{width:100%;height:48px;margin:0;accent-color:#e9e6df;touch-action:pan-x}.fader output{font-variant-numeric:tabular-nums;color:#ddd}.fader-ends{display:flex;justify-content:space-between;color:#c2c8d0;font-size:16px}.stage{isolation:isolate}.camera-tools{z-index:2}.stage-label{z-index:2}.light-hud{position:absolute;bottom:14px;right:16px;background:#101319d9;padding:7px 12px;border-radius:6px;font-size:14px;font-variant-numeric:tabular-nums;pointer-events:none}.controls{min-height:0}.actions{flex-wrap:wrap}.actions button{white-space:normal}.stage svg{min-height:0}
 </style>
 </head>
 <body>
 <main class="game">
-<header class="top"><a href="./" aria-label="Tilbake til FilmWork">‹ FilmWork</a><span class="brand">Lysstudio</span><span class="counter" id="counter">1 / 3</span></header>
+<header class="top"><a href="./" aria-label="Tilbake til FilmWork">‹ FilmWork</a><span class="brand">Lysstudio</span><span class="counter" id="counter">1 / 4</span></header>
 <section class="stage" aria-label="Interaktiv kameravisning">
 <svg viewBox="0 0 960 540" role="img" aria-labelledby="scene-title" preserveAspectRatio="xMidYMid meet">
 <title id="scene-title">En ensom person i et mørkt industrirom. Lyssettingen endres med valgene.</title>
@@ -29,6 +31,10 @@
 <linearGradient id="softFace"><stop stop-color="#c6a589"/><stop offset=".6" stop-color="#ac8a70"/><stop offset="1" stop-color="#806650"/></linearGradient>
 <radialGradient id="frontFace"><stop stop-color="#d7b69a"/><stop offset="1" stop-color="#886c57"/></radialGradient>
 <linearGradient id="coat"><stop stop-color="#56585b"/><stop offset=".6" stop-color="#292e34"/><stop offset="1" stop-color="#15191f"/></linearGradient>
+<linearGradient id="neckShade"><stop stop-color="#aa8061"/><stop offset=".58" stop-color="#594439"/><stop offset="1" stop-color="#29262a"/></linearGradient>
+<linearGradient id="coatFold"><stop stop-color="#77818b" stop-opacity=".2"/><stop offset=".55" stop-color="#0c1016" stop-opacity=".5"/><stop offset="1" stop-color="#424c57" stop-opacity=".2"/></linearGradient>
+<radialGradient id="cheek"><stop stop-color="#cf9e79" stop-opacity=".35"/><stop offset="1" stop-color="#996d51" stop-opacity="0"/></radialGradient>
+<filter id="texture" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="2" seed="14" stitchTiles="stitch"/></filter>
 <radialGradient id="vignette"><stop offset=".45" stop-color="#08090c" stop-opacity="0"/><stop offset="1" stop-color="#08090c" stop-opacity=".8"/></radialGradient>
 <pattern id="panes" width="64" height="82" patternUnits="userSpaceOnUse"><rect width="60" height="78" fill="#8295a2" opacity=".2"/><path d="M0 0H64V82" fill="none" stroke="#11151c" stroke-width="6"/></pattern>
 </defs>
@@ -41,24 +47,28 @@
 <ellipse id="backGlow" class="light-layer" cx="480" cy="244" rx="280" ry="240" fill="url(#halo)" opacity="0"/>
 <ellipse cx="492" cy="523" rx="180" ry="25" fill="#06080b" opacity=".7"/>
 <path id="bodyShape" d="M292 540Q311 425 382 399L432 373H528L580 399Q649 425 668 540Z" fill="url(#coat)" stroke="#272c32" stroke-width="4"/>
-<path d="M431 331L431 389L480 423L530 389V331Z" fill="#795b48"/>
+<path d="M431 331L431 389L480 423L530 389V331Z" fill="url(#neckShade)"/>
 <path id="faceShape" d="M396 223Q392 140 479 130Q565 137 564 223L552 294Q540 346 480 367Q420 346 408 294Z" fill="url(#sideFace)"/>
 <path d="M395 227Q365 131 440 109Q492 91 544 125Q579 151 563 231L545 186Q508 200 461 167L413 195Z" fill="#222328"/>
-<path d="M424 236Q441 226 458 237M501 237Q519 226 537 236" stroke="#44352d" stroke-width="8" stroke-linecap="round" fill="none"/>
+<g id="faceDetails"><ellipse cx="438" cy="273" rx="29" ry="33" fill="url(#cheek)"/><path d="M415 245Q437 230 460 245Q439 258 418 251ZM499 245Q520 232 542 246Q519 258 500 251Z" fill="#a48e80" opacity=".58"/><ellipse cx="440" cy="246" rx="6" ry="8" fill="#30343a"/><ellipse cx="518" cy="246" rx="6" ry="8" fill="#30343a"/><path d="M424 236Q441 226 458 237M501 237Q519 226 537 236" stroke="#44352d" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M426 285Q431 309 453 327M534 282Q529 307 507 329M462 332Q480 336 499 332" fill="none" stroke="#513e35" stroke-width="2" opacity=".48"/></g>
 <path d="M479 240L469 282L485 285M457 316Q480 308 502 316" stroke="#6c4d3d" stroke-width="4" fill="none" stroke-linecap="round"/>
-<path d="M435 392L480 449L526 392M480 449V540" stroke="#101419" stroke-width="5" fill="none"/>
+<path d="M308 540L378 421L435 392L480 449L526 392L581 421L653 540H554L530 449L480 487L429 449L403 540Z" fill="url(#coatFold)"/>
+<path d="M435 392L480 449L526 392M480 449V540M356 540L382 451M604 540L578 451" stroke="#101419" stroke-width="5" fill="none"/>
 <path id="rim" class="light-layer" d="M398 222Q365 131 440 109Q492 91 544 125Q579 151 563 231M292 540Q311 425 382 399M580 399Q649 425 668 540" stroke="#ead3ad" stroke-width="5" fill="none" opacity="0"/>
 <rect id="shade" class="light-layer" width="960" height="540" fill="#0c1017" opacity=".13"/>
+<rect id="exposureShade" width="960" height="540" fill="#080b11" opacity="0"/>
+<rect id="exposureLift" width="960" height="540" fill="#f2d5ac" opacity="0"/>
 <rect width="960" height="540" fill="url(#vignette)"/>
+<rect width="960" height="540" filter="url(#texture)" opacity=".055" style="mix-blend-mode:soft-light" pointer-events="none"/>
 <g fill="none" stroke="#eae8e3" opacity=".5" stroke-width="2"><path d="M22 58V22H58M902 22H938V58M22 482V518H58M902 518H938V482"/></g>
 </svg>
 <span class="stage-label" id="cameraLabel">KAMERATEST · NÆRBILDE</span>
-<div class="camera-tools"><button id="compare" type="button" aria-pressed="false" hidden>Før / etter</button></div>
+<span class="light-hud" id="lightHud">LYS · 70 %</span><div class="camera-tools"><button id="compare" type="button" aria-pressed="false" hidden>Før / etter</button></div>
 </section>
 <section class="controls" aria-label="Regivalg">
 <div class="heading"><h1 id="heading" tabindex="-1">Skap uro</h1><p id="brief">En mann er alene på en fabrikk. Hvordan skal lyset treffe ham?</p></div>
 <div class="choices" id="choices" role="group" aria-label="Velg lyssetting"></div>
-<div id="feedback" class="sr" aria-live="polite"></div>
+<div class="fader" id="fader" hidden><label for="intensity">Lysstyrke <output id="intensityValue" for="intensity">70 %</output></label><input id="intensity" type="range" min="10" max="100" step="1" value="70"><div class="fader-ends"><span>Dempet</span><span>Kraftig</span></div></div><div id="feedback" class="sr" aria-live="polite"></div>
 <p class="result" id="result" hidden></p>
 <p class="result term" id="theory" hidden></p>
 <div class="actions"><button id="back" type="button" hidden>Tilbake</button><button id="knowledge" type="button" hidden>Hvorfor?</button><button id="next" type="button" disabled>Fortsett</button></div>
@@ -79,7 +89,7 @@ const stages=[
 ["high","Høy kontrast","Mindre utfyllingslys skjuler detaljer og kan øke uroen."]],term:"Kontrast: forholdet mellom hovedlys og utfyllingslys bestemmer hvor mørke skyggene blir."}
 ];
 const el=id=>document.getElementById(id);
-let step=0,choices=[null,null,null],done=false,comparing=false;
+let step=0,choices=[null,null,null],done=false,comparing=false,intensity=70;
 function renderScene(){
  const active=comparing?[null,null,null]:choices;
  const direction=active[0]||"side",soft=active[1]==="soft",high=active[2]==="high",low=active[2]==="low";
@@ -100,6 +110,11 @@ function renderScene(){
  attr("rim","stroke-width",soft?12:4);
  attr("shade","opacity",high?.32:low?.025:.13);
  attr("bodyShape","stroke",dark?"#a69985":"#272c32");
+ const power=comparing?70:intensity;
+ attr("exposureShade","opacity",Math.max(0,(70-power)/100));
+ attr("exposureLift","opacity",Math.max(0,(power-70)/180));
+ attr("faceDetails","opacity",dark?(low?.55:.22):1);
+ el("lightHud").textContent="LYS · "+power+" %";
  el("cameraLabel").textContent=comparing?"FØR · STANDARDLYS":"KAMERATEST · NÆRBILDE";
 }
 function describe(){
@@ -107,22 +122,27 @@ function describe(){
  const focus=direction==="side"?"Ansiktet får en splittet karakter.":direction==="front"?"Vi kommer nærmere mannens uttrykk.":"Figuren blir isolert fra omgivelsene.";
  const effect=quality==="hard"?"Skarpe skygger gir formen et tydeligere preg.":"Myke overganger demper de harde konturene.";
  const mood=contrast==="high"?"Mørket holder informasjon tilbake.":"Utfyllingslyset gir publikum flere detaljer.";
- return [focus,effect,mood].join(" ");
+ const exposure=intensity<40?"Dempet lys gjør scenen mer tilbakeholden.":intensity>85?"Kraftig lys kan gjøre motivet mer påtrengende.":"Lysstyrken holder scenen i et moderat område.";return [focus,effect,mood,exposure].join(" ");
 }
 function render(focus=false){
  comparing=false;el("compare").setAttribute("aria-pressed","false");el("compare").hidden=!done;
  renderScene();
- el("counter").textContent=done?"3 / 3":(step+1)+" / 3";
+ el("counter").textContent=done?"4 / 4":(step+1)+" / 4";
+ el("fader").hidden=done||step!==3;
+ el("intensity").value=String(intensity);el("intensityValue").textContent=intensity+" %";
  el("back").hidden=step===0&&!done;
  el("knowledge").hidden=!done;
  el("theory").hidden=true;el("knowledge").textContent="Hvorfor?";
  el("choices").replaceChildren();
  if(done){
   el("heading").textContent="Din kameratest";
-  el("brief").textContent="Tre regivalg. Ett uttrykk.";
+  el("brief").textContent="Fire regivalg. Ett uttrykk.";
   el("result").hidden=false;
   el("result").textContent=describe();
   el("next").textContent="Spill igjen";el("next").disabled=false;
+ }else if(step===3){
+  el("heading").textContent="Still lysstyrken";el("brief").textContent="Dra lyskontrollen og se hvordan scenen endres.";
+  el("result").hidden=true;el("next").disabled=false;el("next").textContent="Se resultat";
  }else{
   const s=stages[step];
   el("heading").textContent=s.title;el("brief").textContent=s.brief;
@@ -133,13 +153,14 @@ function render(focus=false){
    b.addEventListener("click",()=>{choices[step]=o[0];renderScene();Array.from(el("choices").children).forEach(c=>c.setAttribute("aria-pressed",String(c===b)));el("next").disabled=false;el("feedback").textContent=o[1]+" valgt. Kameravisningen er oppdatert.";});
    el("choices").append(b);
   });
-  el("next").disabled=!choices[step];el("next").textContent=step===2?"Se resultat":"Fortsett";
+  el("next").disabled=!choices[step];el("next").textContent="Fortsett";
  }
  if(focus)el("heading").focus();
 }
-el("next").addEventListener("click",()=>{if(done){step=0;choices=[null,null,null];done=false;}else if(choices[step]){if(step===2)done=true;else step++;}render(true);});
+el("next").addEventListener("click",()=>{if(done){step=0;choices=[null,null,null];intensity=70;done=false;}else if(step===3){done=true;}else if(choices[step]){step++;}render(true);});
+el("intensity").addEventListener("input",()=>{intensity=Number(el("intensity").value);el("intensityValue").textContent=intensity+" %";renderScene();});
 el("back").addEventListener("click",()=>{if(done)done=false;else if(step>0)step--;render(true);});
-el("knowledge").addEventListener("click",()=>{const t=el("theory"),show=t.hidden;t.textContent=stages.map(s=>s.term).join(" ");t.hidden=!show;el("result").hidden=show;el("knowledge").textContent=show?"Tilbake til resultat":"Hvorfor?";});
+el("knowledge").addEventListener("click",()=>{const t=el("theory"),show=t.hidden;t.textContent=stages.map(s=>s.term).join(" ")+" Lysstyrke: i denne forenklede kameravisningen endrer du den opplevde lysmengden. På et filmsett påvirker også blender, ISO og lukkertid eksponeringen.";t.hidden=!show;el("result").hidden=show;el("knowledge").textContent=show?"Tilbake til resultat":"Hvorfor?";});
 el("compare").addEventListener("click",()=>{comparing=!comparing;el("compare").setAttribute("aria-pressed",String(comparing));renderScene();});
 render();
 </script>
