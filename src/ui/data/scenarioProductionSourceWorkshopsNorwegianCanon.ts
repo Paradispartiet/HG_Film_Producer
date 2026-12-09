@@ -458,16 +458,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Present the past and present as one continuous day.",
-              "nb": "Vis fortid og nåtid som én sammenhengende dag.",
-              "fr": "Présenter passé et présent comme une seule journée.",
-              "pt": "Apresentar passado e presente como um único dia."
+              "en": "Use brief, unmarked memory inserts when Oddmund recognizes details in the landscape.",
+              "nb": "La minnene komme som korte, umarkerte innskudd når Oddmund kjenner igjen detaljer i landskapet.",
+              "fr": "Insérez de brefs souvenirs sans marque temporelle lorsque Oddmund reconnaît des détails du paysage.",
+              "pt": "Introduza breves recordações sem marcas temporais quando Oddmund reconhece pormenores da paisagem."
             },
             "consequence": {
-              "en": "Merging the two time periods obscures how fifteen years of memory affect the present encounter.",
-              "nb": "Å slå sammen tidsplanene skjuler hvordan femten års erindring påvirker møtet i nåtiden.",
-              "fr": "Fusionner les époques masque l’effet de quinze années de mémoire sur la rencontre présente.",
-              "pt": "Fundir as épocas oculta o efeito de quinze anos de memória no encontro presente."
+              "en": "Unmarked inserts can convey the immediacy of memory. When the viewer also needs to understand the time gap, sound, props or other clues must help distinguish the periods.",
+              "nb": "Umerkede innskudd kan gi en umiddelbar opplevelse av erindring. Når seeren også skal forstå tidsgapet, må lyd, rekvisitter eller andre holdepunkter gjøre det mulig å skille periodene.",
+              "fr": "Ces insertions peuvent donner une impression immédiate du souvenir. Pour que le public comprenne aussi l’écart temporel, le son, les accessoires ou d’autres indices doivent permettre de distinguer les périodes.",
+              "pt": "Essas inserções podem transmitir a sensação imediata da memória. Para que o público compreenda também o intervalo temporal, o som, os adereços ou outros indícios devem permitir distinguir as épocas."
             }
           },
           {
@@ -580,16 +580,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Use a triumphant fanfare for every recollection of guilt.",
-              "nb": "Bruk triumferende fanfare ved hvert skyldbetont minne.",
-              "fr": "Employer une fanfare triomphale pour chaque souvenir de culpabilité.",
-              "pt": "Usar fanfarra triunfal em cada memória de culpa."
+              "en": "Use a subdued musical motif associated with the location, letting it fall away when the characters meet.",
+              "nb": "Bruk et lavmælt musikalsk motiv knyttet til stedet, og la det opphøre idet personene møtes.",
+              "fr": "Utilisez un motif musical discret associé au lieu, puis interrompez-le au moment de la rencontre.",
+              "pt": "Use um motivo musical discreto associado ao lugar e deixe-o desaparecer no momento do encontro."
             },
             "consequence": {
-              "en": "Triumphant music assigns an emotional victory to a moment intended to carry moral uncertainty.",
-              "nb": "Triumferende musikk tillegger øyeblikket en følelsesmessig seier der målet er moralsk usikkerhet.",
-              "fr": "Une musique triomphale attribue une victoire émotionnelle à un moment d’incertitude morale.",
-              "pt": "Música triunfal atribui uma vitória emocional a um momento de incerteza moral."
+              "en": "A motif that disappears can give silence dramatic weight and connect the encounter to the past. Without an ambience-only version, it is difficult to tell how much of the guilt is imposed by the music.",
+              "nb": "Et motiv som forsvinner kan gi stillheten dramatisk vekt og knytte møtet til fortiden. Uten en versjon med bare miljølyd er det vanskelig å vite hvor mye av skyldfølelsen musikken legger til.",
+              "fr": "La disparition du motif peut donner au silence un poids dramatique et relier la rencontre au passé. Sans version limitée aux sons ambiants, il est difficile de savoir dans quelle mesure la musique impose un sentiment de culpabilité.",
+              "pt": "O desaparecimento do motivo pode dar peso dramático ao silêncio e ligar o encontro ao passado. Sem uma versão apenas com som ambiente, é difícil perceber até que ponto a música impõe o sentimento de culpa."
             }
           },
           {
@@ -900,16 +900,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Frame only their husbands' reactions.",
-              "nb": "Vis bare ektemennenes reaksjoner.",
-              "fr": "Ne cadrer que les réactions de leurs maris.",
-              "pt": "Enquadrar apenas as reações dos maridos."
+              "en": "Use a mobile camera that follows the speaker and pans to the others at significant reactions.",
+              "nb": "Bruk et bevegelig kamera som følger den som snakker, og panorer til de andre ved viktige reaksjoner.",
+              "fr": "Utilisez une caméra mobile qui suit la personne qui parle et pivote vers les autres lors des réactions importantes.",
+              "pt": "Use uma câmara móvel que acompanhe quem fala e se volte para as outras nas reações importantes."
             },
             "consequence": {
-              "en": "Focusing on husbands' reactions displaces the women's shared point of view.",
-              "nb": "Fokus på ektemennenes reaksjoner fortrenger kvinnenes felles perspektiv.",
-              "fr": "Se concentrer sur les réactions des maris déplace le point de vue partagé des femmes.",
-              "pt": "Centrar as reações dos maridos desloca a perspetiva partilhada das mulheres."
+              "en": "A mobile camera can give the conversation spontaneity and emphasize shifts in attention. Shared frames, however, let the audience discover simultaneous reactions that the camera would otherwise have to choose between.",
+              "nb": "Et bevegelig kamera kan gi samtalen spontanitet og fremheve skiftende oppmerksomhet. Felles bilder lar derimot publikum oppdage samtidige reaksjoner som kameraet ellers må velge mellom.",
+              "fr": "Une caméra mobile peut donner de la spontanéité à la conversation et souligner les déplacements de l’attention. Un cadre commun permet toutefois au public de découvrir des réactions simultanées entre lesquelles la caméra devrait autrement choisir.",
+              "pt": "Uma câmara móvel pode dar espontaneidade à conversa e salientar mudanças de atenção. Um enquadramento conjunto permite, porém, ao público descobrir reações simultâneas entre as quais a câmara teria de escolher."
             }
           }
         ],
@@ -961,16 +961,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Cut away whenever the women challenge an expectation.",
-              "nb": "Klipp bort hver gang kvinnene utfordrer en forventning.",
-              "fr": "Couper chaque fois que les femmes contestent une attente.",
-              "pt": "Cortar sempre que as mulheres contestam uma expectativa."
+              "en": "Build a comic montage of recurring everyday situations, with short contrasts between expectations and actions.",
+              "nb": "Bygg en komisk montasje av gjentatte hverdagssituasjoner, med korte kontraster mellom forventninger og handlinger.",
+              "fr": "Construisez un montage comique de situations quotidiennes récurrentes, avec de brefs contrastes entre attentes et actions.",
+              "pt": "Construa uma montagem cómica de situações quotidianas recorrentes, com breves contrastes entre expectativas e ações."
             },
             "consequence": {
-              "en": "Removing challenges to gender expectations removes the conflict that gives the comedy its social force.",
-              "nb": "Å fjerne utfordringer til kjønnsforventninger fjerner konflikten som gir komedien samfunnskraft.",
-              "fr": "Supprimer les contestations des attentes de genre élimine le conflit qui donne sa force sociale à la comédie.",
-              "pt": "Eliminar desafios às expectativas de género retira o conflito que dá força social à comédia."
+              "en": "Repetition can reveal a social pattern in little screen time. Longer conversations, however, give more room to disagreement among the friends and to changing expectations.",
+              "nb": "Gjentakelser kan gjøre et sosialt mønster synlig på kort tid. Lengre samtaler gir imidlertid bedre plass til uenighet mellom venninnene og til at forventningene endrer seg underveis.",
+              "fr": "La répétition peut rendre visible un schéma social en peu de temps. Des conversations plus longues laissent toutefois davantage de place aux désaccords entre les amies et à l’évolution des attentes.",
+              "pt": "A repetição pode tornar visível um padrão social em pouco tempo. Conversas mais longas dão, porém, maior espaço aos desacordos entre as amigas e à evolução das expectativas."
             }
           }
         ],
@@ -1945,16 +1945,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Make the two social environments visually identical.",
-              "nb": "Gjør de to sosiale miljøene visuelt identiske.",
-              "fr": "Rendre les deux milieux sociaux visuellement identiques.",
-              "pt": "Tornar os dois meios sociais visualmente idênticos."
+              "en": "Give the workshop and home a shared noir lighting style, but vary props and the characters’ access to rooms.",
+              "nb": "Gi verkstedet og hjemmet en felles noir-belysning, men varier rekvisittene og personenes tilgang til rommene.",
+              "fr": "Donnez à l’atelier et au domicile un éclairage noir commun, mais variez les accessoires et l’accès des personnages aux pièces.",
+              "pt": "Dê à oficina e à casa uma iluminação noir comum, mas varie os adereços e o acesso das personagens aos espaços."
             },
             "consequence": {
-              "en": "Identical visual environments obscure material inequality that could shape the relationship.",
-              "nb": "Identiske visuelle miljøer skjuler materiell ulikhet som kan forme forholdet.",
-              "fr": "Des milieux visuels identiques masquent l’inégalité matérielle qui peut structurer la relation.",
-              "pt": "Ambientes visuais idênticos ocultam a desigualdade material que pode moldar a relação."
+              "en": "A shared lighting style can suggest that both settings belong to the same destructive relationship. Class difference becomes less immediately apparent if contrasts in materials and space are also subdued.",
+              "nb": "En felles lysstil kan understreke at begge miljøer inngår i samme destruktive forhold. Klasseskillet blir mindre umiddelbart dersom forskjeller i materialer og rom også tones ned.",
+              "fr": "Un éclairage commun peut souligner que les deux milieux appartiennent à la même relation destructrice. La différence de classe devient moins immédiatement perceptible si les contrastes de matériaux et d’espace sont également atténués.",
+              "pt": "Uma iluminação comum pode sugerir que ambos os ambientes fazem parte da mesma relação destrutiva. A diferença de classe torna-se menos imediata se os contrastes de materiais e espaço também forem atenuados."
             }
           }
         ],
@@ -1982,16 +1982,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Remove the consequences of the relationship.",
-              "nb": "Fjern konsekvensene av forholdet.",
-              "fr": "Supprimer les conséquences de la relation.",
-              "pt": "Eliminar as consequências da relação."
+              "en": "Open after the relationship has collapsed and reconstruct the romantic encounters through a series of flashbacks.",
+              "nb": "Åpne etter forholdets sammenbrudd og rekonstruer de romantiske møtene i en serie tilbakeblikk.",
+              "fr": "Commencez après l’effondrement de la relation et reconstituez les rencontres amoureuses par une série de retours en arrière.",
+              "pt": "Comece após o colapso da relação e reconstrua os encontros românticos através de uma série de retrospetivas."
             },
             "consequence": {
-              "en": "Removing consequences makes the relationship appear dramatically static and potentially romanticizes its harm.",
-              "nb": "Å fjerne konsekvensene gjør forholdet dramatisk statisk og kan romantisere skaden det gjør.",
-              "fr": "Supprimer les conséquences rend la relation statique et risque d’en romantiser les effets nocifs.",
-              "pt": "Eliminar consequências torna a relação estática e arrisca romantizar os seus efeitos nocivos."
+              "en": "A framing narrative can give early romantic images a tragic double meaning. With the outcome known from the start, there is less opportunity to examine how each decision gradually changes expectations about the relationship.",
+              "nb": "En rammefortelling kan gi tidlige romantiske bilder en tragisk dobbeltbetydning. Når utfallet er kjent fra starten, får eleven mindre anledning til å undersøke hvordan hvert valg gradvis forandrer forventningen om forholdet.",
+              "fr": "Un récit-cadre peut donner aux premières images romantiques un double sens tragique. Lorsque l’issue est connue dès le début, il reste moins de place pour examiner comment chaque décision transforme progressivement les attentes.",
+              "pt": "Uma narrativa de enquadramento pode dar às primeiras imagens românticas um duplo sentido trágico. Com o desfecho conhecido desde o início, há menos espaço para examinar como cada decisão altera progressivamente as expectativas."
             }
           },
           {
@@ -2563,16 +2563,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Give every encounter the detached perspective of an objective news report.",
-              "nb": "Gi hvert møte det distanserte perspektivet til en objektiv nyhetsreportasje.",
-              "fr": "Donner à chaque rencontre le regard détaché d’un reportage objectif.",
-              "pt": "Dar a cada encontro o olhar distante de uma reportagem objetiva."
+              "en": "Retain an observational camera style, but shift focus and the character’s position in the frame when attention falters.",
+              "nb": "Behold en observerende kamerastil, men la fokus og personens plassering i bildet endres når oppmerksomheten svikter.",
+              "fr": "Conservez un style de caméra observateur, mais modifiez la mise au point et la position du personnage dans le cadre lorsque son attention faiblit.",
+              "pt": "Mantenha um estilo de câmara observacional, mas altere a focagem e a posição da personagem no enquadramento quando a atenção vacilar."
             },
             "consequence": {
-              "en": "A detached reportorial viewpoint can conceal the writer's changing subjective experience.",
-              "nb": "Et distansert reportasjeperspektiv kan skjule forfatterens skiftende subjektive erfaring.",
-              "fr": "Un point de vue journalistique distant peut masquer l’expérience subjective changeante de l’écrivain.",
-              "pt": "Um ponto de vista jornalístico distante pode ocultar a experiência subjetiva variável do escritor."
+              "en": "A calm camera can contrast with a troubled inner experience, and changes in focus can provide subtle cues. Greater variation in framing and distance offers more ways to explore subjective perception directly.",
+              "nb": "Et rolig kamera kan skape kontrast til en urolig indre erfaring, og fokusendringer kan gi subtile signaler. Mer varierte utsnitt og avstander gir flere muligheter til å undersøke subjektiv persepsjon direkte.",
+              "fr": "Une caméra calme peut contraster avec une expérience intérieure troublée, tandis que la mise au point fournit des indices subtils. Une plus grande variation de cadrage et de distance offre davantage de moyens d’explorer directement la perception subjective.",
+              "pt": "Uma câmara calma pode contrastar com uma experiência interior perturbada, e as mudanças de focagem oferecem sinais subtis. Maior variação de enquadramento e distância permite explorar mais diretamente a perceção subjetiva."
             }
           },
           {
@@ -2670,16 +2670,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Use identical cheerful music for every scene.",
-              "nb": "Bruk identisk munter musikk til alle scener.",
-              "fr": "Employer la même musique joyeuse dans chaque scène.",
-              "pt": "Usar música alegre idêntica em todas as cenas."
+              "en": "Use a sparse contrapuntal motif that expresses the city’s indifference rather than the writer’s changing feelings.",
+              "nb": "Bruk et sparsomt, kontrapunktisk motiv som uttrykker byens likegyldighet snarere enn forfatterens skiftende følelser.",
+              "fr": "Utilisez un motif contrapuntique discret qui exprime l’indifférence de la ville plutôt que les émotions changeantes de l’écrivain.",
+              "pt": "Use um motivo contrapontístico discreto que exprima a indiferença da cidade em vez das emoções variáveis do escritor."
             },
             "consequence": {
-              "en": "Uniformly cheerful music imposes the same mood regardless of the writer's changing perception.",
-              "nb": "Gjennomgående munter musikk påtvinger samme stemning uavhengig av forfatterens skiftende persepsjon.",
-              "fr": "Une musique uniformément joyeuse impose la même humeur malgré la perception changeante de l’écrivain.",
-              "pt": "Música uniformemente alegre impõe o mesmo estado apesar da perceção variável do escritor."
+              "en": "Contrapuntal music can emphasize the distance between the individual and society. If the primary aim is to follow the writer’s perception, a motif that changes with his attention may provide a closer subjective connection.",
+              "nb": "Kontrapunktisk musikk kan fremheve avstanden mellom individet og samfunnet. Dersom målet først og fremst er å følge forfatterens persepsjon, kan et motiv som endrer karakter med hans oppmerksomhet gi en tettere subjektiv forbindelse.",
+              "fr": "La musique contrapuntique peut souligner la distance entre l’individu et la société. Si le but principal est de suivre la perception de l’écrivain, un motif qui évolue avec son attention peut créer un lien subjectif plus étroit.",
+              "pt": "A música contrapontística pode salientar a distância entre o indivíduo e a sociedade. Se o objetivo principal for acompanhar a perceção do escritor, um motivo que evolua com a sua atenção poderá criar uma ligação subjetiva mais estreita."
             }
           },
           {
@@ -2766,16 +2766,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Make every module depend on one mandatory previous module.",
-              "nb": "Gjør hver modul avhengig av én obligatorisk foregående modul.",
-              "fr": "Rendre chaque module dépendant d’un module précédent obligatoire.",
-              "pt": "Tornar cada módulo dependente de um módulo anterior obrigatório."
+              "en": "Give all five modules an identical opening and ending that can be used in any screening order.",
+              "nb": "Gi alle fem modulene en identisk innledning og avslutning som kan brukes uansett visningsrekkefølge.",
+              "fr": "Donnez aux cinq modules une ouverture et une fin identiques, utilisables dans n’importe quel ordre de projection.",
+              "pt": "Dê aos cinco módulos uma abertura e um final idênticos, utilizáveis em qualquer ordem de projeção."
             },
             "consequence": {
-              "en": "A mandatory predecessor makes modules dependent on one fixed order and undermines the formal experiment.",
-              "nb": "En obligatorisk forgjenger gjør modulene avhengige av én fast rekkefølge og undergraver formeeksperimentet.",
-              "fr": "Un prédécesseur obligatoire rend les modules dépendants d’un ordre fixe et compromet l’expérience formelle.",
-              "pt": "Um predecessor obrigatório torna os módulos dependentes de uma ordem fixa e compromete a experiência formal."
+              "en": "A common frame can make transitions work technically. Identical entrances and exits, however, may limit the meaningful encounters between modules that variable sequencing is intended to explore.",
+              "nb": "En felles ramme kan sikre at overgangene fungerer teknisk. Men identiske inn- og utganger kan begrense de betydningsfulle møtene mellom modulene som den variable rekkefølgen skal utforske.",
+              "fr": "Un cadre commun peut assurer le fonctionnement technique des transitions. Des entrées et sorties identiques risquent toutefois de limiter les rencontres significatives entre modules que l’ordre variable cherche à explorer.",
+              "pt": "Uma moldura comum pode garantir o funcionamento técnico das transições. Entradas e saídas idênticas podem, contudo, limitar os encontros significativos entre módulos que a ordem variável procura explorar."
             }
           },
           {
@@ -2818,16 +2818,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Remove every trace of the film crew.",
-              "nb": "Fjern alle spor av filmstaben.",
-              "fr": "Supprimer toute trace de l’équipe de tournage.",
-              "pt": "Eliminar todos os vestígios da equipa de filmagem."
+              "en": "Make the crew visible from the first shot and integrate their work as a continuous layer of the fiction.",
+              "nb": "La filmstaben være synlig fra første bilde og integrer arbeidet deres som et gjennomgående lag i fiksjonen.",
+              "fr": "Rendez l’équipe visible dès le premier plan et intégrez son travail comme une couche continue de la fiction.",
+              "pt": "Torne a equipa visível desde o primeiro plano e integre o seu trabalho como uma camada contínua da ficção."
             },
             "consequence": {
-              "en": "Hiding the crew removes the visible contrast between filmmaking and the fiction it creates.",
-              "nb": "Å skjule filmstaben fjerner den synlige kontrasten mellom filmarbeidet og fiksjonen det skaper.",
-              "fr": "Cacher l’équipe supprime le contraste visible entre fabrication du film et fiction créée.",
-              "pt": "Ocultar a equipa elimina o contraste visível entre a produção do filme e a ficção criada."
+              "en": "A visible crew can create a consistently self-reflexive style. If both levels are interwoven throughout, the transition between the workspace and fiction becomes less distinct as a specific dramatic device.",
+              "nb": "En synlig stab kan gi en konsekvent selvrefleksiv stil. Hvis begge nivåene er sammenvevd hele tiden, blir overgangen mellom arbeidsrom og fiksjon mindre tydelig som et særskilt dramatisk grep.",
+              "fr": "Une équipe visible peut créer un style autoréflexif cohérent. Si les deux niveaux restent constamment mêlés, le passage entre espace de travail et fiction devient moins distinct en tant que procédé dramatique.",
+              "pt": "Uma equipa visível pode criar um estilo autorreflexivo coerente. Se os dois níveis estiverem sempre interligados, a passagem entre espaço de trabalho e ficção torna-se menos distinta enquanto recurso dramático."
             }
           },
           {
@@ -2966,16 +2966,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Move the puppet randomly between exposures.",
-              "nb": "Flytt dukken tilfeldig mellom eksponeringer.",
-              "fr": "Déplacer la marionnette au hasard entre les expositions.",
-              "pt": "Mover a marioneta aleatoriamente entre exposições."
+              "en": "Use motor-controlled movement with a programmed speed curve and film the miniature continuously.",
+              "nb": "Bruk motorstyrt bevegelse med forhåndsprogrammert hastighetskurve og film miniatyren kontinuerlig.",
+              "fr": "Utilisez un mouvement motorisé avec une courbe de vitesse programmée et filmez la miniature en continu.",
+              "pt": "Use movimento motorizado com uma curva de velocidade programada e filme a miniatura continuamente."
             },
             "consequence": {
-              "en": "Random changes in position produce inconsistent motion and undermine planned timing.",
-              "nb": "Tilfeldige posisjonsendringer gir ujevn bevegelse og undergraver planlagt timing.",
-              "fr": "Des déplacements aléatoires produisent un mouvement incohérent et compromettent le rythme prévu.",
-              "pt": "Deslocamentos aleatórios produzem movimento incoerente e comprometem o ritmo planeado."
+              "en": "Motor control can provide smooth, repeatable motion and save shooting time. Frame-by-frame animation gives more direct control over position and gesture at each exposure, especially when fine adjustments are needed.",
+              "nb": "Motorstyring kan gi jevne, repeterbare bevegelser og spare opptakstid. Enkeltbildeanimasjon gir mer direkte kontroll over posisjon og gest ved hver eksponering, særlig når bevegelsen skal finjusteres.",
+              "fr": "La motorisation peut produire un mouvement fluide et reproductible tout en réduisant le temps de tournage. L’animation image par image offre un contrôle plus direct de la position et du geste à chaque exposition, notamment pour les ajustements fins.",
+              "pt": "O controlo motorizado pode produzir movimento fluido e repetível e poupar tempo de rodagem. A animação fotograma a fotograma permite controlar mais diretamente a posição e o gesto em cada exposição, sobretudo nos ajustes finos."
             }
           },
           {
@@ -3112,16 +3112,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Randomize every racing direction and position.",
-              "nb": "Gjør alle kjøreretninger og posisjoner tilfeldige.",
-              "fr": "Rendre aléatoires toutes les directions et positions de course.",
-              "pt": "Tornar aleatórias todas as direções e posições da corrida."
+              "en": "Use brief recurring shots of the lap board and drivers’ reactions as orientation points in the fast montage.",
+              "nb": "Bruk korte tilbakevendende bilder av rundetavlen og førernes reaksjoner som orienteringspunkter i den raske montasjen.",
+              "fr": "Utilisez de brefs plans récurrents du tableau des tours et des réactions des pilotes comme repères dans le montage rapide.",
+              "pt": "Use planos breves e recorrentes do quadro de voltas e das reações dos pilotos como referências na montagem rápida."
             },
             "consequence": {
-              "en": "Randomized directions and positions make it difficult to follow the competitors' relative progress.",
-              "nb": "Tilfeldige retninger og posisjoner gjør det vanskelig å følge konkurrentenes relative framdrift.",
-              "fr": "Des directions et positions aléatoires rendent difficile le suivi de la progression relative des concurrents.",
-              "pt": "Direções e posições aleatórias dificultam acompanhar o progresso relativo dos concorrentes."
+              "en": "Lap boards and reactions can clearly communicate progress and competition. They do not necessarily explain the track’s bends and spatial relationships; established geography also helps viewers interpret rapid detail shots.",
+              "nb": "Rundetavler og reaksjoner kan gi tydelig informasjon om framdrift og konkurranse. De forklarer ikke nødvendigvis banens svinger og romlige relasjoner; en etablert geografi gjør også de raske detaljbildene lettere å tolke.",
+              "fr": "Les tableaux de tours et les réactions peuvent communiquer clairement la progression et la compétition. Ils n’expliquent pas forcément les virages ni les relations spatiales du circuit ; une géographie établie facilite aussi la lecture des plans de détail rapides.",
+              "pt": "Os quadros de voltas e as reações podem comunicar claramente a progressão e a competição. Não explicam necessariamente as curvas e relações espaciais da pista; uma geografia estabelecida também facilita a leitura dos planos rápidos de pormenor."
             }
           }
         ],
