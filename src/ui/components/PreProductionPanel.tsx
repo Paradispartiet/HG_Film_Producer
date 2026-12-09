@@ -1,3 +1,4 @@
+import {quoteContract,CONTRACT_COPY,type ContractOffer} from "../../core/studioCareerContracts";
 import { useState } from "react";
 import { STUDIO_CAREER_PRE_PRODUCTION_COPY } from "../../core/studioCareerPreProductionCopy";
 import { STUDIO_CAREER_BUDGET_PRIORITY_IDS, previewBudgetPriority, type StudioCareerBudgetPriorityId } from "../../core/studioCareerBudgetPriority.js";
@@ -21,6 +22,8 @@ interface PreProductionPanelProps {
   readonly projectContext: ProjectRunContext;
   readonly developmentResult: DevelopmentStepResult;
   readonly selectedLocationId: string;
+  readonly contractOffers?:Readonly<Record<string,ContractOffer>>;
+  readonly onChangeContracts?:(offers:Readonly<Record<string,ContractOffer>>)=>void;
   readonly selectedCrewIds: readonly string[];
   readonly selectedActorIds: readonly string[];
   readonly selectedBudgetPriorityId?: StudioCareerBudgetPriorityId;
@@ -37,6 +40,8 @@ export function PreProductionPanel({
   projectContext,
   developmentResult,
   selectedLocationId,
+  contractOffers={},
+  onChangeContracts,
   selectedCrewIds,
   selectedActorIds,
   selectedBudgetPriorityId = "reserve",
@@ -55,6 +60,9 @@ export function PreProductionPanel({
   const crewGroups = getCrewCandidatesByDiscipline(developmentResult, projectContext.careerState);
   const actorCandidates = getActorCandidates(developmentResult, projectContext.careerState);
   const chemistryPreview = previewCastingChemistry(selectedActorIds, projectContext.careerState);
+  const contractCopy=CONTRACT_COPY[language];
+  const quotes=[...crewGroups.flatMap(group=>group.candidates).filter(person=>selectedCrewIds.includes(person.id)),...actorCandidates.filter(person=>selectedActorIds.includes(person.id))].map(person=>quoteContract(person,contractOffers[person.id]));
+  const money=(value:number)=>formatStudioCareerPostProductionMoney(value,language);
 
   function lockPreProduction() {
     const missingDiscipline = crewGroups.find((group) =>
@@ -73,11 +81,13 @@ export function PreProductionPanel({
       return;
     }
 
+    if(onChangeContracts&&quotes.some(quote=>!quote.accepts)){setMessage(contractCopy.resolve);return;}
     try {
       onLock(createPreProductionResult(projectContext, developmentResult, {
         locationId: selectedLocationId,
         crewMemberIds: selectedCrewIds,
         actorIds: selectedActorIds,
+        ...(onChangeContracts?{contractOffers}:{}),
         budgetPriorityId: selectedBudgetPriorityId
       }));
       setMessage("");
@@ -95,6 +105,7 @@ export function PreProductionPanel({
       <PreProductionLocationPanel options={locationOptions} selectedLocationId={selectedLocationId} onSelect={(locationId) => { onSelectLocation(locationId); setMessage(""); }} />
       <CrewHiringPanel groups={crewGroups} selectedCrewIds={selectedCrewIds} onChange={(crewIds) => { onSelectCrew(crewIds); setMessage(""); }} />
       <CastingPanel candidates={actorCandidates} selectedActorIds={selectedActorIds} chemistryPreview={chemistryPreview} onChange={(actorIds) => { onSelectActors(actorIds); setMessage(""); }} />
+      {onChangeContracts&&quotes.length>0&&<section className="pre-contract-section"><h3>{contractCopy.heading}</h3><p>{contractCopy.intro}</p><div className="pre-contract-list">{quotes.map(quote=><article key={quote.personId} data-contract-person={quote.personId} data-contract-accepted={quote.accepts}><strong>{quote.name}</strong><label>{contractCopy.fee}: {money(quote.totalFee)}<select aria-label={quote.name+" · "+contractCopy.heading} value={quote.offer} onChange={e=>{const offer=e.target.value==="enhanced"?"enhanced":"standard";onChangeContracts({...contractOffers,[quote.personId]:offer});setMessage("");}}><option value="standard">{contractCopy.standard}</option><option value="enhanced">{contractCopy.enhanced}</option></select></label><span>{quote.accepts?contractCopy.accepted:contractCopy.declined} · {contractCopy.premium}: {money(quote.premium)}</span></article>)}</div><strong data-contract-premium={quotes.reduce((s,q)=>s+q.premium,0)}>{contractCopy.total}: {money(quotes.reduce((s,q)=>s+q.premium,0))}</strong></section>}
       <section className="pre-budget-section">
         <div className="pre-budget-heading"><span className="section-label">{copy.budget.eyebrow}</span><h3>{copy.budget.heading}</h3><p>{copy.budget.intro}</p></div>
         <div className="pre-budget-grid" role="radiogroup" aria-label={copy.budget.heading}>

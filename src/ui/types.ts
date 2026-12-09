@@ -1,3 +1,4 @@
+import type {ContractOffer} from "../core/studioCareerContracts";
 import type { FilmScale } from "../domain/film.js";
 import type { StudioCareerBudgetPriorityId } from "../core/studioCareerBudgetPriority.js";
 import type { StudioCareerEditingApproachId } from "../core/studioCareerEditingApproach.js";
@@ -50,6 +51,7 @@ export interface DevelopmentPathOption {
 }
 
 export interface PreProductionSelectionState {
+  readonly contractOffers?:Readonly<Record<string,ContractOffer>>;
   /** Missing on older v1 saves: reserve keeps the old calculations. */
   readonly budgetPriorityId?: StudioCareerBudgetPriorityId;
   readonly selectedLocationId: string;
