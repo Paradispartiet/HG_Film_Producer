@@ -4936,16 +4936,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Frame only the most powerful speaker and exclude every listener.",
-              "nb": "Vis bare den mektigste taleren og utelat alle lyttere.",
-              "fr": "Cadrer uniquement l’orateur le plus puissant et exclure tous les auditeurs.",
-              "pt": "Enquadrar apenas o interlocutor mais poderoso e excluir todos os ouvintes."
+              "en": "Use long takes with slow reframing toward the next speaker, keeping the others partly visible as listeners.",
+              "nb": "Bruk lange tagninger med langsomme omramminger mot den som tar ordet, og behold de andre som delvis synlige lyttere.",
+              "fr": "Utilisez des plans longs avec de lents recadrages vers la personne qui prend la parole, en gardant les autres partiellement visibles.",
+              "pt": "Use planos longos com reenquadramentos lentos para quem toma a palavra, mantendo os restantes parcialmente visíveis como ouvintes."
             },
             "consequence": {
-              "en": "Showing only the dominant speaker removes evidence of other characters' doubts and competing loyalties.",
-              "nb": "Å vise bare den dominerende taleren fjerner tegn på andre figurers tvil og konkurrerende lojaliteter.",
-              "fr": "Montrer uniquement l’orateur dominant supprime les signes des doutes et loyautés concurrentes des autres.",
-              "pt": "Mostrar apenas o interlocutor dominante elimina sinais das dúvidas e lealdades concorrentes dos restantes."
+              "en": "Reframing can clarify who takes over the conversation without abrupt cuts. A wider shared frame, however, gives viewers more freedom to notice simultaneous reactions and conflicting loyalties.",
+              "nb": "Omrammingen kan gjøre det tydelig hvem som overtar samtalen uten brå klipp. Et videre fellesbilde gir imidlertid seeren større frihet til å oppdage samtidige reaksjoner og motstridende lojaliteter.",
+              "fr": "Le recadrage peut montrer qui prend la parole sans coupe brusque. Un cadre collectif plus large laisse toutefois au public davantage de liberté pour observer les réactions simultanées et les loyautés contradictoires.",
+              "pt": "O reenquadramento pode mostrar quem assume a palavra sem cortes bruscos. Um enquadramento coletivo mais amplo dá, contudo, maior liberdade ao público para observar reações simultâneas e lealdades contraditórias."
             }
           },
           {
@@ -4989,16 +4989,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Use a musical cue to tell viewers which adult is morally correct in every exchange.",
-              "nb": "Bruk et musikalsk signal til å fortelle hvem som har moralsk rett i hver samtale.",
-              "fr": "Employer un signal musical pour désigner l’adulte moralement juste à chaque échange.",
-              "pt": "Usar um sinal musical para indicar qual adulto está moralmente certo em cada diálogo."
+              "en": "Record clean isolated dialogue tracks and construct interruptions in sound editing after rehearsing the scene's rhythm.",
+              "nb": "Spill inn separate, rene dialogspor og bygg opp avbrytelsene i lydredigeringen etter en prøve av scenens rytme.",
+              "fr": "Enregistrez des pistes de dialogue isolées et propres, puis construisez les interruptions au montage sonore après avoir répété le rythme de la scène.",
+              "pt": "Grave pistas de diálogo isoladas e limpas e construa as interrupções na montagem sonora após ensaiar o ritmo da cena."
             },
             "consequence": {
-              "en": "Musical signals of moral correctness impose a judgment instead of allowing the audience to evaluate competing accounts.",
-              "nb": "Musikalske signaler om moralsk rett påtvinger en dom fremfor å la publikum vurdere konkurrerende forklaringer.",
-              "fr": "Des signaux musicaux de justesse morale imposent un jugement au lieu de laisser le public évaluer les récits concurrents.",
-              "pt": "Sinais musicais de correção moral impõem um juízo em vez de permitir ao público avaliar relatos concorrentes."
+              "en": "Isolated tracks can give precise control over intelligibility and overlap. If interruptions are shaped only after filming, some spontaneous interplay may be lost; joint dialogue rehearsals also allow actors to react to each other.",
+              "nb": "Separate spor kan gi presis kontroll over forståelighet og overlapping. Dersom avbrytelsene først formes etter opptak, kan noe av det spontane samspillet gå tapt; felles dialogprøver lar også skuespillerne reagere på hverandre.",
+              "fr": "Des pistes isolées permettent de contrôler précisément l’intelligibilité et les chevauchements. Si les interruptions ne sont façonnées qu’après le tournage, une part du jeu spontané peut se perdre ; les répétitions collectives permettent aussi aux acteurs de réagir les uns aux autres.",
+              "pt": "As pistas isoladas permitem controlar com precisão a inteligibilidade e a sobreposição. Se as interrupções forem moldadas apenas depois da rodagem, poderá perder-se parte da interação espontânea; ensaios coletivos permitem também que os atores reajam uns aos outros."
             }
           },
           {
@@ -5101,16 +5101,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Lock every gesture before meeting the actors on set.",
-              "nb": "Lås alle gester før møtet med skuespillerne på settet.",
-              "fr": "Figer chaque geste avant de rencontrer les acteurs sur le plateau.",
-              "pt": "Fixar todos os gestos antes de encontrar os atores no cenário."
+              "en": "Prepare a generous fixed master shot with agreed movement zones, allowing actors to improvise within the frame.",
+              "nb": "Forbered et romslig, fast hovedbilde med avtalte bevegelsessoner, slik at skuespillerne kan improvisere innenfor rammen.",
+              "fr": "Préparez un plan d’ensemble fixe et ample avec des zones de déplacement convenues, permettant aux acteurs d’improviser dans le cadre.",
+              "pt": "Prepare um plano geral fixo e amplo com zonas de movimento acordadas, permitindo aos atores improvisar dentro do enquadramento."
             },
             "consequence": {
-              "en": "Predetermining every gesture can make the first rehearsal a reproduction rather than an opportunity to discover behavior.",
-              "nb": "Å bestemme alle gester på forhånd kan gjøre førsteprøven til en gjentakelse fremfor en mulighet til å oppdage atferd.",
-              "fr": "Prédéterminer chaque geste transforme la première répétition en reproduction plutôt qu’en découverte du comportement.",
-              "pt": "Predeterminar cada gesto transforma o primeiro ensaio em reprodução em vez de descoberta do comportamento."
+              "en": "A fixed master can protect the continuity of the first take and reduce technical pressure. Flexible reframing can additionally capture small unexpected reactions that become less visible in a wide shot.",
+              "nb": "Et fast hovedbilde kan beskytte den første tagningens kontinuitet og redusere teknisk stress. Fleksibel omramming kan i tillegg fange små, uventede reaksjoner som blir mindre synlige i et bredt utsnitt.",
+              "fr": "Un plan fixe peut préserver la continuité de la première prise et réduire la pression technique. Un recadrage flexible peut en outre capter de petites réactions imprévues moins visibles dans un plan large.",
+              "pt": "Um plano fixo pode preservar a continuidade da primeira tomada e reduzir a pressão técnica. Um reenquadramento flexível pode ainda captar pequenas reações inesperadas menos visíveis num plano aberto."
             }
           }
         ],
@@ -5201,16 +5201,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Select takes solely by whether they reproduce the director's memories literally.",
-              "nb": "Velg tagninger bare etter hvor bokstavelig de gjengir regissørens minner.",
-              "fr": "Choisir les prises uniquement selon leur fidélité littérale aux souvenirs de la réalisatrice.",
-              "pt": "Escolher tomadas apenas pela fidelidade literal às memórias da realizadora."
+              "en": "Preserve the longest uninterrupted takes of each conversation and assess subtle reactions within that continuity.",
+              "nb": "Bevar de lengste sammenhengende tagningene av hver samtale, og vurder de små reaksjonene innenfor denne kontinuiteten.",
+              "fr": "Conservez les prises continues les plus longues de chaque conversation et évaluez les réactions subtiles dans cette continuité.",
+              "pt": "Preserve as tomadas contínuas mais longas de cada conversa e avalie as reações subtis dentro dessa continuidade."
             },
             "consequence": {
-              "en": "Literal resemblance to a remembered event does not establish that a take serves the fictional relationship.",
-              "nb": "Bokstavelig likhet med et minne fastslår ikke at tagningen tjener den fiktive relasjonen.",
-              "fr": "La ressemblance littérale à un souvenir ne garantit pas qu’une prise serve la relation fictive.",
-              "pt": "Semelhança literal com uma memória não garante que a tomada sirva a relação ficcional."
+              "en": "Long takes can preserve hesitation, listening and natural rhythm. Comparing across takes nevertheless gives the editor more opportunities to assess how emotional shifts affect the next scene.",
+              "nb": "Lange tagninger kan bevare nøling, lytting og naturlig rytme. En sammenligning på tvers av tagninger gir likevel klipperen flere muligheter til å vurdere hvordan følelsesmessige skift påvirker neste scene.",
+              "fr": "Les prises longues peuvent préserver les hésitations, l’écoute et le rythme naturel. La comparaison entre plusieurs prises offre néanmoins davantage de possibilités d’évaluer l’effet des changements émotionnels sur la scène suivante.",
+              "pt": "As tomadas longas podem preservar a hesitação, a escuta e o ritmo natural. A comparação entre tomadas dá, contudo, mais possibilidades de avaliar como as mudanças emocionais afetam a cena seguinte."
             }
           },
           {
@@ -5313,16 +5313,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Invent a reaction shot from an unrelated event and present it as contemporaneous.",
-              "nb": "Finn på en reaksjon ved å hente et bilde fra en uvedkommende hendelse og framstill det som samtidig.",
-              "fr": "Utiliser une réaction d’un événement distinct en la présentant comme simultanée.",
-              "pt": "Usar uma reação de outro acontecimento apresentando-a como simultânea."
+              "en": "Keep the event at one point in the chronology, adding both participants' later, explicitly dated reflections within the same sequence.",
+              "nb": "Behold hendelsen på ett sted i kronologien, men legg inn begge deltakernes senere, tydelig daterte refleksjoner i samme sekvens.",
+              "fr": "Conservez l’événement à un seul endroit de la chronologie et insérez dans la même séquence les réflexions ultérieures des deux participants, clairement datées.",
+              "pt": "Mantenha o acontecimento num único ponto da cronologia e insira na mesma sequência as reflexões posteriores dos dois participantes, claramente datadas."
             },
             "consequence": {
-              "en": "An unrelated reaction presented as simultaneous creates a misleading factual connection.",
-              "nb": "En uvedkommende reaksjon framstilt som samtidig skaper en villedende faktisk forbindelse.",
-              "fr": "Une réaction étrangère présentée comme simultanée crée un lien factuel trompeur.",
-              "pt": "Uma reação alheia apresentada como simultânea cria uma ligação factual enganadora."
+              "en": "This can maintain a clear chronology and make room for both voices without implying false simultaneity. Returning to the event later can instead let a different perspective gradually challenge the viewer's initial interpretation.",
+              "nb": "Denne løsningen kan gi oversiktlig kronologi og plass til begge stemmer uten å antyde falsk samtidighet. En senere tilbakevending til hendelsen kan derimot la seerens første tolkning utfordres gradvis av et annet perspektiv.",
+              "fr": "Cette solution peut préserver une chronologie lisible et accueillir les deux voix sans suggérer de fausse simultanéité. Revenir plus tard sur l’événement peut en revanche permettre à une autre perspective de remettre progressivement en question la première interprétation du public.",
+              "pt": "Esta solução pode manter uma cronologia clara e dar espaço às duas vozes sem sugerir falsa simultaneidade. Regressar mais tarde ao acontecimento pode, por sua vez, permitir que outra perspetiva questione gradualmente a interpretação inicial do público."
             }
           }
         ],
@@ -5437,16 +5437,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Ask documentary participants to fake surprise for coverage.",
-              "nb": "Be dokumentardeltakerne spille overrasket for å få dekkbilder.",
-              "fr": "Demander aux participants de feindre la surprise pour obtenir des plans.",
-              "pt": "Pedir aos participantes que finjam surpresa para obter planos."
+              "en": "Agree on open filming windows with participants without prescribing topics or reactions in advance.",
+              "nb": "Avtal åpne opptaksperioder med deltakerne uten å bestemme samtaleemner eller reaksjoner på forhånd.",
+              "fr": "Convenez de plages de tournage ouvertes avec les participants, sans fixer à l’avance les sujets ni les réactions.",
+              "pt": "Combine períodos de rodagem abertos com os participantes, sem determinar previamente os temas ou as reações."
             },
             "consequence": {
-              "en": "A staged surprise can misrepresent a participant's actual emotional response if presented as observation.",
-              "nb": "En iscenesatt overraskelse kan forvrenge deltakerens faktiske følelsesreaksjon dersom den presenteres som observasjon.",
-              "fr": "Une surprise jouée peut déformer la réaction émotionnelle réelle si elle est présentée comme observation.",
-              "pt": "Uma surpresa encenada pode deturpar a reação emocional real se apresentada como observação."
+              "en": "Agreed windows can respect consent and make filming manageable while leaving the content open. Some spontaneous encounters may still fall outside those windows; flexible arrangements can accommodate them without overriding boundaries.",
+              "nb": "Avtalte perioder kan ivareta samtykke og gjøre opptakene gjennomførbare, samtidig som innholdet forblir åpent. Noen spontane møter kan likevel falle utenfor disse periodene; fleksible avtaler kan gi rom for dem uten å tilsidesette grenser.",
+              "fr": "Des plages convenues peuvent respecter le consentement et rendre le tournage réalisable tout en laissant le contenu ouvert. Certaines rencontres spontanées peuvent toutefois survenir en dehors de ces plages ; des accords souples peuvent les accueillir sans outrepasser les limites.",
+              "pt": "Os períodos acordados podem respeitar o consentimento e tornar a rodagem exequível, mantendo o conteúdo em aberto. Alguns encontros espontâneos poderão ocorrer fora desses períodos; acordos flexíveis podem acolhê-los sem ultrapassar os limites."
             }
           }
         ],
@@ -5737,16 +5737,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Shoot every scene in dark interiors to avoid daylight.",
-              "nb": "Film alle scener i mørke interiører for å unngå dagslys.",
-              "fr": "Tourner toutes les scènes dans des intérieurs sombres pour éviter le jour.",
-              "pt": "Filmar todas as cenas em interiores escuros para evitar a luz do dia."
+              "en": "Keep the bright surroundings but use long static wide shots in which small background movements gradually become significant.",
+              "nb": "Behold lyse omgivelser, men bruk lange, statiske totalbilder der små bevegelser i bakgrunnen gradvis blir viktige.",
+              "fr": "Conservez les environs lumineux, mais utilisez de longs plans larges fixes où de petits mouvements à l’arrière-plan prennent progressivement de l’importance.",
+              "pt": "Mantenha os espaços luminosos, mas use planos gerais fixos e longos em que pequenos movimentos no fundo ganham importância gradualmente."
             },
             "consequence": {
-              "en": "Moving every scene into darkness replaces the challenge of creating unease within an ordinary bright environment.",
-              "nb": "Å flytte alle scener inn i mørket erstatter utfordringen med å skape uro i et alminnelig, lyst miljø.",
-              "fr": "Déplacer toutes les scènes dans l’obscurité élimine le défi de créer l’inquiétude dans un environnement ordinaire lumineux.",
-              "pt": "Transferir todas as cenas para a escuridão elimina o desafio de criar inquietação num ambiente comum luminoso."
+              "en": "A static wide shot can create unease through duration and the audience's own search for details. Without closer sensory framing, it explores less directly the contrast between the child's limited experience and the ordinary space around them.",
+              "nb": "Et statisk totalbilde kan skape uro gjennom varighet og publikums egen leting etter detaljer. Uten nærmere sanseutsnitt undersøker løsningen i mindre grad kontrasten mellom barnets begrensede opplevelse og det alminnelige rommet rundt.",
+              "fr": "Un plan large fixe peut créer de l’inquiétude par la durée et l’attention du public aux détails. Sans cadrages sensoriels rapprochés, il explore moins directement le contraste entre l’expérience limitée de l’enfant et l’espace ordinaire qui l’entoure.",
+              "pt": "Um plano geral fixo pode criar inquietação pela duração e pela procura de pormenores pelo público. Sem enquadramentos sensoriais próximos, explora menos diretamente o contraste entre a experiência limitada da criança e o espaço comum que a rodeia."
             }
           }
         ],
@@ -5837,16 +5837,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Use only medium shots so neither tactile detail nor spatial context is visible.",
-              "nb": "Bruk bare halvnære bilder slik at verken taktile detaljer eller romlig sammenheng vises.",
-              "fr": "Employer seulement des plans moyens sans détail tactile ni contexte spatial.",
-              "pt": "Usar apenas planos médios sem detalhe tátil nem contexto espacial."
+              "en": "Keep the same shot order but compare a version that holds sensory details longer with a faster version.",
+              "nb": "Behold samme bilderekkefølge, men sammenlign en versjon med lang varighet på sansedetaljene med en raskere versjon.",
+              "fr": "Conservez le même ordre des plans, mais comparez une version où les détails sensoriels durent davantage à une version plus rapide.",
+              "pt": "Mantenha a mesma ordem dos planos, mas compare uma versão que prolonga os detalhes sensoriais com uma versão mais rápida."
             },
             "consequence": {
-              "en": "Using only medium shots removes both sensory specificity and the wider spatial contrast the experiment tests.",
-              "nb": "Å bruke bare halvnære bilder fjerner både sanselig spesifisitet og den større romlige kontrasten eksperimentet tester.",
-              "fr": "N’utiliser que des plans moyens supprime la spécificité sensorielle et le contraste spatial étudiés.",
-              "pt": "Usar apenas planos médios elimina a especificidade sensorial e o contraste espacial estudados."
+              "en": "A duration test isolates the role of rhythm and may reveal how long a shot needs to be held to create unease. It does not, however, explore as directly how the detail-to-wide contrast works compared with a different suspense structure.",
+              "nb": "En varighetstest isolerer rytmens betydning og kan avsløre hvor lenge et bilde trenger å holdes for å skape uro. Den undersøker imidlertid ikke like direkte hvordan kontrasten mellom detalj og totalbilde virker sammenlignet med en annen spenningsstruktur.",
+              "fr": "Un essai de durée isole le rôle du rythme et peut révéler combien de temps tenir un plan pour créer de l’inquiétude. Il explore toutefois moins directement le contraste entre détail et plan large par rapport à une autre structure de suspense.",
+              "pt": "Um teste de duração isola o papel do ritmo e pode revelar quanto tempo manter um plano para criar inquietação. Contudo, explora menos diretamente o contraste entre detalhe e plano geral face a outra estrutura de suspense."
             }
           },
           {
@@ -5996,16 +5996,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Film every setting as a visually identical neutral background.",
-              "nb": "Film alle miljøer som identiske nøytrale bakgrunner.",
-              "fr": "Filmer tous les lieux comme des fonds neutres identiques.",
-              "pt": "Filmar todos os ambientes como fundos neutros idênticos."
+              "en": "Film the gesture with the same framing and camera movement in both locations, including the reactions of people nearby.",
+              "nb": "Film gesten med samme utsnitt og kamerabevegelse på begge steder, men ta med reaksjonene fra menneskene rundt.",
+              "fr": "Filmez le geste avec le même cadrage et le même mouvement de caméra dans les deux lieux, en incluant les réactions des personnes présentes.",
+              "pt": "Filme o gesto com o mesmo enquadramento e movimento de câmara nos dois locais, incluindo as reações das pessoas presentes."
             },
             "consequence": {
-              "en": "Identical neutral backgrounds erase the institutional setting that can change how a gesture is interpreted.",
-              "nb": "Identiske nøytrale bakgrunner visker ut institusjonsmiljøet som kan endre hvordan en gest tolkes.",
-              "fr": "Des fonds neutres identiques effacent le cadre institutionnel qui peut modifier l’interprétation du geste.",
-              "pt": "Fundos neutros idênticos apagam o contexto institucional que pode alterar a interpretação do gesto."
+              "en": "A controlled camera approach makes the gesture comparable, while reactions show different social expectations. A wider examination of architecture and placement can also reveal how institutional power and rules shape the situation.",
+              "nb": "Et kontrollert kamerauttrykk gjør gesten sammenlignbar, mens reaksjonene viser ulike sosiale forventninger. En bredere undersøkelse av arkitektur og plassering kan i tillegg synliggjøre hvordan institusjonens makt og regler former situasjonen.",
+              "fr": "Une approche contrôlée rend le geste comparable, tandis que les réactions montrent des attentes sociales différentes. Une exploration plus large de l’architecture et des placements peut aussi révéler comment le pouvoir et les règles institutionnelles façonnent la situation.",
+              "pt": "Uma abordagem controlada torna o gesto comparável, enquanto as reações mostram expectativas sociais diferentes. Uma exploração mais ampla da arquitetura e das posições pode também revelar como o poder e as regras institucionais moldam a situação."
             }
           },
           {
@@ -6073,16 +6073,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Remove every sign of creative labor and uncertainty.",
-              "nb": "Fjern alle tegn på kreativt arbeid og usikkerhet.",
-              "fr": "Supprimer toute trace de travail créatif et d’incertitude.",
-              "pt": "Eliminar todos os sinais de trabalho criativo e incerteza."
+              "en": "Arrange creative attempts chronologically and let recurring gestures show how the idea develops over time.",
+              "nb": "Ordne kreative forsøk i kronologisk rekkefølge, og la gjentatte gester vise hvordan ideen utvikler seg over tid.",
+              "fr": "Organisez les tentatives créatives chronologiquement et laissez des gestes récurrents montrer l’évolution de l’idée.",
+              "pt": "Organize as tentativas criativas cronologicamente e deixe gestos recorrentes mostrar a evolução da ideia."
             },
             "consequence": {
-              "en": "Removing creative labor and uncertainty leaves the artist's decisions without their developmental context.",
-              "nb": "Å fjerne kunstnerisk arbeid og usikkerhet lar kunstnerens beslutninger stå uten utviklingskontekst.",
-              "fr": "Supprimer travail créatif et incertitude prive les décisions de l’artiste de leur contexte de développement.",
-              "pt": "Eliminar trabalho criativo e incerteza priva decisões da artista do contexto de desenvolvimento."
+              "en": "Chronology can clarify the process and reveal gradual changes. Comparing alternative placements can uncover other relationships between setbacks, discoveries and the artist's later decisions.",
+              "nb": "Kronologi kan gjøre prosessen forståelig og synliggjøre gradvise endringer. En sammenligning av alternative plasseringer kan avdekke andre forbindelser mellom tilbakeslag, oppdagelser og kunstnerens senere beslutninger.",
+              "fr": "La chronologie peut clarifier le processus et rendre visibles les changements progressifs. Comparer d’autres placements peut révéler des liens différents entre les échecs, les découvertes et les décisions ultérieures de l’artiste.",
+              "pt": "A cronologia pode esclarecer o processo e tornar visíveis as mudanças graduais. Comparar outras colocações pode revelar relações diferentes entre contratempos, descobertas e decisões posteriores da artista."
             }
           }
         ],
@@ -6198,16 +6198,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Erase language differences because all dialogue has a translation.",
-              "nb": "Visk ut språkforskjellene fordi all dialog er oversatt.",
-              "fr": "Effacer les différences linguistiques parce que tout dialogue est traduit.",
-              "pt": "Apagar diferenças linguísticas porque todo o diálogo é traduzido."
+              "en": "Use a brief language label at the start of each sequence, preserve original speech and give subtitles a shared readable style.",
+              "nb": "Bruk en kort språkmarkør i starten av hver sekvens, behold originaltalen og la undertekstene ha en felles, lettlest stil.",
+              "fr": "Utilisez une brève indication de langue au début de chaque séquence, conservez la parole originale et adoptez un style de sous-titres commun et lisible.",
+              "pt": "Use uma breve indicação da língua no início de cada sequência, preserve a fala original e adote um estilo comum e legível de legendas."
             },
             "consequence": {
-              "en": "Erasing the distinction between languages removes a narrative resource for expressing identity and belonging.",
-              "nb": "Å viske ut språkskillet fjerner en fortellerressurs for å uttrykke identitet og tilhørighet.",
-              "fr": "Effacer la distinction entre langues supprime une ressource narrative pour exprimer identité et appartenance.",
-              "pt": "Apagar a distinção entre línguas elimina um recurso narrativo para expressar identidade e pertença."
+              "en": "An opening label can reduce visual clutter and work when the language remains stable. Rapid switches within a sequence may require repeated markers that do not rely on color; this should be tested with viewers and relevant language specialists.",
+              "nb": "En innledende markør kan redusere visuelt rot og fungere når språket forblir stabilt. Ved raske språkvekslinger innenfor en sekvens kan gjentatte, ikke-fargeavhengige markører være nødvendige; dette må prøves med seere og relevant språkkompetanse.",
+              "fr": "Une indication initiale peut réduire la surcharge visuelle lorsque la langue reste stable. Des alternances rapides au sein d’une séquence peuvent nécessiter des repères répétés indépendants de la couleur ; il faut les tester avec le public et les spécialistes linguistiques concernés.",
+              "pt": "Uma indicação inicial pode reduzir a sobrecarga visual quando a língua permanece estável. Alternâncias rápidas dentro de uma sequência podem exigir marcadores repetidos que não dependam da cor; devem ser testados com espectadores e especialistas linguísticos relevantes."
             }
           },
           {
@@ -6259,16 +6259,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Remove the personal perspective and treat the entire community as having one identical experience.",
-              "nb": "Fjern personperspektivet og framstill hele samfunnet med én identisk erfaring.",
-              "fr": "Supprimer le point de vue personnel et attribuer une expérience identique à toute la communauté.",
-              "pt": "Eliminar a perspetiva pessoal e atribuir experiência idêntica a toda a comunidade."
+              "en": "Use the protagonist's experience as the connecting thread while giving other Sámi characters scenes of their own that challenge her understanding.",
+              "nb": "La hovedpersonens erfaring være den sammenbindende tråden, men gi andre samiske karakterer egne scener som utfordrer hennes forståelse.",
+              "fr": "Faites de l’expérience de la protagoniste le fil conducteur, tout en donnant à d’autres personnages sames des scènes propres qui mettent sa compréhension à l’épreuve.",
+              "pt": "Use a experiência da protagonista como fio condutor, dando a outras personagens sámi cenas próprias que questionem a sua compreensão."
             },
             "consequence": {
-              "en": "Presenting the community through one uniform experience erases differences and individual agency.",
-              "nb": "Å framstille samfunnet gjennom én ensartet erfaring visker ut forskjeller og individuell handlekraft.",
-              "fr": "Présenter la communauté par une seule expérience uniforme efface les différences et l’autonomie individuelle.",
-              "pt": "Apresentar a comunidade através de uma experiência uniforme apaga diferenças e autonomia individual."
+              "en": "Independent perspectives can prevent one fictional person from standing for all Sámi people. If the collective scenes do not influence the protagonist's choices, however, the connection between personal belonging and political action may weaken.",
+              "nb": "Selvstendige perspektiver kan hindre at én fiktiv person blir stående som representant for alle samer. Dersom de kollektive scenene ikke får påvirke hovedpersonens valg, kan sammenhengen mellom personlig tilhørighet og politisk handling bli svakere.",
+              "fr": "Des perspectives autonomes peuvent empêcher qu’une personne fictive représente tous les Sames. Si les scènes collectives n’influencent pas les choix de la protagoniste, le lien entre appartenance personnelle et action politique peut toutefois s’affaiblir.",
+              "pt": "Perspetivas autónomas podem impedir que uma pessoa fictícia represente todos os sámi. Se as cenas coletivas não influenciarem as escolhas da protagonista, a ligação entre pertença pessoal e ação política poderá, contudo, enfraquecer."
             }
           },
           {
@@ -6643,16 +6643,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Approve prosthetics without checking how they look under the intended lighting.",
-              "nb": "Godkjenn proteser uten å kontrollere utseendet i planlagt lys.",
-              "fr": "Approuver les prothèses sans vérifier leur aspect sous la lumière prévue.",
-              "pt": "Aprovar próteses sem verificar o aspeto sob a iluminação prevista."
+              "en": "Try several lighting directions on finished test prosthetics before adapting the costume, using the results to select fabric and color.",
+              "nb": "Prøv en rekke lysretninger på ferdige testproteser før kostymet tilpasses, og bruk resultatet til å velge stoff og farge.",
+              "fr": "Essayez plusieurs directions de lumière sur des prothèses d’essai terminées avant d’adapter le costume, puis utilisez les résultats pour choisir tissu et couleur.",
+              "pt": "Experimente várias direções de luz em próteses de teste acabadas antes de adaptar o figurino e use os resultados para escolher tecido e cor."
             },
             "consequence": {
-              "en": "Prosthetics that look convincing in a workshop may reveal unwanted edges or texture under the intended camera lighting.",
-              "nb": "Proteser som ser overbevisende ut i verkstedet kan avsløre uønskede kanter eller tekstur i planlagt kamerabelysning.",
-              "fr": "Des prothèses convaincantes en atelier peuvent révéler des bords ou textures indésirables sous l’éclairage prévu.",
-              "pt": "Próteses convincentes em oficina podem revelar bordas ou texturas indesejadas sob a iluminação prevista."
+              "en": "An early prosthetic test can reveal texture problems and inform costume choices. It cannot alone show how lighting, fabric, silhouette and makeup interact; a combined camera test is still needed.",
+              "nb": "En tidlig protesetest kan avdekke teksturproblemer og informere kostymevalget. Den kan likevel ikke alene vise hvordan lys, stoff, silhuett og sminke virker sammen; en samlet kameratest er fortsatt nødvendig.",
+              "fr": "Un essai précoce des prothèses peut révéler des problèmes de texture et orienter le costume. Il ne montre pas à lui seul l’interaction entre lumière, tissu, silhouette et maquillage ; un essai caméra conjoint reste nécessaire.",
+              "pt": "Um teste precoce das próteses pode revelar problemas de textura e orientar o figurino. Não mostra, por si só, a interação entre luz, tecido, silhueta e maquilhagem; continua a ser necessário um teste de câmara conjunto."
             }
           }
         ],
@@ -6704,16 +6704,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Make each effects shot an isolated spectacle unrelated to the character arc.",
-              "nb": "Gjør hvert effektbilde til et isolert skue uten forbindelse til karakterutviklingen.",
-              "fr": "Faire de chaque plan d’effet un spectacle isolé sans lien avec l’évolution du personnage.",
-              "pt": "Tornar cada plano de efeito um espetáculo isolado sem relação com a evolução da personagem."
+              "en": "Use an otherwise conventional transformation montage but interrupt its rhythm with increasingly long shots of the character's emotional reactions.",
+              "nb": "Bruk en ellers konvensjonell forvandlingsmontasje, men bryt rytmen med stadig lengre bilder av figurens følelsesmessige reaksjoner.",
+              "fr": "Utilisez un montage de transformation par ailleurs conventionnel, mais interrompez son rythme par des plans de plus en plus longs des réactions émotionnelles du personnage.",
+              "pt": "Use uma montagem de transformação convencional nos restantes aspetos, mas interrompa o ritmo com planos cada vez mais longos das reações emocionais da personagem."
             },
             "consequence": {
-              "en": "Isolated effects shots draw attention to spectacle while obscuring how the transformation changes the character's life.",
-              "nb": "Isolerte effektbilder trekker oppmerksomheten mot skuet og skjuler hvordan forvandlingen endrer figurens liv.",
-              "fr": "Des plans d’effets isolés attirent l’attention sur le spectacle et masquent comment la transformation change la vie du personnage.",
-              "pt": "Planos de efeitos isolados atraem atenção ao espetáculo e ocultam como a transformação muda a vida da personagem."
+              "en": "Breaking a familiar genre pattern can reveal tension between the expected reward and actual experience. Recurring visual motifs linked to concrete consequences can additionally make the development legible across the entire story.",
+              "nb": "Et brudd i en kjent sjangerform kan avsløre spenningen mellom forventet belønning og faktisk erfaring. Gjentatte bildemotiver knyttet til konkrete konsekvenser kan i tillegg gjøre utviklingen lesbar på tvers av hele fortellingen.",
+              "fr": "Rompre une forme familière peut révéler la tension entre récompense attendue et expérience réelle. Des motifs visuels récurrents liés à des conséquences concrètes peuvent aussi rendre l’évolution lisible dans l’ensemble du récit.",
+              "pt": "Romper uma forma familiar pode revelar a tensão entre a recompensa esperada e a experiência real. Motivos visuais recorrentes ligados a consequências concretas podem ainda tornar a evolução percetível ao longo de toda a narrativa."
             }
           }
         ],
