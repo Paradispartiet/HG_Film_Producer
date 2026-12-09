@@ -7,6 +7,10 @@
 <title>FilmWork · Lysstudio</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:#101319;color:#f4f2ee;font:18px/1.35 system-ui,sans-serif}body{min-height:100vh}button,a{font:inherit}button{cursor:pointer;color:inherit;background:#242932;border:1px solid #454b55;border-radius:10px;min-height:48px;padding:10px 14px;touch-action:manipulation}button[aria-pressed=true]{background:#e9e6df;color:#17191d;border-color:#e9e6df}button:focus-visible,a:focus-visible{outline:3px solid #94bfff;outline-offset:3px}button:disabled{opacity:.45;cursor:default}a{color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.game{height:100vh;height:100dvh;min-height:420px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding: max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:1600px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:700;letter-spacing:.02em}.counter{color:#b5bac4;font-variant-numeric:tabular-nums}.stage{position:relative;min-height:0;overflow:hidden;border-radius:12px;background:#080a0f;display:grid;place-items:center}.stage svg{width:100%;height:100%;display:block}.stage-label{position:absolute;left:16px;bottom:14px;background:#101319d9;padding:7px 12px;border-radius:6px;font-size:14px;letter-spacing:.07em}.controls{display:grid;gap:10px;min-width:0}.heading{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.heading h1{font-size:clamp(24px,3vw,38px);line-height:1.12;margin:0;letter-spacing:-.03em}.heading p{margin:0;color:#c6c9d0;max-width:65ch}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.actions{display:flex;justify-content:space-between;gap:8px}.actions button:last-child{background:#e9e6df;color:#17191d;font-weight:700;min-width:140px}.actions button:disabled{background:#242932;color:#b5bac4}.result{margin:0;color:#e3e4e7;max-width:75ch}.term{color:#aeb9c7}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}[hidden]{display:none!important}@media(max-height:560px) and (orientation:landscape){.game{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px}.top{grid-column:1/-1}.controls{align-content:center;gap:8px;overflow:auto}.choices{grid-template-columns:1fr}.heading h1{font-size:24px}.heading p,.result{font-size:16px}.choices button{min-height:44px}.actions button:last-child{min-width:0}}@media(max-width:480px) and (orientation:portrait){.game{gap:8px;padding-left:10px;padding-right:10px}.choices button{font-size:16px;padding:8px 4px}.heading p{font-size:17px}.stage-label{font-size:12px}.actions button{font-size:16px}}@media(max-height:420px){.game{height:auto;min-height:100dvh}.stage{min-height:160px}}@media(prefers-reduced-motion:no-preference){.light-layer{transition:opacity .22s ease}}
+
+/* iPad landscape: the camera is the main workspace, not a document. */
+@media(min-width:760px) and (orientation:landscape) and (min-height:561px){.game{grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px}.top{grid-column:1/-1}.controls{align-content:center;gap:16px}.heading{display:grid;gap:10px}.choices{grid-template-columns:1fr}.choices button{text-align:left;min-height:58px}.stage-label{font-size:15px}.actions{flex-wrap:wrap}}
+.actions{justify-content:flex-end}.actions #back{margin-right:auto}.stage-label{pointer-events:none}.heading h1:focus{outline:none}.result{font-size:clamp(16px,2vw,19px)}.choices button[aria-pressed=true]::before{content:"✓ ";font-weight:700}.term{color:#d8dce4}.camera-tools{position:absolute;right:12px;top:12px;display:flex;gap:6px}.camera-tools button{background:#101319dd;min-height:44px;font-size:16px}.camera-tools button[aria-pressed=true]{background:#e9e6df;color:#17191d}.stage svg{object-fit:contain}.actions button{min-width:0}.actions #next{min-width:112px}
 </style>
 </head>
 <body>
@@ -19,7 +23,9 @@
 <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#343a42"/><stop offset="1" stop-color="#101217"/></linearGradient>
 <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#292d34"/><stop offset="1" stop-color="#0b0e12"/></linearGradient>
 <radialGradient id="halo"><stop stop-color="#f0d6a2" stop-opacity=".88"/><stop offset="1" stop-color="#f0d6a2" stop-opacity="0"/></radialGradient>
-<linearGradient id="sideFace"><stop stop-color="#d6ad84"/><stop offset=".47" stop-color="#b08464"/><stop offset=".51" stop-color="#49382f"/><stop offset="1" stop-color="#171b22"/></linearGradient>
+<linearGradient id="sideFace"><stop stop-color="#d6ad84"/><stop id="lightEdge" offset=".47" stop-color="#b08464"/><stop id="shadowEdge" offset=".51" stop-color="#49382f"/><stop id="shadowEnd" offset="1" stop-color="#171b22"/></linearGradient>
+<radialGradient id="frontModel"><stop stop-color="#dbb99a"/><stop id="frontEdge" offset=".65" stop-color="#b08a70"/><stop id="frontShadow" offset="1" stop-color="#604a3a"/></radialGradient>
+<radialGradient id="backModel"><stop id="backFill" stop-color="#555057"/><stop offset="1" stop-color="#22252d"/></radialGradient>
 <linearGradient id="softFace"><stop stop-color="#c6a589"/><stop offset=".6" stop-color="#ac8a70"/><stop offset="1" stop-color="#806650"/></linearGradient>
 <radialGradient id="frontFace"><stop stop-color="#d7b69a"/><stop offset="1" stop-color="#886c57"/></radialGradient>
 <linearGradient id="coat"><stop stop-color="#56585b"/><stop offset=".6" stop-color="#292e34"/><stop offset="1" stop-color="#15191f"/></linearGradient>
@@ -46,7 +52,8 @@
 <rect width="960" height="540" fill="url(#vignette)"/>
 <g fill="none" stroke="#eae8e3" opacity=".5" stroke-width="2"><path d="M22 58V22H58M902 22H938V58M22 482V518H58M902 518H938V482"/></g>
 </svg>
-<span class="stage-label">KAMERATEST · NÆRBILDE</span>
+<span class="stage-label" id="cameraLabel">KAMERATEST · NÆRBILDE</span>
+<div class="camera-tools"><button id="compare" type="button" aria-pressed="false" hidden>Før / etter</button></div>
 </section>
 <section class="controls" aria-label="Regivalg">
 <div class="heading"><h1 id="heading" tabindex="-1">Skap uro</h1><p id="brief">En mann er alene på en fabrikk. Hvordan skal lyset treffe ham?</p></div>
@@ -72,30 +79,49 @@ const stages=[
 ["high","Høy kontrast","Mindre utfyllingslys skjuler detaljer og kan øke uroen."]],term:"Kontrast: forholdet mellom hovedlys og utfyllingslys bestemmer hvor mørke skyggene blir."}
 ];
 const el=id=>document.getElementById(id);
-let step=0,choices=[null,null,null],done=false;
+let step=0,choices=[null,null,null],done=false,comparing=false;
 function renderScene(){
- const direction=choices[0]||"side",soft=choices[1]==="soft",high=choices[2]==="high",low=choices[2]==="low";
+ const active=comparing?[null,null,null]:choices;
+ const direction=active[0]||"side",soft=active[1]==="soft",high=active[2]==="high",low=active[2]==="low";
  const dark=direction==="back";
- el("faceShape").setAttribute("fill",dark?"#272a30":direction==="front"?"url(#frontFace)":soft||low?"url(#softFace)":"url(#sideFace)");
- el("faceShape").style.filter=high?"contrast(1.5) brightness(.88)":soft?"contrast(.86)":low?"contrast(.82) brightness(1.1)":"";
- el("beam").setAttribute("opacity",direction==="side"?(soft?".4":"1"):"0");
- el("backGlow").setAttribute("opacity",dark?(soft?".7":"1"):"0");
- el("rim").setAttribute("opacity",dark?"1":"0");
- el("shade").setAttribute("opacity",high?".35":low?"0":".13");
- el("bodyShape").setAttribute("stroke",dark?"#a69985":"#272c32");
+ const attr=(id,name,value)=>el(id).setAttribute(name,String(value));
+ attr("lightEdge","offset",soft?.2:.47);
+ attr("shadowEdge","offset",soft?.85:.51);
+ attr("shadowEdge","stop-color",high?"#2d2421":low?"#95735d":"#49382f");
+ attr("shadowEnd","stop-color",high?"#101319":low?"#785b49":"#24272c");
+ attr("frontEdge","offset",soft?.35:.8);
+ attr("frontShadow","stop-color",high?"#493529":low?"#a98670":"#604a3a");
+ attr("backFill","stop-color",high?"#24262c":low?"#82756f":"#555057");
+ attr("faceShape","fill",dark?"url(#backModel)":direction==="front"?"url(#frontModel)":"url(#sideFace)");
+ attr("beam","opacity",direction==="side"?(soft?.4:1):0);
+ attr("backGlow","opacity",dark?(soft?.7:1):0);
+ attr("backGlow","rx",soft?320:230);
+ attr("rim","opacity",dark?1:0);
+ attr("rim","stroke-width",soft?12:4);
+ attr("shade","opacity",high?.32:low?.025:.13);
+ attr("bodyShape","stroke",dark?"#a69985":"#272c32");
+ el("cameraLabel").textContent=comparing?"FØR · STANDARDLYS":"KAMERATEST · NÆRBILDE";
+}
+function describe(){
+ const [direction,quality,contrast]=choices;
+ const focus=direction==="side"?"Ansiktet får en splittet karakter.":direction==="front"?"Vi kommer nærmere mannens uttrykk.":"Figuren blir isolert fra omgivelsene.";
+ const effect=quality==="hard"?"Skarpe skygger gir formen et tydeligere preg.":"Myke overganger demper de harde konturene.";
+ const mood=contrast==="high"?"Mørket holder informasjon tilbake.":"Utfyllingslyset gir publikum flere detaljer.";
+ return [focus,effect,mood].join(" ");
 }
 function render(focus=false){
+ comparing=false;el("compare").setAttribute("aria-pressed","false");el("compare").hidden=!done;
  renderScene();
  el("counter").textContent=done?"3 / 3":(step+1)+" / 3";
  el("back").hidden=step===0&&!done;
  el("knowledge").hidden=!done;
- el("theory").hidden=true;
+ el("theory").hidden=true;el("knowledge").textContent="Hvorfor?";
  el("choices").replaceChildren();
  if(done){
   el("heading").textContent="Din kameratest";
   el("brief").textContent="Tre regivalg. Ett uttrykk.";
   el("result").hidden=false;
-  el("result").textContent=stages.map((s,i)=>s.options.find(o=>o[0]===choices[i])?.[2]||"").join(" ");
+  el("result").textContent=describe();
   el("next").textContent="Spill igjen";el("next").disabled=false;
  }else{
   const s=stages[step];
@@ -113,7 +139,8 @@ function render(focus=false){
 }
 el("next").addEventListener("click",()=>{if(done){step=0;choices=[null,null,null];done=false;}else if(choices[step]){if(step===2)done=true;else step++;}render(true);});
 el("back").addEventListener("click",()=>{if(done)done=false;else if(step>0)step--;render(true);});
-el("knowledge").addEventListener("click",()=>{const t=el("theory");t.textContent=stages.map(s=>s.term).join(" ");t.hidden=!t.hidden;el("knowledge").textContent=t.hidden?"Hvorfor?":"Skjul teori";});
+el("knowledge").addEventListener("click",()=>{const t=el("theory"),show=t.hidden;t.textContent=stages.map(s=>s.term).join(" ");t.hidden=!show;el("result").hidden=show;el("knowledge").textContent=show?"Tilbake til resultat":"Hvorfor?";});
+el("compare").addEventListener("click",()=>{comparing=!comparing;el("compare").setAttribute("aria-pressed",String(comparing));renderScene();});
 render();
 </script>
 </body>
