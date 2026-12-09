@@ -737,16 +737,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Exclude her from all decisions and focus only on the men.",
-              "nb": "Utelat henne fra alle beslutninger og fokuser bare på mennene.",
-              "fr": "L’exclure de toutes les décisions et ne montrer que les hommes.",
-              "pt": "Excluí-la de todas as decisões e focar apenas os homens."
+              "en": "Follow An-Magritt in a continuous close-up while the other workers are heard offscreen.",
+              "nb": "Følg An-Magritt i et sammenhengende nærbilde mens arbeidsfellesskapet høres utenfor bildet.",
+              "fr": "Suivez An-Magritt dans un gros plan continu tandis que les autres travailleurs se font entendre hors champ.",
+              "pt": "Acompanhe An-Magritt num grande plano contínuo enquanto os outros trabalhadores se ouvem fora de campo."
             },
             "consequence": {
-              "en": "Centering only men's decisions changes the protagonist from an active participant into an observer.",
-              "nb": "Å sentrere bare mennenes beslutninger gjør hovedpersonen fra aktiv deltaker til tilskuer.",
-              "fr": "Centrer uniquement les décisions masculines transforme la protagoniste active en observatrice.",
-              "pt": "Centrar apenas decisões masculinas transforma a protagonista ativa em observadora."
+              "en": "The close-up can give her a strong subjective presence. Without seeing the others act and react, it is harder to understand how her initiative changes the group's work.",
+              "nb": "Nærbildet kan gi henne sterk subjektiv tilstedeværelse. Uten å se de andres handlinger og reaksjoner blir det vanskeligere å forstå hvordan hennes initiativ endrer gruppens arbeid.",
+              "fr": "Le gros plan peut renforcer sa présence subjective. Sans voir les actions et réactions des autres, il devient plus difficile de comprendre comment son initiative transforme le travail collectif.",
+              "pt": "O grande plano pode reforçar a sua presença subjetiva. Sem ver as ações e reações dos outros, torna-se mais difícil compreender como a sua iniciativa altera o trabalho coletivo."
             }
           },
           {
@@ -798,16 +798,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Add contemporary industrial alarms as if historically accurate.",
-              "nb": "Legg inn moderne industrialarmer som om de var historisk korrekte.",
-              "fr": "Ajouter des alarmes industrielles modernes comme si elles étaient historiques.",
-              "pt": "Adicionar alarmes industriais modernos como se fossem históricos."
+              "en": "Build a stylized rhythm from reconstructed work sounds, using weather sounds only in transitions.",
+              "nb": "Bygg en stilisert rytme av rekonstruerte arbeidslyder, og bruk værlyden bare i overgangene.",
+              "fr": "Construisez un rythme stylisé à partir de bruits de travail reconstitués et réservez les bruits météorologiques aux transitions.",
+              "pt": "Construa um ritmo estilizado com sons de trabalho reconstituídos e reserve os sons meteorológicos para as transições."
             },
             "consequence": {
-              "en": "Modern industrial alarms introduce an unmarked anachronism into the represented sound world.",
-              "nb": "Moderne industrialarmer innfører en umarkert anakronisme i den framstilte lydverdenen.",
-              "fr": "Des alarmes industrielles modernes introduisent un anachronisme non signalé dans l’univers sonore.",
-              "pt": "Alarmes industriais modernos introduzem um anacronismo não assinalado no universo sonoro."
+              "en": "A rhythmic sound montage can express collective effort and propel the scene. Giving weather and speech less space makes the material environment and social interaction less tangible.",
+              "nb": "En rytmisk lydmontasje kan formidle kollektiv innsats og gi scenen framdrift. Hvis værlyd og tale får mindre plass, blir arbeidets konkrete miljø og sosiale samspill mindre sanselig.",
+              "fr": "Un montage sonore rythmé peut exprimer l’effort collectif et dynamiser la scène. En réduisant la place du vent, des intempéries et de la parole, on rend moins perceptibles le milieu matériel et les relations sociales.",
+              "pt": "Uma montagem sonora rítmica pode transmitir o esforço coletivo e dar impulso à cena. Ao reduzir o espaço dos sons meteorológicos e da fala, tornam-se menos percetíveis o ambiente material e as relações sociais."
             }
           },
           {
@@ -1094,16 +1094,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Reveal every distant threat in clear daylight from the beginning.",
-              "nb": "Vis alle fjerne trusler i klart dagslys fra starten.",
-              "fr": "Révéler toutes les menaces lointaines en plein jour dès le début.",
-              "pt": "Revelar todas as ameaças distantes à luz do dia desde o início."
+              "en": "Use clear subjective telephoto shots from the boat, with brief glimpses of distant movement.",
+              "nb": "Bruk klare, subjektive teleutsnitt fra båten med korte glimt av fjerne bevegelser.",
+              "fr": "Utilisez des plans subjectifs nets au téléobjectif depuis le bateau, avec de brefs aperçus de mouvements lointains.",
+              "pt": "Use planos subjetivos nítidos com teleobjetiva a partir do barco, mostrando brevemente movimentos distantes."
             },
             "consequence": {
-              "en": "Revealing distant threats immediately trades uncertainty for clear external information.",
-              "nb": "Å avsløre fjerne trusler umiddelbart bytter usikkerhet mot tydelig ytre informasjon.",
-              "fr": "Révéler immédiatement les menaces lointaines remplace l’incertitude par une information externe claire.",
-              "pt": "Revelar imediatamente ameaças distantes troca incerteza por informação externa clara."
+              "en": "Telephoto shots can provide precise visual information within a narrow field. If distant movements become too legible, viewers lose some of the uncertainty created by fog and shifting visibility.",
+              "nb": "Teleutsnitt kan gi presis visuell informasjon innenfor et smalt synsfelt. Dersom de fjerne bevegelsene blir for lesbare, mister publikum noe av usikkerheten som tåke og skiftende sikt kan skape.",
+              "fr": "Le téléobjectif peut fournir des informations précises dans un champ étroit. Si les mouvements lointains deviennent trop lisibles, le public perd une part de l’incertitude créée par le brouillard et la visibilité changeante.",
+              "pt": "A teleobjetiva pode fornecer informação precisa num campo estreito. Se os movimentos distantes se tornarem demasiado legíveis, o público perde parte da incerteza criada pelo nevoeiro e pela visibilidade variável."
             }
           },
           {
@@ -1146,16 +1146,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Mute every offscreen sound until the threat appears.",
-              "nb": "Fjern all lyd utenfor bildet til trusselen vises.",
-              "fr": "Supprimer tous les sons hors champ jusqu’à l’apparition de la menace.",
-              "pt": "Eliminar todos os sons fora de campo até a ameaça surgir."
+              "en": "Let wind and the boat's engine gradually drown out dialogue before a new sound source becomes audible.",
+              "nb": "La vinden og båtens motor gradvis overdøve dialogen før en ny lydkilde blir hørbar.",
+              "fr": "Laissez le vent et le moteur du bateau couvrir progressivement les dialogues avant qu’une nouvelle source sonore ne devienne audible.",
+              "pt": "Deixe o vento e o motor do barco abafarem gradualmente o diálogo antes de uma nova fonte sonora se tornar audível."
             },
             "consequence": {
-              "en": "Removing offscreen sound delays awareness until the image reveal and loses the anticipatory layer.",
-              "nb": "Å fjerne lyd utenfor bildet utsetter bevisstheten til bildeavsløringen og mister forventningslaget.",
-              "fr": "Supprimer le hors-champ sonore retarde la perception jusqu’à la révélation visuelle et perd l’anticipation.",
-              "pt": "Eliminar som fora de campo adia a perceção até à revelação visual e perde a antecipação."
+              "en": "A denser environmental soundscape can create unease and hinder communication. It offers less specific anticipation of a particular source than making that source audible before revealing it.",
+              "nb": "Et tettere miljølydbilde kan gjøre situasjonen urolig og kommunikasjonen vanskelig. Det gir likevel mindre konkret forventning om en bestemt lydkilde enn å la denne høres før den vises.",
+              "fr": "Un environnement sonore plus dense peut créer de l’inquiétude et gêner la communication. Il suscite toutefois moins d’attente envers une source précise que le fait de l’entendre avant de la montrer.",
+              "pt": "Um ambiente sonoro mais denso pode criar inquietação e dificultar a comunicação. Contudo, gera menos expectativa em relação a uma fonte específica do que ouvi-la antes de a revelar."
             }
           },
           {
@@ -1527,16 +1527,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Use only postcard views that avoid the characters' everyday spaces.",
-              "nb": "Bruk bare postkortmotiver som unngår ungdommenes hverdagsrom.",
-              "fr": "Utiliser seulement des vues de carte postale en évitant les espaces quotidiens.",
-              "pt": "Usar apenas vistas de postal evitando os espaços quotidianos."
+              "en": "Use recognizable landmarks as transitions between intimate scenes of the young characters' encounters.",
+              "nb": "Bruk gjenkjennelige landemerker som overganger mellom nærgående scener fra ungdommenes møter.",
+              "fr": "Utilisez des lieux emblématiques comme transitions entre des scènes intimes des rencontres des jeunes personnages.",
+              "pt": "Use locais emblemáticos como transições entre cenas íntimas dos encontros das personagens jovens."
             },
             "consequence": {
-              "en": "Postcard locations risk making the teenagers' everyday social world invisible.",
-              "nb": "Postkortmotiver risikerer å gjøre ungdommenes hverdagslige sosiale verden usynlig.",
-              "fr": "Les vues de carte postale risquent de rendre invisible le monde social quotidien des adolescents.",
-              "pt": "Vistas de postal arriscam tornar invisível o mundo social quotidiano dos adolescentes."
+              "en": "Landmarks can orient audiences and establish a clear Oslo identity. A route that also follows the young characters' own choices of movement offers greater insight into the city as a social space.",
+              "nb": "Landemerker kan orientere publikum og etablere en tydelig Oslo-identitet. En rute som også følger ungdommenes egne veivalg, gir bedre innsikt i hvordan byen oppleves som sosialt rom.",
+              "fr": "Les lieux emblématiques peuvent orienter le public et donner une identité claire à Oslo. Un itinéraire qui suit aussi les déplacements choisis par les jeunes permet de mieux comprendre la ville comme espace social.",
+              "pt": "Os locais emblemáticos podem orientar o público e estabelecer uma identidade clara de Oslo. Um percurso que siga também as escolhas de deslocação dos jovens permite compreender melhor a cidade como espaço social."
             }
           }
         ],
@@ -1579,16 +1579,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Remove the relationships and keep only sensational incidents.",
-              "nb": "Fjern relasjonene og behold bare sensasjonelle hendelser.",
-              "fr": "Supprimer les relations et ne garder que les incidents sensationnels.",
-              "pt": "Eliminar as relações e manter apenas incidentes sensacionalistas."
+              "en": "Let the mystery propel each sequence, reserving longer conversations about friendship for quiet interludes.",
+              "nb": "La mysteriet drive hver sekvens framover, men samle de lengre vennskapssamtalene i rolige mellomspill.",
+              "fr": "Laissez le mystère faire avancer chaque séquence et réservez les conversations plus longues sur l’amitié à des interludes calmes.",
+              "pt": "Deixe o mistério impulsionar cada sequência e reserve as conversas mais longas sobre amizade para interlúdios tranquilos."
             },
             "consequence": {
-              "en": "Sensational events without relational stakes reduce vulnerable characters to plot devices.",
-              "nb": "Sensasjonelle hendelser uten relasjonelle innsatser reduserer utsatte figurer til plottredskaper.",
-              "fr": "Des événements sensationnels sans enjeux relationnels réduisent les personnages vulnérables à des ressorts narratifs.",
-              "pt": "Acontecimentos sensacionais sem relações em jogo reduzem personagens vulneráveis a mecanismos narrativos."
+              "en": "Quiet interludes can deepen characterization and create rhythmic contrast. If relational consequences are deferred to these interludes, discoveries in the mystery may lose some of their immediate personal significance.",
+              "nb": "Rolige mellomspill kan gi karakterene dybde og skape rytmisk kontrast. Hvis relasjonelle konsekvenser utsettes til mellomspillene, kan oppdagelsene i mysteriet miste noe av sin umiddelbare personlige betydning.",
+              "fr": "Les interludes peuvent approfondir les personnages et créer un contraste rythmique. Si les conséquences relationnelles y sont reportées, les découvertes de l’enquête risquent de perdre une partie de leur portée personnelle immédiate.",
+              "pt": "Os interlúdios podem aprofundar as personagens e criar contraste rítmico. Se as consequências nas relações forem adiadas para esses momentos, as descobertas do mistério podem perder parte da sua importância pessoal imediata."
             }
           },
           {
@@ -3190,16 +3190,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Give the child unrestricted knowledge of every adult conversation.",
-              "nb": "Gi barnet ubegrenset kunnskap om alle voksensamtaler.",
-              "fr": "Donner à l’enfant une connaissance illimitée des conversations adultes.",
-              "pt": "Dar à criança conhecimento ilimitado de todas as conversas dos adultos."
+              "en": "Keep the camera beside Kamilla in a long take, using mirrors and open doors to reveal parts of the adults' conflict.",
+              "nb": "Behold kameraet ved Kamilla i en lengre tagning, men la speil og åpne dører vise deler av de voksnes konflikt.",
+              "fr": "Gardez la caméra auprès de Kamilla dans un plan long, en utilisant les miroirs et les portes ouvertes pour révéler une partie du conflit des adultes.",
+              "pt": "Mantenha a câmara junto de Kamilla num plano longo, usando espelhos e portas abertas para revelar parte do conflito dos adultos."
             },
             "consequence": {
-              "en": "Unlimited knowledge of adult conversations contradicts the child's restricted perspective.",
-              "nb": "Ubegrenset kunnskap om voksensamtaler motsier barnets begrensede perspektiv.",
-              "fr": "Un savoir illimité des conversations adultes contredit la perspective restreinte de l’enfant.",
-              "pt": "Conhecimento ilimitado das conversas adultas contradiz a perspetiva restrita da criança."
+              "en": "Reflections and doorways can suggest that the child perceives more than she sees directly. If the image reveals information she cannot register herself, viewers gain a broader perspective than the exercise intends.",
+              "nb": "Refleksjoner og døråpninger kan formidle at barnet oppfatter mer enn det hun ser direkte. Dersom bildet avslører opplysninger hun selv ikke kan registrere, får publikum et videre perspektiv enn øvelsen legger opp til.",
+              "fr": "Les reflets et les portes peuvent suggérer que l’enfant perçoit davantage que ce qu’elle voit directement. Si l’image révèle des informations auxquelles elle n’a pas accès, le public adopte un point de vue plus large que celui visé par l’exercice.",
+              "pt": "Os reflexos e as portas podem sugerir que a criança percebe mais do que vê diretamente. Se a imagem revelar informação que ela própria não consegue captar, o público terá uma perspetiva mais ampla do que a pretendida pelo exercício."
             }
           },
           {
@@ -3306,16 +3306,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Explain all family tensions through an omniscient voice-over.",
-              "nb": "Forklar alle familiekonflikter gjennom en allvitende fortellerstemme.",
-              "fr": "Expliquer toutes les tensions familiales par une voix omnisciente.",
-              "pt": "Explicar todas as tensões familiares por uma voz omnisciente."
+              "en": "Keep an offscreen adult voice intelligible while Kamilla's reactions and other sounds suggest that she interprets the words differently.",
+              "nb": "La en voksenstemme utenfor bildet være tydelig, mens Kamillas reaksjon og andre lyder viser at hun tolker ordene annerledes.",
+              "fr": "Gardez intelligible une voix adulte hors champ tandis que les réactions de Kamilla et les autres sons suggèrent qu’elle interprète les mots autrement.",
+              "pt": "Mantenha inteligível uma voz adulta fora de campo enquanto as reações de Kamilla e outros sons sugerem que ela interpreta as palavras de outra forma."
             },
             "consequence": {
-              "en": "An omniscient narrator gives the audience answers the child does not yet possess.",
-              "nb": "En allvitende forteller gir publikum svar barnet ennå ikke har.",
-              "fr": "Un narrateur omniscient donne au public des réponses que l’enfant ne possède pas encore.",
-              "pt": "Um narrador omnisciente dá ao público respostas que a criança ainda não possui."
+              "en": "Intelligible speech can create dramatic irony when viewers understand more than the child. Selectively audible conversation, however, gives stronger access to her uncertainty rather than giving viewers an informational advantage.",
+              "nb": "Tydelig tale kan skape dramatisk ironi når publikum forstår mer enn barnet. En selektivt hørbar samtale gir derimot sterkere tilgang til hennes egen usikkerhet fremfor et informasjonsfortrinn for seeren.",
+              "fr": "Une parole intelligible peut créer une ironie dramatique lorsque le public comprend davantage que l’enfant. Une conversation partiellement audible donne en revanche un accès plus direct à son incertitude, sans privilégier le savoir du spectateur.",
+              "pt": "A fala inteligível pode criar ironia dramática quando o público compreende mais do que a criança. Uma conversa parcialmente audível dá, porém, um acesso mais direto à sua incerteza, sem privilegiar a informação do espectador."
             }
           },
           {
@@ -3408,16 +3408,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Remove the earlier political commitments from the story.",
-              "nb": "Fjern de tidligere politiske overbevisningene fra fortellingen.",
-              "fr": "Supprimer les engagements politiques antérieurs du récit.",
-              "pt": "Eliminar os compromissos políticos anteriores da narrativa."
+              "en": "Reveal political ideals through objects and conversations in the present without directly dramatizing the characters' youth.",
+              "nb": "Vis politiske idealer gjennom gjenstander og samtaler i nåtiden, uten å dramatisere ungdomstiden direkte.",
+              "fr": "Révélez les idéaux politiques par des objets et des conversations au présent, sans dramatiser directement la jeunesse des personnages.",
+              "pt": "Revele os ideais políticos através de objetos e conversas no presente, sem dramatizar diretamente a juventude das personagens."
             },
             "consequence": {
-              "en": "Removing the earlier beliefs leaves the adult compromises without a meaningful historical contrast.",
-              "nb": "Å fjerne de tidligere overbevisningene lar voksenlivets kompromisser stå uten en meningsfull historisk kontrast.",
-              "fr": "Supprimer les convictions anciennes prive les compromis adultes de contraste historique.",
-              "pt": "Eliminar as convicções anteriores priva os compromissos adultos de contraste histórico."
+              "en": "Objects and conversations can make the past present while maintaining a concentrated present-day narrative. Dramatized time shifts offer more scope to juxtapose an earlier action directly with a later compromise.",
+              "nb": "Gjenstander og samtaler kan gjøre fortiden nærværende og bevare en konsentrert nåtidsfortelling. Dramatiserte tidsskifter gir større mulighet til å sette en tidligere handling direkte opp mot et senere kompromiss.",
+              "fr": "Les objets et les conversations peuvent rendre le passé présent tout en préservant un récit resserré au présent. Les changements d’époque dramatisés permettent davantage de confronter directement une action ancienne à un compromis ultérieur.",
+              "pt": "Os objetos e as conversas podem tornar o passado presente, mantendo uma narrativa concentrada na atualidade. As mudanças temporais dramatizadas permitem confrontar mais diretamente uma ação anterior com um compromisso posterior."
             }
           }
         ],
@@ -3461,16 +3461,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Give every social setting the same spatial hierarchy.",
-              "nb": "Gi alle sosiale miljøer samme romlige hierarki.",
-              "fr": "Donner à tous les milieux la même hiérarchie spatiale.",
-              "pt": "Dar a todos os ambientes a mesma hierarquia espacial."
+              "en": "Retain the same symmetrical composition in public and private spaces, varying posture and interpersonal distance.",
+              "nb": "Behold samme symmetriske komposisjon i offentlige og private rom, men la kroppsholdning og avstand mellom personene endres.",
+              "fr": "Conservez la même composition symétrique dans les espaces publics et privés, en faisant varier les postures et les distances entre les personnages.",
+              "pt": "Mantenha a mesma composição simétrica nos espaços públicos e privados, variando a postura e a distância entre as personagens."
             },
             "consequence": {
-              "en": "Identical spatial hierarchies conceal the shift between professional power and private uncertainty.",
-              "nb": "Identiske romlige hierarkier skjuler skiftet mellom profesjonell makt og privat usikkerhet.",
-              "fr": "Des hiérarchies spatiales identiques masquent le passage du pouvoir professionnel à l’incertitude privée.",
-              "pt": "Hierarquias espaciais idênticas ocultam a passagem do poder profissional à incerteza privada."
+              "en": "Repeated composition can suggest uncertainty hiding behind a stable public facade. Greater variation in space and framing can make the contrast more immediately visible if that is the scene's primary aim.",
+              "nb": "Gjentatt komposisjon kan understreke at usikkerheten skjuler seg bak en stabil offentlig fasade. En større variasjon i rom og utsnitt kan gjøre motsetningen mer umiddelbart synlig dersom det er scenens viktigste mål.",
+              "fr": "La répétition de la composition peut suggérer une incertitude cachée derrière une façade publique stable. Une plus grande variation de l’espace et du cadrage peut rendre le contraste plus immédiatement visible si tel est le but principal de la scène.",
+              "pt": "A repetição da composição pode sugerir uma incerteza escondida atrás de uma fachada pública estável. Uma maior variação do espaço e do enquadramento pode tornar o contraste mais imediatamente visível se esse for o objetivo principal da cena."
             }
           },
           {
@@ -4247,16 +4247,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Have the voice merely describe each step.",
-              "nb": "La stemmen bare beskrive hvert skritt.",
-              "fr": "Faire décrire chaque pas par la voix.",
-              "pt": "Fazer a voz apenas descrever cada passo."
+              "en": "Let Martin's inner voice connect concrete sensory impressions to brief memories that arise during the walk.",
+              "nb": "La Martins indre stemme knytte konkrete sanseinntrykk til korte minner som oppstår underveis på turen.",
+              "fr": "Faites relier par la voix intérieure de Martin des impressions sensorielles concrètes aux brefs souvenirs qui surgissent pendant la marche.",
+              "pt": "Deixe a voz interior de Martin ligar impressões sensoriais concretas a breves memórias que surgem durante a caminhada."
             },
             "consequence": {
-              "en": "Describing each step leaves the inner voice dependent on visible action instead of creating an additional dramatic layer.",
-              "nb": "Å beskrive hvert skritt gjør den indre stemmen avhengig av synlig handling i stedet for å skape et nytt dramatisk nivå.",
-              "fr": "Décrire chaque pas rend la voix intérieure dépendante de l’action visible au lieu de créer un niveau dramatique supplémentaire.",
-              "pt": "Descrever cada passo torna a voz interior dependente da ação visível em vez de criar outro nível dramático."
+              "en": "Sensory-triggered memories can add associative depth and connect thoughts to place. If the voice always follows the surroundings, the productive contrast between the external walk and his inner conflicts becomes less distinct.",
+              "nb": "Sanseutløste minner kan skape assosiativ dybde og knytte tanker til stedet. Dersom stemmen alltid følger omgivelsene, blir den produktive motsetningen mellom den ytre turen og hans indre konflikter mindre tydelig.",
+              "fr": "Les souvenirs déclenchés par les sensations peuvent enrichir les associations et relier la pensée au lieu. Si la voix suit toujours l’environnement, le contraste fécond entre la marche extérieure et ses conflits intérieurs devient moins marqué.",
+              "pt": "As memórias desencadeadas pelos sentidos podem enriquecer as associações e ligar o pensamento ao lugar. Se a voz seguir sempre o ambiente, o contraste produtivo entre a caminhada exterior e os conflitos interiores torna-se menos evidente."
             }
           },
           {
@@ -4369,16 +4369,16 @@ export const norwegianCanonSourceWorkshops = [
           {
             "id": "alternative-a",
             "label": {
-              "en": "Make every cut follow a fixed distance interval.",
-              "nb": "La hvert klipp følge et fast avstandsintervall.",
-              "fr": "Faire chaque coupe à une distance fixe.",
-              "pt": "Fazer cada corte a um intervalo fixo de distância."
+              "en": "Use long uninterrupted walking shots while the inner voice changes subject at its own pace.",
+              "nb": "Bruk lange, sammenhengende vandringsbilder mens den indre stemmen skifter emne i sitt eget tempo.",
+              "fr": "Utilisez de longs plans continus de la marche tandis que la voix intérieure change de sujet à son propre rythme.",
+              "pt": "Use planos longos e contínuos da caminhada enquanto a voz interior muda de assunto ao seu próprio ritmo."
             },
             "consequence": {
-              "en": "Fixed-distance cuts make movement a mechanical measure and disconnect the montage from shifting attention.",
-              "nb": "Klipp ved faste avstander gjør bevegelsen til et mekanisk mål og kobler montasjen fra skiftende oppmerksomhet.",
-              "fr": "Des coupes à distance fixe rendent la marche mécanique et détachent le montage des variations d’attention.",
-              "pt": "Cortes por distância fixa tornam a caminhada mecânica e desligam a montagem das variações de atenção."
+              "en": "Long shots can let thoughts break with the body's steady rhythm and leave room for uncomfortable silence. Cutting at shifts in attention offers more ways to shape how thought and image affect each other.",
+              "nb": "Lange bilder kan la tankene bryte med kroppens jevne rytme og gi plass til ubehagelig stillhet. Klipping ved skifter i oppmerksomhet gir flere muligheter til å forme hvordan tanke og bilde påvirker hverandre.",
+              "fr": "Les plans longs peuvent laisser la pensée rompre avec le rythme régulier du corps et ménager des silences inconfortables. Un montage suivant les changements d’attention offre davantage de moyens de façonner les interactions entre pensée et image.",
+              "pt": "Os planos longos podem permitir que o pensamento rompa com o ritmo regular do corpo e dar espaço a silêncios desconfortáveis. A montagem que acompanha as mudanças de atenção oferece mais formas de moldar a interação entre pensamento e imagem."
             }
           },
           {
