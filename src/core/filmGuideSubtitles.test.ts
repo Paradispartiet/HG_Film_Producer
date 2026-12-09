@@ -30,3 +30,10 @@ test("Filmoteket provider policy is separate from title-specific evidence", () =
     { url: "https://filmoteket.no/" }, { url: "https://filmoteket.no.evil.example/film/123" },
   ]) assert.equal(getFreeSubtitleEvidence({ ...library, ...excluded }), undefined);
 });
+
+test("subscription subtitles are searchable but never satisfy the free subtitle filter", () => {
+  const subscription: ArchiveFilm = { ...source, kind: "official", access: "subscription", norwegianSubtitlesListed: true };
+  assert.deepEqual(getFilmGuideSubtitleFlags([subscription], []), { freeSubtitles: false, subtitles: true });
+  assert.deepEqual(getFilmGuideSubtitleFlags([source, subscription], []), { freeSubtitles: false, subtitles: true });
+  assert.deepEqual(getFilmGuideSubtitleFlags([{ ...subscription, catalogueOnly: true }], []), { freeSubtitles: false, subtitles: false });
+});

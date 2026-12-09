@@ -31,20 +31,21 @@ const rows = scenarios.map(s => {
   const sources = runtime.getViewingEntries(s.id, title, year, market);
   const free = runtime.getFreeFilmEntries(s.id, title, year, market);
   const offers = runtime.getFilmInfoOffers(s.id, market, now);
-  const flags = runtime.getFilmGuideSubtitleFlags(free, offers);
+  const flags = runtime.getFilmGuideSubtitleFlags(sources, offers);
   return {
     id: s.id, title, year, group: core.has(s.id) ? "audited-core" : "norwegian-expansion",
     hasSource: sources.length > 0 || offers.length > 0,
     hasFree: free.length > 0, hasProvider: offers.length > 0,
+    hasSubscription: sources.some(source => source.access === "subscription" && !source.catalogueOnly && source.kind === "official"),
     ...flags,
-    onlyOtherSource: sources.length > 0 && free.length === 0 && offers.length === 0,
+    onlyOtherSource: sources.length > 0 && free.length === 0 && offers.length === 0 && !sources.some(source => source.access === "subscription" && !source.catalogueOnly && source.kind === "official"),
     sourceCount: sources.length, freeCount: free.length, providerCount: offers.length,
   };
 });
 function summarize(group) {
   const count = key => group.filter(r => r[key]).length;
   return { films: group.length, withSource: count("hasSource"), withoutSource: group.length - count("hasSource"),
-    withFree: count("hasFree"), withoutFree: group.length - count("hasFree"), withProvider: count("hasProvider"),
+    withFree: count("hasFree"), withoutFree: group.length - count("hasFree"), withProvider: count("hasProvider"), withSubscription: count("hasSubscription"),
     withNorwegianSubtitlesListed: count("subtitles"), withFreeNorwegianSubtitlesListed: count("freeSubtitles"),
     onlyOtherSource: count("onlyOtherSource") };
 }
