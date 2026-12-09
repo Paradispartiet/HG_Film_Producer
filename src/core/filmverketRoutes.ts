@@ -6,7 +6,7 @@ export type FilmSchoolRouteCourse = typeof FILM_SCHOOL_COURSE_IDS[number];
 export type FilmverketRoute =
   | { readonly section: "home" }
   | { readonly section: "producer" }
-  | { readonly section: "atlas"; readonly filmSlug?: string }
+  | { readonly section: "atlas"; readonly filmSlug?: string; readonly academyView?: "overview" | "studio" }
   | { readonly section: "director"; readonly filmSlug?: string }
   | { readonly section: "school"; readonly courseId?: FilmSchoolRouteCourse }
   | { readonly section: "history"; readonly chapterId?: string }
@@ -43,6 +43,8 @@ export function parseFilmverketHash(hash: string): FilmverketRoute {
   if (!section) return { section: "home" };
 
   if (section === "atlas") {
+    if (segments[1] === "academy") return {section:"atlas",academyView:"overview"};
+    if (segments[1] === "studio") return {section:"atlas",academyView:"studio"};
     const filmSlug = segments[1] === "film" ? segments[2] : segments[1];
     return filmSlug ? { section: "atlas", filmSlug } : { section: "atlas" };
   }
@@ -66,6 +68,7 @@ export function parseFilmverketHash(hash: string): FilmverketRoute {
 
 export function formatFilmverketHash(route: FilmverketRoute): string {
   if (route.section === "home") return "#/";
+  if (route.section === "atlas" && route.academyView) return route.academyView==="studio"?"#/atlas/studio":"#/atlas/academy";
   if (route.section === "atlas" && route.filmSlug) return `#/atlas/film/${encodeURIComponent(route.filmSlug)}`;
   if (route.section === "director" && route.filmSlug) return `#/director/${encodeURIComponent(route.filmSlug)}`;
   if (route.section === "history" && route.chapterId) return `#/history/chapter/${encodeURIComponent(route.chapterId)}`;
@@ -75,7 +78,7 @@ export function formatFilmverketHash(route: FilmverketRoute): string {
 
 export function filmverketRoutesEqual(left: FilmverketRoute, right: FilmverketRoute): boolean {
   if (left.section !== right.section) return false;
-  if (left.section === "atlas" && right.section === "atlas") return left.filmSlug === right.filmSlug;
+  if (left.section === "atlas" && right.section === "atlas") return left.filmSlug === right.filmSlug && left.academyView===right.academyView;
   if (left.section === "director" && right.section === "director") return left.filmSlug === right.filmSlug;
   if (left.section === "history" && right.section === "history") return left.chapterId === right.chapterId;
   if (left.section === "school" && right.section === "school") return left.courseId === right.courseId;

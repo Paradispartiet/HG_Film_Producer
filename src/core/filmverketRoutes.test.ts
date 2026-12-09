@@ -79,3 +79,8 @@ test("compares routes including selected films", () => {
   assert.equal(filmverketRoutesEqual({section:"history"},{section:"history",chapterId:"motion-before-cinema"}),false);
   assert.equal(filmverketRoutesEqual({section:"school",courseId:"camera"},{section:"school",courseId:"editingSound"}),false);
 });
+
+test("academy and personal studio have distinct bookmarkable Atlas routes",()=>{
+ for(const academyView of ["overview","studio"] as const){const route={section:"atlas" as const,academyView};assert.deepEqual(parseFilmverketHash(formatFilmverketHash(route)),route);assert.equal(filmverketRoutesEqual(route,{section:"atlas"}),false);}
+ assert.deepEqual(parseFilmverketHash("#/atlas/film/studio"),{section:"atlas",filmSlug:"studio"});
+});
