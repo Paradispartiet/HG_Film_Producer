@@ -2,6 +2,7 @@ import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 
 import { getViewingEntries, isFullFilm } from "../../core/filmViewingSources";
+import { getFreeSubtitleEvidence, FILMOTEKET_SUBTITLE_POLICY } from "../../core/filmGuideSubtitles";
 export { getFilmArchiveEntries, getFreeFilmEntries } from "../../core/filmViewingSources";
 
 const copy = {
@@ -99,7 +100,8 @@ export function FilmArchivePanel({ filmId, title, year, language, market }: {
   const ui = copy[language];
   return <div className="film-info-archive">
     <h4>{entries.some(isFullFilm) ? ui.heading : entries.some(film => film.access) ? ui.otherSources : entries.some(film => film.catalogueOnly) ? (entries.some(film => film.catalogueOnly && film.kind !== "library") ? ui.catalogueOffer : ui.catalogueOnly) : entries.some(film => film.kind === "unconfirmed") ? ui.unconfirmed : ui.excerpt}</h4>
-    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{film.access ? ui[film.access] : film.catalogueOnly ? (film.kind === "library" ? ui.catalogueOnly : ui.catalogueOffer) : ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : film.provider === "Filmoteket" && !film.catalogueOnly ? " · " + ui.subtitlesUnchecked : ""} ↗</a>)}</div>
+    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{film.access ? ui[film.access] : film.catalogueOnly ? (film.kind === "library" ? ui.catalogueOnly : ui.catalogueOffer) : ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : getFreeSubtitleEvidence(film) === "provider-policy" ? " · " + ui.norwegianSubtitlesProviderPolicy : film.provider === "Filmoteket" && !film.catalogueOnly ? " · " + ui.subtitlesUnchecked : ""} ↗</a>)}</div>
+    {entries.some(film => getFreeSubtitleEvidence(film) === "provider-policy") && <p className="film-info-note"><a href={FILMOTEKET_SUBTITLE_POLICY.url} target="_blank" rel="noopener noreferrer">{ui.norwegianSubtitlesProviderPolicy} · Norgesfilm · {FILMOTEKET_SUBTITLE_POLICY.reviewedOn} ↗</a></p>}
     <p className="film-info-note">{ui.note}{entries.some(film => film.provider === "Cineast") ? " " + ui.cineastNote : ""}</p>
   </div>;
 }
