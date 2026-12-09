@@ -2691,6 +2691,22 @@ test("Norwegian provisional film exercises have distinct localized alternatives 
   }
 });
 
+test("Norwegian workshop answer positions cannot be inferred by elimination across questions", () => {
+  const questions = norwegianCanonSourceWorkshops.flatMap(workshop => [...workshop.questions]);
+  const permutations = new Set(questions.map(question => question.options.map(option => option.id).join(",")));
+  assert.equal(permutations.size, 6, "all six option orders must occur");
+  const repeatedPositions = norwegianCanonSourceWorkshops.filter(workshop =>
+    new Set(workshop.questions.map(question =>
+      question.options.findIndex(option => option.id === question.bestSupportedOptionId))).size < 3
+  );
+  assert.ok(repeatedPositions.length >= 16, "do not enforce one recommended answer per position within each film");
+  for (const position of [0, 1, 2]) {
+    assert.ok(norwegianCanonSourceWorkshops.some(workshop => workshop.questions.filter(question =>
+      question.options[position]?.id === question.bestSupportedOptionId).length >= 2),
+      "each answer position may repeat within a film");
+  }
+});
+
 test("Every Norwegian alternative has distinct localized choice consequences without changing the recommended answer", () => {
   const questions = norwegianCanonSourceWorkshops.flatMap(workshop => [...workshop.questions]);
   assert.equal(questions.length, 96);
