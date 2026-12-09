@@ -17,10 +17,15 @@
 .camera-tools{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 24px)}.camera-tools button{font-size:16px}.controls .heading p{max-width:48ch}.camera-tools button:disabled{opacity:.55}.result{line-height:1.4}@media(max-width:480px){.camera-tools button{font-size:14px;padding:6px 9px}.light-hud{font-size:12px;right:8px;bottom:8px}.stage-label{left:8px;bottom:8px}}
 
 .play-progress{position:absolute;bottom:0;left:0;right:0;height:4px;appearance:none;width:100%;border:0;background:#15191f;z-index:3;pointer-events:none}.play-progress::-webkit-progress-bar{background:#15191f}.play-progress::-webkit-progress-value{background:#e9e6df}.play-progress::-moz-progress-bar{background:#e9e6df}.camera-tools button{min-height:48px}.light-hud{white-space:nowrap}.controls{overflow:auto;overscroll-behavior:contain}
+
+/* Cinematic mode is a separate screen rather than a longer page. */
+.game{max-width:none}.controls{align-content:start}.choices:empty{display:none}.heading{gap:8px}.heading p{font-size:18px}.stage{background:#07090c}.stage svg{max-height:100%}.actions{align-items:center}.actions #next{flex:1;max-width:230px}.camera-tools{gap:8px}.camera-tools button{border-radius:8px}.game[data-cinema="true"]{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);padding:0;gap:0}.game[data-cinema="true"] .top,.game[data-cinema="true"] .controls,.game[data-cinema="true"] .light-hud,.game[data-cinema="true"] .stage-label,.game[data-cinema="true"] #compare{display:none}.game[data-cinema="true"] .stage{border-radius:0;grid-column:1;grid-row:1}.game[data-cinema="true"] .camera-tools{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}.game[data-cinema="true"] .stage svg{width:100%;height:100%}.game[data-cinema="true"] .play-progress{height:5px}#theory{display:grid;gap:12px}#theoryHeading{font-size:20px;margin:0}#theoryNext{justify-self:start;min-height:48px}.controls{min-width:0}
+@media(min-width:760px) and (orientation:landscape){.controls{align-content:center}.game:not([data-cinema="true"]){grid-template-columns:minmax(0,2.4fr) minmax(290px,1fr)}}
+@media(max-width:480px){.heading p{font-size:17px}.camera-tools button{font-size:14px}.camera-tools{gap:4px}.actions{gap:5px}.actions button{padding:8px 9px}}
 </style>
 </head>
 <body>
-<main class="game">
+<main class="game" id="game">
 <header class="top"><a href="./" aria-label="Tilbake til FilmWork">‹ FilmWork</a><span class="brand">Filmstudio</span><span class="counter" id="counter">1 / 9</span></header>
 <section class="stage" aria-label="Interaktiv kameravisning">
 <svg viewBox="0 0 960 540" role="img" aria-labelledby="scene-title" preserveAspectRatio="xMidYMid meet">
@@ -69,14 +74,14 @@
 <g fill="none" stroke="#eae8e3" opacity=".5" stroke-width="2"><path d="M22 58V22H58M902 22H938V58M22 482V518H58M902 518H938V482"/></g>
 </svg>
 <span class="stage-label" id="cameraLabel">KAMERATEST · HALVNÆRT</span>
-<progress class="play-progress" id="playProgress" max="1" value="0" aria-label="Avspilling" hidden></progress><span class="light-hud" id="lightHud">LYS · 70 %</span><div class="camera-tools"><button id="playShot" type="button" hidden>Spill av scenen</button><button id="compare" type="button" aria-pressed="false" hidden>Før / etter</button></div>
+<progress class="play-progress" id="playProgress" max="1" value="0" aria-label="Avspilling" hidden></progress><span class="light-hud" id="lightHud">LYS · 70 %</span><div class="camera-tools"><button id="playShot" type="button" hidden>Spill av scenen</button><button id="cinema" type="button" aria-pressed="false" hidden>Kino</button><button id="compare" type="button" aria-pressed="false" hidden>Før / etter</button></div>
 </section>
 <section class="controls" aria-label="Regivalg">
 <div class="heading"><h1 id="heading" tabindex="-1">Skap uro</h1><p id="brief">En mann er alene på en fabrikk. Hvordan skal lyset treffe ham?</p></div>
 <div class="choices" id="choices" role="group" aria-label="Kreative valg"></div>
 <div class="fader" id="fader" hidden><label for="intensity">Lysstyrke <output id="intensityValue" for="intensity">70 %</output></label><input id="intensity" type="range" min="10" max="100" step="1" value="70"><div class="fader-ends"><span>Dempet</span><span>Kraftig</span></div></div><div id="feedback" class="sr" aria-live="polite"></div>
 <p class="result" id="result" hidden></p>
-<p class="result term" id="theory" hidden></p>
+<div id="theory" hidden><h2 id="theoryHeading"></h2><p class="result term" id="theoryText"></p><button id="theoryNext" type="button">Neste innsikt</button></div>
 <div class="actions"><button id="back" type="button" hidden>Tilbake</button><button id="knowledge" type="button" hidden>Hvorfor?</button><button id="next" type="button" disabled>Fortsett</button></div>
 </section>
 </main>
@@ -106,6 +111,7 @@ const performanceStages=[
 ];
 let step=0,choices=[null,null,null],camera=[null,null,null],performanceChoice=[null,null],done=false,comparing=false,intensity=70,playing=false,raf=0,audio=null;
 const total=9,duration=6;
+let theoryPage=0,cinema=false;
 const frameNames={room:"HALVNÆRT",close:"NÆRBILDE",detail:"DETALJ"};
 function stopAudio(){
  if(!audio)return;
@@ -139,6 +145,7 @@ function startAudio(kind){
 function resetMotion(){
  for(const id of ["cameraMotion","actor","eyes"])el(id).removeAttribute("transform");
 }
+function setCinema(value){cinema=value;el("game").setAttribute("data-cinema",String(value));el("cinema").setAttribute("aria-pressed",String(value));el("cinema").textContent=value?"Avslutt kino":"Kino";}
 function stopShot(){
  if(raf)cancelAnimationFrame(raf);raf=0;playing=false;stopAudio();resetMotion();
  el("playShot").textContent="Spill av scenen";el("playProgress").hidden=true;el("playProgress").value=0;
@@ -218,15 +225,15 @@ function describe(){
  return [focus,effect,mood,exposure,shot,composition,movement,acting,sound];
 }
 function render(focus=false){
- stopShot();comparing=false;el("compare").setAttribute("aria-pressed","false");el("compare").hidden=!done;
- el("playShot").hidden=!done&&step<6;
+ stopShot();setCinema(false);comparing=false;el("compare").setAttribute("aria-pressed","false");el("compare").hidden=!done;
+ el("playShot").hidden=!done&&step<6;el("cinema").hidden=!done;
  renderScene();
  el("counter").textContent=done?total+" / "+total:(step+1)+" / "+total;
  el("fader").hidden=done||step!==3;
  el("intensity").value=String(intensity);el("intensityValue").textContent=intensity+" %";
  el("back").hidden=step===0&&!done;
  el("knowledge").hidden=!done;
- el("theory").hidden=true;el("knowledge").textContent="Hvorfor?";
+ el("theory").hidden=true;theoryPage=0;el("knowledge").textContent="Hvorfor?";
  el("choices").replaceChildren();
  if(done){
   el("heading").textContent="Din kameratest";
@@ -258,7 +265,16 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)stopShot();
 window.addEventListener("pagehide",stopShot);
 el("intensity").addEventListener("input",()=>{intensity=Number(el("intensity").value);el("intensityValue").textContent=intensity+" %";renderScene();});
 el("back").addEventListener("click",()=>{if(done)done=false;else if(step>0)step--;render(true);});
-el("knowledge").addEventListener("click",()=>{const t=el("theory"),show=t.hidden;t.textContent=describe().filter((_,i)=>[0,1,2,3,5,6].includes(i)).join(" ")+" "+performanceStages[0].term+" "+performanceStages[1].term;t.hidden=!show;el("result").hidden=show;el("knowledge").textContent=show?"Tilbake til resultat":"Hvorfor?";});
+function renderTheory(){
+ const lines=describe();
+ const cards=[["Lys",lines.slice(0,4).join(" ")],["Kamera",lines.slice(4,7).join(" ")],["Skuespill",lines[7]+" "+performanceStages[0].term],["Lyd",lines[8]+" "+performanceStages[1].term]];
+ el("theoryHeading").textContent=cards[theoryPage][0]+" · "+(theoryPage+1)+" / "+cards.length;
+ el("theoryText").textContent=cards[theoryPage][1];el("theoryNext").textContent=theoryPage===cards.length-1?"Til første innsikt":"Neste innsikt";
+}
+el("knowledge").addEventListener("click",()=>{const t=el("theory"),show=t.hidden;theoryPage=0;if(show)renderTheory();t.hidden=!show;el("result").hidden=show;el("knowledge").textContent=show?"Tilbake til resultat":"Hvorfor?";});
+el("theoryNext").addEventListener("click",()=>{theoryPage=(theoryPage+1)%4;renderTheory();});
+el("cinema").addEventListener("click",()=>{if(cinema){stopShot();setCinema(false);}else{if(comparing){comparing=false;el("compare").setAttribute("aria-pressed","false");renderScene();}setCinema(true);if(!playing)playShot();}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cinema){stopShot();setCinema(false);el("cinema").focus();}});
 el("compare").addEventListener("click",()=>{stopShot();comparing=!comparing;el("compare").setAttribute("aria-pressed",String(comparing));renderScene();});
 render();
 </script>
