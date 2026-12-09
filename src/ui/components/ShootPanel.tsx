@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import {SHOOT_SCENES,SHOOT_SCENE_COPY,nextShootScene,previousShootScene,type ShootScene} from "../../core/studioCareerShootSceneCopy";
 import type { ShootStrategyId } from "../../core/applyShootStrategy.js";
 import type { ProducerPriorityId } from "../../core/applyProducerPriority.js";
 import { PRODUCER_PRIORITY_COPY } from "../../core/studioCareerProducerPriorityCopy.js";
@@ -79,6 +80,12 @@ export function ShootPanel({
   const totalDays = preparation.productionSchedule.shootDays.length;
   const currentDay = getNextShootDay(preparation, shootDayResults);
   const latestDay = shootDayResults.at(-1);
+  const sceneCopy=SHOOT_SCENE_COPY[language];
+  const [screen,setScreen]=useState<{day:number;scene:ShootScene|"result"}>({day:shootDayResults.length,scene:"event"});
+  const scene=screen.day===shootDayResults.length?screen.scene:"result";
+  const activeScene=scene==="result"&&latestDay?"result":scene==="result"?"event":!selectedProductionEventId?"event":scene;
+  function goScene(next:ShootScene|"result"){setScreen({day:shootDayResults.length,scene:next});}
+
   const earlierDays = shootDayResults.slice(0, -1);
   // Preview uses the very same deterministic resolver as the confirmation action.
   // It does not change save state or book any costs before the player confirms.
@@ -107,7 +114,7 @@ export function ShootPanel({
         <p>{copy.panel.intro(projectLabel)}</p>
       </div>
       {preparation.scriptRevision && (
-        <section className="shoot-desk-section script-to-shoot-handoff" role="status">
+        <details className="shoot-scene-background"><summary>{sceneCopy.context}</summary><section className="shoot-desk-section script-to-shoot-handoff" role="status">
           <div className="shoot-section-heading">
             <div>
               <span className="eyebrow">{handoffCopy.heading}</span>
@@ -118,7 +125,7 @@ export function ShootPanel({
           <p>{scriptCopy.options[preparation.scriptRevision.noteId].tradeoff}</p>
           <strong>{handoffCopy.pressure(preparation.scriptRevision.baselineScenePressure, preparation.scriptRevision.revisedScenePressure)}</strong>
           <p>{handoffCopy.consequence}</p>
-        </section>
+        </section></details>
       )}
       {currentDay && (
         <div className="shoot-day-context-strip" aria-label={copy.schedule.eyebrow}>
@@ -133,7 +140,9 @@ export function ShootPanel({
         <SceneDifficultyPanel projectLabel={projectLabel} summaries={preparation.sceneDifficultySummaries} />
       </details>
       {currentDay && (
-        <>
+        <div className="shoot-scene-workspace" data-shoot-scene={activeScene}>
+          <nav className="shoot-scene-track" aria-label={sceneCopy.nav}>{SHOOT_SCENES.map((step,index)=><span key={step} aria-current={activeScene===step?"step":undefined} data-scene-status={activeScene===step?"active":activeScene==="result"||SHOOT_SCENES.indexOf(activeScene)>index?"complete":"pending"}>{index+1}. {sceneCopy[step]}</span>)}</nav>
+          <div data-shoot-scene-panel="event" hidden={activeScene!=="event"}><h3 className="shoot-scene-title">{sceneCopy.situation}</h3>
           <ProductionEventPanel
             inputName={`${projectContext.filmProjectState.id}-production-event`}
             onSelect={onSelectProductionEvent}
@@ -141,6 +150,7 @@ export function ShootPanel({
             projectLabel={projectLabel}
             selectedProductionEventId={selectedProductionEventId}
           />
+          </div><div data-shoot-scene-panel="team" hidden={activeScene!=="team"}><h3 className="shoot-scene-title">{sceneCopy.teamIntro}</h3>
           {previewResolution?.producerPrioritySummary && (
             <OnSetDialoguePanel
               phase="briefing"
@@ -162,7 +172,9 @@ export function ShootPanel({
               continuity={previewResolution.teamContinuity}
             />
           )}
+          </div><div data-shoot-scene-panel="strategy" hidden={activeScene!=="strategy"}><h3 className="shoot-scene-title">{sceneCopy.strategyIntro}</h3>
           <ShootStrategyPanel budgetRisk={budgetPosition.projected?.risk ?? budgetPosition.actual.risk} onSelect={onSelectShootStrategy} plannedCost={currentDay.plannedCost} selectedId={selectedShootStrategyId} />
+          </div><div data-shoot-scene-panel="review" hidden={activeScene!=="review"}><h3 className="shoot-scene-title">{sceneCopy.reviewIntro}</h3>
           {previewResolution && <ShootDecisionPreview result={previewResolution} />}
           <div className="shoot-actions">
             <div>
@@ -172,12 +184,14 @@ export function ShootPanel({
               <small>{copy.panel.dayProgress(currentDay.dayNumber, totalDays, projectLabel)}</small>
             </div>
             <button className="primary-button" disabled={!selectedProductionEventId} onClick={resolveDay} type="button">{copy.panel.resolveDay(currentDay.dayNumber)}</button>
-          </div>
-        </>
+          </div></div>
+          {activeScene!=="result"&&<div className="shoot-scene-controls">{activeScene!=="event"&&<button type="button" className="secondary-button" data-shoot-scene-back="true" onClick={()=>goScene(previousShootScene(activeScene))}>{sceneCopy.back}</button>}{activeScene!=="review"&&<button type="button" className="primary-button" data-shoot-scene-next="true" disabled={!selectedProductionEventId} onClick={()=>goScene(nextShootScene(activeScene,Boolean(selectedProductionEventId)))}>{sceneCopy.next}</button>}</div>}
+        </div>
       )}
-      {latestDay && (
+      {latestDay && <div data-shoot-scene-panel="result" hidden={Boolean(currentDay)&&activeScene!=="result"}><h3 className="shoot-scene-title">{sceneCopy.result}</h3><p>{sceneCopy.resultIntro}</p>
         <ShootDayResultPanel dayNumber={shootDayResults.length} key={latestDay.updatedShootDay.id} preparation={preparation} projectLabel={projectLabel} result={latestDay} />
-      )}
+        {currentDay&&<button type="button" className="primary-button" data-shoot-next-day="true" onClick={()=>goScene("event")}>{sceneCopy.nextDay}</button>}
+      </div>}
       <details className="shoot-budget-details">
         <summary>{producerCopy.budgetSummary}</summary>
         <ShootBudgetMonitor position={budgetPosition} />

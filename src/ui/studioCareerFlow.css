@@ -1121,3 +1121,22 @@
 .studio-focus-grid .development-path strong{font-size:17px;}
 .studio-focus-grid .development-path small,.studio-focus-grid .development-path>span:not(.development-path-number){font-size:14px;line-height:1.5;}
 @media(max-width:760px){.studio-focus-grid .project-hero--focused{grid-template-columns:minmax(0,1fr);}.studio-focus-grid .project-hero--focused .project-poster{display:none;}.studio-focus-grid .project-hero--focused .current-phase{flex-wrap:wrap;}.studio-focus-grid .project-hero--focused .current-phase>div{flex-basis:100%;}.studio-focus-grid .project-hero--focused .current-phase .studio-career-primary-action{width:100%;}.studio-focus-grid .project-hero--focused .project-hero-content{padding:12px;}}
+
+/* 5.3 — one active shoot decision scene, existing resolver and persisted choices. */
+.shoot-scene-workspace{min-width:0;display:grid;gap:14px;margin-top:14px;}
+.shoot-panel [data-shoot-scene-panel][hidden]{display:none!important;}
+.shoot-scene-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0;min-width:0;}
+.shoot-scene-track span{border-bottom:3px solid #40505e;padding:8px 4px;color:#b5c1cc;font-size:13px;font-weight:650;overflow-wrap:anywhere;}
+.shoot-scene-track span[data-scene-status="active"]{border-color:#8ac6f1;color:#f4f7fb;}
+.shoot-scene-track span[data-scene-status="complete"]{border-color:#7dba96;color:#b8d9c4;}
+.shoot-scene-title{font-size:clamp(18px,3vw,26px);line-height:1.35;margin:10px 0 16px;color:#f2f5fa;}
+.shoot-scene-background{margin:8px 0;border:1px solid #40505e;border-radius:8px;}
+.shoot-scene-background>summary{padding:12px;min-height:44px;box-sizing:border-box;cursor:pointer;}
+.shoot-scene-background .script-to-shoot-handoff{margin:8px;}
+.shoot-scene-controls{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;min-width:0;}
+.shoot-scene-controls button,[data-shoot-next-day]{min-height:48px;padding:12px 20px;font-size:16px;border-radius:9px;}
+.shoot-scene-workspace .shoot-desk-section{margin-top:0;}
+.shoot-scene-workspace .production-event-card,.shoot-scene-workspace .producer-priority-card,.shoot-scene-workspace .shoot-strategy-card{border-radius:10px;}
+.shoot-scene-workspace .production-event-card strong,.shoot-scene-workspace .producer-priority-card strong,.shoot-scene-workspace .shoot-strategy-card strong{font-size:17px;}
+.shoot-scene-workspace .on-set-dialogue-turn p{font-size:16px;line-height:1.55;}
+@media(max-width:480px){.shoot-scene-track{grid-template-columns:repeat(2,minmax(0,1fr));}.shoot-scene-controls button{flex:1;}}
