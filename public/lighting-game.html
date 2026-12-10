@@ -40,6 +40,16 @@
   .game:not([data-cinema="true"]) .actions #next{max-width:none}
 }
 @media(max-width:480px){.camera-view{border-radius:8px}.camera-tools{top:4px;right:4px;max-width:calc(100% - 8px)}.camera-tools button{min-height:44px;padding:4px 6px;font-size:14px}.stage-label,.light-hud{bottom:5px}.stage-label{font-size:10px}.light-hud{font-size:11px}}
+
+/* Theory has its own heading; never repeat the result-screen heading above it. */
+@media(orientation:portrait) and (min-height:650px){
+  .game[data-theory="true"]:not([data-cinema="true"]){grid-template-rows:auto minmax(180px,1fr) auto}
+  .game[data-theory="true"] .controls{align-content:start}
+}
+@media(max-width:480px){
+  .game[data-theory="true"] .controls{gap:10px}
+  .game[data-theory="true"] #theory{gap:10px}
+}
 </style>
 </head>
 <body>
@@ -95,7 +105,7 @@
 <progress class="play-progress" id="playProgress" max="1" value="0" aria-label="Avspilling" hidden></progress><span class="light-hud" id="lightHud">LYS · 70 %</span><div class="camera-tools"><button id="playShot" type="button" hidden>Spill av scenen</button><button id="cinema" type="button" aria-pressed="false" hidden>Kino</button><button id="compare" type="button" aria-pressed="false" hidden>Før / etter</button></div></div>
 </section>
 <section class="controls" aria-label="Regivalg">
-<div class="heading"><h1 id="heading" tabindex="-1">Skap uro</h1><p id="brief">En mann er alene på en fabrikk. Hvordan skal lyset treffe ham?</p></div>
+<div class="heading" id="missionHeading"><h1 id="heading" tabindex="-1">Skap uro</h1><p id="brief">En mann er alene på en fabrikk. Hvordan skal lyset treffe ham?</p></div>
 <div class="choices" id="choices" role="group" aria-label="Kreative valg"></div>
 <div class="fader" id="fader" hidden><label for="intensity">Lysstyrke <output id="intensityValue" for="intensity">70 %</output></label><input id="intensity" type="range" min="10" max="100" step="1" value="70"><div class="fader-ends"><span>Dempet</span><span>Kraftig</span></div></div><div id="feedback" class="sr" aria-live="polite"></div>
 <p class="result" id="result" hidden></p>
@@ -251,7 +261,7 @@ function render(focus=false){
  el("intensity").value=String(intensity);el("intensityValue").textContent=intensity+" %";
  el("back").hidden=step===0&&!done;
  el("knowledge").hidden=!done;
- el("theory").hidden=true;theoryPage=0;el("knowledge").textContent="Hvorfor?";
+ el("theory").hidden=true;el("missionHeading").hidden=false;el("game").setAttribute("data-theory","false");theoryPage=0;el("knowledge").textContent="Hvorfor?";
  el("choices").replaceChildren();
  if(done){
   el("heading").textContent="Din kameratest";
@@ -289,7 +299,7 @@ function renderTheory(){
  el("theoryHeading").textContent=cards[theoryPage][0]+" · "+(theoryPage+1)+" / "+cards.length;
  el("theoryText").textContent=cards[theoryPage][1];el("theoryNext").textContent=theoryPage===cards.length-1?"Til første innsikt":"Neste innsikt";
 }
-el("knowledge").addEventListener("click",()=>{const t=el("theory"),show=t.hidden;theoryPage=0;if(show)renderTheory();t.hidden=!show;el("result").hidden=show;el("knowledge").textContent=show?"Tilbake til resultat":"Hvorfor?";});
+el("knowledge").addEventListener("click",()=>{const t=el("theory"),show=t.hidden;theoryPage=0;if(show)renderTheory();t.hidden=!show;el("missionHeading").hidden=show;el("result").hidden=show;el("game").setAttribute("data-theory",String(show));el("knowledge").textContent=show?"Tilbake til resultat":"Hvorfor?";});
 el("theoryNext").addEventListener("click",()=>{theoryPage=(theoryPage+1)%4;renderTheory();});
 el("cinema").addEventListener("click",()=>{if(cinema){stopShot();setCinema(false);}else{if(comparing){comparing=false;el("compare").setAttribute("aria-pressed","false");renderScene();}setCinema(true);if(!playing)playShot();}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cinema){stopShot();setCinema(false);el("cinema").focus();}});
