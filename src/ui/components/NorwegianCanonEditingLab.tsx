@@ -1,5 +1,5 @@
 import { NorwegianCanonSpecialStudio } from "./NorwegianCanonSpecialStudio";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import { ORIGINAL_EDIT, moveEditingShot, editingOrderKey, type EditingLabKind, type EditingOrder, type EditingShot } from "../../core/norwegianCanonEditingLab";
 
@@ -11,8 +11,8 @@ const labels: Record<FilmWorkLanguage,Copy> = {
  fr:{title:"Table de montage interactive",note:"Déplacez trois images de storyboard originales. Les images restent identiques ; seul leur ordre change. Exercice inventé, sans remontage du film.",earlier:"Déplacer avant",later:"Déplacer après",reset:"Rétablir l’ordre initial",position:"Plan",opening:"Ouverture",ending:"Fin",chronology:{a:"Une lettre est écrite",b:"Une personne va vers la porte",c:"Un bureau vide"},suspense:{a:"Une empreinte inexpliquée",b:"Un visage neutre",c:"Un paysage vide"},chronologyFirst:{a:"Commencer par l’écriture établit une action avant ses suites.",b:"Commencer par le départ pose la question de ce qui le précède.",c:"Commencer par le bureau vide suggère une absence avant sa cause possible."},suspenseFirst:{a:"L’indice précède la réaction et invite à interpréter le visage en fonction de lui.",b:"Le visage vient en premier, invitant à chercher ce qui pourrait provoquer sa réaction.",c:"Le paysage vide établit un espace avant que le public sache quoi chercher."}},
  pt:{title:"Mesa de montagem interativa",note:"Mova três imagens originais de storyboard. As imagens mantêm-se iguais; só a ordem muda. Exercício inventado, não uma remontagem do filme.",earlier:"Mover para antes",later:"Mover para depois",reset:"Repor ordem inicial",position:"Plano",opening:"Abertura",ending:"Final",chronology:{a:"Uma carta é escrita",b:"Uma pessoa vai até à porta",c:"Uma secretária vazia"},suspense:{a:"Uma pegada inexplicada",b:"Um rosto neutro",c:"Uma paisagem vazia"},chronologyFirst:{a:"Começar pela escrita estabelece uma ação antes das suas consequências.",b:"Começar pela partida levanta a questão do que a precedeu.",c:"Começar pela secretária vazia sugere uma ausência antes da sua possível causa."},suspenseFirst:{a:"A pista precede a reação e convida a interpretar o rosto em função dela.",b:"O rosto vem primeiro, convidando a procurar o que pode provocar a reação.",c:"A paisagem vazia estabelece um espaço antes de o público saber o que procurar."}},
 };
-function ShotDrawing({kind,shot}:{kind:EditingLabKind;shot:EditingShot}) {
- return <svg viewBox="0 0 160 100" data-special-art={kind+":"+shot} aria-hidden="true" focusable="false">
+function ShotDrawing({kind,shot,preview=false}:{kind:EditingLabKind;shot:EditingShot;preview?:boolean}) {
+ return <svg viewBox="0 0 160 100" data-special-art={preview?undefined:kind+":"+shot} data-edit-preview-art={preview?shot:undefined} aria-hidden="true" focusable="false">
   <rect width="160" height="100" fill={kind==="chronology"?"#52635f":"#474f56"}/><path d="M0 0H160V7H0ZM0 93H160V100H0Z" fill="#242b2c"/>
   {kind==="chronology" ? (shot==="b" ? <>
    <path d="M0 100L57 66H110L160 100Z" fill="#a2957d"/><rect x="14" y="15" width="35" height="48" fill="#a8b6ad" stroke="#384947" strokeWidth="2"/><rect x="105" y="9" width="39" height="83" fill="#806c57" stroke="#c8b397" strokeWidth="3"/><circle cx="136" cy="51" r="2.5" fill="#e6d3a0"/>
@@ -31,23 +31,56 @@ function ShotDrawing({kind,shot}:{kind:EditingLabKind;shot:EditingShot}) {
   </>)}
  </svg>;
 }
+const previewLabels:Record<FilmWorkLanguage,{viewer:string;play:string;pause:string;previous:string;next:string;timeline:string;duration:string;reflection:string}> = {
+ nb:{viewer:"Forhåndsvisning",play:"Spill sekvens",pause:"Pause",previous:"Forrige",next:"Neste",timeline:"Klipptidslinje",duration:"4,5 sekunder · tre like lange bilder",reflection:"Faglig refleksjon"},
+ en:{viewer:"Preview",play:"Play sequence",pause:"Pause",previous:"Previous",next:"Next",timeline:"Editing timeline",duration:"4.5 seconds · three equal shots",reflection:"Craft reflection"},
+ fr:{viewer:"Aperçu",play:"Lire la séquence",pause:"Pause",previous:"Précédent",next:"Suivant",timeline:"Chronologie du montage",duration:"4,5 secondes · trois plans de même durée",reflection:"Réflexion sur le montage"},
+ pt:{viewer:"Pré-visualização",play:"Reproduzir sequência",pause:"Pausa",previous:"Anterior",next:"Seguinte",timeline:"Linha de montagem",duration:"4,5 segundos · três planos de igual duração",reflection:"Reflexão sobre a montagem"}
+};
+const SHOT_DURATION_MS=1500;
 export function NorwegianCanonEditingLab({kind,language}:{readonly kind:EditingLabKind;readonly language:FilmWorkLanguage}) {
  const [order,setOrder]=useState<EditingOrder>(ORIGINAL_EDIT);
+ const [cursor,setCursor]=useState(0);
+ const [playing,setPlaying]=useState(false);
+ const preview=previewLabels[language];
+ const activeShot=order[cursor]??order[0];
+ useEffect(()=>{
+   if(!playing)return;
+   const timer=window.setTimeout(()=>{
+     if(cursor===2)setPlaying(false);
+     else setCursor(cursor+1);
+   },SHOT_DURATION_MS);
+   return ()=>window.clearTimeout(timer);
+ },[playing,cursor]);
+ const seek=(index:number)=>{setPlaying(false);setCursor(Math.max(0,Math.min(2,index)));};
+ const changeOrder=(index:number,direction:-1|1)=>{seek(0);setOrder(old=>moveEditingShot(old,index,direction));};
+ const reset=()=>{seek(0);setOrder(ORIGINAL_EDIT);};
+ const startPreview=()=>{if(playing){setPlaying(false);return;}setCursor(0);setPlaying(true);};
  const ui=labels[language], shots=ui[kind], first=kind==="chronology"?ui.chronologyFirst:ui.suspenseFirst;
- return <details className="norwegian-editing-lab" data-editing-kind={kind}>
+ return <details className="norwegian-editing-lab" data-editing-kind={kind} onToggle={e=>{if(!e.currentTarget.open)setPlaying(false);}}>
   <summary>{ui.title}</summary>
-   <NorwegianCanonSpecialStudio title={ui.title} language={language}><p>{ui.note}</p>
+   <NorwegianCanonSpecialStudio title={ui.title} language={language} onModeChange={()=>setPlaying(false)}><p>{ui.note}</p>
+  <section className="norwegian-edit-preview" aria-label={preview.viewer} data-edit-preview-state={playing?"playing":"paused"}>
+   <div className="norwegian-edit-preview__screen" data-edit-preview-shot={activeShot}><ShotDrawing kind={kind} shot={activeShot} preview/><p aria-live="off">{ui.position} {cursor+1}/3 · {shots[activeShot]}</p></div>
+   <div className="norwegian-edit-preview__transport" role="group" aria-label={preview.viewer}>
+    <button type="button" data-edit-preview-prev disabled={cursor===0} onClick={()=>seek(cursor-1)}>{preview.previous}</button>
+    <button type="button" data-edit-preview-play onClick={startPreview}>{playing?preview.pause:preview.play}</button>
+    <button type="button" data-edit-preview-next disabled={cursor===2} onClick={()=>seek(cursor+1)}>{preview.next}</button>
+   </div>
+   <p className="norwegian-edit-preview__duration">{preview.duration}</p>
+  </section>
   <div className="norwegian-editing-lab__strip" data-editing-order={editingOrderKey(order)}>
-   {order.map((shot,index)=><div className="norwegian-editing-lab__shot" key={shot} data-shot={shot}>
+   {order.map((shot,index)=><div className="norwegian-editing-lab__shot" key={shot} data-shot={shot} data-editing-active={cursor===index?"true":"false"}>
     <ShotDrawing kind={kind} shot={shot}/>
+    <button type="button" className="norwegian-edit-preview__seek" data-edit-seek={index} aria-pressed={cursor===index} onClick={()=>seek(index)}>{ui.position} {index+1} · {shots[shot]}</button>
     <strong>{ui.position} {index+1} · {shots[shot]}</strong>
     <div className="norwegian-visual-lab__controls">
-     <button type="button" data-move="earlier" disabled={index===0} onClick={()=>setOrder(old=>moveEditingShot(old,index,-1))}>{ui.earlier}</button>
-     <button type="button" data-move="later" disabled={index===2} onClick={()=>setOrder(old=>moveEditingShot(old,index,1))}>{ui.later}</button>
+     <button type="button" data-move="earlier" disabled={index===0} onClick={()=>changeOrder(index,-1)}>{ui.earlier}</button>
+     <button type="button" data-move="later" disabled={index===2} onClick={()=>changeOrder(index,1)}>{ui.later}</button>
     </div>
    </div>)}
   </div>
-  <div className="norwegian-visual-lab__controls"><button type="button" data-editing-reset onClick={()=>setOrder(ORIGINAL_EDIT)}>{ui.reset}</button></div>
+  <div className="norwegian-visual-lab__controls"><button type="button" data-editing-reset onClick={reset}>{ui.reset}</button></div>
   <p className="norwegian-editing-lab__status" role="status" aria-live="polite">{ui.opening}: {shots[order[0]]}. {first[order[0]]} {ui.ending}: {shots[order[2]]}.</p>
  </NorwegianCanonSpecialStudio>
   </details>;
