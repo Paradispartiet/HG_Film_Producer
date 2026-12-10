@@ -1,7 +1,7 @@
 import { NORWEGIAN_STORYBOARD_ART, getNorwegianStoryboardArt } from "./norwegianCanonStoryboardArt.js";
 import { getNorwegianComparisonLab, comparisonLayout, NORWEGIAN_COMPARISON_LABS } from "./norwegianCanonComparisonLab.js";
 import { getNorwegianSoundLab, soundLabSamples, soundLabWav, soundLabCueStart, SOUND_LAB_RATE, SOUND_LAB_SECONDS } from "./norwegianCanonSoundLab.js";
-import { getNorwegianEditingLab, ORIGINAL_EDIT, moveEditingShot, editingOrderKey } from "./norwegianCanonEditingLab.js";
+import { getNorwegianEditingLab, ORIGINAL_EDIT, moveEditingShot, editingOrderKey, DEFAULT_EDITING_DURATIONS, changeEditingDuration, editingTimeline, editingTotalDuration, editingShotAtTime } from "./norwegianCanonEditingLab.js";
 import { getNorwegianLightLab, lightLabScene } from "./norwegianCanonLightLab.js";
 import { getNorwegianCameraLab, cameraLabScene } from "./norwegianCanonCameraLab.js";
 import { getNorwegianVisualLab, clampVisualLabFrame, motionPosition, timingState, VISUAL_LAB_FRAME_COUNT } from "./norwegianCanonVisualLab.js";
@@ -2887,4 +2887,21 @@ test("All 21 comparison labs have 63 distinct stable frame compositions",()=>{
  }
  assert.equal(seen.size,63);
  assert.equal(getNorwegianStoryboardArt("toString"),undefined);
+});
+
+test("Editing rhythm follows shot identity, with exact time boundaries and bounded durations",()=>{
+ const original=DEFAULT_EDITING_DURATIONS;
+ assert.equal(editingTotalDuration(ORIGINAL_EDIT,original),4500);
+ const changed=changeEditingDuration(original,"c",1);
+ assert.equal(original.c,1500);
+ assert.equal(changed.c,2000);
+ const order=moveEditingShot(ORIGINAL_EDIT,2,-1);
+ assert.equal(editingOrderKey(order),"acb");
+ assert.deepEqual(editingTimeline(order,changed),[{shot:"a",start:0,end:1500,duration:1500},{shot:"c",start:1500,end:3500,duration:2000},{shot:"b",start:3500,end:5000,duration:1500}]);
+ for(const [time,index] of [[-1,0],[0,0],[1499,0],[1500,1],[3499,1],[3500,2],[5000,2],[6000,2],[NaN,0]] as const)assert.equal(editingShotAtTime(order,changed,time),index);
+ let d=changed;for(let i=0;i<20;i++)d=changeEditingDuration(d,"a",-1);
+ assert.equal(d.a,500);assert.equal(changeEditingDuration(d,"a",-1),d);
+ for(let i=0;i<20;i++)d=changeEditingDuration(d,"c",1);
+ assert.equal(d.c,4000);assert.equal(changeEditingDuration(d,"c",1),d);
+ assert.equal(original.a,1500);
 });
