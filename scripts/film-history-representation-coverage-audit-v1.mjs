@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
 
 const EXPECTED_BASELINE_SHA = "cf7f7aad73ab56e304772e6bb2f3801737699aba";
 const EXPECTED_CORE = 614;
@@ -290,6 +291,33 @@ const atlas = buildAtlas();
 const atlasIds = new Set(atlas.scenarios.map((scenario) => scenario.id));
 const verifiedIds = buildVerifiedScenarioIds();
 
+// Cross-check the source-derived frozen inventory against actual runtime exports.
+// The public study catalogue may grow, but provisional studies cannot count as
+// verified representation evidence or modify the frozen core.
+const runtimeBundle = await build({
+  stdin: {
+    contents: 'export { getRepresentationAuditedFilmScenarios, getClassicFilmScenarios } from "./src/ui/data/filmScenarios.ts"; export { norwegianCanonExpansionDefinitions } from "./src/core/norwegianCanonExpansion.ts";',
+    resolveDir: root,
+    sourcefile: "representation-runtime-boundary.ts",
+    loader: "ts",
+  },
+  bundle: true, platform: "node", format: "esm", write: false, logLevel: "warning",
+});
+const runtime = await import("data:text/javascript;base64," + Buffer.from(runtimeBundle.outputFiles[0].text).toString("base64"));
+const actualCore = runtime.getRepresentationAuditedFilmScenarios();
+const publicCatalogue = runtime.getClassicFilmScenarios();
+const actualCoreIds = new Set(actualCore.map(s => s.id));
+const publicIds = new Set(publicCatalogue.map(s => s.id));
+const provisional = publicCatalogue.filter(s => !actualCoreIds.has(s.id));
+const expectedProvisionalIds = new Set(runtime.norwegianCanonExpansionDefinitions.map(d => d.id));
+assert(actualCore.length === EXPECTED_CORE && actualCoreIds.size === EXPECTED_CORE, "runtime audited core must contain exactly 614 unique cases");
+assert(sortedDifference(actualCoreIds, atlasIds).length === 0 && sortedDifference(atlasIds, actualCoreIds).length === 0, "source and runtime audited core inventories disagree");
+assert(sortedDifference(actualCoreIds, publicIds).length === 0, "public catalogue lost an audited core identity");
+assert(publicCatalogue.length === publicIds.size, "public catalogue has duplicate identities");
+assert(expectedProvisionalIds.size === 32 && provisional.length === 32, "expected 32 distinct provisional Norwegian film studies");
+assert(provisional.every(s => expectedProvisionalIds.has(s.id) && !verifiedIds.has(s.id) && s.status === "manual_norwegian_canon_case_needs_source_verification"), "provisional film studies must remain outside verified evidence");
+
+
 assert(atlas.scenarios.length === EXPECTED_CORE, `expected ${EXPECTED_CORE} runtime Atlas scenarios, found ${atlas.scenarios.length}`);
 assert(atlasIds.size === EXPECTED_CORE, `expected ${EXPECTED_CORE} unique runtime Atlas IDs, found ${atlasIds.size}`);
 assert(verifiedIds.size === EXPECTED_CORE, `expected ${EXPECTED_CORE} unique Production Verification IDs, found ${verifiedIds.size}`);
@@ -368,7 +396,9 @@ const summary = {
   baselineMainSha: contract.baseline.source_main_sha,
   core: {
     expected: EXPECTED_CORE,
-    runtimeAtlasScenarios: atlas.scenarios.length,
+    runtimeAtlasScenarios: actualCore.length,
+    publicStudyCatalogue: publicCatalogue.length,
+    provisionalNorwegianStudies: provisional.length,
     uniqueAtlasScenarioIds: atlasIds.size,
     uniqueProductionVerificationIds: verifiedIds.size,
     missingProductionVerification: missingProductionVerification.length,

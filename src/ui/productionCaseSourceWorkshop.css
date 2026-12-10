@@ -115,6 +115,65 @@
   }
 }
 
+.scenario-source-workshop__choice-impact {
+  padding: .65rem .75rem;
+  margin: .55rem 0 .75rem;
+  border-inline-start: 2px solid var(--accent, #588bc6);
+  background: var(--surface, rgba(125, 145, 160, .07));
+  border-radius: .35rem;
+  overflow-wrap: anywhere;
+}
+.scenario-source-workshop__impact-label {
+  display: block;
+  font-size: .83rem;
+  font-weight: 650;
+}
+.scenario-source-workshop__recommended {
+  margin-top: .65rem;
+  padding-top: .65rem;
+  border-top: 1px solid var(--border, rgba(130, 143, 157, .25));
+}
+
+.scenario-source-workshop__practical { margin-top: 1rem; padding: .75rem 0; border-top: 1px solid var(--border, rgba(130, 143, 157, .25)); overflow-wrap: anywhere; }
+.scenario-source-workshop__practical summary { cursor: pointer; font-weight: 600; }
+.scenario-source-workshop__practical p { line-height: 1.55; margin: .6rem 0 0; }
+
+.norwegian-visual-lab { margin-top: 1rem; border-top: 1px solid var(--border, rgba(130,143,157,.25)); padding-top: .8rem; overflow-wrap: anywhere; }
+.norwegian-visual-lab summary { cursor: pointer; font-weight: 650; }
+.norwegian-visual-lab__image { display: block; width: 100%; max-width: 38rem; height: auto; margin: .7rem 0; }
+.norwegian-visual-lab__controls { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+.norwegian-visual-lab__controls button { font: inherit; color: inherit; border: 1px solid var(--border, #778899); border-radius: .5rem; background: var(--surface, transparent); padding: .5rem .8rem; min-height: 44px; cursor: pointer; }
+.norwegian-visual-lab__controls button[aria-pressed="true"] { border-color: var(--accent, #588bc6); box-shadow: inset 0 -3px var(--accent, #588bc6); }
+.norwegian-visual-lab__controls button:disabled { opacity: .5; cursor: default; }
+.norwegian-visual-lab__controls button:focus-visible { outline: 2px solid var(--accent, #588bc6); outline-offset: 2px; }
+.norwegian-visual-lab__status { font-variant-numeric: tabular-nums; }
+
+.norwegian-camera-lab { margin-top: 1rem; border-top: 1px solid var(--border, rgba(130,143,157,.25)); padding-top: .8rem; overflow-wrap: anywhere; }
+.norwegian-camera-lab summary { cursor: pointer; font-weight: 650; }
+
+.norwegian-light-lab { margin-top: 1rem; border-top: 1px solid var(--border, rgba(130,143,157,.25)); padding-top: .8rem; overflow-wrap: anywhere; }
+.norwegian-light-lab summary { cursor: pointer; font-weight: 650; }
+
+.norwegian-editing-lab { margin-top: 1rem; border-top: 1px solid var(--border, rgba(130,143,157,.25)); padding-top: .8rem; overflow-wrap: anywhere; }
+.norwegian-editing-lab summary { cursor: pointer; font-weight: 650; }
+.norwegian-editing-lab__strip { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .65rem; }
+.norwegian-editing-lab__shot { min-width: 0; padding: .5rem; border: 1px solid var(--border,rgba(130,143,157,.35)); border-radius: .5rem; }
+.norwegian-editing-lab__shot svg { display: block; width: 100%; height: auto; margin-bottom: .5rem; border-radius: .3rem; }
+.norwegian-editing-lab__shot button { flex: 1 1 auto; }
+
+.norwegian-sound-lab { margin-top: 1rem; border-top: 1px solid var(--border, rgba(130,143,157,.25)); padding-top: .8rem; overflow-wrap: anywhere; }
+.norwegian-sound-lab summary { cursor: pointer; font-weight: 650; }
+
+.norwegian-comparison-lab { margin-top: 1rem; border-top: 1px solid var(--border,rgba(130,143,157,.25)); padding-top: .8rem; overflow-wrap:anywhere; }
+.norwegian-comparison-lab summary { cursor:pointer; font-weight:650; }
+.norwegian-comparison-lab__strip { display:flex; flex-wrap:wrap; gap:.5rem; align-items:flex-start; }
+.norwegian-comparison-lab__shot { flex-basis:0; min-width:min(100%,6rem); border:1px solid var(--border,rgba(130,143,157,.35)); border-radius:.45rem; padding:.35rem; }
+.norwegian-comparison-lab__shot svg { display:block; width:100%; height:auto; margin-bottom:.35rem; }
+.norwegian-comparison-lab__strip.is-overlap { gap:0; }
+.norwegian-comparison-lab__strip.is-overlap .norwegian-comparison-lab__shot + .norwegian-comparison-lab__shot { margin-inline-start:-.7rem; background:var(--panel-bg,#303d4b); position:relative; }
+
+.norwegian-comparison-lab__shot .norwegian-storyboard-art { aspect-ratio:16/9; border-radius:.25rem; background:#20252b; }
+
 /* Studio practice is a separate viewport, not an expanded workshop card. */
 .workshop-studio-launch{min-height:48px;padding:.65rem 1rem;font-size:1.05rem;background:#e9e6df;color:#17191d;border:0;border-radius:8px;margin:.5rem 0}
 .workshop-studio-dialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#101319;color:#f4f2ee;overflow:hidden}

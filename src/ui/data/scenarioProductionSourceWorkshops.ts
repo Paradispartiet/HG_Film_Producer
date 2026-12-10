@@ -1,3 +1,4 @@
+import { norwegianCanonSourceWorkshops } from "./scenarioProductionSourceWorkshopsNorwegianCanon.js";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage.js";
 import { postwarSourceWorkshops } from "./scenarioProductionSourceWorkshopsPostwar.js";
 
@@ -18,6 +19,8 @@ export type WorkshopSource = {
 export type WorkshopOption = {
   readonly id: string;
   readonly label: WorkshopText;
+  /** Optional hypothetical consequence in an editorial learning exercise, not historical evidence. */
+  readonly consequence?: WorkshopText;
 };
 export type WorkshopQuestion = {
   readonly id: string;
@@ -18385,7 +18388,8 @@ const workshops: readonly SourceBackedCaseWorkshop[] = [
       }
     ]
   },
-  ...postwarSourceWorkshops
+  ...postwarSourceWorkshops,
+  ...norwegianCanonSourceWorkshops
 ] as const;
 
 export const SOURCE_BACKED_CASE_WORKSHOPS: readonly SourceBackedCaseWorkshop[] = workshops;
