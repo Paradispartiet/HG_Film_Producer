@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { editorialCoverArchive } from "../data/editorialCoverArchive";
 import { getEditorialCoverPreview, type EditorialCoverPreview } from "../../core/editorialCoverPreview";
 import repriseCover from "../assets/filmcover/reprise_2006.svg";
 import thelmaCover from "../assets/filmcover/thelma_2017.svg";
@@ -191,6 +192,30 @@ const editorialAssets: Record<EditorialCoverPreview["asset"], string> = {
 };
 const editorialCredit = { nb: "Illustrasjon – ikke originalplakat", en: "Illustration – not an original poster", fr: "Illustration – pas une affiche originale", pt: "Ilustração – não é o cartaz original" } as const;
 
+const archiveHeading = {
+  nb: "Coverarkiv · filmer uten ordinær katalogoppføring",
+  en: "Cover archive · films without a standard catalogue entry",
+  fr: "Archives des illustrations · films sans fiche au catalogue",
+  pt: "Arquivo de ilustrações · filmes sem ficha no catálogo",
+} satisfies Record<FilmWorkLanguage, string>;
+
+function EditorialCoverArchive({ language }: { language: FilmWorkLanguage }) {
+  return <details>
+    <summary>{archiveHeading[language]} ({editorialCoverArchive.length})</summary>
+    <div className="film-guide-grid">
+      {editorialCoverArchive.map(({ title, year, src }) => (
+        <figure key={src} className="film-guide-card">
+          <span className="film-guide-editorial-cover">
+            <img src={src} alt="" width={683} height={1024} loading="lazy" />
+            <small>{editorialCredit[language]}</small>
+          </span>
+          <figcaption>{title} ({year})</figcaption>
+        </figure>
+      ))}
+    </div>
+  </details>;
+}
+
 function EditorialCover({ cover, language }: { cover: EditorialCoverPreview; language: FilmWorkLanguage }) {
   const [failed, setFailed] = useState(false);
   if (failed) return null;
@@ -250,5 +275,6 @@ export function FilmInfoCatalogue({ scenarios, language, onOpen }: { readonly sc
    </button>; })}</div>
    {!matches.length && <p>{ui.noResults}</p>}
    {matches.length > limit && <button type="button" className="filmverket-secondary-action" onClick={() => setLimit(n => n + 48)}>{ui.more}</button>}
+   {editorialPreviewEnabled && <EditorialCoverArchive language={language} />}
  </section>;
 }
