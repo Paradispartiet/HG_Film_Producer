@@ -286,6 +286,59 @@ async function check(browser, language, item) {
       await soundPanel.locator('[data-sound-variant="a"]').click();
       assert.equal(await status.getAttribute("data-sound-selected"),"a");
     }
+    const focusedPanel=kind?lab:cameraKind?cameraPanel:lightKind?lightPanel:editingKind?editingPanel:soundKind?soundPanel:null;
+    if(focusedPanel){
+      const opener=focusedPanel.locator("[data-special-studio-open]");
+      const dialog=focusedPanel.locator("dialog.norwegian-special-studio");
+      await opener.click();
+      await dialog.waitFor({state:"visible"});
+      assert.equal(await dialog.evaluate(node=>node.open),true,label+": special studio open");
+      assert.equal(await focusedPanel.locator("[data-special-art]").count(),editingKind?3:1,label+": single experiment instance");
+      if(kind){
+        await dialog.locator('[data-frame-jump="7"]').click();
+        assert.equal(await dialog.locator("[data-frame]").getAttribute("data-frame"),"7");
+        assert.equal(await dialog.locator('[data-frame-jump="7"]').getAttribute("aria-pressed"),"true");
+        await dialog.locator('[data-variant="b"]').click();
+        assert.equal(await dialog.locator("[data-frame]").getAttribute("data-frame"),"7");
+        await dialog.locator('[data-action="reset"]').click();
+      }
+      if(cameraKind || lightKind){
+        const prefix=cameraKind?"camera":"light";
+        await dialog.locator('[data-'+prefix+'-variant="b"]').click();
+        assert.equal(await dialog.locator('[data-'+prefix+'-selected]').getAttribute("data-"+prefix+"-selected"),"b");
+      }
+      if(editingKind){
+        await dialog.locator('[data-shot="c"] [data-move="earlier"]').click();
+        assert.equal(await dialog.locator("[data-editing-order]").getAttribute("data-editing-order"),"acb");
+      }
+      if(soundKind){
+        assert.equal(await dialog.locator("audio").getAttribute("src"),null,label+": no automatic playback");
+        await dialog.locator('[data-sound-variant="b"]').click();
+        await dialog.locator("[data-sound-play]").click();
+        assert.ok((await dialog.locator("audio").getAttribute("src"))?.startsWith("data:audio/wav;base64,"));
+      }
+      const modalWidth=await dialog.evaluate(node=>({client:node.clientWidth,scroll:node.scrollWidth}));
+      assert.ok(modalWidth.scroll<=modalWidth.client+2,label+": focused special studio horizontal overflow");
+      if(language==="nb") await dialog.screenshot({path:resolve(REPORT_DIR,label+"-special-studio-review.png"),timeout:10000,animations:"disabled"});
+      await dialog.locator("[data-special-studio-close]").click();
+      await dialog.waitFor({state:"detached"});
+      assert.equal(await opener.evaluate(node=>document.activeElement===node),true,label+": special studio focus restored");
+      if(kind) assert.equal(await focusedPanel.locator("[data-frame]").getAttribute("data-frame"),"0");
+      if(cameraKind || lightKind){
+        const prefix=cameraKind?"camera":"light";
+        assert.equal(await focusedPanel.locator('[data-'+prefix+'-selected]').getAttribute("data-"+prefix+"-selected"),"b");
+        await focusedPanel.locator('[data-'+prefix+'-variant="a"]').click();
+      }
+      if(editingKind){
+        assert.equal(await focusedPanel.locator("[data-editing-order]").getAttribute("data-editing-order"),"acb");
+        await focusedPanel.locator("[data-editing-reset]").click();
+      }
+      if(soundKind){
+        assert.equal(await focusedPanel.locator("audio").getAttribute("src"),null,label+": audio stopped on close");
+        assert.equal(await focusedPanel.locator("[data-sound-phase]").getAttribute("data-sound-phase"),"ready");
+        await focusedPanel.locator('[data-sound-variant="a"]').click();
+      }
+    }
     const comparisonData = comparison.getNorwegianComparisonLab(item.workshop.scenarioId);
     const comparisonPanel = panel.locator(".norwegian-comparison-lab");
     assert.equal(await comparisonPanel.count(), comparisonData ? 1 : 0, label + ": comparison lab scope");
