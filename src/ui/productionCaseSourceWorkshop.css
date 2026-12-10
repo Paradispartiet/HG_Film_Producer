@@ -261,3 +261,25 @@
  .norwegian-studio__body { padding:.75rem; gap:.55rem; }
  .norwegian-studio__versions button { flex:1 1 0; min-width:0; overflow-wrap:anywhere; padding:.55rem; }
 }
+
+/* Editing studio: monitor plus functional transport and editable timeline. */
+.norwegian-edit-preview,.norwegian-edit-preview__seek { display:none; }
+.norwegian-special-studio .norwegian-edit-preview { display:grid; gap:.6rem; min-width:0; }
+.norwegian-edit-preview__screen { background:#080e16; border:1px solid #526173; border-radius:.65rem; overflow:hidden; }
+.norwegian-edit-preview__screen svg { display:block; width:100%; height:auto; max-height:40vh; }
+.norwegian-edit-preview__screen p { margin:0; padding:.65rem; background:#192532; text-align:center; font-weight:650; overflow-wrap:anywhere; }
+.norwegian-edit-preview__transport { display:grid; grid-template-columns:1fr 1.5fr 1fr; gap:.5rem; }
+.norwegian-edit-preview__transport button { min-width:0; overflow-wrap:anywhere; }
+.norwegian-edit-preview__duration { margin:0; text-align:center; color:#b7c7d6; }
+.norwegian-special-studio .norwegian-edit-preview__seek { display:block; width:100%; text-align:left; padding:.4rem; overflow-wrap:anywhere; }
+.norwegian-special-studio .norwegian-editing-lab__shot > strong { display:none; }
+.norwegian-special-studio .norwegian-editing-lab__shot[data-editing-active="true"] { outline:2px solid #8bc7ff; outline-offset:-2px; }
+.norwegian-special-studio .norwegian-editing-lab__shot svg { max-height:15vh; object-fit:contain; }
+@media (min-width:760px) and (max-height:850px) {
+ .norwegian-special-studio__body:has(.norwegian-edit-preview) { max-width:82rem; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:start; }
+ .norwegian-special-studio__body:has(.norwegian-edit-preview)>p,.norwegian-special-studio__body:has(.norwegian-edit-preview)>.norwegian-visual-lab__controls { grid-column:1/-1; }
+ .norwegian-special-studio__body:has(.norwegian-edit-preview) .norwegian-editing-lab__strip { grid-template-columns:1fr; gap:.4rem; }
+ .norwegian-special-studio__body:has(.norwegian-edit-preview) .norwegian-editing-lab__shot { display:grid; grid-template-columns:30% minmax(0,1fr); align-items:center; gap:.3rem .5rem; }
+ .norwegian-special-studio__body:has(.norwegian-edit-preview) .norwegian-editing-lab__shot svg { grid-row:1/3; margin:0; max-height:12vh; }
+ .norwegian-special-studio__body:has(.norwegian-edit-preview) .norwegian-editing-lab__shot .norwegian-visual-lab__controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
