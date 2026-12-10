@@ -341,7 +341,7 @@ async function run(browser, spec) {
       const financeDisclosure = page.locator(".shoot-panel details.shoot-budget-details");
       const monitor = financeDisclosure.locator(".shoot-budget-monitor");
       if (days === 0) assert.equal(await financeDisclosure.getAttribute("open"), null, "Finances are secondary, collapsed by default");
-      if (!(await monitor.isVisible())) await financeDisclosure.locator("summary").click();
+      if (!(await monitor.isVisible())) await financeDisclosure.locator(":scope > summary").click();
       await monitor.waitFor({ state: "visible" });
       const previousActualSpend = days === 0 ? 0
         : (await readSaved(page)).projects[0].shootDayResults
@@ -746,6 +746,14 @@ async function run(browser, spec) {
     await awaitSaved(page, "releaseResult");
     const completedFilm = (await readSaved(page)).projects[0];
     const spentOnPreparation = completedFilm.preProductionResult.budgetPriority.investmentCost;
+    const finance=completedFilm.releaseResult.productionFinance;
+    assert.ok(finance,"Release saves a production finance breakdown");
+    assert.equal(finance.shootCost,completedFilm.shootResult.shootEvaluation.totalCostSpent);
+    assert.equal(finance.shootOverrun,Math.max(0,finance.shootCost-finance.baseBudget));
+    assert.equal(finance.additionalProductionSpend,finance.shootOverrun+spentOnPreparation+(completedFilm.preProductionResult.contractPremium??0));
+    const revenue=completedFilm.releaseResult.revenueResult;
+    assert.equal(revenue.netRevenue,revenue.grossRevenue-finance.fundingRequired-revenue.distributionCost,"Shoot overrun and extras appear once in final P&L");
+    assert.equal(finance.fundingGap,Math.max(0,finance.fundingRequired-finance.startingCash));
     const postSpend = completedFilm.postProductionResult.postProductionEvaluation.totalCost;
     assert.ok(completedFilm.releaseResult.filmResult.budgetSpent >= spentOnPreparation + postSpend,
       "Pre-production investment must flow into film expenses at release");

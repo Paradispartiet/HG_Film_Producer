@@ -1,3 +1,5 @@
+import {calculateProductionFinance} from "../../core/studioCareerProductionFinance";
+import {ProductionFinancePanel} from "./ProductionFinancePanel";
 import {PersonalStrategyPerspectives} from "./PersonalStrategyPerspectives";
 import { useMemo, useState } from "react";
 import {assignProductionEvent} from "../../core/studioCareerDynamicEvents";
@@ -208,6 +210,7 @@ export function ShootPanel({
       <details className="shoot-budget-details">
         <summary>{producerCopy.budgetSummary}</summary>
         <ShootBudgetMonitor position={budgetPosition} />
+        <ProductionFinancePanel estimate finance={calculateProductionFinance({startingCash:projectContext.studioState.money,baseBudget:preparation.projectState.budget,shootCost:(budgetPosition.projected??budgetPosition.actual).spent+(budgetPosition.projected??budgetPosition.actual).unfilmedPlannedCost,preparationCost:preProductionResult.budgetPriority?.investmentCost??0,contractPremium:preProductionResult.contractPremium??0})}/>
       </details>
       {earlierDays.length > 0 && (
         <details className="shoot-prior-days">

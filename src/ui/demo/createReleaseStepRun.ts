@@ -1,3 +1,4 @@
+import {calculateProductionFinance,type ProductionFinance} from "../../core/studioCareerProductionFinance.js";
 import awardsJson from "../../../data/film/awards.json";
 import audienceSegmentsJson from "../../../data/film/audience_segments.json";
 import criticProfilesJson from "../../../data/film/critic_profiles.json";
@@ -60,6 +61,7 @@ export interface ReleaseStepChoices {
 export interface ReleaseStepOptions extends ReleaseSeedData {}
 
 export interface ReleaseStepResult {
+  readonly productionFinance?:ProductionFinance;
   readonly choices: ReleaseStepChoices;
   readonly filmResult: FilmResult;
   readonly releasePlan: ReleasePlan;
@@ -89,11 +91,13 @@ export function createReleaseStepResult(
   const strategy = requireItem(releaseData.releaseStrategies, choices.releaseStrategyId, "release strategy");
   const festival = requireItem(releaseData.festivals, choices.festivalId, "festival");
   const project = preProductionResult.projectState;
+  const releasePlan: ReleasePlan = {...createReleasePlan(project,strategy),festivalSubmissionIds:[festival.id]};
+  const productionFinance=calculateProductionFinance({startingCash:projectContext.studioState.money,baseBudget:project.budget,shootCost:shootResult.shootEvaluation.totalCostSpent,preparationCost:preProductionResult.budgetPriority?.investmentCost??0,contractPremium:preProductionResult.contractPremium??0,marketingCost:releasePlan.marketingBudget});
   const filmResult = calculateFilmResult(
     project,
     preProductionResult.teamEvaluation,
     postProductionResult.postProductionEvaluation,
-    (preProductionResult.budgetPriority?.investmentCost ?? 0)+(preProductionResult.contractPremium??0)
+    productionFinance.additionalProductionSpend
   );
   const releaseStrategyScore = scoreReleaseStrategy(
     project,
@@ -102,10 +106,6 @@ export function createReleaseStepResult(
     postProductionResult.postProductionEvaluation
   );
   const festivalSubmissionResult = submitToFestival(project, filmResult, festival);
-  const releasePlan: ReleasePlan = {
-    ...createReleasePlan(project, strategy),
-    festivalSubmissionIds: [festival.id]
-  };
   const reviewResults = selectCritics(project.genreId)
     .map((critic) => generateReviewResult(
       project,
@@ -115,7 +115,7 @@ export function createReleaseStepResult(
     ));
   const audienceResults = selectAudiences(project.genreId, strategy)
     .map((segment) => generateAudienceResult(project, filmResult, segment, strategy));
-  const revenueResult = calculateReleaseRevenue(project, releasePlan, strategy, audienceResults, (preProductionResult.budgetPriority?.investmentCost ?? 0)+(preProductionResult.contractPremium??0));
+  const revenueResult = calculateReleaseRevenue(project, releasePlan, strategy, audienceResults, productionFinance.additionalProductionSpend);
   const awardsOutcome = resolveAwardsOutcome(
     project,
     filmResult,
@@ -136,6 +136,7 @@ export function createReleaseStepResult(
 
   return {
     choices,
+    productionFinance,
     filmResult,
     releasePlan,
     releaseStrategyScore,
