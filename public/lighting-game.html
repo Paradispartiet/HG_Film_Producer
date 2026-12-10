@@ -181,7 +181,7 @@ const environments=[
 function fallback3d(){renderer3d=null;setMode=false;el("game").setAttribute("data-set","false");el("setWorkspace").hidden=true;el("openSet").hidden=true;environment=0;el("environment").value="0";el("environment").hidden=true;el("studioBrand").hidden=false;el("scene3d").hidden=true;el("cameraImage").removeAttribute("aria-hidden");el("game").setAttribute("data-renderer","svg");}
 function init3d(){if(new URLSearchParams(window.location.search).get("renderer")!=="3d")return;try{renderer3d=window.FilmWorkScene3D.create(el("scene3d"));el("scene3d").hidden=false;el("cameraImage").setAttribute("aria-hidden","true");el("game").setAttribute("data-renderer","webgl");el("environment").hidden=false;el("studioBrand").hidden=true;}catch{fallback3d();}}
 function sceneRecipe(t=0,animate=false,capture=false){const active=comparing?[null,null,null]:choices;const cam=comparing?[null,null,null]:camera;const index=(values,value)=>Math.max(0,values.indexOf(value));const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;return {environment,...(setMode&&setState&&!comparing?{manualSet:1,...setState}:{}),direction:index(["side","front","back"],active[0]),softness:active[1]==="soft"?1:0,fillLight:active[2]==="high"?.12:active[2]==="low"?.85:.45,power:(comparing?70:intensity)/100,shot:index(["room","close","detail"],cam[0]),composition:cam[1]==="left"?1:cam[1]==="right"?-1:0,movement:animate&&(!reduced||capture)?index(["static","push","pull"],cam[2]):0,acting:animate&&(!reduced||capture)?index(["still","glance","recoil"],performanceChoice[0]):0,time:animate&&!reduced?t:0};}
-function draw3d(t=0,animate=false){if(!renderer3d)return;try{renderer3d.draw(sceneRecipe(t,animate));}catch{fallback3d();}}
+function draw3d(t=0,animate=false){if(!renderer3d)return;try{renderer3d.draw(sceneRecipe(t,animate),{playback:animate&&t<1});}catch{fallback3d();}}
 let theoryPage=0,cinema=false;
 const frameNames={room:"HALVNÆRT",close:"NÆRBILDE",detail:"DETALJ"};
 function stopAudio(){
@@ -238,12 +238,12 @@ function playShot(){
  const move=camera[2]||"static",acting=performanceChoice[0]||"still",sound=performanceChoice[1]||"silence";
  playing=true;el("playShot").textContent="Stopp";el("playProgress").hidden=false;
  startAudio(sound);
- let began=null;
+ let began=null,lastFrame=-Infinity;
  function tick(now){
   if(!playing)return;
   if(began===null)began=now;
   const t=Math.min(1,(now-began)/(duration*1000));
-  applyMotion(t,move,acting);el("playProgress").value=t;
+  if(now-lastFrame>=1000/24||t===1){applyMotion(t,move,acting);lastFrame=now;}el("playProgress").value=t;
   if(t<1)raf=requestAnimationFrame(tick);else{raf=0;playing=false;stopAudio();el("playShot").textContent="Spill igjen";el("feedback").textContent="Scenen er ferdig.";}
  }
  raf=requestAnimationFrame(tick);
