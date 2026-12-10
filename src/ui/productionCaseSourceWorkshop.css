@@ -222,3 +222,42 @@
 .norwegian-special-studio__frames button[aria-pressed="true"] { outline:2px solid var(--accent,#8bc7ff); outline-offset:-2px; }
 @media (min-width:720px) { .norwegian-special-studio__frames { grid-template-columns:repeat(12,minmax(0,1fr)); } }
 @media (max-width:520px) { .norwegian-special-studio__body .norwegian-editing-lab__strip { grid-template-columns:1fr; } }
+
+/* Keep the exit in sight, and prioritize the experiment over the surrounding text.
+   Short viewports use two columns; tall or narrow viewports keep a single column.
+   Overflow remains available for zoomed text and long localized labels. */
+.norwegian-studio { color-scheme:dark; }
+.norwegian-studio__header { position:sticky; top:0; z-index:2; background:#111923; padding-inline-start:max(1rem,env(safe-area-inset-left)); padding-inline-end:max(1rem,env(safe-area-inset-right)); }
+.norwegian-studio__header button { flex-shrink:0; }
+.norwegian-studio__header h4 { min-width:0; overflow-wrap:anywhere; }
+.norwegian-studio__body { min-width:0; }
+.norwegian-studio__timeline button { flex:1 1 0; }
+.norwegian-studio__timeline svg { max-height:clamp(55px,13vh,135px); object-fit:contain; }
+.norwegian-studio__note { opacity:.85; }
+.norwegian-studio .norwegian-visual-lab__controls button { background:#263342; border-color:#718297; }
+.norwegian-studio .norwegian-visual-lab__controls button[aria-pressed="true"] { background:#29465e; border-color:#8bc7ff; }
+@media (min-width:760px) and (max-height:850px) {
+ .norwegian-storyboard-studio__body {
+   grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+   grid-template-areas:"versions versions" "viewer timeline" "navigation timeline" "reflection-toggle reflection-toggle" "reflection reflection" "note note";
+   align-items:start; gap:.6rem 1rem; padding:1rem;
+ }
+ .norwegian-storyboard-studio__body .norwegian-studio__versions { grid-area:versions; }
+ .norwegian-storyboard-studio__body .norwegian-studio__viewer { grid-area:viewer; }
+ .norwegian-storyboard-studio__body .norwegian-studio__viewer svg { max-height:42vh; }
+ .norwegian-storyboard-studio__body .norwegian-studio__navigation { grid-area:navigation; }
+ .norwegian-storyboard-studio__body .norwegian-studio__timeline { grid-area:timeline; flex-direction:column; gap:.4rem; }
+ .norwegian-storyboard-studio__body .norwegian-studio__timeline button { flex:1 0 auto; flex-direction:row; align-items:center; gap:.6rem; }
+ .norwegian-storyboard-studio__body .norwegian-studio__timeline svg { width:44%; flex-shrink:0; max-height:14vh; }
+ .norwegian-storyboard-studio__body .norwegian-studio__timeline.is-overlap button + button { margin-inline-start:0; margin-top:-.3rem; }
+ .norwegian-storyboard-studio__body .norwegian-studio__reflection-toggle { grid-area:reflection-toggle; }
+ .norwegian-storyboard-studio__body .norwegian-studio__reflection { grid-area:reflection; }
+ .norwegian-storyboard-studio__body .norwegian-studio__note { grid-area:note; }
+ .norwegian-special-studio__body { gap:.5rem; padding:1rem; }
+ .norwegian-special-studio__body > .norwegian-visual-lab__image { max-height:35vh; }
+}
+@media (max-width:520px) {
+ .norwegian-studio__header { padding-block:.55rem; padding-top:max(.55rem,env(safe-area-inset-top)); gap:.5rem; }
+ .norwegian-studio__body { padding:.75rem; gap:.55rem; }
+ .norwegian-studio__versions button { flex:1 1 0; min-width:0; overflow-wrap:anywhere; padding:.55rem; }
+}
