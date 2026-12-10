@@ -314,6 +314,32 @@ async function check(browser, language, item) {
           if(comparisonData.mode==="mix") assert.equal(await wave.getAttribute("data-art-wave"),String(expected.level));
         }
       }
+      const studio=comparisonPanel.locator("dialog.norwegian-studio");
+      await comparisonPanel.locator("[data-studio-open]").click();
+      assert.equal(await studio.evaluate(node=>node.open),true,label+": focused studio opened");
+      assert.equal(await studio.locator("[data-studio-reflection-text]").count(),0,label+": reflection initially hidden");
+      for(const variant of ["b","a"]){
+        await studio.locator('[data-studio-variant="'+variant+'"]').click();
+        const expected=comparison.comparisonLayout(comparisonData.mode,variant);
+        assert.equal(await studio.locator("[data-studio-order]").getAttribute("data-studio-order"),expected.order.join(""));
+        assert.equal(await studio.locator("[data-studio-shot]").getAttribute("data-studio-shot"),String(expected.order[0]));
+        assert.ok(await studio.locator("[data-studio-prev]").isDisabled());
+        await studio.locator("[data-studio-next]").click();
+        assert.equal(await studio.locator("[data-studio-shot]").getAttribute("data-studio-shot"),String(expected.order[1]));
+        await studio.locator('[data-studio-frame="'+expected.order.at(-1)+'"]').click();
+        assert.equal(await studio.locator("[data-studio-shot]").getAttribute("data-studio-shot"),String(expected.order.at(-1)));
+        assert.ok(await studio.locator("[data-studio-next]").isDisabled());
+      }
+      await studio.locator("[data-studio-reflection]").click();
+      assert.equal((await studio.locator("[data-studio-reflection-text]").textContent()).trim(),comparisonData.copy[language].reflection);
+      await studio.locator("[data-studio-reflection]").click();
+      assert.equal(await studio.locator("[data-studio-reflection-text]").count(),0);
+      const modalWidth=await studio.evaluate(node=>({client:node.clientWidth,scroll:node.scrollWidth}));
+      assert.ok(modalWidth.scroll<=modalWidth.client+2,label+": studio horizontal overflow");
+      if(language==="nb") await studio.screenshot({path:resolve(REPORT_DIR,label+"-studio-review.png"),timeout:10000,animations:"disabled"});
+      await studio.locator("[data-studio-close]").click();
+      assert.equal(await studio.evaluate(node=>node.open),false,label+": focused studio closed");
+      assert.equal(await comparisonPanel.locator("[data-studio-open]").evaluate(node=>document.activeElement===node),true,label+": focus restored");
     }
     const specialArt=panel.locator("[data-special-art]");
     if(kind || cameraKind || lightKind || editingKind || soundKind){
