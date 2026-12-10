@@ -586,6 +586,77 @@
         "https://www.loc.gov/item/93504516/"
       ],
       "note": "Official archive record again shows only webpage/image, no video; prior uncertainty remains."
+    },
+    {
+      "id": "scenario_pather_panchali_1955",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "free",
+      "urls": [
+        "https://watch.plex.tv/movie/pather-panchali-1955",
+        "https://watch.plex.tv/no/on-demand/category/history",
+        "https://semerfilm.no/movie/5801",
+        "https://streampassport.com/movie/pather-panchali-1955/no"
+      ],
+      "note": "124 min; direct Plex title page offers free viewing, Plex Norwegian history on-demand catalogue lists this title as free; Norwegian Semerfilm and StreamPassport corroborate Plex access. No authenticated playback or subtitle check."
+    },
+    {
+      "id": "scenario_atlantis_1913",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.stumfilm.dk/stumfilm/streaming/film/atlantis",
+        "https://letterboxd.com/cinemateketdk/list/available-to-watch-on-stumfilmdk/",
+        "https://ace-film.eu/stumfilm-free-streaming-platform/",
+        "https://kertemindebibliotekerne.dk/netbiblioteket/film-og-musik/stumfilm"
+      ],
+      "note": "Cinemateket's recent list explicitly lists Atlantis among free films; ACE confirms title and public libraries confirm free access without login. Exact provider URL still inaccessible from this review; retain catalogue-only until player and territory verified."
+    },
+    {
+      "id": "scenario_the_great_train_robbery_1903",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.loc.gov/item/00694220",
+        "https://www.loc.gov/free-to-use/public-domain-films-from-the-national-film-registry/"
+      ],
+      "note": "Official LOC public-domain film list and digital video metadata corroborate free archive route, but incomplete viewing copy/print documented; exact digital transfer not independently verified complete."
+    },
+    {
+      "id": "scenario_the_gleaners_and_i_2000",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://web.playpilot.com/no/movie/samlerne-og-jeg-ppti8MT/",
+        "https://tvguide-web.lab.vg.no/medvirkende/agnes-varda",
+        "https://tv.apple.com/no/movie/samlerne-og-jeg/umc.cmc.3qj9adp1971hrh357ymk05pi0?l=nb"
+      ],
+      "note": "Cineast free guide and VG Filmoteket listing, no individual loan URL; Apple title page lists no Norwegian subtitles, no affirmative purchase control in retrieved text. Existing Telia paid route retained."
+    },
+    {
+      "id": "scenario_fish_tank_2009",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://filmsok.no/film/fish-tank-2009/",
+        "https://www.filmweb.no/streamingguide/film/82633",
+        "https://europeanscreen.com/titles/fish-tank/"
+      ],
+      "note": "Norwegian guide checked Nov 30 shows Cineasterna and Rakuten; older Filmweb says no offer; European Screen lists regional services but exact Norwegian provider link absent."
+    },
+    {
+      "id": "scenario_mean_streets_1973",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://sofatid.no/t/film/203"
+      ],
+      "note": "Norway guide reports Blockbuster rental/purchase and no free access. Exact direct provider link not found; prior Plex conflict remains."
     }
   ]
 }
