@@ -341,7 +341,7 @@ async function run(browser, spec) {
       const financeDisclosure = page.locator(".shoot-panel details.shoot-budget-details");
       const monitor = financeDisclosure.locator(".shoot-budget-monitor");
       if (days === 0) assert.equal(await financeDisclosure.getAttribute("open"), null, "Finances are secondary, collapsed by default");
-      if (!(await monitor.isVisible())) await financeDisclosure.locator("summary").click();
+      if (!(await monitor.isVisible())) await financeDisclosure.locator(":scope > summary").click();
       await monitor.waitFor({ state: "visible" });
       const previousActualSpend = days === 0 ? 0
         : (await readSaved(page)).projects[0].shootDayResults
