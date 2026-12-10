@@ -25,7 +25,7 @@ function snapshot({id,title,briefId,clips,takes,mix,screened,createdAt,careerPro
  if(typeof title!=="string"||!title.trim()||title.trim().length>60)throw Error("Gi filmen en tittel på 1–60 tegn.");
  const b=briefs.find(b=>b.id===briefId);if(!b)throw Error("Velg et regioppdrag.");
  const model=root.FilmWorkEditing;
- const valid=model.normalize(clips);if(valid.length!==clips.length)throw Error("Ugyldig tidslinje");
+ const valid=model.validate(clips,takes);
  const used=root.FilmWorkTakes.normalize(takes).filter(t=>valid.some(c=>c.source===t.id));
  const ev=evidence(valid,used,mix,screened,briefId);
  if(!Object.values(ev.checks).every(Boolean))throw Error("Fullfør oppdraget før du leverer.");
@@ -34,10 +34,17 @@ function snapshot({id,title,briefId,clips,takes,mix,screened,createdAt,careerPro
 function read(storage){
  const raw=storage.getItem(KEY);if(raw===null)return [];
  const list=JSON.parse(raw);if(!Array.isArray(list))throw Error("Ugyldig portefølje");
- return list.filter(f=>f&&f.version===1&&typeof f.id==="string"&&typeof f.title==="string"&&Array.isArray(f.clips)&&Array.isArray(f.takes)&&f.mix&&briefs.some(b=>b.id===f.briefId)).slice(0,LIMIT);
+ if(list.length>LIMIT)throw Error("Porteføljen overstiger lagringsgrensen.");
+ const ids=new Set();
+ return list.map(f=>{
+  if(!f||f.version!==1||!Array.isArray(f.takes)||!f.mix||typeof f.mix!=="object"||ids.has(f.id))throw Error("En arkivert film er ugyldig. Porteføljen er beholdt.");
+  const result=snapshot({...f,screened:true});
+  if(f.duration!==result.duration)throw Error("Arkivert spilletid stemmer ikke. Porteføljen er beholdt.");
+  ids.add(result.id);return result;
+ });
 }
 function deliver(storage,film){
- const list=read(storage);if(list.length>=LIMIT)throw Error("Porteføljen er full.");
+ film=snapshot({...film,screened:true});const list=read(storage);if(list.length>=LIMIT)throw Error("Porteføljen er full.");
  const sig=signature(film.clips,film.takes,film.mix);
  if(list.some(f=>f.id===film.id||(f.briefId===film.briefId&&signature(f.clips,f.takes,f.mix)===sig)))throw Error("Denne versjonen er allerede levert.");
  storage.setItem(KEY,JSON.stringify([...list,film]));return film;
