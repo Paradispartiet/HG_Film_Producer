@@ -318,6 +318,15 @@ async function check(browser, language, item) {
         await dialog.locator("[data-edit-preview-next]").click();
         assert.equal(await screen.getAttribute("data-edit-preview-shot"),"b");
         assert.ok(await dialog.locator("[data-edit-preview-next]").isDisabled());
+        await dialog.locator('[data-shot="c"] [data-edit-duration="longer"]').click();
+        assert.equal(await dialog.locator('[data-shot="c"] [data-edit-duration-ms]').getAttribute("data-edit-duration-ms"),"2000");
+        assert.equal(await transport.getAttribute("data-edit-total-ms"),"5000");
+        await dialog.locator('[data-edit-ruler="c"]').click();
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"c");
+        assert.equal(await transport.getAttribute("data-edit-elapsed-ms"),"1500");
+        await dialog.locator("[data-edit-scrub]").evaluate(node=>{const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set;setter.call(node,"3500");node.dispatchEvent(new Event("input",{bubbles:true}));node.dispatchEvent(new Event("change",{bubbles:true}));});
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"b");
+        await dialog.locator('[data-edit-seek="0"]').click();
         await dialog.locator("[data-edit-preview-play]").click();
         assert.equal(await transport.getAttribute("data-edit-preview-state"),"playing");
         assert.equal(await screen.getAttribute("data-edit-preview-shot"),"a");
