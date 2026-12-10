@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import {
   getSourceBackedCaseWorkshop,
   isBestSupportedWorkshopOption,
   type SourceBackedCaseWorkshop,
+  type WorkshopQuestion,
 } from "../data/scenarioProductionSourceWorkshops";
 import "../productionCaseSourceWorkshop.css";
 
@@ -56,22 +58,75 @@ const candidateFeedback: Record<FilmWorkLanguage, { readonly supported: string; 
   pt: { supported: "Escolha recomendada neste exercício provisório", reconsider: "Considerar a escolha recomendada neste exercício provisório" },
 };
 
+const studioCopy = {
+  nb: { open:"Prøv i filmstudioet", start:"Start øvelsen", close:"Tilbake til verkstedet", note:"Praktisk forsøk med en generell modellscene, ikke en gjenskaping av filmen. Øvelsen er på norsk og endrer ikke verkstedsvaret ditt." },
+  en: { open:"Try in the film studio", start:"Start practice", close:"Return to workshop", note:"Practice on a generic model scene, not a reconstruction of the film. The pilot is in Norwegian and does not change your workshop answer." },
+  fr: { open:"Essayer au studio", start:"Commencer", close:"Retour à l’atelier", note:"Exercice sur une scène générique, sans reconstitution du film. Le prototype est en norvégien et ne modifie pas votre réponse." },
+  pt: { open:"Experimentar no estúdio", start:"Iniciar exercício", close:"Voltar à oficina", note:"Exercício numa cena genérica, não uma reconstrução do filme. O protótipo está em norueguês e não altera a sua resposta." },
+} as const;
+
+function StudioPractice({question, language, onClose}: {
+  question: WorkshopQuestion;
+  language: FilmWorkLanguage;
+  onClose: () => void;
+}) {
+  const modal = useRef<HTMLDialogElement>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  const [started, setStarted] = useState(false);
+  const ui = studioCopy[language];
+  useEffect(() => {
+    const dialog = modal.current;
+    const previous = document.activeElement;
+    dialog?.showModal();
+    const receive = (event: MessageEvent) => {
+      if (event.origin === window.location.origin && frame.current && event.source === frame.current.contentWindow
+          && event.data?.type === "filmwork-practice-close") closeRef.current();
+    };
+    window.addEventListener("message", receive);
+    return () => {
+      window.removeEventListener("message", receive);
+      if (dialog?.open) dialog.close();
+      if (previous instanceof HTMLElement) previous.focus();
+    };
+  }, []);
+  return createPortal(
+    <dialog ref={modal} className="workshop-studio-dialog" aria-label={ui.open}
+      onCancel={event => { event.preventDefault(); onClose(); }}>
+      {started ? (
+        <iframe ref={frame} title={ui.open} src={`${import.meta.env.BASE_URL}lighting-game.html?renderer=3d&practice=${question.area}`} />
+      ) : (
+        <div className="workshop-studio-intro">
+          <h2>{ui.open}</h2>
+          <p>{question.prompt[language]}</p>
+          <p className="workshop-studio-note">{ui.note}</p>
+          <button type="button" onClick={() => setStarted(true)}>{ui.start}</button>
+          <button type="button" onClick={onClose}>{ui.close}</button>
+        </div>
+      )}
+    </dialog>, document.body);
+}
+
 export function ScenarioProductionSourceWorkshop({
   scenarioId,
   language,
   workshopOverride,
+  enableStudioPractice = false,
   savedSelections,
   onSelectOption,
 }: {
   readonly scenarioId: string;
   readonly language: FilmWorkLanguage;
   readonly workshopOverride?: SourceBackedCaseWorkshop;
+  readonly enableStudioPractice?: boolean;
   readonly savedSelections?: Readonly<Record<string, string>>;
   readonly onSelectOption?: (questionId: string, optionId: string) => void;
 }) {
   const workshop = workshopOverride ?? getSourceBackedCaseWorkshop(scenarioId);
   const [localSelections, setSelections] = useState<Record<string, string>>({});
   const selections = savedSelections ?? localSelections;
+  const [practice, setPractice] = useState<WorkshopQuestion | null>(null);
   if (!workshop) return null;
   const ui = copy[language];
   const feedback = workshopOverride ? candidateFeedback[language] : ui;
@@ -95,6 +150,7 @@ export function ScenarioProductionSourceWorkshop({
             <article className="scenario-source-workshop__question" key={question.id}>
               <div className="scenario-source-workshop__number">{index + 1} / {workshop.questions.length}</div>
               <h5>{question.prompt[language]}</h5>
+              {enableStudioPractice && (question.area === "camera" || question.area === "sound") && <button type="button" className="workshop-studio-launch" onClick={() => setPractice(question)}>{studioCopy[language].open}</button>}
               <div className="scenario-source-workshop__choices" role="group" aria-label={question.prompt[language]}>
                 {question.options.map((option) => (
                   <button
@@ -130,6 +186,7 @@ export function ScenarioProductionSourceWorkshop({
         })}
       </div>
       <p className="scenario-source-workshop__caveat">{ui.caveat}</p>
+      {practice && <StudioPractice question={practice} language={language} onClose={() => setPractice(null)} />}
     </section>
   );
 }
