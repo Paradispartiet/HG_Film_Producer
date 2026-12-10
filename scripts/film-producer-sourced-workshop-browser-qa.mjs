@@ -323,6 +323,11 @@ async function check(browser, language, item) {
       await dialog.locator("[data-special-studio-close]").click();
       await dialog.waitFor({state:"detached"});
       assert.equal(await opener.evaluate(node=>document.activeElement===node),true,label+": special studio focus restored");
+      await opener.click();
+      await dialog.waitFor({state:"visible"});
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({state:"detached"});
+      assert.equal(await opener.evaluate(node=>document.activeElement===node),true,label+": special Escape focus restored");
       if(kind) assert.equal(await focusedPanel.locator("[data-frame]").getAttribute("data-frame"),"0");
       if(cameraKind || lightKind){
         const prefix=cameraKind?"camera":"light";
@@ -393,6 +398,27 @@ async function check(browser, language, item) {
       await studio.locator("[data-studio-close]").click();
       assert.equal(await studio.evaluate(node=>node.open),false,label+": focused studio closed");
       assert.equal(await comparisonPanel.locator("[data-studio-open]").evaluate(node=>document.activeElement===node),true,label+": focus restored");
+      await comparisonPanel.locator("[data-studio-open]").click();
+      await studio.waitFor({state:"visible"});
+      const originalViewport=page.viewportSize();
+      if(originalViewport){
+        try {
+          await page.setViewportSize({width:1024,height:768});
+          const landscape=await studio.evaluate(node=>{
+            const header=node.querySelector(".norwegian-studio__header");
+            const viewer=node.querySelector(".norwegian-studio__viewer");
+            const timeline=node.querySelector(".norwegian-studio__timeline");
+            return {client:node.clientWidth,scroll:node.scrollWidth,viewerRight:viewer.getBoundingClientRect().right,timelineLeft:timeline.getBoundingClientRect().left,sticky:getComputedStyle(header).position};
+          });
+          assert.ok(landscape.scroll<=landscape.client+2,label+": landscape horizontal overflow");
+          assert.ok(landscape.viewerRight<=landscape.timelineLeft+2,label+": landscape split workspace");
+          assert.equal(landscape.sticky,"sticky");
+          if(language==="nb") await studio.screenshot({path:resolve(REPORT_DIR,label+"-studio-landscape-review.png"),timeout:10000,animations:"disabled"});
+        } finally { await page.setViewportSize(originalViewport); }
+      }
+      await page.keyboard.press("Escape");
+      await studio.waitFor({state:"hidden"});
+      assert.equal(await comparisonPanel.locator("[data-studio-open]").evaluate(node=>document.activeElement===node),true,label+": storyboard Escape focus restored");
     }
     const specialArt=panel.locator("[data-special-art]");
     if(kind || cameraKind || lightKind || editingKind || soundKind){
