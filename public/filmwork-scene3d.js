@@ -8,7 +8,9 @@ void main(){gl_Position=vec4(a,0.,1.);}
 const fragment=`
 precision highp float;
 uniform vec2 resolution;
-uniform float direction, softness, fillLight, power, shot, composition, movement, acting, time;
+uniform float direction, softness, fillLight, power, shot, composition, movement, time;
+uniform float headTurn, headTilt, breath, blink, recoil, eyeLook, browLift;
+vec2 rot2(vec2 p,float a){float c=cos(a),s=sin(a);return vec2(c*p.x-s*p.y,s*p.x+c*p.y);}
 float ell(vec3 p,vec3 r){return (length(p/r)-1.)*min(min(r.x,r.y),r.z);}
 float boxS(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
 vec2 nearer(vec2 a,vec2 b){return a.x<b.x?a:b;}
@@ -33,45 +35,51 @@ vec2 scene(vec3 p){
  hit=nearer(hit,vec2(boxS(p-vec3(-2.48,2.,-4.22),vec3(.025,.85,.035)),3.));
  hit=nearer(hit,vec2(boxS(p-vec3(-1.32,2.,-4.22),vec3(.025,.85,.035)),3.));
  // Character: articulated head and torso, not a screen-space sprite.
- float reaction=smoothstep(.24,.42,time);
  vec3 a=p;
- a.x+=acting>1.5?.08*reaction:0.;
- a.z+=acting>1.5?.13*reaction:0.;
- a.y-=.007*sin(time*12.);
+ float weight=smoothstep(.40,1.45,p.y);
+ a.x+=recoil*.07*weight;
+ a.z+=recoil*.11*weight;
+ a.xy=rot2(a.xy-vec2(0.,.42),-recoil*.035*weight)+vec2(0.,.42);
  // Conservative actor bounds: avoid evaluating fine facial geometry on distant rays.
  float bound=boxS(a-vec3(0.,1.,0.),vec3(.74,1.08,.48));
  if(bound>.16)return nearer(hit,vec2(bound,5.));
- float jacket=ell(a-vec3(0.,.94,0.),vec3(.40,.56,.235));
- jacket=blendS(jacket,ell(a-vec3(-.34,.98,0.),vec3(.15,.39,.19)),.12);
- jacket=blendS(jacket,ell(a-vec3(.34,.98,0.),vec3(.15,.39,.19)),.12);
+ vec3 torso=a;torso.y-=breath*.008;torso.z-=breath*.012;
+ float jacket=ell(torso-vec3(0.,.94,0.),vec3(.40,.56,.235));
+ jacket=blendS(jacket,ell(torso-vec3(-.34,.98,0.),vec3(.15,.39,.19)),.12);
+ jacket=blendS(jacket,ell(torso-vec3(.34,.98,0.),vec3(.15,.39,.19)),.12);
  hit=nearer(hit,vec2(jacket,5.));
  hit=nearer(hit,vec2(ell(a-vec3(-.14,.33,0.),vec3(.16,.35,.17)),13.));
  hit=nearer(hit,vec2(ell(a-vec3(.14,.33,0.),vec3(.16,.35,.17)),13.));
+ // Rotate the face around the neck; keep torso and feet planted.
+ vec3 head=a-vec3(0.,1.42,0.);
+ head.xz=rot2(head.xz,-headTurn);
+ head.xy=rot2(head.xy,-headTilt);
+ head+=vec3(0.,1.42,0.);
  float skin=ell(a-vec3(0.,1.38,.01),vec3(.115,.20,.115));
- skin=blendS(skin,ell(a-vec3(0.,1.67,.018),vec3(.218,.285,.208)),.035);
- skin=blendS(skin,ell(a-vec3(0.,1.48,.085),vec3(.154,.135,.157)),.048);
- skin=blendS(skin,ell(a-vec3(0.,1.65,.213),vec3(.039,.069,.061)),.022);
- skin=blendS(skin,ell(a-vec3(0.,1.61,.25),vec3(.043,.025,.037)),.018);
+ skin=blendS(skin,ell(head-vec3(0.,1.67,.018),vec3(.218,.285,.208)),.035);
+ skin=blendS(skin,ell(head-vec3(0.,1.48,.085),vec3(.154,.135,.157)),.048);
+ skin=blendS(skin,ell(head-vec3(0.,1.65,.213),vec3(.039,.069,.061)),.022);
+ skin=blendS(skin,ell(head-vec3(0.,1.61,.25),vec3(.043,.025,.037)),.018);
  for(int i=0;i<2;i++){
   float signX=float(i)*2.-1.;
-  skin=blendS(skin,ell(a-vec3(signX*.16,1.61,.096),vec3(.053,.075,.105)),.028);
-  skin=blendS(skin,ell(a-vec3(signX*.217,1.66,.01),vec3(.031,.072,.043)),.018);
+  skin=blendS(skin,ell(head-vec3(signX*.16,1.61,.096),vec3(.053,.075,.105)),.028);
+  skin=blendS(skin,ell(head-vec3(signX*.217,1.66,.01),vec3(.031,.072,.043)),.018);
  }
  hit=nearer(hit,vec2(skin,6.));
  // Hair cap and brows.
- hit=nearer(hit,vec2(ell(a-vec3(0.,1.85,-.012),vec3(.232,.153,.227)),7.));
+ hit=nearer(hit,vec2(ell(head-vec3(0.,1.85,-.012),vec3(.232,.153,.227)),7.));
  for(int i=0;i<2;i++){
   float x=float(i)*.17-.085;
-  hit=nearer(hit,vec2(ell(a-vec3(x,1.721,.210),vec3(.051,.016,.017)),8.));
-  float look=acting>.5&&acting<1.5?.013*reaction:0.;
-  hit=nearer(hit,vec2(ell(a-vec3(x+look,1.721,.225),vec3(.016,.015,.010)),9.));
-  hit=nearer(hit,vec2(ell(a-vec3(x,1.755,.211),vec3(.055,.012,.014)),7.));
+  float opening=max(.09,1.-blink);
+  hit=nearer(hit,vec2(ell(head-vec3(x,1.721,.210),vec3(.051,.016*opening,.017)),8.));
+  if(blink<.72)hit=nearer(hit,vec2(ell(head-vec3(x+eyeLook*.013,1.721,.225),vec3(.016,.015*opening,.010)),9.));
+  hit=nearer(hit,vec2(ell(head-vec3(x,1.755+browLift*.015,.211),vec3(.055,.012,.014)),7.));
  }
- hit=nearer(hit,vec2(ell(a-vec3(0.,1.548,.205),vec3(.067,.011,.012)),10.));
+ hit=nearer(hit,vec2(ell(head-vec3(0.,1.548-browLift*.008,.205),vec3(.067,.011+browLift*.005,.012)),10.));
  // Jacket lapels and central shirt.
  hit=nearer(hit,vec2(boxS(a-vec3(0.,1.14,.23),vec3(.105,.19,.012)),11.));
- vec3 lapel=a-vec3(sign(a.x)*.145,1.19,.205);
- lapel.x+=sign(a.x)*lapel.y*.36;
+ vec3 lapel=torso-vec3(sign(torso.x)*.145,1.19,.205);
+ lapel.x+=sign(torso.x)*lapel.y*.36;
  hit=nearer(hit,vec2(boxS(lapel,vec3(.047,.19,.025)),14.));
  return hit;
 }
@@ -133,16 +141,25 @@ void main(){
  gl_FragColor=vec4(col,1.);
 }
 `;
+function poseAt(time,acting){
+ const t=Math.max(0,Math.min(1,Number.isFinite(time)?time:0));
+ const smooth=(a,b)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x);};
+ const pulse=(a,b,c,d)=>smooth(a,b)*(1-smooth(c,d));
+ const glance=acting===1?smooth(.23,.43)*(1-.58*smooth(.74,.98)):0;
+ const recoil=acting===2?smooth(.25,.34)*(1-.62*smooth(.43,.86)):0;
+ const blink=Math.max(pulse(.11,.125,.137,.158),pulse(.61,.625,.637,.655),acting===2?pulse(.25,.263,.28,.31):0);
+ return {headTurn:glance*.24,headTilt:-recoil*.09,breath:Math.sin(t*Math.PI*4)*.6,blink,recoil,eyeLook:glance,browLift:recoil*.9+glance*.18};
+}
 function create(canvas){
  const gl=canvas.getContext("webgl",{alpha:false,antialias:false,preserveDrawingBuffer:true});
  if(!gl)throw Error("WebGL unavailable");
  function compile(kind,source){const sh=gl.createShader(kind);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;}
  const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  gl.useProgram(program);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(program,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
- const keys=["direction","softness","fillLight","power","shot","composition","movement","acting","time"];const loc=Object.fromEntries(keys.map(k=>[k,gl.getUniformLocation(program,k)]));
+ const keys=["direction","softness","fillLight","power","shot","composition","movement","time","headTurn","headTilt","breath","blink","recoil","eyeLook","browLift"];const loc=Object.fromEntries(keys.map(k=>[k,gl.getUniformLocation(program,k)]));
  const res=gl.getUniformLocation(program,"resolution");
- function draw(state){if(gl.isContextLost())throw Error("WebGL context lost");const w=480,h=270;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.uniform2f(res,w,h);for(const k of keys)gl.uniform1f(loc[k],state[k]||0);gl.drawArrays(gl.TRIANGLES,0,3);}
+ function draw(state){if(gl.isContextLost())throw Error("WebGL context lost");const w=480,h=270;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.uniform2f(res,w,h);const frame={...state,...poseAt(state.time,state.acting)};for(const k of keys)gl.uniform1f(loc[k],Number.isFinite(frame[k])?frame[k]:0);gl.drawArrays(gl.TRIANGLES,0,3);}
  return {draw};
 }
-window.FilmWorkScene3D={create};
+window.FilmWorkScene3D={create,poseAt};
 })();
