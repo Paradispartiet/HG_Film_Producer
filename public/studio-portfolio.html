@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Mine filmer · FilmWork</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101319;color:#f2f0ea;font:18px/1.35 system-ui,sans-serif}button,a,input,select{font:inherit;color:inherit}button,a,select,input{min-height:44px}button,a,select{border:1px solid #505965;border-radius:8px;background:#262d36;padding:8px 12px}button,a{cursor:pointer;touch-action:manipulation}a{text-decoration:none;display:inline-flex;align-items:center}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],.primary{background:#eae5da;color:#17191d;border-color:#eae5da;font-weight:650}[hidden]{display:none!important}:focus-visible{outline:3px solid #94bfff;outline-offset:3px}
+main{height:100vh;height:100dvh;max-width:1050px;margin:auto;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:12px;overflow:hidden}
+header,.tabs,.nav,.filmnav{display:flex;align-items:center;gap:8px;justify-content:space-between}header strong{font-size:clamp(21px,3vw,30px)}.tabs button{flex:1}.view{min-height:0;display:grid;align-content:center;gap:10px}h1{font-size:clamp(26px,4vw,44px);line-height:1.05;margin:0}p{margin:0}#brief{max-width:100%;width:100%;background:#252b34}#title{width:100%;background:#1c222a;border:1px solid #505965;border-radius:8px;padding:8px 10px}
+.checks{display:grid;gap:4px}.check{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #353c46;font-size:16px}.check span:last-child{color:#adb7c3;white-space:nowrap}.check[data-ok=true] span:last-child{color:#a9d4b5}.nav{flex-wrap:wrap}.nav a{flex:1;justify-content:center}.status{color:#c0c8d2;font-size:15px;min-height:20px}.filmnav button{min-width:54px}.film-card{display:grid;gap:10px;background:#20252d;padding:20px;border-radius:12px}.film-card strong{font-size:clamp(24px,4vw,40px);overflow-wrap:anywhere}.film-card p{color:#c0c8d2}.poster{aspect-ratio:16/6;background:radial-gradient(ellipse at 55% 40%,#6d685b,#292e37 46%,#11151c 80%);display:grid;place-items:center;border-radius:8px}.poster span{font-size:clamp(32px,6vw,72px);color:#e9e0cc}footer{font-size:14px;color:#adb7c3}
+@media(max-width:480px){main{gap:7px;padding:8px}.view{gap:7px}button,a,select,input{font-size:16px;padding:6px 8px}.check{font-size:14px;padding:5px 0}.film-card{padding:12px}header strong{font-size:21px}.status,footer{font-size:13px}}
+@media(max-height:500px){main{gap:6px}.view{overflow:auto;align-content:start}.check{padding:3px 0}.nav a{min-height:40px}}
+</style></head><body><main>
+<header><a href="./?studio=1#/">‹ Filmstudio</a><strong>Mine filmer</strong><span id="progress">0 / 3</span></header>
+<div class="tabs"><button id="missionTab" aria-pressed="true">Regioppdrag</button><button id="filmsTab" aria-pressed="false">Portefølje</button></div>
+<section id="mission" class="view">
+<h1 id="briefTitle"></h1><p id="briefDesc"></p><select id="brief" aria-label="Regioppdrag"></select>
+<div id="checks" class="checks"></div>
+<label for="title">Filmens tittel</label><input id="title" maxlength="60" placeholder="Gi filmen et navn">
+<button id="deliver" class="primary" disabled>Lever privat film</button>
+<div class="nav"><a id="toSet" href="./lighting-game.html?renderer=3d&from=hub">Filmsett</a><a href="./editing-room.html">Klipp</a><a href="./editing-room.html?room=sound">Lyd</a><a href="./editing-room.html?room=cinema">Kino</a></div>
+<p class="status" id="status" role="status"></p></section>
+<section id="films" class="view" hidden><h1>Portefølje</h1><p id="empty">Ingen filmer levert ennå.</p><article id="filmCard" class="film-card" hidden><div class="poster" aria-hidden="true"><span>FW</span></div><strong id="filmTitle"></strong><p id="filmInfo"></p><p id="filmLink"></p><a id="watch" href="#">Vis filmen i kinoen</a></article><div class="filmnav" id="filmNav" hidden><button id="prev" aria-label="Forrige film">←</button><span id="filmCount"></span><button id="next" aria-label="Neste film">→</button></div></section>
+<footer>Privat på denne enheten · virtuelle filmscener · ingen offentlig publisering</footer>
+</main><script src="./filmwork-takes.js"></script><script src="./filmwork-editing.js"></script><script src="./filmwork-sound.js"></script><script src="./filmwork-portfolio.js"></script><script>
+"use strict";
+const p=FilmWorkPortfolio,m=FilmWorkEditing,s=FilmWorkSound,el=id=>document.getElementById(id);
+let takes=[],clips=[],mix=null,screened=false,films=[],index=0,briefId=p.briefs[0].id,career=null;
+try{
+ takes=FilmWorkTakes.read(localStorage);m.setTakes(takes);
+ const raw=localStorage.getItem("filmwork-editing-pilot-v1");clips=raw===null?m.initial():m.normalize(JSON.parse(raw));
+ const audio=localStorage.getItem("filmwork-sound-pilot-v1");mix=audio===null?null:s.normalize(JSON.parse(audio));
+ screened=localStorage.getItem("filmwork-screening-v1")===p.signature(clips,takes,mix);
+ films=p.read(localStorage);
+ const old=localStorage.getItem("filmwork-active-brief-v1");if(p.briefs.some(b=>b.id===old))briefId=old;
+ const run=JSON.parse(localStorage.getItem("hg-film-producer-career-run-v1"));if(run?.version===1&&Array.isArray(run.projects)){const project=run.projects.at(-1);if(typeof project?.id==="string")career={id:project.id,title:project.run?.project?.title};}
+}catch{el("status").textContent="Noen lokale data kunne ikke leses.";}
+for(const b of p.briefs){const o=document.createElement("option");o.value=b.id;o.textContent=b.title;el("brief").append(o);}el("brief").value=briefId;
+function renderMission(){
+ const b=p.briefs.find(b=>b.id===briefId),ev=p.evidence(clips,takes,mix,screened,briefId);
+ el("briefTitle").textContent=b.title;el("briefDesc").textContent=b.description+" Bruk "+["fabrikken","leiligheten","nattkorridoren"][b.environment]+".";
+ el("toSet").href="./lighting-game.html?renderer=3d&from=hub&environment="+b.environment;
+ const items=[["Minst to egne opptak i riktig miljø",ev.checks.capture],["To ulike utsnitt · 4–24 sekunder",ev.checks.edit],["Lydmiks lagret",ev.checks.sound],["Hele filmen gjennomgått i kino",ev.checks.screened]];
+ el("checks").replaceChildren();for(const [text,ok] of items){const row=document.createElement("div");row.className="check";row.dataset.ok=String(ok);const label=document.createElement("span"),value=document.createElement("span");label.textContent=text;value.textContent=ok?"✓ Ferdig":"Gjenstår";row.append(label,value);el("checks").append(row);}
+ el("deliver").disabled=!Object.values(ev.checks).every(Boolean)||!el("title").value.trim();const prog=p.progress(films);el("progress").textContent=prog.completed.length+" / "+prog.total;
+}
+function showFilms(){el("mission").hidden=true;el("films").hidden=false;el("missionTab").setAttribute("aria-pressed","false");el("filmsTab").setAttribute("aria-pressed","true");renderFilms();}
+function renderFilms(){const film=films[index];el("filmCard").hidden=!film;el("empty").hidden=!!film;el("filmNav").hidden=!film;if(!film)return;el("filmTitle").textContent=film.title;el("filmInfo").textContent=film.duration.toFixed(1).replace(".",",")+" sekunder · "+film.clips.length+" klipp · "+p.briefs.find(b=>b.id===film.briefId).title;el("filmLink").textContent=film.careerProjectId?"Tilknyttet et eksisterende karriereprosjekt":"Selvstendig studioøvelse";el("watch").href="./editing-room.html?room=cinema&film="+encodeURIComponent(film.id);el("filmCount").textContent=(index+1)+" / "+films.length;el("prev").disabled=index===0;el("next").disabled=index===films.length-1;}
+el("brief").addEventListener("change",()=>{briefId=el("brief").value;try{localStorage.setItem("filmwork-active-brief-v1",briefId);}catch{}renderMission();});el("title").addEventListener("input",renderMission);
+el("deliver").addEventListener("click",()=>{try{const f=p.snapshot({id:"film-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10),title:el("title").value,briefId,clips,takes,mix,screened,createdAt:new Date().toISOString(),careerProjectId:career?.id});p.deliver(localStorage,f);films=p.read(localStorage);index=films.length-1;renderMission();showFilms();}catch(e){el("status").textContent=e.message;}});
+el("filmsTab").addEventListener("click",showFilms);el("missionTab").addEventListener("click",()=>{el("films").hidden=true;el("mission").hidden=false;el("filmsTab").setAttribute("aria-pressed","false");el("missionTab").setAttribute("aria-pressed","true");renderMission();});el("prev").addEventListener("click",()=>{index=Math.max(0,index-1);renderFilms();});el("next").addEventListener("click",()=>{index=Math.min(films.length-1,index+1);renderFilms();});
+renderMission();
+</script></body></html>
