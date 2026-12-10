@@ -3,11 +3,15 @@ import test from "node:test";
 import { editorialCoverPreview, getEditorialCoverPreview } from "./editorialCoverPreview.js";
 import { mergeNorwegianCanonExpansion } from "./norwegianCanonExpansion.js";
 
-test("each preview has exactly one matching Norwegian canon identity", () => {
+test("Norwegian pilot identities match the canon; all preview IDs and assets are unique", () => {
   const canon = mergeNorwegianCanonExpansion([]);
-  assert.equal(new Set(editorialCoverPreview.map(c => c.filmId)).size, 3);
+  assert.equal(editorialCoverPreview.length, 25);
+  assert.equal(new Set(editorialCoverPreview.map(c => c.filmId)).size, 25);
+  assert.equal(new Set(editorialCoverPreview.map(c => c.asset)).size, 25);
+  const norwegianIds = new Set(["scenario_reprise_2006", "scenario_thelma_2017", "scenario_the_innocents_2021"]);
+  assert.equal(editorialCoverPreview.filter(c => norwegianIds.has(c.filmId)).length, 3);
   for (const cover of editorialCoverPreview) {
-    assert.equal(canon.filter(f => f.id === cover.filmId && f.film.year === cover.year).length, 1);
+    if (norwegianIds.has(cover.filmId)) assert.equal(canon.filter(f => f.id === cover.filmId && f.film.year === cover.year).length, 1);
     assert.equal(getEditorialCoverPreview(cover.filmId, cover.year, false, true), cover);
     assert.equal(cover.kind, "editorial-illustration");
   }

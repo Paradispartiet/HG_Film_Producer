@@ -4,9 +4,54 @@ import repriseCover from "../assets/filmcover/reprise_2006.svg";
 import thelmaCover from "../assets/filmcover/thelma_2017.svg";
 import innocentsCover from "../assets/filmcover/the_innocents_2021.svg";
 
+import editorialAsset0 from "../assets/filmcover/no_country_for_old_men_2007.svg";
+import editorialAsset1 from "../assets/filmcover/the_lives_of_others_2006.svg";
+import editorialAsset2 from "../assets/filmcover/a_separation_2011.svg";
+import editorialAsset3 from "../assets/filmcover/atlantics_2019.svg";
+import editorialAsset4 from "../assets/filmcover/brokeback_mountain_2005.svg";
+import editorialAsset5 from "../assets/filmcover/son_of_saul_2015.svg";
+import editorialAsset6 from "../assets/filmcover/the_new_world_2005.svg";
+import editorialAsset7 from "../assets/filmcover/the_social_network_2010.svg";
+import editorialAsset8 from "../assets/filmcover/there_will_be_blood_2007.svg";
+import editorialAsset9 from "../assets/filmcover/the_tree_of_life_2011.svg";
+import editorialAsset10 from "../assets/filmcover/a_hero_2021.svg";
+import editorialAsset11 from "../assets/filmcover/about_dry_grasses_2023.svg";
+import editorialAsset12 from "../assets/filmcover/all_we_imagine_as_light_2024.svg";
+import editorialAsset13 from "../assets/filmcover/anatomy_of_a_fall_2023.svg";
+import editorialAsset14 from "../assets/filmcover/anora_2024.svg";
+import editorialAsset15 from "../assets/filmcover/broker_2022.svg";
+import editorialAsset16 from "../assets/filmcover/drive_my_car_2021.svg";
+import editorialAsset17 from "../assets/filmcover/emilia_perez_2024.svg";
+import editorialAsset18 from "../assets/filmcover/fallen_leaves_2023.svg";
+import editorialAsset19 from "../assets/filmcover/flee_2021.svg";
+import editorialAsset20 from "../assets/filmcover/memoria_2021.svg";
+import editorialAsset21 from "../assets/filmcover/nomadland_2020.svg";
+
 const editorialPreviewEnabled = import.meta.env.VITE_FILMCOVER_EDITORIAL_PREVIEW === "1";
 const editorialAssets: Record<EditorialCoverPreview["asset"], string> = {
   reprise_2006: repriseCover, thelma_2017: thelmaCover, the_innocents_2021: innocentsCover,
+  no_country_for_old_men_2007: editorialAsset0,
+  the_lives_of_others_2006: editorialAsset1,
+  a_separation_2011: editorialAsset2,
+  atlantics_2019: editorialAsset3,
+  brokeback_mountain_2005: editorialAsset4,
+  son_of_saul_2015: editorialAsset5,
+  the_new_world_2005: editorialAsset6,
+  the_social_network_2010: editorialAsset7,
+  there_will_be_blood_2007: editorialAsset8,
+  the_tree_of_life_2011: editorialAsset9,
+  a_hero_2021: editorialAsset10,
+  about_dry_grasses_2023: editorialAsset11,
+  all_we_imagine_as_light_2024: editorialAsset12,
+  anatomy_of_a_fall_2023: editorialAsset13,
+  anora_2024: editorialAsset14,
+  broker_2022: editorialAsset15,
+  drive_my_car_2021: editorialAsset16,
+  emilia_perez_2024: editorialAsset17,
+  fallen_leaves_2023: editorialAsset18,
+  flee_2021: editorialAsset19,
+  memoria_2021: editorialAsset20,
+  nomadland_2020: editorialAsset21,
 };
 const editorialCredit = { nb: "Illustrasjon – ikke originalplakat", en: "Illustration – not an original poster", fr: "Illustration – pas une affiche originale", pt: "Ilustração – não é o cartaz original" } as const;
 
