@@ -402,7 +402,7 @@ if(practice){
  if(window.parent!==window){backLink.addEventListener("click",e=>{e.preventDefault();stopShot();window.parent.postMessage({type:"filmwork-practice-close"},location.origin);});}
 }
 if(!practice&&params.get("from")==="hub"){const link=document.querySelector(".top a");link.href="./?studio=1#/";link.textContent="‹ Filmstudio";link.setAttribute("aria-label","Tilbake til filmstudioet");}
-init3d();render();
+init3d();if(renderer3d&&!practice&&params.has("environment")){const requested=Number(params.get("environment"));if(Number.isInteger(requested)&&requested>=0&&requested<environments.length){environment=requested;el("environment").value=String(requested);}}render();
 </script>
 </body>
 </html>
