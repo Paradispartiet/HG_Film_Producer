@@ -11,17 +11,25 @@ function setTakes(takes){const list=root.FilmWorkTakes?root.FilmWorkTakes.normal
 const LIMIT=6, SOURCE_LENGTH=6, MIN=.5;
 const quantize=x=>Math.round(x*2)/2;
 const bounded=(x,min,max)=>Math.max(min,Math.min(max,quantize(x)));
-function normalize(input){
+function normalize(input,available=sources){
  if(!Array.isArray(input))return [];
  const seen=new Set();
- return input.filter(c=>c&&typeof c.id==="string"&&c.id.length<=80&&sources.some(s=>s.id===c.source)&&Number.isFinite(c.start)&&Number.isFinite(c.end)).slice(0,LIMIT).flatMap(c=>{
+ return input.filter(c=>c&&typeof c.id==="string"&&c.id.length<=80&&available.some(s=>s.id===c.source)&&Number.isFinite(c.start)&&Number.isFinite(c.end)).slice(0,LIMIT).flatMap(c=>{
   if(seen.has(c.id))return [];seen.add(c.id);
   const start=bounded(c.start,0,SOURCE_LENGTH-MIN),end=bounded(c.end,start+MIN,SOURCE_LENGTH);
   return [{id:c.id,source:c.source,start,end}];
  });
 }
 function initial(){return [{id:"a",source:"wide",start:0,end:3},{id:"b",source:"reaction",start:1,end:4},{id:"c",source:"detail",start:1.5,end:3.5}];}
+function validate(input,takes){
+ const available=[...stock,...(root.FilmWorkTakes?.normalize(takes)||[])];
+ if(!Array.isArray(input))throw Error('Ugyldig tidslinje.');
+ const clean=normalize(input,available);
+ if(clean.length!==input.length||clean.some((c,i)=>c.id!==input[i].id||c.source!==input[i].source||c.start!==input[i].start||c.end!==input[i].end))throw Error('Tidslinjen inneholder ugyldige eller manglende opptak.');
+ return clean;
+}
 function trim(clips,id,edge,delta){
+ if(!Number.isFinite(delta))return normalize(clips);
  return normalize(clips).map(c=>c.id!==id?c:edge==="start"?{...c,start:bounded(c.start+delta,0,c.end-MIN)}:edge==="end"?{...c,end:bounded(c.end+delta,c.start+MIN,SOURCE_LENGTH)}:c);
 }
 function move(clips,id,delta){const result=normalize(clips),i=result.findIndex(c=>c.id===id);if(i<0||![-1,1].includes(delta)||i+delta<0||i+delta>=result.length)return result;[result[i],result[i+delta]]=[result[i+delta],result[i]];return result;}
@@ -38,5 +46,5 @@ function locate(clips,time){
  }
  return null;
 }
-root.FilmWorkEditing={get sources(){return sources;},setTakes,LIMIT,SOURCE_LENGTH,normalize,initial,trim,move,add,remove,duration,locate};
+root.FilmWorkEditing={get sources(){return sources;},setTakes,LIMIT,SOURCE_LENGTH,normalize,validate,initial,trim,move,add,remove,duration,locate};
 })(typeof window!=="undefined"?window:globalThis);
