@@ -53,11 +53,15 @@
 
 #scene3d{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b0e12}
 #scene3d[hidden]{display:none!important}
+
+#environment{min-height:44px;min-width:0;max-width:50%;padding:6px 9px;border:1px solid #454b55;border-radius:8px;background:#20252e;color:#f4f2ee;font:inherit;touch-action:manipulation}
+#environment:focus-visible{outline:3px solid #94bfff;outline-offset:3px}
+@media(max-width:480px){#environment{font-size:16px;max-width:46%;padding:4px}.top{gap:4px}}
 </style>
 </head>
 <body>
 <main class="game" id="game">
-<header class="top"><a href="./#/school" aria-label="Tilbake til Filmakademiet">‹ Akademiet</a><span class="brand">Filmstudio</span><span class="counter" id="counter">1 / 9</span></header>
+<header class="top"><a href="./#/school" aria-label="Tilbake til Filmakademiet">‹ Akademiet</a><span class="brand" id="studioBrand">Filmstudio</span><select id="environment" aria-label="Velg filmmiljø" hidden><option value="0">Fabrikken</option><option value="1">Leiligheten</option><option value="2">Nattkorridoren</option></select><span class="counter" id="counter">1 / 9</span></header>
 <section class="stage" aria-label="Interaktiv kameravisning"><div class="camera-view">
 <svg id="cameraImage" viewBox="0 0 960 540" role="img" aria-labelledby="scene-title" preserveAspectRatio="xMidYMid meet">
 <title id="scene-title">En ensom person i et mørkt industrirom. Lys og kamerautsnitt endres med valgene.</title>
@@ -143,10 +147,15 @@ const performanceStages=[
 ];
 let step=0,choices=[null,null,null],camera=[null,null,null],performanceChoice=[null,null],done=false,comparing=false,intensity=70,playing=false,raf=0,audio=null;
 const total=9,duration=6;
-let renderer3d=null;
-function fallback3d(){renderer3d=null;el("scene3d").hidden=true;el("cameraImage").removeAttribute("aria-hidden");el("game").setAttribute("data-renderer","svg");}
-function init3d(){if(new URLSearchParams(window.location.search).get("renderer")!=="3d")return;try{renderer3d=window.FilmWorkScene3D.create(el("scene3d"));el("scene3d").hidden=false;el("cameraImage").setAttribute("aria-hidden","true");el("game").setAttribute("data-renderer","webgl");}catch{fallback3d();}}
-function draw3d(t=0,animate=false){if(!renderer3d)return;const active=comparing?[null,null,null]:choices;const cam=comparing?[null,null,null]:camera;const index=(values,value)=>Math.max(0,values.indexOf(value));const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;try{renderer3d.draw({direction:index(["side","front","back"],active[0]),softness:active[1]==="soft"?1:0,fillLight:active[2]==="high"?.12:active[2]==="low"?.85:.45,power:(comparing?70:intensity)/100,shot:index(["room","close","detail"],cam[0]),composition:cam[1]==="left"?1:cam[1]==="right"?-1:0,movement:animate&&!reduced?index(["static","push","pull"],cam[2]):0,acting:animate&&!reduced?index(["still","glance","recoil"],performanceChoice[0]):0,time:animate&&!reduced?t:0});}catch{fallback3d();}}
+let renderer3d=null,environment=0;
+const environments=[
+ {title:"Skap uro",brief:"En mann er alene på en fabrikk. Hvordan skal lyset treffe ham?",action:"Han hører en lyd utenfor bildet. Hvordan reagerer han?"},
+ {title:"Skap nærhet",brief:"En mann venter alene i en leilighet. Hvordan skal lyset treffe ham?",action:"Han hører noen i oppgangen. Hvordan reagerer han?"},
+ {title:"Skap forventning",brief:"En mann venter i en korridor om natten. Hvordan skal lyset treffe ham?",action:"Han hører en dør åpne seg utenfor bildet. Hvordan reagerer han?"}
+];
+function fallback3d(){renderer3d=null;environment=0;el("environment").value="0";el("environment").hidden=true;el("studioBrand").hidden=false;el("scene3d").hidden=true;el("cameraImage").removeAttribute("aria-hidden");el("game").setAttribute("data-renderer","svg");}
+function init3d(){if(new URLSearchParams(window.location.search).get("renderer")!=="3d")return;try{renderer3d=window.FilmWorkScene3D.create(el("scene3d"));el("scene3d").hidden=false;el("cameraImage").setAttribute("aria-hidden","true");el("game").setAttribute("data-renderer","webgl");el("environment").hidden=false;el("studioBrand").hidden=true;}catch{fallback3d();}}
+function draw3d(t=0,animate=false){if(!renderer3d)return;const active=comparing?[null,null,null]:choices;const cam=comparing?[null,null,null]:camera;const index=(values,value)=>Math.max(0,values.indexOf(value));const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;try{renderer3d.draw({environment,direction:index(["side","front","back"],active[0]),softness:active[1]==="soft"?1:0,fillLight:active[2]==="high"?.12:active[2]==="low"?.85:.45,power:(comparing?70:intensity)/100,shot:index(["room","close","detail"],cam[0]),composition:cam[1]==="left"?1:cam[1]==="right"?-1:0,movement:animate&&!reduced?index(["static","push","pull"],cam[2]):0,acting:animate&&!reduced?index(["still","glance","recoil"],performanceChoice[0]):0,time:animate&&!reduced?t:0});}catch{fallback3d();}}
 let theoryPage=0,cinema=false;
 const frameNames={room:"HALVNÆRT",close:"NÆRBILDE",detail:"DETALJ"};
 function stopAudio(){
@@ -284,7 +293,7 @@ function render(focus=false){
  }else{
   const isPerformance=step>=7,isCamera=step>=4&&!isPerformance,index=isPerformance?step-7:isCamera?step-4:step,selection=isPerformance?performanceChoice:isCamera?camera:choices;
   const s=isPerformance?performanceStages[index]:isCamera?cameraStages[index]:stages[index];
-  el("heading").textContent=s.title;el("brief").textContent=s.brief;
+  el("heading").textContent=step===0?environments[environment].title:s.title;el("brief").textContent=step===0?environments[environment].brief:step===7?environments[environment].action:s.brief;
   el("result").hidden=true;
   s.options.forEach(o=>{
    const b=document.createElement("button");b.type="button";b.textContent=o[1];
@@ -297,6 +306,7 @@ function render(focus=false){
  if(focus)el("heading").focus();
 }
 el("next").addEventListener("click",()=>{if(done){step=0;choices=[null,null,null];camera=[null,null,null];performanceChoice=[null,null];intensity=70;done=false;}else if(step===total-1&&performanceChoice[1]){done=true;}else if(step===3||(step<3&&choices[step])||(step>=4&&step<7&&camera[step-4])||(step>=7&&performanceChoice[step-7])){step++;}render(true);});
+el("environment").addEventListener("change",()=>{if(!renderer3d)return;const next=Number(el("environment").value);if(!Number.isInteger(next)||next<0||next>=environments.length)return;environment=next;render();el("feedback").textContent="Nytt filmmiljø. Regivalgene er beholdt.";});
 el("playShot").addEventListener("click",playShot);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopShot();});
 window.addEventListener("pagehide",stopShot);
