@@ -87,9 +87,26 @@ with sync_playwright() as p:
         expect(page.locator("#scene3d")).to_be_visible()
         def pixels():
             return page.locator("#scene3d").evaluate("(c) => c.toDataURL()")
+        expect(page.locator("#environment")).to_be_visible()
+        locations = []
+        for value, title, name in (("0","Skap uro","factory"),("1","Skap nærhet","apartment"),("2","Skap forventning","corridor")):
+            page.locator("#environment").select_option(value)
+            expect(page.locator("#heading")).to_have_text(title)
+            check_layout(page, "3d-location-" + name)
+            locations.append(pixels())
+            page.screenshot(path=str(out / ("3d-location-" + name + ".png")))
+        assert len(set(locations)) == 3, "Locations must have distinct rendered pixels"
+        page.locator("#environment").select_option("0")
+        expect(page.locator("#next")).to_be_disabled()
+        print("PASS three 3D film locations", flush=True)
         first = pixels()
         page.locator("#choices button").nth(1).click()
         assert pixels() != first, "Front and side lighting must render different pixels"
+        page.locator("#environment").select_option("1")
+        expect(page.locator("#choices button").nth(1)).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#next")).to_be_enabled()
+        page.locator("#environment").select_option("0")
+
         page.screenshot(path=str(out / "chromium-3d-lighting.png"))
         page.locator("#next").click()
         page.locator("#choices button").last.click()
@@ -160,6 +177,7 @@ with sync_playwright() as p:
         page.goto(url + "?renderer=3d")
         expect(page.locator("#game")).to_have_attribute("data-renderer", "svg")
         expect(page.locator("#scene3d")).not_to_be_visible()
+        expect(page.locator("#environment")).not_to_be_visible()
         expect(page.locator("#cameraImage")).to_be_visible()
         page.close()
         print("PASS WebGL unavailable fallback", flush=True)
