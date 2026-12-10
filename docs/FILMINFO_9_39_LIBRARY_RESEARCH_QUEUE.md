@@ -1,0 +1,7 @@
+# FilmInfo 9.39 — library evidence and persistent research queue
+
+2026-12-10. Full indexed Filmoteket pages for Blindness (https://filmoteket.no/film/135386) and Alamar (https://filmoteket.no/film/153986) contain the loan confirmation form that truncated search snippets omitted. The cached full pages are five months old and current actual loan not authenticated; classify as registered library routes, not guaranteed present availability. Norway restriction applies; https://filmoteket.no/faq explains membership, quotas and 48-hour loan. Norwegian subtitles are inferred only through existing provider policy, not per-film metadata.
+
+Added NDLA education reference for Ni liv (https://ndla.no/nb/r/ndla-film/ni-liv/77d25e1302); not counted as a free private route. NRK guide redirect inaccessible. Other reviews stored in research log with source URLs and outcomes. No unverified rental or foreign-market offers added.
+
+14 review attempts in this batch; 45 accumulated, 45 unique titles. Runtime audit validates log schema and known IDs, emits prioritized researchQueue with unreviewed missing routes first, unresolved leads next, previously negative/foreign-only last. Does not discard older research history. Static exact-ID counts {"films":646,"refs":540,"routes":450,"free":199,"freeSubtitles":134,"paid":356,"subscriptions":13,"onlyRef":90}; 917 rows. No CI run or publication confirmed. Automated task paused with user action required; no claim of continued background execution.

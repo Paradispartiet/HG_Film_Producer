@@ -1,0 +1,751 @@
+{
+  "schemaVersion": 1,
+  "market": "no",
+  "entries": [
+    {
+      "id": "scenario_rosetta_1999",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://viaplay.no/store/rosetta-1999",
+        "https://tvguide-web.lab.vg.no/film/rosetta"
+      ],
+      "note": "Viaplay 49 NOK, Norwegian subtitles; SF Anytime URL not retrievable."
+    },
+    {
+      "id": "scenario_kes_1969",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/kes/umc.cmc.748tgzbuwa8ov97bcz1z6ekqd",
+        "https://tvguide.vg.no/film/kes"
+      ],
+      "note": "Apple Norway Norwegian subtitles; VG and PlayPilot list rental; provider uses 1970 local release."
+    },
+    {
+      "id": "scenario_the_spirit_of_the_beehive_1973",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/the-spirit-of-the-beehive/umc.cmc.748htwh42oa7gaehzfmdx8ta1",
+        "https://sofatid.no/t/film/4495"
+      ],
+      "note": "Apple Norway English subtitles only, Sofatid and Ztrem corroborate Norwegian rental/purchase."
+    },
+    {
+      "id": "scenario_amarcord_1973",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/7857",
+        "https://www.primevideo.com/-/nb/detail/0QL406GWQJYU03NEPB388MU8GU"
+      ],
+      "note": "Norwegian guide and Prime unavailable."
+    },
+    {
+      "id": "scenario_tampopo_1985",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0LHGG7GK3LTEMVRMTPILMQYTLI",
+        "https://watch.plex.tv/no/movie/tampopo"
+      ],
+      "note": "USD price, HBO Max country unavailable; no Norway route."
+    },
+    {
+      "id": "scenario_revanche_2008",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/no/movie/revanche-2008",
+        "https://www.primevideo.com/-/nb/detail/0S3N83KF670A5AY2GCWQ0EZI8A?tr=sj"
+      ],
+      "note": "USD and Criterion; Prime unavailable."
+    },
+    {
+      "id": "scenario_winter_sleep_2014",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.netflix.com/title/80013562",
+        "https://www.primevideo.com/-/nb/detail/0LL7BRZF45HNBHPPGKJR2R2HDX"
+      ],
+      "note": "Unavailable at these providers; existing Telia lead remains unresolved."
+    },
+    {
+      "id": "scenario_the_official_story_1985",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0RMJ6V0WYZVLX3Q8XGBSPS32D7"
+      ],
+      "note": "USD price; no Norway corroboration."
+    },
+    {
+      "id": "scenario_central_station_1998",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.atlasflix.com/title/central-station"
+      ],
+      "note": "13 listed countries do not include Norway; no exact Filmoteket result."
+    },
+    {
+      "id": "scenario_closely_watched_trains_1966",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://tv.apple.com/no/movie/closely-watched-trains/umc.cmc.1te15ih8vm5sljeju49vv3zil",
+        "https://sofatid.no/t/film/789"
+      ],
+      "note": "Apple catalogue exists, guide says unavailable; no offer."
+    },
+    {
+      "id": "scenario_the_child_2005",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.filmweb.no/streamingguide/film/90612"
+      ],
+      "note": "Filmweb reports no service."
+    },
+    {
+      "id": "scenario_the_leopard_1963",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0PM9WF7T5X79G0WQ9WF9D8RGNT"
+      ],
+      "note": "Prime explicitly unavailable, no exact library result."
+    },
+    {
+      "id": "scenario_the_firemens_ball_1967",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.netflix.com/title/60011128"
+      ],
+      "note": "Provider page unavailable; no authorized full film identified."
+    },
+    {
+      "id": "scenario_songs_from_the_second_floor_2000",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.netflix.com/title/60035480"
+      ],
+      "note": "Netflix unavailable; no exact Filmoteket result."
+    },
+    {
+      "id": "scenario_mephisto_1981",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/no/movie/mephisto"
+      ],
+      "note": "Hoopla/US-dollar offers; not Norwegian free."
+    },
+    {
+      "id": "scenario_l_avventura_1960",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/5165"
+      ],
+      "note": "Norwegian guide no service."
+    },
+    {
+      "id": "scenario_last_year_at_marienbad_1961",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/4024"
+      ],
+      "note": "Norwegian guide no service."
+    },
+    {
+      "id": "scenario_jules_and_jim_1962",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://sofatid.no/t/film/1628",
+        "https://www.atlasflix.com/title/jules-and-jim"
+      ],
+      "note": "MUBI/Blockbuster/Pijama leads; MUBI direct page inaccessible."
+    },
+    {
+      "id": "scenario_contempt_1963",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://sofatid.no/t/film/266",
+        "https://www.sfanytime.com/no/movie/le-mepris"
+      ],
+      "note": "SF explicitly unavailable; Cineast/TV2 lead unresolved."
+    },
+    {
+      "id": "scenario_3_iron_2004",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/1280"
+      ],
+      "note": "Norwegian guide no service."
+    },
+    {
+      "id": "scenario_secret_sunshine_2007",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/2015"
+      ],
+      "note": "Norwegian guide no service."
+    },
+    {
+      "id": "scenario_band_of_outsiders_1964",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://semerfilm.no/movie/8073",
+        "https://sofatid.no/t/film/8073"
+      ],
+      "note": "Cineast and SF Anytime guide leads, no direct title route."
+    },
+    {
+      "id": "scenario_au_hasard_balthazar_1966",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0QONA6MRXD52RLTL3L4FJPQZ8A"
+      ],
+      "note": "USD price, no Norwegian offer."
+    },
+    {
+      "id": "scenario_the_vanishing_1988",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://semerfilm.no/movie/8740"
+      ],
+      "note": "Eye Film Player lead; Norwegian entitlement unverified, reject unrelated 1993 remake."
+    },
+    {
+      "id": "scenario_stranger_than_paradise_1984",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/469"
+      ],
+      "note": "Norwegian guide no service."
+    },
+    {
+      "id": "scenario_the_sons_room_2001",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "inconclusive",
+      "urls": [
+        "https://sofatid.no/filmer-med/69488-nanni-moretti"
+      ],
+      "note": "Only director listing; no exact offer established."
+    },
+    {
+      "id": "scenario_my_beautiful_laundrette_1985",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "inconclusive",
+      "urls": [
+        "https://sofatid.no/filmer-med/11856-daniel-day-lewis"
+      ],
+      "note": "Only actor listing; no exact offer established."
+    },
+    {
+      "id": "scenario_salaam_bombay_1988",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "inconclusive",
+      "urls": [
+        "https://sofatid.no/filmer-med/84956-nana-patekar"
+      ],
+      "note": "Only actor listing; no exact offer established."
+    },
+    {
+      "id": "scenario_missing_1982",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "inconclusive",
+      "urls": [
+        "https://sofatid.no/filmer-med/3151-jack-lemmon"
+      ],
+      "note": "Only actor listing; unrelated titles excluded."
+    },
+    {
+      "id": "scenario_safe_1995",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "inconclusive",
+      "urls": [
+        "https://sofatid.no/filmer-med/80966-janelle-moloney"
+      ],
+      "note": "Only actor listing; 2012 title rejected."
+    },
+    {
+      "id": "scenario_underground_1995",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "inconclusive",
+      "urls": [
+        "https://sofatid.no/filmer-med/15254-emir-kusturica"
+      ],
+      "note": "Only director listing; no exact offer established."
+    },
+    {
+      "id": "scenario_blindness_2008",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "free",
+      "urls": [
+        "https://filmoteket.no/film/135386",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Full cached page contains title-specific library loan confirmation form; 121 minutes, Norway restriction. No authenticated loan."
+    },
+    {
+      "id": "scenario_alamar_2009",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "free",
+      "urls": [
+        "https://filmoteket.no/film/153986",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Full cached page contains title-specific library loan confirmation form; 71 minutes, Norway restriction. No authenticated loan."
+    },
+    {
+      "id": "scenario_nine_lives_1957",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://ndla.no/nb/r/ndla-film/ni-liv/77d25e1302",
+        "https://www.playpilot.com/no/movie/ni-liv-ppti8wK/"
+      ],
+      "note": "NDLA education resource links film-in-teaching, NRK guide link redirect blocked; VG also lists NRK. Private access not established."
+    },
+    {
+      "id": "scenario_the_watermelon_woman_1996",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://tv.apple.com/no/movie/the-watermelon-woman/umc.cmc.5k2o2zst570ssivwvkynl0s39",
+        "https://semerfilm.no/movie/44479"
+      ],
+      "note": "Apple Norway metadata lists 2016 reissue, copyright 1996; no rental button shown. Guide lists MUBI; Prime trial URL country India; no verified Norwegian route."
+    },
+    {
+      "id": "scenario_mississippi_masala_1991",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://tv.apple.com/us/movie/mississippi-masala/umc.cmc.3thgqvr1k4za3fzuayuo6f0fa"
+      ],
+      "note": "US and GB storefront results, no exact Norway offer established."
+    },
+    {
+      "id": "scenario_desert_hearts_1985",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://tv.apple.com/us/movie/desert-hearts/umc.cmc.7cvx032u96z7tf193i1axz1yt"
+      ],
+      "note": "US storefront only found; no Norway offer established."
+    },
+    {
+      "id": "scenario_cure_1997",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.playpilot.com/no/movie/cure-pptiDbI/",
+        "https://www.atlasflix.com/title/cure"
+      ],
+      "note": "Norway guide no service; regional list updated Dec 8 excludes Norway."
+    },
+    {
+      "id": "scenario_the_souvenir_2019",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.filmweb.no/streamingguide/film/95409",
+        "https://tvguide-web.lab.vg.no/film/the-souvenir"
+      ],
+      "note": "Filmweb no service; VG has no offer in retrieved page."
+    },
+    {
+      "id": "scenario_no_mans_land_2001",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.amchimovie.com/no/movies/no-man-s-land"
+      ],
+      "note": "Guide checked Nov 19 reports no offer."
+    },
+    {
+      "id": "scenario_shiri_1999",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://www.netflix.com/title/60022610?fromWatch=true",
+        "https://wherewatch.online/where-to-watch/shiri-1999"
+      ],
+      "note": "Netflix unavailable; US Fandango purchase only found."
+    },
+    {
+      "id": "scenario_oasis_2002",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://filmmovement.com/product/oasis",
+        "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20020226"
+      ],
+      "note": "Distributor subscription and US/Canada provider links, Korean archive identity confirmed; Norwegian access not established."
+    },
+    {
+      "id": "scenario_peppermint_candy_1999",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://filmmovement.com/product/peppermint-candy",
+        "https://www.biff.kr/eng/html/archive/arc_history_view.asp?kind=history&m_idx=801&page=8&pyear=1999"
+      ],
+      "note": "Distributor subscription/free trial only; Norway access unverified."
+    },
+    {
+      "id": "scenario_traffic_in_souls_1913",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.loc.gov/item/93504516/"
+      ],
+      "note": "Library of Congress online format web page/image, no digital video listed."
+    },
+    {
+      "id": "scenario_the_battle_of_chile_part_i_1975",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://www.patricioguzman.com/en/filmography/the-battle-of-chile",
+        "https://www.ovid.tv/patricio-guzman/videos/the-battle-of-chile-part-1"
+      ],
+      "note": "Director site lists US/Canada OVID, no Norwegian availability; trial is not free viewing."
+    },
+    {
+      "id": "scenario_the_gleaners_and_i_2000",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://www.teliaplay.no/movie/m-49c359fb0b64f2c",
+        "https://filmoteket.no/search?search-type=film&sort=mostviewed",
+        "https://semerfilm.no/movie/44379",
+        "https://web.playpilot.com/no/movie/samlerne-og-jeg-ppti8MT/"
+      ],
+      "note": "Telia Norway direct page from 49 NOK; French audio, no title-specific Norwegian subtitles shown. Filmoteket recent and popular catalogues list exact title, guides corroborate library route, but individual title URL not retrieved."
+    },
+    {
+      "id": "scenario_fish_tank_2009",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://filmsok.no/film/fish-tank-2009/",
+        "https://semerfilm.no/en/movie/24469",
+        "https://streama.cineasterna.se/film/fish-tank/",
+        "https://www.filmweb.no/streamingguide/film/82633"
+      ],
+      "note": "Two Norwegian guides list free Cineast/Rakuten, Swedish provider confirms title in Sweden, Filmweb reports no service. No direct Norwegian loan link."
+    },
+    {
+      "id": "scenario_moon_2009",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://filmsok.no/film/moon-2009/",
+        "https://www.playpilot.com/no/movie/moon/"
+      ],
+      "note": "Both Norway guides report no offer, FilmSok checked 30 Nov 2026."
+    },
+    {
+      "id": "scenario_the_straight_story_1999",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-straight-story",
+        "https://sofatid.no/t/film/404",
+        "https://tvguide.vg.no/film/the-straight-story",
+        "https://www.primevideo.com/-/nb/detail/0Q7FZCTWBAH1TUSN5FT6IPOK33"
+      ],
+      "note": "SF indexed page explicitly unavailable (Swedish interface), Norwegian Sofatid and VG list rental from 49 NOK; Prime USD only. No upgrade."
+    },
+    {
+      "id": "scenario_the_lives_of_others_2006",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0MRTUQTCRYHCSUHJUJWJQXEKFV?tr=no",
+        "https://sofatid.no/t/film/582"
+      ],
+      "note": "Prime unavailable and Norwegian guide reports no offers."
+    },
+    {
+      "id": "scenario_the_wailing_2016",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://web.playpilot.com/no/movie/the-wailing-pptiuI9/"
+      ],
+      "note": "Norwegian guide reports no service; no direct Norwegian route found."
+    },
+    {
+      "id": "scenario_the_great_train_robbery_1903",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.loc.gov/item/00694220",
+        "https://www.loc.gov/programs/national-film-preservation-board/film-registry/watch-films-on-the-national-film-registry/"
+      ],
+      "note": "Official free digital viewing copy, archive notes some holdings incomplete and durations differ; retain completeness caution until exact digital copy checked."
+    },
+    {
+      "id": "scenario_drommer_2024",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.playpilot.com/no/movie/dr%C3%B8mmer-pptihSXWH/",
+        "https://www.nfi.no/filmer-og-serier/drommer",
+        "https://skolekino.filmrommet.no/drommer"
+      ],
+      "note": "Norwegian guide no service; NFI confirms title, school resource not private playback."
+    },
+    {
+      "id": "scenario_winter_sleep_2014",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.teliaplay.no/movie/m-all-24127172"
+      ],
+      "note": "Exact Norwegian Telia title, login but no price/subscription entitlement shown."
+    },
+    {
+      "id": "scenario_traffic_in_souls_1913",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.loc.gov/item/93504516/"
+      ],
+      "note": "Official archive record again shows only webpage/image, no video; prior uncertainty remains."
+    },
+    {
+      "id": "scenario_pather_panchali_1955",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "free",
+      "urls": [
+        "https://watch.plex.tv/movie/pather-panchali-1955",
+        "https://watch.plex.tv/no/on-demand/category/history",
+        "https://semerfilm.no/movie/5801",
+        "https://streampassport.com/movie/pather-panchali-1955/no"
+      ],
+      "note": "124 min; direct Plex title page offers free viewing, Plex Norwegian history on-demand catalogue lists this title as free; Norwegian Semerfilm and StreamPassport corroborate Plex access. No authenticated playback or subtitle check."
+    },
+    {
+      "id": "scenario_atlantis_1913",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.stumfilm.dk/stumfilm/streaming/film/atlantis",
+        "https://letterboxd.com/cinemateketdk/list/available-to-watch-on-stumfilmdk/",
+        "https://ace-film.eu/stumfilm-free-streaming-platform/",
+        "https://kertemindebibliotekerne.dk/netbiblioteket/film-og-musik/stumfilm"
+      ],
+      "note": "Cinemateket's recent list explicitly lists Atlantis among free films; ACE confirms title and public libraries confirm free access without login. Exact provider URL still inaccessible from this review; retain catalogue-only until player and territory verified."
+    },
+    {
+      "id": "scenario_the_great_train_robbery_1903",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.loc.gov/item/00694220",
+        "https://www.loc.gov/free-to-use/public-domain-films-from-the-national-film-registry/"
+      ],
+      "note": "Official LOC public-domain film list and digital video metadata corroborate free archive route, but incomplete viewing copy/print documented; exact digital transfer not independently verified complete."
+    },
+    {
+      "id": "scenario_the_gleaners_and_i_2000",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://web.playpilot.com/no/movie/samlerne-og-jeg-ppti8MT/",
+        "https://tvguide-web.lab.vg.no/medvirkende/agnes-varda",
+        "https://tv.apple.com/no/movie/samlerne-og-jeg/umc.cmc.3qj9adp1971hrh357ymk05pi0?l=nb"
+      ],
+      "note": "Cineast free guide and VG Filmoteket listing, no individual loan URL; Apple title page lists no Norwegian subtitles, no affirmative purchase control in retrieved text. Existing Telia paid route retained."
+    },
+    {
+      "id": "scenario_fish_tank_2009",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://filmsok.no/film/fish-tank-2009/",
+        "https://www.filmweb.no/streamingguide/film/82633",
+        "https://europeanscreen.com/titles/fish-tank/"
+      ],
+      "note": "Norwegian guide checked Nov 30 shows Cineasterna and Rakuten; older Filmweb says no offer; European Screen lists regional services but exact Norwegian provider link absent."
+    },
+    {
+      "id": "scenario_mean_streets_1973",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://sofatid.no/t/film/203"
+      ],
+      "note": "Norway guide reports Blockbuster rental/purchase and no free access. Exact direct provider link not found; prior Plex conflict remains."
+    },
+    {
+      "id": "scenario_farewell_my_concubine_1993",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/farewell-my-concubine",
+        "https://filmsok.no/film/farewell-my-concubine-1993/",
+        "https://web.playpilot.com/no/movie/farvel-min-konkubine-pptijxL/"
+      ],
+      "note": "Existing SF Norway paid route rechecked: 157-minute 1993 cut, from NOK 49, Norwegian subtitles listed. Library guide describes 171-minute edition; direct Norwegian loan remains unverified."
+    },
+    {
+      "id": "scenario_cleo_from_5_to_7_1962",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.playpilot.com/no/movie/cleo-fra-5-til-7-pptisP4/",
+        "https://sofatid.no/t/film/499",
+        "https://semerfilm.no/movie/499"
+      ],
+      "note": "90-minute 1962 Varda film; three Norwegian guides list Cineast and paid options, disagree on free classification. No direct provider page retrieved."
+    },
+    {
+      "id": "scenario_the_idiots_1998",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://sofatid.no/t/film/452",
+        "https://www.playpilot.com/no/movie/idiotene-pptiFcj/",
+        "https://www.primevideo.com/-/nb/detail/0K7VUTJYSDXIDQ3RJYO2ARE0PA"
+      ],
+      "note": "109–110 minute 1998 film; Sofatid lists Strim, PlayPilot and Prime report no access. Direct Strim title page not established."
+    },
+    {
+      "id": "scenario_man_of_iron_1981",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://sofatid.no/t/film/225",
+        "https://watch.plex.tv/no/movie/man-of-iron-1981"
+      ],
+      "note": "147-minute 1981 Wajda film; guides list MUBI but Plex also lists non-Norwegian services. No direct Norwegian subscription entitlement established."
+    },
+    {
+      "id": "scenario_rome_open_city_1945",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://sofatid.no/t/film/307"
+      ],
+      "note": "1945 Rossellini film; Norway guide lists Artiflix subscription, no direct provider title page retrieved."
+    },
+    {
+      "id": "scenario_mesrine_killer_instinct_2008",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://tvguide.vg.no/film/mesrine-killer-instinct"
+      ],
+      "note": "113-minute first film; VG uses 2009 Norwegian release and lists Blockbuster from NOK 19. Direct provider title page not established."
+    },
+    {
+      "id": "scenario_mesrine_public_enemy_no_1_2008",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://filmsok.no/film/l-ennemi-public-n-1-2008/"
+      ],
+      "note": "133-minute second film, original release 2008; Filmsøk Norway lists Blockbuster as of 30 November. Direct provider page not established."
+    },
+    {
+      "id": "scenario_the_match_factory_girl_1990",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://www.netflix.com/no-en/title/70104396",
+        "https://sofatid.no/t/film/7974",
+        "https://tvguide-web.lab.vg.no/film/the-match-factory-girl"
+      ],
+      "note": "Netflix Norway indexed title page lists 1990 film, offline download, Finnish and Norwegian subtitles; guides corroborate Netflix. Earlier alternate Norwegian Netflix page reported unavailable; no current authenticated entitlement or resolution of conflicting provider evidence. Retain catalogue-only classification."
+    }
+  ]
+}

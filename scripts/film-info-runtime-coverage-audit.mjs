@@ -1,7 +1,9 @@
 // Read-only audit of the actual runtime catalogue, excluding editorial candidates.
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
 import { build } from "esbuild";
+import { buildResearchProgress } from "./film-info-research-progress.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const bundle = await build({
@@ -11,6 +13,7 @@ const bundle = await build({
       export { getViewingEntries, getFreeFilmEntries } from "./src/core/filmViewingSources.ts";
       export { getFilmInfoOffers } from "./src/ui/components/FilmInfoPanel.tsx";
       export { getFilmGuideSubtitleFlags } from "./src/core/filmGuideSubtitles.ts";
+      export { getFilmViewingCoverage } from "./src/core/filmViewingCoverage.ts";
     `,
     resolveDir: root, loader: "ts", sourcefile: "film-info-runtime-audit.ts",
   },
@@ -32,13 +35,15 @@ const rows = scenarios.map(s => {
   const free = runtime.getFreeFilmEntries(s.id, title, year, market);
   const offers = runtime.getFilmInfoOffers(s.id, market, now);
   const flags = runtime.getFilmGuideSubtitleFlags(sources, offers);
+  const coverage = runtime.getFilmViewingCoverage(sources, offers.length);
+  assert.equal(coverage.free, free.length > 0, `Free filter mismatch: ${s.id}`);
   return {
     id: s.id, title, year, group: core.has(s.id) ? "audited-core" : "norwegian-expansion",
-    hasSource: sources.length > 0 || offers.length > 0,
-    hasFree: free.length > 0, hasProvider: offers.length > 0,
-    hasSubscription: sources.some(source => source.access === "subscription" && !source.catalogueOnly && source.kind === "official"),
+    hasSource: coverage.hasReference,
+    hasFree: coverage.free, hasProvider: coverage.paid,
+    hasSubscription: coverage.subscription, hasRoute: coverage.hasRoute,
     ...flags,
-    onlyOtherSource: sources.length > 0 && free.length === 0 && offers.length === 0 && !sources.some(source => source.access === "subscription" && !source.catalogueOnly && source.kind === "official"),
+    onlyOtherSource: coverage.referenceOnly,
     sourceCount: sources.length, freeCount: free.length, providerCount: offers.length,
   };
 });
@@ -46,17 +51,45 @@ function summarize(group) {
   const count = key => group.filter(r => r[key]).length;
   return { films: group.length, withSource: count("hasSource"), withoutSource: group.length - count("hasSource"),
     withFree: count("hasFree"), withoutFree: group.length - count("hasFree"), withProvider: count("hasProvider"), withSubscription: count("hasSubscription"),
+    withRegisteredViewingRoute: count("hasRoute"),
+    withoutRegisteredViewingRoute: group.length - count("hasRoute"),
     withNorwegianSubtitlesListed: count("subtitles"), withFreeNorwegianSubtitlesListed: count("freeSubtitles"),
     onlyOtherSource: count("onlyOtherSource") };
 }
+const researchLog = JSON.parse(readFileSync(new URL("../data/film/film-info-research-log.json", import.meta.url), "utf8"));
+assert.equal(researchLog.schemaVersion, 1);
+assert.equal(researchLog.market, market);
+const latestReview = new Map();
+const knownIds = new Set(rows.map(r => r.id));
+const validOutcomes = new Set(["free", "paid", "subscription", "negative", "foreign_only", "conflict", "lead", "inconclusive"]);
+for (const entry of researchLog.entries) {
+  assert.ok(knownIds.has(entry.id), `Unknown research film: ${entry.id}`);
+  assert.equal(entry.market, market);
+  assert.ok(validOutcomes.has(entry.outcome), `Invalid outcome: ${entry.outcome}`);
+  assert.match(entry.reviewedOn, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(entry.urls.length > 0 && entry.urls.every(url => new URL(url).protocol === "https:"));
+  assert.ok(entry.note.trim());
+  latestReview.set(entry.id, entry);
+}
+const unresolved = rows.filter(r => !r.hasRoute);
+const queueRank = r => !latestReview.has(r.id) ? 0 : ["lead", "conflict", "inconclusive"].includes(latestReview.get(r.id).outcome) ? 1 : 2;
+const researchQueue = [...unresolved].sort((a,b) => queueRank(a) - queueRank(b) || a.year - b.year || a.id.localeCompare(b.id)).map(({id,title,year,onlyOtherSource}) => ({id,title,year,referenceOnly:onlyOtherSource,previousReview:latestReview.get(id) ?? null}));
+const progress = buildResearchProgress(rows, researchLog.entries);
 const result = {
   market, observedAt: new Date(now).toISOString(),
   scope: "Runtime canon only; registered evidence, not verified playback or live availability",
   total: summarize(rows),
   auditedCore: summarize(rows.filter(r => r.group === "audited-core")),
   norwegianExpansion: summarize(rows.filter(r => r.group === "norwegian-expansion")),
+  research: { attempts: researchLog.entries.length, uniqueTitles: latestReview.size, unresolvedWithoutLoggedReview: unresolved.filter(r => !latestReview.has(r.id)).length, unresolvedWithLoggedReview: unresolved.filter(r => latestReview.has(r.id)).length },
+  researchProgress: progress.summary,
+  nextResearchBatch: progress.nextBatch,
   priorities: {
+    researchQueue,
+    pendingResearch: progress.pending,
+    reviewedRevisit: progress.revisit,
     missingSource: rows.filter(r => !r.hasSource).map(({id,title,year}) => ({id,title,year})),
+    withoutViewing: rows.filter(r => !r.hasRoute).map(({id,title,year,onlyOtherSource}) => ({id,title,year,referenceOnly:onlyOtherSource})),
     freeWithoutSubtitleEvidence: rows.filter(r => r.hasFree && !r.freeSubtitles).map(({id,title,year}) => ({id,title,year})),
     withoutFree: rows.filter(r => !r.hasFree).map(({id,title,year}) => ({id,title,year})),
   },
