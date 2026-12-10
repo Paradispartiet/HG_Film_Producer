@@ -14,6 +14,7 @@ export type RegisteredFilmOffer = {
 };
 // Indexed provider pages only. Availability stays unverified until separately evidenced.
 export const registeredOffers: readonly RegisteredFilmOffer[] = [
+  {"filmId":"scenario_russian_ark_2002","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/russian-ark","verifiedOn":"2026-12-10","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10"},
   {"filmId":"scenario_farewell_my_concubine_1993","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/farewell-my-concubine","verifiedOn":"2026-12-10","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10"},
   {"filmId":"scenario_young_mothers_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/unge-m%C3%B8dre/umc.cmc.5xjmbysbvj57no7j0944dr9st?l=nb","verifiedOn":"2026-12-10","partner":"apple","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10"},
   {"filmId":"scenario_cleo_from_5_to_7_1962","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/cleo-from-5-to-7","verifiedOn":"2026-12-09","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},

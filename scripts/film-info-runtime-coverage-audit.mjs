@@ -11,6 +11,7 @@ const bundle = await build({
       export { getViewingEntries, getFreeFilmEntries } from "./src/core/filmViewingSources.ts";
       export { getFilmInfoOffers } from "./src/ui/components/FilmInfoPanel.tsx";
       export { getFilmGuideSubtitleFlags } from "./src/core/filmGuideSubtitles.ts";
+      export { getFilmViewingCoverage } from "./src/core/filmViewingCoverage.ts";
     `,
     resolveDir: root, loader: "ts", sourcefile: "film-info-runtime-audit.ts",
   },
@@ -32,13 +33,15 @@ const rows = scenarios.map(s => {
   const free = runtime.getFreeFilmEntries(s.id, title, year, market);
   const offers = runtime.getFilmInfoOffers(s.id, market, now);
   const flags = runtime.getFilmGuideSubtitleFlags(sources, offers);
+  const coverage = runtime.getFilmViewingCoverage(sources, offers.length);
+  assert.equal(coverage.free, free.length > 0, `Free filter mismatch: ${s.id}`);
   return {
     id: s.id, title, year, group: core.has(s.id) ? "audited-core" : "norwegian-expansion",
-    hasSource: sources.length > 0 || offers.length > 0,
-    hasFree: free.length > 0, hasProvider: offers.length > 0,
-    hasSubscription: sources.some(source => source.access === "subscription" && !source.catalogueOnly && source.kind === "official"),
+    hasSource: coverage.hasReference,
+    hasFree: coverage.free, hasProvider: coverage.paid,
+    hasSubscription: coverage.subscription, hasRoute: coverage.hasRoute,
     ...flags,
-    onlyOtherSource: sources.length > 0 && free.length === 0 && offers.length === 0 && !sources.some(source => source.access === "subscription" && !source.catalogueOnly && source.kind === "official"),
+    onlyOtherSource: coverage.referenceOnly,
     sourceCount: sources.length, freeCount: free.length, providerCount: offers.length,
   };
 });
@@ -46,8 +49,8 @@ function summarize(group) {
   const count = key => group.filter(r => r[key]).length;
   return { films: group.length, withSource: count("hasSource"), withoutSource: group.length - count("hasSource"),
     withFree: count("hasFree"), withoutFree: group.length - count("hasFree"), withProvider: count("hasProvider"), withSubscription: count("hasSubscription"),
-    withRegisteredViewingRoute: group.filter(r => r.hasFree || r.hasProvider || r.hasSubscription).length,
-    withoutRegisteredViewingRoute: group.filter(r => !r.hasFree && !r.hasProvider && !r.hasSubscription).length,
+    withRegisteredViewingRoute: count("hasRoute"),
+    withoutRegisteredViewingRoute: group.length - count("hasRoute"),
     withNorwegianSubtitlesListed: count("subtitles"), withFreeNorwegianSubtitlesListed: count("freeSubtitles"),
     onlyOtherSource: count("onlyOtherSource") };
 }
@@ -59,6 +62,7 @@ const result = {
   norwegianExpansion: summarize(rows.filter(r => r.group === "norwegian-expansion")),
   priorities: {
     missingSource: rows.filter(r => !r.hasSource).map(({id,title,year}) => ({id,title,year})),
+    withoutViewing: rows.filter(r => !r.hasRoute).map(({id,title,year,onlyOtherSource}) => ({id,title,year,referenceOnly:onlyOtherSource})),
     freeWithoutSubtitleEvidence: rows.filter(r => r.hasFree && !r.freeSubtitles).map(({id,title,year}) => ({id,title,year})),
     withoutFree: rows.filter(r => !r.hasFree).map(({id,title,year}) => ({id,title,year})),
   },
