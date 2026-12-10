@@ -102,6 +102,28 @@ with sync_playwright() as p:
         page.locator("#choices button").last.click()
         assert pixels() != before, "Camera framing must change pixels"
         page.screenshot(path=str(out / "chromium-3d-detail.png"))
+        # Render each performance at the same normalized time and camera settings.
+        pose_checks = page.evaluate("""() => {
+          const renderer = window.FilmWorkScene3D;
+          const canvas = document.createElement('canvas');
+          const engine = renderer.create(canvas);
+          const state = {direction:1, softness:1, fillLight:.8, power:.8,
+                         shot:1, composition:0, movement:0, time:.35};
+          const frames = [0,1,2].map(acting => {
+            engine.draw({...state, acting});
+            return canvas.toDataURL();
+          });
+          const blink = renderer.poseAt(.13, 0).blink;
+          const open = renderer.poseAt(.20, 0).blink;
+          const gl = canvas.getContext('webgl');
+          const error = gl.getError();
+          gl.getExtension('WEBGL_lose_context')?.loseContext();
+          return {unique:new Set(frames).size, blink, open, error};
+        }""")
+        assert pose_checks["unique"] == 3, pose_checks
+        assert pose_checks["blink"] > .9 and pose_checks["open"] == 0, pose_checks
+        assert pose_checks["error"] == 0, pose_checks
+        print("PASS 3D performance pixel differences and blink timing", flush=True)
         assert not errors, errors
         page.close()
         print("PASS experimental WebGL lighting and camera pixels", flush=True)
