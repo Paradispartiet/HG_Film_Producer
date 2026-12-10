@@ -98,3 +98,19 @@ test("batch is unique and bounded to forty, missing routes first", () => {
  assert.equal(new Set(result.nextBatch.map(x=>x.id)).size,40);
  assert.ok(result.nextBatch.every(x=>x.priority==="missing-route"));
 });
+
+test("unresolved missing routes cannot starve first-pass coverage of the entire canon", () => {
+ const leads = Array.from({length:45},(_,i)=>({id:"lead"+i,title:"Lead",year:1900,hasRoute:false}));
+ const fresh = [{id:"new-missing",title:"New missing",year:2000,hasRoute:false},{id:"new-paid",title:"New paid",year:2000,hasRoute:true,hasProvider:true},{id:"new-free",title:"New free",year:2000,hasRoute:true,hasFree:true,freeSubtitles:true}];
+ const reviews = leads.map(r=>({id:r.id,outcome:"lead",reviewedOn:"2026-12-10"}));
+ const result=buildResearchProgress([...leads,...fresh],reviews);
+ assert.deepEqual(result.nextBatch.slice(0,3).map(r=>r.id),["new-missing","new-paid","new-free"]);
+ assert.equal(result.nextBatch.length,40);
+ assert.equal(result.summary.unreviewed,3);
+ assert.equal(result.summary.unresolved,45);
+});
+test("after first pass, missing-route retries retain priority", () => {
+ const rows=[{id:"paid",title:"Paid",year:1900,hasRoute:true,hasProvider:true},{id:"missing",title:"Missing",year:2000,hasRoute:false}];
+ const entries=rows.map(r=>({id:r.id,outcome:"lead",reviewedOn:"2026-12-10"}));
+ assert.deepEqual(buildResearchProgress(rows,entries).nextBatch.map(r=>r.id),["missing","paid"]);
+});

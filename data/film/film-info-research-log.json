@@ -657,6 +657,95 @@
         "https://sofatid.no/t/film/203"
       ],
       "note": "Norway guide reports Blockbuster rental/purchase and no free access. Exact direct provider link not found; prior Plex conflict remains."
+    },
+    {
+      "id": "scenario_farewell_my_concubine_1993",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/farewell-my-concubine",
+        "https://filmsok.no/film/farewell-my-concubine-1993/",
+        "https://web.playpilot.com/no/movie/farvel-min-konkubine-pptijxL/"
+      ],
+      "note": "Existing SF Norway paid route rechecked: 157-minute 1993 cut, from NOK 49, Norwegian subtitles listed. Library guide describes 171-minute edition; direct Norwegian loan remains unverified."
+    },
+    {
+      "id": "scenario_cleo_from_5_to_7_1962",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.playpilot.com/no/movie/cleo-fra-5-til-7-pptisP4/",
+        "https://sofatid.no/t/film/499",
+        "https://semerfilm.no/movie/499"
+      ],
+      "note": "90-minute 1962 Varda film; three Norwegian guides list Cineast and paid options, disagree on free classification. No direct provider page retrieved."
+    },
+    {
+      "id": "scenario_the_idiots_1998",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://sofatid.no/t/film/452",
+        "https://www.playpilot.com/no/movie/idiotene-pptiFcj/",
+        "https://www.primevideo.com/-/nb/detail/0K7VUTJYSDXIDQ3RJYO2ARE0PA"
+      ],
+      "note": "109–110 minute 1998 film; Sofatid lists Strim, PlayPilot and Prime report no access. Direct Strim title page not established."
+    },
+    {
+      "id": "scenario_man_of_iron_1981",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://sofatid.no/t/film/225",
+        "https://watch.plex.tv/no/movie/man-of-iron-1981"
+      ],
+      "note": "147-minute 1981 Wajda film; guides list MUBI but Plex also lists non-Norwegian services. No direct Norwegian subscription entitlement established."
+    },
+    {
+      "id": "scenario_rome_open_city_1945",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://sofatid.no/t/film/307"
+      ],
+      "note": "1945 Rossellini film; Norway guide lists Artiflix subscription, no direct provider title page retrieved."
+    },
+    {
+      "id": "scenario_mesrine_killer_instinct_2008",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://tvguide.vg.no/film/mesrine-killer-instinct"
+      ],
+      "note": "113-minute first film; VG uses 2009 Norwegian release and lists Blockbuster from NOK 19. Direct provider title page not established."
+    },
+    {
+      "id": "scenario_mesrine_public_enemy_no_1_2008",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://filmsok.no/film/l-ennemi-public-n-1-2008/"
+      ],
+      "note": "133-minute second film, original release 2008; Filmsøk Norway lists Blockbuster as of 30 November. Direct provider page not established."
+    },
+    {
+      "id": "scenario_the_match_factory_girl_1990",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://www.netflix.com/no-en/title/70104396",
+        "https://sofatid.no/t/film/7974",
+        "https://tvguide-web.lab.vg.no/film/the-match-factory-girl"
+      ],
+      "note": "Netflix Norway indexed title page lists 1990 film, offline download, Finnish and Norwegian subtitles; guides corroborate Netflix. Earlier alternate Norwegian Netflix page reported unavailable; no current authenticated entitlement or resolution of conflicting provider evidence. Retain catalogue-only classification."
     }
   ]
 }
