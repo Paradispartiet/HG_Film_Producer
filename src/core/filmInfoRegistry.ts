@@ -14,6 +14,9 @@ export type RegisteredFilmOffer = {
 };
 // Indexed provider pages only. Availability stays unverified until separately evidenced.
 export const registeredOffers: readonly RegisteredFilmOffer[] = [
+  {"filmId":"scenario_rosetta_1999","market":"no","provider":"Viaplay","url":"https://viaplay.no/store/rosetta-1999","verifiedOn":"2026-12-10","partner":"viaplay","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10"},
+  {"filmId":"scenario_kes_1969","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/kes/umc.cmc.748tgzbuwa8ov97bcz1z6ekqd","verifiedOn":"2026-12-10","partner":"apple","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10"},
+  {"filmId":"scenario_the_spirit_of_the_beehive_1973","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-spirit-of-the-beehive/umc.cmc.748htwh42oa7gaehzfmdx8ta1","verifiedOn":"2026-12-10","partner":"apple"},
   {"filmId":"scenario_russian_ark_2002","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/russian-ark","verifiedOn":"2026-12-10","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10"},
   {"filmId":"scenario_farewell_my_concubine_1993","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/farewell-my-concubine","verifiedOn":"2026-12-10","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10"},
   {"filmId":"scenario_young_mothers_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/unge-m%C3%B8dre/umc.cmc.5xjmbysbvj57no7j0944dr9st?l=nb","verifiedOn":"2026-12-10","partner":"apple","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10"},
