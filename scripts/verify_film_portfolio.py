@@ -50,6 +50,18 @@ with sync_playwright() as p:
             expect(page.locator("#shotLabel")).to_contain_text("Opptak 2")
             assert page.evaluate("JSON.stringify([localStorage.getItem('filmwork-editing-pilot-v1'),localStorage.getItem('filmwork-sound-pilot-v1'),localStorage.getItem('hg-film-producer-career-run-v1')])")==before
             assert page.evaluate("localStorage.getItem('filmwork-portfolio-v1')")==original
+            # A missing take must not be silently removed from an active edit.
+            page.evaluate("""()=>localStorage.setItem('filmwork-editing-pilot-v1',JSON.stringify([{id:'lost',source:'take-missing',start:0,end:2}]))""")
+            bad=page.evaluate("localStorage.getItem('filmwork-editing-pilot-v1')")
+            page.goto(base+"editing-room.html")
+            expect(page.locator("#saved")).to_have_text("Lagringsfeil")
+            expect(page.locator("#reset")).to_be_disabled()
+            expect(page.locator("[data-add=wide]")).to_be_disabled()
+            assert page.evaluate("localStorage.getItem('filmwork-editing-pilot-v1')")==bad
+            page.goto(base+"studio-portfolio.html")
+            expect(page.locator("#deliver")).to_be_disabled()
+            expect(page.locator("#status")).to_contain_text("ingen lagrede filmer er overskrevet")
+            assert page.evaluate("localStorage.getItem('filmwork-portfolio-v1')")==original
             assert not errors,errors
             page.close()
             print("PASS portfolio delivery and archived playback",engine.name,flush=True)
