@@ -1,3 +1,4 @@
+import {settleFinancing,applyFinancingSettlement,type FinancingChoice,type FinancingSettlement} from "../../core/studioCareerFinancing.js";
 import {calculateProductionFinance,type ProductionFinance} from "../../core/studioCareerProductionFinance.js";
 import awardsJson from "../../../data/film/awards.json";
 import audienceSegmentsJson from "../../../data/film/audience_segments.json";
@@ -54,6 +55,7 @@ const releaseData = adaptFilmSeedData<ReleaseSeedData>({
 });
 
 export interface ReleaseStepChoices {
+  readonly financingChoice?:FinancingChoice;
   readonly releaseStrategyId: string;
   readonly festivalId: string;
 }
@@ -62,6 +64,7 @@ export interface ReleaseStepOptions extends ReleaseSeedData {}
 
 export interface ReleaseStepResult {
   readonly productionFinance?:ProductionFinance;
+  readonly financingSettlement?:FinancingSettlement;
   readonly choices: ReleaseStepChoices;
   readonly filmResult: FilmResult;
   readonly releasePlan: ReleasePlan;
@@ -115,7 +118,9 @@ export function createReleaseStepResult(
     ));
   const audienceResults = selectAudiences(project.genreId, strategy)
     .map((segment) => generateAudienceResult(project, filmResult, segment, strategy));
-  const revenueResult = calculateReleaseRevenue(project, releasePlan, strategy, audienceResults, productionFinance.additionalProductionSpend);
+  const projectRevenue = calculateReleaseRevenue(project, releasePlan, strategy, audienceResults, productionFinance.additionalProductionSpend);
+  const financingSettlement=choices.financingChoice&&productionFinance.fundingGap>0?settleFinancing(productionFinance,projectRevenue,choices.financingChoice):undefined;
+  const revenueResult=financingSettlement?applyFinancingSettlement(projectRevenue,financingSettlement):projectRevenue;
   const awardsOutcome = resolveAwardsOutcome(
     project,
     filmResult,
@@ -137,6 +142,7 @@ export function createReleaseStepResult(
   return {
     choices,
     productionFinance,
+    ...(financingSettlement?{financingSettlement}:{}),
     filmResult,
     releasePlan,
     releaseStrategyScore,

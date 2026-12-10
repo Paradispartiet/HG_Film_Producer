@@ -752,7 +752,10 @@ async function run(browser, spec) {
     assert.equal(finance.shootOverrun,Math.max(0,finance.shootCost-finance.baseBudget));
     assert.equal(finance.additionalProductionSpend,finance.shootOverrun+spentOnPreparation+(completedFilm.preProductionResult.contractPremium??0));
     const revenue=completedFilm.releaseResult.revenueResult;
-    assert.equal(revenue.netRevenue,revenue.grossRevenue-finance.fundingRequired-revenue.distributionCost,"Shoot overrun and extras appear once in final P&L");
+    const settlement=completedFilm.releaseResult.financingSettlement;
+    const projectNet=revenue.grossRevenue-finance.fundingRequired-revenue.distributionCost;
+    assert.equal(revenue.netRevenue,projectNet+(settlement?settlement.advance-settlement.repayment:0),"Production expenses and financing appear once in final P&L");
+    if(finance.fundingGap>0){assert.ok(settlement,"Funding gap requires a recorded live financing choice");assert.equal(settlement.advance,finance.fundingGap);assert.equal(settlement.projectNet,projectNet);assert.equal(settlement.studioNet,revenue.netRevenue);}
     assert.equal(finance.fundingGap,Math.max(0,finance.fundingRequired-finance.startingCash));
     const postSpend = completedFilm.postProductionResult.postProductionEvaluation.totalCost;
     assert.ok(completedFilm.releaseResult.filmResult.budgetSpent >= spentOnPreparation + postSpend,

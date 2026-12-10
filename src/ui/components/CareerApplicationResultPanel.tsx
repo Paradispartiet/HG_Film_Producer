@@ -1,3 +1,4 @@
+import {FINANCING_COPY} from "../../core/studioCareerFinancing";
 import {AMBITION_COPY} from "../../core/studioCareerAmbitions";
 import type { StrategicGoal } from "../../domain/career";
 import { getStudioIdentityTagLabel } from "../../core/studioCareerCarryoverCopy.js";
@@ -37,6 +38,7 @@ export function CareerApplicationResultPanel({
   return (
     <div className="career-application-results">
       <StudioDeltaPanel result={result} />
+      {result.updatedStudio.money<0&&<p className="production-funding-warning" role="status" data-studio-insolvent="true">{FINANCING_COPY[language].risk}</p>}
       {Boolean(result.ambitionReviews?.length)&&<details className="career-ambition-review"><summary>{ambition.title}</summary><div>{result.ambitionReviews?.map(review=><article key={review.personId} data-ambition-result={review.ambition}><strong>{review.name}</strong><p>{ambition[review.ambition]}</p><span>{review.value===null?ambition.unassessed:`${review.value}/100 · ${ambition.target} ${review.threshold} · ${review.trustDelta>0?ambition.met:ambition.missed}`}</span><small>{ambition.effect}: {review.trustDelta>0?"+":""}{review.trustDelta}</small></article>)}</div></details>}
       <div className="career-review-grid">
         <CompletedFilmPanel projectContext={projectContext} releaseResult={releaseResult} result={result} />

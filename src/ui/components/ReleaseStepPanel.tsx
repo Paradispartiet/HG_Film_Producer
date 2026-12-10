@@ -1,3 +1,4 @@
+import {FilmFinancingPanel} from "./FilmFinancingPanel";
 import {calculateProductionFinance} from "../../core/studioCareerProductionFinance";
 import {createReleasePlan} from "../../core/createReleasePlan";
 import {ProductionFinancePanel} from "./ProductionFinancePanel";
@@ -72,7 +73,7 @@ export function ReleaseStepPanel({
         preProductionResult,
         shootResult,
         postProductionResult,
-        choices
+        finance?.fundingGap?{...choices,financingChoice:choices.financingChoice??"bridge"}:choices
       ));
       setValidationMessage("");
     } catch (error) {
@@ -121,6 +122,7 @@ export function ReleaseStepPanel({
       />
 
       {finance&&<ProductionFinancePanel finance={finance} estimate={!result&&!selectedStrategy}/>}
+      {finance&&selectedStrategy&&(!result||result.financingSettlement)&&<FilmFinancingPanel finance={finance} choice={choices.financingChoice??"bridge"} onChange={financingChoice=>updateChoices({...choices,financingChoice})} settlement={result?.financingSettlement}/>}
       {!result && (
         <div className="release-actions">
           <div><strong>{copy.panel.ready}</strong><span>{copy.panel.readyHint}</span>{validationMessage && <p role="alert">{validationMessage}</p>}</div>
