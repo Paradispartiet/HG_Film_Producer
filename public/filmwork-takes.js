@@ -11,7 +11,7 @@ function recipe(input){const o=input&&typeof input==="object"?input:{};const r={
 }
 function normalize(input){if(!Array.isArray(input))return [];const seen=new Set();return input.flatMap(t=>{if(!t||typeof t.id!=="string"||!/^take-[a-z0-9-]{1,70}$/.test(t.id)||seen.has(t.id)||!t.recipe||typeof t.recipe!=="object")return [];seen.add(t.id);return [{id:t.id,label:typeof t.label==="string"?t.label.slice(0,40):"Opptak",recipe:recipe(t.recipe),sound:["silence","roomtone","pulse"].includes(t.sound)?t.sound:"silence"}];}).slice(0,LIMIT);}
 function append(input,id,state,sound){const list=normalize(input);if(list.length>=LIMIT||list.some(t=>t.id===id))return list;return normalize([...list,{id,label:"Opptak "+(list.length+1),recipe:state,sound}]);}
-function read(storage){const raw=storage.getItem(KEY);return raw===null?[]:normalize(JSON.parse(raw));}
+function read(storage){const raw=storage.getItem(KEY);if(raw===null)return [];const parsed=JSON.parse(raw),valid=normalize(parsed);if(!Array.isArray(parsed)||valid.length!==parsed.length)throw Error("Opptaksregisteret inneholder ugyldige eller dupliserte opptak. Ingen data er endret.");return valid;}
 function save(storage,id,state,sound){const before=read(storage),after=append(before,id,state,sound);if(after.length!==before.length+1)throw Error("Opptaksregisteret er fullt eller ID er ugyldig.");storage.setItem(KEY,JSON.stringify(after));return after[after.length-1];}
 root.FilmWorkTakes={KEY,LIMIT,recipe,normalize,append,read,save};
 })(typeof window!=="undefined"?window:globalThis);
