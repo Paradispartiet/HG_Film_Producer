@@ -77,6 +77,46 @@ with sync_playwright() as p:
                 page.close()
                 print("PASS", tag, flush=True)
 
+    # Focused studio missions run independently of the nine-step guided mission.
+    for browser_type in (p.chromium, p.webkit):
+        with browser_type.launch() as browser:
+            for area, count, result, theory in (
+                ("camera", 7, "Din kameratest", ("Lys", "Kamera")),
+                ("sound", 1, "Din lydtest", ("Lyd",)),
+            ):
+                page = browser.new_page(viewport={"width": 834, "height": 1194}, has_touch=True)
+                errors = []
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.goto(url + "?practice=" + area)
+                expect(page.locator("#counter")).to_have_text(f"1 / {count}")
+                expect(page.locator("#back")).not_to_be_visible()
+                expect(page.locator("#next")).to_be_disabled()
+                for step in range(count):
+                    expect(page.locator("#counter")).to_have_text(f"{step+1} / {count}")
+                    if area == "camera" and step == 3:
+                        page.locator("#intensity").fill("55")
+                    else:
+                        page.locator("#choices button").first.click()
+                    check_layout(page, f"{browser_type.name}-practice-{area}-{step}")
+                    page.locator("#next").click()
+                expect(page.locator("#heading")).to_have_text(result)
+                expect(page.locator("#playShot")).to_be_visible()
+                page.locator("#knowledge").click()
+                for heading in theory:
+                    expect(page.locator("#theoryHeading")).to_contain_text(heading)
+                    check_layout(page, f"{browser_type.name}-practice-{area}-theory-{heading}")
+                    if len(theory)>1:
+                        page.locator("#theoryNext").click()
+                if area == "sound":
+                    expect(page.locator("#theoryNext")).not_to_be_visible()
+                page.locator("#knowledge").click()
+                page.locator("#next").click()
+                expect(page.locator("#counter")).to_have_text(f"1 / {count}")
+                expect(page.locator("#next")).to_be_disabled()
+                assert not errors, errors
+                page.close()
+                print("PASS focused studio practice", browser_type.name, area, flush=True)
+
     # The new renderer is opt-in; verify actual WebGL output in Chromium software rendering.
     with p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]) as browser:
         page = browser.new_page(viewport={"width": 1194, "height": 834}, has_touch=True)
