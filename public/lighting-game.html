@@ -57,6 +57,18 @@
 #environment{min-height:44px;min-width:0;max-width:50%;padding:6px 9px;border:1px solid #454b55;border-radius:8px;background:#20252e;color:#f4f2ee;font:inherit;touch-action:manipulation}
 #environment:focus-visible{outline:3px solid #94bfff;outline-offset:3px}
 @media(max-width:480px){#environment{font-size:16px;max-width:46%;padding:4px}.top{gap:4px}}
+
+#setWorkspace{display:grid;gap:10px;min-width:0}
+#setMap{width:100%;max-height:230px;touch-action:none;user-select:none;display:block}
+#setMap g[tabindex]{cursor:grab;outline:none}
+#setMap g[tabindex]:focus-visible circle{stroke:#fff;stroke-width:4}
+.set-tabs{display:flex;gap:8px}.set-tabs button{flex:1;min-height:44px}
+#heightLabel{display:flex;justify-content:space-between;font-size:16px}
+#setHeight{width:100%;height:36px;margin:0;accent-color:#e9e6df}
+.game[data-set="true"] .controls> :not(#setWorkspace):not(#feedback){display:none!important}
+.game[data-set="true"] #compare,.game[data-set="true"] #cinema,.game[data-set="true"] #openSet{display:none!important}
+@media(orientation:portrait){.game[data-set="true"]{grid-template-rows:auto minmax(190px,1fr) auto}.game[data-set="true"] .controls{align-content:start}}
+@media(max-width:480px){#setWorkspace{gap:6px}#setMap{max-height:185px}#setWorkspace .heading p{font-size:16px}#setWorkspace .heading h1{font-size:24px}}
 </style>
 </head>
 <body>
@@ -109,7 +121,7 @@
 <g fill="none" stroke="#eae8e3" opacity=".5" stroke-width="2"><path d="M22 58V22H58M902 22H938V58M22 482V518H58M902 518H938V482"/></g>
 </g></svg><canvas id="scene3d" width="480" height="270" aria-label="Tredimensjonal scene" hidden></canvas>
 <span class="stage-label" id="cameraLabel">KAMERATEST · HALVNÆRT</span>
-<progress class="play-progress" id="playProgress" max="1" value="0" aria-label="Avspilling" hidden></progress><span class="light-hud" id="lightHud">LYS · 70 %</span><div class="camera-tools"><button id="playShot" type="button" hidden>Spill av scenen</button><button id="cinema" type="button" aria-pressed="false" hidden>Kino</button><button id="compare" type="button" aria-pressed="false" hidden>Før / etter</button></div></div>
+<progress class="play-progress" id="playProgress" max="1" value="0" aria-label="Avspilling" hidden></progress><span class="light-hud" id="lightHud">LYS · 70 %</span><div class="camera-tools"><button id="playShot" type="button" hidden>Spill av scenen</button><button id="cinema" type="button" aria-pressed="false" hidden>Kino</button><button id="openSet" type="button" hidden>Filmsett</button><button id="compare" type="button" aria-pressed="false" hidden>Før / etter</button></div></div>
 </section>
 <section class="controls" aria-label="Regivalg">
 <div class="heading" id="missionHeading"><h1 id="heading" tabindex="-1">Skap uro</h1><p id="brief">En mann er alene på en fabrikk. Hvordan skal lyset treffe ham?</p></div>
@@ -117,7 +129,7 @@
 <div class="fader" id="fader" hidden><label for="intensity">Lysstyrke <output id="intensityValue" for="intensity">70 %</output></label><input id="intensity" type="range" min="10" max="100" step="1" value="70"><div class="fader-ends"><span>Dempet</span><span>Kraftig</span></div></div><div id="feedback" class="sr" aria-live="polite"></div>
 <p class="result" id="result" hidden></p>
 <div id="theory" hidden><h2 id="theoryHeading"></h2><p class="result term" id="theoryText"></p><button id="theoryNext" type="button">Neste innsikt</button></div>
-<div class="actions"><button id="back" type="button" hidden>Tilbake</button><button id="knowledge" type="button" hidden>Hvorfor?</button><button id="next" type="button" disabled>Fortsett</button></div>
+<div id="setWorkspace" hidden><div class="heading"><h1>Filmsett</h1><p>Flytt kamera eller lys. Se resultatet direkte.</p></div><div class="set-tabs" role="group" aria-label="Velg utstyr"><button id="pickCamera" aria-pressed="true">Kamera</button><button id="pickLamp" aria-pressed="false">Lys</button></div><svg id="setMap" viewBox="0 0 320 220" aria-label="Filmsett ovenfra" role="group"><rect x="10" y="10" width="300" height="200" rx="10" fill="#1b2028" stroke="#414955"/><g stroke="#353b45" stroke-width="1"><path d="M60 10V210M110 10V210M160 10V210M210 10V210M260 10V210M10 50H310M10 90H310M10 130H310M10 170H310"/></g><circle cx="160" cy="110" r="15" fill="#c8b9a0"/><text x="160" y="114" text-anchor="middle" font-size="11" fill="#111">A</text><path id="cameraAim" stroke="#86b6ff" stroke-width="2" stroke-dasharray="5 5"/><path id="lampAim" stroke="#edc886" stroke-width="2" stroke-dasharray="5 5"/><g id="cameraHandle" tabindex="0" role="button" aria-label="Flytt kamera med piltastene"><circle r="24" fill="#21436b" stroke="#a2c8ff" stroke-width="2"/><path d="M-10 -7H5V7H-10ZM5 -4L12 -9V9L5 4Z" fill="#d2e5ff"/></g><g id="lampHandle" tabindex="0" role="button" aria-label="Flytt lys med piltastene"><circle r="24" fill="#604622" stroke="#f3cc85" stroke-width="2"/><path d="M-7 -8A10 10 0 1 1 7 -8L4 4H-4ZM-4 8H4" fill="none" stroke="#ffe6b1" stroke-width="3"/></g></svg><label id="heightLabel" for="setHeight">Kamerahøyde <output id="heightValue">1,55 m</output></label><input id="setHeight" type="range" min="0.8" max="2.6" step="0.05" value="1.55"><div class="set-tabs"><button id="resetSet">Nullstill</button><button id="closeSet">Tilbake</button></div></div><div class="actions"><button id="back" type="button" hidden>Tilbake</button><button id="knowledge" type="button" hidden>Hvorfor?</button><button id="next" type="button" disabled>Fortsett</button></div>
 </section>
 </main>
 <script src="./filmwork-scene3d.js"></script>
@@ -147,15 +159,15 @@ const performanceStages=[
 ];
 let step=0,choices=[null,null,null],camera=[null,null,null],performanceChoice=[null,null],done=false,comparing=false,intensity=70,playing=false,raf=0,audio=null;
 const total=9,duration=6;
-let renderer3d=null,environment=0;
+let renderer3d=null,environment=0,setMode=false,setTool="camera",setState=null;
 const environments=[
  {title:"Skap uro",brief:"En mann er alene på en fabrikk. Hvordan skal lyset treffe ham?",action:"Han hører en lyd utenfor bildet. Hvordan reagerer han?"},
  {title:"Skap nærhet",brief:"En mann venter alene i en leilighet. Hvordan skal lyset treffe ham?",action:"Han hører noen i oppgangen. Hvordan reagerer han?"},
  {title:"Skap forventning",brief:"En mann venter i en korridor om natten. Hvordan skal lyset treffe ham?",action:"Han hører en dør åpne seg utenfor bildet. Hvordan reagerer han?"}
 ];
-function fallback3d(){renderer3d=null;environment=0;el("environment").value="0";el("environment").hidden=true;el("studioBrand").hidden=false;el("scene3d").hidden=true;el("cameraImage").removeAttribute("aria-hidden");el("game").setAttribute("data-renderer","svg");}
+function fallback3d(){renderer3d=null;setMode=false;el("game").setAttribute("data-set","false");el("setWorkspace").hidden=true;el("openSet").hidden=true;environment=0;el("environment").value="0";el("environment").hidden=true;el("studioBrand").hidden=false;el("scene3d").hidden=true;el("cameraImage").removeAttribute("aria-hidden");el("game").setAttribute("data-renderer","svg");}
 function init3d(){if(new URLSearchParams(window.location.search).get("renderer")!=="3d")return;try{renderer3d=window.FilmWorkScene3D.create(el("scene3d"));el("scene3d").hidden=false;el("cameraImage").setAttribute("aria-hidden","true");el("game").setAttribute("data-renderer","webgl");el("environment").hidden=false;el("studioBrand").hidden=true;}catch{fallback3d();}}
-function draw3d(t=0,animate=false){if(!renderer3d)return;const active=comparing?[null,null,null]:choices;const cam=comparing?[null,null,null]:camera;const index=(values,value)=>Math.max(0,values.indexOf(value));const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;try{renderer3d.draw({environment,direction:index(["side","front","back"],active[0]),softness:active[1]==="soft"?1:0,fillLight:active[2]==="high"?.12:active[2]==="low"?.85:.45,power:(comparing?70:intensity)/100,shot:index(["room","close","detail"],cam[0]),composition:cam[1]==="left"?1:cam[1]==="right"?-1:0,movement:animate&&!reduced?index(["static","push","pull"],cam[2]):0,acting:animate&&!reduced?index(["still","glance","recoil"],performanceChoice[0]):0,time:animate&&!reduced?t:0});}catch{fallback3d();}}
+function draw3d(t=0,animate=false){if(!renderer3d)return;const active=comparing?[null,null,null]:choices;const cam=comparing?[null,null,null]:camera;const index=(values,value)=>Math.max(0,values.indexOf(value));const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;try{renderer3d.draw({environment,...(setMode&&setState&&!comparing?{manualSet:1,...setState}:{}),direction:index(["side","front","back"],active[0]),softness:active[1]==="soft"?1:0,fillLight:active[2]==="high"?.12:active[2]==="low"?.85:.45,power:(comparing?70:intensity)/100,shot:index(["room","close","detail"],cam[0]),composition:cam[1]==="left"?1:cam[1]==="right"?-1:0,movement:animate&&!reduced?index(["static","push","pull"],cam[2]):0,acting:animate&&!reduced?index(["still","glance","recoil"],performanceChoice[0]):0,time:animate&&!reduced?t:0});}catch{fallback3d();}}
 let theoryPage=0,cinema=false;
 const frameNames={room:"HALVNÆRT",close:"NÆRBILDE",detail:"DETALJ"};
 function stopAudio(){
@@ -271,8 +283,8 @@ function describe(){
  return [focus,effect,mood,exposure,shot,composition,movement,acting,sound];
 }
 function render(focus=false){
- stopShot();setCinema(false);comparing=false;el("compare").setAttribute("aria-pressed","false");el("compare").hidden=!done;
- el("playShot").hidden=!done&&step<6;el("cinema").hidden=!done;
+ setMode=false;el("game").setAttribute("data-set","false");el("setWorkspace").hidden=true;stopShot();setCinema(false);comparing=false;el("compare").setAttribute("aria-pressed","false");el("compare").hidden=!done;
+ el("playShot").hidden=!done&&step<6;el("cinema").hidden=!done;el("openSet").hidden=!done||!renderer3d;
  renderScene();
  el("counter").textContent=done?total+" / "+total:(step+1)+" / "+total;
  el("fader").hidden=done||step!==3;
@@ -305,8 +317,41 @@ function render(focus=false){
  }
  if(focus)el("heading").focus();
 }
-el("next").addEventListener("click",()=>{if(done){step=0;choices=[null,null,null];camera=[null,null,null];performanceChoice=[null,null];intensity=70;done=false;}else if(step===total-1&&performanceChoice[1]){done=true;}else if(step===3||(step<3&&choices[step])||(step>=4&&step<7&&camera[step-4])||(step>=7&&performanceChoice[step-7])){step++;}render(true);});
-el("environment").addEventListener("change",()=>{if(!renderer3d)return;const next=Number(el("environment").value);if(!Number.isInteger(next)||next<0||next>=environments.length)return;environment=next;render();el("feedback").textContent="Nytt filmmiljø. Regivalgene er beholdt.";});
+el("next").addEventListener("click",()=>{if(done){setState=null;step=0;choices=[null,null,null];camera=[null,null,null];performanceChoice=[null,null];intensity=70;done=false;}else if(step===total-1&&performanceChoice[1]){done=true;}else if(step===3||(step<3&&choices[step])||(step>=4&&step<7&&camera[step-4])||(step>=7&&performanceChoice[step-7])){step++;}render(true);});
+el("environment").addEventListener("change",()=>{setState=null;if(!renderer3d)return;const next=Number(el("environment").value);if(!Number.isInteger(next)||next<0||next>=environments.length)return;environment=next;render();el("feedback").textContent="Nytt filmmiljø. Regivalgene er beholdt.";});
+function setDefaults(){
+ const shot=camera[0]||"room",dir=choices[0]||"side",dist=shot==="detail"?.86:shot==="close"?1.9:3.2;
+ return {cameraX:camera[1]==="left"?.45:camera[1]==="right"?-.45:0,cameraZ:dist,cameraY:shot==="detail"?1.75:shot==="close"?1.61:1.30,lampX:dir==="side"?(environment===2?-1.25:-2.25):dir==="front"?.08:1.25,lampZ:dir==="side"?1.45:dir==="front"?2.45:-1.95,lampY:environment===0?2.65:2.40};
+}
+const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+function moveSet(tool,x,z){
+ const limit=environment===2?1.3:2.45;
+ if(tool==="camera"){setState.cameraX=clamp(x,-limit,limit);setState.cameraZ=clamp(z,.7,3.6);}
+ else{setState.lampX=clamp(x,-limit,limit);setState.lampZ=clamp(z,-2.8,3.6);if(Math.abs(setState.lampX)<.35&&Math.abs(setState.lampZ)<.35)setState.lampZ=.35;}
+}
+function updateSetMap(){
+ for(const [tool,handle,aim] of [["camera","cameraHandle","cameraAim"],["lamp","lampHandle","lampAim"]]){
+  const x=160+setState[tool+"X"]*54,z=110+setState[tool+"Z"]*25;
+  el(handle).setAttribute("transform","translate("+x+" "+z+")");el(aim).setAttribute("d","M"+x+" "+z+"L160 110");
+  el(handle).setAttribute("aria-label",(tool==="camera"?"Kamera":"Lys")+" · X "+setState[tool+"X"].toFixed(1)+", Z "+setState[tool+"Z"].toFixed(1)+". Bruk piltastene.");
+ }
+ el("pickCamera").setAttribute("aria-pressed",String(setTool==="camera"));el("pickLamp").setAttribute("aria-pressed",String(setTool==="lamp"));
+ const range=el("setHeight");range.max=environment===0?"3.2":"2.65";range.value=String(setState[setTool+"Y"]);el("heightLabel").firstChild.textContent=setTool==="camera"?"Kamerahøyde ":"Lyshøyde ";el("heightValue").textContent=Number(range.value).toFixed(2).replace(".",",")+" m";
+ draw3d();
+}
+el("openSet").addEventListener("click",()=>{if(!renderer3d||!done)return;stopShot();comparing=false;el("compare").setAttribute("aria-pressed","false");el("playShot").disabled=false;setMode=true;setState=setState||setDefaults();el("game").setAttribute("data-set","true");el("setWorkspace").hidden=false;updateSetMap();});
+el("closeSet").addEventListener("click",()=>render());
+el("resetSet").addEventListener("click",()=>{stopShot();setState=setDefaults();updateSetMap();});
+el("pickCamera").addEventListener("click",()=>{setTool="camera";updateSetMap();});
+el("pickLamp").addEventListener("click",()=>{setTool="lamp";updateSetMap();});
+el("setHeight").addEventListener("input",()=>{if(!setMode)return;stopShot();setState[setTool+"Y"]=Number(el("setHeight").value);updateSetMap();});
+for(const [id,tool] of [["cameraHandle","camera"],["lampHandle","lamp"]]){
+ const h=el(id);let activePointer=null;
+ h.addEventListener("pointerdown",e=>{if(!setMode)return;e.preventDefault();stopShot();setTool=tool;activePointer=e.pointerId;h.setPointerCapture(e.pointerId);updateSetMap();});
+ h.addEventListener("pointermove",e=>{if(!setMode||activePointer!==e.pointerId)return;const map=el("setMap"),m=map.getScreenCTM();if(!m)return;const p=map.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());moveSet(tool,(q.x-160)/54,(q.y-110)/25);updateSetMap();});
+ for(const event of ["pointerup","pointercancel","lostpointercapture"])h.addEventListener(event,()=>{activePointer=null;});
+ h.addEventListener("keydown",e=>{const d={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];if(!setMode||!d)return;e.preventDefault();stopShot();setTool=tool;moveSet(tool,setState[tool+"X"]+d[0],setState[tool+"Z"]+d[1]);updateSetMap();});
+}
 el("playShot").addEventListener("click",playShot);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopShot();});
 window.addEventListener("pagehide",stopShot);
