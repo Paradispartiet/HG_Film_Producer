@@ -1,5 +1,6 @@
 import type { ArchiveFilm } from "./filmViewingSources.js";
 import { isFullFilm } from "./filmViewingSources.js";
+import { isRegisteredDirectPaidSource } from "./filmViewingCoverage.js";
 
 type SubtitleOffer = {
   readonly confirmed: boolean;
@@ -33,5 +34,6 @@ export function getFilmGuideSubtitleFlags(sources: readonly ArchiveFilm[], offer
     return current === undefined ? Boolean(offer.norwegianSubtitlesCatalogRetrievedOn) : current;
   });
   const subscriptionSubtitles = sources.some(source => source.access === "subscription" && !source.catalogueOnly && source.kind === "official" && source.norwegianSubtitlesListed === true);
-  return { freeSubtitles, subtitles: freeSubtitles || paidSubtitles || subscriptionSubtitles };
+  const directPaidSubtitles = sources.some(source => isRegisteredDirectPaidSource(source) && source.norwegianSubtitlesListed === true);
+  return { freeSubtitles, subtitles: freeSubtitles || paidSubtitles || subscriptionSubtitles || directPaidSubtitles };
 }

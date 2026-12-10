@@ -472,6 +472,120 @@
         "https://www.ovid.tv/patricio-guzman/videos/the-battle-of-chile-part-1"
       ],
       "note": "Director site lists US/Canada OVID, no Norwegian availability; trial is not free viewing."
+    },
+    {
+      "id": "scenario_the_gleaners_and_i_2000",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://www.teliaplay.no/movie/m-49c359fb0b64f2c",
+        "https://filmoteket.no/search?search-type=film&sort=mostviewed",
+        "https://semerfilm.no/movie/44379",
+        "https://web.playpilot.com/no/movie/samlerne-og-jeg-ppti8MT/"
+      ],
+      "note": "Telia Norway direct page from 49 NOK; French audio, no title-specific Norwegian subtitles shown. Filmoteket recent and popular catalogues list exact title, guides corroborate library route, but individual title URL not retrieved."
+    },
+    {
+      "id": "scenario_fish_tank_2009",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://filmsok.no/film/fish-tank-2009/",
+        "https://semerfilm.no/en/movie/24469",
+        "https://streama.cineasterna.se/film/fish-tank/",
+        "https://www.filmweb.no/streamingguide/film/82633"
+      ],
+      "note": "Two Norwegian guides list free Cineast/Rakuten, Swedish provider confirms title in Sweden, Filmweb reports no service. No direct Norwegian loan link."
+    },
+    {
+      "id": "scenario_moon_2009",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://filmsok.no/film/moon-2009/",
+        "https://www.playpilot.com/no/movie/moon/"
+      ],
+      "note": "Both Norway guides report no offer, FilmSok checked 30 Nov 2026."
+    },
+    {
+      "id": "scenario_the_straight_story_1999",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-straight-story",
+        "https://sofatid.no/t/film/404",
+        "https://tvguide.vg.no/film/the-straight-story",
+        "https://www.primevideo.com/-/nb/detail/0Q7FZCTWBAH1TUSN5FT6IPOK33"
+      ],
+      "note": "SF indexed page explicitly unavailable (Swedish interface), Norwegian Sofatid and VG list rental from 49 NOK; Prime USD only. No upgrade."
+    },
+    {
+      "id": "scenario_the_lives_of_others_2006",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0MRTUQTCRYHCSUHJUJWJQXEKFV?tr=no",
+        "https://sofatid.no/t/film/582"
+      ],
+      "note": "Prime unavailable and Norwegian guide reports no offers."
+    },
+    {
+      "id": "scenario_the_wailing_2016",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://web.playpilot.com/no/movie/the-wailing-pptiuI9/"
+      ],
+      "note": "Norwegian guide reports no service; no direct Norwegian route found."
+    },
+    {
+      "id": "scenario_the_great_train_robbery_1903",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.loc.gov/item/00694220",
+        "https://www.loc.gov/programs/national-film-preservation-board/film-registry/watch-films-on-the-national-film-registry/"
+      ],
+      "note": "Official free digital viewing copy, archive notes some holdings incomplete and durations differ; retain completeness caution until exact digital copy checked."
+    },
+    {
+      "id": "scenario_drommer_2024",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.playpilot.com/no/movie/dr%C3%B8mmer-pptihSXWH/",
+        "https://www.nfi.no/filmer-og-serier/drommer",
+        "https://skolekino.filmrommet.no/drommer"
+      ],
+      "note": "Norwegian guide no service; NFI confirms title, school resource not private playback."
+    },
+    {
+      "id": "scenario_winter_sleep_2014",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.teliaplay.no/movie/m-all-24127172"
+      ],
+      "note": "Exact Norwegian Telia title, login but no price/subscription entitlement shown."
+    },
+    {
+      "id": "scenario_traffic_in_souls_1913",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.loc.gov/item/93504516/"
+      ],
+      "note": "Official archive record again shows only webpage/image, no video; prior uncertainty remains."
     }
   ]
 }

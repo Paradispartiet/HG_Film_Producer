@@ -17,3 +17,13 @@ test("coverage separates references from viewing routes", () => {
   assert.equal(getFilmViewingCoverage([{...source,kind:"official",access:"subscription"}], 0).subscription,true);
   assert.equal(getFilmViewingCoverage([{...source,kind:"official",access:"subscription",catalogueOnly:true}], 0).hasRoute,false);
 });
+
+test("non-affiliate paid sources require explicit market and direct official access", () => {
+  const direct: ArchiveFilm = {...source, kind:"official", access:"paid", market:"no"};
+  assert.equal(getFilmViewingCoverage([direct], 0).paid, true);
+  assert.equal(getFilmViewingCoverage([direct], 0).free, false);
+  assert.equal(getFilmViewingCoverage([direct], 0).hasRoute, true);
+  assert.equal(getFilmViewingCoverage([{...direct,catalogueOnly:true}], 0).hasRoute, false);
+  assert.equal(getFilmViewingCoverage([{...source,kind:"official",access:"paid"}], 0).hasRoute, false);
+  assert.equal(getFilmViewingCoverage([{...direct,kind:"unconfirmed"}], 0).hasRoute, false);
+});
