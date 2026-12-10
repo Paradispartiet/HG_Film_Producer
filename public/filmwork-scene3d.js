@@ -136,17 +136,37 @@ vec2 scene(vec3 p){
  }
  return hit;
 }
-vec3 normalAt(vec3 p){vec2 e=vec2(.002,0.);return normalize(vec3(scene(p+e.xyy).x-scene(p-e.xyy).x,scene(p+e.yxy).x-scene(p-e.yxy).x,scene(p+e.yyx).x-scene(p-e.yyx).x));}
+vec3 normalAt(vec3 p){
+ // Tetrahedral finite differences; four distance evaluations instead of six.
+ vec3 a=vec3(1.,-1.,-1.),b=vec3(-1.,-1.,1.),c=vec3(-1.,1.,-1.),d=vec3(1.,1.,1.);
+ float e=.0018;
+ vec3 n=a*scene(p+e*a).x+b*scene(p+e*b).x+c*scene(p+e*c).x+d*scene(p+e*d).x;
+ return n/max(length(n),.000001);
+}
 float shadowAt(vec3 p,vec3 l,float distanceToLight){
- float t=.025,vis=1.;
- for(int i=0;i<24;i++){
-  if(t>=distanceToLight-.03)break;
+ // Trace from a normal-biased surface; estimate the penumbra between steps.
+ // Never use the surface's own initial distance as an occluder.
+ float t=.045,vis=1.,previous=.10;
+ for(int i=0;i<30;i++){
+  if(t>=distanceToLight-.025)break;
   float h=scene(p+l*t).x;
-  if(h<.0015&&t>.045)return .08;
-  vis=min(vis,mix(22.,4.,softness)*h/t);
-  t+=clamp(h,.02,.5);
+  if(h<.0008){return softness<.5?.08:clamp(vis*.45,.08,.45);}
+  float y=h*h/(2.*max(previous,.001));
+  float d=sqrt(max(0.,h*h-y*y));
+  if(t>.075)vis=min(vis,mix(40.,8.,softness)*d/max(.025,t-y));
+  previous=h;
+  t+=clamp(h*.75,.012,.32);
  }
- return clamp(vis,.08,1.);
+ return mix(.08,1.,smoothstep(0.,1.,clamp(vis,0.,1.)));
+}
+float contactOcclusion(vec3 p,vec3 n){
+ float occ=0.,weight=1.;
+ for(int i=0;i<3;i++){
+  float reach=.025+float(i)*.045;
+  occ+=max(0.,reach-scene(p+n*reach).x)*weight;
+  weight*=.62;
+ }
+ return clamp(1.-2.5*occ,.60,1.);
 }
 // Local studio lamps: illumination depends on distance and angle, rather than a flat direction.
 vec3 keyPosition(){
@@ -158,7 +178,7 @@ vec3 keyPosition(){
 float lampFalloff(float d){return 1./(1.+.19*d*d);}
 float beamDensity(vec3 p,vec3 lamp){
  vec3 axis=vec3(0.,1.42,0.)-lamp;
- float u=dot(p-lamp,axis)/dot(axis,axis);
+ float u=dot(p-lamp,axis)/max(dot(axis,axis),.0001);
  if(u<0.||u>1.15)return 0.;
  float radial=length(p-lamp-u*axis);
  float radius=mix(.16,.75,u);
@@ -228,21 +248,24 @@ void main(){
   vec3 lamp=keyPosition(),delta=lamp-p;
   float distanceToLight=max(.1,length(delta));
   vec3 light=delta/distanceToLight;
-  float ndl=dot(n,light);
-  float diffuse=mix(max(ndl,0.),smoothstep(-.24,.85,ndl),softness*.72);
+  float ndl=clamp(dot(n,light),-1.,1.);
+  float wrap=.24*softness;
+  float diffuse=clamp((ndl+wrap)/(1.+wrap),0.,1.);
   float sh=diffuse>.005?shadowAt(p+n*.018,light,distanceToLight):1.;
   vec3 base=colorAt(h.y,p);
   vec3 lightColor=environment<.5?vec3(1.,.79,.58):environment<1.5?vec3(1.,.72,.42):vec3(.64,.83,1.);
   float strength=(.15+2.2*power)*lampFalloff(distanceToLight);
   // A cool fill lamp and a weak ceiling bounce keep the shadows independently controllable.
-  vec3 fillDirection=normalize(vec3(2.4,2.1,1.7)-p);
+  vec3 fillPosition=environment>1.5?vec3(1.25,2.1,1.7):vec3(2.4,2.1,1.7);
+  vec3 fillDirection=normalize(fillPosition-p);
   float fillDiffuse=max(dot(n,fillDirection),0.);
   vec3 bounce=vec3(.075,.095,.13)+vec3(.04,.05,.065)*max(n.y,0.);
   vec3 fill=vec3(.56,.72,1.)*fillLight*(.10+.30*fillDiffuse);
-  col=base*(bounce+fill+diffuse*sh*strength*lightColor);
-  float rough=h.y>5.5&&h.y<6.5?24.:h.y<3.5?16.:42.;
+  float ao=contactOcclusion(p,n);
+  col=base*((bounce+fill)*ao+diffuse*sh*strength*lightColor);
+  float rough=h.y>5.5&&h.y<6.5?32.:h.y<3.5?22.:48.;
   float spec=pow(max(dot(n,normalize(light-rd)),0.),rough)*(h.y>5.5&&h.y<6.5?.018:.025);
-  col+=spec*sh*strength;
+  col+=spec*sh*strength*lightColor;
   if(h.y>3.5&&h.y<4.5)col+=vec3(.24,.31,.37)*(1.+.1*noise3(p*5.));
   if(h.y>15.5&&h.y<16.5)col+=vec3(.30,.42,.56);
   if(h.y>19.5&&h.y<20.5)col+=vec3(.42,.21,.06);
