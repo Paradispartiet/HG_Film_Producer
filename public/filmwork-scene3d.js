@@ -279,7 +279,7 @@ function create(canvas){
  gl.useProgram(program);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(program,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
  const keys=["direction","softness","fillLight","power","shot","composition","movement","time","headTurn","headTilt","breath","blink","recoil","eyeLook","browLift","environment","manualSet","cameraX","cameraZ","cameraY","lampX","lampZ","lampY"];const loc=Object.fromEntries(keys.map(k=>[k,gl.getUniformLocation(program,k)]));
  const res=gl.getUniformLocation(program,"resolution");
- function draw(state){if(gl.isContextLost())throw Error("WebGL context lost");const w=480,h=270;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.uniform2f(res,w,h);const frame={...state,...poseAt(state.time,state.acting)};for(const k of keys)gl.uniform1f(loc[k],Number.isFinite(frame[k])?frame[k]:0);gl.drawArrays(gl.TRIANGLES,0,3);}
+ function draw(state,options={}){if(gl.isContextLost())throw Error("WebGL context lost");const w=options.playback?320:480,h=options.playback?180:270;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.uniform2f(res,w,h);const frame={...state,...poseAt(state.time,state.acting)};for(const k of keys)gl.uniform1f(loc[k],Number.isFinite(frame[k])?frame[k]:0);gl.drawArrays(gl.TRIANGLES,0,3);}
  return {draw};
 }
 window.FilmWorkScene3D={create,poseAt};
