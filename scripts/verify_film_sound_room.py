@@ -46,7 +46,7 @@ with sync_playwright() as p:
                 expect(page.locator("#pulseMute")).to_have_attribute("aria-pressed","true")
                 assert page.evaluate("localStorage.getItem('filmwork-editing-pilot-v1')")==edit
                 page.screenshot(path=str(out/f"sound-{engine.name}-{w}x{h}.png"))
-                page.locator(".roomLink").click()
+                page.locator("#mixRoom a[href=\"./editing-room.html\"]").click()
                 expect(page.locator("#time")).to_have_text("0,0 / 7,5 s")
                 assert not errors,errors
                 page.close()
