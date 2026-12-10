@@ -129,10 +129,10 @@
 <div class="fader" id="fader" hidden><label for="intensity">Lysstyrke <output id="intensityValue" for="intensity">70 %</output></label><input id="intensity" type="range" min="10" max="100" step="1" value="70"><div class="fader-ends"><span>Dempet</span><span>Kraftig</span></div></div><div id="feedback" class="sr" aria-live="polite"></div>
 <p class="result" id="result" hidden></p>
 <div id="theory" hidden><h2 id="theoryHeading"></h2><p class="result term" id="theoryText"></p><button id="theoryNext" type="button">Neste innsikt</button></div>
-<div id="setWorkspace" hidden><div class="heading"><h1>Filmsett</h1><p>Flytt kamera eller lys. Se resultatet direkte.</p></div><div class="set-tabs" role="group" aria-label="Velg utstyr"><button id="pickCamera" aria-pressed="true">Kamera</button><button id="pickLamp" aria-pressed="false">Lys</button></div><svg id="setMap" viewBox="0 0 320 220" aria-label="Filmsett ovenfra" role="group"><rect x="10" y="10" width="300" height="200" rx="10" fill="#1b2028" stroke="#414955"/><g stroke="#353b45" stroke-width="1"><path d="M60 10V210M110 10V210M160 10V210M210 10V210M260 10V210M10 50H310M10 90H310M10 130H310M10 170H310"/></g><circle cx="160" cy="110" r="15" fill="#c8b9a0"/><text x="160" y="114" text-anchor="middle" font-size="11" fill="#111">A</text><path id="cameraAim" stroke="#86b6ff" stroke-width="2" stroke-dasharray="5 5"/><path id="lampAim" stroke="#edc886" stroke-width="2" stroke-dasharray="5 5"/><g id="cameraHandle" tabindex="0" role="button" aria-label="Flytt kamera med piltastene"><circle r="24" fill="#21436b" stroke="#a2c8ff" stroke-width="2"/><path d="M-10 -7H5V7H-10ZM5 -4L12 -9V9L5 4Z" fill="#d2e5ff"/></g><g id="lampHandle" tabindex="0" role="button" aria-label="Flytt lys med piltastene"><circle r="24" fill="#604622" stroke="#f3cc85" stroke-width="2"/><path d="M-7 -8A10 10 0 1 1 7 -8L4 4H-4ZM-4 8H4" fill="none" stroke="#ffe6b1" stroke-width="3"/></g></svg><label id="heightLabel" for="setHeight">Kamerahøyde <output id="heightValue">1,55 m</output></label><input id="setHeight" type="range" min="0.8" max="2.6" step="0.05" value="1.55"><div class="set-tabs"><button id="resetSet">Nullstill</button><button id="closeSet">Tilbake</button></div></div><div class="actions"><button id="back" type="button" hidden>Tilbake</button><button id="knowledge" type="button" hidden>Hvorfor?</button><button id="next" type="button" disabled>Fortsett</button></div>
+<div id="setWorkspace" hidden><div class="heading"><h1>Filmsett</h1><p>Flytt kamera eller lys. Se resultatet direkte.</p></div><div class="set-tabs" role="group" aria-label="Velg utstyr"><button id="pickCamera" aria-pressed="true">Kamera</button><button id="pickLamp" aria-pressed="false">Lys</button></div><svg id="setMap" viewBox="0 0 320 220" aria-label="Filmsett ovenfra" role="group"><rect x="10" y="10" width="300" height="200" rx="10" fill="#1b2028" stroke="#414955"/><g stroke="#353b45" stroke-width="1"><path d="M60 10V210M110 10V210M160 10V210M210 10V210M260 10V210M10 50H310M10 90H310M10 130H310M10 170H310"/></g><circle cx="160" cy="110" r="15" fill="#c8b9a0"/><text x="160" y="114" text-anchor="middle" font-size="11" fill="#111">A</text><path id="cameraAim" stroke="#86b6ff" stroke-width="2" stroke-dasharray="5 5"/><path id="lampAim" stroke="#edc886" stroke-width="2" stroke-dasharray="5 5"/><g id="cameraHandle" tabindex="0" role="button" aria-label="Flytt kamera med piltastene"><circle r="24" fill="#21436b" stroke="#a2c8ff" stroke-width="2"/><path d="M-10 -7H5V7H-10ZM5 -4L12 -9V9L5 4Z" fill="#d2e5ff"/></g><g id="lampHandle" tabindex="0" role="button" aria-label="Flytt lys med piltastene"><circle r="24" fill="#604622" stroke="#f3cc85" stroke-width="2"/><path d="M-7 -8A10 10 0 1 1 7 -8L4 4H-4ZM-4 8H4" fill="none" stroke="#ffe6b1" stroke-width="3"/></g></svg><label id="heightLabel" for="setHeight">Kamerahøyde <output id="heightValue">1,55 m</output></label><input id="setHeight" type="range" min="0.8" max="2.6" step="0.05" value="1.55"><div class="set-tabs"><button id="saveSetTake" hidden>Lagre opptak</button><button id="resetSet">Nullstill</button><button id="closeSet">Tilbake</button></div></div><div class="actions"><button id="back" type="button" hidden>Tilbake</button><button id="knowledge" type="button" hidden>Hvorfor?</button><button id="saveTake" type="button" hidden>Lagre opptak</button><button id="next" type="button" disabled>Fortsett</button></div>
 </section>
 </main>
-<script src="./filmwork-scene3d.js"></script>
+<script src="./filmwork-takes.js"></script><script src="./filmwork-scene3d.js"></script>
 <script>
 "use strict";
 const stages=[
@@ -179,7 +179,8 @@ const environments=[
 ];
 function fallback3d(){renderer3d=null;setMode=false;el("game").setAttribute("data-set","false");el("setWorkspace").hidden=true;el("openSet").hidden=true;environment=0;el("environment").value="0";el("environment").hidden=true;el("studioBrand").hidden=false;el("scene3d").hidden=true;el("cameraImage").removeAttribute("aria-hidden");el("game").setAttribute("data-renderer","svg");}
 function init3d(){if(new URLSearchParams(window.location.search).get("renderer")!=="3d")return;try{renderer3d=window.FilmWorkScene3D.create(el("scene3d"));el("scene3d").hidden=false;el("cameraImage").setAttribute("aria-hidden","true");el("game").setAttribute("data-renderer","webgl");el("environment").hidden=false;el("studioBrand").hidden=true;}catch{fallback3d();}}
-function draw3d(t=0,animate=false){if(!renderer3d)return;const active=comparing?[null,null,null]:choices;const cam=comparing?[null,null,null]:camera;const index=(values,value)=>Math.max(0,values.indexOf(value));const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;try{renderer3d.draw({environment,...(setMode&&setState&&!comparing?{manualSet:1,...setState}:{}),direction:index(["side","front","back"],active[0]),softness:active[1]==="soft"?1:0,fillLight:active[2]==="high"?.12:active[2]==="low"?.85:.45,power:(comparing?70:intensity)/100,shot:index(["room","close","detail"],cam[0]),composition:cam[1]==="left"?1:cam[1]==="right"?-1:0,movement:animate&&!reduced?index(["static","push","pull"],cam[2]):0,acting:animate&&!reduced?index(["still","glance","recoil"],performanceChoice[0]):0,time:animate&&!reduced?t:0});}catch{fallback3d();}}
+function sceneRecipe(t=0,animate=false){const active=comparing?[null,null,null]:choices;const cam=comparing?[null,null,null]:camera;const index=(values,value)=>Math.max(0,values.indexOf(value));const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;return {environment,...(setMode&&setState&&!comparing?{manualSet:1,...setState}:{}),direction:index(["side","front","back"],active[0]),softness:active[1]==="soft"?1:0,fillLight:active[2]==="high"?.12:active[2]==="low"?.85:.45,power:(comparing?70:intensity)/100,shot:index(["room","close","detail"],cam[0]),composition:cam[1]==="left"?1:cam[1]==="right"?-1:0,movement:animate&&!reduced?index(["static","push","pull"],cam[2]):0,acting:animate&&!reduced?index(["still","glance","recoil"],performanceChoice[0]):0,time:animate&&!reduced?t:0};}
+function draw3d(t=0,animate=false){if(!renderer3d)return;try{renderer3d.draw(sceneRecipe(t,animate));}catch{fallback3d();}}
 let theoryPage=0,cinema=false;
 const frameNames={room:"HALVNÆRT",close:"NÆRBILDE",detail:"DETALJ"};
 function stopAudio(){
@@ -295,8 +296,8 @@ function describe(){
  return [focus,effect,mood,exposure,shot,composition,movement,acting,sound];
 }
 function render(focus=false){
- setMode=false;el("game").setAttribute("data-set","false");el("setWorkspace").hidden=true;stopShot();setCinema(false);comparing=false;el("compare").setAttribute("aria-pressed","false");el("compare").hidden=!done;
- el("playShot").hidden=!done&&step<6;el("cinema").hidden=!done;el("openSet").hidden=!done||!renderer3d||practice==="sound";
+ setMode=false;el("game").setAttribute("data-set","false");el("setWorkspace").hidden=true;stopShot();setCinema(false);comparing=false;el("compare").setAttribute("aria-pressed","false");el("compare").hidden=!done;el("saveTake").disabled=false;el("saveTake").textContent="Lagre opptak";el("saveSetTake").textContent="Lagre opptak";
+ el("saveTake").hidden=!done||Boolean(practice)||!renderer3d;el("saveSetTake").hidden=Boolean(practice)||!renderer3d;el("playShot").hidden=!done&&step<6;el("cinema").hidden=!done;el("openSet").hidden=!done||!renderer3d||practice==="sound";
  renderScene();
  el("counter").textContent=done?total+" / "+total:(step-firstStep+1)+" / "+total;
  el("fader").hidden=done||step!==3;
@@ -364,6 +365,14 @@ for(const [id,tool] of [["cameraHandle","camera"],["lampHandle","lamp"]]){
  for(const event of ["pointerup","pointercancel","lostpointercapture"])h.addEventListener(event,()=>{activePointer=null;});
  h.addEventListener("keydown",e=>{const d={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];if(!setMode||!d)return;e.preventDefault();stopShot();setTool=tool;moveSet(tool,setState[tool+"X"]+d[0],setState[tool+"Z"]+d[1]);updateSetMap();});
 }
+function saveCurrentTake(button){
+ if(!renderer3d||!done||practice||comparing)return;
+ stopShot();
+ try{const id="take-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);const take=window.FilmWorkTakes.save(localStorage,id,sceneRecipe(0,true),performanceChoice[1]);button.textContent=take.label+" lagret";el("feedback").textContent=take.label+" er tilgjengelig i klipperommet.";}
+ catch{button.textContent="Kunne ikke lagre";el("feedback").textContent="Opptaket ble ikke lagret. Kontroller lokal lagring eller opptaksgrensen.";}
+}
+el("saveTake").addEventListener("click",()=>saveCurrentTake(el("saveTake")));
+el("saveSetTake").addEventListener("click",()=>saveCurrentTake(el("saveSetTake")));
 el("playShot").addEventListener("click",playShot);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopShot();});
 window.addEventListener("pagehide",stopShot);
@@ -384,7 +393,7 @@ el("knowledge").addEventListener("click",()=>{const t=el("theory"),show=t.hidden
 el("theoryNext").addEventListener("click",()=>{theoryPage=(theoryPage+1)%theoryCards().length;renderTheory();});
 el("cinema").addEventListener("click",()=>{if(cinema){stopShot();setCinema(false);}else{if(comparing){comparing=false;el("compare").setAttribute("aria-pressed","false");renderScene();}setCinema(true);if(!playing)playShot();}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cinema){stopShot();setCinema(false);el("cinema").focus();}});
-el("compare").addEventListener("click",()=>{stopShot();comparing=!comparing;el("compare").setAttribute("aria-pressed",String(comparing));renderScene();});
+el("compare").addEventListener("click",()=>{stopShot();comparing=!comparing;el("compare").setAttribute("aria-pressed",String(comparing));el("saveTake").disabled=comparing;renderScene();});
 if(practice){
  restartMission();
  const backLink=document.querySelector(".top a");
