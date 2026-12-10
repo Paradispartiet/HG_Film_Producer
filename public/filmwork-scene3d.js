@@ -12,7 +12,12 @@ uniform float direction, softness, fillLight, power, shot, composition, movement
 uniform float headTurn, headTilt, breath, blink, recoil, eyeLook, browLift, environment;
 uniform float manualSet, cameraX, cameraZ, cameraY, lampX, lampZ, lampY;
 vec2 rot2(vec2 p,float a){float c=cos(a),s=sin(a);return vec2(c*p.x-s*p.y,s*p.x+c*p.y);}
-float ell(vec3 p,vec3 r){return (length(p/r)-1.)*min(min(r.x,r.y),r.z);}
+// A tighter ellipsoid distance estimate improves convergence at oblique surfaces.
+float ell(vec3 p,vec3 r){
+ float k0=length(p/r),k1=length(p/(r*r));
+ return k0<.00001?-min(min(r.x,r.y),r.z):k0*(k0-1.)/max(k1,.00001);
+}
+float capsule(vec3 p,vec3 a,vec3 b,float r){vec3 ab=b-a;return length(p-a-ab*clamp(dot(p-a,ab)/dot(ab,ab),0.,1.))-r;}
 float boxS(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
 vec2 nearer(vec2 a,vec2 b){return a.x<b.x?a:b;}
 float blendS(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
@@ -81,9 +86,16 @@ vec2 scene(vec3 p){
  float bound=boxS(a-vec3(0.,1.,0.),vec3(.74,1.08,.48));
  if(bound>.16)return nearer(hit,vec2(bound,5.));
  vec3 torso=a;torso.y-=breath*.008;torso.z-=breath*.012;
- float jacket=ell(torso-vec3(0.,.94,0.),vec3(.40,.56,.235));
- jacket=blendS(jacket,ell(torso-vec3(-.34,.98,0.),vec3(.15,.39,.19)),.12);
- jacket=blendS(jacket,ell(torso-vec3(.34,.98,0.),vec3(.15,.39,.19)),.12);
+ float jacket=ell(torso-vec3(0.,.98,0.),vec3(.34,.52,.205));
+ jacket=blendS(jacket,ell(torso-vec3(0.,1.23,-.025),vec3(.36,.17,.185)),.09);
+ for(int j=0;j<2;j++){
+  float sx=float(j)*2.-1.;
+  vec3 arm=torso;
+  float sleeve=capsule(arm,vec3(sx*.30,1.22,-.025),vec3(sx*.37,.91,.005),.115);
+  sleeve=blendS(sleeve,capsule(arm,vec3(sx*.37,.91,.005),vec3(sx*.34,.62,.055),.09),.045);
+  jacket=blendS(jacket,sleeve,.065);
+  hit=nearer(hit,vec2(ell(a-vec3(sx*.34,.56,.055),vec3(.067,.105,.055)),6.));
+ }
  hit=nearer(hit,vec2(jacket,5.));
  hit=nearer(hit,vec2(ell(a-vec3(-.14,.33,0.),vec3(.16,.35,.17)),13.));
  hit=nearer(hit,vec2(ell(a-vec3(.14,.33,0.),vec3(.16,.35,.17)),13.));
@@ -93,31 +105,35 @@ vec2 scene(vec3 p){
  head.xy=rot2(head.xy,-headTilt);
  head+=vec3(0.,1.42,0.);
  float skin=ell(a-vec3(0.,1.38,.01),vec3(.115,.20,.115));
- skin=blendS(skin,ell(head-vec3(0.,1.67,.018),vec3(.218,.285,.208)),.035);
- skin=blendS(skin,ell(head-vec3(0.,1.48,.085),vec3(.154,.135,.157)),.048);
- skin=blendS(skin,ell(head-vec3(0.,1.65,.213),vec3(.039,.069,.061)),.022);
- skin=blendS(skin,ell(head-vec3(0.,1.61,.25),vec3(.043,.025,.037)),.018);
+ skin=blendS(skin,ell(head-vec3(0.,1.67,.018),vec3(.179,.235,.178)),.045);
+ skin=blendS(skin,ell(head-vec3(0.,1.50,.075),vec3(.135,.13,.137)),.055);
+ skin=blendS(skin,ell(head-vec3(0.,1.65,.171),vec3(.026,.061,.050)),.035);
+ skin=blendS(skin,ell(head-vec3(0.,1.612,.198),vec3(.034,.026,.032)),.029);
  for(int i=0;i<2;i++){
   float signX=float(i)*2.-1.;
-  skin=blendS(skin,ell(head-vec3(signX*.16,1.61,.096),vec3(.053,.075,.105)),.028);
-  skin=blendS(skin,ell(head-vec3(signX*.217,1.66,.01),vec3(.031,.072,.043)),.018);
+  skin=blendS(skin,ell(head-vec3(signX*.118,1.615,.091),vec3(.052,.068,.085)),.048);
+  skin=blendS(skin,ell(head-vec3(signX*.181,1.655,.005),vec3(.029,.063,.037)),.019);
  }
  hit=nearer(hit,vec2(skin,6.));
  // Hair cap and brows.
- hit=nearer(hit,vec2(ell(head-vec3(0.,1.85,-.012),vec3(.232,.153,.227)),7.));
+ hit=nearer(hit,vec2(ell(head-vec3(0.,1.824,-.024),vec3(.188,.104,.176)),7.));
  for(int i=0;i<2;i++){
-  float x=float(i)*.17-.085;
+  float x=float(i)*.136-.068;
   float opening=max(.09,1.-blink);
-  hit=nearer(hit,vec2(ell(head-vec3(x,1.721,.210),vec3(.051,.016*opening,.017)),8.));
-  if(blink<.72)hit=nearer(hit,vec2(ell(head-vec3(x+eyeLook*.013,1.721,.225),vec3(.016,.015*opening,.010)),9.));
-  hit=nearer(hit,vec2(ell(head-vec3(x,1.755+browLift*.015,.211),vec3(.055,.012,.014)),7.));
+  hit=nearer(hit,vec2(ell(head-vec3(x,1.712,.162),vec3(.039,.012*opening,.013)),8.));
+  if(blink<.72)hit=nearer(hit,vec2(ell(head-vec3(x+eyeLook*.009,1.712,.174),vec3(.011,.011*opening,.007)),9.));
+  hit=nearer(hit,vec2(ell(head-vec3(x,1.743+browLift*.012,.163),vec3(.041,.007,.009)),7.));
  }
- hit=nearer(hit,vec2(ell(head-vec3(0.,1.548-browLift*.008,.205),vec3(.067,.011+browLift*.005,.012)),10.));
- // Jacket lapels and central shirt.
- hit=nearer(hit,vec2(boxS(a-vec3(0.,1.14,.23),vec3(.105,.19,.012)),11.));
- vec3 lapel=torso-vec3(sign(torso.x)*.145,1.19,.205);
- lapel.x+=sign(torso.x)*lapel.y*.36;
- hit=nearer(hit,vec2(boxS(lapel,vec3(.047,.19,.025)),14.));
+ hit=nearer(hit,vec2(ell(head-vec3(0.,1.548-browLift*.006,.198),vec3(.045,.006+browLift*.003,.007)),10.));
+ // Shirt and collar follow the torso curvature; avoid a floating rectangular bib.
+ float shirt=ell(torso-vec3(0.,1.19,.115),vec3(.107,.19,.095));
+ hit=nearer(hit,vec2(shirt,11.));
+ for(int j=0;j<2;j++){
+  float sx=float(j)*2.-1.;
+  vec3 lapel=torso-vec3(sx*.108,1.21,.173);
+  lapel.xy=rot2(lapel.xy,-sx*.35);
+  hit=nearer(hit,vec2(ell(lapel,vec3(.041,.18,.035)),14.));
+ }
  return hit;
 }
 vec3 normalAt(vec3 p){vec2 e=vec2(.002,0.);return normalize(vec3(scene(p+e.xyy).x-scene(p-e.xyy).x,scene(p+e.yxy).x-scene(p-e.yxy).x,scene(p+e.yyx).x-scene(p-e.yyx).x));}
@@ -126,7 +142,7 @@ float shadowAt(vec3 p,vec3 l,float distanceToLight){
  for(int i=0;i<24;i++){
   if(t>=distanceToLight-.03)break;
   float h=scene(p+l*t).x;
-  if(h<.001)return .08;
+  if(h<.0015&&t>.045)return .08;
   vis=min(vis,mix(22.,4.,softness)*h/t);
   t+=clamp(h,.02,.5);
  }
@@ -164,13 +180,13 @@ vec3 colorAt(float id,vec3 p){
  if(id<2.5){float stains=noise3(p*1.8)*.7+noise3(p*14.)*.3;return vec3(.14,.16,.18)+stains*.10;}
  if(id<3.5)return vec3(.075,.09,.105)+noise3(p*32.)*.045;
  if(id<4.5)return vec3(.42,.49,.53);
- if(id<5.5){float weave=sin(p.x*190.)*sin(p.y*190.)*.008;return vec3(.075,.095,.12)+noise3(p*14.)*.035+weave;}
- if(id<6.5){float tone=noise3(p*24.)*.045+noise3(p*110.)*.017;return vec3(.43,.27,.19)+tone*vec3(1.,.65,.5);}
- if(id<7.5)return vec3(.045,.036,.03);
- if(id<8.5)return vec3(.57,.52,.46);
+ if(id<5.5){float weave=noise3(p*65.)*.005;return vec3(.075,.095,.12)+noise3(p*9.)*.018+weave;}
+ if(id<6.5){float tone=(noise3(p*13.)-.5)*.025;return vec3(.40,.255,.185)+tone*vec3(1.,.65,.5);}
+ if(id<7.5)return vec3(.035,.028,.022)+noise3(p*vec3(75.,18.,75.))*.015;
+ if(id<8.5)return vec3(.43,.40,.37);
  if(id<9.5)return vec3(.055,.072,.08);
- if(id<10.5)return vec3(.25,.11,.095);
- if(id<11.5)return vec3(.16,.17,.18);
+ if(id<10.5)return vec3(.27,.15,.12);
+ if(id<11.5)return vec3(.14,.145,.15)+noise3(p*35.)*.012;
  if(id<12.5)return vec3(.18,.20,.19)+noise3(p*18.)*.035;
  if(id<13.5)return vec3(.07,.075,.085);
  if(id<14.5)return vec3(.11,.13,.15);
@@ -205,16 +221,16 @@ void main(){
   rd=normalize(forward*1.35+right*uv.x+up*uv.y);
  }
  float t=.01;vec2 h=vec2(0.);
- for(int i=0;i<88;i++){h=scene(ro+rd*t);if(h.x<.0015||t>15.)break;t+=max(.001,h.x*.85);}
+ for(int i=0;i<112;i++){h=scene(ro+rd*t);if(h.x<.0008||t>15.)break;t+=max(.0005,h.x*.70);}
  vec3 col=vec3(.04,.047,.06);
- if(t<15.&&h.x<.006){
+ if(t<15.&&h.x<.0015){
   vec3 p=ro+rd*t,n=normalAt(p);
   vec3 lamp=keyPosition(),delta=lamp-p;
   float distanceToLight=max(.1,length(delta));
   vec3 light=delta/distanceToLight;
   float ndl=dot(n,light);
   float diffuse=mix(max(ndl,0.),smoothstep(-.24,.85,ndl),softness*.72);
-  float sh=diffuse>.005?shadowAt(p+n*.008,light,distanceToLight):1.;
+  float sh=diffuse>.005?shadowAt(p+n*.018,light,distanceToLight):1.;
   vec3 base=colorAt(h.y,p);
   vec3 lightColor=environment<.5?vec3(1.,.79,.58):environment<1.5?vec3(1.,.72,.42):vec3(.64,.83,1.);
   float strength=(.15+2.2*power)*lampFalloff(distanceToLight);
@@ -225,7 +241,7 @@ void main(){
   vec3 fill=vec3(.56,.72,1.)*fillLight*(.10+.30*fillDiffuse);
   col=base*(bounce+fill+diffuse*sh*strength*lightColor);
   float rough=h.y>5.5&&h.y<6.5?24.:h.y<3.5?16.:42.;
-  float spec=pow(max(dot(n,normalize(light-rd)),0.),rough)*(h.y>5.5&&h.y<6.5?.055:.025);
+  float spec=pow(max(dot(n,normalize(light-rd)),0.),rough)*(h.y>5.5&&h.y<6.5?.018:.025);
   col+=spec*sh*strength;
   if(h.y>3.5&&h.y<4.5)col+=vec3(.24,.31,.37)*(1.+.1*noise3(p*5.));
   if(h.y>15.5&&h.y<16.5)col+=vec3(.30,.42,.56);
