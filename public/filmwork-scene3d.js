@@ -10,6 +10,7 @@ precision highp float;
 uniform vec2 resolution;
 uniform float direction, softness, fillLight, power, shot, composition, movement, time;
 uniform float headTurn, headTilt, breath, blink, recoil, eyeLook, browLift, environment;
+uniform float manualSet, cameraX, cameraZ, cameraY, lampX, lampZ, lampY;
 vec2 rot2(vec2 p,float a){float c=cos(a),s=sin(a);return vec2(c*p.x-s*p.y,s*p.x+c*p.y);}
 float ell(vec3 p,vec3 r){return (length(p/r)-1.)*min(min(r.x,r.y),r.z);}
 float boxS(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
@@ -133,6 +134,7 @@ float shadowAt(vec3 p,vec3 l,float distanceToLight){
 }
 // Local studio lamps: illumination depends on distance and angle, rather than a flat direction.
 vec3 keyPosition(){
+ if(manualSet>.5)return vec3(lampX,lampY,lampZ);
  if(direction<.5)return environment>1.5?vec3(-1.25,2.32,1.25):vec3(-2.25,2.65,1.45);
  if(direction<1.5)return vec3(.08,environment>.5?2.45:2.72,2.45);
  return vec3(1.25,environment>.5?2.40:2.65,-1.95);
@@ -194,6 +196,14 @@ void main(){
  vec3 target=vec3(composition*.17*dist,height,0.);
  vec3 ro=vec3(target.x,height+.03,dist);
  vec3 rd=normalize(vec3(uv.x,uv.y,-1.35));
+ if(manualSet>.5){
+  ro=vec3(cameraX*zoom,cameraY,cameraZ*zoom);
+  vec3 aim=vec3(0.,height,0.);
+  vec3 forward=normalize(aim-ro);
+  vec3 right=normalize(cross(forward,vec3(0.,1.,0.)));
+  vec3 up=cross(right,forward);
+  rd=normalize(forward*1.35+right*uv.x+up*uv.y);
+ }
  float t=.01;vec2 h=vec2(0.);
  for(int i=0;i<88;i++){h=scene(ro+rd*t);if(h.x<.0015||t>15.)break;t+=max(.001,h.x*.85);}
  vec3 col=vec3(.04,.047,.06);
@@ -251,7 +261,7 @@ function create(canvas){
  function compile(kind,source){const sh=gl.createShader(kind);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;}
  const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  gl.useProgram(program);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(program,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
- const keys=["direction","softness","fillLight","power","shot","composition","movement","time","headTurn","headTilt","breath","blink","recoil","eyeLook","browLift","environment"];const loc=Object.fromEntries(keys.map(k=>[k,gl.getUniformLocation(program,k)]));
+ const keys=["direction","softness","fillLight","power","shot","composition","movement","time","headTurn","headTilt","breath","blink","recoil","eyeLook","browLift","environment","manualSet","cameraX","cameraZ","cameraY","lampX","lampZ","lampY"];const loc=Object.fromEntries(keys.map(k=>[k,gl.getUniformLocation(program,k)]));
  const res=gl.getUniformLocation(program,"resolution");
  function draw(state){if(gl.isContextLost())throw Error("WebGL context lost");const w=480,h=270;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.uniform2f(res,w,h);const frame={...state,...poseAt(state.time,state.acting)};for(const k of keys)gl.uniform1f(loc[k],Number.isFinite(frame[k])?frame[k]:0);gl.drawArrays(gl.TRIANGLES,0,3);}
  return {draw};
