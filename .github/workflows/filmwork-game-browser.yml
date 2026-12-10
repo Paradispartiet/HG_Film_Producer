@@ -17,6 +17,7 @@ on:
       - 'public/editing-room.html'
       - 'scripts/verify_film_editing_room.py'
       - 'scripts/verify_lighting_game_browser.py'
+      - 'scripts/verify_film_visual_matrix.py'
       - 'scripts/verify_film_studio_hub.py'
       - 'src/ui/components/FilmStudioHub.tsx'
       - 'src/ui/components/filmStudioHub.css'
@@ -31,7 +32,7 @@ permissions:
 jobs:
   browser-preview:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,7 +40,12 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium webkit
-      - run: python scripts/verify_lighting_game_browser.py
+      - run: |
+          visual_status=0
+          gameplay_status=0
+          python scripts/verify_film_visual_matrix.py || visual_status=$?
+          python scripts/verify_lighting_game_browser.py || gameplay_status=$?
+          test "$visual_status" -eq 0 && test "$gameplay_status" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
