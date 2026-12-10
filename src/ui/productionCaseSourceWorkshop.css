@@ -203,3 +203,22 @@
 .norwegian-studio__timeline.is-overlap button + button { margin-inline-start:-.35rem; }
 .norwegian-studio__reflection,.norwegian-studio__note { margin:0; line-height:1.5; overflow-wrap:anywhere; }
 .norwegian-studio__note { color:#b7c7d6; font-size:.85rem; }
+
+/* Shared focused workspace for camera, light, editing, sound and animation. */
+.norwegian-special-studio__body { max-width:64rem; align-content:start; }
+.norwegian-special-studio__body > p { margin:0; line-height:1.5; overflow-wrap:anywhere; }
+.norwegian-special-studio__body > .norwegian-visual-lab__image {
+ width:100%; max-width:56rem; max-height:48vh; object-fit:contain; margin:0 auto;
+ border-radius:.65rem; background:#0a1119;
+}
+.norwegian-special-studio__body .norwegian-visual-lab__controls { margin:0; gap:.6rem; }
+.norwegian-special-studio__body .norwegian-visual-lab__controls button { flex:1 1 10rem; }
+.norwegian-special-studio__body .norwegian-editing-lab__strip { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.norwegian-special-studio__body .norwegian-editing-lab__shot { background:#192532; border-color:#526173; overflow-wrap:anywhere; }
+.norwegian-special-studio__body .norwegian-editing-lab__shot .norwegian-visual-lab__controls { display:grid; grid-template-columns:minmax(0,1fr); }
+.norwegian-special-studio__body .norwegian-editing-lab__shot .norwegian-visual-lab__controls button { padding:.55rem .3rem; }
+.norwegian-special-studio__frames { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.35rem; }
+.norwegian-special-studio__frames button { min-width:0; min-height:44px; font:inherit; color:inherit; background:var(--surface,#263342); border:1px solid var(--border,#718297); border-radius:.45rem; cursor:pointer; }
+.norwegian-special-studio__frames button[aria-pressed="true"] { outline:2px solid var(--accent,#8bc7ff); outline-offset:-2px; }
+@media (min-width:720px) { .norwegian-special-studio__frames { grid-template-columns:repeat(12,minmax(0,1fr)); } }
+@media (max-width:520px) { .norwegian-special-studio__body .norwegian-editing-lab__strip { grid-template-columns:1fr; } }
