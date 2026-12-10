@@ -331,7 +331,7 @@ function moveSet(tool,x,z){
 }
 function updateSetMap(){
  for(const [tool,handle,aim] of [["camera","cameraHandle","cameraAim"],["lamp","lampHandle","lampAim"]]){
-  const x=160+setState[tool+"X"]*54,z=110+setState[tool+"Z"]*25;
+  const x=160+setState[tool+"X"]*54,z=110+setState[tool+"Z"]*22;
   el(handle).setAttribute("transform","translate("+x+" "+z+")");el(aim).setAttribute("d","M"+x+" "+z+"L160 110");
   el(handle).setAttribute("aria-label",(tool==="camera"?"Kamera":"Lys")+" · X "+setState[tool+"X"].toFixed(1)+", Z "+setState[tool+"Z"].toFixed(1)+". Bruk piltastene.");
  }
@@ -348,7 +348,7 @@ el("setHeight").addEventListener("input",()=>{if(!setMode)return;stopShot();setS
 for(const [id,tool] of [["cameraHandle","camera"],["lampHandle","lamp"]]){
  const h=el(id);let activePointer=null;
  h.addEventListener("pointerdown",e=>{if(!setMode)return;e.preventDefault();stopShot();setTool=tool;activePointer=e.pointerId;h.setPointerCapture(e.pointerId);updateSetMap();});
- h.addEventListener("pointermove",e=>{if(!setMode||activePointer!==e.pointerId)return;const map=el("setMap"),m=map.getScreenCTM();if(!m)return;const p=map.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());moveSet(tool,(q.x-160)/54,(q.y-110)/25);updateSetMap();});
+ h.addEventListener("pointermove",e=>{if(!setMode||activePointer!==e.pointerId)return;const map=el("setMap"),m=map.getScreenCTM();if(!m)return;const p=map.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());moveSet(tool,(q.x-160)/54,(q.y-110)/22);updateSetMap();});
  for(const event of ["pointerup","pointercancel","lostpointercapture"])h.addEventListener(event,()=>{activePointer=null;});
  h.addEventListener("keydown",e=>{const d={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];if(!setMode||!d)return;e.preventDefault();stopShot();setTool=tool;moveSet(tool,setState[tool+"X"]+d[0],setState[tool+"Z"]+d[1]);updateSetMap();});
 }
