@@ -7,6 +7,8 @@ on:
       - 'public/filmwork-scene3d.js'
       - 'public/filmwork-editing.js'
       - 'public/filmwork-sound.js'
+      - 'public/filmwork-takes.js'
+      - 'scripts/verify_film_production_flow.py'
       - 'scripts/verify_film_sound_room.py'
       - 'public/editing-room.html'
       - 'scripts/verify_film_editing_room.py'
@@ -62,10 +64,12 @@ jobs:
           hub_status=0
           editing_status=0
           sound_status=0
+          production_status=0
           python scripts/verify_film_studio_hub.py || hub_status=$?
           python scripts/verify_film_editing_room.py || editing_status=$?
           python scripts/verify_film_sound_room.py || sound_status=$?
-          test "$hub_status" -eq 0 && test "$editing_status" -eq 0 && test "$sound_status" -eq 0
+          python scripts/verify_film_production_flow.py || production_status=$?
+          test "$hub_status" -eq 0 && test "$editing_status" -eq 0 && test "$sound_status" -eq 0 && test "$production_status" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
