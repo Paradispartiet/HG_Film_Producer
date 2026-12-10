@@ -46,6 +46,8 @@ function summarize(group) {
   const count = key => group.filter(r => r[key]).length;
   return { films: group.length, withSource: count("hasSource"), withoutSource: group.length - count("hasSource"),
     withFree: count("hasFree"), withoutFree: group.length - count("hasFree"), withProvider: count("hasProvider"), withSubscription: count("hasSubscription"),
+    withRegisteredViewingRoute: group.filter(r => r.hasFree || r.hasProvider || r.hasSubscription).length,
+    withoutRegisteredViewingRoute: group.filter(r => !r.hasFree && !r.hasProvider && !r.hasSubscription).length,
     withNorwegianSubtitlesListed: count("subtitles"), withFreeNorwegianSubtitlesListed: count("freeSubtitles"),
     onlyOtherSource: count("onlyOtherSource") };
 }
