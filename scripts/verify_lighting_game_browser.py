@@ -76,3 +76,40 @@ with sync_playwright() as p:
                 assert not errors, (tag, errors)
                 page.close()
                 print("PASS", tag, flush=True)
+
+    # The new renderer is opt-in; verify actual WebGL output in Chromium software rendering.
+    with p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]) as browser:
+        page = browser.new_page(viewport={"width": 1194, "height": 834}, has_touch=True)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(url + "?renderer=3d")
+        expect(page.locator("#game")).to_have_attribute("data-renderer", "webgl")
+        expect(page.locator("#scene3d")).to_be_visible()
+        def pixels():
+            return page.locator("#scene3d").evaluate("(c) => c.toDataURL()")
+        first = pixels()
+        page.locator("#choices button").nth(1).click()
+        assert pixels() != first, "Front and side lighting must render different pixels"
+        page.screenshot(path=str(out / "chromium-3d-lighting.png"))
+        page.locator("#next").click()
+        page.locator("#choices button").last.click()
+        page.locator("#next").click()
+        page.locator("#choices button").last.click()
+        page.locator("#next").click()
+        page.locator("#intensity").fill("40")
+        page.locator("#next").click()
+        before = pixels()
+        page.locator("#choices button").last.click()
+        assert pixels() != before, "Camera framing must change pixels"
+        page.screenshot(path=str(out / "chromium-3d-detail.png"))
+        assert not errors, errors
+        page.close()
+        print("PASS experimental WebGL lighting and camera pixels", flush=True)
+    with p.chromium.launch(args=["--disable-webgl"]) as browser:
+        page = browser.new_page()
+        page.goto(url + "?renderer=3d")
+        expect(page.locator("#game")).to_have_attribute("data-renderer", "svg")
+        expect(page.locator("#scene3d")).not_to_be_visible()
+        expect(page.locator("#cameraImage")).to_be_visible()
+        page.close()
+        print("PASS WebGL unavailable fallback", flush=True)
