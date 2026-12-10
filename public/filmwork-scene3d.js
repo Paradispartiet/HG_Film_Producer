@@ -1,0 +1,120 @@
+/* Experimental, dependency-free WebGL scene renderer. SVG remains the fallback. */
+(function(){
+"use strict";
+const vertex=`
+attribute vec2 a;
+void main(){gl_Position=vec4(a,0.,1.);}
+`;
+const fragment=`
+precision highp float;
+uniform vec2 resolution;
+uniform float direction, softness, fillLight, power, shot, composition, movement, acting, time;
+float ell(vec3 p,vec3 r){return (length(p/r)-1.)*min(min(r.x,r.y),r.z);}
+float boxS(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
+vec2 nearer(vec2 a,vec2 b){return a.x<b.x?a:b;}
+vec2 scene(vec3 p){
+ vec2 hit=vec2(p.y,1.);
+ hit=nearer(hit,vec2(3.7-abs(p.x),2.));
+ hit=nearer(hit,vec2(p.z+4.5,2.));
+ hit=nearer(hit,vec2(3.6-p.y,2.));
+ // Receding steel columns, overhead beams and background window panels.
+ vec3 q=p; q.z=mod(p.z+4.5,2.)-1.;
+ hit=nearer(hit,vec2(boxS(vec3(abs(q.x)-3.35,q.y-1.8,q.z),vec3(.15,1.8,.15)),3.));
+ hit=nearer(hit,vec2(boxS(vec3(q.x,q.y-3.25,q.z),vec3(3.4,.13,.17)),3.));
+ hit=nearer(hit,vec2(boxS(p-vec3(-1.9,2.,-4.32),vec3(1.15,.82,.06)),4.));
+ hit=nearer(hit,vec2(boxS(p-vec3(-1.9,2.,-4.23),vec3(.035,.85,.035)),3.));
+ hit=nearer(hit,vec2(boxS(p-vec3(-1.9,2.,-4.23),vec3(1.17,.035,.035)),3.));
+ // Character: articulated head and torso, not a screen-space sprite.
+ float reaction=smoothstep(.24,.42,time);
+ vec3 a=p;
+ a.x+=acting>1.5?.08*reaction:0.;
+ a.z+=acting>1.5?.13*reaction:0.;
+ a.y-=.007*sin(time*12.);
+ hit=nearer(hit,vec2(ell(a-vec3(0.,.86,0.),vec3(.43,.65,.24)),5.));
+ hit=nearer(hit,vec2(ell(a-vec3(0.,1.38,.01),vec3(.115,.20,.115)),6.));
+ hit=nearer(hit,vec2(ell(a-vec3(0.,1.67,.018),vec3(.225,.30,.218)),6.));
+ hit=nearer(hit,vec2(ell(a-vec3(0.,1.48,.085),vec3(.16,.14,.16)),6.));
+ hit=nearer(hit,vec2(ell(a-vec3(0.,1.66,.223),vec3(.046,.075,.064)),6.));
+ hit=nearer(hit,vec2(ell(a-vec3(.224,1.66,.01),vec3(.032,.079,.047)),6.));
+ hit=nearer(hit,vec2(ell(a-vec3(-.224,1.66,.01),vec3(.032,.079,.047)),6.));
+ // Hair cap and brows.
+ hit=nearer(hit,vec2(ell(a-vec3(0.,1.85,-.012),vec3(.232,.153,.227)),7.));
+ for(int i=0;i<2;i++){
+  float x=float(i)*.17-.085;
+  hit=nearer(hit,vec2(ell(a-vec3(x,1.721,.210),vec3(.051,.016,.017)),8.));
+  float look=acting>.5&&acting<1.5?.013*reaction:0.;
+  hit=nearer(hit,vec2(ell(a-vec3(x+look,1.721,.225),vec3(.016,.015,.010)),9.));
+  hit=nearer(hit,vec2(ell(a-vec3(x,1.755,.211),vec3(.055,.012,.014)),7.));
+ }
+ hit=nearer(hit,vec2(ell(a-vec3(0.,1.548,.205),vec3(.067,.011,.012)),10.));
+ // Jacket lapels and central shirt.
+ hit=nearer(hit,vec2(boxS(a-vec3(0.,1.14,.23),vec3(.105,.19,.012)),11.));
+ return hit;
+}
+vec3 normalAt(vec3 p){vec2 e=vec2(.002,0.);return normalize(vec3(scene(p+e.xyy).x-scene(p-e.xyy).x,scene(p+e.yxy).x-scene(p-e.yxy).x,scene(p+e.yyx).x-scene(p-e.yyx).x));}
+float shadowAt(vec3 p,vec3 l){
+ float t=.025,vis=1.;
+ for(int i=0;i<18;i++){float h=scene(p+l*t).x;if(h<.001)return .13;vis=min(vis, mix(18.,4.,softness)*h/t);t+=clamp(h,.025,.35);if(t>2.8)break;}
+ return clamp(vis,.13,1.);
+}
+vec3 colorAt(float id,vec3 p){
+ if(id<1.5){float grid=step(.96,abs(sin(p.x*2.2)))*.05+step(.97,abs(sin(p.z*2.2)))*.04;return vec3(.15,.16,.17)-grid;}
+ if(id<2.5)return vec3(.19,.21,.23);
+ if(id<3.5)return vec3(.09,.105,.12);
+ if(id<4.5)return vec3(.42,.49,.53);
+ if(id<5.5)return vec3(.095,.115,.14);
+ if(id<6.5)return vec3(.48,.30,.21);
+ if(id<7.5)return vec3(.045,.036,.03);
+ if(id<8.5)return vec3(.57,.52,.46);
+ if(id<9.5)return vec3(.055,.072,.08);
+ if(id<10.5)return vec3(.25,.11,.095);
+ return vec3(.16,.17,.18);
+}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-.5*resolution)/resolution.y;
+ float dist=shot<.5?3.2:shot<1.5?1.9:.86;
+ float zoom=movement<.5?1.:movement<1.5?mix(1.,.84,time):mix(.84,1.,time);
+ dist*=zoom;
+ float height=shot<.5?1.27:shot<1.5?1.58:1.72;
+ vec3 target=vec3(composition*.17*dist,height,0.);
+ vec3 ro=vec3(target.x,height+.03,dist);
+ vec3 rd=normalize(vec3(uv.x,uv.y,-1.35));
+ float t=.01;vec2 h=vec2(0.);
+ for(int i=0;i<88;i++){h=scene(ro+rd*t);if(h.x<.0015||t>15.)break;t+=max(.001,h.x*.85);}
+ vec3 col=vec3(.04,.047,.06);
+ if(t<15.&&h.x<.006){
+  vec3 p=ro+rd*t,n=normalAt(p);
+  vec3 light=direction<.5?normalize(vec3(-.94,.45,.55)):direction<1.5?normalize(vec3(0.,.35,1.)):normalize(vec3(.35,.6,-1.));
+  float diffuse=max(dot(n,light),0.);
+  diffuse=mix(diffuse,smoothstep(-.2,.8,dot(n,light)),softness*.65);
+  float sh=shadowAt(p+n*.008,light);
+  vec3 base=colorAt(h.y,p);
+  vec3 lightColor=vec3(1.,.79,.58);
+  float intensity=.4+1.3*power;
+  col=base*(vec3(.10,.14,.19)+fillLight*.33+diffuse*sh*intensity*lightColor);
+  float spec=pow(max(dot(n,normalize(light-rd)),0.),22.)*.08;
+  col+=spec*sh*intensity;
+  if(h.y>3.5&&h.y<4.5)col+=vec3(.19,.24,.29);
+  col=mix(col,vec3(.08,.10,.13),1.-exp(-t*.035));
+ }
+ col=col/(col+vec3(.65));
+ col=pow(max(col,vec3(0.)),vec3(.83));
+ col*=1.-.23*clamp(length(uv)*1.25,0.,1.);
+ float grain=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
+ col+=(grain-.5)*.015;
+ gl_FragColor=vec4(col,1.);
+}
+`;
+function create(canvas){
+ const gl=canvas.getContext("webgl",{alpha:false,antialias:false,preserveDrawingBuffer:true});
+ if(!gl)throw Error("WebGL unavailable");
+ function compile(kind,source){const sh=gl.createShader(kind);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;}
+ const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(program,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ const keys=["direction","softness","fillLight","power","shot","composition","movement","acting","time"];const loc=Object.fromEntries(keys.map(k=>[k,gl.getUniformLocation(program,k)]));
+ const res=gl.getUniformLocation(program,"resolution");
+ function draw(state){if(gl.isContextLost())throw Error("WebGL context lost");const w=480,h=270;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.uniform2f(res,w,h);for(const k of keys)gl.uniform1f(loc[k],state[k]||0);gl.drawArrays(gl.TRIANGLES,0,3);}
+ return {draw};
+}
+window.FilmWorkScene3D={create};
+})();
