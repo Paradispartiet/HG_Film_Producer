@@ -5,6 +5,9 @@ on:
     paths:
       - 'public/lighting-game.html'
       - 'public/filmwork-scene3d.js'
+      - 'public/filmwork-editing.js'
+      - 'public/editing-room.html'
+      - 'scripts/verify_film_editing_room.py'
       - 'scripts/verify_lighting_game_browser.py'
       - 'scripts/verify_film_studio_hub.py'
       - 'src/ui/components/FilmStudioHub.tsx'
@@ -54,7 +57,11 @@ jobs:
             if curl -fsS http://127.0.0.1:4173/HG_Film_Producer/ >/dev/null; then break; fi
             sleep 1
           done
-          python scripts/verify_film_studio_hub.py
+          hub_status=0
+          editing_status=0
+          python scripts/verify_film_studio_hub.py || hub_status=$?
+          python scripts/verify_film_editing_room.py || editing_status=$?
+          test "$hub_status" -eq 0 && test "$editing_status" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
