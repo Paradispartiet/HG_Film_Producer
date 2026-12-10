@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
 import { build } from "esbuild";
+import { buildResearchProgress } from "./film-info-research-progress.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const bundle = await build({
@@ -73,6 +74,7 @@ for (const entry of researchLog.entries) {
 const unresolved = rows.filter(r => !r.hasRoute);
 const queueRank = r => !latestReview.has(r.id) ? 0 : ["lead", "conflict", "inconclusive"].includes(latestReview.get(r.id).outcome) ? 1 : 2;
 const researchQueue = [...unresolved].sort((a,b) => queueRank(a) - queueRank(b) || a.year - b.year || a.id.localeCompare(b.id)).map(({id,title,year,onlyOtherSource}) => ({id,title,year,referenceOnly:onlyOtherSource,previousReview:latestReview.get(id) ?? null}));
+const progress = buildResearchProgress(rows, researchLog.entries);
 const result = {
   market, observedAt: new Date(now).toISOString(),
   scope: "Runtime canon only; registered evidence, not verified playback or live availability",
@@ -80,8 +82,12 @@ const result = {
   auditedCore: summarize(rows.filter(r => r.group === "audited-core")),
   norwegianExpansion: summarize(rows.filter(r => r.group === "norwegian-expansion")),
   research: { attempts: researchLog.entries.length, uniqueTitles: latestReview.size, unresolvedWithoutLoggedReview: unresolved.filter(r => !latestReview.has(r.id)).length, unresolvedWithLoggedReview: unresolved.filter(r => latestReview.has(r.id)).length },
+  researchProgress: progress.summary,
+  nextResearchBatch: progress.nextBatch,
   priorities: {
     researchQueue,
+    pendingResearch: progress.pending,
+    reviewedRevisit: progress.revisit,
     missingSource: rows.filter(r => !r.hasSource).map(({id,title,year}) => ({id,title,year})),
     withoutViewing: rows.filter(r => !r.hasRoute).map(({id,title,year,onlyOtherSource}) => ({id,title,year,referenceOnly:onlyOtherSource})),
     freeWithoutSubtitleEvidence: rows.filter(r => r.hasFree && !r.freeSubtitles).map(({id,title,year}) => ({id,title,year})),

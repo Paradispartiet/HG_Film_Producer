@@ -44,7 +44,7 @@
     "qa:manual:preview": "node scripts/qa-manual.mjs --preview",
     "audit:choice-only": "node scripts/audit-filmwork-choice-only.mjs",
     "audit:production-runtime": "node scripts/production-case-runtime-audit.mjs",
-    "audit:film-info": "node scripts/film-info-runtime-coverage-audit.mjs"
+    "audit:film-info": "node --test scripts/film-info-research-progress.test.mjs && node scripts/film-info-runtime-coverage-audit.mjs"
   },
   "engines": {
     "node": ">=20.0.0"
