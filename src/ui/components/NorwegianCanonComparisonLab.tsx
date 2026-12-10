@@ -47,7 +47,7 @@ export function NorwegianCanonComparisonLab({lab,language,scenarioId}:{readonly 
  const art=getNorwegianStoryboardArt(scenarioId);
  const ui=labels[language], copy=lab.copy[language], layout=comparisonLayout(lab.mode,variant);
  const activePosition=Math.min(position,layout.order.length-1);
- const activeShot=layout.order[activePosition];
+ const activeShot=layout.order[activePosition] ?? 0;
  const renderShot=(i:0|1|2)=>art ? <NorwegianCanonStoryboardArt art={art} shot={i} scenarioId={scenarioId} {...(lab.mode==="mix" && lab.icons[i]==="wave" ? {waveLevel:layout.level} : {})}/> : <Motif icon={lab.icons[i]} level={layout.level}/>;
  const changeVariant=(v:ComparisonVariant)=>{setVariant(v);setPosition(0);};
  const openStudio=()=>{
