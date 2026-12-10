@@ -306,8 +306,8 @@ function render(focus=false){
  el("theory").hidden=true;el("missionHeading").hidden=false;el("game").setAttribute("data-theory","false");theoryPage=0;el("knowledge").textContent="Hvorfor?";
  el("choices").replaceChildren();
  if(done){
-  el("heading").textContent="Din kameratest";
-  el("brief").textContent="Trykk på Spill av scenen for å se og høre resultatet.";
+  el("heading").textContent=practice==="sound"?"Din lydtest":"Din kameratest";
+  el("brief").textContent=practice==="sound"?"Spill av scenen. Bytt lydvalg for å sammenligne det samme bildet.":"Trykk på Spill av scenen for å se og høre resultatet.";
   el("result").hidden=false;
   el("result").textContent=describe().filter((_,i)=>(practice==="camera"?[4,5,6]:practice==="sound"?[8]:[4,7,8]).includes(i)).join(" ");
   el("next").textContent="Spill igjen";el("next").disabled=false;
@@ -369,14 +369,19 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)stopShot();
 window.addEventListener("pagehide",stopShot);
 el("intensity").addEventListener("input",()=>{intensity=Number(el("intensity").value);el("intensityValue").textContent=intensity+" %";renderScene();});
 el("back").addEventListener("click",()=>{if(done)done=false;else if(step>firstStep)step--;render(true);});
-function renderTheory(){
+function theoryCards(){
  const lines=describe();
- const cards=[["Lys",lines.slice(0,4).join(" ")],["Kamera",lines.slice(4,7).join(" ")],["Skuespill",lines[7]+" "+performanceStages[0].term],["Lyd",lines[8]+" "+performanceStages[1].term]];
+ const all=[["Lys",lines.slice(0,4).join(" ")],["Kamera",lines.slice(4,7).join(" ")],["Skuespill",lines[7]+" "+performanceStages[0].term],["Lyd",lines[8]+" "+performanceStages[1].term]];
+ return practice==="camera"?all.slice(0,2):practice==="sound"?all.slice(3):all;
+}
+function renderTheory(){
+ const cards=theoryCards();
+ el("theoryNext").hidden=cards.length===1;
  el("theoryHeading").textContent=cards[theoryPage][0]+" · "+(theoryPage+1)+" / "+cards.length;
  el("theoryText").textContent=cards[theoryPage][1];el("theoryNext").textContent=theoryPage===cards.length-1?"Til første innsikt":"Neste innsikt";
 }
 el("knowledge").addEventListener("click",()=>{const t=el("theory"),show=t.hidden;theoryPage=0;if(show)renderTheory();t.hidden=!show;el("missionHeading").hidden=show;el("result").hidden=show;el("game").setAttribute("data-theory",String(show));el("knowledge").textContent=show?"Tilbake til resultat":"Hvorfor?";});
-el("theoryNext").addEventListener("click",()=>{theoryPage=(theoryPage+1)%4;renderTheory();});
+el("theoryNext").addEventListener("click",()=>{theoryPage=(theoryPage+1)%theoryCards().length;renderTheory();});
 el("cinema").addEventListener("click",()=>{if(cinema){stopShot();setCinema(false);}else{if(comparing){comparing=false;el("compare").setAttribute("aria-pressed","false");renderScene();}setCinema(true);if(!playing)playShot();}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cinema){stopShot();setCinema(false);el("cinema").focus();}});
 el("compare").addEventListener("click",()=>{stopShot();comparing=!comparing;el("compare").setAttribute("aria-pressed",String(comparing));renderScene();});
