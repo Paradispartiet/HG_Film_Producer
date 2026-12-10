@@ -84,10 +84,42 @@ vec2 scene(vec3 p){
  return hit;
 }
 vec3 normalAt(vec3 p){vec2 e=vec2(.002,0.);return normalize(vec3(scene(p+e.xyy).x-scene(p-e.xyy).x,scene(p+e.yxy).x-scene(p-e.yxy).x,scene(p+e.yyx).x-scene(p-e.yyx).x));}
-float shadowAt(vec3 p,vec3 l){
+float shadowAt(vec3 p,vec3 l,float distanceToLight){
  float t=.025,vis=1.;
- for(int i=0;i<18;i++){float h=scene(p+l*t).x;if(h<.001)return .13;vis=min(vis, mix(18.,4.,softness)*h/t);t+=clamp(h,.025,.35);if(t>2.8)break;}
- return clamp(vis,.13,1.);
+ for(int i=0;i<24;i++){
+  if(t>=distanceToLight-.03)break;
+  float h=scene(p+l*t).x;
+  if(h<.001)return .08;
+  vis=min(vis,mix(22.,4.,softness)*h/t);
+  t+=clamp(h,.02,.5);
+ }
+ return clamp(vis,.08,1.);
+}
+// Local studio lamps: illumination depends on distance and angle, rather than a flat direction.
+vec3 keyPosition(){
+ if(direction<.5)return vec3(-2.25,2.65,1.45);
+ if(direction<1.5)return vec3(.08,2.72,2.45);
+ return vec3(1.25,2.65,-1.95);
+}
+float lampFalloff(float d){return 1./(1.+.19*d*d);}
+float beamDensity(vec3 p,vec3 lamp){
+ vec3 axis=vec3(0.,1.42,0.)-lamp;
+ float u=dot(p-lamp,axis)/dot(axis,axis);
+ if(u<0.||u>1.15)return 0.;
+ float radial=length(p-lamp-u*axis);
+ float radius=mix(.16,.75,u);
+ return (1.-smoothstep(radius*.35,radius,radial))*smoothstep(0.,.16,u)*(1.-smoothstep(.88,1.15,u));
+}
+vec3 atmosphere(vec3 ro,vec3 rd,float distanceTravelled,vec3 lamp,float strength){
+ float extent=min(distanceTravelled,12.);
+ float fog=0.,beam=0.;
+ for(int i=0;i<8;i++){
+  vec3 p=ro+rd*(extent*(float(i)+.5)/8.);
+  float haze=.6+.4*noise3(p*.65);
+  fog+=haze;beam+=beamDensity(p,lamp)*haze;
+ }
+ return vec3(.075,.095,.12)*(1.-exp(-extent*.026*fog/8.))
+       +vec3(.95,.73,.48)*beam/8.*extent*.018*strength;
 }
 vec3 colorAt(float id,vec3 p){
  if(id<1.5){float grid=step(.96,abs(sin(p.x*2.2)))*.05+step(.97,abs(sin(p.z*2.2)))*.04;return vec3(.15,.16,.17)-grid;}
@@ -119,22 +151,32 @@ void main(){
  vec3 col=vec3(.04,.047,.06);
  if(t<15.&&h.x<.006){
   vec3 p=ro+rd*t,n=normalAt(p);
-  vec3 light=direction<.5?normalize(vec3(-.94,.45,.55)):direction<1.5?normalize(vec3(0.,.35,1.)):normalize(vec3(.35,.6,-1.));
-  float diffuse=max(dot(n,light),0.);
-  diffuse=mix(diffuse,smoothstep(-.2,.8,dot(n,light)),softness*.65);
-  float sh=shadowAt(p+n*.008,light);
+  vec3 lamp=keyPosition(),delta=lamp-p;
+  float distanceToLight=max(.1,length(delta));
+  vec3 light=delta/distanceToLight;
+  float ndl=dot(n,light);
+  float diffuse=mix(max(ndl,0.),smoothstep(-.24,.85,ndl),softness*.72);
+  float sh=diffuse>.005?shadowAt(p+n*.008,light,distanceToLight):1.;
   vec3 base=colorAt(h.y,p);
   vec3 lightColor=vec3(1.,.79,.58);
-  float intensity=.4+1.3*power;
-  col=base*(vec3(.10,.14,.19)+fillLight*.33+diffuse*sh*intensity*lightColor);
+  float strength=(.15+2.2*power)*lampFalloff(distanceToLight);
+  // A cool fill lamp and a weak ceiling bounce keep the shadows independently controllable.
+  vec3 fillDirection=normalize(vec3(2.4,2.1,1.7)-p);
+  float fillDiffuse=max(dot(n,fillDirection),0.);
+  vec3 bounce=vec3(.075,.095,.13)+vec3(.04,.05,.065)*max(n.y,0.);
+  vec3 fill=vec3(.56,.72,1.)*fillLight*(.10+.30*fillDiffuse);
+  col=base*(bounce+fill+diffuse*sh*strength*lightColor);
   float rough=h.y>5.5&&h.y<6.5?24.:h.y<3.5?16.:42.;
   float spec=pow(max(dot(n,normalize(light-rd)),0.),rough)*(h.y>5.5&&h.y<6.5?.055:.025);
-  col+=spec*sh*intensity;
+  col+=spec*sh*strength;
   if(h.y>3.5&&h.y<4.5)col+=vec3(.24,.31,.37)*(1.+.1*noise3(p*5.));
-  col=mix(col,vec3(.08,.10,.13),1.-exp(-t*.035));
+  col*=exp(-t*.026);
+  col+=atmosphere(ro,rd,t,lamp,.15+1.2*power);
  }
- col=col/(col+vec3(.65));
- col=pow(max(col,vec3(0.)),vec3(.83));
+ // Filmic shoulder and toe: compress bright highlights before display conversion.
+ col=max(col,vec3(0.));
+ col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
+ col=pow(clamp(col,0.,1.),vec3(.85));
  col*=1.-.23*clamp(length(uv)*1.25,0.,1.);
  float grain=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
  col+=(grain-.5)*.015;
