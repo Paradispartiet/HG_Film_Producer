@@ -113,17 +113,45 @@ with sync_playwright() as p:
             engine.draw({...state, acting});
             return canvas.toDataURL();
           });
+          const gl = canvas.getContext('webgl');
+          const lightFrames = {};
+          const lightStates = {
+            side:{direction:0}, front:{direction:1}, back:{direction:2},
+            hard:{softness:0}, soft:{softness:1},
+            dark:{power:.1}, bright:{power:1},
+            lowFill:{fillLight:.12}, highFill:{fillLight:.85}
+          };
+          for(const [name, overrides] of Object.entries(lightStates)){
+            engine.draw({...state, acting:0, time:0, ...overrides});
+            const data = new Uint8Array(canvas.width*canvas.height*4);
+            gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,data);
+            let total=0, min=255, max=0;
+            for(let i=0;i<data.length;i+=4){
+              const y=.2126*data[i]+.7152*data[i+1]+.0722*data[i+2];
+              total+=y;min=Math.min(min,y);max=Math.max(max,y);
+            }
+            lightFrames[name]={mean:total/(data.length/4),range:max-min,png:canvas.toDataURL()};
+          }
           const blink = renderer.poseAt(.13, 0).blink;
           const open = renderer.poseAt(.20, 0).blink;
-          const gl = canvas.getContext('webgl');
           const error = gl.getError();
           gl.getExtension('WEBGL_lose_context')?.loseContext();
-          return {unique:new Set(frames).size, blink, open, error};
+          return {unique:new Set(frames).size, blink, open, error, lightFrames};
         }""")
         assert pose_checks["unique"] == 3, pose_checks
         assert pose_checks["blink"] > .9 and pose_checks["open"] == 0, pose_checks
         assert pose_checks["error"] == 0, pose_checks
         print("PASS 3D performance pixel differences and blink timing", flush=True)
+        from base64 import b64decode
+        lighting = pose_checks["lightFrames"]
+        for name, frame in lighting.items():
+            assert frame["range"] > 10, (name, frame["range"])
+            (out / ("3d-light-" + name + ".png")).write_bytes(b64decode(frame["png"].split(",", 1)[1]))
+        for pair in (("side","front"),("front","back"),("hard","soft"),("dark","bright"),("lowFill","highFill")):
+            assert lighting[pair[0]]["png"] != lighting[pair[1]]["png"], pair
+        assert lighting["bright"]["mean"] > lighting["dark"]["mean"]
+        assert lighting["highFill"]["mean"] > lighting["lowFill"]["mean"]
+        print("PASS 3D light direction, softness, fill and intensity", flush=True)
         assert not errors, errors
         page.close()
         print("PASS experimental WebGL lighting and camera pixels", flush=True)
