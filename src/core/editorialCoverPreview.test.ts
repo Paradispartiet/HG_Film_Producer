@@ -5,9 +5,9 @@ import { mergeNorwegianCanonExpansion } from "./norwegianCanonExpansion.js";
 
 test("Norwegian pilot identities match the canon; all preview IDs and assets are unique", () => {
   const canon = mergeNorwegianCanonExpansion([]);
-  assert.equal(editorialCoverPreview.length, 25);
-  assert.equal(new Set(editorialCoverPreview.map(c => c.filmId)).size, 25);
-  assert.equal(new Set(editorialCoverPreview.map(c => c.asset)).size, 25);
+  assert.equal(editorialCoverPreview.length, 50);
+  assert.equal(new Set(editorialCoverPreview.map(c => c.filmId)).size, 50);
+  assert.equal(new Set(editorialCoverPreview.map(c => c.asset)).size, 50);
   const norwegianIds = new Set(["scenario_reprise_2006", "scenario_thelma_2017", "scenario_the_innocents_2021"]);
   assert.equal(editorialCoverPreview.filter(c => norwegianIds.has(c.filmId)).length, 3);
   for (const cover of editorialCoverPreview) {

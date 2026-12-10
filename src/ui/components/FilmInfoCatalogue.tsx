@@ -26,6 +26,31 @@ import editorialAsset18 from "../assets/filmcover/fallen_leaves_2023.svg";
 import editorialAsset19 from "../assets/filmcover/flee_2021.svg";
 import editorialAsset20 from "../assets/filmcover/memoria_2021.svg";
 import editorialAsset21 from "../assets/filmcover/nomadland_2020.svg";
+import editorialAsset22 from "../assets/filmcover/oslo_august_31st_2011.svg";
+import editorialAsset23 from "../assets/filmcover/insomnia_1997.svg";
+import editorialAsset24 from "../assets/filmcover/the_phantom_carriage_1921.svg";
+import editorialAsset25 from "../assets/filmcover/peppermint_candy_1999.svg";
+import editorialAsset26 from "../assets/filmcover/oasis_2002.svg";
+import editorialAsset27 from "../assets/filmcover/the_double_life_of_veronique_1991.svg";
+import editorialAsset28 from "../assets/filmcover/winter_sleep_2014.svg";
+import editorialAsset29 from "../assets/filmcover/poetry_2010.svg";
+import editorialAsset30 from "../assets/filmcover/burning_2018.svg";
+import editorialAsset31 from "../assets/filmcover/close_2022.svg";
+import editorialAsset32 from "../assets/filmcover/aftersun_2022.svg";
+import editorialAsset33 from "../assets/filmcover/the_banshees_of_inisherin_2022.svg";
+import editorialAsset34 from "../assets/filmcover/secret_sunshine_2007.svg";
+import editorialAsset35 from "../assets/filmcover/the_white_ribbon_2009.svg";
+import editorialAsset36 from "../assets/filmcover/the_seed_of_the_sacred_fig_2024.svg";
+import editorialAsset37 from "../assets/filmcover/the_zone_of_interest_2023.svg";
+import editorialAsset38 from "../assets/filmcover/the_eight_mountains_2022.svg";
+import editorialAsset39 from "../assets/filmcover/perfect_days_2023.svg";
+import editorialAsset40 from "../assets/filmcover/the_boy_and_the_heron_2023.svg";
+import editorialAsset41 from "../assets/filmcover/saint_omer_2022.svg";
+import editorialAsset42 from "../assets/filmcover/titane_2021.svg";
+import editorialAsset43 from "../assets/filmcover/the_brutalist_2024.svg";
+import editorialAsset44 from "../assets/filmcover/the_substance_2024.svg";
+import editorialAsset45 from "../assets/filmcover/the_power_of_the_dog_2021.svg";
+import editorialAsset46 from "../assets/filmcover/wolfwalkers_2020.svg";
 
 const editorialPreviewEnabled = import.meta.env.VITE_FILMCOVER_EDITORIAL_PREVIEW === "1";
 const editorialAssets: Record<EditorialCoverPreview["asset"], string> = {
@@ -52,6 +77,31 @@ const editorialAssets: Record<EditorialCoverPreview["asset"], string> = {
   flee_2021: editorialAsset19,
   memoria_2021: editorialAsset20,
   nomadland_2020: editorialAsset21,
+  oslo_august_31st_2011: editorialAsset22,
+  insomnia_1997: editorialAsset23,
+  the_phantom_carriage_1921: editorialAsset24,
+  peppermint_candy_1999: editorialAsset25,
+  oasis_2002: editorialAsset26,
+  the_double_life_of_veronique_1991: editorialAsset27,
+  winter_sleep_2014: editorialAsset28,
+  poetry_2010: editorialAsset29,
+  burning_2018: editorialAsset30,
+  close_2022: editorialAsset31,
+  aftersun_2022: editorialAsset32,
+  the_banshees_of_inisherin_2022: editorialAsset33,
+  secret_sunshine_2007: editorialAsset34,
+  the_white_ribbon_2009: editorialAsset35,
+  the_seed_of_the_sacred_fig_2024: editorialAsset36,
+  the_zone_of_interest_2023: editorialAsset37,
+  the_eight_mountains_2022: editorialAsset38,
+  perfect_days_2023: editorialAsset39,
+  the_boy_and_the_heron_2023: editorialAsset40,
+  saint_omer_2022: editorialAsset41,
+  titane_2021: editorialAsset42,
+  the_brutalist_2024: editorialAsset43,
+  the_substance_2024: editorialAsset44,
+  the_power_of_the_dog_2021: editorialAsset45,
+  wolfwalkers_2020: editorialAsset46,
 };
 const editorialCredit = { nb: "Illustrasjon – ikke originalplakat", en: "Illustration – not an original poster", fr: "Illustration – pas une affiche originale", pt: "Ilustração – não é o cartaz original" } as const;
 
