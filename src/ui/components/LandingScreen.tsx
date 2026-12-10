@@ -109,7 +109,7 @@ export function LandingScreen(props: LandingScreenProps) {
       <div className="filmwork-app-shell">
         <FilmWorkAppNavigation navigate={navigate} route={route} />
         <div className="filmwork-app-content">
-        {route.section === "home" && <button type="button" className="studio-hub-launch" onClick={() => setStudioMode(true)}>{({nb:"Åpne det nye Filmstudioet",en:"Open the new film studio",fr:"Ouvrir le nouveau studio",pt:"Abrir o novo estúdio"})[language]}</button>}
+        {route.section === "home" && <button type="button" className="studio-hub-launch" onClick={() => {setStudioMode(true); const url = new URL(window.location.href); url.searchParams.set("studio", "1"); window.history.replaceState(null, "", url);}}>{({nb:"Åpne det nye Filmstudioet",en:"Open the new film studio",fr:"Ouvrir le nouveau studio",pt:"Abrir o novo estúdio"})[language]}</button>}
       {directorRoute ? (
         <FilmDirectorExperience navigate={navigate} route={directorRoute} />
       ) : route.section === "school" ? (
