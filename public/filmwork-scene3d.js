@@ -9,7 +9,7 @@ const fragment=`
 precision highp float;
 uniform vec2 resolution;
 uniform float direction, softness, fillLight, power, shot, composition, movement, time;
-uniform float headTurn, headTilt, breath, blink, recoil, eyeLook, browLift;
+uniform float headTurn, headTilt, breath, blink, recoil, eyeLook, browLift, environment;
 vec2 rot2(vec2 p,float a){float c=cos(a),s=sin(a);return vec2(c*p.x-s*p.y,s*p.x+c*p.y);}
 float ell(vec3 p,vec3 r){return (length(p/r)-1.)*min(min(r.x,r.y),r.z);}
 float boxS(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
@@ -19,6 +19,8 @@ float hash3(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y
 float noise3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash3(i),hash3(i+vec3(1.,0.,0.)),f.x),mix(hash3(i+vec3(0.,1.,0.)),hash3(i+vec3(1.,1.,0.)),f.x),f.y),mix(mix(hash3(i+vec3(0.,0.,1.)),hash3(i+vec3(1.,0.,1.)),f.x),mix(hash3(i+vec3(0.,1.,1.)),hash3(i+vec3(1.,1.,1.)),f.x),f.y),f.z);}
 vec2 scene(vec3 p){
  vec2 hit=vec2(p.y,1.);
+ if(environment<.5){
+ hit=vec2(p.y,1.);
  hit=nearer(hit,vec2(3.7-abs(p.x),2.));
  hit=nearer(hit,vec2(p.z+4.5,2.));
  hit=nearer(hit,vec2(3.6-p.y,2.));
@@ -34,6 +36,40 @@ vec2 scene(vec3 p){
  hit=nearer(hit,vec2(boxS(p-vec3(2.15,1.53,-3.56),vec3(.48,.025,.035)),3.));
  hit=nearer(hit,vec2(boxS(p-vec3(-2.48,2.,-4.22),vec3(.025,.85,.035)),3.));
  hit=nearer(hit,vec2(boxS(p-vec3(-1.32,2.,-4.22),vec3(.025,.85,.035)),3.));
+
+ }else if(environment<1.5){
+  // Apartment: plaster walls, timber floor, window, curtain and furniture.
+  hit=nearer(hit,vec2(2.65-abs(p.x),15.));
+  hit=nearer(hit,vec2(p.z+3.2,15.));
+  hit=nearer(hit,vec2(2.8-p.y,15.));
+  hit=nearer(hit,vec2(boxS(p-vec3(-1.45,1.65,-3.11),vec3(.82,.77,.06)),16.));
+  hit=nearer(hit,vec2(boxS(p-vec3(-1.45,1.65,-3.02),vec3(.035,.79,.035)),17.));
+  hit=nearer(hit,vec2(boxS(p-vec3(-1.45,1.65,-3.02),vec3(.84,.035,.035)),17.));
+  float fold=.035*sin(p.x*48.);
+  hit=nearer(hit,vec2(boxS(p-vec3(-2.37,1.56,-2.93+fold),vec3(.25,1.19,.065)),18.));
+  hit=nearer(hit,vec2(boxS(p-vec3(-.53,1.56,-2.93+fold),vec3(.25,1.19,.065)),18.));
+  hit=nearer(hit,vec2(boxS(p-vec3(1.45,.62,-2.63),vec3(.91,.34,.38)),19.));
+  hit=nearer(hit,vec2(boxS(p-vec3(1.45,.99,-2.94),vec3(.91,.43,.15)),19.));
+  hit=nearer(hit,vec2(boxS(p-vec3(2.3,.78,-2.62),vec3(.13,.24,.39)),19.));
+  hit=nearer(hit,vec2(boxS(p-vec3(.60,.78,-2.62),vec3(.13,.24,.39)),19.));
+  hit=nearer(hit,vec2(boxS(p-vec3(-1.5,.64,-2.30),vec3(.42,.035,.36)),17.));
+  hit=nearer(hit,vec2(boxS(p-vec3(-1.5,.32,-2.30),vec3(.035,.32,.035)),17.));
+  hit=nearer(hit,vec2(ell(p-vec3(-1.5,1.13,-2.30),vec3(.20,.18,.20)),20.));
+  hit=nearer(hit,vec2(boxS(p-vec3(-1.5,.87,-2.30),vec3(.025,.22,.025)),17.));
+  if(hit.y<1.5)hit.y=21.;
+ }else{
+  // Narrow night corridor: repeating doorways, wall lamps and tiled floor.
+  hit=nearer(hit,vec2(1.65-abs(p.x),22.));
+  hit=nearer(hit,vec2(p.z+8.5,22.));
+  hit=nearer(hit,vec2(2.75-p.y,22.));
+  vec3 q=p;q.z=mod(p.z+8.5,2.4)-1.2;
+  hit=nearer(hit,vec2(boxS(vec3(abs(q.x)-1.54,q.y-1.02,q.z),vec3(.04,1.02,.43)),23.));
+  hit=nearer(hit,vec2(boxS(vec3(abs(q.x)-1.47,q.y-1.02,q.z-.47),vec3(.045,1.05,.04)),24.));
+  hit=nearer(hit,vec2(boxS(vec3(abs(q.x)-1.47,q.y-1.02,q.z+.47),vec3(.045,1.05,.04)),24.));
+  hit=nearer(hit,vec2(boxS(vec3(q.x,q.y-2.65,q.z),vec3(.42,.045,.10)),25.));
+  hit=nearer(hit,vec2(boxS(p-vec3(0.,1.07,-8.40),vec3(.58,1.07,.05)),23.));
+  if(hit.y<1.5)hit.y=26.;
+ }
  // Character: articulated head and torso, not a screen-space sprite.
  vec3 a=p;
  float weight=smoothstep(.40,1.45,p.y);
@@ -97,9 +133,9 @@ float shadowAt(vec3 p,vec3 l,float distanceToLight){
 }
 // Local studio lamps: illumination depends on distance and angle, rather than a flat direction.
 vec3 keyPosition(){
- if(direction<.5)return vec3(-2.25,2.65,1.45);
- if(direction<1.5)return vec3(.08,2.72,2.45);
- return vec3(1.25,2.65,-1.95);
+ if(direction<.5)return environment>1.5?vec3(-1.25,2.32,1.25):vec3(-2.25,2.65,1.45);
+ if(direction<1.5)return vec3(.08,environment>.5?2.45:2.72,2.45);
+ return vec3(1.25,environment>.5?2.40:2.65,-1.95);
 }
 float lampFalloff(float d){return 1./(1.+.19*d*d);}
 float beamDensity(vec3 p,vec3 lamp){
@@ -135,7 +171,19 @@ vec3 colorAt(float id,vec3 p){
  if(id<11.5)return vec3(.16,.17,.18);
  if(id<12.5)return vec3(.18,.20,.19)+noise3(p*18.)*.035;
  if(id<13.5)return vec3(.07,.075,.085);
- return vec3(.11,.13,.15);
+ if(id<14.5)return vec3(.11,.13,.15);
+ if(id<15.5)return vec3(.47,.40,.31)+noise3(p*17.)*.035;
+ if(id<16.5)return vec3(.32,.48,.60);
+ if(id<17.5)return vec3(.22,.12,.065)+noise3(p*vec3(5.,40.,5.))*.07;
+ if(id<18.5)return vec3(.28,.12,.10)+noise3(p*30.)*.035;
+ if(id<19.5)return vec3(.22,.28,.21)+noise3(p*45.)*.04;
+ if(id<20.5)return vec3(.65,.49,.24);
+ if(id<21.5){float grain=noise3(p*vec3(8.,3.,65.));float seam=step(.95,fract(p.x*4.));return vec3(.27,.15,.085)+grain*.08-seam*.05;}
+ if(id<22.5)return vec3(.23,.31,.31)+noise3(p*12.)*.025;
+ if(id<23.5)return vec3(.16,.20,.22);
+ if(id<24.5)return vec3(.085,.12,.14);
+ if(id<25.5)return vec3(.56,.72,.80);
+ float joint=step(.95,fract(p.x*2.))+step(.95,fract(p.z*2.));return vec3(.22,.27,.29)-joint*.045;
 }
 void main(){
  vec2 uv=(gl_FragCoord.xy-.5*resolution)/resolution.y;
@@ -158,7 +206,7 @@ void main(){
   float diffuse=mix(max(ndl,0.),smoothstep(-.24,.85,ndl),softness*.72);
   float sh=diffuse>.005?shadowAt(p+n*.008,light,distanceToLight):1.;
   vec3 base=colorAt(h.y,p);
-  vec3 lightColor=vec3(1.,.79,.58);
+  vec3 lightColor=environment<.5?vec3(1.,.79,.58):environment<1.5?vec3(1.,.72,.42):vec3(.64,.83,1.);
   float strength=(.15+2.2*power)*lampFalloff(distanceToLight);
   // A cool fill lamp and a weak ceiling bounce keep the shadows independently controllable.
   vec3 fillDirection=normalize(vec3(2.4,2.1,1.7)-p);
@@ -170,6 +218,11 @@ void main(){
   float spec=pow(max(dot(n,normalize(light-rd)),0.),rough)*(h.y>5.5&&h.y<6.5?.055:.025);
   col+=spec*sh*strength;
   if(h.y>3.5&&h.y<4.5)col+=vec3(.24,.31,.37)*(1.+.1*noise3(p*5.));
+  if(h.y>15.5&&h.y<16.5)col+=vec3(.30,.42,.56);
+  if(h.y>19.5&&h.y<20.5)col+=vec3(.42,.21,.06);
+  if(h.y>24.5&&h.y<25.5)col+=vec3(.38,.54,.68);
+  if(environment>1.5){float pool=pow(.5+.5*cos((p.z+8.5)*2.618),4.);col+=base*vec3(.08,.15,.21)*pool;}
+  if(environment>.5&&environment<1.5){float lampGlow=1./(1.+4.*dot(p-vec3(-1.5,1.13,-2.30),p-vec3(-1.5,1.13,-2.30)));col+=base*vec3(.20,.10,.035)*lampGlow;}
   col*=exp(-t*.026);
   col+=atmosphere(ro,rd,t,lamp,.15+1.2*power);
  }
@@ -198,7 +251,7 @@ function create(canvas){
  function compile(kind,source){const sh=gl.createShader(kind);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;}
  const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  gl.useProgram(program);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(program,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
- const keys=["direction","softness","fillLight","power","shot","composition","movement","time","headTurn","headTilt","breath","blink","recoil","eyeLook","browLift"];const loc=Object.fromEntries(keys.map(k=>[k,gl.getUniformLocation(program,k)]));
+ const keys=["direction","softness","fillLight","power","shot","composition","movement","time","headTurn","headTilt","breath","blink","recoil","eyeLook","browLift","environment"];const loc=Object.fromEntries(keys.map(k=>[k,gl.getUniformLocation(program,k)]));
  const res=gl.getUniformLocation(program,"resolution");
  function draw(state){if(gl.isContextLost())throw Error("WebGL context lost");const w=480,h=270;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.uniform2f(res,w,h);const frame={...state,...poseAt(state.time,state.acting)};for(const k of keys)gl.uniform1f(loc[k],Number.isFinite(frame[k])?frame[k]:0);gl.drawArrays(gl.TRIANGLES,0,3);}
  return {draw};
