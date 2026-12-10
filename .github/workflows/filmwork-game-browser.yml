@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'public/lighting-game.html'
+      - 'public/filmwork-scene3d.js'
       - 'scripts/verify_lighting_game_browser.py'
       - '.github/workflows/filmwork-game-browser.yml'
   workflow_dispatch:
