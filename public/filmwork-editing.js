@@ -1,11 +1,13 @@
 /* Editing timeline: pure operations, independent of the visual renderer. */
 (function(root){
 "use strict";
-const sources=Object.freeze([
+const stock=Object.freeze([
  Object.freeze({id:"wide",label:"Oversikt",shot:0,composition:0,movement:0,acting:0}),
  Object.freeze({id:"reaction",label:"Reaksjon",shot:1,composition:0,movement:0,acting:1}),
  Object.freeze({id:"detail",label:"Detalj",shot:2,composition:0,movement:0,acting:2})
 ]);
+let sources=stock;
+function setTakes(takes){const list=root.FilmWorkTakes?root.FilmWorkTakes.normalize(takes):[];sources=Object.freeze([...stock,...list.map(t=>Object.freeze({id:t.id,label:t.label,...t.recipe,sound:t.sound}))]);return sources;}
 const LIMIT=6, SOURCE_LENGTH=6, MIN=.5;
 const quantize=x=>Math.round(x*2)/2;
 const bounded=(x,min,max)=>Math.max(min,Math.min(max,quantize(x)));
@@ -36,5 +38,5 @@ function locate(clips,time){
  }
  return null;
 }
-root.FilmWorkEditing={sources,LIMIT,SOURCE_LENGTH,normalize,initial,trim,move,add,remove,duration,locate};
+root.FilmWorkEditing={get sources(){return sources;},setTakes,LIMIT,SOURCE_LENGTH,normalize,initial,trim,move,add,remove,duration,locate};
 })(typeof window!=="undefined"?window:globalThis);
