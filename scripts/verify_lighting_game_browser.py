@@ -119,6 +119,43 @@ with sync_playwright() as p:
         page.locator("#choices button").last.click()
         assert pixels() != before, "Camera framing must change pixels"
         page.screenshot(path=str(out / "chromium-3d-detail.png"))
+        page.locator("#next").click()
+        for step in range(4):
+            page.locator("#choices button").first.click()
+            page.locator("#next").click()
+        expect(page.locator("#openSet")).to_be_visible()
+        guided = pixels()
+        page.locator("#openSet").click()
+        expect(page.locator("#setWorkspace")).to_be_visible()
+        check_layout(page, "3d-film-set")
+        before = pixels()
+        handle = page.locator("#cameraHandle")
+        original = handle.get_attribute("transform")
+        handle.focus()
+        page.keyboard.press("ArrowRight")
+        assert handle.get_attribute("transform") != original
+        assert pixels() != before, "Camera movement must change image"
+        before = pixels()
+        lamp = page.locator("#lampHandle")
+        box = lamp.bounding_box()
+        assert box
+        page.mouse.move(box["x"] + box["width"]/2, box["y"] + box["height"]/2)
+        page.mouse.down()
+        page.mouse.move(box["x"] + box["width"]/2 + 22, box["y"] + box["height"]/2 - 16, steps=3)
+        page.mouse.up()
+        assert pixels() != before, "Light drag must change image"
+        before = pixels()
+        page.locator("#pickLamp").click()
+        page.locator("#setHeight").fill("1.2")
+        expect(page.locator("#heightValue")).to_have_text("1,20 m")
+        assert pixels() != before, "Light height must change image"
+        page.screenshot(path=str(out / "3d-film-set.png"))
+        page.locator("#resetSet").click()
+        expect(handle).to_have_attribute("transform", original)
+        page.locator("#closeSet").click()
+        expect(page.locator("#setWorkspace")).not_to_be_visible()
+        assert pixels() == guided, "Returning must preserve guided camera and light settings"
+        print("PASS 3D film-set drag, height, reset and return", flush=True)
         # Render each performance at the same normalized time and camera settings.
         pose_checks = page.evaluate("""() => {
           const renderer = window.FilmWorkScene3D;
