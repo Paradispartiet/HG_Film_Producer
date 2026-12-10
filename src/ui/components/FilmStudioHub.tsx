@@ -3,13 +3,13 @@ import type { FilmverketRoute } from "../../core/filmverketRoutes";
 import { useFilmWorkLanguage } from "../filmWorkLanguage";
 import "./filmStudioHub.css";
 
-const rooms = ["set", "production", "academy", "archive", "editing"] as const;
+const rooms = ["set", "production", "academy", "archive", "editing", "sound"] as const;
 type Room = typeof rooms[number];
 const copy = {
- nb: { title:"Filmstudio", classic:"Klassisk visning", rooms:"Velg rom", enter:"Gå inn", resume:"Fortsett produksjonen", pilot:"Spillpilot · studioøvelsene er på norsk", labels:["Filmsettet","Produksjonen","Filmakademiet","Filmarkivet","Klipperommet"], descriptions:["Regisser en scene. Form lys, kamera og skuespill.","Bygg din egen filmproduksjon.","Lær filmhåndverket og prøv det i praksis.","Utforsk filmer, filmhistorie og referanser.","Sett sammen opptak og skap filmens rytme."] },
- en: { title:"Film studio", classic:"Classic view", rooms:"Choose a room", enter:"Enter", resume:"Resume production", pilot:"Game pilot · studio exercises are in Norwegian", labels:["Film set","Production","Film academy","Film archive","Editing room"], descriptions:["Direct a scene. Shape light, camera and performance.","Build your own film production.","Learn the craft and put it into practice.","Explore films, film history and references.","Assemble takes and shape the rhythm of the scene."] },
- fr: { title:"Studio de cinéma", classic:"Vue classique", rooms:"Choisir une salle", enter:"Entrer", resume:"Reprendre la production", pilot:"Prototype · exercices du studio en norvégien", labels:["Plateau","Production","Académie","Archives","Salle de montage"], descriptions:["Réalisez une scène : lumière, caméra et jeu.","Construisez votre propre production.","Apprenez le métier et pratiquez-le.","Explorez les films, leur histoire et les références.","Assemblez les prises et créez le rythme."] },
- pt: { title:"Estúdio de cinema", classic:"Vista clássica", rooms:"Escolher sala", enter:"Entrar", resume:"Retomar produção", pilot:"Protótipo · exercícios do estúdio em norueguês", labels:["Plateau de filmagem","Produção","Academia de cinema","Arquivo de cinema","Sala de montagem"], descriptions:["Realize uma cena: luz, câmara e interpretação.","Construa a sua própria produção.","Aprenda o ofício e pratique-o.","Explore filmes, história e referências.","Combine planos e defina o ritmo da cena."] },
+ nb: { title:"Filmstudio", classic:"Klassisk visning", rooms:"Velg rom", enter:"Gå inn", resume:"Fortsett produksjonen", pilot:"Spillpilot · studioøvelsene er på norsk", labels:["Filmsettet","Produksjonen","Filmakademiet","Filmarkivet","Klipperommet","Lydstudioet"], descriptions:["Regisser en scene. Form lys, kamera og skuespill.","Bygg din egen filmproduksjon.","Lær filmhåndverket og prøv det i praksis.","Utforsk filmer, filmhistorie og referanser.","Sett sammen opptak og skap filmens rytme.","Miks romlyd, pulstoner og effekter."] },
+ en: { title:"Film studio", classic:"Classic view", rooms:"Choose a room", enter:"Enter", resume:"Resume production", pilot:"Game pilot · studio exercises are in Norwegian", labels:["Film set","Production","Film academy","Film archive","Editing room","Sound studio"], descriptions:["Direct a scene. Shape light, camera and performance.","Build your own film production.","Learn the craft and put it into practice.","Explore films, film history and references.","Assemble takes and shape the rhythm of the scene.","Mix ambience, pulse and sound effects."] },
+ fr: { title:"Studio de cinéma", classic:"Vue classique", rooms:"Choisir une salle", enter:"Entrer", resume:"Reprendre la production", pilot:"Prototype · exercices du studio en norvégien", labels:["Plateau","Production","Académie","Archives","Salle de montage","Studio sonore"], descriptions:["Réalisez une scène : lumière, caméra et jeu.","Construisez votre propre production.","Apprenez le métier et pratiquez-le.","Explorez les films, leur histoire et les références.","Assemblez les prises et créez le rythme.","Mixez ambiance, pulsations et effets."] },
+ pt: { title:"Estúdio de cinema", classic:"Vista clássica", rooms:"Escolher sala", enter:"Entrar", resume:"Retomar produção", pilot:"Protótipo · exercícios do estúdio em norueguês", labels:["Plateau de filmagem","Produção","Academia de cinema","Arquivo de cinema","Sala de montagem","Estúdio de som"], descriptions:["Realize uma cena: luz, câmara e interpretação.","Construa a sua própria produção.","Aprenda o ofício e pratique-o.","Explore filmes, história e referências.","Combine planos e defina o ritmo da cena.","Misture ambiente, pulsação e efeitos."] },
 } as const;
 
 /** Original stylised architectural artwork; the hub is navigation, not the 3D simulation. */
@@ -81,6 +81,14 @@ function RoomScene({room}: {room:Room}) {
   {[0,1,2,3].map(i=><rect key={i} x={255+i*113} y="329" width="105" height="26" rx="3" fill={["#456a84","#887358","#5b547b","#456a84"][i]}/>)}
   <path d="M256 375H704M256 390H704" stroke="#526478" strokeWidth="8"/><path d="M490 315V400" stroke="#efe6d6" strokeWidth="3"/>
  </g>}
+ {room==="sound"&&<g>
+ <rect x="252" y="96" width="456" height="180" rx="6" fill="#171d25" stroke="#626c75" strokeWidth="7"/>
+ <rect x="272" y="116" width="416" height="140" fill="#344657"/>
+ <ellipse cx="480" cy="171" rx="33" ry="43" fill="#9e816a"/><path d="M422 256Q430 214 480 215Q530 214 538 256Z" fill="#212630"/>
+ {[0,1].map(i=><g key={i}><rect x={i?738:146} y="122" width="76" height="160" rx="6" fill="#171b21" stroke="#515762" strokeWidth="5"/><circle cx={i?776:184} cy="167" r="20" fill="#444b53"/><circle cx={i?776:184} cy="233" r="28" fill="#444b53"/></g>)}
+ <path d="M213 320H747L840 460H120Z" fill="#292f36" stroke="#12161c" strokeWidth="8"/>
+ {[0,1,2,3,4,5,6,7].map(i=><g key={i}><path d={`M${254+i*64} 350L${220+i*74} 431`} stroke="#12161c" strokeWidth="7"/><rect x={236+i*68} y={365+(i%3)*17} width="24" height="12" rx="3" fill="#d3c4a9"/><circle cx={254+i*64} cy="335" r="5" fill={i%2?"#77a9a0":"#d4b276"}/></g>)}
+ </g>}
  <rect width="960" height="540" fill="url(#hub-vignette)"/>
  </svg>;
 }
@@ -97,7 +105,7 @@ export function FilmStudioHub({onClassic,navigate,hasSave,onContinue,savedProjec
  const ui=copy[language], index=rooms.indexOf(room);
  function enter(){
   if(room==="set"){window.location.assign(import.meta.env.BASE_URL+"lighting-game.html?renderer=3d&from=hub");return;}
-  if(room==="editing"){window.location.assign(import.meta.env.BASE_URL+"editing-room.html");return;}
+  if(room==="editing"||room==="sound"){window.location.assign(import.meta.env.BASE_URL+"editing-room.html"+(room==="sound"?"?room=sound":""));return;}
   navigate({section:room==="production"?"producer":room==="academy"?"school":"atlas"});
  }
  return <main className="studio-hub" aria-label={ui.title}>
