@@ -1,15 +1,15 @@
 import { NorwegianCanonSpecialStudio } from "./NorwegianCanonSpecialStudio";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
-import { ORIGINAL_EDIT, moveEditingShot, editingOrderKey, type EditingLabKind, type EditingOrder, type EditingShot } from "../../core/norwegianCanonEditingLab";
+import { ORIGINAL_EDIT, moveEditingShot, editingOrderKey, DEFAULT_EDITING_DURATIONS, EDITING_DURATION_MIN, EDITING_DURATION_MAX, changeEditingDuration, editingTimeline, editingTotalDuration, editingShotAtTime, type EditingDurations, type EditingLabKind, type EditingOrder, type EditingShot } from "../../core/norwegianCanonEditingLab";
 
 type ShotText = Readonly<Record<EditingShot,string>>;
 type Copy = {title:string;note:string;earlier:string;later:string;reset:string;position:string;opening:string;ending:string;chronology:ShotText;suspense:ShotText;chronologyFirst:ShotText;suspenseFirst:ShotText};
 const labels: Record<FilmWorkLanguage,Copy> = {
- en:{title:"Interactive editing bench",note:"Move the three original storyboard shots. The images stay identical; only their order changes. This is an invented exercise, not an edit of the film.",earlier:"Move earlier",later:"Move later",reset:"Restore original order",position:"Shot",opening:"Opening",ending:"Ending",chronology:{a:"A letter is written",b:"A walk to the door",c:"An empty desk"},suspense:{a:"An unexplained footprint",b:"A neutral face",c:"An empty landscape"},chronologyFirst:{a:"Starting with writing establishes an action before its aftermath.",b:"Starting with departure creates a question about what preceded it.",c:"Starting with the empty desk suggests an absence before its possible cause."},suspenseFirst:{a:"The clue appears before a response, inviting the viewer to interpret the face in relation to it.",b:"The face comes first, leaving the viewer to search for what it might be responding to.",c:"The empty landscape establishes a space before the viewer knows what to look for."}},
- nb:{title:"Interaktivt klippebord",note:"Flytt de tre egne storyboardbildene. Bildene er identiske; bare rekkefølgen endres. Dette er en oppdiktet øvelse, ikke et omklipp av filmen.",earlier:"Flytt tidligere",later:"Flytt senere",reset:"Gjenopprett rekkefølgen",position:"Bilde",opening:"Åpning",ending:"Avslutning",chronology:{a:"Et brev skrives",b:"En person går mot døren",c:"Et tomt skrivebord"},suspense:{a:"Et uforklarlig fotavtrykk",b:"Et nøytralt ansikt",c:"Et tomt landskap"},chronologyFirst:{a:"Å begynne med skrivingen etablerer en handling før ettervirkningen.",b:"Å begynne med avreisen skaper et spørsmål om hva som gikk forut.",c:"Å begynne med det tomme skrivebordet antyder et fravær før en mulig årsak."},suspenseFirst:{a:"Sporet vises før reaksjonen; publikum kan tolke ansiktet i lys av sporet.",b:"Ansiktet vises først, og publikum må lete etter hva personen kan reagere på.",c:"Det tomme landskapet etablerer et rom før publikum vet hva de skal se etter."}},
- fr:{title:"Table de montage interactive",note:"Déplacez trois images de storyboard originales. Les images restent identiques ; seul leur ordre change. Exercice inventé, sans remontage du film.",earlier:"Déplacer avant",later:"Déplacer après",reset:"Rétablir l’ordre initial",position:"Plan",opening:"Ouverture",ending:"Fin",chronology:{a:"Une lettre est écrite",b:"Une personne va vers la porte",c:"Un bureau vide"},suspense:{a:"Une empreinte inexpliquée",b:"Un visage neutre",c:"Un paysage vide"},chronologyFirst:{a:"Commencer par l’écriture établit une action avant ses suites.",b:"Commencer par le départ pose la question de ce qui le précède.",c:"Commencer par le bureau vide suggère une absence avant sa cause possible."},suspenseFirst:{a:"L’indice précède la réaction et invite à interpréter le visage en fonction de lui.",b:"Le visage vient en premier, invitant à chercher ce qui pourrait provoquer sa réaction.",c:"Le paysage vide établit un espace avant que le public sache quoi chercher."}},
- pt:{title:"Mesa de montagem interativa",note:"Mova três imagens originais de storyboard. As imagens mantêm-se iguais; só a ordem muda. Exercício inventado, não uma remontagem do filme.",earlier:"Mover para antes",later:"Mover para depois",reset:"Repor ordem inicial",position:"Plano",opening:"Abertura",ending:"Final",chronology:{a:"Uma carta é escrita",b:"Uma pessoa vai até à porta",c:"Uma secretária vazia"},suspense:{a:"Uma pegada inexplicada",b:"Um rosto neutro",c:"Uma paisagem vazia"},chronologyFirst:{a:"Começar pela escrita estabelece uma ação antes das suas consequências.",b:"Começar pela partida levanta a questão do que a precedeu.",c:"Começar pela secretária vazia sugere uma ausência antes da sua possível causa."},suspenseFirst:{a:"A pista precede a reação e convida a interpretar o rosto em função dela.",b:"O rosto vem primeiro, convidando a procurar o que pode provocar a reação.",c:"A paisagem vazia estabelece um espaço antes de o público saber o que procurar."}},
+ en:{title:"Interactive editing bench",note:"Move the three original storyboard shots. The images stay identical; change order and duration in the studio. This is an invented exercise, not an edit of the film.",earlier:"Move earlier",later:"Move later",reset:"Restore original order",position:"Shot",opening:"Opening",ending:"Ending",chronology:{a:"A letter is written",b:"A walk to the door",c:"An empty desk"},suspense:{a:"An unexplained footprint",b:"A neutral face",c:"An empty landscape"},chronologyFirst:{a:"Starting with writing establishes an action before its aftermath.",b:"Starting with departure creates a question about what preceded it.",c:"Starting with the empty desk suggests an absence before its possible cause."},suspenseFirst:{a:"The clue appears before a response, inviting the viewer to interpret the face in relation to it.",b:"The face comes first, leaving the viewer to search for what it might be responding to.",c:"The empty landscape establishes a space before the viewer knows what to look for."}},
+ nb:{title:"Interaktivt klippebord",note:"Flytt de tre egne storyboardbildene. Bildene er identiske; du kan endre rekkefølge og varighet i studioet. Dette er en oppdiktet øvelse, ikke et omklipp av filmen.",earlier:"Flytt tidligere",later:"Flytt senere",reset:"Gjenopprett rekkefølgen",position:"Bilde",opening:"Åpning",ending:"Avslutning",chronology:{a:"Et brev skrives",b:"En person går mot døren",c:"Et tomt skrivebord"},suspense:{a:"Et uforklarlig fotavtrykk",b:"Et nøytralt ansikt",c:"Et tomt landskap"},chronologyFirst:{a:"Å begynne med skrivingen etablerer en handling før ettervirkningen.",b:"Å begynne med avreisen skaper et spørsmål om hva som gikk forut.",c:"Å begynne med det tomme skrivebordet antyder et fravær før en mulig årsak."},suspenseFirst:{a:"Sporet vises før reaksjonen; publikum kan tolke ansiktet i lys av sporet.",b:"Ansiktet vises først, og publikum må lete etter hva personen kan reagere på.",c:"Det tomme landskapet etablerer et rom før publikum vet hva de skal se etter."}},
+ fr:{title:"Table de montage interactive",note:"Déplacez trois images de storyboard originales. Les images restent identiques ; modifiez leur ordre et leur durée dans le studio. Exercice inventé, sans remontage du film.",earlier:"Déplacer avant",later:"Déplacer après",reset:"Rétablir l’ordre initial",position:"Plan",opening:"Ouverture",ending:"Fin",chronology:{a:"Une lettre est écrite",b:"Une personne va vers la porte",c:"Un bureau vide"},suspense:{a:"Une empreinte inexpliquée",b:"Un visage neutre",c:"Un paysage vide"},chronologyFirst:{a:"Commencer par l’écriture établit une action avant ses suites.",b:"Commencer par le départ pose la question de ce qui le précède.",c:"Commencer par le bureau vide suggère une absence avant sa cause possible."},suspenseFirst:{a:"L’indice précède la réaction et invite à interpréter le visage en fonction de lui.",b:"Le visage vient en premier, invitant à chercher ce qui pourrait provoquer sa réaction.",c:"Le paysage vide établit un espace avant que le public sache quoi chercher."}},
+ pt:{title:"Mesa de montagem interativa",note:"Mova três imagens originais de storyboard. As imagens mantêm-se iguais; altere a ordem e a duração no estúdio. Exercício inventado, não uma remontagem do filme.",earlier:"Mover para antes",later:"Mover para depois",reset:"Repor ordem inicial",position:"Plano",opening:"Abertura",ending:"Final",chronology:{a:"Uma carta é escrita",b:"Uma pessoa vai até à porta",c:"Uma secretária vazia"},suspense:{a:"Uma pegada inexplicada",b:"Um rosto neutro",c:"Uma paisagem vazia"},chronologyFirst:{a:"Começar pela escrita estabelece uma ação antes das suas consequências.",b:"Começar pela partida levanta a questão do que a precedeu.",c:"Começar pela secretária vazia sugere uma ausência antes da sua possível causa."},suspenseFirst:{a:"A pista precede a reação e convida a interpretar o rosto em função dela.",b:"O rosto vem primeiro, convidando a procurar o que pode provocar a reação.",c:"A paisagem vazia estabelece um espaço antes de o público saber o que procurar."}},
 };
 function ShotDrawing({kind,shot,preview=false}:{kind:EditingLabKind;shot:EditingShot;preview?:boolean}) {
  return <svg viewBox="0 0 160 100" data-special-art={preview?undefined:kind+":"+shot} data-edit-preview-art={preview?shot:undefined} aria-hidden="true" focusable="false">
@@ -37,43 +37,70 @@ const previewLabels:Record<FilmWorkLanguage,{viewer:string;play:string;pause:str
  fr:{viewer:"Aperçu",play:"Lire la séquence",pause:"Pause",previous:"Précédent",next:"Suivant",timeline:"Chronologie du montage",duration:"4,5 secondes · trois plans de même durée",reflection:"Réflexion sur le montage"},
  pt:{viewer:"Pré-visualização",play:"Reproduzir sequência",pause:"Pausa",previous:"Anterior",next:"Seguinte",timeline:"Linha de montagem",duration:"4,5 segundos · três planos de igual duração",reflection:"Reflexão sobre a montagem"}
 };
-const SHOT_DURATION_MS=1500;
+const rhythmLabels:Record<FilmWorkLanguage,{shorter:string;longer:string;position:string;seconds:string;rhythm:string;even:string;uneven:string}> = {
+ nb:{shorter:"Kortere",longer:"Lengre",position:"Avspillingsposisjon",seconds:"sek",rhythm:"Rytme",even:"Like lange bilder gir en jevn grunnrytme.",uneven:"Ulik bildelengde endrer rytmen og tiden publikum får til å lese hvert motiv."},
+ en:{shorter:"Shorter",longer:"Longer",position:"Playback position",seconds:"s",rhythm:"Rhythm",even:"Equal shot lengths establish a regular rhythm.",uneven:"Unequal shot lengths change the rhythm and the time viewers have to read each image."},
+ fr:{shorter:"Plus court",longer:"Plus long",position:"Position de lecture",seconds:"s",rhythm:"Rythme",even:"Des plans de même durée établissent un rythme régulier.",uneven:"Des durées différentes modifient le rythme et le temps de lecture de chaque image."},
+ pt:{shorter:"Mais curto",longer:"Mais longo",position:"Posição de reprodução",seconds:"s",rhythm:"Ritmo",even:"Planos de igual duração estabelecem um ritmo regular.",uneven:"Durações diferentes alteram o ritmo e o tempo para interpretar cada imagem."}
+};
 export function NorwegianCanonEditingLab({kind,language}:{readonly kind:EditingLabKind;readonly language:FilmWorkLanguage}) {
  const [order,setOrder]=useState<EditingOrder>(ORIGINAL_EDIT);
- const [cursor,setCursor]=useState(0);
+ const [durations,setDurations]=useState<EditingDurations>(DEFAULT_EDITING_DURATIONS);
+ const [elapsed,setElapsed]=useState(0);
  const [playing,setPlaying]=useState(false);
- const preview=previewLabels[language];
+ const timeRef=useRef(0);
+ const preview=previewLabels[language], rhythm=rhythmLabels[language];
+ const timeline=editingTimeline(order,durations);
+ const total=editingTotalDuration(order,durations);
+ const cursor=editingShotAtTime(order,durations,elapsed);
  const activeShot=order[cursor]??order[0];
+ const format=(ms:number)=>(ms/1000).toLocaleString(language==="nb"?"nb-NO":language,{minimumFractionDigits:1,maximumFractionDigits:1});
+ const setTime=(ms:number)=>{timeRef.current=ms;setElapsed(ms);};
  useEffect(()=>{
    if(!playing)return;
-   const timer=window.setTimeout(()=>{
-     if(cursor===2)setPlaying(false);
-     else setCursor(cursor+1);
-   },SHOT_DURATION_MS);
-   return ()=>window.clearTimeout(timer);
- },[playing,cursor]);
- const seek=(index:number)=>{setPlaying(false);setCursor(Math.max(0,Math.min(2,index)));};
- const changeOrder=(index:number,direction:-1|1)=>{seek(0);setOrder(old=>moveEditingShot(old,index,direction));};
- const reset=()=>{seek(0);setOrder(ORIGINAL_EDIT);};
- const startPreview=()=>{if(playing){setPlaying(false);return;}setCursor(0);setPlaying(true);};
+   let frame=0;
+   const start=performance.now()-timeRef.current;
+   const tick=(now:number)=>{
+     const position=Math.min(total,Math.max(0,now-start));
+     timeRef.current=position;setElapsed(position);
+     if(position>=total)setPlaying(false);
+     else frame=window.requestAnimationFrame(tick);
+   };
+   frame=window.requestAnimationFrame(tick);
+   return ()=>window.cancelAnimationFrame(frame);
+ },[playing,total]);
+ const seek=(index:number)=>{setPlaying(false);setTime(timeline[Math.max(0,Math.min(2,index))]?.start??0);};
+ const changeOrder=(index:number,direction:-1|1)=>{setPlaying(false);setTime(0);setOrder(old=>moveEditingShot(old,index,direction));};
+ const changeDuration=(shot:EditingShot,delta:-1|1)=>{setPlaying(false);setTime(0);setDurations(old=>changeEditingDuration(old,shot,delta));};
+ const reset=()=>{setPlaying(false);setTime(0);setOrder(ORIGINAL_EDIT);setDurations(DEFAULT_EDITING_DURATIONS);};
+ const startPreview=()=>{if(playing){setPlaying(false);return;}if(timeRef.current>=total)setTime(0);setPlaying(true);};
  const ui=labels[language], shots=ui[kind], first=kind==="chronology"?ui.chronologyFirst:ui.suspenseFirst;
  return <details className="norwegian-editing-lab" data-editing-kind={kind} onToggle={e=>{if(!e.currentTarget.open)setPlaying(false);}}>
   <summary>{ui.title}</summary>
    <NorwegianCanonSpecialStudio title={ui.title} language={language} onModeChange={()=>setPlaying(false)}><p>{ui.note}</p>
-  <section className="norwegian-edit-preview" aria-label={preview.viewer} data-edit-preview-state={playing?"playing":"paused"}>
+  <section className="norwegian-edit-preview" aria-label={preview.viewer} data-edit-preview-state={playing?"playing":"paused"} data-edit-total-ms={total} data-edit-elapsed-ms={Math.floor(elapsed)}>
    <div className="norwegian-edit-preview__screen" data-edit-preview-shot={activeShot}><ShotDrawing kind={kind} shot={activeShot} preview/><p aria-live="off">{ui.position} {cursor+1}/3 · {shots[activeShot]}</p></div>
    <div className="norwegian-edit-preview__transport" role="group" aria-label={preview.viewer}>
     <button type="button" data-edit-preview-prev disabled={cursor===0} onClick={()=>seek(cursor-1)}>{preview.previous}</button>
     <button type="button" data-edit-preview-play onClick={startPreview}>{playing?preview.pause:preview.play}</button>
     <button type="button" data-edit-preview-next disabled={cursor===2} onClick={()=>seek(cursor+1)}>{preview.next}</button>
    </div>
-   <p className="norwegian-edit-preview__duration">{preview.duration}</p>
+   <label className="norwegian-edit-preview__scrub">{rhythm.position}<input type="range" min={0} max={total} step={50} value={Math.min(total,Math.round(elapsed/50)*50)} aria-label={rhythm.position} data-edit-scrub onChange={e=>{setPlaying(false);setTime(Number(e.currentTarget.value));}}/></label>
+   <p className="norwegian-edit-preview__duration">{format(elapsed)} / {format(total)} {rhythm.seconds}</p>
+   <div className="norwegian-edit-preview__ruler" aria-label={preview.timeline}>
+    {timeline.map((clip,index)=><button key={clip.shot} type="button" data-edit-ruler={clip.shot} style={{flexGrow:clip.duration}} aria-pressed={cursor===index} onClick={()=>seek(index)}>{format(clip.duration)} {rhythm.seconds}</button>)}
+   </div>
   </section>
   <div className="norwegian-editing-lab__strip" data-editing-order={editingOrderKey(order)}>
    {order.map((shot,index)=><div className="norwegian-editing-lab__shot" key={shot} data-shot={shot} data-editing-active={cursor===index?"true":"false"}>
     <ShotDrawing kind={kind} shot={shot}/>
     <button type="button" className="norwegian-edit-preview__seek" data-edit-seek={index} aria-pressed={cursor===index} onClick={()=>seek(index)}>{ui.position} {index+1} · {shots[shot]}</button>
     <strong>{ui.position} {index+1} · {shots[shot]}</strong>
+    <div className="norwegian-edit-preview__length">
+     <button type="button" data-edit-duration="shorter" aria-label={rhythm.shorter+": "+shots[shot]} disabled={durations[shot]<=EDITING_DURATION_MIN} onClick={()=>changeDuration(shot,-1)}>−</button>
+     <output data-edit-duration-ms={durations[shot]}>{format(durations[shot])} {rhythm.seconds}</output>
+     <button type="button" data-edit-duration="longer" aria-label={rhythm.longer+": "+shots[shot]} disabled={durations[shot]>=EDITING_DURATION_MAX} onClick={()=>changeDuration(shot,1)}>+</button>
+    </div>
     <div className="norwegian-visual-lab__controls">
      <button type="button" data-move="earlier" disabled={index===0} onClick={()=>changeOrder(index,-1)}>{ui.earlier}</button>
      <button type="button" data-move="later" disabled={index===2} onClick={()=>changeOrder(index,1)}>{ui.later}</button>
@@ -82,6 +109,7 @@ export function NorwegianCanonEditingLab({kind,language}:{readonly kind:EditingL
   </div>
   <div className="norwegian-visual-lab__controls"><button type="button" data-editing-reset onClick={reset}>{ui.reset}</button></div>
   <p className="norwegian-editing-lab__status" role="status" aria-live="polite">{ui.opening}: {shots[order[0]]}. {first[order[0]]} {ui.ending}: {shots[order[2]]}.</p>
+  <p className="norwegian-edit-preview__rhythm" data-edit-rhythm>{rhythm.rhythm}: {new Set(Object.values(durations)).size===1?rhythm.even:rhythm.uneven}</p>
  </NorwegianCanonSpecialStudio>
   </details>;
 }
