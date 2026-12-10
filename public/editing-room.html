@@ -13,8 +13,14 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px}hea
 .trimrow{justify-content:space-between}.trimrow span{font-size:15px;white-space:nowrap}.trimrow button{padding:6px 9px}.trimrow .pair{display:flex;gap:4px;align-items:center}.hint{color:#c6ccd4;font-size:15px;margin:0;line-height:1.25}
 @media(min-width:760px) and (orientation:landscape){#editor{grid-template-columns:minmax(0,2fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:14px}header{grid-column:1/-1}.stage{grid-column:1;grid-row:2}.transport{grid-column:1;grid-row:3}.workspace{grid-column:2;grid-row:2/4;align-content:center;gap:16px}.timeline{height:66px}.trimrow{flex-wrap:wrap}.hint{font-size:17px}}
 @media(max-width:480px){#editor{gap:6px;padding:8px}.sources button,.tools button{font-size:15px;padding:5px}.trimrow span{font-size:13px}.trimrow button{padding:5px 9px}.hint{font-size:13px}.transport{gap:5px}.timeline{height:48px}header strong{font-size:20px}header a{font-size:15px}#saved{font-size:12px}}
+
+.mix{gap:8px}.mix label{display:flex;justify-content:space-between;gap:10px}.mix input{width:100%;min-width:0;accent-color:#ddc796;height:30px;margin:0}
+#tracks{display:grid;gap:8px}.track{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:5px 8px}.track label{grid-column:1/-1}.track input{grid-column:1}.track button{font-size:15px;padding:6px 10px}
+.mixcue,.mixmaster{display:grid;gap:2px}.mix output{font-variant-numeric:tabular-nums;color:#d9d1bd}.roomLink{padding:6px 12px;border:1px solid #4b5360;border-radius:8px}
+@media(max-width:480px){.mix{font-size:15px;gap:4px}#tracks{gap:3px}.track{gap:2px 6px}.track button{min-height:44px}.mix input{height:28px}}
+@media(min-width:760px) and (orientation:landscape){.mix{align-content:center}}
 </style></head><body><main id="editor">
-<header><a href="./?studio=1#/">‹ Filmstudio</a><strong>Klipperommet</strong><span id="saved" role="status"></span></header>
+<header><a href="./?studio=1#/">‹ Filmstudio</a><strong id="roomTitle">Klipperommet</strong><span id="saved" role="status"></span></header>
 <section class="stage" aria-label="Filmvisning"><div class="frame"><canvas id="scene" width="480" height="270" aria-label="Forhåndsvisning av klippet"></canvas><canvas id="fallback" width="480" height="270" hidden></canvas><span id="shotLabel"></span><span id="modeLabel">3D</span></div></section>
 <div class="transport"><button id="play" class="primary">Spill av</button><input id="seek" type="range" min="0" max="8" step=".05" value="0" aria-label="Avspillingstid"><output id="time">0,0 / 8,0 s</output></div>
 <section class="workspace" aria-label="Klippetidslinje">
@@ -23,15 +29,28 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px}hea
 <div class="trimrow"><div class="pair"><button id="inMinus" aria-label="Tidligere innpunkt">−</button><span id="inValue">Inn 0,0</span><button id="inPlus" aria-label="Senere innpunkt">+</button></div><div class="pair"><button id="outMinus" aria-label="Tidligere utpunkt">−</button><span id="outValue">Ut 3,0</span><button id="outPlus" aria-label="Senere utpunkt">+</button></div></div>
 <div class="tools"><button id="left" aria-label="Flytt klipp mot venstre">←</button><button id="right" aria-label="Flytt klipp mot høyre">→</button><button id="remove">Slett klipp</button><button id="reset">Nullstill</button></div>
 <p class="hint" id="hint">Velg et klipp. Endre inn- og utpunkt eller rekkefølgen. Spill deretter av scenen.</p>
-</section></main>
-<script src="./filmwork-editing.js"></script><script src="./filmwork-scene3d.js"></script><script>
+</section><section class="workspace mix" id="mixRoom" aria-label="Lydmikser" hidden>
+<div id="tracks"></div><div class="mixcue"><label for="cue">Lydeffekt <output id="cueValue">2,0 s</output></label><input id="cue" type="range" min="0" max="8" step=".1" value="2"></div>
+<div class="mixmaster"><label for="master">Hovedvolum <output id="masterValue">65 %</output></label><input id="master" type="range" min="0" max="100" value="65"></div>
+<div class="tools"><button id="allMute">Stillhet</button><button id="resetMix">Nullstill lyd</button><a class="roomLink" href="./editing-room.html">Klipp</a></div>
+<p class="hint" id="audioStatus" role="status">Spill av for å høre lydmiksen.</p></section></main>
+<script src="./filmwork-editing.js"></script><script src="./filmwork-sound.js"></script><script src="./filmwork-scene3d.js"></script><script>
 "use strict";
 const m=window.FilmWorkEditing,el=id=>document.getElementById(id),key="filmwork-editing-pilot-v1";
 let clips=m.initial(),selected="a",time=0,playing=false,raf=0,started=0,startTime=0,nextId=0,engine=null,lastFrame=-1;
 try{const raw=localStorage.getItem(key);if(raw!==null){const saved=JSON.parse(raw);if(Array.isArray(saved))clips=m.normalize(saved);}el("saved").textContent="Lokalt prosjekt";}catch{el("saved").textContent="Ikke lagret";}
 selected=clips[0]?.id??null;
+const sound=window.FilmWorkSound,soundMode=new URLSearchParams(location.search).get("room")==="sound",mixKey="filmwork-sound-pilot-v1";
+let mix=sound.defaults(),solo=null,audio=null,ctx=null,playGeneration=0;
+try{mix=sound.normalize(JSON.parse(localStorage.getItem(mixKey)));}catch{}
+function saveMix(){try{localStorage.setItem(mixKey,JSON.stringify(mix));el("saved").textContent="Lyd lagret";}catch{el("saved").textContent="Ikke lagret";}}
+function updateMix(){if(audio)audio.update(mix,solo);saveMix();renderMix();}
+function renderMix(){for(const k of sound.tracks){el(k+"Level").value=String(Math.round(mix[k].level*100));el(k+"Value").textContent=Math.round(mix[k].level*100)+" %";el(k+"Mute").setAttribute("aria-pressed",String(mix[k].mute));el(k+"Solo").setAttribute("aria-pressed",String(solo===k));}el("master").value=String(Math.round(mix.master*100));el("masterValue").textContent=Math.round(mix.master*100)+" %";el("cue").max=String(m.duration(clips));el("cue").value=String(Math.min(mix.cue,m.duration(clips)));el("cueValue").textContent=fmt(mix.cue)+" s";}
+function setupMix(){document.title="Lydstudioet · FilmWork";el("roomTitle").textContent="Lydstudioet";document.querySelector(".workspace").hidden=true;el("mixRoom").hidden=false;
+ for(const [k,name] of [["room","Romlyd"],["pulse","Pulstone"],["effect","Lydeffekt"]]){const row=document.createElement("div");row.className="track";row.innerHTML='<label for="'+k+'Level">'+name+' <output id="'+k+'Value"></output></label><input type="range" id="'+k+'Level" min="0" max="100" aria-label="'+name+' volum"><button id="'+k+'Mute" aria-label="Demp '+name+'">Demp</button><button id="'+k+'Solo" aria-label="Solo '+name+'">Solo</button>';el("tracks").append(row);el(k+"Level").addEventListener("input",()=>{mix[k].level=Number(el(k+"Level").value)/100;updateMix();});el(k+"Mute").addEventListener("click",()=>{mix[k].mute=!mix[k].mute;updateMix();});el(k+"Solo").addEventListener("click",()=>{solo=solo===k?null:k;updateMix();});}
+ mix.cue=Math.min(mix.cue,m.duration(clips));el("master").addEventListener("input",()=>{mix.master=Number(el("master").value)/100;updateMix();});el("cue").addEventListener("input",()=>{mix.cue=Number(el("cue").value);updateMix();audio?.reschedule();});el("allMute").addEventListener("click",()=>{for(const k of sound.tracks)mix[k].mute=true;solo=null;updateMix();});el("resetMix").addEventListener("click",()=>{mix=sound.defaults();mix.cue=Math.min(mix.cue,m.duration(clips));solo=null;updateMix();audio?.reschedule();});renderMix();}
 function save(){try{localStorage.setItem(key,JSON.stringify(clips));el("saved").textContent="Lagret på enheten";}catch{el("saved").textContent="Ikke lagret";}}
-function stop(){if(raf)cancelAnimationFrame(raf);raf=0;playing=false;el("play").textContent="Spill av";}
+function stop(){playGeneration++;audio?.stop();if(raf)cancelAnimationFrame(raf);raf=0;playing=false;el("play").textContent="Spill av";}
 function useFallback(){engine=null;el("scene").hidden=true;el("fallback").hidden=false;el("modeLabel").textContent="2D-skisse";}
 try{engine=window.FilmWorkScene3D.create(el("scene"));}catch{useFallback();}
 function sketch(source,t){
@@ -66,7 +85,9 @@ el("left").addEventListener("click",()=>change(m.move(clips,selected,-1)));el("r
 el("reset").addEventListener("click",()=>{selected="a";change(m.initial());});
 el("seek").addEventListener("input",()=>{stop();time=Number(el("seek").value);preview();});
 function tick(now){if(!playing)return;time=Math.min(m.duration(clips),startTime+(now-started)/1000);if(now-lastFrame>=66||time>=m.duration(clips)){lastFrame=now;preview();}if(time>=m.duration(clips)){stop();return;}raf=requestAnimationFrame(tick);}
-el("play").addEventListener("click",()=>{if(playing){stop();return;}if(!clips.length)return;if(time>=m.duration(clips))time=0;playing=true;startTime=time;started=performance.now();lastFrame=-1;el("play").textContent="Pause";raf=requestAnimationFrame(tick);});
+el("play").addEventListener("click",async()=>{if(playing){stop();return;}if(!clips.length)return;if(time>=m.duration(clips))time=0;playing=true;const generation=++playGeneration;el("play").textContent="Pause";
+ if(soundMode){try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error("No Web Audio");ctx=ctx||new Audio();await ctx.resume();if(generation!==playGeneration||!playing)return;audio=audio||sound.createAudio(ctx);audio.start(time,m.duration(clips),mix,solo);el("audioStatus").textContent="Lydmiksen spilles av.";}catch{el("audioStatus").textContent="Lyd utilgjengelig. Bildet kan fortsatt spilles av.";}}
+ if(generation!==playGeneration||!playing)return;startTime=time;started=performance.now();lastFrame=-1;raf=requestAnimationFrame(tick);});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});window.addEventListener("pagehide",stop);
-render();
+if(soundMode)setupMix();render();
 </script></body></html>
