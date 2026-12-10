@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipperommet · FilmWork</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#101319;color:#f2f0ea;font:18px/1.3 system-ui,sans-serif}button,a,input{font:inherit}button,a{min-height:44px;color:inherit}button{border:1px solid #4b5360;border-radius:8px;background:#242a33;padding:8px 12px;touch-action:manipulation;cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #91c3ff;outline-offset:3px}button[aria-pressed=true],.primary{background:#eae5da;color:#17191d;border-color:#eae5da;font-weight:650}a{display:inline-flex;align-items:center;text-decoration:none} [hidden]{display:none!important}
+#editor{height:100vh;height:100dvh;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}header strong{font-size:clamp(20px,3vw,28px)}#saved{font-size:14px;color:#b9c2ce}
+.stage{min-height:0;display:grid;place-items:center;position:relative;container-type:size}
+.frame{width:min(100cqw,177.7778cqh);aspect-ratio:16/9;max-height:100%;position:relative;background:#080b10;border-radius:8px;overflow:hidden}
+.frame canvas{display:block;width:100%;height:100%;object-fit:contain}
+#shotLabel,#modeLabel{position:absolute;bottom:8px;background:#0d1119d9;padding:5px 8px;border-radius:5px;font-size:14px;pointer-events:none}#shotLabel{left:8px}#modeLabel{right:8px}
+.transport{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}.transport input{width:100%;min-width:0;height:34px;accent-color:#ddc796}.transport output{font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.workspace{display:grid;gap:8px;min-width:0}.sources,.tools,.trimrow{display:flex;gap:6px;align-items:center;min-width:0}.sources button,.tools button{flex:1;min-width:0}.timeline{display:flex;gap:3px;position:relative;height:54px;min-width:0;background:#181d24;border-radius:8px}.clip{min-width:0;flex-basis:0;overflow:hidden;padding:5px 3px;font-size:14px;text-overflow:ellipsis;white-space:nowrap;background:#344c62;border-color:#7992a8}.clip[data-source=reaction]{background:#65503d;border-color:#bb9b76}.clip[data-source=detail]{background:#4c4666;border-color:#a29ac0}.clip[aria-pressed=true]{background:#ebe4d6;color:#13171d;border-color:#ebe4d6}.playhead{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;pointer-events:none;box-shadow:0 0 3px #000}
+.trimrow{justify-content:space-between}.trimrow span{font-size:15px;white-space:nowrap}.trimrow button{padding:6px 9px}.trimrow .pair{display:flex;gap:4px;align-items:center}.hint{color:#c6ccd4;font-size:15px;margin:0;line-height:1.25}
+@media(min-width:760px) and (orientation:landscape){#editor{grid-template-columns:minmax(0,2fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:14px}header{grid-column:1/-1}.stage{grid-column:1;grid-row:2}.transport{grid-column:1;grid-row:3}.workspace{grid-column:2;grid-row:2/4;align-content:center;gap:16px}.timeline{height:66px}.trimrow{flex-wrap:wrap}.hint{font-size:17px}}
+@media(max-width:480px){#editor{gap:6px;padding:8px}.sources button,.tools button{font-size:15px;padding:5px}.trimrow span{font-size:13px}.trimrow button{padding:5px 9px}.hint{font-size:13px}.transport{gap:5px}.timeline{height:48px}header strong{font-size:20px}header a{font-size:15px}#saved{font-size:12px}}
+</style></head><body><main id="editor">
+<header><a href="./?studio=1#/">‹ Filmstudio</a><strong>Klipperommet</strong><span id="saved" role="status"></span></header>
+<section class="stage" aria-label="Filmvisning"><div class="frame"><canvas id="scene" width="480" height="270" aria-label="Forhåndsvisning av klippet"></canvas><canvas id="fallback" width="480" height="270" hidden></canvas><span id="shotLabel"></span><span id="modeLabel">3D</span></div></section>
+<div class="transport"><button id="play" class="primary">Spill av</button><input id="seek" type="range" min="0" max="8" step=".05" value="0" aria-label="Avspillingstid"><output id="time">0,0 / 8,0 s</output></div>
+<section class="workspace" aria-label="Klippetidslinje">
+<div class="sources" aria-label="Legg til opptak"><button data-add="wide">+ Oversikt</button><button data-add="reaction">+ Reaksjon</button><button data-add="detail">+ Detalj</button></div>
+<div class="timeline" id="timeline" role="group" aria-label="Klipp i rekkefølge"></div>
+<div class="trimrow"><div class="pair"><button id="inMinus" aria-label="Tidligere innpunkt">−</button><span id="inValue">Inn 0,0</span><button id="inPlus" aria-label="Senere innpunkt">+</button></div><div class="pair"><button id="outMinus" aria-label="Tidligere utpunkt">−</button><span id="outValue">Ut 3,0</span><button id="outPlus" aria-label="Senere utpunkt">+</button></div></div>
+<div class="tools"><button id="left" aria-label="Flytt klipp mot venstre">←</button><button id="right" aria-label="Flytt klipp mot høyre">→</button><button id="remove">Slett klipp</button><button id="reset">Nullstill</button></div>
+<p class="hint" id="hint">Velg et klipp. Endre inn- og utpunkt eller rekkefølgen. Spill deretter av scenen.</p>
+</section></main>
+<script src="./filmwork-editing.js"></script><script src="./filmwork-scene3d.js"></script><script>
+"use strict";
+const m=window.FilmWorkEditing,el=id=>document.getElementById(id),key="filmwork-editing-pilot-v1";
+let clips=m.initial(),selected="a",time=0,playing=false,raf=0,started=0,startTime=0,nextId=0,engine=null,lastFrame=-1;
+try{const raw=localStorage.getItem(key);if(raw!==null){const saved=JSON.parse(raw);if(Array.isArray(saved))clips=m.normalize(saved);}el("saved").textContent="Lokalt prosjekt";}catch{el("saved").textContent="Ikke lagret";}
+selected=clips[0]?.id??null;
+function save(){try{localStorage.setItem(key,JSON.stringify(clips));el("saved").textContent="Lagret på enheten";}catch{el("saved").textContent="Ikke lagret";}}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0;playing=false;el("play").textContent="Spill av";}
+function useFallback(){engine=null;el("scene").hidden=true;el("fallback").hidden=false;el("modeLabel").textContent="2D-skisse";}
+try{engine=window.FilmWorkScene3D.create(el("scene"));}catch{useFallback();}
+function sketch(source,t){
+ const c=el("fallback"),g=c.getContext("2d"),z=[1,1.9,3.5][source.shot],shift=source.acting?Math.sin(t*2)*6:0;
+ g.fillStyle="#19232e";g.fillRect(0,0,480,270);g.save();g.translate(240,135);g.scale(z,z);g.translate(-240,-135);g.fillStyle="#415366";g.fillRect(32,18,130,155);g.fillStyle="#17212b";g.fillRect(94,18,5,155);g.fillRect(32,93,130,5);g.fillStyle="#32363d";g.fillRect(0,208,480,62);
+ g.fillStyle="#12171f";g.beginPath();g.ellipse(240+shift,214,48,66,0,0,7);g.fill();g.fillStyle="#ad8869";g.beginPath();g.ellipse(240+shift,105,25,34,0,0,7);g.fill();g.fillStyle="#24252a";g.beginPath();g.ellipse(240+shift,81,25,13,0,0,7);g.fill();g.fillStyle="#232326";g.fillRect(231+shift,100,5,3);g.fillRect(246+shift,100,5,3);g.restore();
+}
+const fmt=n=>n.toFixed(1).replace(".",",");
+function preview(){
+ const total=m.duration(clips),pos=m.locate(clips,time);el("seek").max=String(total);el("seek").value=String(time);el("time").textContent=fmt(time)+" / "+fmt(total)+" s";
+ const marker=el("playhead");if(marker)marker.style.left=(total?100*time/total:0)+"%";
+ if(!pos){el("shotLabel").textContent="Ingen klipp";const c=el("fallback");c.getContext("2d").clearRect(0,0,c.width,c.height);if(engine){el("scene").hidden=true;el("fallback").hidden=false;}return;}
+ const source=m.sources.find(s=>s.id===pos.clip.source);el("shotLabel").textContent=source.label+" · "+fmt(pos.sourceTime)+" s";
+ if(engine){el("scene").hidden=false;el("fallback").hidden=true;try{engine.draw({...source,environment:0,direction:0,softness:1,fillLight:.6,power:.75,time:pos.sourceTime/6});}catch{useFallback();sketch(source,pos.sourceTime);}}
+ else sketch(source,pos.sourceTime);
+}
+function seekSelected(){let t=0;for(const c of clips){if(c.id===selected){time=t;return;}t+=c.end-c.start;}time=0;}
+function render(){
+ const row=el("timeline");row.replaceChildren();
+ for(const c of clips){const b=document.createElement("button");b.className="clip";b.dataset.source=c.source;b.dataset.clip=c.id;b.style.flexGrow=String(c.end-c.start);b.textContent=m.sources.find(s=>s.id===c.source).label+" "+fmt(c.end-c.start);b.setAttribute("aria-pressed",String(c.id===selected));b.addEventListener("click",()=>{stop();selected=c.id;seekSelected();render();});row.append(b);}
+ const line=document.createElement("span");line.className="playhead";line.id="playhead";row.append(line);
+ const idx=clips.findIndex(c=>c.id===selected),c=clips[idx];el("inValue").textContent=c?"Inn "+fmt(c.start):"Inn –";el("outValue").textContent=c?"Ut "+fmt(c.end):"Ut –";
+ el("left").disabled=idx<=0;el("right").disabled=idx<0||idx>=clips.length-1;el("remove").disabled=!c;el("inMinus").disabled=!c||c.start<=0;el("inPlus").disabled=!c||c.end-c.start<=.5;el("outMinus").disabled=!c||c.end-c.start<=.5;el("outPlus").disabled=!c||c.end>=6;
+ for(const b of document.querySelectorAll("[data-add]"))b.disabled=clips.length>=m.LIMIT;el("play").disabled=!clips.length;el("seek").disabled=!clips.length;
+ el("hint").textContent=clips.length?"Velg et klipp. Endre inn- og utpunkt eller rekkefølgen. Spill deretter av scenen.":"Legg til et opptak for å starte klippingen.";
+ time=Math.min(time,m.duration(clips));preview();
+}
+function change(next){stop();clips=next;if(!clips.some(c=>c.id===selected))selected=clips[0]?.id??null;seekSelected();save();render();}
+for(const b of document.querySelectorAll("[data-add]"))b.addEventListener("click",()=>{let id;do{id="clip-"+Date.now()+"-"+(++nextId);}while(clips.some(c=>c.id===id));selected=id;change(m.add(clips,b.dataset.add,id));});
+for(const [id,edge,delta] of [["inMinus","start",-.5],["inPlus","start",.5],["outMinus","end",-.5],["outPlus","end",.5]])el(id).addEventListener("click",()=>change(m.trim(clips,selected,edge,delta)));
+el("left").addEventListener("click",()=>change(m.move(clips,selected,-1)));el("right").addEventListener("click",()=>change(m.move(clips,selected,1)));el("remove").addEventListener("click",()=>change(m.remove(clips,selected)));
+el("reset").addEventListener("click",()=>{selected="a";change(m.initial());});
+el("seek").addEventListener("input",()=>{stop();time=Number(el("seek").value);preview();});
+function tick(now){if(!playing)return;time=Math.min(m.duration(clips),startTime+(now-started)/1000);if(now-lastFrame>=66||time>=m.duration(clips)){lastFrame=now;preview();}if(time>=m.duration(clips)){stop();return;}raf=requestAnimationFrame(tick);}
+el("play").addEventListener("click",()=>{if(playing){stop();return;}if(!clips.length)return;if(time>=m.duration(clips))time=0;playing=true;startTime=time;started=performance.now();lastFrame=-1;el("play").textContent="Pause";raf=requestAnimationFrame(tick);});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});window.addEventListener("pagehide",stop);
+render();
+</script></body></html>
