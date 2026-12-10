@@ -322,6 +322,156 @@
         "https://sofatid.no/filmer-med/15254-emir-kusturica"
       ],
       "note": "Only director listing; no exact offer established."
+    },
+    {
+      "id": "scenario_blindness_2008",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "free",
+      "urls": [
+        "https://filmoteket.no/film/135386",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Full cached page contains title-specific library loan confirmation form; 121 minutes, Norway restriction. No authenticated loan."
+    },
+    {
+      "id": "scenario_alamar_2009",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "free",
+      "urls": [
+        "https://filmoteket.no/film/153986",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Full cached page contains title-specific library loan confirmation form; 71 minutes, Norway restriction. No authenticated loan."
+    },
+    {
+      "id": "scenario_nine_lives_1957",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://ndla.no/nb/r/ndla-film/ni-liv/77d25e1302",
+        "https://www.playpilot.com/no/movie/ni-liv-ppti8wK/"
+      ],
+      "note": "NDLA education resource links film-in-teaching, NRK guide link redirect blocked; VG also lists NRK. Private access not established."
+    },
+    {
+      "id": "scenario_the_watermelon_woman_1996",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://tv.apple.com/no/movie/the-watermelon-woman/umc.cmc.5k2o2zst570ssivwvkynl0s39",
+        "https://semerfilm.no/movie/44479"
+      ],
+      "note": "Apple Norway metadata lists 2016 reissue, copyright 1996; no rental button shown. Guide lists MUBI; Prime trial URL country India; no verified Norwegian route."
+    },
+    {
+      "id": "scenario_mississippi_masala_1991",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://tv.apple.com/us/movie/mississippi-masala/umc.cmc.3thgqvr1k4za3fzuayuo6f0fa"
+      ],
+      "note": "US and GB storefront results, no exact Norway offer established."
+    },
+    {
+      "id": "scenario_desert_hearts_1985",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://tv.apple.com/us/movie/desert-hearts/umc.cmc.7cvx032u96z7tf193i1axz1yt"
+      ],
+      "note": "US storefront only found; no Norway offer established."
+    },
+    {
+      "id": "scenario_cure_1997",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.playpilot.com/no/movie/cure-pptiDbI/",
+        "https://www.atlasflix.com/title/cure"
+      ],
+      "note": "Norway guide no service; regional list updated Dec 8 excludes Norway."
+    },
+    {
+      "id": "scenario_the_souvenir_2019",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.filmweb.no/streamingguide/film/95409",
+        "https://tvguide-web.lab.vg.no/film/the-souvenir"
+      ],
+      "note": "Filmweb no service; VG has no offer in retrieved page."
+    },
+    {
+      "id": "scenario_no_mans_land_2001",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.amchimovie.com/no/movies/no-man-s-land"
+      ],
+      "note": "Guide checked Nov 19 reports no offer."
+    },
+    {
+      "id": "scenario_shiri_1999",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://www.netflix.com/title/60022610?fromWatch=true",
+        "https://wherewatch.online/where-to-watch/shiri-1999"
+      ],
+      "note": "Netflix unavailable; US Fandango purchase only found."
+    },
+    {
+      "id": "scenario_oasis_2002",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://filmmovement.com/product/oasis",
+        "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20020226"
+      ],
+      "note": "Distributor subscription and US/Canada provider links, Korean archive identity confirmed; Norwegian access not established."
+    },
+    {
+      "id": "scenario_peppermint_candy_1999",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://filmmovement.com/product/peppermint-candy",
+        "https://www.biff.kr/eng/html/archive/arc_history_view.asp?kind=history&m_idx=801&page=8&pyear=1999"
+      ],
+      "note": "Distributor subscription/free trial only; Norway access unverified."
+    },
+    {
+      "id": "scenario_traffic_in_souls_1913",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.loc.gov/item/93504516/"
+      ],
+      "note": "Library of Congress online format web page/image, no digital video listed."
+    },
+    {
+      "id": "scenario_the_battle_of_chile_part_i_1975",
+      "reviewedOn": "2026-12-10",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://www.patricioguzman.com/en/filmography/the-battle-of-chile",
+        "https://www.ovid.tv/patricio-guzman/videos/the-battle-of-chile-part-1"
+      ],
+      "note": "Director site lists US/Canada OVID, no Norwegian availability; trial is not free viewing."
     }
   ]
 }
