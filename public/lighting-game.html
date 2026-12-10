@@ -158,7 +158,19 @@ const performanceStages=[
 {title:"Form lydrommet",brief:"Hva skal publikum høre mens mannen reagerer?",options:[["silence","Stillhet"],["roomtone","Romklang"],["pulse","Lav pulstone"]],term:"Lyd kan endre tolkningen av samme bilde. Romlyd forankrer situasjonen, mens en pulstone kan skape forventning. Stillhet kan gjøre fraværet av lyd betydningsfullt."}
 ];
 let step=0,choices=[null,null,null],camera=[null,null,null],performanceChoice=[null,null],done=false,comparing=false,intensity=70,playing=false,raf=0,audio=null;
-const total=9,duration=6;
+const params=new URLSearchParams(location.search);
+const practice=["camera","sound"].includes(params.get("practice"))?params.get("practice"):null;
+const firstStep=practice==="sound"?8:0,lastStep=practice==="camera"?6:8;
+const total=lastStep-firstStep+1,duration=6;
+function restartMission(){
+ step=firstStep;choices=practice==="sound"?["side","soft","low"]:[null,null,null];
+ camera=practice==="sound"?["room","center","static"]:[null,null,null];
+ performanceChoice=practice==="camera"?["still","silence"]:practice==="sound"?["still",null]:[null,null];
+ intensity=70;done=false;setState=null;
+}
+function hasStepChoice(){
+ return step===3||(step<3&&choices[step])||(step>=4&&step<7&&camera[step-4])||(step>=7&&performanceChoice[step-7]);
+}
 let renderer3d=null,environment=0,setMode=false,setTool="camera",setState=null;
 const environments=[
  {title:"Skap uro",brief:"En mann er alene på en fabrikk. Hvordan skal lyset treffe ham?",action:"Han hører en lyd utenfor bildet. Hvordan reagerer han?"},
@@ -284,12 +296,12 @@ function describe(){
 }
 function render(focus=false){
  setMode=false;el("game").setAttribute("data-set","false");el("setWorkspace").hidden=true;stopShot();setCinema(false);comparing=false;el("compare").setAttribute("aria-pressed","false");el("compare").hidden=!done;
- el("playShot").hidden=!done&&step<6;el("cinema").hidden=!done;el("openSet").hidden=!done||!renderer3d;
+ el("playShot").hidden=!done&&step<6;el("cinema").hidden=!done;el("openSet").hidden=!done||!renderer3d||practice==="sound";
  renderScene();
- el("counter").textContent=done?total+" / "+total:(step+1)+" / "+total;
+ el("counter").textContent=done?total+" / "+total:(step-firstStep+1)+" / "+total;
  el("fader").hidden=done||step!==3;
  el("intensity").value=String(intensity);el("intensityValue").textContent=intensity+" %";
- el("back").hidden=step===0&&!done;
+ el("back").hidden=step===firstStep&&!done;
  el("knowledge").hidden=!done;
  el("theory").hidden=true;el("missionHeading").hidden=false;el("game").setAttribute("data-theory","false");theoryPage=0;el("knowledge").textContent="Hvorfor?";
  el("choices").replaceChildren();
@@ -297,7 +309,7 @@ function render(focus=false){
   el("heading").textContent="Din kameratest";
   el("brief").textContent="Trykk på Spill av scenen for å se og høre resultatet.";
   el("result").hidden=false;
-  el("result").textContent=describe().filter((_,i)=>[4,7,8].includes(i)).join(" ");
+  el("result").textContent=describe().filter((_,i)=>(practice==="camera"?[4,5,6]:practice==="sound"?[8]:[4,7,8]).includes(i)).join(" ");
   el("next").textContent="Spill igjen";el("next").disabled=false;
  }else if(step===3){
   el("heading").textContent="Still lysstyrken";el("brief").textContent="Dra lyskontrollen og se hvordan scenen endres.";
@@ -313,11 +325,11 @@ function render(focus=false){
    b.addEventListener("click",()=>{stopShot();selection[index]=o[0];renderScene();Array.from(el("choices").children).forEach(c=>c.setAttribute("aria-pressed",String(c===b)));el("next").disabled=false;el("feedback").textContent=o[1]+" valgt. Kameravisningen er oppdatert.";});
    el("choices").append(b);
   });
-  el("next").disabled=!selection[index];el("next").textContent=step===total-1?"Se resultat":"Fortsett";
+  el("next").disabled=!selection[index];el("next").textContent=step===lastStep?"Se resultat":"Fortsett";
  }
  if(focus)el("heading").focus();
 }
-el("next").addEventListener("click",()=>{if(done){setState=null;step=0;choices=[null,null,null];camera=[null,null,null];performanceChoice=[null,null];intensity=70;done=false;}else if(step===total-1&&performanceChoice[1]){done=true;}else if(step===3||(step<3&&choices[step])||(step>=4&&step<7&&camera[step-4])||(step>=7&&performanceChoice[step-7])){step++;}render(true);});
+el("next").addEventListener("click",()=>{if(done){restartMission();}else if(hasStepChoice()){if(step===lastStep)done=true;else step++;}render(true);});
 el("environment").addEventListener("change",()=>{setState=null;if(!renderer3d)return;const next=Number(el("environment").value);if(!Number.isInteger(next)||next<0||next>=environments.length)return;environment=next;render();el("feedback").textContent="Nytt filmmiljø. Regivalgene er beholdt.";});
 function setDefaults(){
  const shot=camera[0]||"room",dir=choices[0]||"side",dist=shot==="detail"?.86:shot==="close"?1.9:3.2;
@@ -356,7 +368,7 @@ el("playShot").addEventListener("click",playShot);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopShot();});
 window.addEventListener("pagehide",stopShot);
 el("intensity").addEventListener("input",()=>{intensity=Number(el("intensity").value);el("intensityValue").textContent=intensity+" %";renderScene();});
-el("back").addEventListener("click",()=>{if(done)done=false;else if(step>0)step--;render(true);});
+el("back").addEventListener("click",()=>{if(done)done=false;else if(step>firstStep)step--;render(true);});
 function renderTheory(){
  const lines=describe();
  const cards=[["Lys",lines.slice(0,4).join(" ")],["Kamera",lines.slice(4,7).join(" ")],["Skuespill",lines[7]+" "+performanceStages[0].term],["Lyd",lines[8]+" "+performanceStages[1].term]];
@@ -368,6 +380,12 @@ el("theoryNext").addEventListener("click",()=>{theoryPage=(theoryPage+1)%4;rende
 el("cinema").addEventListener("click",()=>{if(cinema){stopShot();setCinema(false);}else{if(comparing){comparing=false;el("compare").setAttribute("aria-pressed","false");renderScene();}setCinema(true);if(!playing)playShot();}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cinema){stopShot();setCinema(false);el("cinema").focus();}});
 el("compare").addEventListener("click",()=>{stopShot();comparing=!comparing;el("compare").setAttribute("aria-pressed",String(comparing));renderScene();});
+if(practice){
+ restartMission();
+ const backLink=document.querySelector(".top a");
+ backLink.textContent="‹ Verksted";backLink.setAttribute("aria-label","Tilbake til verkstedet");
+ if(window.parent!==window){backLink.addEventListener("click",e=>{e.preventDefault();stopShot();window.parent.postMessage({type:"filmwork-practice-close"},location.origin);});}
+}
 init3d();render();
 </script>
 </body>
