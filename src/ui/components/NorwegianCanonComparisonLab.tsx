@@ -67,12 +67,12 @@ export function NorwegianCanonComparisonLab({lab,language,scenarioId}:{readonly 
    </div>)}
   </div>
   <p className="norwegian-comparison-lab__status" role="status" aria-live="polite" data-comparison-selected={variant}>{ui[lab.mode][variant==="a"?0:1]}. {copy.reflection}</p>
-  <dialog ref={dialog} className="norwegian-studio" aria-label={studio.title} onClose={()=>{setStudioOpen(false);opener.current?.focus();}}>
+  <dialog ref={dialog} className="norwegian-studio norwegian-storyboard-studio" aria-label={studio.title} onClose={()=>{setStudioOpen(false);opener.current?.focus();}}>
    <header className="norwegian-studio__header">
     <h4>{studio.title}</h4>
     <button type="button" data-studio-close onClick={()=>dialog.current?.close()}>{studio.close}</button>
    </header>
-   {studioOpen && <div className="norwegian-studio__body">
+   {studioOpen && <div className="norwegian-studio__body norwegian-storyboard-studio__body">
     <div className="norwegian-studio__versions" role="group" aria-label={studio.versions}>
      {(["a","b"] as const).map((v,i)=><button type="button" key={v} data-studio-variant={v} aria-pressed={variant===v} onClick={()=>changeVariant(v)}><span>{v.toUpperCase()}</span> {ui[lab.mode][i]}</button>)}
     </div>
@@ -87,7 +87,7 @@ export function NorwegianCanonComparisonLab({lab,language,scenarioId}:{readonly 
     <div className={"norwegian-studio__timeline"+(layout.overlap?" is-overlap":"")} data-studio-order={layout.order.join("")} role="group" aria-label={studio.timeline}>
      {layout.order.map((i,index)=><button type="button" key={i} data-studio-frame={i} aria-pressed={activePosition===index} style={{flexGrow:layout.widths[i]}} onClick={()=>setPosition(index)}>{renderShot(i)}<span>{index+1}. {copy.shots[i]}</span></button>)}
     </div>
-    <button type="button" data-studio-reflection aria-expanded={showReflection} onClick={()=>setShowReflection(v=>!v)}>{showReflection?studio.hideReflection:studio.reflection}</button>
+    <button type="button" className="norwegian-studio__reflection-toggle" data-studio-reflection aria-expanded={showReflection} onClick={()=>setShowReflection(v=>!v)}>{showReflection?studio.hideReflection:studio.reflection}</button>
     {showReflection && <p className="norwegian-studio__reflection" data-studio-reflection-text>{copy.reflection}</p>}
     <p className="norwegian-studio__note">{ui.note}</p>
    </div>}
