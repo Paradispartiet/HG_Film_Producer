@@ -20,7 +20,12 @@ export function NorwegianCanonSpecialStudio({title,language,children,onModeChang
    if(focused && node && !node.open) node.showModal();
  },[focused]);
  const open=()=>{onModeChange?.();setFocused(true);};
- const closed=()=>{onModeChange?.();setFocused(false);opener.current?.focus();};
+ const closed=()=>{onModeChange?.();setFocused(false);};
+ const wasFocused=useRef(false);
+ useLayoutEffect(()=>{
+   if(wasFocused.current && !focused) opener.current?.focus();
+   wasFocused.current=focused;
+ },[focused]);
  return <>
   <button type="button" ref={opener} className="norwegian-studio__launch" data-special-studio-open onClick={open}>{ui.open}</button>
   {focused ? <dialog ref={dialog} className="norwegian-studio norwegian-special-studio" aria-label={title} onClose={closed}>
