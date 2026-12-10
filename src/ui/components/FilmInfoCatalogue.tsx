@@ -1,4 +1,21 @@
 import { useMemo, useState } from "react";
+import { getEditorialCoverPreview, type EditorialCoverPreview } from "../../core/editorialCoverPreview";
+import repriseCover from "../assets/filmcover/reprise_2006.svg";
+import thelmaCover from "../assets/filmcover/thelma_2017.svg";
+import innocentsCover from "../assets/filmcover/the_innocents_2021.svg";
+
+const editorialPreviewEnabled = import.meta.env.VITE_FILMCOVER_EDITORIAL_PREVIEW === "1";
+const editorialAssets: Record<EditorialCoverPreview["asset"], string> = {
+  reprise_2006: repriseCover, thelma_2017: thelmaCover, the_innocents_2021: innocentsCover,
+};
+const editorialCredit = { nb: "Illustrasjon – ikke originalplakat", en: "Illustration – not an original poster", fr: "Illustration – pas une affiche originale", pt: "Ilustração – não é o cartaz original" } as const;
+
+function EditorialCover({ cover, language }: { cover: EditorialCoverPreview; language: FilmWorkLanguage }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return <span className="film-guide-editorial-cover"><img src={editorialAssets[cover.asset]} alt="" width={683} height={1024} loading="lazy" onError={() => setFailed(true)} /><small>{editorialCredit[language]}</small></span>;
+}
+
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 import { createFilmSlug } from "../../core/filmverketRoutes";
@@ -36,7 +53,7 @@ export function FilmInfoCatalogue({ scenarios, language, onOpen }: { readonly sc
  }, [scenarios]);
  const rows = useMemo(() => catalogue.map(film => ({ ...film, free: getFreeFilmEntries(film.id, film.title, film.year, market).length > 0, archive: getFilmArchiveEntries(film.id, film.title, film.year, market).length > 0, paid: getFilmInfoOffers(film.id, market).length > 0, media: hasFilmMedia(film.id) })).sort((a,b) => Number(b.free) - Number(a.free)), [catalogue, market]);
  const matches = rows.filter(row => (!query.trim() || normalize([row.title,row.original,row.year,...row.directors].join(" ")).includes(normalize(query.trim()))) && (filter === "all" || row[filter]));
- return <section className="film-info-catalogue">
+ return <section className={editorialPreviewEnabled ? "film-info-catalogue film-guide-editorial-preview" : "film-info-catalogue"}>
    <h2>{FILM_GUIDE_TITLE[language]}</h2><p>{ui.intro}</p>
    <div className="film-guide-controls">
     <label>{ui.search}<input type="search" value={query} onChange={e => { setQuery(e.target.value); setLimit(48); }} /></label>
@@ -44,10 +61,12 @@ export function FilmInfoCatalogue({ scenarios, language, onOpen }: { readonly sc
    </div>
    <div className="film-guide-filters" role="group" aria-label={ui.heading}>{filters.map(f => <button type="button" aria-pressed={filter === f} key={f} onClick={() => { setFilter(f); setLimit(48); }}>{ui[f]} ({f === "all" ? rows.length : rows.filter(row => row[f]).length})</button>)}</div>
    <p role="status">{Math.min(limit,matches.length)} / {matches.length} {ui.count}</p>
-   <div className="film-guide-grid">{matches.slice(0,limit).map(film => <button type="button" key={film.id} className="film-guide-card" onClick={() => onOpen(film.slug)}>
-     <span className="film-guide-year">{film.year}</span><strong>{film.title}</strong><small>{film.directors.join(", ")}</small>
+   <div className="film-guide-grid">{matches.slice(0,limit).map(film => { const cover = getEditorialCoverPreview(film.id, film.year, film.candidate, editorialPreviewEnabled); return <button type="button" key={film.id} className="film-guide-card" onClick={() => onOpen(film.slug)}>
+     {cover && <EditorialCover cover={cover} language={language} />}
+     <span className="film-guide-editorial-details"><span className="film-guide-year">{film.year}</span><strong>{film.title}</strong><small>{film.directors.join(", ")}</small>
      <span className="film-guide-labels">{film.free && <span>{ui.free}</span>}{film.archive && <span>{ui.archive}</span>}{film.paid && <span>{ui.paid}</span>}{film.media && <span>{ui.media}</span>}{film.workshop && <span>{ui.workshop}</span>}{film.candidate && <span>{ui.candidate}</span>}{!film.free && !film.archive && !film.paid && <span>{ui.missing}</span>}</span>
-   </button>)}</div>
+     </span>
+   </button>; })}</div>
    {!matches.length && <p>{ui.noResults}</p>}
    {matches.length > limit && <button type="button" className="filmverket-secondary-action" onClick={() => setLimit(n => n + 48)}>{ui.more}</button>}
  </section>;
