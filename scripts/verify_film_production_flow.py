@@ -74,8 +74,12 @@ with sync_playwright() as p:
         expect(page.locator("#shotLabel")).to_contain_text("Opptak 2")
         page.locator("#play").click()
         page.wait_for_function("Number(document.querySelector('#seek').value)>8.1")
+        expect(page.locator("#scene")).to_have_attribute("width","320")
+        expect(page.locator("#scene")).to_have_attribute("height","180")
         expect(page.locator("#cinemaStatus")).to_have_text("Lydmiksen spilles av.")
         page.locator("#play").click()
+        expect(page.locator("#scene")).to_have_attribute("width","480")
+        expect(page.locator("#scene")).to_have_attribute("height","270")
         page.screenshot(path=str(out/"production-cinema.png"))
         assert page.evaluate("localStorage.getItem('filmwork-editing-pilot-v1')")==timeline
         assert page.evaluate("localStorage.getItem('filmwork-sound-pilot-v1')")==mix
