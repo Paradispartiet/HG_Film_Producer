@@ -6,6 +6,10 @@ on:
       - 'public/lighting-game.html'
       - 'public/filmwork-scene3d.js'
       - 'scripts/verify_lighting_game_browser.py'
+      - 'scripts/verify_film_studio_hub.py'
+      - 'src/ui/components/FilmStudioHub.tsx'
+      - 'src/ui/components/filmStudioHub.css'
+      - 'src/ui/components/LandingScreen.tsx'
       - '.github/workflows/filmwork-game-browser.yml'
   workflow_dispatch:
 permissions:
@@ -26,5 +30,34 @@ jobs:
         if: always()
         with:
           name: filmwork-game-screenshots
+          path: lighting-game-browser-artifacts/
+          if-no-files-found: ignore
+  studio-hub:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build:ui
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/filmwork-preview.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4173/HG_Film_Producer/ >/dev/null; then break; fi
+            sleep 1
+          done
+          python scripts/verify_film_studio_hub.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: filmwork-studio-hub-screenshots
           path: lighting-game-browser-artifacts/
           if-no-files-found: ignore
