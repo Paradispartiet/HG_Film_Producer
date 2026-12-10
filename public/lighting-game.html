@@ -50,6 +50,9 @@
   .game[data-theory="true"] .controls{gap:10px}
   .game[data-theory="true"] #theory{gap:10px}
 }
+
+#scene3d{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b0e12}
+#scene3d[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -100,7 +103,7 @@
 <rect width="960" height="540" fill="url(#vignette)"/>
 <rect width="960" height="540" filter="url(#texture)" opacity=".055" style="mix-blend-mode:soft-light" pointer-events="none"/>
 <g fill="none" stroke="#eae8e3" opacity=".5" stroke-width="2"><path d="M22 58V22H58M902 22H938V58M22 482V518H58M902 518H938V482"/></g>
-</g></svg>
+</g></svg><canvas id="scene3d" width="480" height="270" aria-label="Tredimensjonal scene" hidden></canvas>
 <span class="stage-label" id="cameraLabel">KAMERATEST · HALVNÆRT</span>
 <progress class="play-progress" id="playProgress" max="1" value="0" aria-label="Avspilling" hidden></progress><span class="light-hud" id="lightHud">LYS · 70 %</span><div class="camera-tools"><button id="playShot" type="button" hidden>Spill av scenen</button><button id="cinema" type="button" aria-pressed="false" hidden>Kino</button><button id="compare" type="button" aria-pressed="false" hidden>Før / etter</button></div></div>
 </section>
@@ -113,6 +116,7 @@
 <div class="actions"><button id="back" type="button" hidden>Tilbake</button><button id="knowledge" type="button" hidden>Hvorfor?</button><button id="next" type="button" disabled>Fortsett</button></div>
 </section>
 </main>
+<script src="./filmwork-scene3d.js"></script>
 <script>
 "use strict";
 const stages=[
@@ -139,6 +143,10 @@ const performanceStages=[
 ];
 let step=0,choices=[null,null,null],camera=[null,null,null],performanceChoice=[null,null],done=false,comparing=false,intensity=70,playing=false,raf=0,audio=null;
 const total=9,duration=6;
+let renderer3d=null;
+function fallback3d(){renderer3d=null;el("scene3d").hidden=true;el("cameraImage").removeAttribute("aria-hidden");el("game").setAttribute("data-renderer","svg");}
+function init3d(){if(new URLSearchParams(window.location.search).get("renderer")!=="3d")return;try{renderer3d=window.FilmWorkScene3D.create(el("scene3d"));el("scene3d").hidden=false;el("cameraImage").setAttribute("aria-hidden","true");el("game").setAttribute("data-renderer","webgl");}catch{fallback3d();}}
+function draw3d(t=0,animate=false){if(!renderer3d)return;const active=comparing?[null,null,null]:choices;const cam=comparing?[null,null,null]:camera;const index=(values,value)=>Math.max(0,values.indexOf(value));const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;try{renderer3d.draw({direction:index(["side","front","back"],active[0]),softness:active[1]==="soft"?1:0,fillLight:active[2]==="high"?.12:active[2]==="low"?.85:.45,power:(comparing?70:intensity)/100,shot:index(["room","close","detail"],cam[0]),composition:cam[1]==="left"?1:cam[1]==="right"?-1:0,movement:animate&&!reduced?index(["static","push","pull"],cam[2]):0,acting:animate&&!reduced?index(["still","glance","recoil"],performanceChoice[0]):0,time:animate&&!reduced?t:0});}catch{fallback3d();}}
 let theoryPage=0,cinema=false;
 const frameNames={room:"HALVNÆRT",close:"NÆRBILDE",detail:"DETALJ"};
 function stopAudio(){
@@ -176,7 +184,7 @@ function resetMotion(){
 function setCinema(value){cinema=value;el("game").setAttribute("data-cinema",String(value));el("cinema").setAttribute("aria-pressed",String(value));el("cinema").textContent=value?"Avslutt kino":"Kino";}
 function stopShot(){
  if(raf)cancelAnimationFrame(raf);raf=0;playing=false;stopAudio();resetMotion();
- el("playShot").textContent="Spill av scenen";el("playProgress").hidden=true;el("playProgress").value=0;
+ el("playShot").textContent="Spill av scenen";el("playProgress").hidden=true;el("playProgress").value=0;draw3d();
 }
 function applyMotion(t,move,acting){
  const smooth=t*t*(3-2*t);
@@ -186,6 +194,7 @@ function applyMotion(t,move,acting){
  const beat=Math.max(0,Math.min(1,(t-.25)/.16));const reaction=beat*beat*(3-2*beat);
  if(!reduced&&acting==="recoil"){el("actor").setAttribute("transform","translate("+(-16*reaction)+" "+(7*reaction)+") rotate("+(-3*reaction)+" 480 400)");}
  if(acting==="glance")el("eyes").setAttribute("transform","translate("+(10*reaction)+" 0)");
+ draw3d(t,true);
 }
 function playShot(){
  if(comparing)return;
@@ -238,7 +247,7 @@ function renderScene(){
  attr("cameraFrame","transform","translate("+(480+offset-scale*cx)+" "+(270-scale*cy)+") scale("+scale+")");
  // Overscan fills the frame at the edges, without distorting the subject.
  el("cameraLabel").textContent=comparing?"FØR · STANDARD":"KAMERATEST · "+frameNames[shot];
- el("playShot").disabled=comparing;
+ el("playShot").disabled=comparing;draw3d();
 }
 function describe(){
  const [direction,quality,contrast]=choices;
@@ -304,7 +313,7 @@ el("theoryNext").addEventListener("click",()=>{theoryPage=(theoryPage+1)%4;rende
 el("cinema").addEventListener("click",()=>{if(cinema){stopShot();setCinema(false);}else{if(comparing){comparing=false;el("compare").setAttribute("aria-pressed","false");renderScene();}setCinema(true);if(!playing)playShot();}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cinema){stopShot();setCinema(false);el("cinema").focus();}});
 el("compare").addEventListener("click",()=>{stopShot();comparing=!comparing;el("compare").setAttribute("aria-pressed",String(comparing));renderScene();});
-render();
+init3d();render();
 </script>
 </body>
 </html>
