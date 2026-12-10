@@ -16,7 +16,7 @@ with sync_playwright() as p:
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(base+"?studio=1#/")
                 expect(page.locator(".studio-hub")).to_be_visible(timeout=60000)
-                for index, name in enumerate(("Filmsettet","Produksjonen","Filmakademiet","Filmarkivet","Klipperommet")):
+                for index, name in enumerate(("Filmsettet","Produksjonen","Filmakademiet","Filmarkivet","Klipperommet","Lydstudioet")):
                     page.locator(".studio-hub-rooms button").nth(index).click()
                     expect(page.locator(".studio-hub h1")).to_have_text(name)
                     metrics=page.locator(".studio-hub").evaluate("(e)=>({height:e.clientHeight,scroll:e.scrollHeight,wide:e.scrollWidth,width:e.clientWidth})")
@@ -24,6 +24,12 @@ with sync_playwright() as p:
                     for button in page.locator(".studio-hub button:visible").all():
                         assert button.bounding_box()["height"]>=44
                     page.screenshot(path=str(out/f"hub-{engine.name}-{w}x{h}-{index}.png"))
+                page.locator(".studio-hub-enter").click()
+                expect(page).to_have_url(base+"editing-room.html?room=sound")
+                expect(page.locator("#mixRoom")).to_be_visible()
+                page.locator("header a").click()
+                expect(page.locator(".studio-hub")).to_be_visible(timeout=60000)
+                page.locator(".studio-hub-rooms button").nth(4).click()
                 page.locator(".studio-hub-enter").click()
                 expect(page).to_have_url(base+"editing-room.html")
                 expect(page.locator("#editor")).to_be_visible()
