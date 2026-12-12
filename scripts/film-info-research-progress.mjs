@@ -64,6 +64,6 @@ export function buildFreeResearchProgress(rows, entries) {
       unreviewed: count("unreviewed"), leads: count("lead"), conflicts: count("conflict"),
       notFound: count("not-found"), routeMismatch: count("route-mismatch"),
     },
-    nextBatch: pending.slice(0,40), pending,
+    nextBatch: pending.slice(0,50), pending,
   };
 }
