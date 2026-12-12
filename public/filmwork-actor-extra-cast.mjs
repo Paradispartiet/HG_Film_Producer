@@ -36,7 +36,7 @@ export async function createExtraCast(scene){
   }
  }catch(e){for(const a of actors.values()){scene.remove(a.model);release(a.model);}throw e;}
  function hide(){for(const a of actors.values())a.model.visible=false;}
- function draw(role,{cast,instruction,costume,position,rotation,seconds,line,lineTime,animate,voiceMouth=null,listener={nod:0,turn:0,tilt:0},acting=0,motion=null,gesture=null}){
+ function draw(role,{cast,instruction,costume,position,rotation,seconds,line,lineTime,animate,voiceMouth=null,listener={nod:0,turn:0,tilt:0},acting=0,motion=null,gesture=null,expressionPose=null,speaking=null}){
   const a=actors.get(role+":"+cast.id);if(!a)return null;
   a.model.visible=true;a.model.position.set(position[0],-a.minY*cast.height,position[2]);a.model.rotation.y=rotation;a.model.scale.set(cast.width,cast.height,cast.width);
   a.wardrobe.set(costume==="default"?"charcoal":costume);
@@ -46,8 +46,8 @@ export async function createExtraCast(scene){
   const mode=performanceFor(acting);
   a.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(instruction.nod+listener.nod+(mode==="recoil"?-.16*beat:0),instruction.turn+listener.turn+(mode==="look"?.4*beat:0),instruction.tilt+listener.tilt,"XYZ"))).normalize();
   const face=facialPose(instruction.id,line,lineTime,animate);if(voiceMouth!==null)face[0]=voiceMouth;const native=a.meshes.some(m=>applyNativeMouth(m,face[0]));
-  const eyePose=eyePerformance({seconds,role,id:a.id,direction:instruction.id,speaking:voiceMouth!==null&&voiceMouth>.05,animate});a.wardrobe.eyes.pose(eyePose.yaw,eyePose.pitch);a.wardrobe.blink.set(eyePose.blink);
-  a.wardrobe.expression.set(...directedExpression(instruction.id));
+  const eyePose=eyePerformance({seconds,role,id:a.id,direction:instruction.id,speaking:speaking??(voiceMouth!==null&&voiceMouth>.05),animate});a.wardrobe.eyes.pose(eyePose.yaw,eyePose.pitch);a.wardrobe.blink.set(eyePose.blink);
+  if(expressionPose)a.wardrobe.expression.setTimeline(expressionPose);else a.wardrobe.expression.set(...directedExpression(instruction.id));
   const bodyGesture=applyGesture(a.meshes[0],gesture,motion?.motion);
   const ground=a.ground(a.model,!!motion);return {ground,eyes:a.wardrobe.eyes.info(),blink:a.wardrobe.blink.info(),expression:a.wardrobe.expression.info(),geometry:a.wardrobe.geometryInfo?.()||null,gesture:bodyGesture,id:a.id,height:a.height*cast.height,bones:a.meshes[0].skeleton.bones,head:a.head.quaternion.toArray(),face:native?[face[0]]:[],nativeMouth:native&&!a.transferred,mouthRig:a.transferred?"transferred":native?"native":"none",costume:costume==="default"?"charcoal":costume,position:a.model.position.toArray(),animation:clipName+" + "+mode};
  }
