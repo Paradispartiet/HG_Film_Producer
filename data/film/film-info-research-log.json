@@ -1395,6 +1395,246 @@
         "https://www.sfanytime.com/no/movie/orions-belte"
       ],
       "note": "VG lists Google Play rental for 1985 film; PlayPilot reports no service. SF catalogue uses 1986 year and does not show a price in retrieved page. No direct current paid route established."
+    },
+    {
+      "id": "scenario_taipei_story_1985",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/no/movie/taipei-story-1985",
+        "https://mubi.com/en/us/films/taipei-story"
+      ],
+      "note": "Plex lists USD purchases and Criterion; MUBI US catalogue. Norwegian entitlement not established."
+    },
+    {
+      "id": "scenario_when_father_was_away_on_business_1985",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://watch.plex.tv/no/movie/when-father-was-away-on-business",
+        "https://www.netflix.com/title/60011556"
+      ],
+      "note": "Plex reports no locations, Netflix unavailable in retrieved region."
+    },
+    {
+      "id": "scenario_x_1986",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://filmarkivet.no/film/details.aspx?filmid=46116",
+        "https://filmklubb.no/film/x/"
+      ],
+      "note": "Correct Oddvar Einarson film in Filmarkivet; film club lists screening by arrangement, not consumer online viewing. No full offer established."
+    },
+    {
+      "id": "scenario_where_is_the_friend_s_house_1987",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://moviewiser.com/no/movie/49964",
+        "https://atlasflix.com/title/where-is-the-friend-s-house"
+      ],
+      "note": "Norway guide reports no platform; regional guide dated Dec 6 lists five countries, excludes Norway."
+    },
+    {
+      "id": "scenario_yeelen_1987",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://watch.plex.tv/no/movie/yeelen-1987?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1"
+      ],
+      "note": "Plex lists Kanopy subscription; Norwegian entitlement not established."
+    },
+    {
+      "id": "scenario_landscape_in_the_mist_1988",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/no/movie/landscape-in-the-mist-1988?context.unit=HC",
+        "https://europeanscreen.com/titles/landscape-in-the-mist"
+      ],
+      "note": "USD Amazon price and six European territories, none Norway."
+    },
+    {
+      "id": "scenario_a_city_of_sadness_1989",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/no/movie/a-city-of-sadness"
+      ],
+      "note": "Correct Hou Hsiao-hsien title; USD Amazon purchase only in retrieved page."
+    },
+    {
+      "id": "scenario_black_rain_imamura_1989",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0KONOX7JM7Q6GEY8SLH8KEJT3L",
+        "https://viaplay.no/store/black-rain-1989"
+      ],
+      "note": "Imamura version listed with USD prices and English captions; Viaplay Norwegian offer is Ridley Scott's different film, excluded."
+    },
+    {
+      "id": "scenario_mystery_train_1989",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://web.playpilot.com/no/movie/mystery-train-pptiNYS/"
+      ],
+      "note": "Norway guide reports no service for Jim Jarmusch title."
+    },
+    {
+      "id": "scenario_chameleon_street_1990",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/chameleon-street",
+        "https://www.blockbuster.dk/no/movie/chameleon-street",
+        "https://streama.cineasterna.se/film/chameleon-street/"
+      ],
+      "note": "Norwegian SF catalogue lists 1989 release, 94 minutes, correct director Wendell B. Harris Jr., from NOK 49 and Norwegian subtitles; 1990 Sundance premiere context. Blockbuster Norwegian storefront corroborates. Swedish library offer does not establish Norwegian entitlement."
+    },
+    {
+      "id": "scenario_metropolitan_1990",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/metropolitan",
+        "https://tvguide.vg.no/film/metropolitan",
+        "https://filmsok.no/film/metropolitan-1990/",
+        "https://streama.cineasterna.se/film/metropolitan/"
+      ],
+      "note": "SF Norway lists NOK 49 and Norwegian subtitles; VG corroborates. Norwegian guides indicate free Cineast and Swedish provider has title, but Norwegian library loan not individually confirmed."
+    },
+    {
+      "id": "scenario_slacker_1990",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://watch.plex.tv/no/movie/slacker",
+        "https://www.primevideo.com/-/nb/detail/0SP4VMED4DZY6P8S5ULS1RUNSH"
+      ],
+      "note": "Plex lists foreign free providers; Prime trial is not free access and local entitlement unverified."
+    },
+    {
+      "id": "scenario_poison_1991",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/no/movie/poison-1991"
+      ],
+      "note": "Plex lists USD purchases and Hoopla; no Norway entitlement evidenced."
+    },
+    {
+      "id": "scenario_raise_the_red_lantern_1991",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://watch.plex.tv/no/movie/raise-the-red-lantern"
+      ],
+      "note": "Plex reports no available locations."
+    },
+    {
+      "id": "scenario_gas_food_lodging_1992",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/no/movie/gas-food-lodging"
+      ],
+      "note": "Plex lists Roku Channel, Fubo and USD purchase. No Norway access demonstrated."
+    },
+    {
+      "id": "scenario_hyenas_1992",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/no/movie/hyenas-1992"
+      ],
+      "note": "Plex lists USD offers and Kanopy, no Norwegian access established."
+    },
+    {
+      "id": "scenario_living_in_bondage_1992",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://watch.plex.tv/movie/living-in-bondage-1992",
+        "https://cinema-atlas.com/film/living-in-bondage-1992"
+      ],
+      "note": "Plex reports no locations for original Chris Obi Rapu film; second source reports no verified US streams, not evidence of global absence."
+    },
+    {
+      "id": "scenario_the_living_end_1992",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://semerfilm.no/movie/33247",
+        "https://moviewiser.com/no/movie/33247",
+        "https://www.primevideo.com/-/nb/detail/0PPZAXMLILFJHBQYOHG06HZVPD"
+      ],
+      "note": "Norwegian guides list MUBI; Prime page shows USD pricing and subscription trial, no direct Norway entitlement verified."
+    },
+    {
+      "id": "scenario_naked_1993",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://semerfilm.no/movie/21450",
+        "https://tvguide-web.lab.vg.no/film/naked-1",
+        "https://www.atlasflix.com/title/naked-1993",
+        "https://www.sfanytime.com/no/movie/naken"
+      ],
+      "note": "Norwegian guides list paid, MUBI and library leads for Mike Leigh film; SF Naken page is Swedish 2000 film, excluded. No exact direct Norway offer confirmed."
+    },
+    {
+      "id": "scenario_sankofa_1993",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://watch.plex.tv/no/movie/sankofa-1993",
+        "https://www.netflix.com/title/81495287"
+      ],
+      "note": "Plex no locations; Netflix unavailable in retrieved region."
+    },
+    {
+      "id": "scenario_bandit_queen_1994",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0N90YNVGFJNNQZWBXPYEPC4PNM",
+        "https://www.primevideo.com/-/nb/detail/0JQCJ57WDT4FB033FVVQLSEFO9"
+      ],
+      "note": "Prime 102-minute version unavailable; alternate 119-minute subscription trial and English audio, Norwegian entitlement unclear."
+    },
+    {
+      "id": "scenario_before_the_rain_1994",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://watch.plex.tv/no/movie/before-the-rain"
+      ],
+      "note": "Plex lists Criterion Channel subscription; Norway entitlement not established."
     }
   ]
 }
