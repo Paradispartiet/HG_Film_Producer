@@ -8351,6 +8351,100 @@
         "https://snl.no/Laila_-_spillefilm"
       ],
       "note": "SNL confirms Norwegian silent feature from 1929 and director/production context; public-domain label applies to the accompanying still, not proof of film or restoration rights. Prior Kanopy lead remains unverified."
+    },
+    {
+      "id": "scenario_it_s_a_wonderful_life_1946",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route corroborated by direct provider title evidence; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/195745",
+        "https://sofatid.no/t/film/1585"
+      ],
+      "note": "Direct Filmoteket title page identifies Frank Capra, 1946, 129 minutes, English audio and Norway-only playback. Existing library route retained; library membership and quota apply. Norwegian subtitles are provider-policy evidence only, not title-track verification. No loan or playback tested. Do not infer unrestricted archive rights."
+    },
+    {
+      "id": "scenario_halloween_1978",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route corroborated by direct provider title evidence; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/196012",
+        "https://viaplay.no/store/halloween-1978",
+        "https://sofatid.no/t/film/948"
+      ],
+      "note": "Filmoteket lists 91-minute John Carpenter edition with Norway restriction and library-card loan form. Viaplay lists a distinct 87-minute edition with Norwegian subtitles and NOK 49 rental. Do not transfer title-specific subtitles between editions. Existing library route retained, policy-level subtitle evidence only; no loan or playback tested."
+    },
+    {
+      "id": "scenario_kitchen_stories_2003",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route corroborated by direct provider title evidence; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/32168",
+        "https://www.cinemateket.no/filmer/salmer-fra-kjokkenet"
+      ],
+      "note": "Filmoteket identifies Bent Hamer 2003, 92 minutes, Norwegian and Swedish audio, Norway-only playback. Cinemateket documents an uncaptioned 35mm screening edition, not the online library edition. Original Norwegian/Swedish dialogue is not proof of Norwegian subtitle tracks. Existing library route retained; no loan or playback tested."
+    },
+    {
+      "id": "scenario_searching_for_sugar_man_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route corroborated by direct provider title evidence; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/170224",
+        "https://tvguide.vg.no/film/searching-for-sugar-man"
+      ],
+      "note": "Direct Filmoteket catalogue lists 82-minute documentary and Norway-only playback; VG lists 86-minute edition and Filmoteket access. Existing library route retained, provider subtitle policy is not explicit title-track evidence. No loan or playback tested."
+    },
+    {
+      "id": "scenario_taxi_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route corroborated by direct provider title evidence; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/180050",
+        "https://tvguide.vg.no/film/taxi-5"
+      ],
+      "note": "Direct Filmoteket page identifies Jafar Panahi 2015, 82 minutes, Persian audio, Norway-only playback; VG corroborates library listing. Existing library route retained; subtitle policy evidence only, not title-track verification; no loan or playback tested."
+    },
+    {
+      "id": "scenario_paris_texas_1984",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Source evidence retrieved; Norwegian free access remains unverified.",
+      "urls": [
+        "https://sofatid.no/t/film/655",
+        "https://www.playpilot.com/no/movie/paris-texas/",
+        "https://pluto.tv/us/movies/69ea38297f004573be2fe783/"
+      ],
+      "note": "Norwegian guides list Pluto TV and Cineast; direct Pluto page identifies 1984 film but is US-market, and guide redirects could not be resolved. Existing Plex registry route not independently revalidated. New Norway free route and Norwegian subtitles not established."
+    },
+    {
+      "id": "scenario_the_400_blows_1959",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Source evidence retrieved; Norwegian free access remains unverified.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-400-blows-1959",
+        "https://sofatid.no/t/film/147",
+        "https://tvguide.vg.no/film/the-400-blows"
+      ],
+      "note": "Norwegian-localized Plex page shows free button for 1959 Truffaut 100-minute film, but Sofatid Norway lists MUBI and paid offers, not Plex; VG lists paid offers. Existing Plex route requires territorial review; localization alone is insufficient. No playback or subtitle confirmation."
     }
   ]
 }
