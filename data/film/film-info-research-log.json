@@ -158,7 +158,9 @@
       "urls": [
         "https://watch.plex.tv/no/movie/mephisto"
       ],
-      "note": "Hoopla/US-dollar offers; not Norwegian free."
+      "note": "Hoopla/US-dollar offers; not Norwegian free.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_l_avventura_1960",
@@ -200,7 +202,9 @@
         "https://sofatid.no/t/film/266",
         "https://www.sfanytime.com/no/movie/le-mepris"
       ],
-      "note": "SF explicitly unavailable; Cineast/TV2 lead unresolved."
+      "note": "SF explicitly unavailable; Cineast/TV2 lead unresolved.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_3_iron_2004",
@@ -450,7 +454,9 @@
         "https://filmmovement.com/product/peppermint-candy",
         "https://www.biff.kr/eng/html/archive/arc_history_view.asp?kind=history&m_idx=801&page=8&pyear=1999"
       ],
-      "note": "Distributor subscription/free trial only; Norway access unverified."
+      "note": "Distributor subscription/free trial only; Norway access unverified.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_traffic_in_souls_1913",
@@ -471,7 +477,9 @@
         "https://www.patricioguzman.com/en/filmography/the-battle-of-chile",
         "https://www.ovid.tv/patricio-guzman/videos/the-battle-of-chile-part-1"
       ],
-      "note": "Director site lists US/Canada OVID, no Norwegian availability; trial is not free viewing."
+      "note": "Director site lists US/Canada OVID, no Norwegian availability; trial is not free viewing.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_the_gleaners_and_i_2000",
@@ -634,7 +642,9 @@
         "https://tvguide-web.lab.vg.no/medvirkende/agnes-varda",
         "https://tv.apple.com/no/movie/samlerne-og-jeg/umc.cmc.3qj9adp1971hrh357ymk05pi0?l=nb"
       ],
-      "note": "Cineast free guide and VG Filmoteket listing, no individual loan URL; Apple title page lists no Norwegian subtitles, no affirmative purchase control in retrieved text. Existing Telia paid route retained."
+      "note": "Cineast free guide and VG Filmoteket listing, no individual loan URL; Apple title page lists no Norwegian subtitles, no affirmative purchase control in retrieved text. Existing Telia paid route retained.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_fish_tank_2009",
@@ -646,7 +656,9 @@
         "https://www.filmweb.no/streamingguide/film/82633",
         "https://europeanscreen.com/titles/fish-tank/"
       ],
-      "note": "Norwegian guide checked Nov 30 shows Cineasterna and Rakuten; older Filmweb says no offer; European Screen lists regional services but exact Norwegian provider link absent."
+      "note": "Norwegian guide checked Nov 30 shows Cineasterna and Rakuten; older Filmweb says no offer; European Screen lists regional services but exact Norwegian provider link absent.",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_mean_streets_1973",
@@ -656,7 +668,9 @@
       "urls": [
         "https://sofatid.no/t/film/203"
       ],
-      "note": "Norway guide reports Blockbuster rental/purchase and no free access. Exact direct provider link not found; prior Plex conflict remains."
+      "note": "Norway guide reports Blockbuster rental/purchase and no free access. Exact direct provider link not found; prior Plex conflict remains.",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_farewell_my_concubine_1993",
@@ -668,7 +682,9 @@
         "https://filmsok.no/film/farewell-my-concubine-1993/",
         "https://web.playpilot.com/no/movie/farvel-min-konkubine-pptijxL/"
       ],
-      "note": "Existing SF Norway paid route rechecked: 157-minute 1993 cut, from NOK 49, Norwegian subtitles listed. Library guide describes 171-minute edition; direct Norwegian loan remains unverified."
+      "note": "Existing SF Norway paid route rechecked: 157-minute 1993 cut, from NOK 49, Norwegian subtitles listed. Library guide describes 171-minute edition; direct Norwegian loan remains unverified.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_cleo_from_5_to_7_1962",
@@ -680,7 +696,9 @@
         "https://sofatid.no/t/film/499",
         "https://semerfilm.no/movie/499"
       ],
-      "note": "90-minute 1962 Varda film; three Norwegian guides list Cineast and paid options, disagree on free classification. No direct provider page retrieved."
+      "note": "90-minute 1962 Varda film; three Norwegian guides list Cineast and paid options, disagree on free classification. No direct provider page retrieved.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_the_idiots_1998",
@@ -893,7 +911,9 @@
         "https://film.iwmcollections.org.uk/record/26979",
         "https://www.russianarchives.com/films/the-fall-of-the-romanov-dynasty-fuuid-a274b2ff-4377-4c1f-b1e6-6d832a4ee64e/"
       ],
-      "note": "IWM identifies 95-minute archival holding, media unavailable and not digitised; Russian archive catalogue is not confirmed online playback."
+      "note": "IWM identifies 95-minute archival holding, media unavailable and not digitised; Russian archive catalogue is not confirmed online playback.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_a_throw_of_dice_1929",
@@ -914,7 +934,9 @@
         "https://www.nb.no/filmografi/show?id=791576",
         "https://snl.no/Laila_-_spillefilm"
       ],
-      "note": "National Library confirms 1929 George Schneevoigt film; distinguish 1937 and 1958 adaptations. No online consumer entitlement established."
+      "note": "National Library confirms 1929 George Schneevoigt film; distinguish 1937 and 1958 adaptations. No online consumer entitlement established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_pandoras_box_1929",
@@ -926,7 +948,9 @@
         "https://semerfilm.no/en/movie/905",
         "https://www.cinemateket.no/filmer/pandoras-eske"
       ],
-      "note": "Viaplay Norway lists 127-minute edition, rental NOK 49, purchase NOK 129, Norwegian subtitles. Guide lists library leads but direct title loan page not found. Cinemateket's 109-minute edition is distinct; no playback verified."
+      "note": "Viaplay Norway lists 127-minute edition, rental NOK 49, purchase NOK 129, Norwegian subtitles. Guide lists library leads but direct title loan page not found. Cinemateket's 109-minute edition is distinct; no playback verified.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_un_chien_andalou_1929",
@@ -938,7 +962,9 @@
         "https://www.primevideo.com/-/nb/detail/0GPGF1IJ3XMX8FJ6CDD9CKJQ93",
         "https://www.flickatlas.com/title/tt0020530/un-chien-andalou"
       ],
-      "note": "Norwegian guide lists Bloodstream subscription; direct provider title not established. Prime unavailable. No free Norway route."
+      "note": "Norwegian guide lists Bloodstream subscription; direct provider title not established. Prime unavailable. No free Norway route.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_earth_1930",
@@ -949,7 +975,9 @@
         "https://online.dovzhenkocentre.org/en/product/earth/",
         "https://www.acmi.net.au/works/80898--earth-zemlya/"
       ],
-      "note": "Official Ukrainian archive offers ticketed 84-minute version, English subtitles. Norwegian checkout entitlement unverified; ACMI holding unavailable online."
+      "note": "Official Ukrainian archive offers ticketed 84-minute version, English subtitles. Norwegian checkout entitlement unverified; ACMI holding unavailable online.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_enthusiasm_1930",
@@ -980,7 +1008,9 @@
         "https://sofatid.no/t/film/228",
         "https://metatake.net/whereto/the-blue-angel-1930"
       ],
-      "note": "Norwegian guide lists Artiflix subscription; no direct title offer established; free listings apply abroad."
+      "note": "Norwegian guide lists Artiflix subscription; no direct title offer established; free listings apply abroad.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_the_neighbors_wife_and_mine_1931",
@@ -990,7 +1020,9 @@
       "urls": [
         "https://nfad.nfaj.go.jp/det.php?data_id=1766"
       ],
-      "note": "Japanese National Film Archive identifies a 56-minute 35mm print; catalogue holding not streaming."
+      "note": "Japanese National Film Archive identifies a 56-minute 35mm print; catalogue holding not streaming.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_l_atalante_1934",
@@ -1012,7 +1044,9 @@
         "https://web.playpilot.com/no/movie/top-hat-pptiDml/",
         "https://www.primevideo.com/-/nb/detail/0RZI9K5FYOCUTU7B2JUSORT8VO"
       ],
-      "note": "Two Norwegian guides report no current offer; Prime prices in USD."
+      "note": "Two Norwegian guides report no current offer; Prime prices in USD.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_the_rules_of_the_game_1939",
@@ -1023,7 +1057,9 @@
         "https://sofatid.no/t/film/776",
         "https://europeanscreen.com/titles/the-rules-of-the-game/"
       ],
-      "note": "Norwegian guide reports no offer; regional listings elsewhere do not establish Norway access."
+      "note": "Norwegian guide reports no offer; regional listings elsewhere do not establish Norway access.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_paisan_1946",
@@ -1034,7 +1070,9 @@
         "https://sofatid.no/t/film/8429",
         "https://watch.plex.tv/no/movie/paisan"
       ],
-      "note": "Norwegian guide reports no offer; Plex lists US services, no Norway entitlement."
+      "note": "Norwegian guide reports no offer; Plex lists US services, no Norway entitlement.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_out_of_the_past_1947",
@@ -1046,7 +1084,9 @@
         "https://web.playpilot.com/no/movie/out-of-the-past-pptiNXU/",
         "https://watch.plex.tv/no/movie/out-of-the-past"
       ],
-      "note": "Two Norwegian guides report no offer; Plex USD prices not Norwegian entitlement."
+      "note": "Two Norwegian guides report no offer; Plex USD prices not Norwegian entitlement.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_bicycle_thieves_1948",
@@ -1069,7 +1109,9 @@
         "https://tvguide-web.lab.vg.no/film/doeden-er-et-kjaertegn",
         "https://filmarkivet.no/film/details.aspx?filmid=40049"
       ],
-      "note": "SF Anytime Norway lists 88-minute edition from NOK 49, Norwegian audio and subtitles. VG corroborates price; Filmarkivet 92-minute edition has a preview, not free full viewing. Playback not tested."
+      "note": "SF Anytime Norway lists 88-minute edition from NOK 49, Norwegian audio and subtitles. VG corroborates price; Filmarkivet 92-minute edition has a preview, not free full viewing. Playback not tested.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_los_olvidados_1950",
@@ -1101,7 +1143,9 @@
         "https://tvguide.vg.no/film/ordet",
         "https://watch.plex.tv/no/movie/ordet-1955"
       ],
-      "note": "SF Norway explicitly unavailable; VG offers not shown in retrieved page; Plex lists foreign services."
+      "note": "SF Norway explicitly unavailable; VG offers not shown in retrieved page; Plex lists foreign services.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_ashes_and_diamonds_1958",
@@ -1112,7 +1156,9 @@
         "https://www.netflix.com/title/60032451",
         "https://europeanscreen.com/titles/ashes-and-diamonds/"
       ],
-      "note": "Netflix unavailable in retrieved region; international guide lists other countries but not Norway."
+      "note": "Netflix unavailable in retrieved region; international guide lists other countries but not Norway.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_the_hunt_1959",
@@ -1123,7 +1169,9 @@
         "https://tvguide.vg.no/film/jakten",
         "https://norskfilm.org/film/jakten/"
       ],
-      "note": "VG identifies correct 1959 title, no offer in retrieved page; Norwegian film reference reports Blu-ray and two-minute preview, not full streaming."
+      "note": "VG identifies correct 1959 title, no offer in retrieved page; Norwegian film reference reports Blu-ray and two-minute preview, not full streaming.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_breathless_1960",
@@ -1147,7 +1195,9 @@
         "https://www.netflix.com/title/70043737",
         "https://watch.plex.tv/no/movie/viridiana"
       ],
-      "note": "Guide uses 1962 release year but matches cast; no Norway offer; Netflix unavailable and Plex USD/foreign services."
+      "note": "Guide uses 1962 release year but matches cast; no Norway offer; Netflix unavailable and Plex USD/foreign services.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_daisies_1966",
@@ -1159,7 +1209,9 @@
         "https://www.hbomax.com/movie/df9c4f5b-78d8-4a6d-af16-67149afbc803",
         "https://watch.plex.tv/no/movie/daisies"
       ],
-      "note": "Netflix and HBO Max unavailable in retrieved region; Plex USD prices, no Norwegian entitlement shown."
+      "note": "Netflix and HBO Max unavailable in retrieved region; Plex USD prices, no Norwegian entitlement shown.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_hunger_1966",
@@ -1171,7 +1223,9 @@
         "https://filmklubb.no/film/sult/",
         "https://watch.plex.tv/en-GB/movie/hunger-1966"
       ],
-      "note": "Google Play Norwegian listing unavailable; Filmklubb DCP is screening hire, not consumer streaming."
+      "note": "Google Play Norwegian listing unavailable; Filmklubb DCP is screening hire, not consumer streaming.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_marketa_lazarova_1967",
@@ -1195,7 +1249,9 @@
         "https://www.criterion.com/films/29220-memories-of-underdevelopment",
         "https://metatake.net/whereto/memories-of-underdevelopment-1968"
       ],
-      "note": "BFI UK unavailable; Criterion lists 98-minute restoration and disc edition; guide lists offers abroad, none verified in Norway."
+      "note": "BFI UK unavailable; Criterion lists 98-minute restoration and disc edition; guide lists offers abroad, none verified in Norway.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_the_cremator_1969",
@@ -1262,7 +1318,9 @@
         "https://searchott.com/movies/manila-in-the-claws-of-light",
         "https://watch.plex.tv/no/movie/manila-in-the-claws-of-light"
       ],
-      "note": "BFI listing currently unavailable; regional guide lists US, Canada, France; Plex USD offer. No Norwegian route evidenced."
+      "note": "BFI listing currently unavailable; regional guide lists US, Canada, France; Plex USD offer. No Norwegian route evidenced.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_pinchcliffe_grand_prix_1975",
@@ -1285,7 +1343,9 @@
         "https://film.one/film/cria?region=NO",
         "https://www.primevideo.com/-/nb/detail/0L8KA6Z6JX92G7HQMJ5LF2TQ87"
       ],
-      "note": "Norway guide reports no offer; retrieved Prime edition unavailable."
+      "note": "Norway guide reports no offer; retrieved Prime edition unavailable.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_killer_of_sheep_1977",
@@ -1352,7 +1412,9 @@
         "https://metatake.net/whereto/the-ballad-of-narayama-1983",
         "https://lookupvod.com/en/movie/42113-the-ballad-of-narayama"
       ],
-      "note": "Regional aggregator lists free options in US/Russia and subscription in several territories; Norway entitlement not established."
+      "note": "Regional aggregator lists free options in US/Russia and subscription in several territories; Norway entitlement not established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_blood_simple_1984",
@@ -1416,7 +1478,9 @@
         "https://watch.plex.tv/no/movie/when-father-was-away-on-business",
         "https://www.netflix.com/title/60011556"
       ],
-      "note": "Plex reports no locations, Netflix unavailable in retrieved region."
+      "note": "Plex reports no locations, Netflix unavailable in retrieved region.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_x_1986",
@@ -1490,7 +1554,9 @@
       "urls": [
         "https://web.playpilot.com/no/movie/mystery-train-pptiNYS/"
       ],
-      "note": "Norway guide reports no service for Jim Jarmusch title."
+      "note": "Norway guide reports no service for Jim Jarmusch title.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_chameleon_street_1990",
@@ -1502,7 +1568,9 @@
         "https://www.blockbuster.dk/no/movie/chameleon-street",
         "https://streama.cineasterna.se/film/chameleon-street/"
       ],
-      "note": "Norwegian SF catalogue lists 1989 release, 94 minutes, correct director Wendell B. Harris Jr., from NOK 49 and Norwegian subtitles; 1990 Sundance premiere context. Blockbuster Norwegian storefront corroborates. Swedish library offer does not establish Norwegian entitlement."
+      "note": "Norwegian SF catalogue lists 1989 release, 94 minutes, correct director Wendell B. Harris Jr., from NOK 49 and Norwegian subtitles; 1990 Sundance premiere context. Blockbuster Norwegian storefront corroborates. Swedish library offer does not establish Norwegian entitlement.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_metropolitan_1990",
@@ -1526,7 +1594,9 @@
         "https://watch.plex.tv/no/movie/slacker",
         "https://www.primevideo.com/-/nb/detail/0SP4VMED4DZY6P8S5ULS1RUNSH"
       ],
-      "note": "Plex lists foreign free providers; Prime trial is not free access and local entitlement unverified."
+      "note": "Plex lists foreign free providers; Prime trial is not free access and local entitlement unverified.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_poison_1991",
@@ -1536,7 +1606,9 @@
       "urls": [
         "https://watch.plex.tv/no/movie/poison-1991"
       ],
-      "note": "Plex lists USD purchases and Hoopla; no Norway entitlement evidenced."
+      "note": "Plex lists USD purchases and Hoopla; no Norway entitlement evidenced.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_raise_the_red_lantern_1991",
@@ -1546,7 +1618,9 @@
       "urls": [
         "https://watch.plex.tv/no/movie/raise-the-red-lantern"
       ],
-      "note": "Plex reports no available locations."
+      "note": "Plex reports no available locations.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_gas_food_lodging_1992",
@@ -1556,7 +1630,9 @@
       "urls": [
         "https://watch.plex.tv/no/movie/gas-food-lodging"
       ],
-      "note": "Plex lists Roku Channel, Fubo and USD purchase. No Norway access demonstrated."
+      "note": "Plex lists Roku Channel, Fubo and USD purchase. No Norway access demonstrated.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_hyenas_1992",
@@ -1566,7 +1642,9 @@
       "urls": [
         "https://watch.plex.tv/no/movie/hyenas-1992"
       ],
-      "note": "Plex lists USD offers and Kanopy, no Norwegian access established."
+      "note": "Plex lists USD offers and Kanopy, no Norwegian access established.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_living_in_bondage_1992",
@@ -1577,7 +1655,9 @@
         "https://watch.plex.tv/movie/living-in-bondage-1992",
         "https://cinema-atlas.com/film/living-in-bondage-1992"
       ],
-      "note": "Plex reports no locations for original Chris Obi Rapu film; second source reports no verified US streams, not evidence of global absence."
+      "note": "Plex reports no locations for original Chris Obi Rapu film; second source reports no verified US streams, not evidence of global absence.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_the_living_end_1992",
@@ -1602,7 +1682,9 @@
         "https://www.atlasflix.com/title/naked-1993",
         "https://www.sfanytime.com/no/movie/naken"
       ],
-      "note": "Norwegian guides list paid, MUBI and library leads for Mike Leigh film; SF Naken page is Swedish 2000 film, excluded. No exact direct Norway offer confirmed."
+      "note": "Norwegian guides list paid, MUBI and library leads for Mike Leigh film; SF Naken page is Swedish 2000 film, excluded. No exact direct Norway offer confirmed.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_sankofa_1993",
@@ -1613,7 +1695,9 @@
         "https://watch.plex.tv/no/movie/sankofa-1993",
         "https://www.netflix.com/title/81495287"
       ],
-      "note": "Plex no locations; Netflix unavailable in retrieved region."
+      "note": "Plex no locations; Netflix unavailable in retrieved region.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
     {
       "id": "scenario_bandit_queen_1994",
@@ -2631,6 +2715,73 @@
         "https://www.justwatch.com/fr/film/napoleon-1927"
       ],
       "note": "France TV's 2024 free window was explicitly 30 days; BFI UK rental/trial is a different restoration; French guide currently reports no streaming. No confirmed free Norwegian edition."
+    },
+    {
+      "id": "scenario_saint_omer_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmoteket.no/film/195583",
+        "https://tvguide-web.lab.vg.no/film/saint-omer",
+        "https://semerfilm.no/movie/925943"
+      ],
+      "note": "New indexed exact Filmoteket title page, crawled yesterday, identifies 123-minute 2022 Alice Diop film and Norway territorial restriction. VG and semerfilm corroborate library access. Account loan/playback not tested; title-specific Norwegian subtitles unverified."
+    },
+    {
+      "id": "scenario_uno_2004",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmoteket.no/Films/FilmList/13",
+        "https://filmsok.no/film/uno-2004/"
+      ],
+      "note": "Filmoteket indexed Norwegian category lists exact 103-minute 2004 film; direct title URL still not located. Retain existing paid listing and library lead."
+    },
+    {
+      "id": "scenario_the_bothersome_man_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmoteket.no/",
+        "https://www.cinemateket.no/filmer/den-brysomme-mannen"
+      ],
+      "note": "Current indexed Filmoteket homepage lists exact Norwegian title among newly published films; direct lending URL not resolved. No playback verified."
+    },
+    {
+      "id": "scenario_return_to_seoul_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmoteket.no/",
+        "https://www.filmfrasor.no/no/film/2025/return-to-seoul"
+      ],
+      "note": "Current indexed Filmoteket homepage lists Return to Seoul among new titles. Individual title loan URL not located; cinema edition subtitle evidence is not library subtitle evidence."
+    },
+    {
+      "id": "scenario_evil_does_not_exist_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmoteket.no/news/506",
+        "https://filmoteket.no/Films/FilmList/14",
+        "https://filmoteket.no/"
+      ],
+      "note": "Filmoteket October 1 editorial explicitly recommends watching exact 2023 Hamaguchi title, current indexed catalogue and homepage list it. Direct individual title URL not resolved; retained as lead."
     }
   ]
 }
