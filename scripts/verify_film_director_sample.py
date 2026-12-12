@@ -88,6 +88,13 @@ with sync_playwright() as p:
         assert int(audio["sample_rate"])>0
         frames=json.loads(subprocess.check_output([probe,"-v","error","-select_streams","v:0","-count_frames","-show_entries","stream=nb_read_frames","-of","json",str(file)]))
         assert int(frames["streams"][0]["nb_read_frames"])>=12,frames
+        # Verify decodable audio samples and non-identical decoded video frames, independent of the browser.
+        pcm=subprocess.check_output(["ffmpeg","-v","error","-i",str(file),"-map","0:a:0","-ac","1","-ar","16000","-f","s16le","-"])
+        assert len(pcm)>16000*2*12, len(pcm)
+        samples=struct.unpack("<"+"h"*(len(pcm)//2),pcm)
+        assert max(abs(v) for v in samples)>100
+        hashes=subprocess.check_output(["ffmpeg","-v","error","-i",str(file),"-map","0:v:0","-an","-f","framemd5","-"]).decode().splitlines()
+        assert len({line.rsplit(",",1)[-1].strip() for line in hashes if not line.startswith("#")})>=6
         (out/"media-probe.json").write_text(json.dumps(metadata,indent=2))
         page.locator("#deliverFilm").click()
         expect(page.locator("#brief")).to_have_value("free-film")
@@ -99,5 +106,16 @@ with sync_playwright() as p:
         page.locator("#watch").click()
         page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
         assert page.evaluate("FilmWorkEditorInfo().duration")==14
+        page.wait_for_function("FilmWorkRecordedInfo().A?.duration===14 && FilmWorkRecordedInfo().B?.duration===14",timeout=30000)
+        page.locator("#recordDialogue summary").click()
+        expect(page.locator("#recordStatus")).to_contain_text("Arkivert dialog gjenopprettet")
+        expect(page.locator("#recordFileA")).to_be_disabled()
+        expect(page.locator("#saveDialogue")).to_be_disabled()
+        # Archived audio can be deleted without changing the active project audio.
+        page.on("dialog",lambda d:d.accept())
+        page.locator("#deleteDialogue").click()
+        expect(page.locator("#recordStatus")).to_contain_text("Arbeidsprosjektets lyd er bevart")
+        page.goto(base+"editing-room.html?room=cinema")
+        page.wait_for_function("FilmWorkRecordedInfo().A?.duration===14 && FilmWorkRecordedInfo().B?.duration===14",timeout=120000)
         assert not errors,errors
         print("PASS complete two-scene sample production, audio/video file, free-film archive",file.name,file.stat().st_size,flush=True)

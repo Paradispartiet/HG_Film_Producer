@@ -114,6 +114,13 @@ jobs:
       - run: node scripts/verify_film_director_lipsync.mjs
       - run: npm ci
       - run: npm run build:ui
+      - name: Install independent media verifier
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffprobe -version
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium webkit
       - run: |

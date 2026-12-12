@@ -15,6 +15,16 @@ export function openDialogueLibrary(factory=globalThis.indexedDB){
   };
  });
 }
+// Archive an independent copy, never fall back to mutable project audio.
+export async function archiveDialogue(db,clips,filmId){
+ if(typeof filmId!=="string"||!/^film-[a-z0-9-]{1,70}$/.test(filmId))throw Error("Ugyldig film-ID");
+ const source=dialogueKey(clips),target=dialogueKey(clips,filmId);
+ const existing=await db.read(target);if(existing!==undefined&&existing!==null)throw Error("Filmens dialog finnes allerede.");
+ const saved=await db.read(source);
+ if(!saved||!Object.keys(saved).length)return {key:target,count:0};
+ const clean=libraryEntry(saved);await db.save(target,clean);
+ return {key:target,count:Object.keys(clean).length};
+}
 export const MIC_TYPES=Object.freeze(["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus"]);
 export function microphoneType(Recorder){return MIC_TYPES.find(t=>Recorder.isTypeSupported?.(t))||"";}
 export async function startMicrophone({mediaDevices=globalThis.navigator?.mediaDevices,Recorder=globalThis.MediaRecorder,onLimit=()=>{}}={}){

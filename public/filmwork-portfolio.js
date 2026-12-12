@@ -7,7 +7,7 @@ const briefs=Object.freeze([
  {id:"intimacy",title:"Et stille øyeblikk",description:"Fortell om nærhet eller avstand uten dialog.",environment:1,minTakes:2},
  {id:"anticipation",title:"Bak døren",description:"Bygg spenning gjennom utsnitt, rytme og lyd.",environment:2,minTakes:2}
 ]);
-const freeBrief=Object.freeze({id:"free-film",title:"Fri filmproduksjon",description:"Lever en selvstendig regissert film. Lydfiler og eksportert video beholdes separat.",environment:null,minTakes:1});
+const freeBrief=Object.freeze({id:"free-film",title:"Fri filmproduksjon",description:"Lever en selvstendig regissert film. Lagret dialog kan arkiveres lokalt sammen med sceneoppsettet. Videofilen lastes ned separat.",environment:null,minTakes:1});
 const allBriefs=Object.freeze([...briefs,freeBrief]);
 function evidence(clips,takes,mix,screened,briefId){
  const model=root.FilmWorkEditing,source=root.FilmWorkTakes;
