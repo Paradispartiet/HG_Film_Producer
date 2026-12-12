@@ -20,6 +20,9 @@ with sync_playwright() as p:
         before=page.locator("#preview").evaluate("(c)=>c.toDataURL()")
         page.locator("#timeline button").nth(1).click()
         assert page.evaluate("FilmWorkDirectorInfo().render.directorCamera")=="B"
+        page.locator("#seek").fill("4.4")
+        assert page.evaluate("FilmWorkDirectorInfo().render.partner.animation").startswith("walk")
+        assert page.evaluate("FilmWorkDirectorInfo().render.partner.position[2]") < -0.08
         assert page.locator("#preview").evaluate("(c)=>c.toDataURL()")!=before
         page.screenshot(path=str(out/"close-b.png"))
         page.locator("#lines textarea").first.fill("Ny replikk fra regissøren.")

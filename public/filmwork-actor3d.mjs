@@ -146,7 +146,7 @@ export async function create(canvas,{expanded=false}={}){
   if(pair&&extra){
    const other=resolveDirection({cast:s.partnerCast||"actor-01-b",directionId:s.partnerDirection||"curious"});
    actualB=extra.draw("B",{cast:other.cast,instruction:other.direction,costume:s.partnerCostume||"default",position:partner.model.position.toArray(),rotation:partner.model.rotation.y,seconds,line:turn.lineB,lineTime:turn.timeB,animate:s.dialogAnimate===true,voiceMouth:voiceB,listener:listenB,motion:motionB});
-   if(actualB){partner.model.visible=false;partnerInfo={...partnerInfo,head:actualB.head,face:actualB.face,position:actualB.position,costume:actualB.costume};}
+   if(actualB){partner.model.visible=false;partnerInfo={...partnerInfo,head:actualB.head,face:actualB.face,position:actualB.position,costume:actualB.costume,animation:actualB.animation};}
   }
   const bonesA=actualA?.bones||skinned[0].skeleton.bones,bonesB=pair?(actualB?.bones||partner.rig.skeleton.bones):[];
   if(partnerInfo)Object.assign(partnerInfo,{model:actualB?.id||"actor-01",nativeMouth:actualB?.nativeMouth||false,independentRig:bonesB.every(b=>!bonesA.includes(b))});

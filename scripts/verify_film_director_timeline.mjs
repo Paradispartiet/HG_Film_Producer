@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {defaultScene,normalizeScene,compileScene,frameAt,loadScene,saveScene,MAX_LINES} from "../public/filmwork-director-timeline.mjs";
-const c=compileScene(defaultScene());assert.equal(c.duration,15);assert.equal(c.slots.length,4);
+const c=compileScene(defaultScene());assert.equal(c.duration,15);assert.equal(c.slots.length,4);assert.equal(frameAt(c,4.4).movement.B.motion,"walk");assert(frameAt(c,4.4).movement.B.z<-.08);
 assert.equal(frameAt(c,0).camera,"wide");assert.equal(frameAt(c,4).speaking,"B");assert.equal(frameAt(c,8).camera,"A");assert.equal(frameAt(c,15).speaking,null);
 assert(frameAt(c,4.4).mouthB>0);assert.equal(frameAt(c,4.4).mouthA,0);assert.equal(frameAt(c,-1).time,0);assert.equal(frameAt(c,999).time,15);
 const bad=normalizeScene({A:{cast:"bad"},lines:Array.from({length:20},()=>({role:"bad",text:"x".repeat(400),duration:99,camera:"bad"}))});assert.equal(bad.lines.length,MAX_LINES);assert.equal(bad.lines[0].text.length,240);assert.equal(bad.lines[0].duration,10);assert.equal(bad.A.cast,"actor-01");

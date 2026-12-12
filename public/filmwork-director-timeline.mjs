@@ -14,7 +14,7 @@ export function normalizeScene(input={}){
  if(!lines.length)lines.push({role:"A",text:"",duration:4,camera:"wide",direction:"inherit",motion:"hold",targetX:-.65,targetZ:0});
  return {version:1,title:str(src.title,100)||"Min scene",A:role(src.A,"actor-01"),B:role(src.B,"actor-02"),environment:Math.round(num(src.environment,0,2,0)),blocking:choices(src.blocking,["dialogue","confrontation","distance"],"dialogue"),light:Math.round(num(src.light,0,2,0)),lines};
 }
-export function defaultScene(){return normalizeScene({title:"Møtet",A:{cast:"actor-01",costume:"navy"},B:{cast:"actor-02",costume:"olive",direction:"curious"},lines:[{role:"A",text:"Jeg trodde ikke du kom.",duration:4,camera:"wide"},{role:"B",text:"Jeg måtte snakke med deg.",duration:4,camera:"B"},{role:"A",text:"Hva har skjedd?",duration:3,camera:"A"},{role:"B",text:"Vi har ikke mye tid.",duration:4,camera:"B"}]});}
+export function defaultScene(){return normalizeScene({title:"Møtet",A:{cast:"actor-01",costume:"navy"},B:{cast:"actor-02",costume:"olive",direction:"curious"},lines:[{role:"A",text:"Jeg trodde ikke du kom.",duration:4,camera:"wide"},{role:"B",text:"Jeg måtte snakke med deg.",duration:4,camera:"B",motion:"walk",targetX:.65,targetZ:-.65},{role:"A",text:"Hva har skjedd?",duration:3,camera:"A",motion:"wave"},{role:"B",text:"Vi har ikke mye tid.",duration:4,camera:"B"}]});}
 export function compileScene(input){
  const scene=normalizeScene(input);let t=0;
  const slots=scene.lines.map((l,i)=>{const start=t;t+=l.duration;return {...l,id:"line-"+i,start,end:t,...{voiceURI:scene[l.role].voiceURI,rate:scene[l.role].rate,pitch:scene[l.role].pitch}};});

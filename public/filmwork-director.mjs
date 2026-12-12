@@ -17,6 +17,7 @@ function fill(){
 function refreshVoices(){const voices=window.speechSynthesis?.getVoices?.().filter(v=>/^(nb|no|nn)(-|$)/i.test(v.lang))||[];for(const r of ["A","B"]){const select=$(r+"voiceURI");options(select,[{id:"",label:"Automatisk norsk"},...voices.map(v=>({id:v.voiceURI,label:v.name}))]);select.value=scene[r].voiceURI;if(select.selectedIndex<0)select.value="";}}
 function readFields(){for(const k of fields)scene[k]=$(k).value;for(const r of ["A","B"])for(const k of ["cast","costume","direction","voiceURI","rate","pitch"])scene[r][k]=$(r+k).value;scene=normalizeScene(scene);}
 function renderLines(){
+ scene=normalizeScene(scene);
  const host=$("lines");host.replaceChildren();
  scene.lines.forEach((line,i)=>{
   const row=document.createElement("div");row.className="line";row.dataset.index=i;
