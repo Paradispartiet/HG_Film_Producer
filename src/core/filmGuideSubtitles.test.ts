@@ -116,3 +116,23 @@ test("10.5 Atlantis archive screening does not establish online language availab
   assert.equal(flags.freeDialogueFree, false);
   assert.equal(flags.freeNorwegianIntertitles, false);
 });
+
+test("10.6 cinema translation and incomplete archive copies do not create free viewing claims", () => {
+  const pandora = getViewingEntries("scenario_pandoras_box_1929", "Pandora's Box", 1929, "no");
+  const cinema = pandora.find(s => s.provider === "Cinemateket");
+  assert.ok(cinema);
+  assert.deepEqual(cinema.intertitleLanguages, ["de"]);
+  const flags = getFilmGuideLanguageFlags([cinema]);
+  assert.equal(flags.intertitles, true);
+  assert.equal(flags.norwegianIntertitles, false);
+  assert.equal(flags.freeDialogueFree, false);
+  const robbery = getViewingEntries("scenario_the_great_train_robbery_1903", "The Great Train Robbery", 1903, "no");
+  const loc = robbery.find(s => s.provider === "Library of Congress");
+  assert.ok(loc);
+  assert.equal(loc.dialogueFree, true);
+  assert.equal(getFilmGuideLanguageFlags([loc]).freeDialogueFree, false);
+  const evil = getViewingEntries("scenario_evil_does_not_exist_2023", "Evil Does Not Exist", 2023, "no");
+  const club = evil.find(s => s.provider === "Norsk filmklubbforbund");
+  assert.ok(club);
+  assert.equal(getFilmGuideSubtitleFlags([club], []).freeSubtitles, false);
+});
