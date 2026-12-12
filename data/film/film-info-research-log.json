@@ -6274,6 +6274,112 @@
         "https://cineasterna-com.gitbook.io/cineast-no/sporsmal-og-svar"
       ],
       "note": "Norwegian PlayPilot lists free Cineast, whose official FAQ confirms free loans with eligible library card. Direct title page inaccessible; no individual loan verified."
+    },
+    {
+      "id": "scenario_eo_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://barum.folkebibl.no/eo/",
+        "https://semerfilm.no/movie/785398",
+        "https://streampassport.com/movie/eo-2022/no"
+      ],
+      "note": "Bærum public library recommendation explicitly invites users to borrow the 2022 Skolimowski film; search extract lacks destination and open failed. Recent Norwegian guides list Filmoteket and Cineasterna. Cinemateket English subtitle evidence does not apply to library copies."
+    },
+    {
+      "id": "scenario_leviathan_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tvguide-web.lab.vg.no/film/leviathan",
+        "https://filmrommet.no/leviatan"
+      ],
+      "note": "VG lists Filmoteket, but direct redirect could not be opened. Filmrommet identifies exact 2014 Zvyagintsev film and 140-minute edition; school-oriented catalogue is not evidence of free private viewing."
+    },
+    {
+      "id": "scenario_the_measure_of_a_man_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tvguide.vg.no/film/the-measure-of-a-man",
+        "https://tvguide-web.lab.vg.no/film/the-measure-of-a-man"
+      ],
+      "note": "Both indexed VG versions list Filmoteket for matching 91-minute Brize film (2016 local release). Direct pages failed to open, no loan URL retrieved."
+    },
+    {
+      "id": "scenario_the_gleaners_and_i_2000",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/Films/FilmList/2",
+        "https://filmoteket.no/search?search-type=film&sort=mostviewed",
+        "https://europeanscreen.com/titles/the-gleaners-and-i/"
+      ],
+      "note": "Indexed official recent and popular lists show exact 2000 82-minute documentary, distinguish 2002 sequel. Opened older category snapshot does not contain title. Existing catalogue-only record retained, not a new viewing route."
+    },
+    {
+      "id": "scenario_evil_does_not_exist_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/Films/FilmList/14",
+        "https://filmoteket.no/news/506",
+        "https://filmklubb.no/film/hjortestien/"
+      ],
+      "note": "Recent official category and dated editorial corroborate listing for 106-minute film. Direct older category snapshot and editorial open do not reveal title URL. Film club lists Norwegian subtitles for DCP only; do not infer streaming subtitles."
+    },
+    {
+      "id": "scenario_return_to_seoul_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/",
+        "https://tvguide.vg.no/film/return-to-seoul"
+      ],
+      "note": "Recent official homepage lists title among newly published films, whereas older VG guide lists paid routes only. Direct individual loan URL remains unresolved."
+    },
+    {
+      "id": "scenario_the_bothersome_man_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/",
+        "https://tvguide.vg.no/film/den-brysomme-mannen"
+      ],
+      "note": "Official recent homepage lists title among newly published films; older VG listing only SF Anytime paid. Direct loan URL remains unresolved."
+    },
+    {
+      "id": "scenario_uno_2004",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/Films/FilmList/13"
+      ],
+      "note": "Recent indexed official Norwegian category lists Uno 2004 103 min; opened older snapshot lacks it. No direct loan URL retrieved."
     }
   ]
 }
