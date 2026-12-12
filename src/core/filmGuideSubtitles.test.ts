@@ -77,3 +77,21 @@ test("10.2 archive language metadata remains specific to the viewing edition", (
   const growth = getViewingEntries("scenario_growth_of_the_soil_1921","Growth of the Soil",1921,"no");
   assert.equal(getFilmGuideLanguageFlags(growth).freeDialogueFree,false);
 });
+
+test("10.3 restoration evidence cannot make a closed rental or catalogue entry free", () => {
+  const laila = getViewingEntries("scenario_laila_1929", "Laila", 1929, "no");
+  const tcm = laila.find(s => s.provider === "TCM");
+  const closed = laila.find(s => s.provider === "Flicker Alley / Vimeo");
+  assert.deepEqual(tcm?.intertitleLanguages, ["no"]);
+  assert.equal(tcm?.catalogueOnly, true);
+  assert.equal(closed?.catalogueOnly, true);
+  assert.equal(getFilmGuideLanguageFlags(laila).norwegianIntertitles, true);
+  assert.equal(getFilmGuideLanguageFlags(laila).freeNorwegianIntertitles, false);
+  const gold = getViewingEntries("scenario_the_gold_rush_1925", "The Gold Rush", 1925, "no");
+  assert.equal(gold.find(s => s.provider === "Filmoteket")?.dialogueFree, undefined);
+  const passion = getViewingEntries("scenario_the_passion_of_joan_of_arc_1928", "The Passion of Joan of Arc", 1928, "no");
+  const loan = passion.find(s => s.provider === "Filmoteket");
+  assert.ok(loan);
+  assert.equal(getFilmGuideLanguageFlags([loan]).freeDialogueFree, true);
+  assert.equal(getFreeSubtitleEvidence(loan), undefined);
+});
