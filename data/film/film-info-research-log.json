@@ -6596,6 +6596,139 @@
         "https://watch.plex.tv/no/movie/the-vanishing"
       ],
       "note": "Eye direct provider lists EUR 3.50 rental explicitly restricted to Belgium and Netherlands, English subtitles. Norwegian-localized Plex page lists USD Apple purchase only. No Norwegian free route in checked sources; prior Eye lead disproven for Norway, not proof of absence elsewhere."
+    },
+    {
+      "id": "scenario_jules_and_jim_1962",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://sofatid.no/t/film/1628",
+        "https://www.primevideo.com/-/nb/detail/0R2KZOHISLS5KFZEKQJYBIDZQQ"
+      ],
+      "note": "Norwegian Sofatid lists MUBI and paid rentals, explicitly no free offer. Prime main version unavailable; alternative trial excluded. No direct local entitlement tested."
+    },
+    {
+      "id": "scenario_contempt_1963",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://sofatid.no/t/film/266",
+        "https://semerfilm.no/movie/266",
+        "https://metatake.net/whereto/contempt-1963"
+      ],
+      "note": "Three guides corroborate Cineasterna in Norway; Sofatid mislabels library lending as subscription. Direct Norwegian library title not established. Paid SF and TV 2 offers also listed by guides."
+    },
+    {
+      "id": "scenario_the_sons_room_2001",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "negative",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://film.one/film/the-sons-room?region=NO"
+      ],
+      "note": "Norway-specific guide identifies 99-minute Nanni Moretti film and explicitly reports no streaming, rental or purchase. Limited single-guide check only."
+    },
+    {
+      "id": "scenario_my_beautiful_laundrette_1985",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.flickatlas.com/title/tt0091578/my-beautiful-laundrette",
+        "https://www.teliaplay.no/movie/m-all-24592612",
+        "https://www.primevideo.com/-/nb/detail/0KEOA5ILGFLEZ6NZU6RXJ4MJVC"
+      ],
+      "note": "FlickAtlas indicates free in Norway but provider mapping is unclear. Telia Norway identifies exact 1985 film and lists availability over three months, no price displayed. Prime alternate 1986 release unavailable due to expired rights."
+    },
+    {
+      "id": "scenario_salaam_bombay_1988",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/salaam-bombay-1988"
+      ],
+      "note": "Plex localized page identifies Mira Nair 113-minute film but explicitly reports no available locations. No independent Norwegian guide or direct offer found; prior lead remains unresolved."
+    },
+    {
+      "id": "scenario_missing_1982",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "negative",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://web.playpilot.com/no/movie/missing-savnet-pptiikr/",
+        "https://www.primevideo.com/-/nb/detail/0G2O9DVQUMPS0S4793WGIHTJH0",
+        "https://watch.plex.tv/no/movie/missing-1982"
+      ],
+      "note": "PlayPilot Norway explicitly lists no available service for Costa-Gavras film. Prime and Plex show USD prices and foreign services, not Norwegian access. Limited absence check."
+    },
+    {
+      "id": "scenario_safe_1995",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0IABVGRITSPUDIZ6QCLP5H0407",
+        "https://watch.plex.tv/no/movie/safe-1995?context.unit=HC",
+        "https://player.bfi.org.uk/subscription/film/watch-safe-1995-online"
+      ],
+      "note": "Correct Todd Haynes film, US dollar offers; Prime lists English and French subtitles only. BFI unavailable. No confirmed Norwegian access; retain unresolved lead."
+    },
+    {
+      "id": "scenario_underground_1995",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tvguide-web.lab.vg.no/film/underground",
+        "https://moviewiser.com/no/movie/11902"
+      ],
+      "note": "VG lists SF Anytime rental from NOK 49 for 167-minute Kusturica film; second Norway guide corroborates. No free offer shown. Direct provider transaction untested."
+    },
+    {
+      "id": "scenario_the_watermelon_woman_1996",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://semerfilm.no/movie/44479",
+        "https://mubi.com/en/us/films/the-watermelon-woman"
+      ],
+      "note": "Norwegian guide lists MUBI and MUBI Amazon Channel subscription and Eye rental, matching 85-minute Cheryl Dunye film under 1997 release. US MUBI says unavailable, not evidence of Norwegian status. No direct local entitlement."
+    },
+    {
+      "id": "scenario_oasis_2002",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/oasis-2002",
+        "https://filmmovement.com/product/oasis",
+        "https://watchnest.tv/watch/oasis-2002/"
+      ],
+      "note": "Plex lists Hoopla free and USD offers; distributor lists subscription trial and North American services; Watchnest explicitly US. No Norwegian free entitlement confirmed."
     }
   ]
 }
