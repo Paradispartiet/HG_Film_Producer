@@ -1,0 +1,47 @@
+import * as THREE from "three";
+import {GLTFLoader} from "./vendor/three-r180/loaders/GLTFLoader.js";
+import {loadActorBytes,applyNativeMouth} from "./filmwork-actor-assets.mjs";
+import {prepareWardrobe} from "./filmwork-actor-wardrobe.mjs";
+import {facialPose} from "./filmwork-actor-face.mjs";
+export const EXTRA_IDS=Object.freeze(["actor-02","actor-03"]);
+export function performanceFor(acting){return acting===1?"look":acting===2?"recoil":"idle";}
+function release(model){const seen=new Set(),free=o=>{if(o&&!seen.has(o)){seen.add(o);o.dispose?.();}};model.traverse(o=>{if(o.isSkinnedMesh)free(o.skeleton);if(o.isMesh){free(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m))if(v?.isTexture)free(v);free(m);}}});}
+async function makeActor(asset){
+ const {manifest,bytes,root}=asset,gltf=await new GLTFLoader().parseAsync(bytes.buffer,root.href),model=gltf.scene;
+ try{
+  model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),height=bounds.max.y-bounds.min.y;
+  if(!Number.isFinite(height)||height<1.2||height>2.5)throw Error("Unexpected review actor height");
+  const meshes=[];model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}if(o.isSkinnedMesh){meshes.push(o);o.frustumCulled=false;}});
+  if(meshes.length!==1||meshes[0].skeleton.bones.length!==53)throw Error("Unexpected review actor rig");
+  const head=meshes[0].skeleton.bones.find(b=>b.name==="head");if(!head)throw Error("Missing review head");
+  const wardrobe=prepareWardrobe(model,manifest.id);
+  const idle=gltf.animations.find(c=>c.name==="idle");if(!idle||idle.duration<=0)throw Error("Missing idle clip");
+  const mixer=new THREE.AnimationMixer(model),action=mixer.clipAction(idle);action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;
+  model.visible=false;
+  return {id:manifest.id,model,height,minY:bounds.min.y,head,meshes,wardrobe,mixer,action,idle};
+ }catch(e){release(model);throw e;}
+}
+export async function createExtraCast(scene){
+ const actors=new Map();
+ try{
+  // Fetch each GLB once, parse independently for each role. No shared mutable materials or bones.
+  for(const id of EXTRA_IDS){
+   const asset=await loadActorBytes(id);
+   for(const role of ["A","B"]){const a=await makeActor(asset);actors.set(role+":"+id,a);scene.add(a.model);}
+  }
+ }catch(e){for(const a of actors.values()){scene.remove(a.model);release(a.model);}throw e;}
+ function hide(){for(const a of actors.values())a.model.visible=false;}
+ function draw(role,{cast,instruction,costume,position,rotation,seconds,line,lineTime,animate,acting=0}){
+  const a=actors.get(role+":"+cast.id);if(!a)return null;
+  a.model.visible=true;a.model.position.set(position[0],-a.minY*cast.height,position[2]);a.model.rotation.y=rotation;a.model.scale.set(cast.width,cast.height,cast.width);
+  a.wardrobe.set(costume==="default"?"charcoal":costume);
+  a.action.reset().play();a.mixer.setTime(Math.min(a.idle.duration,Math.max(0,seconds)%a.idle.duration));
+  const beat=animate?Math.sin(Math.PI*Math.min(1,Math.max(0,(seconds-.6)/1.8))):0;
+  const mode=performanceFor(acting);
+  a.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(instruction.nod+(mode==="recoil"?-.16*beat:0),instruction.turn+(mode==="look"?.4*beat:0),instruction.tilt,"XYZ"))).normalize();
+  const face=facialPose(instruction.id,line,lineTime,animate),native=a.meshes.some(m=>applyNativeMouth(m,face[0]));
+  return {id:a.id,height:a.height*cast.height,bones:a.meshes[0].skeleton.bones,head:a.head.quaternion.toArray(),face:native?[face[0]]:[],nativeMouth:native,costume:costume==="default"?"charcoal":costume,position:a.model.position.toArray(),animation:"idle + "+mode};
+ }
+ function dispose(){for(const a of actors.values()){a.mixer.stopAllAction();a.mixer.uncacheRoot(a.model);scene.remove(a.model);release(a.model);}actors.clear();}
+ return {hide,draw,dispose};
+}

@@ -5,6 +5,7 @@ import {resolveDirection,wardrobeColor,blockingFor} from "./filmwork-actor-direc
 import {FACE_NAMES,faceOffsets,facialPose} from "./filmwork-actor-face.mjs";
 import {duetFrame} from "./filmwork-actor-duet.mjs";
 
+import {createExtraCast,EXTRA_IDS} from "./filmwork-actor-extra-cast.mjs";
 import {loadActorBytes} from "./filmwork-actor-assets.mjs";
 const clamp=(v,lo,hi,fallback=lo)=>Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):fallback;
 async function loadAsset(){
@@ -40,7 +41,7 @@ function makeRoom(id){
  }
  return room;
 }
-export async function create(canvas){
+export async function create(canvas,{expanded=false}={}){
  const {manifest,gltf}=await loadAsset();
  const renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:true,preserveDrawingBuffer:true});
  renderer.setPixelRatio(1);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
@@ -102,6 +103,8 @@ export async function create(canvas){
  const fill=new THREE.DirectionalLight(0xb0c9ef,.35);fill.position.set(2.5,2.3,2.4);scene.add(fill);
  const ambient=new THREE.HemisphereLight(0xd6e4ff,0x5e4935,.3);scene.add(ambient);
  const rim=new THREE.DirectionalLight(0x8ca6bf,.12);rim.position.set(-1,2,-2);scene.add(rim);
+ let extra=null;
+ if(expanded){try{extra=await createExtraCast(scene);}catch(e){dispose();throw e;}}
  let active=null,activeName=null,last=null;
  function draw(s,options={}){
   if(renderer.getContext().isContextLost())throw Error("Actor WebGL context lost");
@@ -110,7 +113,7 @@ export async function create(canvas){
   rooms.forEach((r,i)=>r.visible=i===env);
   const name=["idle","glance","recoil"][Math.round(clamp(s.acting,0,2))];if(name!==activeName){mixer.stopAllAction();active=mixer.clipAction(clips.get(name));active.setLoop(THREE.LoopOnce,1);active.clampWhenFinished=true;activeName=name;}
   active.reset().play();mixer.setTime(time*6);
-  const {cast,direction:instruction}=resolveDirection(s);
+  const {cast,direction:instruction}=resolveDirection(extra?s:{...s,cast:EXTRA_IDS.includes(s.cast)?"actor-01":s.cast});
   actor.scale.set(cast.width,cast.height,cast.width);actor.position.y=-bounds.min.y*cast.height;
   for(const {m,original} of suitMaterials)m.color.copy(original).multiply(new THREE.Color(wardrobeColor(s.costume,cast.suit)));
   // Apply a head-direction offset to the sampled clip, not facial animation.
@@ -121,7 +124,7 @@ export async function create(canvas){
   const blocking=blockingFor(s.blocking);actor.position.x=pair?blocking.ax:0;actor.position.z=pair?blocking.az:0;actor.rotation.y=pair?blocking.ay:0;
   let partnerInfo=null;
   if(pair){
-   const p=ensurePartner(),other=resolveDirection({cast:s.partnerCast||"actor-01-b",directionId:s.partnerDirection||"curious"});
+   const p=ensurePartner(),other=resolveDirection({cast:!extra&&EXTRA_IDS.includes(s.partnerCast)?"actor-01-b":s.partnerCast||"actor-01-b",directionId:s.partnerDirection||"curious"});
    p.model.visible=true;p.model.position.set(blocking.bx,-bounds.min.y*other.cast.height,blocking.bz);p.model.rotation.y=blocking.by;p.model.scale.set(other.cast.width,other.cast.height,other.cast.width);
    for(const {m,original} of p.suits)m.color.copy(original).multiply(new THREE.Color(wardrobeColor(s.partnerCostume,other.cast.suit)));
    p.action.reset().play();p.animation.setTime(seconds);
@@ -129,18 +132,30 @@ export async function create(canvas){
    const pFace=facialPose(other.direction.id,turn.lineB,turn.timeB,s.dialogAnimate===true);if(faceReady&&p.body)pFace.forEach((v,i)=>p.body.morphTargetInfluences[i]=v);
    partnerInfo={cast:other.cast.id,costume:wardrobeColor(s.partnerCostume,other.cast.suit),position:p.model.position.toArray(),head:p.head.quaternion.toArray(),face:faceReady?pFace:[],independentRig:p.rig.skeleton.bones.every(b=>!skinned[0].skeleton.bones.includes(b))};
   }else if(partner)partner.model.visible=false;
-  const zoom=move===1?1-.16*time:move===2?.84+.16*time:1,dist=(pair?(blocking.id==="distance"?[5.2,4.5,3.8]:[4.3,3.4,2.7]):[3.2,1.75,.78])[shot]*zoom,targetY=height*cast.height*[.66,.84,.9][shot],offset=clamp(s.composition,-1,1,0)*.17*dist;
+  extra?.hide();
+  const actualA=extra?.draw("A",{cast,instruction,costume:s.costume||"default",position:actor.position.toArray(),rotation:actor.rotation.y,seconds,line:pair?turn.lineA:s.lineId,lineTime:seconds,animate:s.dialogAnimate===true,acting:Math.round(clamp(s.acting,0,2))});
+  actor.visible=!actualA;
+  let actualB=null;
+  if(pair&&extra){
+   const other=resolveDirection({cast:s.partnerCast||"actor-01-b",directionId:s.partnerDirection||"curious"});
+   actualB=extra.draw("B",{cast:other.cast,instruction:other.direction,costume:s.partnerCostume||"default",position:partner.model.position.toArray(),rotation:partner.model.rotation.y,seconds,line:turn.lineB,lineTime:turn.timeB,animate:s.dialogAnimate===true});
+   if(actualB){partner.model.visible=false;partnerInfo={...partnerInfo,head:actualB.head,face:actualB.face,position:actualB.position,costume:actualB.costume};}
+  }
+  const bonesA=actualA?.bones||skinned[0].skeleton.bones,bonesB=pair?(actualB?.bones||partner.rig.skeleton.bones):[];
+  if(partnerInfo)Object.assign(partnerInfo,{model:actualB?.id||"actor-01",nativeMouth:actualB?.nativeMouth||false,independentRig:bonesB.every(b=>!bonesA.includes(b))});
+  const visibleHeight=actualA?.height||height*cast.height,sceneHeight=pair&&extra?Math.max(visibleHeight,actualB?.height||height*resolveDirection({cast:s.partnerCast}).cast.height):visibleHeight;
+  const zoom=move===1?1-.16*time:move===2?.84+.16*time:1,dist=(pair?(blocking.id==="distance"?[5.2,4.5,3.8]:[4.3,3.4,2.7]):[3.2,1.75,.78])[shot]*zoom,targetY=sceneHeight*[.66,.84,.9][shot],offset=clamp(s.composition,-1,1,0)*.17*dist;
   if(s.manualSet>.5){camera.position.set(clamp(s.cameraX,-2.45,2.45,0)*zoom,clamp(s.cameraY,.8,3.2,1.4),clamp(s.cameraZ,.7,3.6,3.2)*zoom);camera.lookAt(0,targetY,0);}
   else{camera.position.set(offset,targetY+.025,dist);camera.lookAt(offset,targetY,0);}
   key.position.set(...(s.manualSet>.5?[clamp(s.lampX,-2.45,2.45,-2),clamp(s.lampY,.8,3.2,2.4),clamp(s.lampZ,-2.8,3.6,1.5)]:direction===0?[env===2?-1.25:-2.15,2.42,1.45]:direction===1?[.08,2.45,2.45]:[1.22,2.4,-1.9]));
-  key.target.position.set(0,height*.75,0);
+  key.target.position.set(0,sceneHeight*.75,0);
   key.color.setHex(env===0?0xffd3aa:env===1?0xffc98c:0xb2d9ff);key.intensity=5+power*36;key.angle=.6+soft*.14;key.penumbra=.12+soft*.65;key.shadow.radius=1+soft*3;
   fill.position.set(env===2?1.25:2.4,2.1,1.7);fill.intensity=.08+.65*fillLevel;ambient.intensity=.13+.35*fillLevel;rim.intensity=.08+.10*power;
   const w=options.playback?320:480,h=options.playback?180:270;if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false);
   renderer.render(scene,camera);
-  last={animation:name,time:time*6,head:head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h,cast:cast.id,directionId:instruction.id,face:faceReady?face:[],actorCount:pair?2:1,costume:wardrobeColor(s.costume,cast.suit),blocking:pair?blocking.id:null,position:actor.position.toArray(),speaking:pair?turn.speaking:null,partner:partnerInfo};
+  last={model:actualA?.id||"actor-01",nativeMouth:actualA?.nativeMouth||false,animation:actualA?.animation||name,time:time*6,head:actualA?.head||head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h,cast:cast.id,directionId:instruction.id,face:actualA?actualA.face:faceReady?face:[],actorCount:pair?2:1,costume:actualA?.costume??wardrobeColor(s.costume,cast.suit),blocking:pair?blocking.id:null,position:actualA?.position||actor.position.toArray(),speaking:pair?turn.speaking:null,partner:partnerInfo};
  }
- function info(){return {model:manifest.id,meshes:skinned.length,joints:skinned[0].skeleton.bones.length,images:manifest.images,clips:[...clips.keys()],facialRig:faceReady,faceRigType:faceReady?"experimental-local-morphs":"none",faceVertexCount,faceChannels:faceReady?[...FACE_NAMES]:[],castVariantsShareModel:true,last};}
- function dispose(){mixer.stopAllAction();partner?.animation.stopAllAction();const disposed=new Set(),release=o=>{if(o&&!disposed.has(o)){disposed.add(o);o.dispose();}};scene.traverse(o=>{if(o.isSkinnedMesh)release(o.skeleton);if(o.isMesh){release(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m))if(v?.isTexture)release(v);release(m);}}});renderer.dispose();}
+ function info(){return {model:manifest.id,meshes:skinned.length,joints:skinned[0].skeleton.bones.length,images:manifest.images,clips:[...clips.keys()],facialRig:faceReady,faceRigType:faceReady?"experimental-local-morphs":"none",faceVertexCount,faceChannels:faceReady?[...FACE_NAMES]:[],castVariantsShareModel:!extra,expandedCasting:!!extra,last};}
+ function dispose(){extra?.dispose();mixer.stopAllAction();partner?.animation.stopAllAction();const disposed=new Set(),release=o=>{if(o&&!disposed.has(o)){disposed.add(o);o.dispose();}};scene.traverse(o=>{if(o.isSkinnedMesh)release(o.skeleton);if(o.isMesh){release(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m))if(v?.isTexture)release(v);release(m);}}});renderer.dispose();}
  return {draw,info,dispose};
 }

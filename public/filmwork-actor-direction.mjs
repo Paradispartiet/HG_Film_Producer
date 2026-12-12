@@ -4,6 +4,10 @@ export const CAST=Object.freeze([
  Object.freeze({id:"actor-01-b",label:"Variant B · smal / blå dress",width:.94,height:1.035,suit:0x99b7e9,rate:.93,pitch:1.08}),
  Object.freeze({id:"actor-01-c",label:"Variant C · bred / varm dress",width:1.07,height:.97,suit:0xdab797,rate:.87,pitch:.88})
 ]);
+export const EXPANDED_CAST=Object.freeze([...CAST,
+ Object.freeze({id:"actor-02",label:"02 · Anatomisk munn (prøve)",width:1,height:1,suit:0xffffff,rate:1.04,pitch:1.12}),
+ Object.freeze({id:"actor-03",label:"03 · Selvstendig modell (prøve)",width:1,height:1,suit:0xffffff,rate:.95,pitch:1.04})
+]);
 export const DIRECTIONS=Object.freeze([
  Object.freeze({id:"neutral",label:"Nøytral",nod:0,tilt:0,turn:0}),
  Object.freeze({id:"guarded",label:"Tilbakeholden",nod:.09,tilt:0,turn:.10}),
@@ -18,7 +22,7 @@ export const LINES=Object.freeze([
  Object.freeze({id:"leave",label:"Vi må gå nå.",text:"Vi må gå nå.",end:3.5})
 ]);
 export function resolveDirection(state={}){
- const cast=CAST.find(p=>p.id===state.cast)||CAST[0];
+ const cast=EXPANDED_CAST.find(p=>p.id===state.cast)||CAST[0];
  const direction=DIRECTIONS.find(p=>p.id===state.directionId)||DIRECTIONS[0];
  const line=LINES.find(p=>p.id===state.lineId)||LINES[0];
  return {cast,direction,line};

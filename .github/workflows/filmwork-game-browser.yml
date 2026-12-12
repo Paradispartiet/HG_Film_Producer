@@ -30,6 +30,7 @@ on:
       - 'scripts/verify_film_actor_assets.mjs'
       - 'scripts/verify_film_actor_wardrobe.mjs'
       - 'scripts/verify_film_actor_review.py'
+      - 'scripts/verify_film_expanded_cast.py'
       - 'public/actor-review.html'
       - 'public/actors/**'
       - 'public/vendor/three-r180/**'
@@ -104,6 +105,7 @@ jobs:
           portfolio_status=0
           actor_status=0
           review_status=0
+          casting_status=0
           python scripts/verify_film_studio_hub.py || hub_status=$?
           python scripts/verify_film_editing_room.py || editing_status=$?
           python scripts/verify_film_sound_room.py || sound_status=$?
@@ -111,7 +113,8 @@ jobs:
           python scripts/verify_film_portfolio.py || portfolio_status=$?
           python scripts/verify_film_actor_browser.py || actor_status=$?
           python scripts/verify_film_actor_review.py || review_status=$?
-          test "$hub_status" -eq 0 && test "$editing_status" -eq 0 && test "$sound_status" -eq 0 && test "$production_status" -eq 0 && test "$portfolio_status" -eq 0 && test "$actor_status" -eq 0 && test "$review_status" -eq 0
+          python scripts/verify_film_expanded_cast.py || casting_status=$?
+          test "$hub_status" -eq 0 && test "$editing_status" -eq 0 && test "$sound_status" -eq 0 && test "$production_status" -eq 0 && test "$portfolio_status" -eq 0 && test "$actor_status" -eq 0 && test "$review_status" -eq 0 && test "$casting_status" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
