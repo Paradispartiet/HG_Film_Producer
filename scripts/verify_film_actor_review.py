@@ -25,6 +25,15 @@ with sync_playwright() as p:
             assert info["clips"]==(["idle","glance","recoil"] if index==1 else ["idle","run","walk","wave"]),info
             frames.append(pixels())
             page.screenshot(path=str(out/f"{id}-face.png"))
+            if index!=1:
+                assert info["skin"]=={"mode":"depth","transparent":False,"depthWrite":True,"depthTest":True,"alphaTest":.5},info
+                page.locator("#skinMode").select_option("source")
+                original=page.evaluate("FilmWorkActorReviewInfo().skin")
+                assert original["transparent"] and not original["depthWrite"],original
+                page.screenshot(path=str(out/f"{id}-source-alpha.png"))
+                assert pixels()!=frames[-1],"Depth treatment must change actual pixels"
+                page.locator("#skinMode").select_option("depth")
+                assert pixels()==frames[-1],"Depth mode must restore exactly"
             expect(page.locator("#framing")).to_be_enabled()
             page.locator("#framing").select_option("full")
             before_costume=pixels()

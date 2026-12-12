@@ -9,11 +9,14 @@ with sync_playwright() as p:
         page.goto("http://127.0.0.1:4173/HG_Film_Producer/editing-room.html?room=cinema")
         supported=page.evaluate("async()=> (await import('./filmwork-director-frame-export.mjs')).frameExportSupported()")
         assert supported,"Chromium CI must support VP8/Opus WebCodecs"
-        # Exercise actual editor export path with its default timeline.
+        # A short real scene exercises the complete encoding path without timing out on software GL.
+        page.evaluate("""localStorage.setItem("filmwork-editing-pilot-v1",JSON.stringify([{id:"fixed",source:"wide",start:0,end:2}]))""")
+        page.reload()
         page.locator("#exportMethod").select_option("frames")
         duration=page.evaluate("FilmWorkEditorInfo().duration")
+        assert duration==2
         page.locator("#exportFilm").click()
-        try: expect(page.locator("#videoDownload")).to_be_visible(timeout=180000)
+        try: expect(page.locator("#videoDownload")).to_be_visible(timeout=240000)
         except AssertionError:
             print("FIXED EXPORT STATUS:",page.locator("#exportStatus").inner_text(),flush=True)
             raise

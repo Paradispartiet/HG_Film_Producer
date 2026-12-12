@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import {skinVisibility} from "./filmwork-actor-skin-visibility.mjs";
 import {partitionSurface,fabricFor} from "./filmwork-actor-wardrobe-data.mjs";
 function weaveTexture(){const size=32,data=new Uint8Array(size*size*4);for(let y=0;y<size;y++)for(let x=0;x<size;x++){const v=128+((x%4<2)!==(y%4<2)?18:-18)+((x*17+y*29)%7-3),i=(y*size+x)*4;data[i]=data[i+1]=data[i+2]=v;data[i+3]=255;}const texture=new THREE.DataTexture(data,size,size);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(36,36);texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.needsUpdate=true;return texture;}
 export function prepareWardrobe(model,id){
@@ -12,11 +13,12 @@ export function prepareWardrobe(model,id){
  const mesh=meshes[0],g=mesh.geometry,p=g.getAttribute("position"),j=g.getAttribute("skinIndex"),w=g.getAttribute("skinWeight"),idx=g.getIndex(),head=mesh.skeleton.bones.findIndex(b=>b.name==="head");
  if(!p||!j||!w||!idx||head<0)throw Error("Missing wardrobe skin data");
  const {groups,counts}=partitionSurface({vertexCount:p.count,indexCount:idx.count,positionY:i=>p.getY(i),indexAt:i=>idx.getX(i),headWeight:i=>{let n=0;for(let k=0;k<4;k++)if(j.getComponent(i,k)===head)n+=w.getComponent(i,k);return n;}});
+ const skin=skinVisibility(mesh.material);
  const joined=new idx.array.constructor(idx.count);let offset=0;g.clearGroups();
  groups.forEach((indices,slot)=>{joined.set(indices,offset);g.addGroup(offset,indices.length,slot);offset+=indices.length;});
  g.setIndex(new THREE.BufferAttribute(joined,1));
  const weave=weaveTexture();const cloth=[1,2,3].map((slot)=>new THREE.MeshStandardMaterial({roughness:slot===3?.78:.88,metalness:0,side:THREE.DoubleSide,...(slot===3?{}:{bumpMap:weave,bumpScale:.0012})}));
  mesh.material=[mesh.material,...cloth];
- const wardrobe={kind:"surface-prototype",counts,set(id){const c=fabricFor(id);[c.top,c.trousers,c.shoes].forEach((color,i)=>cloth[i].color.setHex(color));}};
+ const wardrobe={kind:"surface-prototype",counts,skin,set(id){const c=fabricFor(id);[c.top,c.trousers,c.shoes].forEach((color,i)=>cloth[i].color.setHex(color));}};
  wardrobe.set("charcoal");return wardrobe;
 }
