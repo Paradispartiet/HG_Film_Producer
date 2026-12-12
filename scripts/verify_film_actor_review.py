@@ -26,6 +26,14 @@ with sync_playwright() as p:
             frames.append(pixels())
             page.screenshot(path=str(out/f"{id}-face.png"))
             if index!=1:
+                assert info["eyes"]["triangles"]==280
+                default_eye=info["eyes"]["palette"]
+                page.locator("#eyeColor").select_option("blue")
+                assert page.evaluate("FilmWorkActorReviewInfo().eyes.palette")=="blue"
+                assert pixels()!=frames[-1],"Eye palette must alter visible pixels"
+                page.screenshot(path=str(out/f"{id}-blue-eyes.png"))
+                page.locator("#eyeColor").select_option(default_eye)
+                assert pixels()==frames[-1],"Eye palette reset must be deterministic"
                 page.locator("#geometryMode").select_option("source")
                 assert page.evaluate("FilmWorkActorReviewInfo().geometry.mode")=="source"
                 assert pixels()!=frames[-1],"Removing helper geometry must change rendered pixels"

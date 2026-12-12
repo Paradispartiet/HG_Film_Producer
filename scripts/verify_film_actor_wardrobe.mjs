@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import {eyeGeometry} from "../public/filmwork-actor-eye-data.mjs";
 import {MOUTH_DELTAS} from "../public/filmwork-actor-mouth-transfer-data.mjs";
 import {candidateSurface} from "../public/filmwork-actor-candidate-layers.mjs";
 import {partitionSurface,FABRICS,fabricFor} from "../public/filmwork-actor-wardrobe-data.mjs";
@@ -19,6 +20,8 @@ for(const id of ["actor-02","actor-03"]){
  const clean=candidateSurface({id,vertexCount:pos.count,indexCount:idx.count,indexAt:i=>idx.get(i)});
  assert.deepEqual(clean.info,{sourceTriangles:36972,visibleTriangles:28044,hiddenTriangles:8928,visibleVertices:15316});
  const visible=partitionSurface({vertexCount:pos.count,indexCount:clean.kept.length,positionY:i=>pos.get(i,1),indexAt:i=>clean.kept[i],headWeight:i=>{let n=0;for(let k=0;k<4;k++)if(j.get(i,k)===head)n+=w.get(i,k);return n;}});
+ const eyes=eyeGeometry(clean.kept,(i,k)=>pos.get(i,k));assert.deepEqual(eyes.counts,[140,140]);assert.equal(eyes.eyes.length,840);assert.equal(eyes.body.length/3,27764);
+ for(const e of eyes.centers){assert(Math.abs(e.center[0])>.028&&Math.abs(e.center[0])<.030);assert(e.radius.every(r=>r>.014&&r<.016));}
  const retainedVertices=new Set(clean.kept);
  assert.equal(MOUTH_DELTAS.length,104);for(const [i] of MOUTH_DELTAS)assert(retainedVertices.has(i),id+" missing morph vertex "+i);
  assert.equal(visible.counts.reduce((a,b)=>a+b),28044);assert.equal(clean.hidden.length,8928*3);
