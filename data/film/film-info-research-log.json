@@ -9596,6 +9596,508 @@
         "https://watch.plex.tv/no/movie/stagecoach"
       ],
       "note": "Sofatid explicitly confirms free Norwegian Plex access; existing registered 95-minute provider link retained. Direct Plex page not independently retrieved this round, no subtitle or playback confirmation."
+    },
+    {
+      "id": "scenario_from_afar_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/183168",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2015, 93 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_moonlight_2016",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/194039",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2016, 111 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_toni_erdmann_2016",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/183346",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2016, 156 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_burning_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/190594",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2018, 148 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_parasite_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/190029",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2019, 132 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_portrait_of_a_lady_on_fire_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/190034",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2019, 122 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_triangle_of_sadness_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195444",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2022, 146 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_happening_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195129",
+        "https://norgesfilm.no/filmoteket/",
+        "https://www.ifccenter.com/films/happening/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2021, 155 minutes. IFC Center lists 100 minutes; provider's 155 minutes is an unresolved catalogue anomaly, not evidence of a different cut. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_there_is_no_evil_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/193479",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2020, 151 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_alcarras_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195399",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2022, 120 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_a_hero_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195113",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2021, 127 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_compartment_no_6_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/194850",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2021, 106 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_close_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195291",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2022, 104 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_boy_from_heaven_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195596",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2022, 126 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_the_eight_mountains_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/196026",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2022, 147 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_the_pot_au_feu_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195670",
+        "https://norgesfilm.no/filmoteket/",
+        "https://www.festival-cannes.com/en/f/la-passion-de-dodin-bouffant/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2024, 134 minutes. Cannes confirms 2023 production, 134 minutes. Preserve canonical 2023 ID despite provider's 2024 date. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_fallen_leaves_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195671",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2023, 81 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_perfect_days_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195642",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2023, 124 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_quo_vadis_aida_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195021",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2020, 101 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_drive_my_car_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/194981",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2021, 179 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_flee_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195139",
+        "https://norgesfilm.no/filmoteket/",
+        "https://www.eeas.europa.eu/delegations/t%C3%BCrkiye/flee_en"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2020, 89 minutes. EU festival listing confirms 2021, 89 minutes and director. Retain canonical 2021 release year. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_titane_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/194803",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2021, 108 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_the_worst_person_in_the_world_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/194471",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2021, 127 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_everything_everywhere_all_at_once_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195221",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2022, 139 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_decision_to_leave_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195466",
+        "https://norgesfilm.no/filmoteket/",
+        "https://www.festival-cannes.com/en/f/heojil-kyolshim/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2023, 138 minutes. Cannes confirms 2022 production and 138 minutes; retain canonical year. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_the_zone_of_interest_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195632",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2023, 105 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_flow_2024",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195979",
+        "https://norgesfilm.no/filmoteket/",
+        "https://zff.com/en/movies/flow-92534"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2024, 84 minutes. Zurich Film Festival confirms no dialogue; provider lists Norwegian language metadata, which must not be interpreted as dialogue or verified Norwegian subtitle track. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_dahomey_2024",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195802",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2024, 68 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_aftersun_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195524",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2022, 102 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_columbus_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195778",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2017, 104 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_de_dodes_tjern_1958",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195006",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 1958, 76 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_fjols_til_fjells_1957",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195887",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 1957, 101 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_gategutter_1949",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/166838",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 1949, 77 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_infernal_affairs_2002",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195294",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 2002, 101 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_night_of_the_living_dead_1968",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route reviewed against retrieved title-specific catalogue metadata, not authenticated borrowing or live playback.",
+      "urls": [
+        "https://filmoteket.no/film/195028",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Retrieved indexed Filmoteket title page lists 1968, 96 minutes. Existing library route retained. Catalogue snapshots may be stale (four months to 1.6 years old); eligible library card and quota apply. Provider-wide Norwegian subtitle policy is not individual subtitle track evidence; actual playback not tested."
+    },
+    {
+      "id": "scenario_laborers_love_1922",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing open-access educational source corroborated by translator's university-hosted announcement.",
+      "urls": [
+        "https://www.youtube.com/watch?v=0f2hjdLZwOw",
+        "https://u.osu.edu/mclc/2020/04/14/chinese-film-classics/",
+        "https://www.cfa.org.cn/cfaen/gz/dymlcx/dy/2023053114391333102/index.html",
+        "https://reeltoreel.org/en/100yearsago_labourerslove1922en/"
+      ],
+      "note": "Christopher Rea's open-access release includes English translations of original bilingual Chinese-English title cards. China Film Archive lists a 24-minute silent restoration with Chinese and English subtitles; Reel to Reel describes a 23-minute version and links a separate video. Do not conflate copies; Norwegian text and playback untested."
+    },
+    {
+      "id": "scenario_the_red_heroine_1929",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing educational video source retrieved with detailed edition and language metadata.",
+      "urls": [
+        "https://www.youtube.com/watch?v=Yh-DOj0B5To",
+        "https://www.cfa.org.cn/eportal/ui?articleKey=471da3480a7d400284d1544075f31cb7&columnId=dff72cbf756343beaa670f4eb8477d15&pageId=a3e59022b4fa48c9bb2705d88bc19218"
+      ],
+      "note": "Educational upload describes 95-minute silent edition with bilingual original intertitles and English translation; a repeated segment removed. China Film Archive describes separate 101-minute 2K edition with Chinese subtitles. No Norwegian text or territory/playback test."
+    },
+    {
+      "id": "scenario_haxan_1922",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing localized Plex route corroborated by Norwegian guide listing advertising-supported access; no playback.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/haxan",
+        "https://semerfilm.no/movie/57283",
+        "https://streama.cineasterna.se/film/haxan-1922/"
+      ],
+      "note": "Plex lists 105-minute edition with free button; Norwegian semerfilm lists Plex Ads. Swedish Cineasterna lists 105-minute library route but Norwegian lending entitlement not established. No new library route or Norwegian subtitle claim."
     }
   ]
 }
