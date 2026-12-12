@@ -1832,6 +1832,270 @@
         "https://tv.apple.com/us/movie/ghost-world/umc.cmc.58345xk3zz7or6v7gxoh48eyz"
       ],
       "note": "Norwegian guide reports no service; Apple US metadata not a Norwegian offer."
+    },
+    {
+      "id": "scenario_millennium_mambo_2001",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/millenium-mambo",
+        "https://web.playpilot.com/no/movie/millennium-mambo-pptijwx/"
+      ],
+      "note": "SF Norway explicitly unavailable; Norway PlayPilot also reports no offer."
+    },
+    {
+      "id": "scenario_unknown_pleasures_2002",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/en-GB/movie/unknown-pleasures",
+        "https://www.justwatch.com/us/movie/unknown-pleasures"
+      ],
+      "note": "Plex lists Criterion; JustWatch lists France and Japan, no Norway offer established."
+    },
+    {
+      "id": "scenario_goodbye_dragon_inn_2003",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/no/movie/goodbye-dragon-inn"
+      ],
+      "note": "Plex localized page lists USD purchase and Hoopla; Norwegian entitlement not demonstrated."
+    },
+    {
+      "id": "scenario_last_life_in_the_universe_2003",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://watch.plex.tv/no/movie/last-life-in-the-universe"
+      ],
+      "note": "Plex reports no locations for correct 2003 film."
+    },
+    {
+      "id": "scenario_noi_the_albino_2003",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/1720"
+      ],
+      "note": "Norwegian guide reports no current offer."
+    },
+    {
+      "id": "scenario_the_return_2003",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0P8B4W9FL0CT4G9E0OBALVUDWC"
+      ],
+      "note": "Correct Zvyagintsev film, Prime reports unavailable in retrieved region; unrelated Swedish 2006 film excluded."
+    },
+    {
+      "id": "scenario_bombon_el_perro_2004",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://watch.plex.tv/no/movie/bombon-el-perro"
+      ],
+      "note": "Plex reports no locations for Carlos Sorin film."
+    },
+    {
+      "id": "scenario_head_on_2004",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://watch.plex.tv/no/movie/head-on",
+        "https://www.primevideo.com/-/nb/detail/0TBTTN9P9WV0GY710E8NI5K1FF"
+      ],
+      "note": "Plex no locations; Prime unavailable, alternate trial not a free route."
+    },
+    {
+      "id": "scenario_the_machinist_2004",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-machinist",
+        "https://www.playpilot.com/no/movie/the-machinist-ppti9ux/",
+        "https://www.filmweb.no/streamingguide/film/90504"
+      ],
+      "note": "SF explicitly unavailable despite Norwegian subtitle metadata; two Norwegian guides report no offer."
+    },
+    {
+      "id": "scenario_tropical_malady_2004",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://watch.plex.tv/en-GB/movie/tropical-malady"
+      ],
+      "note": "Plex lists Kanopy, Norwegian entitlement not established."
+    },
+    {
+      "id": "scenario_syndromes_and_a_century_2006",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://watch.plex.tv/no/movie/syndromes-and-a-century-2006"
+      ],
+      "note": "Kanopy subscription listed; Norwegian library entitlement not established."
+    },
+    {
+      "id": "scenario_taxidermia_2006",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.netflix.com/title/70069200"
+      ],
+      "note": "Netflix reports unavailable in retrieved region; no local offer established."
+    },
+    {
+      "id": "scenario_4_months_3_weeks_and_2_days_2007",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/2009"
+      ],
+      "note": "Norwegian guide reports no offer."
+    },
+    {
+      "id": "scenario_still_walking_2008",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/still-walking"
+      ],
+      "note": "Correct title and runtime listed, but retrieved page does not establish a rental price or playable offer."
+    },
+    {
+      "id": "scenario_the_class_2008",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://sofatid.no/t/film/8841",
+        "https://semerfilm.no/en/movie/8841"
+      ],
+      "note": "Two Norwegian guides list Rakuten and Cineasterna; access classification differs, direct Norwegian title offer not established."
+    },
+    {
+      "id": "scenario_waltz_with_bashir_2008",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/waltz-with-bashir"
+      ],
+      "note": "SF Norway explicitly unavailable."
+    },
+    {
+      "id": "scenario_wendy_and_lucy_2008",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/8942",
+        "https://www.flickfinder.net/movie/wendy-and-lucy-2008-8942"
+      ],
+      "note": "Norwegian guide no offer; international guide lists other territories."
+    },
+    {
+      "id": "scenario_poetry_2010",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/no/movie/poetry",
+        "https://metatake.net/whereto/poetry-2010"
+      ],
+      "note": "Plex USD offers; regional guide identifies Hoopla in Canada and US, not Norway."
+    },
+    {
+      "id": "scenario_holy_motors_2012",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0PRV6U5RMSQ96OC1DYXWRWETHR",
+        "https://europeanscreen.com/titles/holy-motors/"
+      ],
+      "note": "Prime trial with USD disc pricing does not establish Norway entitlement; European guide lists 14 territories excluding Norway."
+    },
+    {
+      "id": "scenario_virgin_mountain_2015",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://watch.plex.tv/no/movie/virgin-mountain-2015"
+      ],
+      "note": "Plex reports no locations for correct Dagur Kari film."
+    },
+    {
+      "id": "scenario_memoria_2021",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.playpilot.com/no/movie/memoria-pptiieyw/",
+        "https://watch.plex.tv/no/movie/memoria-2021"
+      ],
+      "note": "Norway PlayPilot and Plex report no offer."
+    },
+    {
+      "id": "scenario_rrr_2022",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.netflix.com/no/title/81476453"
+      ],
+      "note": "Norwegian Netflix page for Hindi version explicitly unavailable; other editions remain unverified."
+    },
+    {
+      "id": "scenario_tori_and_lokita_2022",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://play.google.com/store/movies/details/Tori_og_Lokita?hl=no&id=UgCHAgz5xTI.P"
+      ],
+      "note": "Google Play metadata lists Danish subtitles and no local price in retrieved page; Norwegian offer not established."
+    },
+    {
+      "id": "scenario_godzilla_minus_one_2023",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://www.netflix.com/no/title/81767635",
+        "https://www.netflix.com/no-en/title/81767635",
+        "https://qr.netflix.com/no-en/title/81767635"
+      ],
+      "note": "Norwegian localized Netflix page and QR page explicitly unavailable; alternate metadata lists Norwegian subtitles without clear entitlement. Do not count subtitle metadata as playable."
+    },
+    {
+      "id": "scenario_nickel_boys_2024",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/1028196",
+        "https://streampassport.com/movie/nickel-boys-2024/no",
+        "https://www.primevideo.com/-/nb/detail/0FULGWLF9DWJSZBK8ZP52KZHF2"
+      ],
+      "note": "Two Norway guides report no service; Prime USD prices and trial do not establish Norwegian access."
     }
   ]
 }
