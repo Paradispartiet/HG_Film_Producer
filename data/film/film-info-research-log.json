@@ -4519,6 +4519,348 @@
         "https://www.playpilot.com/no/show/the-hateful-eight-extended-version-pptik7xG/season-1/"
       ],
       "note": "New check of PlayPilot indexed Norway page lists both Filmoteket and Cineast; older opened Norway version only lists Cineast and its outbound link is inaccessible. Separate extended miniseries explicitly unavailable; do not substitute it for feature. Direct Norwegian lending link still unresolved; existing paid route retained."
+    },
+    {
+      "id": "scenario_the_guilty_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://tvguide.vg.no/film/the-guilty-1",
+        "https://viaplay.no/store/den-skyldige-2018"
+      ],
+      "note": "VG lists subscriptions and paid rental; direct Viaplay shows Norwegian subtitles. Correct Danish Moller film, not remake. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_dogville_2003",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/553"
+      ],
+      "note": "Norwegian guide explicitly reports no free offer. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_all_about_my_mother_1999",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmsok.no/film/alt-om-min-mor-1999/",
+        "https://sofatid.no/t/film/99",
+        "https://tvguide-web.lab.vg.no/film/all-about-my-mother"
+      ],
+      "note": "Filmsok Norway checked Nov 28 lists free Cineasterna; Sofatid labels it subscription and denies free, VG rental only. Direct library title unresolved. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_motorcycle_diaries_2004",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://www.playpilot.com/no/movie/the-motorcycle-diaries-ppti7TV/",
+        "https://filmsok.no/film/diarios-de-motocicleta-2004/",
+        "https://sofatid.no/t/film/1653"
+      ],
+      "note": "PlayPilot lists free Pluto and Rakuten; Filmsok Nov 28 confirms Rakuten free; Sofatid lists paid/subscription and denies free. No direct Norwegian title page retrieved. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_wings_of_desire_1987",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://web.playpilot.com/no/movie/wings-of-desire-pptiOUJ/",
+        "https://sofatid.no/t/film/144",
+        "https://streampassport.com/movie/wings-of-desire-1987/no",
+        "https://tvguide.vg.no/program/wings-of-desire"
+      ],
+      "note": "Three guides list Norway Pluto TV and Cineast; VG lists paid only. Direct provider title link and Norway playback not established. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_new_world_2005",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/11400",
+        "https://web.playpilot.com/no/movie/the-new-world-pptiP3k/"
+      ],
+      "note": "Two Norway guides list paid only; different cuts exist. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_man_without_a_past_2002",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/7294"
+      ],
+      "note": "Guide lists Netflix and Rakuten as subscriptions and explicitly denies free. No direct free evidence. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_winter_s_bone_2010",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://www.playpilot.com/no/movie/winters-bone-pptikrD/"
+      ],
+      "note": "Norwegian PlayPilot lists free Cineast and Rakuten; existing unconfirmed Plex listing is not upgraded. Direct provider URL not established. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_annette_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://web.playpilot.com/no/movie/annette-pptiEi7/"
+      ],
+      "note": "Norway guide identifies 2021 Carax film and lists paid only. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_eyes_wide_shut_1999",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/345"
+      ],
+      "note": "Guide explicitly denies free; subscriptions and rentals. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_dune_part_two_2024",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/693134"
+      ],
+      "note": "Guide explicitly denies free; subscriptions and rentals. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_robocop_1987",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/5548"
+      ],
+      "note": "Guide explicitly denies free; MGM subscription and rentals. Original 1987 film. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_there_will_be_blood_2007",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/7345"
+      ],
+      "note": "Guide explicitly denies free; paid rental/purchase. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_nope_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://tvguide.vg.no/film/nope",
+        "https://filmsok.no/film/nope-2022/"
+      ],
+      "note": "Two guides list rental/purchase only; Filmsok checked Nov 30. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_her_2013",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://tvguide.vg.no/film/her",
+        "https://www.playpilot.com/no/movie/her-pptiF7a/"
+      ],
+      "note": "Norway guides list rental and subscription only. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_et_the_extra_terrestrial_1982",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://tvguide.vg.no/film/et-the-extra-terrestrial",
+        "https://sofatid.no/t/film/601"
+      ],
+      "note": "Two guides list paid only; Sofatid explicitly denies free. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_avatar_2009",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmsok.no/film/avatar-2009/",
+        "https://tvguide.vg.no/program/avatar"
+      ],
+      "note": "Norway guides list Disney subscription and paid rental; no free shown. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_1917_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmsok.no/film/1917-2019/"
+      ],
+      "note": "Norwegian guide checked Dec 9 lists subscription and paid rental. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_anora_2024",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://tvguide.vg.no/program/anora"
+      ],
+      "note": "VG lists paid Netflix/Strim and rental. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_nomadland_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://viaplay.no/store/nomadland-2020"
+      ],
+      "note": "Limited provider check: Viaplay offers rental 55 NOK and Norwegian subtitles. No free option on this page; broader search needed. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_midnight_in_paris_2011",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/59436",
+        "https://tvguide.vg.no/film/midnight-in-paris"
+      ],
+      "note": "Sofatid explicitly lists Pluto TV free and Cineasterna; VG lists subscription and rental only. Direct free provider title unresolved. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_sinners_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://tvguide.vg.no/film/sinners",
+        "https://tvguide.abcnyheter.no/streaming/tt31193180/sinners"
+      ],
+      "note": "Two Norway guides list paid subscriptions and rental only. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_inside_out_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://tvguide.vg.no/film/inside-out",
+        "https://filmsok.no/film/inside-out-2015/"
+      ],
+      "note": "Norwegian guides list Disney subscription and paid rental. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_it_follows_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://viaplay.no/filmer/it-follows-2014"
+      ],
+      "note": "Limited provider check: Viaplay lists paid access with Norwegian subtitles; no free offer on page. Broader search needed. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_brutalist_2024",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://tvguide.vg.no/film/the-brutalist",
+        "https://viaplay.no/store/the-brutalist-2024"
+      ],
+      "note": "VG local year 2025; Viaplay confirms correct 2024 Corbet film and paid rental. No free shown. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_walle_2008",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmsok.no/film/wall-e-2008/"
+      ],
+      "note": "Norwegian guide lists Disney subscription and paid rental. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_rush_2013",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/96721",
+        "https://www.playpilot.com/no/movie/rush-pptiPsO/"
+      ],
+      "note": "PlayPilot lists Cineast free; Sofatid lists Cineasterna but denies free. Exact Norwegian library title unresolved. Existing paid registration retained; limited source check, not a comprehensive absence finding."
     }
   ]
 }
