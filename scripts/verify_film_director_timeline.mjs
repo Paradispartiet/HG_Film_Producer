@@ -14,3 +14,13 @@ assert.equal(frameAt(c,8).cameraSetup.mode,"push");assert.equal(frameAt(c,9.5).c
 const dressed=normalizeScene({props:[{type:"lamp",lit:true,x:.8}],lines:[]});assert.equal(dressed.props.length,1);assert.equal(dressed.props[0].lit,true);saveScene(storage,dressed);assert.deepEqual(loadScene(storage).props,dressed.props);
 assert.equal(frameAt(moving,0).movement.A.blend,0);assert(frameAt(moving,.3).movement.A.blend>.9);assert.equal(frameAt(moving,4).movement.A.speed,0);assert.equal(frameAt(moving,11).movement.A.blend,0);
 console.log("PASS director timeline, camera cuts, limits, repeat roles and saved scene");
+
+const acting=compileScene({A:{cast:"actor-02",direction:"neutral"},B:{cast:"actor-03",direction:"curious"},lines:[{role:"A",text:"Hei",duration:3,direction:"guarded",gestureA:"anger",gestureB:"listen",gestureIntensity:.8},{role:"B",text:"Svar",duration:3,direction:"uneasy",gestureA:"listen",gestureB:"nervous",gestureIntensity:.7},{role:"A",text:"",duration:2}]});
+assert.equal(frameAt(acting,1).expressions.A.activity,"speaking");
+assert.equal(frameAt(acting,1).expressions.B.activity,"listening");
+assert.equal(frameAt(acting,4).expressions.B.activity,"speaking");
+assert.equal(frameAt(acting,7).expressions.A.activity,"rest");
+assert.notDeepEqual(frameAt(acting,1).expressions.A.weights,frameAt(acting,1).expressions.B.weights);
+for(let i=0;i<=960;i++){const t=i/120,f=frameAt(acting,t);assert.deepEqual(f,frameAt(acting,t));for(const role of ["A","B"])assert(f.expressions[role].weights.every(w=>Number.isFinite(w)&&w>=0&&w<=1));}
+for(const t of [3,6,8])for(const role of ["A","B"]){const a=frameAt(acting,t-1e-6).expressions[role].weights,b=frameAt(acting,t+1e-6).expressions[role].weights;assert(a.every((v,i)=>Math.abs(v-b[i])<1e-4));}
+console.log("PASS continuous and independently seekable facial expression tracks");
