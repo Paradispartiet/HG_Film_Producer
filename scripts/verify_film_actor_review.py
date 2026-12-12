@@ -44,6 +44,23 @@ with sync_playwright() as p:
                 page.locator("#mouth").fill("0")
                 page.locator("#blink").fill("0")
                 assert pixels()==frames[-1],"Independent blink and mouth must reset"
+                for expression in ["smile","anger","sadness","fear","surprise","focus"]:
+                    page.locator("#expression").select_option(expression)
+                    assert page.evaluate("FilmWorkActorReviewInfo().expression.id")==expression
+                    assert pixels()!=frames[-1],expression
+                    page.screenshot(path=str(out/f"{id}-{expression}.png"))
+                page.locator("#expression").select_option("smile")
+                page.locator("#expressionIntensity").fill(".5")
+                page.locator("#mouth").fill(".8")
+                page.locator("#blink").fill("1")
+                state=page.evaluate("FilmWorkActorReviewInfo()")
+                assert state["expression"]["weights"][0]==.5 and state["blink"]["weight"]==1
+                assert abs(state["mouth"][0]-.8)<.001
+                page.locator("#mouth").fill("0")
+                page.locator("#blink").fill("0")
+                page.locator("#expression").select_option("neutral")
+                page.locator("#expressionIntensity").fill("1")
+                assert pixels()==frames[-1],"Expressions must reset independently"
                 default_eye=info["eyes"]["palette"]
                 page.locator("#eyeColor").select_option("blue")
                 assert page.evaluate("FilmWorkActorReviewInfo().eyes.palette")=="blue"
