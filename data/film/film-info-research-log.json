@@ -4861,6 +4861,339 @@
         "https://www.playpilot.com/no/movie/rush-pptiPsO/"
       ],
       "note": "PlayPilot lists Cineast free; Sofatid lists Cineasterna but denies free. Exact Norwegian library title unresolved. Existing paid registration retained; limited source check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_pelle_the_conqueror_1987",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmsok.no/film/pelle-erobreren-1987/",
+        "https://web.playpilot.com/no/movie/pelle-erobreren-pptijrb/",
+        "https://tvguide-web.lab.vg.no/film/pelle-the-conqueror"
+      ],
+      "note": "Three Norwegian title guides show rental/purchase only; Filmsok checked Nov 28. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_dancer_in_the_dark_2000",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/16",
+        "https://tvguide.vg.no/film/dancer-in-the-dark",
+        "https://www.playpilot.com/no/movie/dancer-in-the-dark-ppti9um/"
+      ],
+      "note": "Three Norwegian guides show paid only; Sofatid explicitly denies free. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_police_story_1985",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://www.playpilot.com/no/movie/police-story-pptinc8N/",
+        "https://sofatid.no/t/film/9056",
+        "https://streama.cineasterna.se/film/police-story/"
+      ],
+      "note": "PlayPilot Norway lists free Cineast; Sofatid labels library service subscription. Direct Swedish Cineasterna 101-minute page confirms title and library lending in Sweden, not Norway. Norwegian title-level entitlement not confirmed. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_true_romance_1993",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/319",
+        "https://watch.plex.tv/no/movie/true-romance-1993"
+      ],
+      "note": "Norwegian Sofatid denies all current offers; existing Plex catalogue lead is unconfirmed and its earlier evidence conflicts. Existing paid registration requires separate recheck. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_insomnia_1997",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://www.playpilot.com/no/movie/insomnia-pptiiSL/",
+        "https://tvguide.vg.no/program/insomnia"
+      ],
+      "note": "Norwegian PlayPilot lists free Cineast for Skjoldbjaerg original, 96 min, while VG lists paid only. Direct loan URL not established. Exclude 2002 remake. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_the_wrestler_2008",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://www.playpilot.com/no/movie/the-wrestler/"
+      ],
+      "note": "Norwegian PlayPilot lists Amazon rental/purchase only. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_a_separation_2011",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://tvguide.vg.no/film/a-separation",
+        "https://www.primevideo.com/-/nb/detail/0I5L76LZEJH44VKES459W5FEJU?tr=as"
+      ],
+      "note": "VG lists paid rental only; retrieved localized Prime explicitly unavailable. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_the_conformist_1970",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/8416"
+      ],
+      "note": "Guide lists Apple purchase only and explicitly denies free; local catalogue year 1971, cast and original title identify Bertolucci film. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_ringu_1998",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0GAA67NKUSRE46UH70CUJF3EWN"
+      ],
+      "note": "Limited check: localized Prime lists USD rental, subscription and trial; no free Norwegian access established. Broader provider checks needed. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_force_majeure_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://flixpatrol.com/title/force-majeure/streaming/"
+      ],
+      "note": "Limited check: regional guide lists Apple TV Store for Norway; not evidence of a free offer or absence elsewhere. Further Norway-specific library search needed. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_raiders_of_the_lost_ark_1981",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/85"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_brazil_1985",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/68"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_barton_fink_1991",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/290"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_reservoir_dogs_1992",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/500"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_do_the_right_thing_1989",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/925"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_being_john_malkovich_1999",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/492"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_in_the_name_of_the_father_1993",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/7984"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_boyz_n_the_hood_1991",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/650"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_clerks_1994",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/2292"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_sex_lies_and_videotape_1989",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/1412"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_my_own_private_idaho_1991",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/468"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_the_road_warrior_1981",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/8810"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_the_blair_witch_project_1999",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/2667"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_28_days_later_2002",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/170"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_the_savages_2007",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/8272"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_crouching_tiger_hidden_dragon_2000",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/146"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
+    },
+    {
+      "id": "scenario_boys_dont_cry_1999",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/226"
+      ],
+      "note": "Norwegian title guide explicitly denies free access and lists rental/purchase or paid subscriptions. Limited source check; not proof of absence at other providers. Existing paid registration retained; no playback tested."
     }
   ]
 }
