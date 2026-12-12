@@ -24,7 +24,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px}hea
 #editor[data-cinema=true]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto}#editor[data-cinema=true]>*{grid-column:1;grid-row:auto}#cinemaRoom{gap:5px}#cinemaRoom p{margin:0;font-size:15px;color:#bfc6cf}
 @media(max-width:480px){.take-picker{font-size:15px}.roomLink{font-size:15px}.workspace{gap:5px}.hint{font-size:13px}}
 </style></head><body><main id="editor">
-<header><a href="./?studio=1#/">‹ Filmstudio</a><strong id="roomTitle">Klipperommet</strong><span id="saved" role="status"></span></header>
+<header><a href="./production-studio.html">‹ Produksjon</a><strong id="roomTitle">Klipperommet</strong><span id="saved" role="status"></span></header>
 <section class="stage" aria-label="Filmvisning"><div class="frame"><canvas id="scene" width="480" height="270" aria-label="Forhåndsvisning av klippet"></canvas><canvas id="directorScene" width="480" height="270" aria-label="Regiscene" hidden></canvas><span id="directorCaption" hidden></span><canvas id="fallback" width="480" height="270" hidden></canvas><span id="shotLabel"></span><span id="modeLabel">3D</span></div></section>
 <div class="transport"><button id="play" class="primary">Spill av</button><input id="seek" type="range" min="0" max="8" step=".05" value="0" aria-label="Avspillingstid"><output id="time">0,0 / 8,0 s</output></div>
 <section class="workspace" aria-label="Klippetidslinje">
@@ -37,7 +37,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px}hea
 <div id="tracks"></div><div class="mixcue"><label for="cue">Lydeffekt <output id="cueValue">2,0 s</output></label><input id="cue" type="range" min="0" max="8" step=".1" value="2"></div>
 <div class="mixmaster"><label for="master">Hovedvolum <output id="masterValue">65 %</output></label><input id="master" type="range" min="0" max="100" value="65"></div>
 <div class="tools"><button id="allMute">Stillhet</button><button id="resetMix">Nullstill lyd</button><a class="roomLink" href="./editing-room.html">Klipp</a><a class="roomLink" href="./editing-room.html?room=cinema">Kino</a></div>
-<label><input id="dialogueSpeech" type="checkbox"> Spill dialog med nettleserstemmer</label><p class="hint" id="audioStatus" role="status">Spill av for å høre lydmiksen.</p></section><section id="cinemaRoom" class="workspace" hidden><label><input id="cinemaDialogue" type="checkbox"> Spill dialog med nettleserstemmer</label><div class="tools"><button id="exportFilm">Eksporter video</button><button id="cancelExport" hidden>Avbryt</button></div><p id="exportStatus" class="hint" role="status">Video med teksting og lydmiks; nettleserstemmer følger ikke med.</p><a id="videoDownload" class="roomLink" hidden>Last ned film</a><p id="cinemaStatus" role="status">Spill av den ferdige scenen.</p><a id="deliverFilm" class="roomLink" href="./studio-portfolio.html" hidden>Lever filmen i porteføljen ›</a><div class="tools"><a class="roomLink" href="./editing-room.html">Klipperom</a><a class="roomLink" href="./editing-room.html?room=sound">Lydstudio</a></div></section></main>
+<label><input id="dialogueSpeech" type="checkbox"> Spill dialog med nettleserstemmer</label><p class="hint" id="audioStatus" role="status">Spill av for å høre lydmiksen.</p></section><section id="cinemaRoom" class="workspace" hidden><label><input id="cinemaDialogue" type="checkbox"> Spill dialog med nettleserstemmer</label><div class="tools"><label>Oppløsning <select id="exportQuality" aria-label="Eksportoppløsning"><option value="preview">480 × 270</option><option value="hd">1280 × 720 (HD)</option></select></label><button id="exportFilm">Eksporter video</button><button id="cancelExport" hidden>Avbryt</button></div><p id="exportStatus" class="hint" role="status">Video med teksting og lydmiks; nettleserstemmer følger ikke med.</p><a id="videoDownload" class="roomLink" hidden>Last ned film</a><p id="cinemaStatus" role="status">Spill av den ferdige scenen.</p><a id="deliverFilm" class="roomLink" href="./studio-portfolio.html" hidden>Lever filmen i porteføljen ›</a><div class="tools"><a class="roomLink" href="./editing-room.html">Klipperom</a><a class="roomLink" href="./editing-room.html?room=sound">Lydstudio</a></div></section></main>
 <script type="importmap">{"imports":{"three":"./vendor/three-r180/three.module.min.js"}}</script><script src="./filmwork-takes.js"></script><script src="./filmwork-editing.js"></script><script src="./filmwork-sound.js"></script><script src="./filmwork-portfolio.js"></script><script src="./filmwork-scene3d.js"></script><script>
 "use strict";
 const m=window.FilmWorkEditing,el=id=>document.getElementById(id),key="filmwork-editing-pilot-v1";
@@ -74,13 +74,13 @@ function ensureDirector(){
  }
  return directorLoading;
 }
-function showDirector(source,pos,still){
+function showDirector(source,pos,still,exportHD=false){
  el("scene").hidden=true;el("fallback").hidden=true;el("directorScene").hidden=false;el("directorCaption").hidden=true;
  if(!directorEngine||directorFailed){el("modeLabel").textContent=directorFailed?"Regiscene utilgjengelig":"Laster regiscene";el("play").disabled=true;return;}
  try{
   let compiled=directorCache.get(source.id);if(!compiled){compiled=directorModule.timeline.compileScene(source.director.scene);if(compiled.duration!==source.director.duration)throw Error("Opptakslengde stemmer ikke");directorCache.set(source.id,compiled);}
   const recipe=directorModule.capture.directorRecipe(compiled,pos.sourceTime,{animate:!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches});
-  directorEngine.draw(recipe,{playback:playing&&!still});directorLast=directorEngine.info().last;
+  directorEngine.draw(recipe,{playback:playing&&!still,exportHD});directorLast=directorEngine.info().last;
   const f=recipe.directorFrame;el("directorCaption").textContent=f.text?f.speaking+": "+f.text:"";el("directorCaption").hidden=!f.text;el("modeLabel").textContent="Regi · 3D";
  }catch{directorFailed=true;stop();el("directorScene").hidden=true;el("modeLabel").textContent="Regiscene utilgjengelig";el("play").disabled=true;}
 }
@@ -92,15 +92,15 @@ function sketch(source,t){
  g.fillStyle="#12171f";g.beginPath();g.ellipse(240+shift,214,48,66,0,0,7);g.fill();g.fillStyle="#ad8869";g.beginPath();g.ellipse(240+shift,105,25,34,0,0,7);g.fill();g.fillStyle="#24252a";g.beginPath();g.ellipse(240+shift,81,25,13,0,0,7);g.fill();g.fillStyle="#232326";g.fillRect(231+shift,100,5,3);g.fillRect(246+shift,100,5,3);g.restore();
 }
 const fmt=n=>n.toFixed(1).replace(".",",");
-function preview(still=false){
+function preview(still=false,exportHD=false){
  const total=m.duration(clips),pos=m.locate(clips,time);el("seek").max=String(total);el("seek").value=String(time);el("time").textContent=fmt(time)+" / "+fmt(total)+" s";
  const marker=el("playhead");if(marker)marker.style.left=(total?100*time/total:0)+"%";
  el("directorScene").hidden=true;el("directorCaption").hidden=true;directorLast=null;
  if(!pos){el("shotLabel").textContent="Ingen klipp";const c=el("fallback");c.getContext("2d").clearRect(0,0,c.width,c.height);if(engine){el("scene").hidden=true;el("fallback").hidden=false;}return;}
  const source=m.sources.find(s=>s.id===pos.clip.source);el("shotLabel").textContent=source.label+" · "+fmt(pos.sourceTime)+" s";
- if(source.director){showDirector(source,pos,still);return;}
+ if(source.director){showDirector(source,pos,still,exportHD);return;}
  el("modeLabel").textContent=engine?"3D":"2D-skisse";
- if(engine){el("scene").hidden=false;el("fallback").hidden=true;try{engine.draw({environment:0,direction:0,softness:1,fillLight:.6,power:.75,...source,time:pos.sourceTime/6},{playback:playing&&!still});}catch{useFallback();sketch(source,pos.sourceTime);}}
+ if(engine){el("scene").hidden=false;el("fallback").hidden=true;try{engine.draw({environment:0,direction:0,softness:1,fillLight:.6,power:.75,...source,time:pos.sourceTime/6},{playback:playing&&!still,exportHD});}catch{useFallback();sketch(source,pos.sourceTime);}}
  else sketch(source,pos.sourceTime);
 }
 function seekSelected(){let t=0;for(const c of clips){if(c.id===selected){time=t;return;}t+=c.end-c.start;}time=0;}
@@ -136,7 +136,7 @@ el("cancelExport").onclick=()=>exportAbort?.abort();
 el("exportFilm").onclick=async()=>{
  if(exportAbort||!clips.length||storageBlocked&& !archivedFilm)return;
  stop();const controller=new AbortController();exportAbort=controller;const initialTime=time;
- el("exportFilm").disabled=true;el("cancelExport").hidden=false;el("play").disabled=true;el("seek").disabled=true;el("videoDownload").hidden=true;
+ el("exportFilm").disabled=true;el("exportQuality").disabled=true;el("cancelExport").hidden=false;el("play").disabled=true;el("seek").disabled=true;el("videoDownload").hidden=true;
  if(exportURL){URL.revokeObjectURL(exportURL);exportURL=null;}
  let exportCtx=null,exportAudio=null;
  try{
@@ -145,16 +145,16 @@ el("exportFilm").onclick=async()=>{
   const ex=await import("./filmwork-director-export.mjs");
   if(needsDirector()&&!await ensureDirector())throw Error("Regiscenen kunne ikke lastes.");
   if(controller.signal.aborted)throw Error("Eksport avbrutt.");
-  const canvas=document.createElement("canvas");canvas.width=480;canvas.height=270;
+  const preset=el("exportQuality").value,quality=ex.exportPreset(preset);const canvas=document.createElement("canvas");canvas.width=quality.width;canvas.height=quality.height;
   const dest=exportCtx.createMediaStreamDestination();exportAudio=sound.createAudio(exportCtx,{destination:dest});
   const total=m.duration(clips);el("exportStatus").textContent="Tar opp i sanntid …";
-  const result=await ex.recordMovie({canvas,duration:total,signal:controller.signal,audioStream:dest.stream,startAudio:()=>exportAudio.start(0,total,mix,null),stopAudio:()=>exportAudio.stop(),
-   draw(t){time=t;preview(true);if(directorFailed&&needsDirector())throw Error("Regiscene utilgjengelig");const source=!el("directorScene").hidden?el("directorScene"):!el("scene").hidden?el("scene"):el("fallback");ex.compositeFrame(canvas,source,el("directorCaption").hidden?"":el("directorCaption").textContent);},
+  const result=await ex.recordMovie({canvas,duration:total,preset,signal:controller.signal,audioStream:dest.stream,startAudio:()=>exportAudio.start(0,total,mix,null),stopAudio:()=>exportAudio.stop(),
+   draw(t){time=t;preview(true,preset==="hd");if(directorFailed&&needsDirector())throw Error("Regiscene utilgjengelig");const source=!el("directorScene").hidden?el("directorScene"):!el("scene").hidden?el("scene"):el("fallback");if(preset==="hd"&&(source.width!==1280||source.height!==720))throw Error("HD krever 3D-gjengivelse. Velg prøveoppløsning.");ex.compositeFrame(canvas,source,el("directorCaption").hidden?"":el("directorCaption").textContent);},
    onProgress:p=>{el("exportStatus").textContent="Eksporterer "+Math.round(p*100)+" % · teksting og lydmiks, uten talestemmer";}});
   exportURL=URL.createObjectURL(result.blob);el("videoDownload").href=exportURL;el("videoDownload").download="filmwork."+result.extension;el("videoDownload").hidden=false;el("exportStatus").textContent="Film klar · "+(result.blob.size/1024).toFixed(0)+" KB · uten talestemmer";
  }catch(e){el("exportStatus").textContent=e.message||"Eksporten mislyktes.";}
- finally{exportAudio?.dispose();if(exportCtx)try{await exportCtx.close();}catch{}exportAbort=null;time=initialTime;el("cancelExport").hidden=true;el("exportFilm").disabled=false;render();}
+ finally{exportAudio?.dispose();if(exportCtx)try{await exportCtx.close();}catch{}exportAbort=null;time=initialTime;el("cancelExport").hidden=true;el("exportFilm").disabled=false;el("exportQuality").disabled=false;render();}
 };
 
-if(soundMode)setupMix();if(cinemaMode){document.title="Kino · FilmWork";el("roomTitle").textContent="Kino";document.querySelector(".workspace").hidden=true;el("cinemaRoom").hidden=false;el("editor").dataset.cinema="true";if(storageBlocked&&!archivedFilm)el("cinemaStatus").textContent="Aktivt prosjekt kan ikke leses.";if(archivedFilm){el("roomTitle").textContent=archivedFilm.title;el("cinemaStatus").textContent="Arkivert film · skrivebeskyttet";el("cinemaRoom").querySelector(".tools").innerHTML='<a class="roomLink" href="./studio-portfolio.html">Til porteføljen</a>';}else if(!filmId){try{el("deliverFilm").hidden=storageBlocked||localStorage.getItem(screeningKey)!==portfolio.signature(clips,takes,mix);}catch{}}}render();
+if(soundMode)setupMix();if(cinemaMode){document.title="Kino · FilmWork";el("roomTitle").textContent="Kino";document.querySelector(".workspace").hidden=true;el("cinemaRoom").hidden=false;el("editor").dataset.cinema="true";if(storageBlocked&&!archivedFilm)el("cinemaStatus").textContent="Aktivt prosjekt kan ikke leses.";if(archivedFilm){el("roomTitle").textContent=archivedFilm.title;el("cinemaStatus").textContent="Arkivert film · skrivebeskyttet";el("cinemaRoom").querySelector(".tools:last-of-type").innerHTML='<a class="roomLink" href="./studio-portfolio.html">Til porteføljen</a>';}else if(!filmId){try{el("deliverFilm").hidden=storageBlocked||localStorage.getItem(screeningKey)!==portfolio.signature(clips,takes,mix);}catch{}}}render();
 </script></body></html>

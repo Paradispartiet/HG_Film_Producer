@@ -165,7 +165,7 @@ export async function create(canvas,{expanded=false}={}){
   key.target.position.set(0,sceneHeight*.75,0);
   key.color.setHex(env===0?0xffd3aa:env===1?0xffc98c:0xb2d9ff);key.intensity=5+power*36;key.angle=.6+soft*.14;key.penumbra=.12+soft*.65;key.shadow.radius=1+soft*3;
   fill.position.set(env===2?1.25:2.4,2.1,1.7);fill.intensity=.08+.65*fillLevel;ambient.intensity=.13+.35*fillLevel;rim.intensity=.08+.10*power;
-  const w=options.playback?320:480,h=options.playback?180:270;if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false);
+  const w=options.exportHD?1280:options.playback?320:480,h=options.exportHD?720:options.playback?180:270;if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false);
   camera.updateProjectionMatrix();renderer.render(scene,camera);
   last={model:actualA?.id||"actor-01",nativeMouth:actualA?.nativeMouth||false,animation:actualA?.animation||name,time:time*6,head:actualA?.head||head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h,cast:cast.id,directionId:instruction.id,face:actualA?actualA.face:faceReady?face:[],actorCount:pair?2:1,costume:actualA?.costume??wardrobeColor(s.costume,cast.suit),blocking:pair?blocking.id:null,position:actualA?.position||actor.position.toArray(),speaking:pair?turn.speaking:null,gesture:actualA?.gesture||gestureA,movementA:motionA||null,movementB:motionB||null,scenery:scenery.info(),cameraPlan:optical,directorCamera:s.directorFrame?.camera||null,speechPhase:s.speechState?.phase||"manual",listenerA:listenA,listenerB:listenB,partner:partnerInfo};
  }

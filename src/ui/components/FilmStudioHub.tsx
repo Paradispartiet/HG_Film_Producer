@@ -120,6 +120,7 @@ export function FilmStudioHub({onClassic,navigate,hasSave,onContinue,savedProjec
   </section>
   <nav className="studio-hub-rooms" aria-label={ui.rooms}>{rooms.map((id,i)=><button type="button" key={id} aria-pressed={room===id} onClick={()=>setRoom(id)}>{ui.labels[i]}</button>)}</nav>
   <footer className="studio-hub-bottom">
+   <button type="button" onClick={()=>window.location.assign(import.meta.env.BASE_URL+"production-studio.html")}>{({nb:"Lag film · pilot",en:"Make a film · pilot",fr:"Créer un film · prototype",pt:"Criar filme · protótipo"})[language]}</button>
    {hasSave && <button type="button" className="studio-hub-resume" onClick={onContinue} title={savedProjectTitle}>{ui.resume}</button>}
    <button type="button" onClick={()=>window.location.assign(import.meta.env.BASE_URL+"studio-portfolio.html")}>{({nb:"Mine filmer",en:"My films",fr:"Mes films",pt:"Os meus filmes"})[language]}</button>
    <button type="button" onClick={onClassic}>{ui.classic}</button>

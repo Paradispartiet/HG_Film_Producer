@@ -35,6 +35,7 @@ on:
       - 'scripts/verify_film_expanded_cast.py'
       - 'public/actor-review.html'
       - 'public/director-studio.html'
+      - 'public/production-studio.html'
       - 'public/filmwork-director*.mjs'
       - 'scripts/verify_film_director*'
       - 'public/actors/**'
@@ -100,6 +101,7 @@ jobs:
       - run: node scripts/verify_film_director_scenery.mjs
       - run: node scripts/verify_film_director_capture.mjs
       - run: node scripts/verify_film_director_export.mjs
+      - run: node scripts/verify_film_director_production.mjs
       - run: npm ci
       - run: npm run build:ui
       - run: pip install playwright==1.51.0
@@ -120,6 +122,7 @@ jobs:
           casting_status=0
           director_status=0
           export_status=0
+          production_hub_status=0
           python scripts/verify_film_studio_hub.py || hub_status=$?
           python scripts/verify_film_editing_room.py || editing_status=$?
           python scripts/verify_film_sound_room.py || sound_status=$?
@@ -130,7 +133,8 @@ jobs:
           python scripts/verify_film_expanded_cast.py || casting_status=$?
           python scripts/verify_film_director.py || director_status=$?
           python scripts/verify_film_director_export.py || export_status=$?
-          test "$hub_status" -eq 0 && test "$editing_status" -eq 0 && test "$sound_status" -eq 0 && test "$production_status" -eq 0 && test "$portfolio_status" -eq 0 && test "$actor_status" -eq 0 && test "$review_status" -eq 0 && test "$casting_status" -eq 0 && test "$director_status" -eq 0 && test "$export_status" -eq 0
+          python scripts/verify_film_director_production.py || production_hub_status=$?
+          test "$hub_status" -eq 0 && test "$editing_status" -eq 0 && test "$sound_status" -eq 0 && test "$production_status" -eq 0 && test "$portfolio_status" -eq 0 && test "$actor_status" -eq 0 && test "$review_status" -eq 0 && test "$casting_status" -eq 0 && test "$director_status" -eq 0 && test "$export_status" -eq 0 && test "$production_hub_status" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:

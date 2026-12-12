@@ -1,4 +1,9 @@
 // Browser-native real-time video capture. System speech synthesis is intentionally excluded.
+export const EXPORT_PRESETS=Object.freeze({
+ preview:Object.freeze({width:480,height:270,fps:24,bitrate:1800000}),
+ hd:Object.freeze({width:1280,height:720,fps:24,bitrate:4500000})
+});
+export function exportPreset(id){return EXPORT_PRESETS[id]||EXPORT_PRESETS.preview;}
 export const EXPORT_TYPES=Object.freeze(["video/mp4;codecs=avc1.42001f,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"]);
 export function selectExportType(isSupported){return EXPORT_TYPES.find(t=>isSupported(t))||"";}
 export function extensionFor(type){return type.startsWith("video/mp4")?"mp4":"webm";}
@@ -7,16 +12,16 @@ export function compositeFrame(canvas,source,caption){
  const g=canvas.getContext("2d");g.fillStyle="#000";g.fillRect(0,0,canvas.width,canvas.height);
  g.drawImage(source,0,0,canvas.width,canvas.height);
  if(caption){
-  g.font="16px system-ui";g.textAlign="center";g.textBaseline="middle";
+  const font=Math.max(16,Math.round(canvas.height*.06)),leading=Math.ceil(font*1.2);g.font=font+"px system-ui";g.textAlign="center";g.textBaseline="middle";
   const words=caption.split(/\s+/),lines=[];let line="";
   for(const w of words){const n=line?line+" "+w:w;if(g.measureText(n).width>canvas.width-36&&line){lines.push(line);line=w;}else line=n;}if(line)lines.push(line);
-  const visible=lines.slice(0,4),y=canvas.height-15-visible.length*19;g.fillStyle="rgba(0,0,0,.75)";g.fillRect(12,y-5,canvas.width-24,visible.length*19+10);g.fillStyle="#fff";visible.forEach((l,i)=>g.fillText(l,canvas.width/2,y+9+i*19,canvas.width-36));
+  const visible=lines.slice(0,4),y=canvas.height-Math.ceil(canvas.height*.055)-visible.length*leading;g.fillStyle="rgba(0,0,0,.75)";g.fillRect(12,y-5,canvas.width-24,visible.length*leading+10);g.fillStyle="#fff";visible.forEach((l,i)=>g.fillText(l,canvas.width/2,y+leading/2+i*leading,canvas.width-36));
  }
 }
-export async function recordMovie({canvas,duration,draw,audioStream,startAudio,stopAudio,signal,onProgress=()=>{}}){
+export async function recordMovie({canvas,duration,draw,audioStream,startAudio,stopAudio,signal,preset="preview",onProgress=()=>{}}){
  if(!Number.isFinite(duration)||duration<=0||duration>480)throw Error("Ugyldig filmlengde");
  if(!exportAvailable(canvas))throw Error("Videoeksport støttes ikke i denne nettleseren.");
- const type=selectExportType(t=>MediaRecorder.isTypeSupported(t)),stream=canvas.captureStream(24);
+ const quality=exportPreset(preset);if(canvas.width!==quality.width||canvas.height!==quality.height)throw Error("Eksportoppløsningen stemmer ikke.");const type=selectExportType(t=>MediaRecorder.isTypeSupported(t)),stream=canvas.captureStream(quality.fps);
  for(const track of audioStream?.getAudioTracks()||[])stream.addTrack(track);
  let recorder,raf=0,finished=false,aborted=false,resolve,reject,error=null;
  const done=new Promise((a,b)=>{resolve=a;reject=b;});
@@ -25,7 +30,7 @@ export async function recordMovie({canvas,duration,draw,audioStream,startAudio,s
  const abort=()=>{aborted=true;finish(Error("Eksport avbrutt."));};
  try{
   if(signal?.aborted)throw Error("Eksport avbrutt.");
-  recorder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:1800000,audioBitsPerSecond:96000});
+  recorder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:quality.bitrate,audioBitsPerSecond:96000});
   recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
   recorder.onerror=e=>finish(e.error||Error("Videoopptak feilet."));
   recorder.onstop=()=>{if(error||aborted){reject(error||Error("Eksport avbrutt."));return;}const blob=new Blob(chunks,{type:recorder.mimeType||type});if(!blob.size){reject(Error("Tom videofil."));return;}resolve({blob,extension:extensionFor(blob.type)});};

@@ -18,3 +18,9 @@ with sync_playwright() as p:
         result=page.evaluate("""async()=>{const v=document.createElement('video');v.src=document.getElementById('videoDownload').href;await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=j;});return {width:v.videoWidth,height:v.videoHeight};}""")
         assert result=={"width":480,"height":270},result
         print("PASS actual downloadable video",file.name,file.stat().st_size,flush=True)
+        page.locator("#exportQuality").select_option("hd")
+        page.locator("#exportFilm").click()
+        expect(page.locator("#videoDownload")).to_be_visible(timeout=30000)
+        result=page.evaluate("""async()=>{const v=document.createElement('video');v.src=document.getElementById('videoDownload').href;await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=j;});return {width:v.videoWidth,height:v.videoHeight};}""")
+        assert result=={"width":1280,"height":720},result
+        print("PASS native HD export metadata",flush=True)
