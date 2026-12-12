@@ -1,3 +1,4 @@
+import { NorwegianCanonSpecialStudio } from "./NorwegianCanonSpecialStudio";
 import { useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import { lightLabScene, type LightLabKind, type LightLabVariant } from "../../core/norwegianCanonLightLab";
@@ -14,7 +15,8 @@ export function NorwegianCanonLightLab({kind,language}:{readonly kind:LightLabKi
  const side=scene.direction==="side";
  return (
   <details className="norwegian-light-lab" data-light-kind={kind}>
-   <summary>{ui.title}</summary><p>{ui.note}</p>
+   <summary>{ui.title}</summary>
+   <NorwegianCanonSpecialStudio title={ui.title} language={language}><p>{ui.note}</p>
    <div className="norwegian-visual-lab__controls" role="group" aria-label={ui.title}>
     <button type="button" data-light-variant="a" aria-pressed={variant==="a"} onClick={()=>setVariant("a")}>{pair[0]}</button>
     <button type="button" data-light-variant="b" aria-pressed={variant==="b"} onClick={()=>setVariant("b")}>{pair[1]}</button>
@@ -45,6 +47,7 @@ export function NorwegianCanonLightLab({kind,language}:{readonly kind:LightLabKi
     </g>
    </svg>
    <p className="norwegian-light-lab__status" role="status" aria-live="polite" data-light-selected={variant}>{pair[variant==="a"?2:3]}</p>
+  </NorwegianCanonSpecialStudio>
   </details>
  );
 }
