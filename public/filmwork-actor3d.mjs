@@ -1,0 +1,95 @@
+/* Experimental real-mesh renderer. Existing ray-marched and SVG paths remain independent. */
+import * as THREE from "three";
+import {GLTFLoader} from "./vendor/three-r180/loaders/GLTFLoader.js";
+
+const root=new URL("./actors/actor-01/",import.meta.url);
+const clamp=(v,lo,hi,fallback=lo)=>Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):fallback;
+async function checkedFetch(url){const r=await fetch(url,{credentials:"same-origin"});if(!r.ok)throw Error("Actor asset HTTP "+r.status);return r;}
+async function loadAsset(){
+ const manifest=await (await checkedFetch(new URL("manifest.json",root))).json();
+ if(manifest.id!=="actor-01"||manifest.byteLength>8*1024*1024||!Array.isArray(manifest.parts)||manifest.parts.length!==13)throw Error("Invalid actor manifest");
+ const pieces=await Promise.all(manifest.parts.map(async (p,i)=>{
+  if(p.file!=="part-"+String(i).padStart(2,"0")+".bin")throw Error("Invalid asset part name");
+  const b=new Uint8Array(await (await checkedFetch(new URL(p.file,root))).arrayBuffer());
+  if(b.length!==p.bytes)throw Error("Actor asset part length mismatch");
+  // Verify actual Git blob bytes when the secure-context Web Crypto API is available.
+  if(globalThis.crypto?.subtle){const head=new TextEncoder().encode("blob "+b.length+"\0"),data=new Uint8Array(head.length+b.length);data.set(head);data.set(b,head.length);const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-1",data)),n=>n.toString(16).padStart(2,"0")).join("");if(hash!==p.gitBlob)throw Error("Actor asset integrity mismatch");}
+  return b;
+ }));
+ const bytes=new Uint8Array(manifest.byteLength);let offset=0;for(const p of pieces){bytes.set(p,offset);offset+=p.length;}if(offset!==bytes.length)throw Error("Incomplete actor");
+ const h=new DataView(bytes.buffer);if(h.getUint32(0,true)!==0x46546c67||h.getUint32(4,true)!==2||h.getUint32(8,true)!==bytes.length)throw Error("Invalid GLB");
+ return {manifest,gltf:await new GLTFLoader().parseAsync(bytes.buffer,root.href)};
+}
+function block(group,xyz,size,color,options={}){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(...size),new THREE.MeshStandardMaterial({color,roughness:.85,...options}));mesh.position.set(...xyz);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);return mesh;
+}
+function makeRoom(id){
+ const room=new THREE.Group(),factory=id===0,flat=id===1;
+ const w=factory?7.4:flat?5.3:3.3,depth=factory?9:flat?6.4:12,h=factory?3.6:2.8,wall=factory?0x49535b:flat?0x9a8770:0x34444e;
+ block(room,[0,-.06,-1],[w,.12,depth+5],factory?0x41454a:flat?0x654936:0x38434b);
+ block(room,[0,h/2,-depth/2],[w,h,.12],wall);
+ for(const x of [-w/2,w/2])block(room,[x,h/2,-1],[.12,h,depth+4],wall);
+ if(factory||flat){
+  const wx=factory?-1.8:-1.25,wy=factory?2:1.65,z=-depth/2+.08,ww=factory?2.25:1.5,wh=factory?1.55:1.35;
+  block(room,[wx,wy,z],[ww,wh,.04],0x89a4b8,{emissive:0x3c586d,emissiveIntensity:.65});
+  for(const x of [wx-ww/2,wx,wx+ww/2])block(room,[x,wy,z+.04],[.06,wh+.09,.08],0x242c32);
+  for(const y of [wy-wh/2,wy,wy+wh/2])block(room,[wx,y,z+.04],[ww+.08,.06,.08],0x242c32);
+  if(factory){for(let z=-3.4;z<3;z+=2){for(const x of [-3.35,3.35])block(room,[x,1.7,z],[.19,3.4,.19],0x303a40);block(room,[0,3.32,z],[6.8,.15,.19],0x303a40);}
+   block(room,[2.1,.95,-3.9],[1.15,1.9,.55],0x65706b);
+  }else{
+   for(const x of [-2.05,-.45])block(room,[x,1.45,z+.2],[.31,2.65,.12],0x633d37);
+   block(room,[1.4,.45,-2.6],[1.8,.6,.75],0x52604c);block(room,[1.4,.93,-2.91],[1.8,.7,.22],0x52604c);for(const x of [.49,2.31])block(room,[x,.71,-2.6],[.17,.39,.8],0x52604c);
+   block(room,[-1.45,.65,-2.05],[.75,.07,.6],0x694932);block(room,[-1.45,.32,-2.05],[.07,.65,.07],0x694932);
+   const lamp=new THREE.Mesh(new THREE.SphereGeometry(.18,20,12),new THREE.MeshStandardMaterial({color:0xd1ac6b,emissive:0x885923,emissiveIntensity:.9}));lamp.position.set(-1.45,1.04,-2.05);room.add(lamp);
+  }
+ }else{
+  for(let z=-5.2;z<=1;z+=2){for(const x of [-1.58,1.58]){block(room,[x,1.03,z],[.08,2.06,.88],0x1d292f);for(const d of [-.46,.46])block(room,[x*.94,1.03,z+d],[.1,2.12,.07],0x66757d);}
+   block(room,[0,2.72,z],[.75,.06,.16],0x9ebdd0,{emissive:0x587d95,emissiveIntensity:1.2});}
+  block(room,[0,1.04,-5.91],[1.12,2.08,.08],0x24333b);
+ }
+ return room;
+}
+export async function create(canvas){
+ const {manifest,gltf}=await loadAsset();
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:true,preserveDrawingBuffer:true});
+ renderer.setPixelRatio(1);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x151c24);
+ const camera=new THREE.PerspectiveCamera(36,16/9,.035,30);
+ const rooms=[0,1,2].map(makeRoom);rooms.forEach(r=>scene.add(r));
+ const actor=gltf.scene;actor.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(actor);const height=bounds.max.y-bounds.min.y;
+ if(!(height>1.2&&height<2.5))throw Error("Unexpected actor height");
+ actor.position.y=-bounds.min.y;
+ const skinned=[];actor.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}if(o.isSkinnedMesh){skinned.push(o);o.frustumCulled=false;}});
+ if(skinned.length!==3||skinned.some(o=>o.skeleton.bones.length!==53))throw Error("Unexpected actor rig");
+ scene.add(actor);
+ const mixer=new THREE.AnimationMixer(actor),clips=new Map(gltf.animations.map(c=>[c.name,c]));
+ if(!manifest.animations.every(name=>clips.has(name)))throw Error("Missing actor animation");
+ const head=skinned[0].skeleton.bones.find(b=>b.name==="head");if(!head)throw Error("Missing head bone");
+ const key=new THREE.SpotLight(0xffddbb,30,13,.75,.5,2);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.near=.1;key.shadow.camera.far=13;key.shadow.bias=-.00035;key.shadow.normalBias=.015;scene.add(key,key.target);
+ const fill=new THREE.DirectionalLight(0xb0c9ef,.35);fill.position.set(2.5,2.3,2.4);scene.add(fill);
+ const ambient=new THREE.HemisphereLight(0xd6e4ff,0x5e4935,.3);scene.add(ambient);
+ const rim=new THREE.DirectionalLight(0x8ca6bf,.12);rim.position.set(-1,2,-2);scene.add(rim);
+ let active=null,activeName=null,last=null;
+ function draw(s,options={}){
+  if(renderer.getContext().isContextLost())throw Error("Actor WebGL context lost");
+  const env=Math.round(clamp(s.environment,0,2)),shot=Math.round(clamp(s.shot,0,2)),direction=Math.round(clamp(s.direction,0,2));
+  const soft=clamp(s.softness,0,1),power=clamp(s.power,.1,1,.7),fillLevel=clamp(s.fillLight,0,1,.45),time=clamp(s.time,0,1),move=Math.round(clamp(s.movement,0,2));
+  rooms.forEach((r,i)=>r.visible=i===env);
+  const name=["idle","glance","recoil"][Math.round(clamp(s.acting,0,2))];if(name!==activeName){mixer.stopAllAction();active=mixer.clipAction(clips.get(name));active.setLoop(THREE.LoopOnce,1);active.clampWhenFinished=true;activeName=name;}
+  active.reset().play();mixer.setTime(time*6);
+  const zoom=move===1?1-.16*time:move===2?.84+.16*time:1,dist=[3.2,1.75,.78][shot]*zoom,targetY=height*[.66,.84,.9][shot],offset=clamp(s.composition,-1,1,0)*.17*dist;
+  if(s.manualSet>.5){camera.position.set(clamp(s.cameraX,-2.45,2.45,0)*zoom,clamp(s.cameraY,.8,3.2,1.4),clamp(s.cameraZ,.7,3.6,3.2)*zoom);camera.lookAt(0,targetY,0);}
+  else{camera.position.set(offset,targetY+.025,dist);camera.lookAt(offset,targetY,0);}
+  key.position.set(...(s.manualSet>.5?[clamp(s.lampX,-2.45,2.45,-2),clamp(s.lampY,.8,3.2,2.4),clamp(s.lampZ,-2.8,3.6,1.5)]:direction===0?[env===2?-1.25:-2.15,2.42,1.45]:direction===1?[.08,2.45,2.45]:[1.22,2.4,-1.9]));
+  key.target.position.set(0,height*.75,0);
+  key.color.setHex(env===0?0xffd3aa:env===1?0xffc98c:0xb2d9ff);key.intensity=5+power*36;key.angle=.6+soft*.14;key.penumbra=.12+soft*.65;key.shadow.radius=1+soft*3;
+  fill.position.set(env===2?1.25:2.4,2.1,1.7);fill.intensity=.08+.65*fillLevel;ambient.intensity=.13+.35*fillLevel;rim.intensity=.08+.10*power;
+  const w=options.playback?320:480,h=options.playback?180:270;if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false);
+  renderer.render(scene,camera);
+  last={animation:name,time:time*6,head:head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h};
+ }
+ function info(){return {model:manifest.id,meshes:skinned.length,joints:skinned[0].skeleton.bones.length,images:manifest.images,clips:[...clips.keys()],last};}
+ function dispose(){mixer.stopAllAction();scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose();}}});renderer.dispose();}
+ return {draw,info,dispose};
+}
