@@ -38,7 +38,8 @@ with sync_playwright() as p:
                 assert info["wardrobe"]["kind"]=="surface-prototype"
                 assert sum(info["wardrobe"]["counts"])==36972
             page.locator("#framing").select_option("face")
-            if index==2:
+            if index in (2,3):
+                assert info["mouthRig"]==("native" if index==2 else "transferred")
                 expect(page.locator("#mouth")).to_be_enabled()
                 page.locator("#mouth").fill("0.8")
                 assert abs(page.evaluate("FilmWorkActorReviewInfo().mouth[0]")-.8)<.001

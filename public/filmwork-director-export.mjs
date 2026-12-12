@@ -35,7 +35,7 @@ export async function recordMovie({canvas,duration,draw,audioStream,startAudio,s
  const quality=exportPreset(preset);if(canvas.width!==quality.width||canvas.height!==quality.height)throw Error("Eksportoppløsningen stemmer ikke.");const type=selectExportType(t=>MediaRecorder.isTypeSupported(t)),stream=canvas.captureStream(quality.fps);
  for(const track of audioStream?.getAudioTracks()||[])stream.addTrack(track);
  let recorder,raf=0,finished=false,aborted=false,resolve,reject,error=null;
- const done=new Promise((a,b)=>{resolve=a;reject=b;});
+ const done=new Promise((a,b)=>{resolve=a;reject=b;});done.catch(()=>{});
  const chunks=[];
  function finish(err){if(finished)return;finished=true;error=err||null;cancelAnimationFrame(raf);try{stopAudio?.();}catch{}if(recorder?.state==="recording")recorder.stop();else reject(error||Error("Opptaket startet ikke."));}
  const abort=()=>{aborted=true;finish(Error("Eksport avbrutt."));};
@@ -45,7 +45,7 @@ export async function recordMovie({canvas,duration,draw,audioStream,startAudio,s
   recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
   recorder.onerror=e=>finish(e.error||Error("Videoopptak feilet."));
   recorder.onstop=()=>{if(error||aborted){reject(error||Error("Eksport avbrutt."));return;}const blob=new Blob(chunks,{type:recorder.mimeType||type});if(!blob.size){reject(Error("Tom videofil."));return;}resolve({blob,extension:extensionFor(blob.type)});};
-  draw(0);recorder.start(1000);draw(0);stream.getVideoTracks()[0]?.requestFrame?.();startAudio?.();const start=performance.now();
+  draw(0);await new Promise(requestAnimationFrame);if(signal?.aborted)throw Error("Eksport avbrutt.");recorder.start(1000);draw(0);stream.getVideoTracks()[0]?.requestFrame?.();await new Promise(requestAnimationFrame);if(signal?.aborted)throw Error("Eksport avbrutt.");startAudio?.();const start=performance.now();
   signal?.addEventListener("abort",abort,{once:true});
   function tick(now){if(finished)return;try{const t=Math.min(duration,(now-start)/1000);draw(t);stream.getVideoTracks()[0]?.requestFrame?.();onProgress(t/duration);if(t>=duration)finish();else raf=requestAnimationFrame(tick);}catch(e){finish(e);}}
   raf=requestAnimationFrame(tick);return await done;

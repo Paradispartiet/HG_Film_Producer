@@ -33,7 +33,11 @@ with sync_playwright() as p:
         expect(page.locator("#recordNameA")).to_contain_text("A.wav")
         page.locator("#recordDialogue summary").click()
         page.locator("#exportFilm").click()
-        expect(page.locator("#videoDownload")).to_be_visible(timeout=30000)
+        try:
+            expect(page.locator("#videoDownload")).to_be_visible(timeout=30000)
+        except AssertionError:
+            print("EXPORT STATUS:",page.locator("#exportStatus").inner_text(),flush=True)
+            raise
         expect(page.locator("#exportStatus")).to_contain_text("importert dialog inkludert")
         with page.expect_download() as dl:
             page.locator("#videoDownload").click()

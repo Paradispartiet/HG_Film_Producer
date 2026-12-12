@@ -9,7 +9,11 @@ with sync_playwright() as p:
         page.evaluate("localStorage.setItem('filmwork-editing-pilot-v1',JSON.stringify([{id:'x',source:'wide',start:0,end:2}]))")
         page.reload()
         page.locator("#exportFilm").click()
-        expect(page.locator("#videoDownload")).to_be_visible(timeout=30000)
+        try:
+            expect(page.locator("#videoDownload")).to_be_visible(timeout=30000)
+        except AssertionError:
+            print("EXPORT STATUS:",page.locator("#exportStatus").inner_text(),flush=True)
+            raise
         with page.expect_download() as dl:
             page.locator("#videoDownload").click()
         file=out/dl.value.suggested_filename

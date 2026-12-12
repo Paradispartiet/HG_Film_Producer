@@ -44,6 +44,11 @@ with sync_playwright() as p:
         assert a["face"][0]>0 and a["partner"]["face"][0]==0,a
         assert b["face"][0]==0 and b["partner"]["face"][0]>0,b
         assert result[0]["png"]==result[2]["png"],"Expanded duet must seek deterministically"
+        page.locator("#actorCast").select_option("actor-03")
+        page.locator("#partnerCast").select_option("actor-03")
+        info=page.evaluate("FilmWorkActorInfo().last")
+        assert info["mouthRig"]=="transferred" and info["partner"]["mouthRig"]=="transferred"
+        assert not info["nativeMouth"] and not info["partner"]["nativeMouth"]
         page.locator("#actorDuet").select_option("solo")
         assert page.evaluate("FilmWorkActorInfo().last.actorCount")==1
         assert not errors,errors
