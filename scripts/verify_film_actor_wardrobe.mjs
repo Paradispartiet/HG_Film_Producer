@@ -12,6 +12,15 @@ for(const id of ["actor-02","actor-03"]){
  const root=new URL("../public/actors/"+id+"/",import.meta.url),m=JSON.parse(fs.readFileSync(new URL("manifest.json",root)));
  const bytes=Buffer.concat(m.parts.map(p=>fs.readFileSync(new URL(p.file,root)))),g=readGlbJson(bytes),bin=28+bytes.readUInt32LE(12);
  const p=g.meshes[0].primitives[0],head=g.skins[0].joints.findIndex(i=>g.nodes[i].name==="head");
+ // Body clips must never overwrite independently driven mouth, eyelid or expression weights.
+ assert.deepEqual(g.animations.map(a=>a.name).sort(),["idle","run","walk","wave"]);
+ for(const clip of g.animations){
+  assert.equal(clip.channels.length,159,id+" "+clip.name+" body track count");
+  assert(clip.channels.every(c=>["translation","rotation","scale"].includes(c.target.path)),id+" "+clip.name+" writes facial morph weights");
+  const headChannels=clip.channels.filter(c=>g.nodes[c.target.node].name==="head").map(c=>c.target.path).sort();
+  assert.deepEqual(headChannels,["rotation","scale","translation"],id+" "+clip.name+" head tracks");
+ }
+
  function accessor(i){const a=g.accessors[i],v=g.bufferViews[a.bufferView],o=bin+(v.byteOffset||0)+(a.byteOffset||0),n={SCALAR:1,VEC3:3,VEC4:4}[a.type],size={5121:1,5123:2,5126:4}[a.componentType];return {count:a.count,get:(i,k=0)=>{const at=o+i*(v.byteStride||n*size)+k*size;return a.componentType===5121?bytes.readUInt8(at):a.componentType===5123?bytes.readUInt16LE(at):bytes.readFloatLE(at);}};}
  const pos=accessor(p.attributes.POSITION),j=accessor(p.attributes.JOINTS_0),w=accessor(p.attributes.WEIGHTS_0),idx=accessor(p.indices);
  const result=partitionSurface({vertexCount:pos.count,indexCount:idx.count,positionY:i=>pos.get(i,1),indexAt:i=>idx.get(i),headWeight:i=>{let n=0;for(let k=0;k<4;k++)if(j.get(i,k)===head)n+=w.get(i,k);return n;}});
