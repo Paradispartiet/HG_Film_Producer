@@ -116,7 +116,7 @@ export function FilmStudioHub({onClassic,navigate,hasSave,onContinue,savedProjec
   </header>
   <section className="studio-hub-stage" aria-label={ui.labels[index]}>
    <RoomScene room={room}/>
-   <div className="studio-hub-caption"><h1>{ui.labels[index]}</h1><p>{ui.descriptions[index]}</p><button type="button" className="studio-hub-enter" onClick={enter}>{ui.enter} <span aria-hidden="true">→</span></button></div>
+   <div className="studio-hub-caption"><h1>{ui.labels[index]}</h1><p>{ui.descriptions[index]}</p><button type="button" className="studio-hub-enter" onClick={enter}>{ui.enter} <span aria-hidden="true">→</span></button>{room==="set"&&<button type="button" className="studio-hub-actor" onClick={()=>window.location.assign(import.meta.env.BASE_URL+"lighting-game.html?renderer=actor&from=hub")}>{({nb:"Prøv ny skuespiller",en:"Try new actor",fr:"Essayer le nouvel acteur",pt:"Experimentar novo ator"})[language]}</button>}</div>
   </section>
   <nav className="studio-hub-rooms" aria-label={ui.rooms}>{rooms.map((id,i)=><button type="button" key={id} aria-pressed={room===id} onClick={()=>setRoom(id)}>{ui.labels[i]}</button>)}</nav>
   <footer className="studio-hub-bottom">
