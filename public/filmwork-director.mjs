@@ -9,9 +9,11 @@ import {CAMERA_MODES,LENSES,normalizeCamera} from "./filmwork-director-camera.mj
 import {PROPS,MAX_PROPS,normalizeProps,newProp,exampleProps,propFootprint,sceneryWarnings} from "./filmwork-director-scenery.mjs";
 import {captureScene,directorRecipe} from "./filmwork-director-capture.mjs";
 import {TOOLS,viewportPoint,cameraDrag,lineIndex} from "./filmwork-director-interaction.mjs";
+import {sampleScene} from "./filmwork-director-sample.mjs";
 import {mountWorkspace} from "./filmwork-director-workspace.mjs";
 const $=id=>document.getElementById(id);
 let scene;try{scene=loadScene(localStorage);}catch{scene=defaultScene();}
+const requestedSample=sampleScene(new URLSearchParams(location.search).get("sample"));if(requestedSample)scene=requestedSample;
 let selectedProp=null,engine=null,voice=null,compiled=null,playing=false,raf=0,position=0,started=0,last=-Infinity;
 const fields=["title","environment","blocking","light"];const workspace=mountWorkspace();
 function options(select,items){select.replaceChildren(...items.map(i=>new Option(i.label,i.id)));}
@@ -123,4 +125,4 @@ if(workspace){
 }
 
 fill();
-try{engine=await create($("preview"),{expanded:true});$("play").disabled=false;$("capture").disabled=false;$("status").textContent="Klar · eksperimentell 3D";draw();}catch(e){$("status").textContent="3D-visning utilgjengelig: "+e.message;}
+try{engine=await create($("preview"),{expanded:true});$("play").disabled=false;$("capture").disabled=false;$("status").textContent=requestedSample?"Prøvescene · ikke lagret":"Klar · eksperimentell 3D";draw();}catch(e){$("status").textContent="3D-visning utilgjengelig: "+e.message;}

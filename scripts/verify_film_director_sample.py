@@ -1,0 +1,103 @@
+from pathlib import Path
+import io, wave, math, struct, json, subprocess, shutil
+from playwright.sync_api import sync_playwright, expect
+out=Path("lighting-game-browser-artifacts")/"sample-film"
+out.mkdir(parents=True,exist_ok=True)
+base="http://127.0.0.1:4173/HG_Film_Producer/"
+# Synthetic dialogue test signal, NOT spoken words.
+def role_audio(role):
+    b=io.BytesIO()
+    windows={"A":[(0,2.5),(5,7),(9,11.5)],"B":[(2.5,5),(7,9),(11.5,14)]}[role]
+    rate=16000
+    with wave.open(b,"wb") as w:
+        w.setnchannels(1);w.setsampwidth(2);w.setframerate(rate)
+        w.writeframes(b"".join(struct.pack("<h",int(6000*math.sin(2*math.pi*(220 if role=="A" else 330)*i/rate)*(.6+.4*math.sin(2*math.pi*4*i/rate))) if any(a<=i/rate<b for a,b in windows) else 0) for i in range(rate*14)))
+    return b.getvalue()
+with sync_playwright() as p:
+    with p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]) as browser:
+        page=browser.new_page(viewport={"width":1194,"height":834},has_touch=True,accept_downloads=True)
+        errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto(base+"production-studio.html")
+        page.get_by_role("link",name="Scene 1 · Leiligheten").click()
+        expect(page.locator("#capture")).to_be_enabled(timeout=120000)
+        assert page.evaluate("FilmWorkDirectorInfo().duration")==7
+        assert page.evaluate("localStorage.getItem('filmwork-director-v1')")==None
+        page.locator("#seek").fill("3.2")
+        assert page.evaluate("FilmWorkDirectorInfo().render.cinematicLook.look")=="warm"
+        page.screenshot(path=str(out/"scene-1.png"))
+        page.locator("#capture").click()
+        expect(page.locator("#toEditor")).to_be_visible()
+        first=page.evaluate("JSON.parse(localStorage.getItem('filmwork-takes-v1'))[0].id")
+        page.goto(base+"director-studio.html?sample=2")
+        expect(page.locator("#capture")).to_be_enabled(timeout=120000)
+        page.locator("#seek").fill("3")
+        assert page.evaluate("FilmWorkDirectorInfo().render.model")=="actor-03"
+        assert page.evaluate("FilmWorkDirectorInfo().render.mouthRig")=="transferred"
+        assert page.evaluate("FilmWorkDirectorInfo().render.cinematicLook.look")=="cool"
+        page.screenshot(path=str(out/"scene-2.png"))
+        page.locator("#capture").click()
+        second=page.evaluate("JSON.parse(localStorage.getItem('filmwork-takes-v1'))[1].id")
+        page.locator("#toEditor").click()
+        for _ in range(3): page.locator("#remove").click()
+        for take in [first,second]:
+            page.locator("#takeSource").select_option(take)
+            page.locator("#addTake").click()
+        page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+        assert page.evaluate("FilmWorkEditorInfo().duration")==14
+        page.locator("#seek").fill("9.3")
+        assert page.evaluate("FilmWorkEditorInfo().directorLast.model")=="actor-03"
+        page.screenshot(path=str(out/"edit.png"))
+        page.goto(base+"editing-room.html?room=sound")
+        page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+        page.locator("#master").fill("70")
+        page.locator("#roomLevel").fill("25")
+        assert page.evaluate("JSON.parse(localStorage.getItem('filmwork-sound-pilot-v1')).master")==.7
+        page.goto(base+"editing-room.html?room=cinema")
+        page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+        page.locator("#recordDialogue summary").click()
+        expect(page.locator("#recordFileA")).to_be_enabled()
+        for role in ["A","B"]:
+            page.locator("#recordFile"+role).set_input_files({"name":role+"-test.wav","mimeType":"audio/wav","buffer":role_audio(role)})
+            page.wait_for_function("r=>FilmWorkRecordedInfo()[r]?.duration===14",arg=role)
+            expect(page.locator("#saveDialogue")).to_be_enabled()
+        page.locator("#saveDialogue").click()
+        expect(page.locator("#recordStatus")).to_contain_text("Dialog lagret lokalt")
+        page.reload()
+        page.wait_for_function("FilmWorkEditorInfo().directorReady && FilmWorkRecordedInfo().A?.duration===14 && FilmWorkRecordedInfo().B?.duration===14",timeout=120000)
+        page.locator("#seek").fill("9.5")
+        assert page.evaluate("FilmWorkEditorInfo().directorLast.mouthSource")=="recorded-amplitude"
+        assert page.evaluate("FilmWorkEditorInfo().directorLast.mouthInput.A")>0
+        page.locator("#seek").fill("0")
+        page.locator("#play").click()
+        expect(page.locator("#deliverFilm")).to_be_visible(timeout=60000)
+        page.locator("#exportFilm").click()
+        try: expect(page.locator("#videoDownload")).to_be_visible(timeout=90000)
+        except AssertionError:
+            print("SAMPLE EXPORT STATUS:",page.locator("#exportStatus").inner_text(),flush=True)
+            raise
+        with page.expect_download() as dl: page.locator("#videoDownload").click()
+        file=out/("den-siste-nokkelen"+Path(dl.value.suggested_filename).suffix)
+        dl.value.save_as(file)
+        assert file.stat().st_size>1000
+        probe=shutil.which("ffprobe")
+        assert probe,"ffprobe is required for independent media verification"
+        metadata=json.loads(subprocess.check_output([probe,"-v","error","-show_streams","-show_format","-of","json",str(file)]))
+        video=next(s for s in metadata["streams"] if s["codec_type"]=="video")
+        audio=next(s for s in metadata["streams"] if s["codec_type"]=="audio")
+        assert (video["width"],video["height"])==(480,270)
+        assert int(audio["sample_rate"])>0
+        frames=json.loads(subprocess.check_output([probe,"-v","error","-select_streams","v:0","-count_frames","-show_entries","stream=nb_read_frames","-of","json",str(file)]))
+        assert int(frames["streams"][0]["nb_read_frames"])>=12,frames
+        (out/"media-probe.json").write_text(json.dumps(metadata,indent=2))
+        page.locator("#deliverFilm").click()
+        expect(page.locator("#brief")).to_have_value("free-film")
+        page.locator("#title").fill("Den siste nøkkelen")
+        expect(page.locator("#deliver")).to_be_enabled()
+        page.locator("#deliver").click()
+        expect(page.locator("#filmTitle")).to_have_text("Den siste nøkkelen")
+        expect(page.locator("#progress")).to_have_text("0 / 3")
+        page.locator("#watch").click()
+        page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+        assert page.evaluate("FilmWorkEditorInfo().duration")==14
+        assert not errors,errors
+        print("PASS complete two-scene sample production, audio/video file, free-film archive",file.name,file.stat().st_size,flush=True)

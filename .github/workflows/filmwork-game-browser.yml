@@ -104,6 +104,7 @@ jobs:
       - run: node scripts/verify_film_director_camera.mjs
       - run: node scripts/verify_film_director_look.mjs
       - run: node scripts/verify_film_director_interaction.mjs
+      - run: node scripts/verify_film_director_sample.mjs
       - run: node scripts/verify_film_director_scenery.mjs
       - run: node scripts/verify_film_director_capture.mjs
       - run: node scripts/verify_film_director_export.mjs
@@ -131,6 +132,7 @@ jobs:
           casting_status=0
           director_status=0
           workspace_status=0
+          sample_status=0
           export_status=0
           production_hub_status=0
           recorded_dialogue_status=0
@@ -149,7 +151,8 @@ jobs:
           python scripts/verify_film_director_production.py || production_hub_status=$?
           python scripts/verify_film_director_recorded_dialogue.py || recorded_dialogue_status=$?
           python scripts/verify_film_director_microphone.py || mic_status=$?
-          test "$hub_status" -eq 0 && test "$editing_status" -eq 0 && test "$sound_status" -eq 0 && test "$production_status" -eq 0 && test "$portfolio_status" -eq 0 && test "$actor_status" -eq 0 && test "$review_status" -eq 0 && test "$casting_status" -eq 0 && test "$director_status" -eq 0 && test "$workspace_status" -eq 0 && test "$export_status" -eq 0 && test "$production_hub_status" -eq 0 && test "$recorded_dialogue_status" -eq 0 && test "$mic_status" -eq 0
+          python scripts/verify_film_director_sample.py || sample_status=$?
+          test "$hub_status" -eq 0 && test "$editing_status" -eq 0 && test "$sound_status" -eq 0 && test "$production_status" -eq 0 && test "$portfolio_status" -eq 0 && test "$actor_status" -eq 0 && test "$review_status" -eq 0 && test "$casting_status" -eq 0 && test "$director_status" -eq 0 && test "$workspace_status" -eq 0 && test "$export_status" -eq 0 && test "$production_hub_status" -eq 0 && test "$recorded_dialogue_status" -eq 0 && test "$mic_status" -eq 0 && test "$sample_status" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:

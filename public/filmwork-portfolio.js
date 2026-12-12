@@ -7,10 +7,13 @@ const briefs=Object.freeze([
  {id:"intimacy",title:"Et stille øyeblikk",description:"Fortell om nærhet eller avstand uten dialog.",environment:1,minTakes:2},
  {id:"anticipation",title:"Bak døren",description:"Bygg spenning gjennom utsnitt, rytme og lyd.",environment:2,minTakes:2}
 ]);
+const freeBrief=Object.freeze({id:"free-film",title:"Fri filmproduksjon",description:"Lever en selvstendig regissert film. Lydfiler og eksportert video beholdes separat.",environment:null,minTakes:1});
+const allBriefs=Object.freeze([...briefs,freeBrief]);
 function evidence(clips,takes,mix,screened,briefId){
  const model=root.FilmWorkEditing,source=root.FilmWorkTakes;
  const clean=source.normalize(takes),ids=new Set(clips.map(c=>c.source)),used=clean.filter(t=>ids.has(t.id));
- const brief=briefs.find(b=>b.id===briefId),duration=model.duration(clips);
+ const brief=allBriefs.find(b=>b.id===briefId),duration=model.duration(clips);
+ if(briefId===freeBrief.id){const directed=used.filter(t=>t.director);return {own:used.length,duration,shots:0,matching:directed.length,checks:{capture:directed.length>=1,edit:duration>=2&&duration<=480&&clips.length>=1,sound:!!mix,screened:screened===true}};}
  const matching=used.filter(t=>!t.director&&t.recipe.environment===brief?.environment);
  const own=used.length,shots=new Set(matching.map(t=>t.recipe.shot)).size;
  return {own,duration,shots,matching:matching.length,checks:{capture:!!brief&&matching.length>=brief.minTakes,edit:!!brief&&shots>=2&&duration>=4&&duration<=24,sound:!!mix,screened:screened===true}};
@@ -23,7 +26,7 @@ function signature(clips,takes,mix){
 function snapshot({id,title,briefId,clips,takes,mix,screened,createdAt,careerProjectId}){
  if(typeof id!=="string"||!/^film-[a-z0-9-]{1,70}$/.test(id))throw Error("Ugyldig film-ID");
  if(typeof title!=="string"||!title.trim()||title.trim().length>60)throw Error("Gi filmen en tittel på 1–60 tegn.");
- const b=briefs.find(b=>b.id===briefId);if(!b)throw Error("Velg et regioppdrag.");
+ const b=allBriefs.find(b=>b.id===briefId);if(!b)throw Error("Velg et regioppdrag.");
  const model=root.FilmWorkEditing;
  const valid=model.validate(clips,takes);
  const used=root.FilmWorkTakes.normalize(takes).filter(t=>valid.some(c=>c.source===t.id));
@@ -50,5 +53,5 @@ function deliver(storage,film){
  storage.setItem(KEY,JSON.stringify([...list,film]));return film;
 }
 function progress(films){const completed=briefs.filter(b=>films.some(f=>f.briefId===b.id)).map(b=>b.id);return {completed,total:briefs.length,films:films.length};}
-root.FilmWorkPortfolio={KEY,LIMIT,briefs,evidence,signature,snapshot,read,deliver,progress};
+root.FilmWorkPortfolio={KEY,LIMIT,briefs,allBriefs,freeBrief,evidence,signature,snapshot,read,deliver,progress};
 })(typeof window!=="undefined"?window:globalThis);
