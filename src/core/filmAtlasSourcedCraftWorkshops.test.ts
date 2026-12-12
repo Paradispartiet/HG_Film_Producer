@@ -4,7 +4,7 @@ import { getNorwegianSoundLab, soundLabSamples, soundLabWav, soundLabCueStart, S
 import { getNorwegianEditingLab, ORIGINAL_EDIT, moveEditingShot, editingOrderKey, DEFAULT_EDITING_DURATIONS, changeEditingDuration, editingTimeline, editingTotalDuration, editingShotAtTime } from "./norwegianCanonEditingLab.js";
 import { getNorwegianLightLab, lightLabScene } from "./norwegianCanonLightLab.js";
 import { getNorwegianCameraLab, cameraLabScene } from "./norwegianCanonCameraLab.js";
-import { getNorwegianVisualLab, clampVisualLabFrame, motionPosition, timingState, VISUAL_LAB_FRAME_COUNT } from "./norwegianCanonVisualLab.js";
+import { getNorwegianVisualLab, clampVisualLabFrame, motionPosition, timingState, VISUAL_LAB_FRAME_COUNT, VISUAL_LAB_PLAYBACK_RATES, visualLabAdvance, visualLabFrameDuration } from "./norwegianCanonVisualLab.js";
 import { norwegianCanonPracticalExercises, getNorwegianCanonPracticalExercise } from "../ui/data/norwegianCanonPracticalExercises.js";
 import { norwegianCanonSourceWorkshops } from "../ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.js";
 import assert from "node:assert/strict";
@@ -2904,4 +2904,16 @@ test("Editing rhythm follows shot identity, with exact time boundaries and bound
  for(let i=0;i<20;i++)d=changeEditingDuration(d,"c",1);
  assert.equal(d.c,4000);assert.equal(changeEditingDuration(d,"c",1),d);
  assert.equal(original.a,1500);
+});
+
+test("Animation playback shows twelve discrete frames at each selected rate and stops or loops correctly",()=>{
+ assert.deepEqual(VISUAL_LAB_PLAYBACK_RATES,[2,4,8]);
+ for(const rate of VISUAL_LAB_PLAYBACK_RATES){
+   let frame=0;const seen=[frame];
+   for(let i=0;i<11;i++){const next=visualLabAdvance(frame,false);assert.equal(next.finished,false);frame=next.frame;seen.push(frame);}
+   assert.deepEqual(seen,Array.from({length:12},(_,i)=>i));
+   assert.deepEqual(visualLabAdvance(frame,false),{frame:11,finished:true});
+   assert.deepEqual(visualLabAdvance(frame,true),{frame:0,finished:false});
+   assert.equal(visualLabFrameDuration(rate)*12,12000/rate);
+ }
 });
