@@ -11,7 +11,9 @@
         "https://viaplay.no/store/rosetta-1999",
         "https://tvguide-web.lab.vg.no/film/rosetta"
       ],
-      "note": "Viaplay 49 NOK, Norwegian subtitles; SF Anytime URL not retrievable."
+      "note": "Viaplay 49 NOK, Norwegian subtitles; SF Anytime URL not retrievable.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_kes_1969",
@@ -22,7 +24,9 @@
         "https://tv.apple.com/no/movie/kes/umc.cmc.748tgzbuwa8ov97bcz1z6ekqd",
         "https://tvguide.vg.no/film/kes"
       ],
-      "note": "Apple Norway Norwegian subtitles; VG and PlayPilot list rental; provider uses 1970 local release."
+      "note": "Apple Norway Norwegian subtitles; VG and PlayPilot list rental; provider uses 1970 local release.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_the_spirit_of_the_beehive_1973",
@@ -33,7 +37,9 @@
         "https://tv.apple.com/no/movie/the-spirit-of-the-beehive/umc.cmc.748htwh42oa7gaehzfmdx8ta1",
         "https://sofatid.no/t/film/4495"
       ],
-      "note": "Apple Norway English subtitles only, Sofatid and Ztrem corroborate Norwegian rental/purchase."
+      "note": "Apple Norway English subtitles only, Sofatid and Ztrem corroborate Norwegian rental/purchase.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_amarcord_1973",
@@ -655,7 +661,9 @@
       "urls": [
         "https://www.teliaplay.no/movie/m-all-24127172"
       ],
-      "note": "Exact Norwegian Telia title, login but no price/subscription entitlement shown."
+      "note": "Exact Norwegian Telia title, login but no price/subscription entitlement shown.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_traffic_in_souls_1913",
@@ -1436,7 +1444,9 @@
         "https://tvguide.vg.no/film/flaaklypa-grand-prix",
         "https://www.playpilot.com/no/movie/fl%C3%A5klypa-grand-prix-pptiDdf/"
       ],
-      "note": "SF Norway 88-minute 1975 film from NOK 49, Norwegian audio listed, no subtitle listing in retrieved page. Two Norwegian guides corroborate paid offer; no playback tested."
+      "note": "SF Norway 88-minute 1975 film from NOK 49, Norwegian audio listed, no subtitle listing in retrieved page. Two Norwegian guides corroborate paid offer; no playback tested.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_cria_cuervos_1976",
@@ -1488,7 +1498,9 @@
         "https://tvguide-web.lab.vg.no/medvirkende/vibeke-loekkeberg",
         "https://www.filmweb.no/streamingguide/film/90922"
       ],
-      "note": "SF Norway identifies Loperjenten, 1981, 110 minutes, NOK 49, Norwegian audio and English/Norwegian subtitles. VG lists same provider and title. Playback not tested."
+      "note": "SF Norway identifies Loperjenten, 1981, 110 minutes, NOK 49, Norwegian audio and English/Norwegian subtitles. VG lists same provider and title. Playback not tested.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_yol_1982",
@@ -2074,7 +2086,9 @@
         "https://www.isuma.tv/atanarjuat/facts-glance",
         "https://www.isuma.tv/iu/movies/atanarjuat-the-fast-runner?cp=&pp=sdstream"
       ],
-      "note": "Kinema lists 172-minute 2001 feature rental $4.99, worldwide except Canada, until 2028-01-01; Norway included by explicit territorial terms. Producer confirms 172-minute original. Isuma alternate 161-minute version requires rental/purchase; do not count as free. Norwegian subtitles and actual playback unverified."
+      "note": "Kinema lists 172-minute 2001 feature rental $4.99, worldwide except Canada, until 2028-01-01; Norway included by explicit territorial terms. Producer confirms 172-minute original. Isuma alternate 161-minute version requires rental/purchase; do not count as free. Norwegian subtitles and actual playback unverified.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_ghost_world_2001",
@@ -2357,7 +2371,9 @@
       "urls": [
         "https://www.netflix.com/no/title/81476453"
       ],
-      "note": "Norwegian Netflix page for Hindi version explicitly unavailable; other editions remain unverified."
+      "note": "Norwegian Netflix page for Hindi version explicitly unavailable; other editions remain unverified.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_tori_and_lokita_2022",
@@ -2367,7 +2383,9 @@
       "urls": [
         "https://play.google.com/store/movies/details/Tori_og_Lokita?hl=no&id=UgCHAgz5xTI.P"
       ],
-      "note": "Google Play metadata lists Danish subtitles and no local price in retrieved page; Norwegian offer not established."
+      "note": "Google Play metadata lists Danish subtitles and no local price in retrieved page; Norwegian offer not established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_godzilla_minus_one_2023",
@@ -2379,7 +2397,9 @@
         "https://www.netflix.com/no-en/title/81767635",
         "https://qr.netflix.com/no-en/title/81767635"
       ],
-      "note": "Norwegian localized Netflix page and QR page explicitly unavailable; alternate metadata lists Norwegian subtitles without clear entitlement. Do not count subtitle metadata as playable."
+      "note": "Norwegian localized Netflix page and QR page explicitly unavailable; alternate metadata lists Norwegian subtitles without clear entitlement. Do not count subtitle metadata as playable.",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_nickel_boys_2024",
@@ -2469,7 +2489,9 @@
         "https://www.amchimovie.com/no/movies/court",
         "https://www.primevideo.com/-/nb/detail/0RC7RRC6PE2EW4OR2G5LU1VSFQ"
       ],
-      "note": "Norway guide checked September 15 lists no offer for correct director; Prime USD price and 2018 catalogue date do not establish Norway entitlement."
+      "note": "Norway guide checked September 15 lists no offer for correct director; Prime USD price and 2018 catalogue date do not establish Norway entitlement.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_horse_money_2014",
@@ -2481,7 +2503,9 @@
         "https://watch.plex.tv/no/movie/horse-money",
         "https://www.netflix.com/title/80019100"
       ],
-      "note": "Guide indicates broad MUBI distribution, direct Norway title offer not established; Plex USD and foreign services, Netflix unavailable."
+      "note": "Guide indicates broad MUBI distribution, direct Norway title offer not established; Plex USD and foreign services, Netflix unavailable.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_drifters_2015",
@@ -2492,7 +2516,9 @@
         "https://watch.plex.tv/en-GB/movie/drifters-2015-1?context.unit=HC",
         "https://www.sinekatalog.com/films/drifters-2015.html"
       ],
-      "note": "Correct Peter Gronlund title identified; no available locations on retrieved Plex page and no verified Norwegian offer."
+      "note": "Correct Peter Gronlund title identified; no available locations on retrieved Plex page and no verified Norwegian offer.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_marlina_the_murderer_in_four_acts_2017",
@@ -2514,7 +2540,9 @@
       "urls": [
         "https://www.filmweb.no/streamingguide/film/67496"
       ],
-      "note": "Norwegian Filmweb reports no stream; 2018 catalogue year but director and original title match."
+      "note": "Norwegian Filmweb reports no stream; 2018 catalogue year but director and original title match.",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_an_elephant_sitting_still_2018",
@@ -2525,7 +2553,9 @@
         "https://www.filmweb.no/streamingguide/film/91543",
         "https://atlasflix.com/title/an-elephant-sitting-still"
       ],
-      "note": "Filmweb reports no offer; international guide updated December 7 excludes Norway."
+      "note": "Filmweb reports no offer; international guide updated December 7 excludes Norway.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_long_days_journey_into_night_2018",
@@ -2536,7 +2566,9 @@
         "https://www.primevideo.com/-/nb/detail/0M2D1PBYXDXE401IPDFD7I5W8S?tr=de",
         "https://www.primevideo.com/-/nb/region/na/detail/0M2D1PBYXDXE401IPDFD7I5W8S"
       ],
-      "note": "Bi Gan film unavailable in retrieved region; alternate North America URL lists USD, not Norway entitlement."
+      "note": "Bi Gan film unavailable in retrieved region; alternate North America URL lists USD, not Norway entitlement.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_leaving_neverland_2019",
@@ -2586,7 +2618,9 @@
         "https://www.playpilot.com/no/movie/gjenf%C3%B8delse-pptii0M9I/",
         "https://www.filmweb.no/film/EDI20250733"
       ],
-      "note": "Correct Bi Gan film, Norwegian title Gjenfodelse. Apple Norway lists Mandarin audio and Norwegian subtitles; PlayPilot Norway corroborates rental/purchase. Price and account playback not verified. No free route established."
+      "note": "Correct Bi Gan film, Norwegian title Gjenfodelse. Apple Norway lists Mandarin audio and Norwegian subtitles; PlayPilot Norway corroborates rental/purchase. Price and account playback not verified. No free route established.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
     {
       "id": "scenario_city_lights_1931",
@@ -3452,6 +3486,268 @@
         "https://www.streamwhere.online/movie/movie-133919-scenes-from-a-marriage"
       ],
       "note": "Norwegian guide explicitly reports no free option, paid subscription and rental. Regional guide lists free Cineasterna in Sweden and Finland, not Norway. 1974 theatrical cut, not series."
+    },
+    {
+      "id": "scenario_rumble_fish_1983",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/232",
+        "https://filmklubb.no/film/rumble-fish/"
+      ],
+      "note": "Norwegian guide lists paid only; film club charges for screening licence. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_never_rarely_sometimes_always_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://tvguide.vg.no/film/never-rarely-sometimes-always",
+        "https://www.primevideo.com/-/nb/detail/0KN80S60JYMDRKSS6YQD6NZK3G"
+      ],
+      "note": "VG lists paid; Prime says free but USD disc price, Norwegian entitlement unverified. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_broker_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmsok.no/film/broker-2022/"
+      ],
+      "note": "Guide checked 30 November lists only paid offers. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_reprise_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmsok.no/film/reprise-2006/"
+      ],
+      "note": "Norwegian guide checked 28 November lists paid only. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_russian_ark_2002",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://tvguide.vg.no/film/russian-ark"
+      ],
+      "note": "VG lists paid rental only. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_young_mothers_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://tvguide.vg.no/film/unge-moedre-2"
+      ],
+      "note": "Correct Dardenne film, not reality series; paid offers. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_hiroshima_mon_amour_1959",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://europeanscreen.com/titles/hiroshima-mon-amour/",
+        "https://tvguide-web.lab.vg.no/film/hiroshima-mon-amour",
+        "https://semerfilm.no/movie/5544"
+      ],
+      "note": "Cineasterna guide lead; exact Norwegian loan link unresolved. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_piano_1993",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmsok.no/film/the-piano-1993/",
+        "https://sofatid.no/t/film/713",
+        "https://semerfilm.no/movie/713",
+        "https://wherefree.online/movie/713-the-piano/norway"
+      ],
+      "note": "Multiple guides list Cineasterna and Rakuten free/ads; Sofatid classifies as subscription; direct access unverified. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_truman_show_1998",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmsok.no/film/the-truman-show-1998/"
+      ],
+      "note": "Guide checked October 31 lists paid only. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_back_to_the_future_1985",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmsok.no/sjanger/komedie/",
+        "https://filmsok.no/sjanger/eventyr/"
+      ],
+      "note": "December 10 genre guide lists paid subscriptions only. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_blade_runner_1982",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmsok.no/sjanger/thriller/"
+      ],
+      "note": "December 10 genre guide lists Prime only. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_pulp_fiction_1994",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmsok.no/sjanger/krim/",
+        "https://filmsok.no/sjanger/thriller/"
+      ],
+      "note": "December 9–10 guides list Viaplay and Strim. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_forrest_gump_1994",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmsok.no/sjanger/komedie/",
+        "https://filmsok.no/sjanger/drama/"
+      ],
+      "note": "December 10 guides list paid services. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_terminator_1984",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/218"
+      ],
+      "note": "Norwegian title guide explicitly reports no free access. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_social_network_2010",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/37799"
+      ],
+      "note": "Norwegian title guide explicitly reports no free access. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_aliens_1986",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/679"
+      ],
+      "note": "Norwegian title guide explicitly reports no free access. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_brokeback_mountain_2005",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/142"
+      ],
+      "note": "Norwegian title guide explicitly reports no free access. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_matrix_1999",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/603"
+      ],
+      "note": "Norwegian title guide explicitly reports no free access. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_dunkirk_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/374720"
+      ],
+      "note": "Norwegian title guide explicitly reports no free access. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_titanic_1997",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/597"
+      ],
+      "note": "Norwegian title guide explicitly reports no free access. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_toy_story_1995",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/862"
+      ],
+      "note": "Norwegian title guide explicitly reports no free access. Existing registered paid route retained; not a comprehensive absence finding."
     }
   ]
 }
