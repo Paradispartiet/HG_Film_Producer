@@ -1,0 +1,66 @@
+import * as THREE from "three";
+import {GLTFLoader} from "./vendor/three-r180/loaders/GLTFLoader.js";
+import {ACTOR_IDS,loadActorBytes,applyNativeMouth} from "./filmwork-actor-assets.mjs";
+const el=id=>document.getElementById(id);
+const ui={canvas:el("preview"),actor:el("actor"),clip:el("clip"),phase:el("phase"),mouth:el("mouth"),angle:el("angle"),framing:el("framing"),status:el("status"),play:el("play"),info:el("info")};
+let renderer, current=null, loading=false, generation=0, playing=false, raf=0, lastTime=0;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x202831);
+const camera=new THREE.PerspectiveCamera(35,1,.01,30);
+const key=new THREE.DirectionalLight(0xffe4d0,3);key.position.set(-2,3,4);scene.add(key);
+const fill=new THREE.DirectionalLight(0xc3d9ff,1.3);fill.position.set(3,2,2);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xffd9a0,2);rim.position.set(0,2,-3);scene.add(rim,new THREE.HemisphereLight(0xe6edff,0x51433a,1.4));
+function release(model){
+ const seen=new Set(),dispose=x=>{if(x&&!seen.has(x)){seen.add(x);x.dispose?.();}};
+ model.traverse(o=>{if(o.isSkinnedMesh)dispose(o.skeleton);if(o.isMesh){dispose(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m))if(v?.isTexture)dispose(v);dispose(m);}}});
+}
+function stop(){playing=false;cancelAnimationFrame(raf);ui.play.textContent="Spill av";ui.play.setAttribute("aria-pressed","false");}
+function removeCurrent(){if(!current)return;current.mixer.stopAllAction();current.mixer.uncacheRoot(current.model);scene.remove(current.model);release(current.model);current=null;}
+function resize(){if(!renderer)return;const w=Math.max(1,ui.canvas.clientWidth),h=Math.max(1,ui.canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+function draw(){
+ if(!current||!renderer||loading)return;
+ const {model,mixer,clips,head,bounds,height,manifest,meshes}=current;
+ const clip=clips.get(ui.clip.value);if(!clip)return;
+ const phase=Number(ui.phase.value),mouth=Number(ui.mouth.value);
+ mixer.stopAllAction();const action=mixer.clipAction(clip);action.reset().setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();mixer.setTime(phase*clip.duration);
+ for(const mesh of meshes)applyNativeMouth(mesh,mouth);
+ model.updateMatrixWorld(true);
+ const full=manifest.id==="actor-01"&&ui.framing.value==="full";
+ const target=full?bounds.getCenter(new THREE.Vector3()):head.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,height*.047,0));
+ const distance=full?height*1.9:height*.36,angle=Number(ui.angle.value)*Math.PI/180;
+ camera.position.set(target.x+Math.sin(angle)*distance,target.y,target.z+Math.cos(angle)*distance);camera.lookAt(target);
+ renderer.render(scene,camera);
+}
+function controls(enabled){
+ for(const e of [ui.clip,ui.phase,ui.angle,ui.play])e.disabled=!enabled;
+ ui.mouth.disabled=!enabled||!current?.capabilities.nativeMouthMorph;
+ ui.framing.disabled=!enabled||current?.manifest.id!=="actor-01";
+}
+async function select(id){
+ stop();const token=++generation;loading=true;controls(false);ui.status.textContent="Laster "+id+" …";ui.info.textContent="";
+ removeCurrent();if(renderer)renderer.clear();
+ let model;
+ try{
+  if(!renderer){renderer=new THREE.WebGLRenderer({canvas:ui.canvas,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;resize();}
+  const {manifest,bytes,root,capabilities}=await loadActorBytes(id);
+  const gltf=await new GLTFLoader().parseAsync(bytes.buffer,root.href);model=gltf.scene;
+  if(token!==generation){release(model);return;}
+  const meshes=[];model.traverse(o=>{if(o.isSkinnedMesh){meshes.push(o);o.frustumCulled=false;}});
+  if(meshes.length!==manifest.meshes||meshes.some(m=>m.skeleton.bones.length!==manifest.joints))throw Error("Skjelett avviker fra manifestet");
+  model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),height=bounds.max.y-bounds.min.y;
+  if(!Number.isFinite(height)||height<.8||height>3)throw Error("Uventet modellhøyde");
+  const head=meshes[0].skeleton.bones.find(b=>b.name==="head");if(!head)throw Error("Mangler hodeledd");
+  const clips=new Map(gltf.animations.map(c=>[c.name,c]));if(!clips.has("idle"))throw Error("Mangler hvileanimasjon");
+  current={model,manifest,capabilities,meshes,head,bounds,height,clips,mixer:new THREE.AnimationMixer(model)};scene.add(model);
+  ui.clip.replaceChildren(...[...clips.keys()].map(n=>new Option(({idle:"Hvile",glance:"Blikk",recoil:"Reaksjon",run:"Løp",walk:"Gange",wave:"Vinke"})[n]||n,n)));
+  ui.clip.value="idle";ui.phase.value="0";ui.mouth.value="0";ui.angle.value="0";ui.framing.value="face";
+  ui.info.textContent=manifest.joints+" ledd · "+meshes.length+" skinnede mesh · "+clips.size+" animasjoner · "+(capabilities.nativeMouthMorph?"Anatomisk munnform":"Ingen anatomisk munnform")+" · "+(capabilities.hasSeparateSuit?"Separat kostyme":"Bekledning må kontrolleres");
+  loading=false;controls(true);draw();ui.status.textContent="Klar for modellprøve";
+ }catch(e){if(token!==generation){if(model)release(model);return;}if(current)removeCurrent();else if(model)release(model);loading=false;controls(false);ui.status.textContent="Modellen kunne ikke vises: "+e.message;}
+}
+ui.actor.addEventListener("change",()=>select(ui.actor.value));
+for(const e of [ui.clip,ui.phase,ui.mouth,ui.angle,ui.framing])e.addEventListener("input",()=>{stop();draw();});
+ui.play.addEventListener("click",()=>{if(playing){stop();return;}if(!current)return;playing=true;ui.play.textContent="Pause";ui.play.setAttribute("aria-pressed","true");lastTime=performance.now();const tick=t=>{if(!playing||!current)return;const clip=current.clips.get(ui.clip.value);ui.phase.value=(Number(ui.phase.value)+(t-lastTime)/1000/Math.max(.01,clip.duration))%1;lastTime=t;draw();raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);});
+new ResizeObserver(()=>{resize();draw();}).observe(ui.canvas);
+window.addEventListener("pagehide",()=>{generation++;stop();removeCurrent();renderer?.dispose();});
+window.FilmWorkActorReviewInfo=()=>current&&!loading?{id:current.manifest.id,joints:current.manifest.joints,meshes:current.meshes.length,clips:[...current.clips.keys()],mouth:current.meshes.map(m=>m.morphTargetInfluences?.[m.morphTargetDictionary?.mouthOpen]??null),capabilities:current.capabilities}:null;
+const initial=new URLSearchParams(location.search).get("actor");ui.actor.value=ACTOR_IDS.includes(initial)?initial:"actor-01";select(ui.actor.value);

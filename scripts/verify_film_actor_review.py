@@ -1,0 +1,56 @@
+"""Experimental actor review: load all real GLBs and inspect Chromium output."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+out=Path("lighting-game-browser-artifacts")/"actor-review"
+out.mkdir(parents=True,exist_ok=True)
+base="http://127.0.0.1:4173/HG_Film_Producer/"
+with sync_playwright() as p:
+    with p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]) as browser:
+        page=browser.new_page(viewport={"width":1194,"height":834},has_touch=True)
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto(base+"actor-review.html")
+        frames=[]
+        def ready(id):
+            page.wait_for_function("(id)=>window.FilmWorkActorReviewInfo?.()?.id===id",arg=id,timeout=120000)
+            expect(page.locator("#status")).to_have_text("Klar for modellprøve",timeout=120000)
+        def pixels():
+            return page.locator("#preview").evaluate("(c)=>c.toDataURL()")
+        for index in range(1,4):
+            id=f"actor-0{index}"
+            page.locator("#actor").select_option(id)
+            ready(id)
+            info=page.evaluate("FilmWorkActorReviewInfo()")
+            assert info["joints"]==53 and info["meshes"]==(3 if index==1 else 1),info
+            assert info["clips"]==(["idle","glance","recoil"] if index==1 else ["idle","run","walk","wave"]),info
+            frames.append(pixels())
+            page.screenshot(path=str(out/f"{id}-face.png"))
+            if index==1:
+                expect(page.locator("#framing")).to_be_enabled()
+                page.locator("#framing").select_option("full")
+                page.screenshot(path=str(out/f"{id}-full.png"))
+                page.locator("#framing").select_option("face")
+            else:
+                expect(page.locator("#framing")).to_be_disabled()
+            if index==2:
+                expect(page.locator("#mouth")).to_be_enabled()
+                page.locator("#mouth").fill("0.8")
+                assert abs(page.evaluate("FilmWorkActorReviewInfo().mouth[0]")-.8)<.001
+                assert pixels()!=frames[-1],"Native mouth morph must change rendered pixels"
+                page.screenshot(path=str(out/f"{id}-mouth.png"))
+                page.locator("#mouth").fill("0")
+                assert pixels()==frames[-1],"Native mouth reset must be deterministic"
+            else:
+                expect(page.locator("#mouth")).to_be_disabled()
+            before=pixels()
+            page.locator("#angle").fill("35")
+            assert pixels()!=before,"Camera angle must change rendered pixels"
+            page.locator("#clip").select_option("glance" if index==1 else "wave")
+            page.locator("#phase").fill("0.65")
+            page.screenshot(path=str(out/f"{id}-animation.png"))
+        assert len(set(frames))==3,"Three different actor frames required"
+        page.locator("#actor").select_option("actor-01")
+        ready("actor-01")
+        assert pixels()==frames[0],"Reloading the initial actor must restore the initial frame"
+        assert not errors,errors
+        print("PASS all three actual actor meshes, camera, native mouth control and actor switching",flush=True)
