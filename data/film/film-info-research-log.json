@@ -8035,7 +8035,7 @@
       "note": "Norway PlayPilot lists rental/purchase for 161-minute Kleber Mendonca Filho 2025 film. Showlabs lists Kanopy alongside US services, no Norwegian library entitlement established. Filmklubb Norwegian subtitles apply to DCP, not streaming. Existing paid routes retained."
     },
     {
-      "id": "scenario_jeanne_dielman_1975",
+      "id": "scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975",
       "market": "no",
       "reviewedOn": "2026-12-12",
       "outcome": "lead",
@@ -8103,6 +8103,139 @@
         "https://semerfilm.no/movie/44479"
       ],
       "note": "Prime identifies Cheryl Dunye's 84-minute edition dated 1997, unavailable on retrieved page. Norway guide lists MUBI subscription and Eye rental, no direct local entitlement or Norwegian subtitles. No free route established."
+    },
+    {
+      "id": "scenario_atlantis_1913",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; targeted recheck, not proof of absence elsewhere",
+      "urls": [
+        "https://bibliotek.dk/materiale/atlantis_august-blom/work-of%3A870970-basis%3A44369486",
+        "https://www.ishojbib.dk/stumfilmdk"
+      ],
+      "note": "Danish national library catalogue identifies 2020 DFI online edition, tinted Japanese print and alternate ending; Ishøj library confirms free no-login Stumfilm access. Direct film player and Norway territory remain unverified."
+    },
+    {
+      "id": "scenario_fantomas_1913",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; targeted recheck, not proof of absence elsewhere",
+      "urls": [
+        "https://catalogue.bnf.fr/ark%3A/12148/cb38479757p",
+        "https://archivewatch.org/item/silent-fantmas-in-the-shadow-of-the-guillotine/",
+        "https://archivewatch.org/item/silent-fantmas-juve-versus-fantmas/"
+      ],
+      "note": "BnF confirms 335-minute 1913–1914 Gaumont DVD with French intertitles. Archive Watch lists separate 54- and 61-minute episodes, not an established complete authorized serial for Norway."
+    },
+    {
+      "id": "scenario_growth_of_the_soil_1921",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; targeted recheck, not proof of absence elsewhere",
+      "urls": [
+        "https://www.filmweb.no/film/EDI20260263",
+        "https://filmklubb.no/film/markens-grode-2/"
+      ],
+      "note": "Filmweb lists Norwegian 104-minute restoration, NFK lists 117-minute DCP and paid institutional booking; both identify Gunnar Sommerfeldt 1921. Different runtimes reinforce need to verify exact NB online edition and home access; no new free route confirmed."
+    },
+    {
+      "id": "scenario_the_phantom_carriage_1921",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; targeted recheck, not proof of absence elsewhere",
+      "urls": [
+        "https://www.verdensteatret.no/movie/koerkarlen",
+        "https://semerfilm.no/movie/58129"
+      ],
+      "note": "Tromsø Cinemateket confirms Sjöström 1921 and past 2018 screenings with Swedish intertitles and Matti Bye score; not a streaming offer. Norway guide lists JustWatch TV Beta but no direct playable provider entitlement established."
+    },
+    {
+      "id": "scenario_coeur_fidele_1923",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "negative",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; targeted recheck, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-faithful-heart-1923",
+        "https://cabaneasang.tv/film/coeur-fidele/"
+      ],
+      "note": "Plex Norwegian localized listing identifies Jean Epstein 87-minute film but reports no available locations; CaSTV likewise reports not streaming. Existing Pathé catalogue retained; no new free route in limited check."
+    },
+    {
+      "id": "scenario_orochi_1925",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; targeted recheck, not proof of absence elsewhere",
+      "urls": [
+        "https://2025.festival-lumiere.org/manifestations/orochi.html",
+        "https://watch.plex.tv/no/movie/orochi",
+        "https://cinema.ucla.edu/events/orochi-short-films-04-20-24/"
+      ],
+      "note": "Lumière festival identifies a 4K restoration by Matsuda Film and NEBC under NFAJ supervision; UCLA lists 101-minute Japanese-intertitle DCP. Plex reports no available locations. No Norwegian rights or completeness evidence for existing YouTube upload."
+    },
+    {
+      "id": "scenario_a_page_of_madness_1926",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; targeted recheck, not proof of absence elsewhere",
+      "urls": [
+        "https://archivewatch.org/item/a-page-of-madness-1926-by-teinosuke-kinugasa/",
+        "https://player.bfi.org.uk/subscription/film/watch-a-page-of-madness-1926-online?play-film="
+      ],
+      "note": "Archive Watch lists 71-minute Kinugasa film and notes added score; BFI offers 68-minute version under GBP subscription. Exact transfer, score rights and Norway availability unresolved; no free route promoted."
+    },
+    {
+      "id": "scenario_the_fall_of_the_romanov_dynasty_1927",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; targeted recheck, not proof of absence elsewhere",
+      "urls": [
+        "https://www.moma.org/collection/works/301141",
+        "https://www.russianarchives.com/films/the-fall-of-the-romanov-dynasty-fuuid-a274b2ff-4377-4c1f-b1e6-6d832a4ee64e/"
+      ],
+      "note": "MoMA identifies 1927 Shub film as not on view and describes licensing and research access; Russian Archives Online catalogue identifies seven parts, 1823 metres, silent. Neither establishes free Norwegian home streaming."
+    },
+    {
+      "id": "scenario_a_throw_of_dice_1929",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; targeted recheck, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/title/70100021",
+        "https://www.ww.silentera.com/video/throwOfDiceHV.html"
+      ],
+      "note": "Netflix retrieved page says title unavailable in country, with viewer territory not independently confirmed. Silent Era identifies 74-minute BFI restoration DVD with English intertitles and modern Nitin Sawhney score; UK edition discontinued. No Norwegian free route or subtitles established."
+    },
+    {
+      "id": "scenario_laila_1929",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; targeted recheck, not proof of absence elsewhere",
+      "urls": [
+        "https://www.nb.no/filmografi/show?id=791576",
+        "https://www.justwatch.com/us/movie/laila",
+        "https://watch.plex.tv/no/movie/laila-1929"
+      ],
+      "note": "NB confirms Schnéevoigt 1929 film 141 minutes; US JustWatch lists 165-minute Kanopy version and US DVD sale. Localized Plex also lists Kanopy but Norway library entitlement remains unverified; no free route promoted."
     }
   ]
 }
