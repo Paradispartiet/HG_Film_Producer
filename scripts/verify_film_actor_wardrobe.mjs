@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import {MOUTH_DELTAS} from "../public/filmwork-actor-mouth-transfer-data.mjs";
 import {candidateSurface} from "../public/filmwork-actor-candidate-layers.mjs";
 import {partitionSurface,FABRICS,fabricFor} from "../public/filmwork-actor-wardrobe-data.mjs";
 import {readGlbJson} from "../public/filmwork-actor-assets.mjs";
@@ -18,6 +19,8 @@ for(const id of ["actor-02","actor-03"]){
  const clean=candidateSurface({id,vertexCount:pos.count,indexCount:idx.count,indexAt:i=>idx.get(i)});
  assert.deepEqual(clean.info,{sourceTriangles:36972,visibleTriangles:28044,hiddenTriangles:8928,visibleVertices:15316});
  const visible=partitionSurface({vertexCount:pos.count,indexCount:clean.kept.length,positionY:i=>pos.get(i,1),indexAt:i=>clean.kept[i],headWeight:i=>{let n=0;for(let k=0;k<4;k++)if(j.get(i,k)===head)n+=w.get(i,k);return n;}});
+ const retainedVertices=new Set(clean.kept);
+ assert.equal(MOUTH_DELTAS.length,104);for(const [i] of MOUTH_DELTAS)assert(retainedVertices.has(i),id+" missing morph vertex "+i);
  assert.equal(visible.counts.reduce((a,b)=>a+b),28044);assert.equal(clean.hidden.length,8928*3);
  // Every retained triangle preserves original indices, winding and morph correspondence.
  const keys=[];for(let i=0;i<clean.kept.length;i+=3)keys.push(clean.kept.slice(i,i+3).join(","));for(let i=0;i<clean.hidden.length;i+=3)keys.push(clean.hidden.slice(i,i+3).join(","));assert.deepEqual(keys.sort(),before.sort());

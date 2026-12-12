@@ -1,7 +1,8 @@
 from pathlib import Path
-import io, wave, math, struct, json, subprocess, shutil
+import io, wave, math, struct, json, subprocess, shutil, os, time
 from playwright.sync_api import sync_playwright, expect
-out=Path("lighting-game-browser-artifacts")/"sample-film"
+fixed=os.environ.get("FILMWORK_FIXED_SAMPLE")=="1"
+out=Path("lighting-game-browser-artifacts")/("fixed-sample-film" if fixed else "sample-film")
 out.mkdir(parents=True,exist_ok=True)
 base="http://127.0.0.1:4173/HG_Film_Producer/"
 # Synthetic dialogue test signal, NOT spoken words.
@@ -79,8 +80,12 @@ with sync_playwright() as p:
         page.locator("#seek").fill("0")
         page.locator("#play").click()
         expect(page.locator("#deliverFilm")).to_be_visible(timeout=60000)
+        if fixed:
+            assert page.evaluate("async()=> (await import('./filmwork-director-frame-export.mjs')).frameExportSupported()")
+            page.locator("#exportMethod").select_option("frames")
+        start=time.monotonic()
         page.locator("#exportFilm").click()
-        try: expect(page.locator("#videoDownload")).to_be_visible(timeout=90000)
+        try: expect(page.locator("#videoDownload")).to_be_visible(timeout=1200000 if fixed else 90000)
         except AssertionError:
             print("SAMPLE EXPORT STATUS:",page.locator("#exportStatus").inner_text(),flush=True)
             raise
@@ -98,14 +103,34 @@ with sync_playwright() as p:
         frames=json.loads(subprocess.check_output([probe,"-v","error","-select_streams","v:0","-count_frames","-show_entries","stream=nb_read_frames","-of","json",str(file)]))
         frame_count=int(frames["streams"][0]["nb_read_frames"])
         assert frame_count>=12,frames
+        if fixed:
+            assert frame_count==336,frames
+            assert abs(float(metadata["format"]["duration"])-14)<.05,metadata
+            stamps=json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_frames","-show_entries","frame=best_effort_timestamp_time","-of","json",str(file)]))
+            ts=[float(f["best_effort_timestamp_time"]) for f in stamps["frames"]]
+            assert len(ts)==336
+            assert all(abs(t-i/24)<.009 for i,t in enumerate(ts)),ts[:10]
+            assert all(b>a for a,b in zip(ts,ts[1:]))
+            (out/"frame-timestamps.json").write_text(json.dumps(ts))
         # Real-time recorder does not guarantee 24 FPS; report actual count and rate.
         (out/"frame-rate.json").write_text(json.dumps({"frames":frame_count,"timelineSeconds":14,"effectiveFps":frame_count/14,"requestedFps":24},indent=2))
-        print("SAMPLE effective FPS:",round(frame_count/14,2),flush=True)
+        print("SAMPLE effective FPS:",round(frame_count/14,2),"export seconds:",round(time.monotonic()-start,2),flush=True)
         # Verify decodable audio samples and non-identical decoded video frames, independent of the browser.
         pcm=subprocess.check_output(["ffmpeg","-v","error","-i",str(file),"-map","0:a:0","-ac","1","-ar","16000","-f","s16le","-"])
         assert len(pcm)>16000*2*12, len(pcm)
         samples=struct.unpack("<"+"h"*(len(pcm)//2),pcm)
         assert max(abs(v) for v in samples)>100
+        if fixed:
+            assert abs(len(pcm)/32000-14)<.1
+            # Test role frequencies in decoded, independently mixed soundtrack.
+            def power_at(hz,at):
+                start=int(at*16000); block=samples[start:start+3200]
+                assert len(block)==3200
+                return math.hypot(sum(v*math.cos(2*math.pi*hz*i/16000) for i,v in enumerate(block)),sum(v*math.sin(2*math.pi*hz*i/16000) for i,v in enumerate(block)))
+            for at,role in [(1,"A"),(3.2,"B"),(5.5,"A"),(8,"B"),(10,"A"),(12.5,"B")]:
+                a,b=power_at(220,at),power_at(330,at)
+                assert (a>b*2 if role=="A" else b>a*2),(at,a,b)
+            print("PASS all six fixed export dialogue windows and 336 video timestamps",flush=True)
         hashes=subprocess.check_output(["ffmpeg","-v","error","-i",str(file),"-map","0:v:0","-an","-f","framemd5","-"]).decode().splitlines()
         assert len({line.rsplit(",",1)[-1].strip() for line in hashes if not line.startswith("#")})>=6
         (out/"media-probe.json").write_text(json.dumps(metadata,indent=2))
