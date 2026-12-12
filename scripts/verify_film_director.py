@@ -19,6 +19,17 @@ with sync_playwright() as p:
         assert page.evaluate("FilmWorkDirectorInfo().render.gesture.joints")==0
         page.locator("#seek").fill("1.2")
         page.screenshot(path=str(out/"body-language.png"))
+        first=page.locator("#lines .line").first
+        first.locator(".camera-fields summary").click()
+        first.get_by_label("Kamerabevegelse").select_option("push")
+        first.get_by_label("Objektiv").select_option("35")
+        page.locator("#seek").fill("0")
+        start=page.evaluate("FilmWorkDirectorInfo().render.cameraPlan")
+        page.locator("#seek").fill("3")
+        end=page.evaluate("FilmWorkDirectorInfo().render.cameraPlan")
+        assert start["lens"]==35 and end["mode"]=="push"
+        assert end["position"][2]<start["position"][2]
+        page.screenshot(path=str(out/"camera-push.png"))
         page.locator("#lines .line").first.get_by_label("Handling").select_option("walk")
         page.locator("#lines .line").first.get_by_label("Mål Z").fill("-0.8")
         page.locator("#clock").click()
