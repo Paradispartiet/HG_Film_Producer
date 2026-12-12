@@ -117,7 +117,7 @@ export async function create(canvas,{expanded=false}={}){
   const soft=clamp(s.softness,0,1),power=clamp(s.power,.1,1,.7),fillLevel=clamp(s.fillLight,0,1,.45),time=clamp(s.time,0,1),move=Math.round(clamp(s.movement,0,2));
   rooms.forEach((r,i)=>r.visible=i===env);scenery.sync(s.directorProps||[]);
   const name=["idle","glance","recoil"][Math.round(clamp(s.acting,0,2))];if(name!==activeName){mixer.stopAllAction();active=mixer.clipAction(clips.get(name));active.setLoop(THREE.LoopOnce,1);active.clampWhenFinished=true;activeName=name;}
-  restoreGesture(skinned[0]);active.reset().play();mixer.setTime(time*6);
+  restoreGesture(skinned[0]);mixer.stopAllAction();active.reset().play();mixer.setTime(time*6);
   const {cast,direction:instruction}=resolveDirection(extra?s:{...s,cast:EXTRA_IDS.includes(s.cast)?"actor-01":s.cast});
   actor.scale.set(cast.width,cast.height,cast.width);actor.position.y=-bounds.min.y*cast.height;
   for(const {m,original} of suitMaterials)m.color.copy(original).multiply(new THREE.Color(wardrobeColor(s.costume,cast.suit)));
@@ -136,7 +136,7 @@ export async function create(canvas,{expanded=false}={}){
    const p=ensurePartner(),other=resolveDirection({cast:!extra&&EXTRA_IDS.includes(s.partnerCast)?"actor-01-b":s.partnerCast||"actor-01-b",directionId:s.partnerDirection||"curious"});
    p.model.visible=true;p.model.position.set(motionB?.x??blocking.bx,-bounds.min.y*other.cast.height,motionB?.z??blocking.bz);p.model.rotation.y=motionB?.yaw??blocking.by;p.model.scale.set(other.cast.width,other.cast.height,other.cast.width);
    for(const {m,original} of p.suits)m.color.copy(original).multiply(new THREE.Color(wardrobeColor(s.partnerCostume,other.cast.suit)));
-   restoreGesture(p.rig);p.action.reset().play();p.animation.setTime(s.directorFrame?time*6:seconds);legacyMovement(p.rig,motionB);
+   restoreGesture(p.rig);p.animation.stopAllAction();p.action.reset().play();p.animation.setTime(s.directorFrame?time*6:seconds);legacyMovement(p.rig,motionB);
    p.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(other.direction.nod,other.direction.turn,other.direction.tilt,"XYZ"))).normalize();
    p.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(listenB.nod,listenB.turn,listenB.tilt,"XYZ"))).normalize();
    const pFace=facialPose(other.direction.id,turn.lineB,turn.timeB,s.dialogAnimate===true);if(voiceB!==null){pFace[0]=voiceB;pFace[1]=0;}if(faceReady&&p.body)pFace.forEach((v,i)=>p.body.morphTargetInfluences[i]=v);

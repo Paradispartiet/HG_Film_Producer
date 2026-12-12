@@ -19,7 +19,7 @@ export function createDialogueVoice({synth,makeUtterance,onStatus=()=>{}}){
  let state={enabled:false,role:null,phase:"idle"};
  function cancel(){generation++;const old=active;active=null;if(old)try{synth.cancel();}catch{}}
  function stop(){cancel();enabled=false;slots=[];used.clear();state={enabled:false,role:null,phase:"idle"};}
- function begin(next){stop();slots=next.filter(s=>s.text&&s.end>s.start);enabled=true;state={enabled:true,role:null,phase:"idle"};advance(0);}
+ function begin(next,at=0){stop();slots=next.filter(s=>s.text&&s.end>s.start);enabled=true;state={enabled:true,role:null,phase:"idle"};advance(at);}
  function advance(seconds){
   if(!enabled||!Number.isFinite(seconds))return;
   now=seconds;

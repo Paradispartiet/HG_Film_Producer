@@ -66,7 +66,7 @@ with sync_playwright() as p:
         expect(page.locator("#lines .line")).to_have_count(5)
         page.get_by_role("button",name="Flytt replikk ned").first.click()
         expect(page.locator("#lines textarea").nth(1)).to_have_value("Ny replikk fra regissøren.")
-        page.get_by_role("button",name="Flytt replikk opp").first.click()
+        page.locator("#lines .line").nth(1).get_by_role("button",name="Flytt replikk opp").click()
         expect(page.locator("#lines textarea").first).to_have_value("Ny replikk fra regissøren.")
         page.locator("#save").click()
         page.reload()
