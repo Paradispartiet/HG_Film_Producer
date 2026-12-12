@@ -7412,6 +7412,143 @@
         "https://filmoteket.no/search?search-type=film&sort=mostviewed"
       ],
       "note": "Official Filmoteket editorial dated Oct 1 2026 explicitly recommends Hjortestien and says see film; recent genre and most-viewed listings corroborate 106-minute title. Editorial open failed, so direct link could not be extracted. Keep catalogue-only lead."
+    },
+    {
+      "id": "scenario_oldboy_2003",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://cinemap.app/movie/670-oldboy",
+        "https://semerfilm.no/movie/670",
+        "https://sofatid.no/t/film/670"
+      ],
+      "note": "CineMap crawled yesterday explicitly lists Norway Cineasterna free; Semerfilm corroborates, while Sofatid categorizes library as subscription. Direct Norwegian title loan remains unverified; Cineast FAQ notes local catalogue differences."
+    },
+    {
+      "id": "scenario_a_man_escaped_1956",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://web.playpilot.com/no/movie/en-d%C3%B8dsd%C3%B8mt-har-r%C3%B8mt-pptijSs/",
+        "https://cineasterna-com.gitbook.io/cineast-no/sporsmal-og-svar"
+      ],
+      "note": "PlayPilot explicitly lists free Cineast in Norway for 101-minute Bresson film; provider FAQ notes local rights differences. No direct title loan verified."
+    },
+    {
+      "id": "scenario_leaving_neverland_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tv.nrk.no/serie/leaving-neverland",
+        "https://web.playpilot.com/no/movie/leaving-neverland-pptiFb2/",
+        "https://tvguide.vg.no/program/leaving-neverland",
+        "https://www.primevideo.com/-/nb/detail/0MOZTHAZQ9XKZ2QUSP7OJ9WHVB"
+      ],
+      "note": "Opened NRK series snapshot crawled two years ago marks both episodes unavailable; episode 1 shows expiry 2022-03-07 and 93 min. Recent PlayPilot index nevertheless lists NRK free for 4-hour version; VG lists 116 min. Prime lists two episodes unavailable. Preserve conflict and do not promote; current live NRK entitlement and complete edition unresolved."
+    },
+    {
+      "id": "scenario_marketa_lazarova_1967",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tv.apple.com/no/movie/marketa-lazarova/umc.cmc.4khc382sjd5v9s912ov7nbbqm?l=nb",
+        "https://player.bfi.org.uk/subscription/film/watch-marketa-lazarova-1967-online",
+        "https://watch.plex.tv/no/movie/marketa-lazarova-1967?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1&supportsUdpReviewUgcCards=1",
+        "https://www.netflix.com/title/70274852"
+      ],
+      "note": "Norwegian Apple title metadata confirms 159-minute film and NFA copyright, no offer in retrieved text. BFI and Netflix report unavailable; localized Plex lists USD purchases and Criterion subscription. No authorized Norwegian free option in checked sources; earlier third-party archive copy rights unverified."
+    },
+    {
+      "id": "scenario_hiroshima_mon_amour_1959",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://semerfilm.no/movie/5544",
+        "https://cineasterna-com.gitbook.io/cineast-no/sporsmal-og-svar"
+      ],
+      "note": "Semerfilm indexed last week explicitly lists Cineasterna free for 92-minute Resnais film, alongside paid alternatives. Provider FAQ confirms local library catalogue differences; direct title loan unresolved."
+    },
+    {
+      "id": "scenario_45_years_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://web.playpilot.com/no/movie/45-years-pptiuCl/",
+        "https://europeanscreen.com/titles/45-years/"
+      ],
+      "note": "PlayPilot Norway lists Cineast free; European Screen dated Nov 22 has differing territorial options, extracted country mapping uncertain. Keep candidate, no direct Norwegian lending proof."
+    },
+    {
+      "id": "scenario_a_somewhat_gentle_man_2010",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.playpilot.com/no/movie/en-ganske-snill-mann-pptiDgF/",
+        "https://cineasterna-com.gitbook.io/cineast-no/sporsmal-og-svar"
+      ],
+      "note": "PlayPilot Norway lists free Cineast for exact 103-minute Moland film; provider FAQ warns of local catalogue differences. No direct title loan established."
+    },
+    {
+      "id": "scenario_i_daniel_blake_2016",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://streampassport.com/movie/i-daniel-blake-2016/no",
+        "https://www.flickatlas.com/title/tt5168192/i-daniel-blake",
+        "https://tvguide.vg.no/program/i-daniel-blake"
+      ],
+      "note": "StreamPassport and FlickAtlas explicitly list Cineasterna and Pluto for Norway; VG lists Prime subscription and paid rentals only. No direct free provider entitlement verified."
+    },
+    {
+      "id": "scenario_cold_war_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://streampassport.com/movie/cold-war-2018/no",
+        "https://www.primevideo.com/-/nb/detail/0NZ8XB1JHSLBPT6T6280XDJXF0",
+        "https://viaplay.no/store/cold-war-2018"
+      ],
+      "note": "StreamPassport lists Cineasterna, Rakuten and Pluto in Norway; indexed Prime main edition unavailable, alternate marked free but direct page inaccessible. Viaplay Norway lists 59 NOK rental, 99 NOK purchase, Norwegian subtitles and 84-minute edition. No free entitlement verified."
+    },
+    {
+      "id": "scenario_the_hateful_eight_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.playpilot.com/no/movie/the-hateful-eight-pptiPnB/",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Recent indexed PlayPilot lists Filmoteket and Cineast free in Norway for 188-minute feature, older opened page lists Cineast only. Targeted search for direct Filmoteket link yielded no result. No direct loan established."
     }
   ]
 }
