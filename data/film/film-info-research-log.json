@@ -10098,6 +10098,784 @@
         "https://streama.cineasterna.se/film/haxan-1922/"
       ],
       "note": "Plex lists 105-minute edition with free button; Norwegian semerfilm lists Plex Ads. Swedish Cineasterna lists 105-minute library route but Norwegian lending entitlement not established. No new library route or Norwegian subtitle claim."
+    },
+    {
+      "id": "scenario_the_jazz_singer_1927",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AThe_Jazz_Singer_%281927%29.webm",
+        "https://tv.apple.com/no/movie/the-jazz-singer/umc.cmc.56xf9893yfczbnubvssvgj742?l=nb"
+      ],
+      "note": "Commons file retrieved, 88m56s, 1440x1080, US public-domain evidence; Norwegian copyright/edition/score rights not determined."
+    },
+    {
+      "id": "scenario_applause_1929",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AApplause_%281929%29.webm"
+      ],
+      "note": "Commons file retrieved, 78m32s, US public-domain tag. Norway rights and subtitle track not established."
+    },
+    {
+      "id": "scenario_the_broadway_melody_1929",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3A1929-02-01_-_The_Broadway_Melody_%281929%29.webm"
+      ],
+      "note": "Commons file retrieved, explicitly US public-domain tag and Internet Archive source. Norway rights and subtitle track not established."
+    },
+    {
+      "id": "scenario_ugetsu_1953",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/ugetsu",
+        "https://www.primevideo.com/-/nb/detail/0TI4DZPWEFTVF3IEHF0HABL50Z"
+      ],
+      "note": "Plex shows free button for 96-minute 1953 film; localized Prime page offers trial and alternate edition, not free unconditional access. Norway entitlement not corroborated."
+    },
+    {
+      "id": "scenario_black_girl_1966",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/black-girl-1966"
+      ],
+      "note": "Plex page retrieved: 58-minute Sembene film, free button. No independent Norwegian entitlement."
+    },
+    {
+      "id": "scenario_the_battle_of_algiers_1966",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-battle-of-algiers"
+      ],
+      "note": "Plex page retrieved: 121-minute Pontecorvo film, free button. No independent Norway entitlement."
+    },
+    {
+      "id": "scenario_aguirre_the_wrath_of_god_1972",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/aguirre-the-wrath-of-god",
+        "https://sofatid.no/t/film/2000",
+        "https://tvguide-web.lab.vg.no/film/aguirre-the-wrath-of-god"
+      ],
+      "note": "Plex shows free button for 93-minute edition; Sofatid explicitly denies free Norway access and VG lists rentals. Territorial conflict unresolved."
+    },
+    {
+      "id": "scenario_come_and_see_1985",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://www.mosfilm.ru/cinema/films/idi-i-smotri/",
+        "https://www.youtube.com/watch?v=zjIiApN6cfg",
+        "https://tv.apple.com/no/movie/ga-og-se/umc.cmc.3eb5vzooka0je73d5ru7e6bbt?l=nb",
+        "https://www.youtube.com/watch?v=_BWVqR4tX84",
+        "https://www.youtube.com/watch?v=49SWSKo4UcU"
+      ],
+      "note": "Official Mosfilm uploads explicitly provide Spanish and Arabic subtitled versions and refer to English-subtitled upload. Norwegian Apple catalogue lists 142 min, not same duration as registered 137-min studio edition; Norwegian subtitles and territory not verified."
+    },
+    {
+      "id": "scenario_a_better_tomorrow_1986",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://filmoteket.no/film/196013",
+        "https://tvguide-web.lab.vg.no/film/a-better-tomorrow",
+        "https://web.playpilot.com/no/movie/a-better-tomorrow-pptiOFKQ/"
+      ],
+      "note": "Direct title page inaccessible this round; VG and PlayPilot Norway corroborate existing Filmoteket route and PlayPilot also lists Cineast. Cineast direct title URL not resolved. Do not confuse with sequel."
+    },
+    {
+      "id": "scenario_paris_is_burning_1990",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/paris-is-burning-1990",
+        "https://www.playpilot.com/no/movie/paris-is-burning/"
+      ],
+      "note": "PlayPilot Norway lists no streaming service; 1991 release listing identifies Jennie Livingston documentary. Existing Plex entry not independently verified; territorial discrepancy."
+    },
+    {
+      "id": "scenario_inland_empire_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/inland-empire-2006",
+        "https://www.sfanytime.com/no/movie/inland-empire"
+      ],
+      "note": "Plex page retrieved: 180-minute Lynch film, free button. No independent Norwegian entitlement."
+    },
+    {
+      "id": "scenario_apocalypto_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/apocalypto",
+        "https://tv.apple.com/no/movie/apocalypto/umc.cmc.7knt9g5x8piqrp8u6isb8f1vb?l=nb",
+        "https://hvorstreames.no/tittel/movie/1579/apocalypto",
+        "https://streamfilm.no/stream/apocalypto-2006"
+      ],
+      "note": "Norwegian guides list subscription and rentals, not independent confirmation of existing Plex free route."
+    },
+    {
+      "id": "scenario_hunger_2008",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/hunger-2008",
+        "https://www.sfanytime.com/no/movie/hunger",
+        "https://watch.plex.tv/no/movie/hunger"
+      ],
+      "note": "Alternate Plex title URL identifies Steve McQueen film but retrieved page lacks free button. Existing registered URL not independently verified."
+    },
+    {
+      "id": "scenario_pina_2011",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/pina",
+        "https://www.sfanytime.com/no/movie/pina"
+      ],
+      "note": "Plex page retrieved: 103-minute Wenders film, free button. No independent Norwegian entitlement."
+    },
+    {
+      "id": "scenario_boyhood_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReview": "lead",
+      "freeReviewBasis": "Internal registry review only, not an independent source check.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/boyhood",
+        "https://www.sfanytime.com/no/movie/boyhood",
+        "https://tv.apple.com/no/movie/boyhood/umc.cmc.4axgvzn6bs6yn40r5z8sn6t2e"
+      ],
+      "note": "Preliminary internal registry review only: Plex (ad-supported; 165 min). Existing paid catalogue offer also recorded. No new external title-specific verification obtained in this round; Norwegian free access, subtitle evidence and playback remain unresolved. Prioritize external follow-up."
+    },
+    {
+      "id": "scenario_i_am_not_your_negro_2016",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/i-am-not-your-negro",
+        "https://web.playpilot.com/no/movie/i-am-not-your-negro-pptiEJW/",
+        "https://tvguide.vg.no/film/i-am-not-your-negro"
+      ],
+      "note": "Plex lists free button for 2017 release, 93 minutes; PlayPilot Norway lists Cineast free, VG lists SF Anytime paid. Direct Cineast loan URL not located; preserve 2016 canonical identity."
+    },
+    {
+      "id": "scenario_monster_kore_eda_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/196242",
+        "https://www.sfanytime.com/no/movie/monster-",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2023, 126 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_about_dry_grasses_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://tv.nrk.no/program/koif11006423",
+        "https://tvguide.vg.no/film/about-dry-grasses",
+        "https://www.flickatlas.com/title/tt13231544/about-dry-grasses"
+      ],
+      "note": "VG and FlickAtlas Norway corroborate existing NRK route; direct NRK playback, expiry and subtitles not tested."
+    },
+    {
+      "id": "scenario_another_round_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/another-round",
+        "https://www.sfanytime.com/no/movie/druk",
+        "https://tv.apple.com/no/movie/another-round/umc.cmc.3mcqgmi9vb3ifxj9r8knajtzr",
+        "https://sofatid.no/filmer-med/1019-mads-mikkelsen"
+      ],
+      "note": "Norwegian guide actor listing identifies Netflix and HBO Max subscription; no title-specific independent confirmation of Plex free access."
+    },
+    {
+      "id": "scenario_four_daughters_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://filmoteket.no/film/195913",
+        "https://tv.apple.com/no/movie/four-daughters/umc.cmc.2w0e69fi3whlh10e4y1q80wl3"
+      ],
+      "note": "Direct Filmoteket page inaccessible this round; prior registry lists 107-minute library edition. No fresh entitlement or subtitle evidence."
+    },
+    {
+      "id": "scenario_the_seed_of_the_sacred_fig_2024",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted external source retrieval; evidence and limitations recorded.",
+      "urls": [
+        "https://filmoteket.no/film/196158",
+        "https://www.sfanytime.com/no/movie/the-seed-of-the-sacred-fig",
+        "https://tv.apple.com/no/movie/the-seed-of-the-sacred-fig/umc.cmc.97e99kk5cta2ni7ctuxk3zm3",
+        "https://metatake.net/whereto/the-seed-of-the-sacred-fig-2024",
+        "https://europeanscreen.com/titles/the-seed-of-the-sacred-fig"
+      ],
+      "note": "Direct Filmoteket page inaccessible; regional guides list Norwegian library availability, but precise edition and direct lending not revalidated."
+    },
+    {
+      "id": "scenario_sirat_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/196365",
+        "https://www.sfanytime.com/no/movie/sirat",
+        "https://tv.apple.com/no/movie/sirat/umc.cmc.4t3cxva0dloeyybv1vf786tzl?l=nb",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2025, 115 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_buffalo_66_1998",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReview": "lead",
+      "freeReviewBasis": "Internal registry review only, not an independent source check.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/buffalo-66"
+      ],
+      "note": "Preliminary internal registry review only: Plex (ad-supported; 109 min). No new external title-specific verification obtained in this round; Norwegian free access, subtitle evidence and playback remain unresolved. Prioritize external follow-up."
+    },
+    {
+      "id": "scenario_detachment_2011",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReview": "lead",
+      "freeReviewBasis": "Internal registry review only, not an independent source check.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/detachment-2011",
+        "https://www.sfanytime.com/no/movie/detachment"
+      ],
+      "note": "Preliminary internal registry review only: Plex (ad-supported; 97 min). Existing paid catalogue offer also recorded. No new external title-specific verification obtained in this round; Norwegian free access, subtitle evidence and playback remain unresolved. Prioritize external follow-up."
+    },
+    {
+      "id": "scenario_good_time_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReview": "lead",
+      "freeReviewBasis": "Internal registry review only, not an independent source check.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/good-time",
+        "https://www.sfanytime.com/no/movie/good-time",
+        "https://tv.apple.com/no/movie/good-time/umc.cmc.7950weot61ytepv84enkastys?l=nb"
+      ],
+      "note": "Preliminary internal registry review only: Plex (ad-supported; 101 min). Existing paid catalogue offer also recorded. No new external title-specific verification obtained in this round; Norwegian free access, subtitle evidence and playback remain unresolved. Prioritize external follow-up."
+    },
+    {
+      "id": "scenario_oslo_august_31st_2011",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/195893",
+        "https://www.sfanytime.com/no/movie/oslo-31-august",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2011, 95 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_persona_1966",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/60484",
+        "https://tv.apple.com/no/movie/persona/umc.cmc.75cc4hugsyzg204nw5htn7hki",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 1966, 85 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_phoenix_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/179581",
+        "https://www.sfanytime.com/no/movie/phoenix",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2014, 94 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_red_rocket_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReview": "lead",
+      "freeReviewBasis": "Internal registry review only, not an independent source check.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/red-rocket-2021"
+      ],
+      "note": "Preliminary internal registry review only: Plex (ad-supported; 130 min). No new external title-specific verification obtained in this round; Norwegian free access, subtitle evidence and playback remain unresolved. Prioritize external follow-up."
+    },
+    {
+      "id": "scenario_requiem_for_a_dream_2000",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReview": "lead",
+      "freeReviewBasis": "Internal registry review only, not an independent source check.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/requiem-for-a-dream",
+        "https://www.sfanytime.com/no/movie/requiem-for-a-dream",
+        "https://tv.apple.com/no/movie/requiem-for-a-dream/umc.cmc.rt99eoiffoybrsxilnrq0s32?l=nb"
+      ],
+      "note": "Preliminary internal registry review only: Plex (ad-supported; 101 min). Existing paid catalogue offer also recorded. No new external title-specific verification obtained in this round; Norwegian free access, subtitle evidence and playback remain unresolved. Prioritize external follow-up."
+    },
+    {
+      "id": "scenario_tangerines_2013",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReview": "lead",
+      "freeReviewBasis": "Internal registry review only, not an independent source check.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/tangerines"
+      ],
+      "note": "Preliminary internal registry review only: Plex (ad-supported; 86 min). No new external title-specific verification obtained in this round; Norwegian free access, subtitle evidence and playback remain unresolved. Prioritize external follow-up."
+    },
+    {
+      "id": "scenario_the_brand_new_testament_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReview": "lead",
+      "freeReviewBasis": "Internal registry review only, not an independent source check.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-brand-new-testament-2015",
+        "https://tv.apple.com/no/movie/the-brand-new-testament/umc.cmc.3krjs8h3on87juf5dzpp2mgp3"
+      ],
+      "note": "Preliminary internal registry review only: Plex (ad-supported; 114 min). Existing paid catalogue offer also recorded. No new external title-specific verification obtained in this round; Norwegian free access, subtitle evidence and playback remain unresolved. Prioritize external follow-up."
+    },
+    {
+      "id": "scenario_the_broken_circle_breakdown_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReview": "lead",
+      "freeReviewBasis": "Internal registry review only, not an independent source check.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-broken-circle-breakdown",
+        "https://tv.apple.com/no/movie/the-broken-circle-breakdown/umc.cmc.7bbg6kv1grjt8z1e6zek2cwiy?l=nb"
+      ],
+      "note": "Preliminary internal registry review only: Plex (ad-supported; 111 min). Existing paid catalogue offer also recorded. No new external title-specific verification obtained in this round; Norwegian free access, subtitle evidence and playback remain unresolved. Prioritize external follow-up."
+    },
+    {
+      "id": "scenario_the_double_life_of_veronique_1991",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/181508",
+        "https://tv.apple.com/no/movie/the-double-life-of-veronique/umc.cmc.3lfn4gcne030ugfk6vkkot382",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 1991, 98 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_the_gospel_according_to_st_matthew_1964",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReview": "lead",
+      "freeReviewBasis": "Internal registry review only, not an independent source check.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-gospel-according-to-st-matthew-1965"
+      ],
+      "note": "Preliminary internal registry review only: Plex (ad-supported; 136 min). No new external title-specific verification obtained in this round; Norwegian free access, subtitle evidence and playback remain unresolved. Prioritize external follow-up."
+    },
+    {
+      "id": "scenario_the_great_beauty_2013",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/174301",
+        "https://tv.apple.com/no/movie/the-great-beauty/umc.cmc.4iwwbrb2tskddpq9953tlgln1?l=nb",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2013, 142 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_the_lunchbox_2013",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/195818",
+        "https://tv.apple.com/no/movie/the-lunchbox/umc.cmc.4olwlr963l4i0pc3p8721an1g",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2013, 104 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_the_passion_of_joan_of_arc_1928",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/185023",
+        "https://watch.plex.tv/no/movie/the-passion-of-joan-of-arc",
+        "https://tv.apple.com/no/movie/the-passion-of-joan-of-arc/umc.cmc.6mn8qf7mz97nmlbsoa332r0hq",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 1928, 114 minutes. Different from 79-minute Plex listing; exact projection speed/intertitles unresolved. Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_the_rider_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/189808",
+        "https://www.sfanytime.com/no/movie/the-rider",
+        "https://tv.apple.com/no/movie/the-rider/umc.cmc.38ccpc3e8z30aixdvkx7gj1mw",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2018, 105 minutes. Provider dates film 2018; retain canonical 2017 identity. Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_woman_at_war_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/190593",
+        "https://www.sfanytime.com/no/movie/woman-at-war",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2018, 101 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_fant_1937",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/166850",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 1937, 95 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_battle_for_heavy_water_1948",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/196137",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 1948, 107 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_an_magritt_1969",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/166836",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 1969, 100 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_wives_1975",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/166830",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 1975, 84 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_pathfinder_1987",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/195377",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 1987, 83 minutes. Do not infer Norwegian speech from Norwegian national origin. Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_death_at_oslo_central_1990",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/185932",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 1990, 99 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_out_of_nature_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/176511",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2014, 80 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_thelma_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/184525",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2017, 117 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_what_will_people_say_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/185562",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2017, 106 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_beware_of_children_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/191464",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2018, 157 minutes. Provider dates film 2018; registry documents 2019 release year; retain canon ID. Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_hope_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/190422",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2019, 125 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_the_painter_and_the_thief_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/191394",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2020, 102 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_ninjababy_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/193019",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2021, 103 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_the_innocents_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/195162",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2021, 117 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_gritt_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/195161",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2021, 118 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_let_the_river_flow_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/195486",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2023, 120 minutes. Norwegian/Sami language distinction requires track-specific evidence. Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_armand_2024",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/195883",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2024, 117 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_the_ugly_stepsister_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing route corroborated by retrieved provider catalogue.",
+      "urls": [
+        "https://filmoteket.no/film/195961",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Retrieved Filmoteket title-specific indexed page: 2025, 109 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
     }
   ]
 }
