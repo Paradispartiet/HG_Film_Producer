@@ -199,3 +199,16 @@ test("11.1 corroborated Plex routes can return without promoting Swedish loan re
   assert.notEqual(blackmail.catalogueOnly, true);
   assert.equal(blackmail.dialogueFree, undefined);
 });
+
+test("11.2 uncertain full-length library edition and foreign catalogue references remain excluded", () => {
+  const gospel = getViewingEntries("scenario_the_gospel_according_to_st_matthew_1964", "The Gospel According to St. Matthew", 1964, "no");
+  const library = gospel.find(s => s.provider === "Filmoteket");
+  assert.ok(library);
+  assert.equal(library.catalogueOnly, true);
+  assert.equal(getFreeSubtitleEvidence(library), undefined);
+  const pina = getViewingEntries("scenario_pina_2011", "Pina", 2011, "no");
+  const swedish = pina.find(s => s.provider === "Cineasterna (Sweden)");
+  assert.ok(swedish);
+  assert.equal(swedish.catalogueOnly, true);
+  assert.equal(getFreeSubtitleEvidence(swedish), undefined);
+});
