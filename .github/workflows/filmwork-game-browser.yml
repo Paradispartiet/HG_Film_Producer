@@ -18,6 +18,7 @@ on:
       - 'scripts/verify_film_editing_room.py'
       - 'scripts/verify_lighting_game_browser.py'
       - 'scripts/verify_film_visual_matrix.py'
+      - 'scripts/verify_film_actor_asset.mjs'
       - 'scripts/verify_film_studio_hub.py'
       - 'src/ui/components/FilmStudioHub.tsx'
       - 'src/ui/components/filmStudioHub.css'
@@ -65,6 +66,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: node scripts/verify_film_studio_storage.mjs
+      - run: node scripts/verify_film_actor_asset.mjs --self-test
       - run: npm ci
       - run: npm run build:ui
       - run: pip install playwright==1.51.0
