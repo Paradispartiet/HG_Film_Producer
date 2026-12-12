@@ -60,7 +60,7 @@ async function select(id){
   ui.clip.value="idle";ui.phase.value="0";ui.mouth.value="0";ui.angle.value="0";ui.framing.value="face";
   ui.costume.options[0].disabled=id!=="actor-01";ui.costume.value=id==="actor-01"?"original":"charcoal";
   ui.info.textContent=manifest.joints+" ledd · "+meshes.length+" skinnede mesh · "+clips.size+" animasjoner · "+(capabilities.nativeMouthMorph?"Original munnform":transferred?"Overført munnform · prototype":"Ingen anatomisk munnform")+" · "+(capabilities.hasSeparateSuit?"Separat kostyme":"Overflatekostyme · prototype");
-  loading=false;controls(true);draw();ui.status.textContent="Klar for modellprøve";
+  loading=false;controls(true);draw();ui.status.textContent="Klar for modellprøve";if(id!=="actor-01"){ui.info.textContent+=" · Ikke visuelt godkjent: ansiktsartefakter";}
  }catch(e){if(token!==generation){if(model)release(model);return;}if(current)removeCurrent();else if(model)release(model);loading=false;controls(false);ui.status.textContent="Modellen kunne ikke vises: "+e.message;}
 }
 ui.actor.addEventListener("change",()=>select(ui.actor.value));
