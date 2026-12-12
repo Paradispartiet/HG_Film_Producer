@@ -50,6 +50,8 @@ with sync_playwright() as p:
         page.locator("#clock").click()
         page.locator("#seek").fill("1")
         assert page.evaluate("FilmWorkDirectorInfo().render.position[2]")<0
+        ground=page.evaluate("FilmWorkDirectorInfo().render.ground")
+        assert ground["samples"]>0 and abs(ground["correction"])<=.16,ground
         page.locator("#seek").fill("0")
         page.screenshot(path=str(out/"movement-map.png"))
         before=page.locator("#preview").evaluate("(c)=>c.toDataURL()")
@@ -58,6 +60,8 @@ with sync_playwright() as p:
         page.locator("#seek").fill("4.4")
         assert page.evaluate("FilmWorkDirectorInfo().render.partner.animation").startswith("walk")
         assert page.evaluate("FilmWorkDirectorInfo().render.partner.position[2]") < -0.08
+        ground=page.evaluate("FilmWorkDirectorInfo().render.partner.ground")
+        assert ground["samples"]>0 and abs(ground["correction"])<=.16,ground
         assert page.locator("#preview").evaluate("(c)=>c.toDataURL()")!=before
         page.screenshot(path=str(out/"close-b.png"))
         page.locator("#lines textarea").first.fill("Ny replikk fra regissøren.")

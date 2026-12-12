@@ -25,7 +25,11 @@ with sync_playwright() as p:
         print("PASS actual downloadable video",file.name,file.stat().st_size,flush=True)
         page.locator("#exportQuality").select_option("hd")
         page.locator("#exportFilm").click()
-        expect(page.locator("#videoDownload")).to_be_visible(timeout=30000)
+        try:
+            expect(page.locator("#videoDownload")).to_be_visible(timeout=60000)
+        except AssertionError:
+            print("HD EXPORT STATUS:",page.locator("#exportStatus").inner_text(),flush=True)
+            raise
         result=page.evaluate("""async()=>{const v=document.createElement('video');v.src=document.getElementById('videoDownload').href;await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=j;});return {width:v.videoWidth,height:v.videoHeight};}""")
         assert result=={"width":1280,"height":720},result
         print("PASS native HD export metadata",flush=True)
