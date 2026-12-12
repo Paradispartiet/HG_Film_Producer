@@ -34,6 +34,13 @@ with sync_playwright() as p:
                 assert pixels()!=frames[-1],"Depth treatment must change actual pixels"
                 page.locator("#skinMode").select_option("depth")
                 assert pixels()==frames[-1],"Depth mode must restore exactly"
+            for mode in ["texture","clay","normals"]:
+                page.locator("#diagnosticMode").select_option(mode)
+                assert page.evaluate("FilmWorkActorReviewInfo().diagnostic")==mode
+                assert pixels()!=frames[-1],mode
+                page.screenshot(path=str(out/f"{id}-{mode}.png"))
+            page.locator("#diagnosticMode").select_option("standard")
+            assert pixels()==frames[-1],"Diagnostic modes must restore the original materials"
             expect(page.locator("#framing")).to_be_enabled()
             page.locator("#framing").select_option("full")
             before_costume=pixels()
