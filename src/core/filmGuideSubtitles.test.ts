@@ -186,3 +186,16 @@ test("11.0 regional audit preserves only independently corroborated Plex free ro
   assert.ok(rashomon);
   assert.notEqual(rashomon.catalogueOnly, true);
 });
+
+test("11.1 corroborated Plex routes can return without promoting Swedish loan references", () => {
+  const blackGirl = getViewingEntries("scenario_black_girl_1966", "Black Girl", 1966, "no");
+  assert.equal(blackGirl.find(s => s.provider === "Plex")?.catalogueOnly, undefined);
+  const swedish = blackGirl.find(s => s.provider === "Cineasterna (Sweden)");
+  assert.ok(swedish);
+  assert.equal(swedish.catalogueOnly, true);
+  assert.equal(getFreeSubtitleEvidence(swedish), undefined);
+  const blackmail = getViewingEntries("scenario_blackmail_1929", "Blackmail", 1929, "no").find(s => s.provider === "Plex");
+  assert.ok(blackmail);
+  assert.notEqual(blackmail.catalogueOnly, true);
+  assert.equal(blackmail.dialogueFree, undefined);
+});

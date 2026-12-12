@@ -12008,6 +12008,126 @@
         "https://support.plex.tv/articles/frequently-asked-questions-vod/"
       ],
       "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
+    },
+    {
+      "id": "scenario_black_girl_1966",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.1 targeted retrieved catalogue and territory evidence; no authenticated playback or borrowing.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/black-girl-1966",
+        "https://semerfilm.no/en/movie/95597",
+        "https://streama.cineasterna.se/film/black-girl/"
+      ],
+      "note": "Direct Plex free indication and Norwegian semerfilm Plex Ads corroboration; restore existing route under 11.0 evidence threshold. Swedish library copy separate."
+    },
+    {
+      "id": "scenario_blackmail_1929",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.1 targeted retrieved catalogue and territory evidence; no authenticated playback or borrowing.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/blackmail",
+        "https://semerfilm.no/movie/543",
+        "https://www.bfi.org.uk/film/bc5f7958-d424-517f-b707-791d7bc8ed55/blackmail"
+      ],
+      "note": "Indexed Plex free indication corroborated by Norway semerfilm Plex Ads; restore registered route. Silent/sound version not established."
+    },
+    {
+      "id": "scenario_hunger_2008",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.1 targeted retrieved catalogue and territory evidence; no authenticated playback or borrowing.",
+      "urls": [
+        "https://filmsok.no/film/hunger-2008/",
+        "https://metatake.net/whereto/hunger-2008"
+      ],
+      "note": "Norwegian guide checked 26 November explicitly lists Cineasterna free; dated regional tracker agrees. Direct Norwegian provider loan URL unresolved."
+    },
+    {
+      "id": "scenario_paris_texas_1984",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.1 targeted retrieved catalogue and territory evidence; no authenticated playback or borrowing.",
+      "urls": [
+        "https://streama.cineasterna.se/film/paris-texas/",
+        "https://semerfilm.no/movie/655",
+        "https://sofatid.no/t/film/655",
+        "https://streampassport.com/movie/paris-texas-1984/no"
+      ],
+      "note": "Swedish provider confirms film identity and loan; Norwegian guides list Cineasterna and Pluto TV. No local direct title URL verified."
+    },
+    {
+      "id": "scenario_i_am_not_your_negro_2016",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.1 targeted retrieved catalogue and territory evidence; no authenticated playback or borrowing.",
+      "urls": [
+        "https://streama.cineasterna.se/film/i-am-not-your-negro/",
+        "https://web.playpilot.com/no/movie/i-am-not-your-negro-pptiEJW/",
+        "https://tvguide.vg.no/film/i-am-not-your-negro"
+      ],
+      "note": "Swedish provider and Norwegian guide support Cineast lead. VG paid-only; direct Norwegian loan unavailable to audit."
+    },
+    {
+      "id": "scenario_pina_2011",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "11.1 targeted retrieved catalogue and territory evidence; no authenticated playback or borrowing.",
+      "urls": [
+        "https://filmsok.no/film/pina-2011/",
+        "https://watch.plex.tv/no/movie/pina"
+      ],
+      "note": "Norwegian guide checked 30 November lists rental only, Plex free indication not independently corroborated."
+    },
+    {
+      "id": "scenario_red_rocket_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.1 targeted retrieved catalogue and territory evidence; no authenticated playback or borrowing.",
+      "urls": [
+        "https://filmsok.no/film/red-rocket-2021/"
+      ],
+      "note": "Norway guide checked 30 November lists Strim subscription and paid offers; no free replacement identified."
+    },
+    {
+      "id": "scenario_the_battle_of_algiers_1966",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "11.1 targeted retrieved catalogue and territory evidence; no authenticated playback or borrowing.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-battle-of-algiers",
+        "https://www.playpilot.com/no/movie/kampen-om-algerie-pptiu11/"
+      ],
+      "note": "Plex free indication conflicts with Norwegian PlayPilot reporting unavailable."
+    },
+    {
+      "id": "scenario_the_broken_circle_breakdown_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.1 targeted retrieved catalogue and territory evidence; no authenticated playback or borrowing.",
+      "urls": [
+        "https://www.sofazap.com/no/title/the-broken-circle-breakdown-2012"
+      ],
+      "note": "Norway SofaZap lists MUBI subscription with last confirmation 4 November; no independent free corroboration."
     }
   ]
 }
