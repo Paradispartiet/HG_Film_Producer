@@ -1,8 +1,9 @@
 import * as THREE from "three";
 import {GLTFLoader} from "./vendor/three-r180/loaders/GLTFLoader.js";
 import {ACTOR_IDS,loadActorBytes,applyNativeMouth} from "./filmwork-actor-assets.mjs";
+import {prepareWardrobe} from "./filmwork-actor-wardrobe.mjs";
 const el=id=>document.getElementById(id);
-const ui={canvas:el("preview"),actor:el("actor"),clip:el("clip"),phase:el("phase"),mouth:el("mouth"),angle:el("angle"),framing:el("framing"),status:el("status"),play:el("play"),info:el("info")};
+const ui={canvas:el("preview"),actor:el("actor"),clip:el("clip"),phase:el("phase"),mouth:el("mouth"),angle:el("angle"),framing:el("framing"),costume:el("costume"),status:el("status"),play:el("play"),info:el("info")};
 let renderer, current=null, loading=false, generation=0, playing=false, raf=0, lastTime=0;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x202831);
 const camera=new THREE.PerspectiveCamera(35,1,.01,30);
@@ -24,7 +25,8 @@ function draw(){
  mixer.stopAllAction();const action=mixer.clipAction(clip);action.reset().setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();mixer.setTime(phase*clip.duration);
  for(const mesh of meshes)applyNativeMouth(mesh,mouth);
  model.updateMatrixWorld(true);
- const full=manifest.id==="actor-01"&&ui.framing.value==="full";
+ current.wardrobe.set(ui.costume.value);
+ const full=ui.framing.value==="full";
  const target=full?bounds.getCenter(new THREE.Vector3()):head.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,height*.047,0));
  const distance=full?height*1.9:height*.36,angle=Number(ui.angle.value)*Math.PI/180;
  camera.position.set(target.x+Math.sin(angle)*distance,target.y,target.z+Math.cos(angle)*distance);camera.lookAt(target);
@@ -33,7 +35,8 @@ function draw(){
 function controls(enabled){
  for(const e of [ui.clip,ui.phase,ui.angle,ui.play])e.disabled=!enabled;
  ui.mouth.disabled=!enabled||!current?.capabilities.nativeMouthMorph;
- ui.framing.disabled=!enabled||current?.manifest.id!=="actor-01";
+ ui.framing.disabled=!enabled;
+ ui.costume.disabled=!enabled;
 }
 async function select(id){
  stop();const token=++generation;loading=true;controls(false);ui.status.textContent="Laster "+id+" …";ui.info.textContent="";
@@ -50,17 +53,19 @@ async function select(id){
   if(!Number.isFinite(height)||height<.8||height>3)throw Error("Uventet modellhøyde");
   const head=meshes[0].skeleton.bones.find(b=>b.name==="head");if(!head)throw Error("Mangler hodeledd");
   const clips=new Map(gltf.animations.map(c=>[c.name,c]));if(!clips.has("idle"))throw Error("Mangler hvileanimasjon");
-  current={model,manifest,capabilities,meshes,head,bounds,height,clips,mixer:new THREE.AnimationMixer(model)};scene.add(model);
+  const wardrobe=prepareWardrobe(model,id);
+  current={model,manifest,capabilities,meshes,head,bounds,height,clips,wardrobe,mixer:new THREE.AnimationMixer(model)};scene.add(model);
   ui.clip.replaceChildren(...[...clips.keys()].map(n=>new Option(({idle:"Hvile",glance:"Blikk",recoil:"Reaksjon",run:"Løp",walk:"Gange",wave:"Vinke"})[n]||n,n)));
   ui.clip.value="idle";ui.phase.value="0";ui.mouth.value="0";ui.angle.value="0";ui.framing.value="face";
-  ui.info.textContent=manifest.joints+" ledd · "+meshes.length+" skinnede mesh · "+clips.size+" animasjoner · "+(capabilities.nativeMouthMorph?"Anatomisk munnform":"Ingen anatomisk munnform")+" · "+(capabilities.hasSeparateSuit?"Separat kostyme":"Bekledning må kontrolleres");
+  ui.costume.options[0].disabled=id!=="actor-01";ui.costume.value=id==="actor-01"?"original":"charcoal";
+  ui.info.textContent=manifest.joints+" ledd · "+meshes.length+" skinnede mesh · "+clips.size+" animasjoner · "+(capabilities.nativeMouthMorph?"Anatomisk munnform":"Ingen anatomisk munnform")+" · "+(capabilities.hasSeparateSuit?"Separat kostyme":"Overflatekostyme · prototype");
   loading=false;controls(true);draw();ui.status.textContent="Klar for modellprøve";
  }catch(e){if(token!==generation){if(model)release(model);return;}if(current)removeCurrent();else if(model)release(model);loading=false;controls(false);ui.status.textContent="Modellen kunne ikke vises: "+e.message;}
 }
 ui.actor.addEventListener("change",()=>select(ui.actor.value));
-for(const e of [ui.clip,ui.phase,ui.mouth,ui.angle,ui.framing])e.addEventListener("input",()=>{stop();draw();});
+for(const e of [ui.clip,ui.phase,ui.mouth,ui.angle,ui.framing,ui.costume])e.addEventListener("input",()=>{stop();draw();});
 ui.play.addEventListener("click",()=>{if(playing){stop();return;}if(!current)return;playing=true;ui.play.textContent="Pause";ui.play.setAttribute("aria-pressed","true");lastTime=performance.now();const tick=t=>{if(!playing||!current)return;const clip=current.clips.get(ui.clip.value);ui.phase.value=(Number(ui.phase.value)+(t-lastTime)/1000/Math.max(.01,clip.duration))%1;lastTime=t;draw();raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);});
 new ResizeObserver(()=>{resize();draw();}).observe(ui.canvas);
 window.addEventListener("pagehide",()=>{generation++;stop();removeCurrent();renderer?.dispose();});
-window.FilmWorkActorReviewInfo=()=>current&&!loading?{id:current.manifest.id,joints:current.manifest.joints,meshes:current.meshes.length,clips:[...current.clips.keys()],mouth:current.meshes.map(m=>m.morphTargetInfluences?.[m.morphTargetDictionary?.mouthOpen]??null),capabilities:current.capabilities}:null;
+window.FilmWorkActorReviewInfo=()=>current&&!loading?{id:current.manifest.id,joints:current.manifest.joints,meshes:current.meshes.length,clips:[...current.clips.keys()],mouth:current.meshes.map(m=>m.morphTargetInfluences?.[m.morphTargetDictionary?.mouthOpen]??null),capabilities:current.capabilities,wardrobe:{kind:current.wardrobe.kind,counts:current.wardrobe.counts,palette:ui.costume.value}}:null;
 const initial=new URLSearchParams(location.search).get("actor");ui.actor.value=ACTOR_IDS.includes(initial)?initial:"actor-01";select(ui.actor.value);

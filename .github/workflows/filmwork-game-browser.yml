@@ -28,6 +28,7 @@ on:
       - 'scripts/verify_film_actor_duet.mjs'
       - 'scripts/verify_film_actor_catalog.mjs'
       - 'scripts/verify_film_actor_assets.mjs'
+      - 'scripts/verify_film_actor_wardrobe.mjs'
       - 'scripts/verify_film_actor_review.py'
       - 'public/actor-review.html'
       - 'public/actors/**'
@@ -85,6 +86,7 @@ jobs:
       - run: node scripts/verify_film_actor_duet.mjs
       - run: node scripts/verify_film_actor_catalog.mjs
       - run: node scripts/verify_film_actor_assets.mjs
+      - run: node scripts/verify_film_actor_wardrobe.mjs
       - run: npm ci
       - run: npm run build:ui
       - run: pip install playwright==1.51.0

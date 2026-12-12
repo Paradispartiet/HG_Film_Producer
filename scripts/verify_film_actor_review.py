@@ -25,13 +25,19 @@ with sync_playwright() as p:
             assert info["clips"]==(["idle","glance","recoil"] if index==1 else ["idle","run","walk","wave"]),info
             frames.append(pixels())
             page.screenshot(path=str(out/f"{id}-face.png"))
-            if index==1:
-                expect(page.locator("#framing")).to_be_enabled()
-                page.locator("#framing").select_option("full")
-                page.screenshot(path=str(out/f"{id}-full.png"))
-                page.locator("#framing").select_option("face")
-            else:
-                expect(page.locator("#framing")).to_be_disabled()
+            expect(page.locator("#framing")).to_be_enabled()
+            page.locator("#framing").select_option("full")
+            before_costume=pixels()
+            page.screenshot(path=str(out/f"{id}-full.png"))
+            page.locator("#costume").select_option("navy")
+            assert pixels()!=before_costume,"Costume must change rendered pixels"
+            page.screenshot(path=str(out/f"{id}-navy.png"))
+            page.locator("#costume").select_option("original" if index==1 else "charcoal")
+            assert pixels()==before_costume,"Costume reset must be deterministic"
+            if index!=1:
+                assert info["wardrobe"]["kind"]=="surface-prototype"
+                assert sum(info["wardrobe"]["counts"])==36972
+            page.locator("#framing").select_option("face")
             if index==2:
                 expect(page.locator("#mouth")).to_be_enabled()
                 page.locator("#mouth").fill("0.8")
