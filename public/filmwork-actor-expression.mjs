@@ -13,6 +13,7 @@ export function prepareCandidateExpression(mesh,centers,retained){
  for(const [name,i] of Object.entries(before)){if(mesh.morphTargetDictionary[name]!==i)throw Error("Existing morph remapped");mesh.morphTargetInfluences[i]=weights[i];}
  const indices=EXPRESSION_NAMES.map(name=>mesh.morphTargetDictionary[name]);
  let selected="neutral",strength=0;
- return {set(id,intensity){selected=id;strength=Number.isFinite(intensity)?Math.max(0,Math.min(1,intensity)):0;const w=expressionWeights(id,strength);indices.forEach((i,k)=>mesh.morphTargetInfluences[i]=w[k]);},
+ const apply=w=>indices.forEach((i,k)=>mesh.morphTargetInfluences[i]=Number.isFinite(w?.[k])?Math.max(0,Math.min(1,w[k])):0);
+ return {set(id,intensity){selected=id;strength=Number.isFinite(intensity)?Math.max(0,Math.min(1,intensity)):0;apply(expressionWeights(id,strength));},setTimeline(pose){selected=pose.activity;strength=Math.max(0,...pose.weights.map(v=>Number.isFinite(v)?Math.max(0,Math.min(1,v)):0));apply(pose.weights);},
  info:()=>({id:selected,intensity:strength,weights:indices.map(i=>mesh.morphTargetInfluences[i]),affected:d.affected,max:d.max,method:"candidate-expression-morph"})};
 }
