@@ -6729,6 +6729,140 @@
         "https://watchnest.tv/watch/oasis-2002/"
       ],
       "note": "Plex lists Hoopla free and USD offers; distributor lists subscription trial and North American services; Watchnest explicitly US. No Norwegian free entitlement confirmed."
+    },
+    {
+      "id": "scenario_winter_sleep_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.teliaplay.no/movie/m-all-24127172",
+        "https://www.primevideo.com/-/nb/detail/0LL7BRZF45HNBHPPGKJR2R2HDX",
+        "https://europeanscreen.com/titles/winter-sleep/"
+      ],
+      "note": "Telia Norwegian page confirms 196-minute Ceylan film but login only, no offer. Prime main edition unavailable; alternative trial not free. European Screen lists Cineasterna among regional results but country mapping unclear in extracted text."
+    },
+    {
+      "id": "scenario_the_gleaners_and_i_2000",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.cinemateket.no/filmer/samlerne-og-jeg"
+      ],
+      "note": "Cinemateket confirms exact 82-minute Varda documentary, French audio and English subtitles for DCP screening only; does not establish library subtitles or streaming. Earlier Filmoteket lead retained."
+    },
+    {
+      "id": "scenario_farewell_my_concubine_1993",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmsok.no/film/farewell-my-concubine-1993/"
+      ],
+      "note": "Filmsok explicitly lists Cineasterna free in Norway, checked 2026-11-21, 171-minute edition; links to overview rather than direct title. Earlier SF paid route retained. No Norwegian library loan verified."
+    },
+    {
+      "id": "scenario_cleo_from_5_to_7_1962",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.playpilot.com/no/movie/cleo-fra-5-til-7-pptisP4/",
+        "https://sofatid.no/t/film/499"
+      ],
+      "note": "PlayPilot crawled four days ago explicitly marks Cineast free in Norway for exact 90-minute Varda film; Sofatid lists same service but categorizes it as subscription. Direct Norwegian loan URL unresolved."
+    },
+    {
+      "id": "scenario_man_of_iron_1981",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://sofatid.no/t/film/225",
+        "https://watch.plex.tv/no/movie/man-of-iron-1981",
+        "https://mubi.com/en/us/collections/award-winners"
+      ],
+      "note": "Norwegian Sofatid explicitly lists MUBI subscription and denies free; localized Plex lists subscription providers; direct MUBI US collection corroborates identity, not Norwegian entitlement. Limited free check, direct Norwegian subscription not established."
+    },
+    {
+      "id": "scenario_rome_open_city_1945",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.flickatlas.com/title/tt0038890/rome-open-city",
+        "https://metatake.net/whereto/rome-open-city-1945",
+        "https://watchnest.tv/watch/rome-open-city-1945/"
+      ],
+      "note": "FlickAtlas explicitly includes Norway for Artiflix; Metatake lists free options only Denmark, Italy and US; Watchnest confirms US Darkroom offer. Direct Norwegian Artiflix entitlement not established. No free Norwegian offer in checked sources."
+    },
+    {
+      "id": "scenario_mesrine_killer_instinct_2008",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://semerfilm.no/en/movie/13635",
+        "https://tvguide.vg.no/film/mesrine-killer-instinct",
+        "https://www.primevideo.com/-/nb/region/na/detail/0L6VLS1OWK1D05I5B0SCDQAB2Y"
+      ],
+      "note": "Semerfilm and Norwegian VG list Blockbuster rental, VG from NOK 19 and 2009 local release matching 113-minute first feature. Prime main edition unavailable; trial excluded. Direct local rental not verified."
+    },
+    {
+      "id": "scenario_mesrine_public_enemy_no_1_2008",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://semerfilm.no/movie/15362",
+        "https://filmsok.no/film/l-ennemi-public-n-1-2008/"
+      ],
+      "note": "Two Norwegian guides list Blockbuster rental for distinct 133-minute second feature, Filmsok checked 2026-11-30. No free offer shown; direct rental unverified."
+    },
+    {
+      "id": "scenario_the_match_factory_girl_1990",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://qr.netflix.com/no-en/title/70104396",
+        "https://sofatid.no/t/film/7974"
+      ],
+      "note": "Norwegian Netflix localized page explicitly unavailable, despite Finnish audio and Norwegian subtitle metadata. Sofatid lists Netflix and Rakuten as subscriptions and explicitly denies free. Preserve provider conflict; subtitle metadata does not establish active playback."
+    },
+    {
+      "id": "scenario_orochi_1925",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.ktv.jp/en/catalog/samuraidrama/orochi.html",
+        "https://cinema.ucla.edu/events/orochi-short-films-04-20-24/",
+        "https://archivewatch.org/item/orochi-1925/",
+        "https://www.silentera.com/PSFL/data/O/Orochi1925.html"
+      ],
+      "note": "Kansai TV rights credit for 100-minute restoration and UCLA 101-minute screening differ from 73-minute archive upload. Silent Era lists rights holder unknown. No Norwegian rights or completeness evidence for online copy; do not promote."
     }
   ]
 }
