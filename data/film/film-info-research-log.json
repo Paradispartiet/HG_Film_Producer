@@ -5395,6 +5395,69 @@
         "https://tv.apple.com/no/movie/on-the-adamant/umc.cmc.4fl330u15tfbrdb9kvxaeqw16"
       ],
       "note": "Norwegian Apple catalogue identifies 109-minute film, 2024 local release, Norwegian subtitles. No free access control or price shown. Leave free classification unresolved."
+    },
+    {
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "id": "scenario_filmworker_2017",
+      "outcome": "free",
+      "freeReview": "registered",
+      "urls": [
+        "https://filmoteket.no/film/186954",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Direct Norwegian Filmoteket page identifies 2017, 94 min, Tony Zierra and includes library-card loan form. Registered direct link; quota, individual account access, playback and title subtitles unverified."
+    },
+    {
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "id": "scenario_loveless_2017",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "urls": [
+        "https://streamingfilter.com/movie/429174-loveless",
+        "https://europeanscreen.com/titles/loveless/",
+        "https://tv.apple.com/no/movie/loveless/umc.cmc.5yuu2njxa2sz88nvca8lqidex"
+      ],
+      "note": "Norway-specific Streamingfilter row lists Cineasterna; European Screen lists free Cineasterna among country results but region mapping unclear in extracted text. Direct library title not established. Apple Norwegian title page identifies Zvyagintsev film and Norwegian subtitles, no transaction tested."
+    },
+    {
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "id": "scenario_vera_drake_2004",
+      "outcome": "conflict",
+      "freeReview": "not-found",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/vera-drake"
+      ],
+      "note": "Opened Norwegian provider page explicitly says Ikke tilgjengelig; catalogue lists Norwegian subtitles, not active rental. Cached copy; do not claim current transaction. No free access shown."
+    },
+    {
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "id": "scenario_holy_spider_2022",
+      "outcome": "conflict",
+      "freeReview": "not-found",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/holy-spider"
+      ],
+      "note": "Opened Norwegian provider page explicitly says Ikke tilgjengelig; listed subtitle languages Danish, Finnish, Swedish. Cached copy; no active purchase/rental established. No free access shown."
+    },
+    {
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "id": "scenario_on_the_adamant_2023",
+      "outcome": "inconclusive",
+      "urls": [
+        "https://filmklubb.no/film/adamant-hjerterom-pa-seinen/",
+        "https://searchott.com/movies/on-the-adamant"
+      ],
+      "note": "NFK identifies matching 109-minute film and paid institutional DCP screening, not private streaming. International streaming guide does not establish Norwegian route. Keep free review unresolved."
     }
   ]
 }
