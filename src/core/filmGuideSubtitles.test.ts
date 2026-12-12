@@ -95,3 +95,12 @@ test("10.3 restoration evidence cannot make a closed rental or catalogue entry f
   assert.equal(getFilmGuideLanguageFlags([loan]).freeDialogueFree, true);
   assert.equal(getFreeSubtitleEvidence(loan), undefined);
 });
+
+test("10.4 first Lumiere edition is dialogue-free without invented intertitle language", () => {
+  const entries = getViewingEntries("scenario_workers_leaving_lumiere_factory_1895", "Workers Leaving the Lumière Factory", 1895, "no");
+  const first = entries.find(s => s.provider === "Wikimedia Commons / Institut Lumière");
+  assert.ok(first);
+  assert.equal(getFilmGuideLanguageFlags([first]).freeDialogueFree, true);
+  assert.equal(getFilmGuideLanguageFlags([first]).intertitles, false);
+  assert.equal(getFilmGuideLanguageFlags([first]).freeNorwegianIntertitles, false);
+});
