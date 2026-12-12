@@ -26,8 +26,8 @@ export function createDialogueVoice({synth,makeUtterance,onStatus=()=>{}}){
   const slot=slots.find(s=>now>=s.start&&now<s.end);
   if(active&&active.slot!==slot){cancel();state={enabled:true,role:null,phase:"idle"};}
   if(!slot){state={enabled:true,role:null,phase:"idle"};return;}
-  if(used.has(slot.role))return;
-  used.add(slot.role);
+  if(used.has(slot.id??slot))return;
+  used.add(slot.id??slot);
   const token=++generation;
   try{
    const u=makeUtterance(slot.text);u.lang="nb-NO";u.rate=slot.rate??1;u.pitch=slot.pitch??1;

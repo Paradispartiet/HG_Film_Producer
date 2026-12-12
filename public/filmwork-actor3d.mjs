@@ -120,8 +120,8 @@ export async function create(canvas,{expanded=false}={}){
   // Apply a head-direction offset to the sampled clip, not facial animation.
   const delta=new THREE.Quaternion().setFromEuler(new THREE.Euler(instruction.nod,instruction.turn,instruction.tilt,"XYZ"));
   head.quaternion.multiply(delta).normalize();
-  const pair=s.duet===true,seconds=time*6,turn=duetFrame(seconds,s.lineId,s.partnerLine);
-  const voiceA=s.dialogAnimate?speechMouth(s.speechState,"A",seconds):null,voiceB=s.dialogAnimate?speechMouth(s.speechState,"B",seconds):null;
+  const pair=s.duet===true,seconds=Number.isFinite(s.directorTime)?clamp(s.directorTime,0,80):time*6,turn=s.directorFrame?{speaking:s.directorFrame.speaking,lineA:"none",lineB:"none",timeB:seconds}:duetFrame(seconds,s.lineId,s.partnerLine);
+  const voiceA=s.dialogAnimate?(speechMouth(s.speechState,"A",seconds)??s.directorFrame?.mouthA??null):null,voiceB=s.dialogAnimate?(speechMouth(s.speechState,"B",seconds)??s.directorFrame?.mouthB??null):null;
   const listenA=s.liveDialogue&&pair&&s.dialogAnimate?listeningPose("A",turn.speaking,seconds):{nod:0,turn:0,tilt:0};
   const listenB=s.liveDialogue&&pair&&s.dialogAnimate?listeningPose("B",turn.speaking,seconds):{nod:0,turn:0,tilt:0};
   head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(listenA.nod,listenA.turn,listenA.tilt,"XYZ"))).normalize();
@@ -132,7 +132,7 @@ export async function create(canvas,{expanded=false}={}){
    const p=ensurePartner(),other=resolveDirection({cast:!extra&&EXTRA_IDS.includes(s.partnerCast)?"actor-01-b":s.partnerCast||"actor-01-b",directionId:s.partnerDirection||"curious"});
    p.model.visible=true;p.model.position.set(blocking.bx,-bounds.min.y*other.cast.height,blocking.bz);p.model.rotation.y=blocking.by;p.model.scale.set(other.cast.width,other.cast.height,other.cast.width);
    for(const {m,original} of p.suits)m.color.copy(original).multiply(new THREE.Color(wardrobeColor(s.partnerCostume,other.cast.suit)));
-   p.action.reset().play();p.animation.setTime(seconds);
+   p.action.reset().play();p.animation.setTime(s.directorFrame?time*6:seconds);
    p.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(other.direction.nod,other.direction.turn,other.direction.tilt,"XYZ"))).normalize();
    p.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(listenB.nod,listenB.turn,listenB.tilt,"XYZ"))).normalize();
    const pFace=facialPose(other.direction.id,turn.lineB,turn.timeB,s.dialogAnimate===true);if(voiceB!==null){pFace[0]=voiceB;pFace[1]=0;}if(faceReady&&p.body)pFace.forEach((v,i)=>p.body.morphTargetInfluences[i]=v);
@@ -151,7 +151,8 @@ export async function create(canvas,{expanded=false}={}){
   if(partnerInfo)Object.assign(partnerInfo,{model:actualB?.id||"actor-01",nativeMouth:actualB?.nativeMouth||false,independentRig:bonesB.every(b=>!bonesA.includes(b))});
   const visibleHeight=actualA?.height||height*cast.height,sceneHeight=pair&&extra?Math.max(visibleHeight,actualB?.height||height*resolveDirection({cast:s.partnerCast}).cast.height):visibleHeight;
   const zoom=move===1?1-.16*time:move===2?.84+.16*time:1,dist=(pair?(blocking.id==="distance"?[5.2,4.5,3.8]:[4.3,3.4,2.7]):[3.2,1.75,.78])[shot]*zoom,targetY=sceneHeight*[.66,.84,.9][shot],offset=clamp(s.composition,-1,1,0)*.17*dist;
-  if(s.manualSet>.5){camera.position.set(clamp(s.cameraX,-2.45,2.45,0)*zoom,clamp(s.cameraY,.8,3.2,1.4),clamp(s.cameraZ,.7,3.6,3.2)*zoom);camera.lookAt(0,targetY,0);}
+  if(s.directorFrame&&pair&&["A","B"].includes(s.directorFrame.camera)){const isA=s.directorFrame.camera==="A",pos=isA?(actualA?.position||actor.position.toArray()):(actualB?.position||partner.model.position.toArray()),h=isA?visibleHeight:(actualB?.height||height*resolveDirection({cast:s.partnerCast}).cast.height);const y=h*.91;camera.position.set(pos[0]+(isA?.13:-.13),y+.025,pos[2]+.86);camera.lookAt(pos[0],y,pos[2]);}
+  else if(s.manualSet>.5){camera.position.set(clamp(s.cameraX,-2.45,2.45,0)*zoom,clamp(s.cameraY,.8,3.2,1.4),clamp(s.cameraZ,.7,3.6,3.2)*zoom);camera.lookAt(0,targetY,0);}
   else{camera.position.set(offset,targetY+.025,dist);camera.lookAt(offset,targetY,0);}
   key.position.set(...(s.manualSet>.5?[clamp(s.lampX,-2.45,2.45,-2),clamp(s.lampY,.8,3.2,2.4),clamp(s.lampZ,-2.8,3.6,1.5)]:direction===0?[env===2?-1.25:-2.15,2.42,1.45]:direction===1?[.08,2.45,2.45]:[1.22,2.4,-1.9]));
   key.target.position.set(0,sceneHeight*.75,0);
@@ -159,7 +160,7 @@ export async function create(canvas,{expanded=false}={}){
   fill.position.set(env===2?1.25:2.4,2.1,1.7);fill.intensity=.08+.65*fillLevel;ambient.intensity=.13+.35*fillLevel;rim.intensity=.08+.10*power;
   const w=options.playback?320:480,h=options.playback?180:270;if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false);
   renderer.render(scene,camera);
-  last={model:actualA?.id||"actor-01",nativeMouth:actualA?.nativeMouth||false,animation:actualA?.animation||name,time:time*6,head:actualA?.head||head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h,cast:cast.id,directionId:instruction.id,face:actualA?actualA.face:faceReady?face:[],actorCount:pair?2:1,costume:actualA?.costume??wardrobeColor(s.costume,cast.suit),blocking:pair?blocking.id:null,position:actualA?.position||actor.position.toArray(),speaking:pair?turn.speaking:null,speechPhase:s.speechState?.phase||"manual",listenerA:listenA,listenerB:listenB,partner:partnerInfo};
+  last={model:actualA?.id||"actor-01",nativeMouth:actualA?.nativeMouth||false,animation:actualA?.animation||name,time:time*6,head:actualA?.head||head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h,cast:cast.id,directionId:instruction.id,face:actualA?actualA.face:faceReady?face:[],actorCount:pair?2:1,costume:actualA?.costume??wardrobeColor(s.costume,cast.suit),blocking:pair?blocking.id:null,position:actualA?.position||actor.position.toArray(),speaking:pair?turn.speaking:null,directorCamera:s.directorFrame?.camera||null,speechPhase:s.speechState?.phase||"manual",listenerA:listenA,listenerB:listenB,partner:partnerInfo};
  }
  function info(){return {model:manifest.id,meshes:skinned.length,joints:skinned[0].skeleton.bones.length,images:manifest.images,clips:[...clips.keys()],facialRig:faceReady,faceRigType:faceReady?"experimental-local-morphs":"none",faceVertexCount,faceChannels:faceReady?[...FACE_NAMES]:[],castVariantsShareModel:!extra,expandedCasting:!!extra,last};}
  function dispose(){extra?.dispose();mixer.stopAllAction();partner?.animation.stopAllAction();const disposed=new Set(),release=o=>{if(o&&!disposed.has(o)){disposed.add(o);o.dispose();}};scene.traverse(o=>{if(o.isSkinnedMesh)release(o.skeleton);if(o.isMesh){release(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m))if(v?.isTexture)release(v);release(m);}}});renderer.dispose();}

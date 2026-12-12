@@ -1,0 +1,34 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+out=Path("lighting-game-browser-artifacts")/"director"
+out.mkdir(parents=True,exist_ok=True)
+with sync_playwright() as p:
+    with p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]) as browser:
+        page=browser.new_page(viewport={"width":1194,"height":834},has_touch=True)
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto("http://127.0.0.1:4173/HG_Film_Producer/director-studio.html")
+        expect(page.locator("#play")).to_be_enabled(timeout=120000)
+        assert page.evaluate("FilmWorkDirectorInfo().duration")==15
+        before=page.locator("#preview").evaluate("(c)=>c.toDataURL()")
+        page.locator("#timeline button").nth(1).click()
+        assert page.evaluate("FilmWorkDirectorInfo().render.directorCamera")=="B"
+        assert page.locator("#preview").evaluate("(c)=>c.toDataURL()")!=before
+        page.screenshot(path=str(out/"close-b.png"))
+        page.locator("#lines textarea").first.fill("Ny replikk fra regissøren.")
+        page.locator("#title").fill("Min prøvefilm")
+        page.locator("#add").click()
+        expect(page.locator("#lines .line")).to_have_count(5)
+        page.locator("#save").click()
+        page.reload()
+        expect(page.locator("#play")).to_be_enabled(timeout=120000)
+        expect(page.locator("#title")).to_have_value("Min prøvefilm")
+        expect(page.locator("#lines textarea").first).to_have_value("Ny replikk fra regissøren.")
+        assert page.evaluate("FilmWorkDirectorInfo().duration")==19
+        page.locator("#play").click()
+        page.wait_for_function("FilmWorkDirectorInfo().frame.time>.2")
+        page.locator("#play").click()
+        expect(page.locator("#play")).to_have_text("Spill scene")
+        page.screenshot(path=str(out/"director-workspace.png"))
+        assert not errors,errors
+        print("PASS director editing, camera cut, persistence and playback",flush=True)
