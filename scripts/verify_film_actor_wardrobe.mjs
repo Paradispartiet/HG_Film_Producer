@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import {expressionDeltas,expressionWeights,EXPRESSIONS,directedExpression} from "../public/filmwork-actor-expression-data.mjs";
 import {lidDeltas,eyePerformance} from "../public/filmwork-actor-eye-performance.mjs";
 import {eyeGeometry} from "../public/filmwork-actor-eye-data.mjs";
 import {MOUTH_DELTAS} from "../public/filmwork-actor-mouth-transfer-data.mjs";
@@ -24,7 +25,10 @@ for(const id of ["actor-02","actor-03"]){
  const eyes=eyeGeometry(clean.kept,(i,k)=>pos.get(i,k));assert.deepEqual(eyes.counts,[140,140]);assert.equal(eyes.eyes.length,840);assert.equal(eyes.body.length/3,27764);
  for(const e of eyes.centers){assert(Math.abs(e.center[0])>.028&&Math.abs(e.center[0])<.030);assert(e.radius.every(r=>r>.014&&r<.016));}
  const lid=lidDeltas({count:pos.count,position:(i,k)=>pos.get(i,k),centers:eyes.centers});assert.equal(lid.affected,id==="actor-02"?1060:1058);assert.equal(lid.lash,250);assert(lid.max<=.011);for(let i=17001;i<=17160;i++)assert.equal(lid.position[i*3+1],0);
- const retainedVertices=new Set(clean.kept);for(let i=0;i<pos.count;i++)if(lid.position[i*3+1])assert(retainedVertices.has(i));
+ const retainedVertices=new Set(clean.kept);
+ const expression=expressionDeltas({count:pos.count,position:(i,k)=>pos.get(i,k),centers:eyes.centers,retained:retainedVertices});
+ assert.equal(expression.values.length,4);for(let k=0;k<4;k++){assert(expression.affected[k]>0);assert(expression.max[k]<.006);for(let i=0;i<pos.count;i++){const a=expression.values[k].subarray(i*3,i*3+3);assert(a.every(Number.isFinite));if(a.some(v=>v!==0))assert(i<=14516&&retainedVertices.has(i));}}
+ console.log("PASS",id,"expression vertices",expression.affected);for(let i=0;i<pos.count;i++)if(lid.position[i*3+1])assert(retainedVertices.has(i));
  assert.equal(MOUTH_DELTAS.length,104);for(const [i] of MOUTH_DELTAS)assert(retainedVertices.has(i),id+" missing morph vertex "+i);
  assert.equal(visible.counts.reduce((a,b)=>a+b),28044);assert.equal(clean.hidden.length,8928*3);
  // Every retained triangle preserves original indices, winding and morph correspondence.
@@ -34,3 +38,7 @@ for(const id of ["actor-02","actor-03"]){
 
 for(let i=0;i<1200;i++){const a=eyePerformance({seconds:i/24,role:"A"}),b=eyePerformance({seconds:i/24,role:"B"});assert(a.blink>=0&&a.blink<=1&&Math.abs(a.yaw)<=.19&&Math.abs(a.pitch)<=.13);assert.deepEqual(a,eyePerformance({seconds:i/24,role:"A"}));assert(Number.isFinite(b.blink));}
 assert.deepEqual(eyePerformance({seconds:1.5,animate:false}),{yaw:0,pitch:0,blink:0});assert(eyePerformance({seconds:1.5}).blink>.99);assert.notDeepEqual(eyePerformance({seconds:1.5,role:"B"}),eyePerformance({seconds:1.5}));console.log("PASS deterministic independent gaze and blink scheduling");
+
+assert.equal(Object.keys(EXPRESSIONS).length,7);
+for(const name of Object.keys(EXPRESSIONS)){assert.deepEqual(expressionWeights(name,0),[0,0,0,0]);assert.deepEqual(expressionWeights(name,.5),expressionWeights(name,1).map(v=>v*.5));}
+assert.deepEqual(expressionWeights("unknown",1),[0,0,0,0]);assert.deepEqual(expressionWeights("smile",2),expressionWeights("smile",1));assert.deepEqual(expressionWeights("fear",NaN),[0,0,0,0]);assert.deepEqual(directedExpression("uneasy"),["fear",.55]);console.log("PASS independent bounded expression presets");
