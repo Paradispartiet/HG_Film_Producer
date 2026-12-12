@@ -74,6 +74,7 @@ jobs:
       - run: node scripts/verify_film_studio_storage.mjs
       - run: node scripts/verify_film_actor_asset.mjs --self-test
       - run: node scripts/verify_film_actor_import.mjs
+      - run: node scripts/verify_film_actor_face.mjs
       - run: npm ci
       - run: npm run build:ui
       - run: pip install playwright==1.51.0

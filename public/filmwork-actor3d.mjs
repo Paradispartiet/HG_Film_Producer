@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import {GLTFLoader} from "./vendor/three-r180/loaders/GLTFLoader.js";
 import {resolveDirection} from "./filmwork-actor-direction.mjs";
+import {FACE_NAMES,faceOffsets,facialPose} from "./filmwork-actor-face.mjs";
 
 const root=new URL("./actors/actor-01/",import.meta.url);
 const clamp=(v,lo,hi,fallback=lo)=>Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):fallback;
@@ -68,6 +69,25 @@ export async function create(canvas){
  const mixer=new THREE.AnimationMixer(actor),clips=new Map(gltf.animations.map(c=>[c.name,c]));
  if(!manifest.animations.every(name=>clips.has(name)))throw Error("Missing actor animation");
  const head=skinned[0].skeleton.bones.find(b=>b.name==="head");if(!head)throw Error("Missing head bone");
+ const body=skinned.find(o=>o.material?.name==="Human.body");
+ let faceReady=false,faceVertexCount=0;
+ if(body){
+  const g=body.geometry,p=g.getAttribute("position"),j=g.getAttribute("skinIndex"),w=g.getAttribute("skinWeight");
+  const h=body.skeleton.bones.findIndex(b=>b.name==="head");
+  if(p?.count===8456&&j&&w&&h>=0){
+   const buffers=FACE_NAMES.map(()=>new Float32Array(p.count*3));
+   for(let i=0;i<p.count;i++){
+    let weight=0;for(let k=0;k<4;k++)if(j.getComponent(i,k)===h)weight+=w.getComponent(i,k);
+    const ds=faceOffsets(p.getX(i),p.getY(i),p.getZ(i),weight);
+    if(ds.some(d=>d.some(v=>Math.abs(v)>1e-6)))faceVertexCount++;
+    ds.forEach((d,k)=>buffers[k].set(d,i*3));
+   }
+   if(faceVertexCount>20&&buffers.every(b=>b.some(v=>Math.abs(v)>1e-6))){
+    g.morphTargetsRelative=true;g.morphAttributes.position=buffers.map((b,i)=>{const a=new THREE.BufferAttribute(b,3);a.name=FACE_NAMES[i];return a;});
+    body.updateMorphTargets();faceReady=true;
+   }
+  }
+ }
  const key=new THREE.SpotLight(0xffddbb,30,13,.75,.5,2);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.near=.1;key.shadow.camera.far=13;key.shadow.bias=-.00035;key.shadow.normalBias=.015;scene.add(key,key.target);
  const fill=new THREE.DirectionalLight(0xb0c9ef,.35);fill.position.set(2.5,2.3,2.4);scene.add(fill);
  const ambient=new THREE.HemisphereLight(0xd6e4ff,0x5e4935,.3);scene.add(ambient);
@@ -86,6 +106,7 @@ export async function create(canvas){
   // Apply a head-direction offset to the sampled clip, not facial animation.
   const delta=new THREE.Quaternion().setFromEuler(new THREE.Euler(instruction.nod,instruction.turn,instruction.tilt,"XYZ"));
   head.quaternion.multiply(delta).normalize();
+  const face=facialPose(instruction.id,s.lineId,time*6,s.dialogAnimate===true);if(faceReady)face.forEach((v,i)=>body.morphTargetInfluences[i]=v);
   const zoom=move===1?1-.16*time:move===2?.84+.16*time:1,dist=[3.2,1.75,.78][shot]*zoom,targetY=height*cast.height*[.66,.84,.9][shot],offset=clamp(s.composition,-1,1,0)*.17*dist;
   if(s.manualSet>.5){camera.position.set(clamp(s.cameraX,-2.45,2.45,0)*zoom,clamp(s.cameraY,.8,3.2,1.4),clamp(s.cameraZ,.7,3.6,3.2)*zoom);camera.lookAt(0,targetY,0);}
   else{camera.position.set(offset,targetY+.025,dist);camera.lookAt(offset,targetY,0);}
@@ -95,9 +116,9 @@ export async function create(canvas){
   fill.position.set(env===2?1.25:2.4,2.1,1.7);fill.intensity=.08+.65*fillLevel;ambient.intensity=.13+.35*fillLevel;rim.intensity=.08+.10*power;
   const w=options.playback?320:480,h=options.playback?180:270;if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false);
   renderer.render(scene,camera);
-  last={animation:name,time:time*6,head:head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h,cast:cast.id,directionId:instruction.id};
+  last={animation:name,time:time*6,head:head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h,cast:cast.id,directionId:instruction.id,face:faceReady?face:[]};
  }
- function info(){return {model:manifest.id,meshes:skinned.length,joints:skinned[0].skeleton.bones.length,images:manifest.images,clips:[...clips.keys()],facialRig:false,castVariantsShareModel:true,last};}
+ function info(){return {model:manifest.id,meshes:skinned.length,joints:skinned[0].skeleton.bones.length,images:manifest.images,clips:[...clips.keys()],facialRig:faceReady,faceRigType:faceReady?"experimental-local-morphs":"none",faceVertexCount,faceChannels:faceReady?[...FACE_NAMES]:[],castVariantsShareModel:true,last};}
  function dispose(){mixer.stopAllAction();scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose();}}});renderer.dispose();}
  return {draw,info,dispose};
 }
