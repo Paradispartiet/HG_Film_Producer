@@ -29,11 +29,36 @@ with sync_playwright() as p:
                 page.screenshot(path=str(out/f"scene-{scene}-initialization-error.png"))
                 print("DIRECTOR INITIALIZATION:",json.dumps(diagnostic,ensure_ascii=False),flush=True)
                 raise
+        def verify_reactions(scene, samples):
+            for second in samples:
+                page.locator("#seek").fill(str(second))
+                info=page.evaluate("FilmWorkDirectorInfo()")
+                assert info["ready"] and info["render"],info
+                frame,render=info["frame"],info["render"]
+                for role,actor in [("A",render),("B",render["partner"])]:
+                    if actor["model"] not in ("actor-02","actor-03"):
+                        continue
+                    expected=frame["expressions"][role]
+                    actual=actor["expression"]
+                    assert actual["id"]==expected["activity"],(scene,second,role,actual,expected)
+                    assert all(abs(a-b)<1e-6 for a,b in zip(actual["weights"],expected["weights"],strict=True)),(scene,second,role,actual,expected)
+                page.screenshot(path=str(out/f"scene-{scene}-reaction-{second}.png"))
+            page.locator("#seek").fill(str(samples[0]))
+            first=page.evaluate("FilmWorkDirectorInfo().render")
+            page.locator("#seek").fill(str(samples[-1]))
+            page.locator("#seek").fill(str(samples[0]))
+            repeat=page.evaluate("FilmWorkDirectorInfo().render")
+            for role in ["A","B"]:
+                a=first if role=="A" else first["partner"]
+                b=repeat if role=="A" else repeat["partner"]
+                assert a["expression"]==b["expression"],(scene,role)
+                assert a["blink"]==b["blink"] and a["eyes"]==b["eyes"],(scene,role)
         page.goto(base+"production-studio.html")
         page.get_by_role("link",name="Scene 1 · Leiligheten").click()
         wait_for_capture(1)
         assert page.evaluate("FilmWorkDirectorInfo().duration")==7
         assert page.evaluate("localStorage.getItem('filmwork-director-v1')")==None
+        verify_reactions(1,[1,3.2,6])
         page.locator("#seek").fill("3.2")
         assert page.evaluate("FilmWorkDirectorInfo().render.cinematicLook.look")=="warm"
         page.screenshot(path=str(out/"scene-1.png"))
@@ -42,6 +67,7 @@ with sync_playwright() as p:
         first=page.evaluate("JSON.parse(localStorage.getItem('filmwork-takes-v1'))[0].id")
         page.goto(base+"director-studio.html?sample=2")
         wait_for_capture(2)
+        verify_reactions(2,[1,3,5.5])
         page.locator("#seek").fill("3")
         assert page.evaluate("FilmWorkDirectorInfo().render.model")=="actor-03"
         assert page.evaluate("FilmWorkDirectorInfo().render.mouthRig")=="transferred"
@@ -62,6 +88,8 @@ with sync_playwright() as p:
         assert page.evaluate("FilmWorkEditorInfo().duration")==14
         page.locator("#seek").fill("9.3")
         assert page.evaluate("FilmWorkEditorInfo().directorLast.model")=="actor-03"
+        replay=page.evaluate("FilmWorkEditorInfo().directorLast")
+        assert replay["expression"]["id"]=="speaking" and replay["partner"]["expression"]["id"]=="listening",replay
         page.screenshot(path=str(out/"edit.png"))
         page.goto(base+"editing-room.html?room=sound")
         page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
