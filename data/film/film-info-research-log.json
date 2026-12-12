@@ -6494,6 +6494,108 @@
       "market": "no",
       "reviewedOn": "2026-12-12",
       "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_touch_of_evil_1958",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/touch-of-evil",
+        "https://watch.plex.tv/no/on-demand/category/thriller",
+        "https://sofatid.no/t/film/1480"
+      ],
+      "note": "Direct Norwegian Plex title page lists free viewing of 95-minute 1958 Welles film; Norwegian Plex free thriller catalogue independently includes title. Sofatid earlier corroborates. Playback in Norway and subtitles not tested."
+    },
+    {
+      "id": "scenario_homesick_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/homesick-2015-1",
+        "https://watch.plex.tv/en-GB/movie/homesick-2015-1"
+      ],
+      "note": "Correct 102-minute Anne Sewitsky film, Norwegian localized page displays free watch control and UK version does likewise. No independent Norway-specific on-demand free catalogue corroboration found; retain lead."
+    },
+    {
+      "id": "scenario_chameleon_street_1990",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/chameleon-street-1989?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1&supportsUdpReviewUgcCards=1"
+      ],
+      "note": "Recently indexed Norwegian-localized title page displays free watch control for 94-minute Wendell B. Harris film, dated 1989 by Plex. Independent Norwegian catalogue evidence missing; retain catalogue-only route."
+    },
+    {
+      "id": "scenario_winter_s_bone_2010",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/winters-bone",
+        "https://watch.plex.tv/movie/winters-bone-2010"
+      ],
+      "note": "International Plex title page shows free control, Norwegian localized page does not show a free watch control in retrieved content. Norwegian library lead remains, no promotion."
+    },
+    {
+      "id": "scenario_slacker_1990",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/slacker"
+      ],
+      "note": "Plex localized title page lists third-party Shout TV, Sling TV and Pluto free, not direct Plex free viewing; region eligibility unverified."
+    },
+    {
+      "id": "scenario_hoop_dreams_1994",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/hoop-dreams"
+      ],
+      "note": "Localized page lists USD Apple and Amazon offers and Shout TV free; no Norway-specific provider entitlement established."
+    },
+    {
+      "id": "scenario_police_story_1985",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/police-story-1985"
+      ],
+      "note": "Plex localized page lists Shout TV free alongside USD Apple purchase; not direct Plex offer or verified Norwegian third-party access. Retain earlier Cineast lead."
+    },
+    {
+      "id": "scenario_the_vanishing_1988",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "foreign_only",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://player.eyefilm.nl/films/the-vanishing%28modal%3Alogin%29",
+        "https://www.eyefilm.nl/en/whats-on/spoorloos/1255889",
+        "https://watch.plex.tv/no/movie/the-vanishing"
+      ],
+      "note": "Eye direct provider lists EUR 3.50 rental explicitly restricted to Belgium and Netherlands, English subtitles. Norwegian-localized Plex page lists USD Apple purchase only. No Norwegian free route in checked sources; prior Eye lead disproven for Norway, not proof of absence elsewhere."
     }
   ]
 }
