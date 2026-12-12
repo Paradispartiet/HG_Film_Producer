@@ -746,6 +746,187 @@
         "https://tvguide-web.lab.vg.no/film/the-match-factory-girl"
       ],
       "note": "Netflix Norway indexed title page lists 1990 film, offline download, Finnish and Norwegian subtitles; guides corroborate Netflix. Earlier alternate Norwegian Netflix page reported unavailable; no current authenticated entitlement or resolution of conflicting provider evidence. Retain catalogue-only classification."
+    },
+    {
+      "id": "scenario_the_corbett_fitzsimmons_fight_1897",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.loc.gov/item/2023602024/?embed=resources",
+        "https://www.youtube.com/watch?v=YotGnDnWRV0"
+      ],
+      "note": "Library of Congress provides a three-minute digital excerpt of the much longer historical film. Do not count as complete free viewing."
+    },
+    {
+      "id": "scenario_attack_on_a_china_mission_bluejackets_to_the_rescue_1900",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://replay.bfi.org.uk/video/187/bd0d85a8-9027-5da8-b23c-3a2687695135",
+        "https://screenarchive.brighton.ac.uk/detail/8382/"
+      ],
+      "note": "BFI identifies a one-minute version; Screen Archive lists access restrictions. Distinguish Williamson film from Mitchell and Kenyon's separate film. Full edition and Norway access unverified."
+    },
+    {
+      "id": "scenario_the_story_of_the_kelly_gang_1906",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.nfsa.gov.au/stories/articles/story-kelly-gang",
+        "https://shop.nfsa.gov.au/story-of-the-kelly-gang-the",
+        "https://www.nfsa.gov.au/collection/item/story-kelly-gang-ned-kellys-last-stand-and-capture"
+      ],
+      "note": "NFSA restoration is 16 minutes of the original over-60-minute film; physical purchase and archive fragments are not full online viewing."
+    },
+    {
+      "id": "scenario_fantomas_1913",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.gaumont.com/en/movie/fantomas-0"
+      ],
+      "note": "Gaumont identifies Feuillade's 320-minute silent serial; no Norwegian consumer streaming offer established."
+    },
+    {
+      "id": "scenario_growth_of_the_soil_1921",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.nb.no/filmografi/show?id=793756",
+        "https://filmklubb.no/film/markens-grode-2/",
+        "https://www.filmweb.no/film/EDI20260263"
+      ],
+      "note": "National Library filmography has a viewing link but entitlement remains unverified; Filmklubb and Filmweb list distinct restored runtimes. Keep existing archive lead separate from the 2026 remake."
+    },
+    {
+      "id": "scenario_the_phantom_carriage_1921",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://semerfilm.no/movie/58129",
+        "https://watch.plex.tv/no/movie/the-phantom-carriage-1921",
+        "https://www.filminstitutet.se/en/learn-more-about-film/digitisation/digitized-films/"
+      ],
+      "note": "Norwegian guide lists JustWatch TV Beta free; direct provider play route not established. Plex shows USD and Criterion, Swedish Film Institute lists DCP."
+    },
+    {
+      "id": "scenario_coeur_fidele_1923",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.cinematheque.fr/film/coeur-fidele-48086",
+        "https://www.cinematheque.fr/seance/45366",
+        "https://cabaneasang.tv/film/coeur-fidele/"
+      ],
+      "note": "French archive identifies 84-minute restoration, past screening only; CaSTV not streaming. No Norwegian consumer offer confirmed."
+    },
+    {
+      "id": "scenario_entr_acte_1924",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.pathefilms.com/en/movies/entracte/",
+        "https://www.acmi.net.au/works/67209--entracte/",
+        "https://archivewatch.org/item/silent-entracte/"
+      ],
+      "note": "Pathe lists 22-minute restored film and rights credit. ACMI says not digitised; third-party Internet Archive lead lacks verified edition and soundtrack rights."
+    },
+    {
+      "id": "scenario_the_last_laugh_1924",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://sofatid.no/t/film/5991",
+        "https://www.flickatlas.com/title/tt0015064/the-last-laugh",
+        "https://www.netflix.com/title/60032421"
+      ],
+      "note": "Norwegian guide lists JustWatch TV Beta as subscription; other guide lists service in Norway, Netflix reports unavailable. No direct offer verified."
+    },
+    {
+      "id": "scenario_orochi_1925",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.ktv.jp/en/catalog/samuraidrama/orochi.html",
+        "https://www.silentera.com/PSFL/data/O/Orochi1925.html"
+      ],
+      "note": "Kansai TV lists a 100-minute 4K restoration with Matsuda Film Productions rights credit; existing online edition completeness and permission remain unresolved."
+    },
+    {
+      "id": "scenario_a_page_of_madness_1926",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://player.bfi.org.uk/subscription/film/watch-a-page-of-madness-1926-online?play-film=",
+        "https://www.cinema.ucla.edu/events/page-of-madness-2026-12-05/"
+      ],
+      "note": "BFI UK subscription, not Norwegian entitlement. UCLA screened a new 70-minute Japanese archive restoration on December 5, 2026; screening is not online access."
+    },
+    {
+      "id": "scenario_napoleon_1927",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://player.bfi.org.uk/rentals/film/watch-napoleon-pt-1-1927-online",
+        "https://fondationnapoleon.org/en/2024/05/31/napoleon-as-seen-by-abel-gance-finally-on-screens-after-a-16-year-restoration-project/"
+      ],
+      "note": "BFI UK part one is a different restoration from the seven-hour Apollo version documented by Fondation Napoleon. Norway access not established."
+    },
+    {
+      "id": "scenario_the_fall_of_the_romanov_dynasty_1927",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://film.iwmcollections.org.uk/record/26979",
+        "https://www.russianarchives.com/films/the-fall-of-the-romanov-dynasty-fuuid-a274b2ff-4377-4c1f-b1e6-6d832a4ee64e/"
+      ],
+      "note": "IWM identifies 95-minute archival holding, media unavailable and not digitised; Russian archive catalogue is not confirmed online playback."
+    },
+    {
+      "id": "scenario_a_throw_of_dice_1929",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.bfi.org.uk/sight-and-sound/interviews/faith-creation-anoushka-shankar-her-score-shiraz"
+      ],
+      "note": "BFI confirms title and commissioned Nitin Sawhney score; no direct Norwegian viewing offer established."
+    },
+    {
+      "id": "scenario_laila_1929",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.nb.no/filmografi/show?id=791576",
+        "https://snl.no/Laila_-_spillefilm"
+      ],
+      "note": "National Library confirms 1929 George Schneevoigt film; distinguish 1937 and 1958 adaptations. No online consumer entitlement established."
+    },
+    {
+      "id": "scenario_pandoras_box_1929",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://viaplay.no/store/pandoras-box-1929",
+        "https://semerfilm.no/en/movie/905",
+        "https://www.cinemateket.no/filmer/pandoras-eske"
+      ],
+      "note": "Viaplay Norway lists 127-minute edition, rental NOK 49, purchase NOK 129, Norwegian subtitles. Guide lists library leads but direct title loan page not found. Cinemateket's 109-minute edition is distinct; no playback verified."
     }
   ]
 }
