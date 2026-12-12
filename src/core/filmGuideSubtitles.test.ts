@@ -227,3 +227,19 @@ test("11.3 direct Norwegian library route for EO does not promote ambiguous Gosp
     assert.equal(getFreeSubtitleEvidence(source), undefined);
   }
 });
+
+test("11.5 silent archive variants do not establish complete free viewing or Norwegian intertitles", () => {
+  const soil = getViewingEntries("scenario_growth_of_the_soil_1921", "Growth of the Soil", 1921, "no");
+  const commons = soil.find(s => s.provider === "Wikimedia Commons");
+  const club = soil.find(s => s.provider === "Norsk filmklubbforbund");
+  assert.ok(commons);
+  assert.ok(club);
+  assert.equal(commons.dialogueFree, true);
+  assert.equal(commons.kind, "unconfirmed");
+  assert.equal(club.catalogueOnly, true);
+  assert.equal(getFilmGuideLanguageFlags([commons, club]).freeDialogueFree, false);
+  assert.equal(getFilmGuideLanguageFlags([commons, club]).freeNorwegianIntertitles, false);
+  const museum = getViewingEntries("scenario_the_great_train_robbery_1903", "The Great Train Robbery", 1903, "no").find(s => s.provider === "Smithsonian National Postal Museum");
+  assert.ok(museum);
+  assert.equal(museum.kind, "unconfirmed");
+});

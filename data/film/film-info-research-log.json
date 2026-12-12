@@ -12379,6 +12379,75 @@
         "https://filmoteket.no/film/185680"
       ],
       "note": "111 min · Sean Baker, 2017; English audio listed. Norway-only playback restriction and loan form present in five-month-old snapshot. Independent of unconfirmed Plex route; individual subtitles and current loan not verified."
+    },
+    {
+      "id": "scenario_growth_of_the_soil_1921",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.5 retrieved archive and provider catalogue evidence; playback not authenticated.",
+      "urls": [
+        "https://www.nb.no/filmografi/show?id=793756",
+        "https://urn.nb.no/URN:NBN:no-nb_video_2722",
+        "https://www.filmweb.no/film/EDI20260263",
+        "https://filmklubb.no/film/markens-grode-2/",
+        "https://commons.wikimedia.org/wiki/File:Markens_Gr%C3%B8de_(1921)_.webm",
+        "https://www.barnevakten.no/skole/film/markens-grode/"
+      ],
+      "note": "Separate 96:14 Commons copy, 104-minute Filmweb restoration listing and 117-minute NB/NFK metadata. NFK offers paid club screening. NB URN remains inaccessible to audit; Barnevakten reports free NB viewing. No confirmed complete free route or intertitle language."
+    },
+    {
+      "id": "scenario_the_great_train_robbery_1903",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.5 retrieved archive and provider catalogue evidence; playback not authenticated.",
+      "urls": [
+        "https://www.si.edu/object/yt_DX320FynxXg",
+        "https://www.loc.gov/item/00694220",
+        "https://publicdomainreview.org/collection/the-great-train-robbery-1903"
+      ],
+      "note": "Smithsonian identifies parts 1–3, duration 11:51; LOC identifies some incomplete Edison copies. Public Domain Review notes underlying worldwide PD but digital copy rights unclear. Player not retrieved, retain as unconfirmed."
+    },
+    {
+      "id": "scenario_the_last_laugh_1924",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.5 retrieved archive and provider catalogue evidence; playback not authenticated.",
+      "urls": [
+        "https://archivewatch.org/item/der-letzte-mann-the-last-laugh-1924-by-f.-w.-murnau/",
+        "https://cinearchive.es/en/film/the-last-laugh-5991"
+      ],
+      "note": "New Archive Watch listing identifies 90-minute silent film; separate Cine Archive listing claims free full film. Specific transfer and score rights, territory and playback not verified."
+    },
+    {
+      "id": "scenario_evil_does_not_exist_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.5 retrieved archive and provider catalogue evidence; playback not authenticated.",
+      "urls": [
+        "https://filmoteket.no/news/506",
+        "https://filmoteket.no/Films/FilmList/14"
+      ],
+      "note": "Recent indexed Filmoteket editorial and category list corroborate 106-minute title; opened category is five months old and lacks title, direct editorial inaccessible. No exact new loan URL."
+    },
+    {
+      "id": "scenario_uno_2004",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.5 retrieved archive and provider catalogue evidence; playback not authenticated.",
+      "urls": [
+        "https://filmoteket.no/Films/FilmList/13"
+      ],
+      "note": "Recent search extract lists 103-minute title, older opened category lacks entry. Individual loan address unresolved."
     }
   ]
 }
