@@ -8,6 +8,7 @@ export function listeningPose(role,speaking,seconds){
 }
 export function speechMouth(state,role,t){
  if(!state||!state.enabled)return null;
+ if(state.role===role&&state.phase==="error")return null;
  if(state.role!==role||state.phase!=="speaking")return 0;
  const elapsed=Math.max(0,t-(state.boundaryAt??state.startedAt??t));
  // Word-event envelope, not phoneme alignment or recorded-audio analysis.
@@ -30,7 +31,7 @@ export function createDialogueVoice({synth,makeUtterance,onStatus=()=>{}}){
   const token=++generation;
   try{
    const u=makeUtterance(slot.text);u.lang="nb-NO";u.rate=slot.rate??1;u.pitch=slot.pitch??1;
-   const voice=synth.getVoices?.().find(v=>v.voiceURI===slot.voiceURI);if(voice)u.voice=voice;
+   const voices=synth.getVoices?.()||[],voice=voices.find(v=>v.voiceURI===slot.voiceURI)||voices.find(v=>/^(nb|no|nn)(-|$)/i.test(v.lang));if(voice)u.voice=voice;
    active={slot,u};state={enabled:true,role:slot.role,phase:"pending"};
    const valid=()=>token===generation&&active?.u===u;
    u.onstart=()=>{if(valid()){state={enabled:true,role:slot.role,phase:"speaking",startedAt:now};onStatus("Tale · "+slot.role);}};

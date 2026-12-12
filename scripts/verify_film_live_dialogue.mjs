@@ -9,6 +9,7 @@ voice.advance(2.8);assert.equal(cancels,1);assert.equal(speechMouth(voice.state(
 voice.advance(3);assert.equal(spoken.length,2);assert.equal(spoken[1].voice.voiceURI,"b");assert.equal(spoken[1].pitch,1.2);
 spoken[0].onend();assert.equal(voice.state().role,"B");spoken[1].onstart();assert(speechMouth(voice.state(),"B",3.2)>0);assert.equal(speechMouth(voice.state(),"A",3.2),0);
 spoken[1].onend();assert.equal(speechMouth(voice.state(),"B",3.4),0);voice.advance(4);assert.equal(spoken.length,2);
-voice.stop();assert.equal(speechMouth(voice.state(),"A",0),null);voice.begin(slots);assert.equal(spoken.length,3);spoken[2].onerror();assert.equal(voice.state().phase,"error");voice.stop();
+voice.stop();assert.equal(speechMouth(voice.state(),"A",0),null);voice.begin(slots);assert.equal(spoken.length,3);spoken[2].onerror();assert.equal(voice.state().phase,"error");assert.equal(speechMouth(voice.state(),"A",0),null);voice.stop();
 assert(listeningPose("B","A",.9).turn<0);assert(listeningPose("A","B",3.9).turn>0);assert.equal(listeningPose("A","A",.9).nod,0);
+const automatic=[];const auto=createDialogueVoice({synth:{speak:u=>automatic.push(u),cancel(){},getVoices:()=>[{voiceURI:"en",lang:"en-US"},{voiceURI:"nb",lang:"nb-NO"}]},makeUtterance:text=>({text})});auto.begin(dialogueSlots({text:"Hei"},null,false));assert.equal(automatic[0].voice.voiceURI,"nb");auto.stop();
 console.log("PASS dialogue scheduling, cancellation, stale callbacks, voice settings and listener poses");
