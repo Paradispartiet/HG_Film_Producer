@@ -151,3 +151,25 @@ test("10.8 institutional and foreign subscription references remain excluded fro
   assert.equal(getFilmGuideSubtitleFlags([distributor], []).subtitles, false);
   assert.equal(getFilmGuideLanguageFlags([distributor]).freeDialogueFree, false);
 });
+
+test("10.9 uncertain Plex territory remains reference-only without removing separate library access", () => {
+  for (const [id, title, year] of [
+    ["scenario_boyhood_2014", "Boyhood", 2014],
+    ["scenario_ex_machina_2014", "Ex Machina", 2014],
+    ["scenario_another_round_2020", "Another Round", 2020],
+    ["scenario_good_time_2017", "Good Time", 2017],
+    ["scenario_the_florida_project_2017", "The Florida Project", 2017],
+  ] as const) {
+    const plex = getViewingEntries(id, title, year, "no").find(s => s.provider === "Plex");
+    assert.ok(plex, id);
+    assert.equal(plex.catalogueOnly, true, id);
+    assert.equal(getFreeSubtitleEvidence(plex), undefined, id);
+  }
+  const florida = getViewingEntries("scenario_the_florida_project_2017", "The Florida Project", 2017, "no");
+  const library = florida.find(s => s.provider === "Filmoteket");
+  assert.ok(library);
+  assert.equal(getFreeSubtitleEvidence(library), "provider-policy");
+  const tokyo = getViewingEntries("scenario_tokyo_story_1953", "Tokyo Story", 1953, "no").find(s => s.provider === "Plex");
+  assert.ok(tokyo);
+  assert.notEqual(tokyo.catalogueOnly, true);
+});

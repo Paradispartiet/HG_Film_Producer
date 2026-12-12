@@ -11299,6 +11299,105 @@
         "https://filmoteket.no/search?search-type=film&sort=mostviewed"
       ],
       "note": "Current indexed most-viewed catalogue lists exact 82-minute 2000 title; individual loan page not retrieved."
+    },
+    {
+      "id": "scenario_tokyo_story_1953",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Targeted regional catalogue comparison; no live playback. Plex territorial policy: https://support.plex.tv/articles/frequently-asked-questions-vod/",
+      "urls": [
+        "https://watch.plex.tv/no/movie/tokyo-story-1953",
+        "https://semerfilm.no/movie/18148",
+        "https://tvguide.vg.no/film/tokyo-story",
+        "https://www.playpilot.com/no/movie/tokyo-story/"
+      ],
+      "note": "Plex localized title and independent semerfilm Norway ad-supported listing support existing registered route. VG lists paid only; direct Cineast loan link remains unresolved. Playback untested."
+    },
+    {
+      "id": "scenario_boyhood_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Targeted regional catalogue comparison; no live playback. Plex territorial policy: https://support.plex.tv/articles/frequently-asked-questions-vod/",
+      "urls": [
+        "https://watch.plex.tv/no/movie/boyhood",
+        "https://filmsok.no/film/boyhood-2014/",
+        "https://watch.plex.tv/no/on-demand/category/drama"
+      ],
+      "note": "Plex localized page and genre list conflict with Norway-specific Filmsøk checked Nov 29. Keep Plex as catalogue-only reference pending regional entitlement."
+    },
+    {
+      "id": "scenario_ex_machina_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Targeted regional catalogue comparison; no live playback. Plex territorial policy: https://support.plex.tv/articles/frequently-asked-questions-vod/",
+      "urls": [
+        "https://watch.plex.tv/no/movie/ex-machina",
+        "https://tvguide.vg.no/film/ex-machina",
+        "https://www.playpilot.com/no/movie/ex-machina/"
+      ],
+      "note": "Direct URL shows paid/third-party offers; alternate Plex slug claims free; Norwegian guides list paid only. Exclude from registered free count."
+    },
+    {
+      "id": "scenario_another_round_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Targeted regional catalogue comparison; no live playback. Plex territorial policy: https://support.plex.tv/articles/frequently-asked-questions-vod/",
+      "urls": [
+        "https://watch.plex.tv/no/movie/another-round",
+        "https://watchwithvpn.com/movies/another-round"
+      ],
+      "note": "Localized page says free, Dec 11 country tracker does not corroborate Norway. Retain catalogue reference; not proof of absence."
+    },
+    {
+      "id": "scenario_good_time_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted regional catalogue comparison; no live playback. Plex territorial policy: https://support.plex.tv/articles/frequently-asked-questions-vod/",
+      "urls": [
+        "https://watch.plex.tv/no/movie/good-time",
+        "https://filmsok.no/film/good-time-2017/",
+        "https://www.playpilot.com/no/movie/good-time/"
+      ],
+      "note": "Recent Norway guides identify Cineast library and Viaplay subscription, not Plex. No individual Cineast loan URL. Existing subscription kept; Plex downgraded."
+    },
+    {
+      "id": "scenario_the_florida_project_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Targeted regional catalogue comparison; no live playback. Plex territorial policy: https://support.plex.tv/articles/frequently-asked-questions-vod/",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-florida-project",
+        "https://watch.plex.tv/no/movie/the-florida-project-2017",
+        "https://sofatid.no/t/film/394117",
+        "https://filmoteket.no/film/185680"
+      ],
+      "note": "Plex variants conflict and Norwegian guide lists Pluto and Filmoteket instead. Existing Filmoteket route retained, Plex downgraded. No new Pluto route without direct URL."
+    },
+    {
+      "id": "scenario_the_host_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted regional catalogue comparison; no live playback. Plex territorial policy: https://support.plex.tv/articles/frequently-asked-questions-vod/",
+      "urls": [
+        "https://wherefree.online/movie/1255-the-host/norway",
+        "https://sofatid.no/t/film/1255",
+        "https://www.filmweb.no/film/ART20061070"
+      ],
+      "note": "Norwegian guides corroborate Cineast library lead; wherefree lists Plex only in Canada. Exact local loan URL not retrieved."
     }
   ]
 }
