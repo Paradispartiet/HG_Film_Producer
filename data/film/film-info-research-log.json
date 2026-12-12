@@ -7271,6 +7271,147 @@
         "https://www.primevideo.com/-/nb/detail/0G7CV0EOPC9CGLZP4MCLRBCGNP"
       ],
       "note": "Filmsok checked Nov 28 and semerfilm list free Cineasterna in Norway; VG lists paid routes only, including Blockbuster from NOK 19. Prime main version unavailable. Direct Norwegian library title URL not established; retain lead."
+    },
+    {
+      "id": "scenario_growth_of_the_soil_1921",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.nb.no/filmografi/show?id=793756",
+        "https://urn.nb.no/URN:NBN:no-nb_video_2722",
+        "https://www.barnevakten.no/film/markens-grode/",
+        "https://filmklubb.no/film/markens-grode-2/"
+      ],
+      "note": "Opened NB filmography explicitly links to film video URN and lists 117 min. November 2026 Barnevakten review explicitly reports 1921 version free on NB website; NFK confirms restoration and separate paid DCP distribution. Video endpoint inaccessible during audit; retain catalogue-only classification, exact online edition and access unverified."
+    },
+    {
+      "id": "scenario_a_page_of_madness_1926",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://player.bfi.org.uk/subscription/film/watch-a-page-of-madness-1926-online?play-film=",
+        "https://www.justwatch.com/us/movie/a-page-of-madness"
+      ],
+      "note": "BFI title page identifies 68-minute version with subscription trial, not free. US JustWatch dated Dec 2 lists 71-minute free ad-supported Tubi edition. Neither establishes Norwegian access or rights for other archive copies."
+    },
+    {
+      "id": "scenario_the_phantom_carriage_1921",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.filminstitutet.se/sv/fa-kunskap-om-film/ta-del-av-filmsamlingarna/filmer/korkarlen/",
+        "https://www.svtplay.se/video/KqWRyGA/korkarlen",
+        "https://viddla.se/film/5484463",
+        "https://www.blockbuster.dk/no/movie/korkarlen",
+        "https://semerfilm.no/movie/58129"
+      ],
+      "note": "Swedish Film Institute 106-minute catalogue explicitly credits AB Svensk Filmindustri and cinema booking; SVT expired May 11 2025 and Sweden-only, Viddla explicitly Sweden-only, Norwegian Blockbuster page unavailable. Semerfilm lists JustWatch TV Beta free, direct Norwegian title access unverified."
+    },
+    {
+      "id": "scenario_atlantis_1913",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.stumfilm.dk/stumfilm/streaming/film/atlantis",
+        "https://kertemindebibliotekerne.dk/netbiblioteket/film-og-musik/stumfilm",
+        "https://digitalt.tv/premierekalender/atlantis/"
+      ],
+      "note": "Kerteminde library confirms DFI Stumfilm platform is free and login-free; specific Atlantis URL failed to open. Danish guide reports Nordisk Film+ addition Oct 1 2026; Norway access not established. Keep official archive catalogue lead."
+    },
+    {
+      "id": "scenario_fantomas_1913",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.gaumont.com/en/movie/fantomas-0",
+        "https://www.netflix.com/title/70265457",
+        "https://watch.plex.tv/movie/fantomas-the-dead-man-who-killed-1913",
+        "https://telescopefilm.com/films/161300-fantomas"
+      ],
+      "note": "Gaumont lists full Feuillade serial 320 min; Telescope lists 339 min and no viewing route. Netflix first episode unavailable; Plex third episode no locations. Neither establishes complete authorized free serial in Norway; exclude 1964 adaptation."
+    },
+    {
+      "id": "scenario_coeur_fidele_1923",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.pathefilms.com/en/movies/coeur-fidele/dvd-blu-ray-vod",
+        "https://www.cinematheque.fr/film/coeur-fidele-48086",
+        "https://www.allocine.fr/film/fichefilm_gen_cfilm%3D3454.html"
+      ],
+      "note": "Official Pathé catalogue identifies 87-minute edition and copyright Fondation Jérôme Seydoux-Pathé; Cinémathèque 84-minute version differs. AlloCine lists paid LaCinetek and Sooner offers, not Norwegian entitlement. Added official catalogue record only, no authorized free copy established."
+    },
+    {
+      "id": "scenario_uno_2004",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmsok.no/film/uno-2004/",
+        "https://semerfilm.no/movie/18508",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Filmsok checked Nov 30 and Semerfilm independently list free Filmoteket for exact 103-minute Hennie film. Official FAQ confirms Norway-only lending with participating library. Neither guide exposes title-specific provider URL; retain lead."
+    },
+    {
+      "id": "scenario_the_bothersome_man_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Official homepage indexed five days ago explicitly lists Den brysomme mannen as newly published. Provider FAQ confirms Norway-only borrowing. Direct individual title URL not retrieved; retain lead."
+    },
+    {
+      "id": "scenario_return_to_seoul_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/",
+        "https://streamingfilter.com/movie/952701-return-to-seoul"
+      ],
+      "note": "Official homepage lists film among new releases; Streamingfilter indexed six days ago explicitly includes Filmoteket in Norway country row for Davy Chou film. Direct loan link still unresolved."
+    },
+    {
+      "id": "scenario_evil_does_not_exist_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/news/506",
+        "https://filmoteket.no/Films/FilmList/14",
+        "https://filmoteket.no/search?search-type=film&sort=mostviewed"
+      ],
+      "note": "Official Filmoteket editorial dated Oct 1 2026 explicitly recommends Hjortestien and says see film; recent genre and most-viewed listings corroborate 106-minute title. Editorial open failed, so direct link could not be extracted. Keep catalogue-only lead."
     }
   ]
 }
