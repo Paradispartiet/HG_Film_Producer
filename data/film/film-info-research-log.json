@@ -7963,6 +7963,146 @@
         "https://filmoteket.no/"
       ],
       "note": "Official editorial dated Oct 1 2026 points to film, current genre list includes 106-minute 2023 title and homepage most-viewed index corroborates. Editorial open failed; direct title URL remains unresolved."
+    },
+    {
+      "id": "scenario_my_beautiful_laundrette_1985",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/film/181505",
+        "https://tvguide-web.lab.vg.no/film/my-beautiful-laundrette",
+        "https://www.sfanytime.com/no/movie/my-beautiful-laundrette",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Direct Filmoteket title page identifies Stephen Frears and Daniel Day-Lewis, 98-minute edition dated 1986 (canon 1985); VG Norway corroborates library route. Norwegian geographic restriction stated. SF lists 1985 97-minute paid edition with Norwegian subtitles. Registered both routes; account loan, playback and title-specific library subtitles not tested."
+    },
+    {
+      "id": "scenario_sentimental_value_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.playpilot.com/no/movie/affeksjonsverdi-pptihZweb/",
+        "https://www.nfi.no/filmer-og-serier/affeksjonsverdi",
+        "https://norskfilm.org/film/affeksjonsverdi/"
+      ],
+      "note": "NFI identifies Joachim Trier's 2025 135-minute film. Norway PlayPilot lists subscription and paid rental/purchase only; October guide also lists paid routes. Existing paid offer retained. No direct Norwegian free title found."
+    },
+    {
+      "id": "scenario_sound_of_falling_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.tiff.no/film/2558ca5b-8adb-45f6-807c-a5bd68014453",
+        "https://web.playpilot.com/global/movie/sound-of-falling-pptihZwdr/"
+      ],
+      "note": "TIFF confirms Mascha Schilinski 2025, 155-minute festival edition with English subtitles. Global PlayPilot identifies 148-minute edition and paid/subscription providers, not Norway-specific availability. Existing SF catalogue registration retained; no direct Norwegian free link found."
+    },
+    {
+      "id": "scenario_the_little_sister_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.filmweb.no/film/EDI20250751",
+        "https://en.unifrance.org/movie/59967/the-little-sister",
+        "https://tv.apple.com/no/movie/lilles%C3%B8ster/umc.cmc.6uuycav1djq1gssatag6emnqu?l=nb"
+      ],
+      "note": "Filmweb and Unifrance establish Hafsia Herzi 2025 production and May 2026 Norwegian release. Existing Apple title ID matches 106-minute edition; Norwegian subtitles explicitly listed, metadata updated. No direct free Norwegian route found; no price or playback verified."
+    },
+    {
+      "id": "scenario_the_secret_agent_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.playpilot.com/no/movie/the-secret-agent-pptihZwde/",
+        "https://filmklubb.no/film/the-secret-agent/",
+        "https://www.showlabs.tv/no/title/419573-the-secret-agent"
+      ],
+      "note": "Norway PlayPilot lists rental/purchase for 161-minute Kleber Mendonca Filho 2025 film. Showlabs lists Kanopy alongside US services, no Norwegian library entitlement established. Filmklubb Norwegian subtitles apply to DCP, not streaming. Existing paid routes retained."
+    },
+    {
+      "id": "scenario_jeanne_dielman_1975",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://europeanscreen.com/titles/jeanne-dielman",
+        "https://www.moviezine.no/nyheter/tidens-beste-film-er-na-tilgjengelig-for-streaming-men-klarer-du-a-se-alle-de-202-minuttene",
+        "https://www.teliaplay.no/movie/m-6039-57309912"
+      ],
+      "note": "European Screen lists Cineasterna in multi-country output without unambiguous Norway mapping. Norwegian MovieZine reported MUBI subscription on Nov 8; Telia Norway identifies Akerman's 1975 film but no offer price. No direct Norwegian library entitlement or subtitles confirmed."
+    },
+    {
+      "id": "scenario_contempt_1963",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://sofatid.no/t/film/266",
+        "https://semerfilm.no/movie/266",
+        "https://streama.cineasterna.se/film/foraktet/",
+        "https://europeanscreen.com/titles/le-mepris/"
+      ],
+      "note": "Norwegian guides agree on Cineasterna but disagree on access classification; Swedish provider confirms library lending of Foraktet. European Screen has country-separated provider data but country mapping not explicit in retrieved text. Direct Norwegian title/loan URL not recovered; retain lead."
+    },
+    {
+      "id": "scenario_salaam_bombay_1988",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "negative",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/salaam-bombay-1988",
+        "https://www.criterion.com/films/33028-salaam-bombay",
+        "https://player.bfi.org.uk/subscription/film/watch-salaam-bombay-1989-online"
+      ],
+      "note": "Criterion confirms Mira Nair 1988 114-minute edition. Localized Plex reports no available locations, BFI unavailable and UK-oriented. No Norwegian free or paid route established by limited search."
+    },
+    {
+      "id": "scenario_safe_1995",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.sonypictures.com/movies/safe",
+        "https://www.primevideo.com/-/nb/detail/0IABVGRITSPUDIZ6QCLP5H0407",
+        "https://player.bfi.org.uk/subscription/film/watch-safe-1995-online"
+      ],
+      "note": "Sony confirms Todd Haynes 1995 film and digital distribution, not Norway-specific entitlement. Prime offers US-dollar prices and English/French subtitles; BFI unavailable. No direct Norwegian free or paid entitlement established."
+    },
+    {
+      "id": "scenario_the_watermelon_woman_1996",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0K1GOGBY3F5R17B2O0DB4I8IG9",
+        "https://semerfilm.no/movie/44479"
+      ],
+      "note": "Prime identifies Cheryl Dunye's 84-minute edition dated 1997, unavailable on retrieved page. Norway guide lists MUBI subscription and Eye rental, no direct local entitlement or Norwegian subtitles. No free route established."
     }
   ]
 }
