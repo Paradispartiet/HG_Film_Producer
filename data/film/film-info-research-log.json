@@ -6863,6 +6863,141 @@
         "https://www.silentera.com/PSFL/data/O/Orochi1925.html"
       ],
       "note": "Kansai TV rights credit for 100-minute restoration and UCLA 101-minute screening differ from 73-minute archive upload. Silent Era lists rights holder unknown. No Norwegian rights or completeness evidence for online copy; do not promote."
+    },
+    {
+      "id": "scenario_the_fall_of_the_romanov_dynasty_1927",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.idfa.nl/en/film/25c94ae7-18e6-44be-b7a4-378ce680efd9/the-fall-of-the-romanov-dynasty/",
+        "https://watch.plex.tv/no/movie/the-fall-of-the-romanov-dynasty-1927",
+        "https://www.justwatch.com/us/movie/the-fall-of-the-romanov-dynasty"
+      ],
+      "note": "IDFA confirms Shub's 101-minute festival edition and MoMA screening copy; localized Plex lists Kanopy, while US JustWatch reports prior Kanopy availability ended May 2025. Neither establishes Norwegian access or an authorized free full film. Retain unresolved."
+    },
+    {
+      "id": "scenario_a_throw_of_dice_1929",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://whichott.com/in/movie/a-throw-of-dice-1929-35454",
+        "https://movierewind.tv/m/a-throw-of-dice-b-and-w-1929.html",
+        "https://watch.plex.tv/no/movie/a-throw-of-dice-1929?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1&supportsUdpReviewUgcCards=1"
+      ],
+      "note": "India-specific guide lists free ad-supported JustWatch TV; localized Plex lists Tubi and Kanopy without Norwegian entitlement. Movie Rewind embeds a 68-minute YouTube copy rather than 74-minute listed edition; exact transfer and soundtrack rights in Norway not established. Retain candidate."
+    },
+    {
+      "id": "scenario_laila_1929",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://semerfilm.no/movie/77922",
+        "https://watch.plex.tv/no/movie/laila-1929",
+        "https://www.bfi.org.uk/film/70fb1c64-7a68-5e41-a73b-cc6e9fe83e25/laila",
+        "https://www.nb.no/samlingen/film/"
+      ],
+      "note": "Semerfilm lists Kanopy free, localized Plex lists Kanopy subscription; Norwegian library entitlement not established. BFI lists 165-minute edition, NB access policy distinguishes on-site viewing and openly cleared digitizations. No direct Norwegian home-viewing copy established."
+    },
+    {
+      "id": "scenario_pandoras_box_1929",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://semerfilm.no/en/movie/905",
+        "https://sofatid.no/t/film/905",
+        "https://www.cinemateket.no/filmer/pandoras-eske"
+      ],
+      "note": "Two recent Norway guides list Filmoteket and Cineasterna, with differing free/subscription classification. Direct library title link not recovered. Cinemateket confirms restored 109-minute screening with Norwegian text and Peer Raben score; not streaming subtitle evidence. Retain library lead."
+    },
+    {
+      "id": "scenario_the_hunt_1959",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmrommet.no/home/jakten",
+        "https://www.nfi.no/barn-og-unge/film-i-skolen",
+        "https://filmarkivet.no/film/details.aspx?filmid=400140"
+      ],
+      "note": "Filmrommet direct page confirms Erik Lochen's 94-minute Norwegian film; NFI states service requires school subscription. Filmarkivet page reports no active rental and only 120-second preview. No free private full viewing shown in checked sources. Institutional route is not free personal access."
+    },
+    {
+      "id": "scenario_touki_bouki_1973",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://sofatid.no/t/film/77771",
+        "https://www.primevideo.com/-/nb/detail/0NHW1P1O4N04YWGQRHIFKIL3QP"
+      ],
+      "note": "Norwegian Sofatid explicitly lists MUBI subscription and denies free. Prime main edition unavailable in region, alternate MUBI trial is not free access. No free route shown in limited check; direct Norwegian MUBI entitlement unverified."
+    },
+    {
+      "id": "scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.moviezine.no/nyheter/tidens-beste-film-er-na-tilgjengelig-for-streaming-men-klarer-du-a-se-alle-de-202-minuttene",
+        "https://europeanscreen.com/titles/jeanne-dielman"
+      ],
+      "note": "Norwegian MovieZine article dated 2026-11-08 reports MUBI streaming of 202-minute film; European Screen lists MUBI across some territories but extracted country mapping unclear. No free route shown in checked sources; direct Norwegian provider entitlement unverified."
+    },
+    {
+      "id": "scenario_killer_of_sheep_1977",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://moviewiser.com/no/movie/27432"
+      ],
+      "note": "Norway-specific MovieWiser lists MUBI and MUBI Amazon Channel, 80 minutes, Charles Burnett, 1978 release for 1977 production. No free offer shown in limited check; direct provider entitlement unverified."
+    },
+    {
+      "id": "scenario_the_ballad_of_narayama_1983",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "foreign_only",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://metatake.net/whereto/the-ballad-of-narayama-1983",
+        "https://lookupvod.com/en/movie/42113-the-ballad-of-narayama"
+      ],
+      "note": "Metatake dated 2026-09-13 identifies free offers in US and Russia, subscriptions in other territories; no verified Norwegian free option. LookupVOD reports no access but country unclear. No Norwegian free route in checked sources, not proof of global absence."
+    },
+    {
+      "id": "scenario_yeelen_1987",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "foreign_only",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://metatake.net/whereto/yeelen-1987",
+        "https://amkino.com/titles/5204055-yeelen"
+      ],
+      "note": "Metatake dated 2026-09-13 locates free library access in US via Kanopy; Amkino explicitly selects US and lists Kanopy for correct 105-minute Cisse film. No Norwegian entitlement established. No Norwegian free route in checked sources."
     }
   ]
 }
