@@ -1635,6 +1635,203 @@
         "https://watch.plex.tv/no/movie/before-the-rain"
       ],
       "note": "Plex lists Criterion Channel subscription; Norway entitlement not established."
+    },
+    {
+      "id": "scenario_hoop_dreams_1994",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://pluto.tv/us/movies/592f41cec29aee85c6b27b4e/",
+        "https://metatake.net/whereto/hoop-dreams-1994",
+        "https://watch.plex.tv/no/movie/hoop-dreams-1994"
+      ],
+      "note": "Pluto US free listing; regional guide reports ad-supported viewing in US and Canada; Plex localized page lists USD offers, not free Norwegian access."
+    },
+    {
+      "id": "scenario_satantango_1994",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://sofatid.no/t/film/31414",
+        "https://player.eyefilm.nl/films/satantango",
+        "https://europeanscreen.com/titles/satantango/"
+      ],
+      "note": "Norwegian guide claims Eye rental; direct Eye provider explicitly restricts film to Benelux and Dutch subtitles. Reject Norwegian offer."
+    },
+    {
+      "id": "scenario_vive_l_amour_1994",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/en-GB/movie/vive-lamour",
+        "https://www.primevideo.com/-/nb/detail/0OSPCZYBXGDZL8EL19EOMUJVWC"
+      ],
+      "note": "Correct Tsai Ming-liang film; Plex lists USD and Hoopla, Prime USD price and alternate release date; no Norway entitlement."
+    },
+    {
+      "id": "scenario_cyclo_1995",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://watch.plex.tv/no/movie/cyclo"
+      ],
+      "note": "Plex reports no available locations for the 1995 Tran Anh Hung film."
+    },
+    {
+      "id": "scenario_la_haine_1995",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/la-haine",
+        "https://filmsok.no/film/la-haine-1995/",
+        "https://sofatid.no/t/film/406"
+      ],
+      "note": "SF Norway explicitly unavailable; two Norwegian guides agree, Filmsok checked Nov 30."
+    },
+    {
+      "id": "scenario_the_white_balloon_1995",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-white-balloon-1995?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1"
+      ],
+      "note": "Plex lists Criterion Channel subscription, but Norwegian entitlement not established."
+    },
+    {
+      "id": "scenario_fire_1996",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://watch.plex.tv/no/movie/fire"
+      ],
+      "note": "Correct Deepa Mehta title; Hoopla free and Kanopy subscription shown, no Norwegian library entitlement established."
+    },
+    {
+      "id": "scenario_character_1997",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/no/movie/character-1997",
+        "https://watch.plex.tv/en-GB/movie/character-1997"
+      ],
+      "note": "Correct Mike van Diem film; localized Plex displays USD purchases, UK page shows no available locations."
+    },
+    {
+      "id": "scenario_eves_bayou_1997",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.flickfinder.net/movie/eve-s-bayou-1997-45153"
+      ],
+      "note": "Regional guide reports several foreign services; no Norwegian provider title page established."
+    },
+    {
+      "id": "scenario_taste_of_cherry_1997",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://nahoko.si/no/filmer/taste-of-cherry-1997",
+        "https://www.flickatlas.com/title/tt0120265/taste-of-cherry",
+        "https://www.primevideo.com/-/nb/detail/0R39NJBYILO1FPI15FROWK2ZMS"
+      ],
+      "note": "Two guides list MUBI Norway; direct Norwegian MUBI URL not retrievable, Prime unavailable for main version. Keep existing catalogue-only lead."
+    },
+    {
+      "id": "scenario_after_life_1998",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/no/movie/after-life-1998",
+        "https://www.primevideo.com/-/nb/detail/0SBC3MFDS948TMA6JXN9RJO0F8"
+      ],
+      "note": "Correct Kore-eda film; both sources list USD purchases/rental, no Norway entitlement."
+    },
+    {
+      "id": "scenario_eternity_and_a_day_1998",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://watch.plex.tv/no/movie/eternity-and-a-day",
+        "https://europeanscreen.com/titles/eternity-and-a-day/"
+      ],
+      "note": "Plex reports no locations; regional guide dated Dec 6 lists four countries, excludes Norway."
+    },
+    {
+      "id": "scenario_run_lola_run_1998",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://sofatid.no/t/film/104",
+        "https://semerfilm.no/en/movie/104",
+        "https://www.primevideo.com/-/nb/detail/0T60AR1CQSBS9QICBEY50UKRT8?tr=se"
+      ],
+      "note": "Norwegian Sofatid reports no service, semerfilm English page lists several US services, Prime unavailable in retrieved page. Do not infer Norwegian free viewing."
+    },
+    {
+      "id": "scenario_george_washington_2000",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0HVSOUDTO7W8XWNO72QG1DAZ4J"
+      ],
+      "note": "Prime explicitly no longer available in retrieved region; alternate edition listed without local offer confirmation."
+    },
+    {
+      "id": "scenario_platform_2000",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://web.playpilot.com/no/movie/platform-pptilNvS/"
+      ],
+      "note": "Norwegian guide identifies correct Jia Zhangke film (local release year 2001) and reports no service."
+    },
+    {
+      "id": "scenario_yi_yi_2000",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.playpilot.com/no/movie/yi-yi-a-one-and-a-two-pptiEbT/"
+      ],
+      "note": "Norwegian guide explicitly reports no service for Edward Yang's 2000 film."
+    },
+    {
+      "id": "scenario_atanarjuat_the_fast_runner_2001",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://kinema.com/films/atanarjuat-the-fast-runner-yxy5ba",
+        "https://www.isuma.tv/atanarjuat/facts-glance",
+        "https://www.isuma.tv/iu/movies/atanarjuat-the-fast-runner?cp=&pp=sdstream"
+      ],
+      "note": "Kinema lists 172-minute 2001 feature rental $4.99, worldwide except Canada, until 2028-01-01; Norway included by explicit territorial terms. Producer confirms 172-minute original. Isuma alternate 161-minute version requires rental/purchase; do not count as free. Norwegian subtitles and actual playback unverified."
+    },
+    {
+      "id": "scenario_ghost_world_2001",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/1548",
+        "https://tv.apple.com/us/movie/ghost-world/umc.cmc.58345xk3zz7or6v7gxoh48eyz"
+      ],
+      "note": "Norwegian guide reports no service; Apple US metadata not a Norwegian offer."
     }
   ]
 }
