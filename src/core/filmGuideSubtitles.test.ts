@@ -212,3 +212,18 @@ test("11.2 uncertain full-length library edition and foreign catalogue reference
   assert.equal(swedish.catalogueOnly, true);
   assert.equal(getFreeSubtitleEvidence(swedish), undefined);
 });
+
+test("11.3 direct Norwegian library route for EO does not promote ambiguous Gospel editions", () => {
+  const eo = getViewingEntries("scenario_eo_2022", "EO", 2022, "no");
+  const library = eo.find(s => s.provider === "Filmoteket");
+  assert.ok(library);
+  assert.equal(library.url, "https://filmoteket.no/film/195794");
+  assert.notEqual(library.catalogueOnly, true);
+  assert.equal(getFreeSubtitleEvidence(library), "provider-policy");
+  assert.equal(library.norwegianSubtitlesListed, undefined);
+  const gospel = getViewingEntries("scenario_the_gospel_according_to_st_matthew_1964", "The Gospel According to St. Matthew", 1964, "no");
+  for (const source of gospel.filter(s => ["Filmrommet", "Apple TV", "Filmoteket"].includes(s.provider))) {
+    assert.equal(source.catalogueOnly, true);
+    assert.equal(getFreeSubtitleEvidence(source), undefined);
+  }
+});

@@ -12227,6 +12227,74 @@
         "https://www.streamwhere.online/movie/movie-17295-the-battle-of-algiers"
       ],
       "note": "SF Anytime explicitly unavailable; regional sources do not identify Norway free. Retain reference, no active paid or free route claim."
+    },
+    {
+      "id": "scenario_eo_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.3 targeted retrieved source evidence; not authenticated loan or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195794",
+        "https://semerfilm.no/movie/785398",
+        "https://filmoteket.no/faq"
+      ],
+      "note": "Direct Filmoteket page retrieved by following related title link; correct 88-minute 2022 Skolimowski film, Polish audio, Norway playback restriction and loan form. Historical catalogue snapshot six months old, earlier Norwegian guides corroborate. No authenticated loan or title-specific subtitle track."
+    },
+    {
+      "id": "scenario_the_gospel_according_to_st_matthew_1964",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.3 targeted retrieved source evidence; not authenticated loan or playback.",
+      "urls": [
+        "https://filmoteket.no/film/181372",
+        "https://filmrommet.no/matteusevangeliet",
+        "https://www.cinemateket.no/filmer/matteusevangeliet",
+        "https://tv.apple.com/no/movie/the-gospel-according-to-st-matthew/umc.cmc.1lkawjntusvmng6yzcpsqtiwi?l=nb"
+      ],
+      "note": "Direct Filmoteket page now retrieved, includes loan form but 90 min English metadata repeated by Filmrommet. Apple lists 107 min Italian and English SDH, Cinemateket 137 min Italian with Norwegian text. Actual video completeness unverified; keep catalogue-only."
+    },
+    {
+      "id": "scenario_hunger_2008",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.3 targeted retrieved source evidence; not authenticated loan or playback.",
+      "urls": [
+        "https://filmsok.no/film/hunger-2008/",
+        "https://semerfilm.no/movie/10360",
+        "https://skien.kommune.no/bibliotek/vi-tilbyr/digitale-medier-og-tjenester/gratis-stroemming-av-film/"
+      ],
+      "note": "Norway guides explicitly list Cineasterna free and Skien library confirms service is free for registered borrowers; title-specific Norwegian loan address still unresolved."
+    },
+    {
+      "id": "scenario_paris_texas_1984",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.3 targeted retrieved source evidence; not authenticated loan or playback.",
+      "urls": [
+        "https://semerfilm.no/movie/655"
+      ],
+      "note": "Retrieved Norway guide lists Cineasterna and Pluto TV; no direct Norwegian title loan or Pluto entitlement confirmed."
+    },
+    {
+      "id": "scenario_the_broken_circle_breakdown_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.3 targeted retrieved source evidence; not authenticated loan or playback.",
+      "urls": [
+        "https://www.flickatlas.com/title/tt2024519/the-broken-circle-breakdown",
+        "https://www.sofazap.com/no/title/the-broken-circle-breakdown-2012"
+      ],
+      "note": "Country table identifies MUBI for Norway, Cineasterna for Sweden and Plex/Pluto for US; Norway SofaZap corroborates MUBI subscription. Direct Norwegian MUBI page could not be retrieved. No free Norwegian route established."
     }
   ]
 }
