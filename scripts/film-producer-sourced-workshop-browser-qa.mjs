@@ -310,6 +310,32 @@ async function check(browser, language, item) {
       if(editingKind){
         await dialog.locator('[data-shot="c"] [data-move="earlier"]').click();
         assert.equal(await dialog.locator("[data-editing-order]").getAttribute("data-editing-order"),"acb");
+        const screen=dialog.locator("[data-edit-preview-shot]");
+        const transport=dialog.locator("[data-edit-preview-state]");
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"a");
+        await dialog.locator('[data-edit-seek="1"]').click();
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"c");
+        await dialog.locator("[data-edit-preview-next]").click();
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"b");
+        assert.ok(await dialog.locator("[data-edit-preview-next]").isDisabled());
+        await dialog.locator('[data-shot="c"] [data-edit-duration="longer"]').click();
+        assert.equal(await dialog.locator('[data-shot="c"] [data-edit-duration-ms]').getAttribute("data-edit-duration-ms"),"2000");
+        assert.equal(await transport.getAttribute("data-edit-total-ms"),"5000");
+        await dialog.locator('[data-edit-ruler="c"]').click();
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"c");
+        assert.equal(await transport.getAttribute("data-edit-elapsed-ms"),"1500");
+        await dialog.locator("[data-edit-scrub]").evaluate(node=>{const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set;setter.call(node,"3500");node.dispatchEvent(new Event("input",{bubbles:true}));node.dispatchEvent(new Event("change",{bubbles:true}));});
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"b");
+        await dialog.locator('[data-edit-seek="0"]').click();
+        await dialog.locator("[data-edit-preview-play]").click();
+        assert.equal(await transport.getAttribute("data-edit-preview-state"),"playing");
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"a");
+        await screen.locator('[data-edit-preview-art="c"]').waitFor({state:"visible",timeout:5000});
+        await dialog.locator("[data-edit-preview-play]").click();
+        assert.equal(await transport.getAttribute("data-edit-preview-state"),"paused");
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"c");
+        await dialog.locator('[data-edit-seek="0"]').click();
+
       }
       if(soundKind){
         assert.equal(await dialog.locator("audio").getAttribute("src"),null,label+": no automatic playback");
