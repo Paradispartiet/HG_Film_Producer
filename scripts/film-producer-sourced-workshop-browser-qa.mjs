@@ -301,6 +301,29 @@ async function check(browser, language, item) {
         await dialog.locator('[data-variant="b"]').click();
         assert.equal(await dialog.locator("[data-frame]").getAttribute("data-frame"),"7");
         await dialog.locator('[data-action="reset"]').click();
+        const transport=dialog.locator("[data-animation-state]");
+        const frameStatus=dialog.locator("[data-frame]");
+        assert.equal(await transport.getAttribute("data-animation-state"),"paused");
+        await dialog.locator('[data-animation-speed="8"]').click();
+        assert.equal(await transport.getAttribute("data-animation-rate"),"8");
+        await dialog.locator("[data-animation-play]").click();
+        await dialog.locator('[data-animation-state="paused"]').waitFor({state:"visible",timeout:8000});
+        assert.equal(await frameStatus.getAttribute("data-frame"),"11");
+        await dialog.locator('[data-animation-speed="2"]').click();
+        await dialog.locator("[data-animation-play]").click();
+        await dialog.locator('[data-frame="1"]').waitFor({state:"visible",timeout:8000});
+        await dialog.locator('[data-action="reset"]').click();
+        assert.equal(await transport.getAttribute("data-animation-state"),"paused");
+        assert.equal(await frameStatus.getAttribute("data-frame"),"0");
+        await dialog.locator("[data-animation-loop]").click();
+        assert.equal(await dialog.locator("[data-animation-loop]").getAttribute("aria-pressed"),"true");
+        await dialog.locator('[data-animation-speed="8"]').click();
+        await dialog.locator('[data-frame-jump="10"]').click();
+        await dialog.locator("[data-animation-play]").click();
+        await dialog.locator('[data-frame="0"]').waitFor({state:"visible",timeout:8000});
+        await dialog.locator('[data-action="reset"]').click();
+        await dialog.locator("[data-animation-loop]").click();
+        assert.equal(await transport.getAttribute("data-animation-state"),"paused");
       }
       if(cameraKind || lightKind){
         const prefix=cameraKind?"camera":"light";

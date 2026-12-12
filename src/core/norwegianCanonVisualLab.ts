@@ -18,3 +18,14 @@ export function timingState(frame: number, variant: VisualLabVariant) {
   const gestureFrame = variant === "a" ? 3 : 8;
   return { gesture: f >= gestureFrame && f < gestureFrame + 2, reaction: f >= 5 && f < 7 };
 }
+
+export const VISUAL_LAB_PLAYBACK_RATES = [2,4,8] as const;
+export type VisualLabPlaybackRate = (typeof VISUAL_LAB_PLAYBACK_RATES)[number];
+export function visualLabFrameDuration(rate:VisualLabPlaybackRate):number {
+  return 1000/rate;
+}
+export function visualLabAdvance(frame:number,loop:boolean):{frame:number;finished:boolean}{
+  const current=clampVisualLabFrame(frame);
+  if(current===VISUAL_LAB_FRAME_COUNT-1)return loop?{frame:0,finished:false}:{frame:current,finished:true};
+  return {frame:current+1,finished:false};
+}

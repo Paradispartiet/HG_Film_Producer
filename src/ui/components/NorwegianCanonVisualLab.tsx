@@ -1,7 +1,7 @@
 import { NorwegianCanonSpecialStudio } from "./NorwegianCanonSpecialStudio";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
-import { clampVisualLabFrame, motionPosition, timingState, VISUAL_LAB_FRAME_COUNT, type VisualLabKind, type VisualLabVariant } from "../../core/norwegianCanonVisualLab";
+import { clampVisualLabFrame, motionPosition, timingState, VISUAL_LAB_FRAME_COUNT, VISUAL_LAB_PLAYBACK_RATES, visualLabFrameDuration, visualLabAdvance, type VisualLabPlaybackRate, type VisualLabKind, type VisualLabVariant } from "../../core/norwegianCanonVisualLab";
 
 const labels = {
   en: {title:"Interactive visual experiment",prev:"Previous frame",next:"Next frame",reset:"First frame",frame:"Frame",original:"Original teaching diagram, not footage from the film.", motion:["Equal spacing","Increasing spacing","Compare distances between consecutive frames. Both versions cover the same distance in twelve frames."], timing:["Gesture before reaction","Gesture after reaction","The reaction stays on frames 6–7. Compare how moving the gesture changes the order of the comic beat."], gesture:"Gesture",reaction:"Reaction",idle:"Neutral",active:"Visible",inactive:"Not visible"},
@@ -10,19 +10,44 @@ const labels = {
   pt: {title:"Experiência visual interativa",prev:"Fotograma anterior",next:"Fotograma seguinte",reset:"Primeiro fotograma",frame:"Fotograma",original:"Esquema pedagógico original, sem imagens do filme.", motion:["Espaçamento uniforme","Espaçamento crescente","Compare as distâncias entre fotogramas consecutivos. As duas versões percorrem a mesma distância em doze fotogramas."], timing:["Gesto antes da reação","Gesto depois da reação","A reação mantém-se nos fotogramas 6–7. Compare como a posição do gesto altera a ordem do momento cómico."], gesture:"Gesto",reaction:"Reação",idle:"Neutra",active:"Visível",inactive:"Invisível"},
 } as const;
 
+const transportCopy:Record<FilmWorkLanguage,{play:string;pause:string;speed:string;fps:string;loop:string;duration:string}> = {
+ nb:{play:"Spill animasjon",pause:"Pause",speed:"Visningshastighet",fps:"bilder/s",loop:"Gjenta",duration:"Nominell varighet"},
+ en:{play:"Play animation",pause:"Pause",speed:"Playback rate",fps:"frames/s",loop:"Repeat",duration:"Nominal duration"},
+ fr:{play:"Lire l’animation",pause:"Pause",speed:"Vitesse de lecture",fps:"images/s",loop:"Répéter",duration:"Durée nominale"},
+ pt:{play:"Reproduzir animação",pause:"Pausa",speed:"Velocidade de reprodução",fps:"fotogramas/s",loop:"Repetir",duration:"Duração nominal"}
+};
 export function NorwegianCanonVisualLab({ kind, language }: { readonly kind: VisualLabKind; readonly language: FilmWorkLanguage }) {
   const [variant, setVariant] = useState<VisualLabVariant>("a");
   const [frame, setFrame] = useState(0);
+  const [playing,setPlaying]=useState(false);
+  const [rate,setRate]=useState<VisualLabPlaybackRate>(4);
+  const [loop,setLoop]=useState(false);
+  const transport=transportCopy[language];
+  useEffect(()=>{
+    if(!playing)return;
+    const timer=window.setTimeout(()=>{
+      const next=visualLabAdvance(frame,loop);
+      setFrame(next.frame);
+      if(next.finished)setPlaying(false);
+    },visualLabFrameDuration(rate));
+    return ()=>window.clearTimeout(timer);
+  },[playing,frame,rate,loop]);
+  const seek=(next:number)=>{setPlaying(false);setFrame(clampVisualLabFrame(next));};
+  const togglePlayback=()=>{
+    if(playing){setPlaying(false);return;}
+    if(frame===VISUAL_LAB_FRAME_COUNT-1)setFrame(0);
+    setPlaying(true);
+  };
   const ui = labels[language];
   const copy = ui[kind];
   const state = timingState(frame, variant);
   return (
-    <details className="norwegian-visual-lab" data-kind={kind}>
+    <details className="norwegian-visual-lab" data-kind={kind} onToggle={event=>{if(!event.currentTarget.open)setPlaying(false);}}>
       <summary>{ui.title}</summary>
-   <NorwegianCanonSpecialStudio title={ui.title} language={language}>
+   <NorwegianCanonSpecialStudio title={ui.title} language={language} onModeChange={()=>setPlaying(false)}>
       <p>{ui.original}</p>
       <div className="norwegian-visual-lab__controls" role="group" aria-label={ui.title}>
-        {(["a", "b"] as const).map((v, i) => <button type="button" key={v} data-variant={v} aria-pressed={variant === v} onClick={() => setVariant(v)}>{copy[i]}</button>)}
+        {(["a", "b"] as const).map((v, i) => <button type="button" key={v} data-variant={v} aria-pressed={variant === v} onClick={() => {setPlaying(false);setVariant(v);}}>{copy[i]}</button>)}
       </div>
       <svg viewBox="0 0 280 116" data-special-art={kind} className="norwegian-visual-lab__image" aria-hidden="true" focusable="false">
         <rect width="280" height="116" rx="8" fill="#202a36"/>
@@ -60,14 +85,24 @@ export function NorwegianCanonVisualLab({ kind, language }: { readonly kind: Vis
         </>}
       </svg>
       <div className="norwegian-visual-lab__controls">
-        <button type="button" data-action="previous" disabled={frame === 0} onClick={() => setFrame(f => clampVisualLabFrame(f-1))}>{ui.prev}</button>
-        <button type="button" data-action="next" disabled={frame === VISUAL_LAB_FRAME_COUNT-1} onClick={() => setFrame(f => clampVisualLabFrame(f+1))}>{ui.next}</button>
-        <button type="button" data-action="reset" onClick={() => setFrame(0)}>{ui.reset}</button>
+        <button type="button" data-action="previous" disabled={frame === 0} onClick={() => seek(frame-1)}>{ui.prev}</button>
+        <button type="button" data-action="next" disabled={frame === VISUAL_LAB_FRAME_COUNT-1} onClick={() => seek(frame+1)}>{ui.next}</button>
+        <button type="button" data-action="reset" onClick={() => seek(0)}>{ui.reset}</button>
       </div>
+      <section className="norwegian-animation-transport" data-animation-state={playing?"playing":"paused"} data-animation-rate={rate}>
+        <div className="norwegian-animation-transport__row">
+          <button type="button" data-animation-play onClick={togglePlayback}>{playing?transport.pause:transport.play}</button>
+          <button type="button" data-animation-loop aria-pressed={loop} onClick={()=>{setPlaying(false);setLoop(old=>!old);}}>{transport.loop}</button>
+        </div>
+        <div className="norwegian-animation-transport__row" role="group" aria-label={transport.speed}>
+          {VISUAL_LAB_PLAYBACK_RATES.map(value=><button type="button" key={value} data-animation-speed={value} aria-pressed={rate===value} onClick={()=>{setPlaying(false);setRate(value);}}>{value} {transport.fps}</button>)}
+        </div>
+        <p>{transport.duration}: {(VISUAL_LAB_FRAME_COUNT/rate).toLocaleString(language==="nb"?"nb-NO":language)} s</p>
+      </section>
       <div className="norwegian-special-studio__frames" role="group" aria-label={ui.frame}>
-       {Array.from({length:VISUAL_LAB_FRAME_COUNT},(_,index)=><button type="button" key={index} data-frame-jump={index} aria-label={ui.frame+" "+(index+1)} aria-pressed={frame===index} onClick={()=>setFrame(index)}>{index+1}</button>)}
+       {Array.from({length:VISUAL_LAB_FRAME_COUNT},(_,index)=><button type="button" key={index} data-frame-jump={index} aria-label={ui.frame+" "+(index+1)} aria-pressed={frame===index} onClick={()=>seek(index)}>{index+1}</button>)}
       </div>
-      <p className="norwegian-visual-lab__status" role="status" aria-live="polite" data-frame={frame}>{ui.frame} {frame+1}/{VISUAL_LAB_FRAME_COUNT} · {copy[variant === "a" ? 0 : 1]}{kind === "timing" ? ` · ${ui.gesture}: ${state.gesture ? ui.active : ui.inactive} · ${ui.reaction}: ${state.reaction ? ui.active : ui.idle}` : ""}</p>
+      <p className="norwegian-visual-lab__status" role="status" aria-live={playing?"off":"polite"} data-frame={frame}>{ui.frame} {frame+1}/{VISUAL_LAB_FRAME_COUNT} · {copy[variant === "a" ? 0 : 1]}{kind === "timing" ? ` · ${ui.gesture}: ${state.gesture ? ui.active : ui.inactive} · ${ui.reaction}: ${state.reaction ? ui.active : ui.idle}` : ""}</p>
       <p>{copy[2]}</p>
     </NorwegianCanonSpecialStudio>
   </details>

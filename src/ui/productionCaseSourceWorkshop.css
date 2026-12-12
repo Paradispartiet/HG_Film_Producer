@@ -317,3 +317,10 @@
 @media (min-width:760px) and (max-height:600px) {
  .norwegian-special-studio__body:has(.norwegian-edit-preview) .norwegian-edit-preview { position:static; }
 }
+
+/* Animated studies deliberately use discrete authored frames, without interpolation. */
+.norwegian-animation-transport { display:none; }
+.norwegian-special-studio .norwegian-animation-transport { display:grid; gap:.45rem; }
+.norwegian-animation-transport__row { display:flex; flex-wrap:wrap; gap:.4rem; }
+.norwegian-animation-transport__row button { flex:1 1 5rem; min-width:0; overflow-wrap:anywhere; }
+.norwegian-animation-transport p { margin:0; color:#b7c7d6; font-variant-numeric:tabular-nums; }
