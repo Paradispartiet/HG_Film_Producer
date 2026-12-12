@@ -2096,6 +2096,171 @@
         "https://www.primevideo.com/-/nb/detail/0FULGWLF9DWJSZBK8ZP52KZHF2"
       ],
       "note": "Two Norway guides report no service; Prime USD prices and trial do not establish Norwegian access."
+    },
+    {
+      "id": "scenario_the_milk_of_sorrow_2009",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.netflix.com/title/70114357",
+        "https://watch.plex.tv/en-GB/movie/the-milk-of-sorrow"
+      ],
+      "note": "Netflix metadata without established Norwegian entitlement; Plex reports no locations."
+    },
+    {
+      "id": "scenario_uncle_boonmee_2010",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.filmweb.no/streamingguide/film/90799"
+      ],
+      "note": "Norwegian Filmweb guide reports no streaming locations."
+    },
+    {
+      "id": "scenario_tabu_2012",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.sofazap.com/no/title/tabu-2012",
+        "https://tv.apple.com/no/movie/tabu/umc.cmc.2gffmf5ip20dqjk2l4jcf5ml4?l=nb",
+        "https://mubi.com/en/us/films/tabu"
+      ],
+      "note": "Norwegian guide lists MUBI confirmed Oct 9 without direct link; Apple Norway metadata only; US MUBI page not Norway entitlement."
+    },
+    {
+      "id": "scenario_a_touch_of_sin_2013",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://web.playpilot.com/no/movie/a-touch-of-sin-pptiNOz/",
+        "https://moviewiser.com/no/movie/187022"
+      ],
+      "note": "Two Norwegian guides report no streaming offer."
+    },
+    {
+      "id": "scenario_norte_the_end_of_history_2013",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://web.playpilot.com/no/movie/norte-the-end-of-history-pptiDs4/",
+        "https://www.netflix.com/title/70285700"
+      ],
+      "note": "PlayPilot lists local 2014 release, correct Lav Diaz title, no offer; Netflix unavailable."
+    },
+    {
+      "id": "scenario_court_2014",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.amchimovie.com/no/movies/court",
+        "https://www.primevideo.com/-/nb/detail/0RC7RRC6PE2EW4OR2G5LU1VSFQ"
+      ],
+      "note": "Norway guide checked September 15 lists no offer for correct director; Prime USD price and 2018 catalogue date do not establish Norway entitlement."
+    },
+    {
+      "id": "scenario_horse_money_2014",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://metatake.net/whereto/horse-money-2014",
+        "https://watch.plex.tv/no/movie/horse-money",
+        "https://www.netflix.com/title/80019100"
+      ],
+      "note": "Guide indicates broad MUBI distribution, direct Norway title offer not established; Plex USD and foreign services, Netflix unavailable."
+    },
+    {
+      "id": "scenario_drifters_2015",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://watch.plex.tv/en-GB/movie/drifters-2015-1?context.unit=HC",
+        "https://www.sinekatalog.com/films/drifters-2015.html"
+      ],
+      "note": "Correct Peter Gronlund title identified; no available locations on retrieved Plex page and no verified Norwegian offer."
+    },
+    {
+      "id": "scenario_marlina_the_murderer_in_four_acts_2017",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/no/movie/marlina-the-murderer-in-four-acts-2017"
+      ],
+      "note": "Plex lists USD offers and OVID; no Norway entitlement demonstrated."
+    },
+    {
+      "id": "scenario_terrified_2017",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.filmweb.no/streamingguide/film/67496"
+      ],
+      "note": "Norwegian Filmweb reports no stream; 2018 catalogue year but director and original title match."
+    },
+    {
+      "id": "scenario_an_elephant_sitting_still_2018",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.filmweb.no/streamingguide/film/91543",
+        "https://atlasflix.com/title/an-elephant-sitting-still"
+      ],
+      "note": "Filmweb reports no offer; international guide updated December 7 excludes Norway."
+    },
+    {
+      "id": "scenario_long_days_journey_into_night_2018",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0M2D1PBYXDXE401IPDFD7I5W8S?tr=de",
+        "https://www.primevideo.com/-/nb/region/na/detail/0M2D1PBYXDXE401IPDFD7I5W8S"
+      ],
+      "note": "Bi Gan film unavailable in retrieved region; alternate North America URL lists USD, not Norway entitlement."
+    },
+    {
+      "id": "scenario_leaving_neverland_2019",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://tvguide.vg.no/program/leaving-neverland",
+        "https://www.playpilot.com/no/movie/leaving-neverland-pptiFb2/",
+        "https://tv.apple.com/no/show/leaving-neverland/umc.cmc.3hzfths3b4sbp7650g5lwsnm7?l=nb"
+      ],
+      "note": "Norwegian guides list free NRK and Strim, but direct NRK page inaccessible to crawler; runtimes differ across series edits. Complete two-part Norwegian access not verified."
+    },
+    {
+      "id": "scenario_synonyms_2019",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/no/movie/synonyms",
+        "https://www.primevideo.com/-/nb/detail/0T1UYFFK102ANTDUNVPHZ9A79F?tr=se"
+      ],
+      "note": "Plex USD and Hoopla offers; Prime unavailable in retrieved region."
+    },
+    {
+      "id": "scenario_aheds_knee_2021",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://watch.plex.tv/en-GB/movie/aheds-knee-2021?context.unit=HC",
+        "https://www.justwatch.com/uk/movie/aheds-knee"
+      ],
+      "note": "USD purchase and Kanopy leads; JustWatch lists availability in other territories; Norway entitlement not established."
     }
   ]
 }
