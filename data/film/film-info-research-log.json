@@ -12295,6 +12295,90 @@
         "https://www.sofazap.com/no/title/the-broken-circle-breakdown-2012"
       ],
       "note": "Country table identifies MUBI for Norway, Cineasterna for Sweden and Plex/Pluto for US; Norway SofaZap corroborates MUBI subscription. Direct Norwegian MUBI page could not be retrieved. No free Norwegian route established."
+    },
+    {
+      "id": "scenario_pathfinder_1987",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.4 direct Filmoteket title-page recheck, historical catalogue snapshot; not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195377"
+      ],
+      "note": "83 min · Nils Gaup, 1987; provider lists Northern Sámi audio and mentions audio description via external apps. Norway-only playback restriction and loan form present in four-month-old snapshot. No Norwegian subtitle track inspected; do not infer Norwegian speech."
+    },
+    {
+      "id": "scenario_death_at_oslo_central_1990",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.4 direct Filmoteket title-page recheck, historical catalogue snapshot; not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/185932"
+      ],
+      "note": "99 min · Eva Isaksen, 1990; Norwegian audio listed. Norway-only playback restriction and library-card loan form present in four-month-old snapshot. Subtitle track not individually inspected."
+    },
+    {
+      "id": "scenario_a_monster_calls_2016",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.4 direct Filmoteket title-page recheck, historical catalogue snapshot; not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/182333"
+      ],
+      "note": "101 min · J.A. Bayona, 2016; English audio listed. Norway-only playback restriction and library-card loan form present in four-month-old snapshot. Individual subtitles and current loan not verified."
+    },
+    {
+      "id": "scenario_days_of_being_wild_1990",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.4 direct Filmoteket title-page recheck, historical catalogue snapshot; not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195370"
+      ],
+      "note": "94 min · Wong Kar-wai, 1990; provider labels audio Chinese without specifying dialect. Norway-only playback restriction and library-card loan form present in four-month-old snapshot. Individual subtitles and current loan not verified."
+    },
+    {
+      "id": "scenario_decision_to_leave_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.4 direct Filmoteket title-page recheck, historical catalogue snapshot; not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195466"
+      ],
+      "note": "138 min · Park Chan-wook; provider lists 2023 local release, Korean audio and Norway-only playback restriction. Loan form present in five-month-old snapshot. Canon 2022 production identity preserved; individual subtitles and current loan not verified."
+    },
+    {
+      "id": "scenario_flee_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.4 direct Filmoteket title-page recheck, historical catalogue snapshot; not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195139"
+      ],
+      "note": "89 min · Jonas Poher Rasmussen; provider lists 2020 and Danish/Persian audio. Canon 2021 release identity retained. Norway-only playback restriction and loan form in ten-month-old snapshot, newer indexed title page corroborates. Individual subtitles and current loan not verified."
+    },
+    {
+      "id": "scenario_the_florida_project_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.4 direct Filmoteket title-page recheck, historical catalogue snapshot; not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/185680"
+      ],
+      "note": "111 min · Sean Baker, 2017; English audio listed. Norway-only playback restriction and loan form present in five-month-old snapshot. Independent of unconfirmed Plex route; individual subtitles and current loan not verified."
     }
   ]
 }
