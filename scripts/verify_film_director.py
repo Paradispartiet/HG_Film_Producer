@@ -94,5 +94,25 @@ with sync_playwright() as p:
         page.locator("#seek").fill("12.4")
         assert page.evaluate("FilmWorkEditorInfo().directorLast.directorCamera")=="B"
         page.screenshot(path=str(out/"director-editing.png"))
+        page.goto("http://127.0.0.1:4173/HG_Film_Producer/editing-room.html?room=cinema")
+        page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+        page.locator("#recordDialogue summary").click()
+        import io, math, struct, wave
+        payload=io.BytesIO()
+        with wave.open(payload,"wb") as w:
+            w.setnchannels(1);w.setsampwidth(2);w.setframerate(16000)
+            w.writeframes(b"".join(struct.pack("<h",int(9000*math.sin(2*math.pi*180*i/16000))) for i in range(16000)))
+        page.locator("#recordFileA").set_input_files({"name":"A.wav","mimeType":"audio/wav","buffer":payload.getvalue()})
+        page.wait_for_function("FilmWorkRecordedInfo().A?.duration===1")
+        page.locator("#recordOffsetA").fill("8")
+        page.locator("#recordLevelA").click()
+        page.locator("#seek").fill("8.4")
+        assert page.evaluate("FilmWorkEditorInfo().directorLast.mouthSource")=="recorded-amplitude"
+        assert page.evaluate("FilmWorkEditorInfo().directorLast.face[0]")>.5
+        page.locator("#seek").fill("9.6")
+        assert page.evaluate("FilmWorkEditorInfo().directorLast.face[0]")==0
+        page.locator("#seek").fill("8.4")
+        assert page.evaluate("FilmWorkEditorInfo().directorLast.face[0]")>.5
+        page.screenshot(path=str(out/"recorded-mouth.png"))
         assert not errors,errors
         print("PASS director editing, camera cut, persistence and playback",flush=True)

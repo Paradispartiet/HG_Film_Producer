@@ -4,7 +4,7 @@ export const EXPORT_PRESETS=Object.freeze({
  hd:Object.freeze({width:1280,height:720,fps:24,bitrate:4500000})
 });
 export function exportPreset(id){return EXPORT_PRESETS[id]||EXPORT_PRESETS.preview;}
-export const EXPORT_TYPES=Object.freeze(["video/mp4;codecs=avc1.42001f,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"]);
+export const EXPORT_TYPES=Object.freeze(["video/webm;codecs=vp8,opus","video/webm;codecs=vp9,opus","video/webm","video/mp4;codecs=avc1.42001f,mp4a.40.2","video/mp4"]);
 export function selectExportType(isSupported){return EXPORT_TYPES.find(t=>isSupported(t))||"";}
 export function extensionFor(type){return type.startsWith("video/mp4")?"mp4":"webm";}
 export function exportAvailable(canvas,Recorder=globalThis.MediaRecorder){return !!(Recorder&&typeof Recorder.isTypeSupported==="function"&&canvas?.captureStream&&selectExportType(t=>Recorder.isTypeSupported(t)));}
@@ -17,6 +17,17 @@ export function compositeFrame(canvas,source,caption){
   for(const w of words){const n=line?line+" "+w:w;if(g.measureText(n).width>canvas.width-36&&line){lines.push(line);line=w;}else line=n;}if(line)lines.push(line);
   const visible=lines.slice(0,4),y=canvas.height-Math.ceil(canvas.height*.055)-visible.length*leading;g.fillStyle="rgba(0,0,0,.75)";g.fillRect(12,y-5,canvas.width-24,visible.length*leading+10);g.fillStyle="#fff";visible.forEach((l,i)=>g.fillText(l,canvas.width/2,y+leading/2+i*leading,canvas.width-36));
  }
+}
+export async function verifyVideoBlob(blob,width,height,{documentRef=globalThis.document,url=globalThis.URL}={}){
+ const video=documentRef.createElement("video"),src=url.createObjectURL(blob);
+ try{video.muted=true;video.playsInline=true;await new Promise((resolve,reject)=>{
+  const timeout=setTimeout(()=>reject(Error("Kunne ikke verifisere videosporet.")),10000);
+  const finish=fn=>{clearTimeout(timeout);fn();};
+  video.onloadedmetadata=()=>finish(resolve);video.onerror=()=>finish(()=>reject(Error("Videofilen kan ikke leses.")));video.src=src;
+ });
+ if(video.videoWidth!==width||video.videoHeight!==height)throw Error("Eksporten mangler gyldig videobilde i valgt oppløsning.");
+ return {width:video.videoWidth,height:video.videoHeight};
+ }finally{video.removeAttribute("src");video.load();url.revokeObjectURL(src);}
 }
 export async function recordMovie({canvas,duration,draw,audioStream,startAudio,stopAudio,signal,preset="preview",onProgress=()=>{}}){
  if(!Number.isFinite(duration)||duration<=0||duration>480)throw Error("Ugyldig filmlengde");
@@ -34,9 +45,9 @@ export async function recordMovie({canvas,duration,draw,audioStream,startAudio,s
   recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
   recorder.onerror=e=>finish(e.error||Error("Videoopptak feilet."));
   recorder.onstop=()=>{if(error||aborted){reject(error||Error("Eksport avbrutt."));return;}const blob=new Blob(chunks,{type:recorder.mimeType||type});if(!blob.size){reject(Error("Tom videofil."));return;}resolve({blob,extension:extensionFor(blob.type)});};
-  draw(0);recorder.start(1000);startAudio?.();const start=performance.now();
+  draw(0);recorder.start(1000);draw(0);stream.getVideoTracks()[0]?.requestFrame?.();startAudio?.();const start=performance.now();
   signal?.addEventListener("abort",abort,{once:true});
-  function tick(now){if(finished)return;try{const t=Math.min(duration,(now-start)/1000);draw(t);onProgress(t/duration);if(t>=duration)finish();else raf=requestAnimationFrame(tick);}catch(e){finish(e);}}
+  function tick(now){if(finished)return;try{const t=Math.min(duration,(now-start)/1000);draw(t);stream.getVideoTracks()[0]?.requestFrame?.();onProgress(t/duration);if(t>=duration)finish();else raf=requestAnimationFrame(tick);}catch(e){finish(e);}}
   raf=requestAnimationFrame(tick);return await done;
  }catch(e){if(recorder?.state==="recording"){try{recorder.stop();}catch{}}throw e;}
  finally{cancelAnimationFrame(raf);signal?.removeEventListener("abort",abort);try{stopAudio?.();}catch{}for(const track of stream.getTracks())track.stop();}

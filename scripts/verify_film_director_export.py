@@ -17,6 +17,7 @@ with sync_playwright() as p:
         assert file.stat().st_size>1000
         result=page.evaluate("""async()=>{const v=document.createElement('video');v.src=document.getElementById('videoDownload').href;await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=j;});return {width:v.videoWidth,height:v.videoHeight};}""")
         assert result=={"width":480,"height":270},result
+        assert file.stat().st_size>1000
         print("PASS actual downloadable video",file.name,file.stat().st_size,flush=True)
         page.locator("#exportQuality").select_option("hd")
         page.locator("#exportFilm").click()

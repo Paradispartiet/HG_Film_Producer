@@ -104,6 +104,7 @@ jobs:
       - run: node scripts/verify_film_director_production.mjs
       - run: node scripts/verify_film_director_recorded_dialogue.mjs
       - run: node scripts/verify_film_director_dialogue_library.mjs
+      - run: node scripts/verify_film_director_lipsync.mjs
       - run: npm ci
       - run: npm run build:ui
       - run: pip install playwright==1.51.0
