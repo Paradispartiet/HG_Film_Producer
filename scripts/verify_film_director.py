@@ -10,6 +10,13 @@ with sync_playwright() as p:
         page.goto("http://127.0.0.1:4173/HG_Film_Producer/director-studio.html")
         expect(page.locator("#play")).to_be_enabled(timeout=120000)
         assert page.evaluate("FilmWorkDirectorInfo().duration")==15
+        page.locator("#lines .line").first.get_by_label("Handling").select_option("walk")
+        page.locator("#lines .line").first.get_by_label("Mål Z").fill("-0.8")
+        page.locator("#clock").click()
+        page.locator("#seek").fill("1")
+        assert page.evaluate("FilmWorkDirectorInfo().render.position[2]")<0
+        page.locator("#seek").fill("0")
+        page.screenshot(path=str(out/"movement-map.png"))
         before=page.locator("#preview").evaluate("(c)=>c.toDataURL()")
         page.locator("#timeline button").nth(1).click()
         assert page.evaluate("FilmWorkDirectorInfo().render.directorCamera")=="B"
