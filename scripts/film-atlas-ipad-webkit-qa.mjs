@@ -47,6 +47,10 @@ async function check(browser, language, film, tablet) {
     const filmPage = page.locator(".film-analysis");
     await filmPage.waitFor({ state: "visible" });
     assert.equal((await filmPage.locator("h2").textContent())?.trim(), film.title, `${label}: correct deep-linked film`);
+    // React applies document language in a passive effect. A visible film page
+    // can precede that effect, so wait for the expected language, never set it.
+    assert.equal(await page.evaluate(()=>localStorage.getItem("hg_filmwork_language_v1")),language,`${label}: stored locale`);
+    await page.waitForFunction(expected=>document.documentElement.lang===expected,language,{timeout:5000});
     assert.equal(await page.locator("html").getAttribute("lang"), language, `${label}: locale`);
 
     const study = filmPage.locator("details.film-atlas-complete-study");
