@@ -22,3 +22,5 @@
 .studio-hub-launch{min-height:48px;font-size:18px;padding:10px 18px;background:#ece8df;color:#17191d;border-radius:8px;border:0;margin:12px 0;cursor:pointer}
 @media(max-width:600px){.studio-hub{gap:8px;padding-left:10px;padding-right:10px}.studio-hub-top strong{font-size:20px}.studio-hub-title{display:none}.studio-hub-rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-hub-rooms button{min-height:48px;font-size:17px;padding:6px}.studio-hub-caption{gap:8px}.studio-hub-bottom span{width:100%;margin:0;font-size:13px}.studio-hub-bottom button{font-size:16px;padding:7px 10px}}
 @media(max-height:480px) and (orientation:landscape){.studio-hub{gap:6px;padding:6px 12px}.studio-hub-top strong{font-size:19px}.studio-hub button,.studio-hub select{min-height:44px;padding:5px 8px}.studio-hub-caption{padding:10px;gap:5px}.studio-hub-caption h1{font-size:26px}.studio-hub-caption p{font-size:16px}.studio-hub .studio-hub-enter{min-height:44px;font-size:16px}.studio-hub-bottom span{font-size:12px}}
+
+.studio-hub .studio-hub-actor{justify-self:start;min-height:44px;background:#242a33df;color:#f4f2ee;font-size:16px;padding:7px 12px}
