@@ -119,6 +119,8 @@ jobs:
         run: npm install --no-save --package-lock=false playwright@1.56.1
 
       - name: Build release candidate
+        env:
+          VITE_FILMCOVER_EDITORIAL_PREVIEW: ${{ matrix.shard == 0 && '1' || '0' }}
         run: npm run build:ui
 
       - name: Exercise four-language user journeys
@@ -133,6 +135,7 @@ jobs:
             node scripts/studio-career-handoff-browser-qa.mjs
             node scripts/studio-career-fresh-browser-qa.mjs
             node scripts/film-academy-review-browser-smoke.mjs
+            node scripts/filmcover-browser-smoke.mjs
           fi
           node scripts/film-producer-sourced-workshop-browser-qa.mjs
 
@@ -182,6 +185,8 @@ jobs:
         run: npm install --no-save --package-lock=false playwright@1.56.1
 
       - name: Build release candidate
+        env:
+          VITE_FILMCOVER_EDITORIAL_PREVIEW: ${{ matrix.shard == 0 && '1' || '0' }}
         run: npm run build:ui
 
       - name: Exercise iPad-sized WebKit journeys
@@ -194,6 +199,7 @@ jobs:
           if [ "$FILMWORK_QA_SHARD_INDEX" = "0" ]; then
             node scripts/film-atlas-ipad-webkit-qa.mjs
             node scripts/film-academy-review-browser-smoke.mjs --webkit
+            node scripts/filmcover-browser-smoke.mjs --webkit
           fi
           node scripts/film-producer-sourced-workshop-browser-qa.mjs --webkit
 
