@@ -28,6 +28,13 @@ assert.equal(core.size, 614, "Unexpected audited core count");
 assert.equal(scenarios.length, 646, "Unexpected integrated catalogue count");
 assert.ok([...core].every(id => scenarios.some(s => s.id === id)), "Audited film lost");
 const market = "no";
+// The same film ID alias must resolve both registered paid offers and free sources.
+const treeCanonical = runtime.getFreeFilmEntries("scenario_tree_of_life_2011", "The Tree of Life", 2011, market);
+const treeAlias = runtime.getFreeFilmEntries("scenario_the_tree_of_life_2011", "The Tree of Life", 2011, market);
+assert.deepEqual(treeAlias, treeCanonical, "Tree of Life alias loses free viewing sources");
+assert.ok(treeAlias.some(s => s.url === "https://filmoteket.no/film/162026"), "Known Filmoteket reference not resolved through alias");
+assert.equal(new Set(treeAlias.map(s => s.url)).size, treeAlias.length, "Duplicate viewing source through alias");
+assert.equal(runtime.getFreeFilmEntries("scenario_the_tree_of_life_2011", "The Tree of Life", 2010, market).length, 0, "Alias must not bypass year check");
 const now = Date.now();
 const rows = scenarios.map(s => {
   const { title, year } = s.film;
