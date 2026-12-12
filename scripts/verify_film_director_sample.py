@@ -18,9 +18,20 @@ with sync_playwright() as p:
     with p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]) as browser:
         page=browser.new_page(viewport={"width":1194,"height":834},has_touch=True,accept_downloads=True)
         errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+        console_errors=[];page.on("console",lambda m:console_errors.append(m.text) if m.type=="error" else None)
+        def wait_for_capture(scene):
+            try:
+                page.wait_for_function("""()=>{const status=document.querySelector('#status')?.textContent||'',button=document.querySelector('#capture');return !!button&&(!button.disabled||status.startsWith('3D-visning utilgjengelig')||status.startsWith('3D-visningen stoppet'));}""",timeout=120000)
+                expect(page.locator("#capture")).to_be_enabled(timeout=1000)
+            except Exception:
+                diagnostic={"url":page.url,"status":page.locator("#status").inner_text(),"pageErrors":errors,"consoleErrors":console_errors}
+                (out/f"scene-{scene}-initialization-error.json").write_text(json.dumps(diagnostic,ensure_ascii=False,indent=2))
+                page.screenshot(path=str(out/f"scene-{scene}-initialization-error.png"))
+                print("DIRECTOR INITIALIZATION:",json.dumps(diagnostic,ensure_ascii=False),flush=True)
+                raise
         page.goto(base+"production-studio.html")
         page.get_by_role("link",name="Scene 1 · Leiligheten").click()
-        expect(page.locator("#capture")).to_be_enabled(timeout=120000)
+        wait_for_capture(1)
         assert page.evaluate("FilmWorkDirectorInfo().duration")==7
         assert page.evaluate("localStorage.getItem('filmwork-director-v1')")==None
         page.locator("#seek").fill("3.2")
@@ -30,7 +41,7 @@ with sync_playwright() as p:
         expect(page.locator("#toEditor")).to_be_visible()
         first=page.evaluate("JSON.parse(localStorage.getItem('filmwork-takes-v1'))[0].id")
         page.goto(base+"director-studio.html?sample=2")
-        expect(page.locator("#capture")).to_be_enabled(timeout=120000)
+        wait_for_capture(2)
         page.locator("#seek").fill("3")
         assert page.evaluate("FilmWorkDirectorInfo().render.model")=="actor-03"
         assert page.evaluate("FilmWorkDirectorInfo().render.mouthRig")=="transferred"
