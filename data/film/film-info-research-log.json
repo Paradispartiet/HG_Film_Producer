@@ -11398,6 +11398,616 @@
         "https://www.filmweb.no/film/ART20061070"
       ],
       "note": "Norwegian guides corroborate Cineast library lead; wherefree lists Plex only in Canada. Exact local loan URL not retrieved."
+    },
+    {
+      "id": "scenario_touch_of_evil_1958",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/touch-of-evil",
+        "https://sofatid.no/t/film/1480",
+        "https://tvguide.vg.no/film/touch-of-evil",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Keep existing Plex route on recorded independent Norwegian guide corroboration; no live playback or subtitles checked."
+    },
+    {
+      "id": "scenario_stagecoach_1939",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/stagecoach",
+        "https://sofatid.no/t/film/995",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Keep existing Plex route on recorded independent Norwegian guide corroboration; no live playback or subtitles checked."
+    },
+    {
+      "id": "scenario_pather_panchali_1955",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/movie/pather-panchali-1955",
+        "https://watch.plex.tv/movie/pather-panchali-1955?autoplay=1&catalog=1",
+        "https://streampassport.com/movie/pather-panchali-1955/no",
+        "https://wherefree.online/movie/5801-pather-panchali/slovenia",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Keep existing Plex route on recorded independent Norwegian guide corroboration; no live playback or subtitles checked."
+    },
+    {
+      "id": "scenario_red_rocket_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/red-rocket-2021",
+        "https://tv.apple.com/no/movie/red-rocket/umc.cmc.66a7q10ezt21isapaf3ravb9p?l=nb",
+        "https://filmsok.no/film/red-rocket-2021/",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Earlier record is a lead, not proof of Norwegian access. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_pina_2011",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/pina",
+        "https://www.sfanytime.com/no/movie/pina",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Earlier record is a lead, not proof of Norwegian access. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_black_girl_1966",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/black-girl-1966",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Earlier record is a lead, not proof of Norwegian access. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_apocalypto_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "New targeted source comparison plus earlier recorded regional evidence; no playback.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/apocalypto",
+        "https://watch.plex.tv/no/on-demand/category/action",
+        "https://tv.apple.com/no/movie/apocalypto/umc.cmc.7knt9g5x8piqrp8u6isb8f1vb?l=nb",
+        "https://hvorstreames.no/tittel/movie/1579/apocalypto",
+        "https://streamfilm.no/stream/apocalypto-2006",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Earlier record is a lead, not proof of Norwegian access. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_haxan_1922",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/haxan",
+        "https://semerfilm.no/movie/57283",
+        "https://streama.cineasterna.se/film/haxan-1922/",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Keep existing Plex route on recorded independent Norwegian guide corroboration; no live playback or subtitles checked."
+    },
+    {
+      "id": "scenario_october_1928",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/october-ten-days-that-shook-the-world",
+        "https://www.mosfilm.ru/cinema/films/oktyabr/",
+        "https://www.youtube.com/watch?v=qzGWtXFa018",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
+    },
+    {
+      "id": "scenario_aguirre_the_wrath_of_god_1972",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New targeted source comparison plus earlier recorded regional evidence; no playback.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/aguirre-the-wrath-of-god",
+        "https://sofatid.no/t/film/2000",
+        "https://watch.plex.tv/no/on-demand/category/history?context.groupID=activityFeed&context.groupIndex=0&context.itemIndex=4&context.page=metadataRatingsAndReviews",
+        "https://tvguide-web.lab.vg.no/film/aguirre-the-wrath-of-god",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Regional sources conflict. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_paris_is_burning_1990",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New targeted source comparison plus earlier recorded regional evidence; no playback.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/paris-is-burning-1990",
+        "https://www.playpilot.com/no/movie/paris-is-burning/",
+        "https://www.filmweb.no/streamingguide/film/20627",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Regional sources conflict. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_i_am_not_your_negro_2016",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/i-am-not-your-negro",
+        "https://web.playpilot.com/no/movie/i-am-not-your-negro-pptiEJW/",
+        "https://tvguide.vg.no/film/i-am-not-your-negro",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Earlier record is a lead, not proof of Norwegian access. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_the_gospel_according_to_st_matthew_1964",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-gospel-according-to-st-matthew-1965",
+        "https://semerfilm.no/movie/24192",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Earlier record is a lead, not proof of Norwegian access. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_blackmail_1929",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/blackmail",
+        "https://www.bfi.org.uk/film/bc5f7958-d424-517f-b707-791d7bc8ed55/blackmail",
+        "https://player.bfi.org.uk/rentals/film/watch-blackmail-1929-online",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Earlier record is a lead, not proof of Norwegian access. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_ugetsu_1953",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/ugetsu",
+        "https://www.primevideo.com/-/nb/detail/0TI4DZPWEFTVF3IEHF0HABL50Z",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Earlier record is a lead, not proof of Norwegian access. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_nosferatu_1922",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/nosferatu",
+        "https://filmoteket.no/film/190896",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
+    },
+    {
+      "id": "scenario_the_cabinet_of_dr_caligari_1920",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-cabinet-of-dr-caligari-1920",
+        "https://commons.wikimedia.org/wiki/File%3AThe_Cabinet_of_Dr._Caligari_%281920%29.webm",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
+    },
+    {
+      "id": "scenario_night_of_the_living_dead_1968",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/night-of-the-living-dead",
+        "https://filmoteket.no/film/195028",
+        "https://norgesfilm.no/filmoteket/",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
+    },
+    {
+      "id": "scenario_the_general_1926",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-general-1926",
+        "https://commons.wikimedia.org/wiki/File%3AThe_General_%281926%29.webm",
+        "https://filmoteket.no/film/189939",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
+    },
+    {
+      "id": "scenario_the_third_man_1949",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-third-man",
+        "https://watch.plex.tv/no/movie/the-third-man-1949",
+        "https://sofatid.no/t/film/1092",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Keep existing Plex route on recorded independent Norwegian guide corroboration; no live playback or subtitles checked."
+    },
+    {
+      "id": "scenario_the_400_blows_1959",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New targeted source comparison plus earlier recorded regional evidence; no playback.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-400-blows-1959",
+        "https://www.primevideo.com/-/nb/detail/0HZDKFC06RBSDNO5U3LRMFE981?tr=no",
+        "https://sofatid.no/t/film/147",
+        "https://tvguide.vg.no/film/the-400-blows",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Regional sources conflict. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_the_red_shoes_1948",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-red-shoes",
+        "https://filmoteket.no/film/191987",
+        "https://filmoteket.no/faq",
+        "https://norgesfilm.no/filmoteket/",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
+    },
+    {
+      "id": "scenario_m_1931",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/m-1931",
+        "https://filmoteket.no/film/194183",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
+    },
+    {
+      "id": "scenario_the_passion_of_joan_of_arc_1928",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-passion-of-joan-of-arc",
+        "https://filmoteket.no/film/185023",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
+    },
+    {
+      "id": "scenario_tokyo_story_1953",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/tokyo-story-1953",
+        "https://semerfilm.no/movie/18148",
+        "https://tvguide.vg.no/film/tokyo-story",
+        "https://www.playpilot.com/no/movie/tokyo-story/",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Keep existing Plex route on recorded independent Norwegian guide corroboration; no live playback or subtitles checked."
+    },
+    {
+      "id": "scenario_rashomon_1950",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/rashomon",
+        "https://sofatid.no/t/film/548",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Keep existing Plex route on recorded independent Norwegian guide corroboration; no live playback or subtitles checked."
+    },
+    {
+      "id": "scenario_the_seventh_seal_1957",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-seventh-seal-1957",
+        "https://filmoteket.no/film/55538",
+        "https://filmoteket.no/faq",
+        "https://norgesfilm.no/filmoteket/",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
+    },
+    {
+      "id": "scenario_seven_samurai_1954",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New targeted source comparison plus earlier recorded regional evidence; no playback.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/seven-samurai",
+        "https://sofatid.no/t/film/346",
+        "https://watch.plex.tv/no/on-demand/category/action",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Regional sources conflict. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_paris_texas_1984",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/paris-texas-1984",
+        "https://sofatid.no/t/film/655",
+        "https://www.playpilot.com/no/movie/paris-texas/",
+        "https://pluto.tv/us/movies/69ea38297f004573be2fe783/",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Earlier record is a lead, not proof of Norwegian access. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_8_1_2_1963",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/81-2",
+        "https://filmoteket.no/film/63439",
+        "https://filmoteket.no/faq",
+        "https://norgesfilm.no/filmoteket/",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
+    },
+    {
+      "id": "scenario_down_by_law_1986",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New targeted source comparison plus earlier recorded regional evidence; no playback.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/down-by-law",
+        "https://sofatid.no/t/film/1554",
+        "https://web.playpilot.com/no/movie/down-by-law-pptiso5/",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Regional sources conflict. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_leaving_las_vegas_1995",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New targeted source comparison plus earlier recorded regional evidence; no playback.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/leaving-las-vegas-1995",
+        "https://sofatid.no/t/film/451",
+        "https://watch.plex.tv/no/movie/leaving-las-vegas-1995?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1",
+        "https://viaplay.no/store/leaving-las-vegas-1995",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Regional sources conflict. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_inland_empire_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/inland-empire-2006",
+        "https://www.sfanytime.com/no/movie/inland-empire",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Earlier record is a lead, not proof of Norwegian access. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_the_broken_circle_breakdown_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-broken-circle-breakdown",
+        "https://www.sofazap.com/no/title/the-broken-circle-breakdown-2012",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Earlier record is a lead, not proof of Norwegian access. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_tangerines_2013",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/tangerines",
+        "https://www.sofazap.com/no/title/tangerines-2013",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Keep existing Plex route on recorded independent Norwegian guide corroboration; no live playback or subtitles checked."
+    },
+    {
+      "id": "scenario_hunger_2008",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/hunger-2008",
+        "https://www.sfanytime.com/no/movie/hunger",
+        "https://watch.plex.tv/no/movie/hunger",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Earlier record is a lead, not proof of Norwegian access. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_it_s_a_wonderful_life_1946",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/its-a-wonderful-life-1946",
+        "https://filmoteket.no/film/195745",
+        "https://sofatid.no/t/film/1585",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
+    },
+    {
+      "id": "scenario_the_battle_of_algiers_1966",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-battle-of-algiers",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Earlier record is a lead, not proof of Norwegian access. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_the_brand_new_testament_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/the-brand-new-testament-2015",
+        "https://tvguide.vg.no/program/the-brand-new-testament",
+        "https://www.primevideo.com/-/nb/detail/0KGKW17D7WTAQCQRFPRED4D8VV",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only pending corroborated Norwegian entitlement. Earlier record is a lead, not proof of Norwegian access. No claim of definitive unavailability."
+    },
+    {
+      "id": "scenario_brief_encounter_1945",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/brief-encounter",
+        "https://filmoteket.no/film/193079",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
+    },
+    {
+      "id": "scenario_blue_is_the_warmest_colour_2013",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.0 audit of previously recorded source evidence, not an independent new external search.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/blue-is-the-warmest-colour",
+        "https://filmoteket.no/film/173129",
+        "https://filmoteket.no/faq",
+        "https://norgesfilm.no/filmoteket/",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
     }
   ]
 }

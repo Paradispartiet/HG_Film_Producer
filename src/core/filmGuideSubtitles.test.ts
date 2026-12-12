@@ -173,3 +173,16 @@ test("10.9 uncertain Plex territory remains reference-only without removing sepa
   assert.ok(tokyo);
   assert.notEqual(tokyo.catalogueOnly, true);
 });
+
+test("11.0 regional audit preserves only independently corroborated Plex free routes", () => {
+  const seven = getViewingEntries("scenario_seven_samurai_1954", "Seven Samurai", 1954, "no").find(s => s.provider === "Plex");
+  assert.ok(seven);
+  assert.equal(seven.catalogueOnly, true);
+  assert.equal(getFreeSubtitleEvidence(seven), undefined);
+  const nosferatu = getViewingEntries("scenario_nosferatu_1922", "Nosferatu", 1922, "no");
+  assert.equal(nosferatu.find(s => s.provider === "Plex")?.catalogueOnly, true);
+  assert.ok(nosferatu.some(s => s.provider === "Filmoteket" && !s.catalogueOnly));
+  const rashomon = getViewingEntries("scenario_rashomon_1950", "Rashomon", 1950, "no").find(s => s.provider === "Plex");
+  assert.ok(rashomon);
+  assert.notEqual(rashomon.catalogueOnly, true);
+});
