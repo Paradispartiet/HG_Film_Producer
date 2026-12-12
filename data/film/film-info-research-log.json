@@ -7549,6 +7549,146 @@
         "https://filmoteket.no/faq"
       ],
       "note": "Recent indexed PlayPilot lists Filmoteket and Cineast free in Norway for 188-minute feature, older opened page lists Cineast only. Targeted search for direct Filmoteket link yielded no result. No direct loan established."
+    },
+    {
+      "id": "scenario_paterson_2016",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.playpilot.com/no/movie/paterson/",
+        "https://streampassport.com/movie/paterson-2016/no",
+        "https://viaplay.no/store/paterson-2016",
+        "https://streamfilm.no/stream/paterson-2016"
+      ],
+      "note": "Recent indexed PlayPilot lists Cineast free; older opened page also lists Pluto TV. Both outbound links failed to open. StreamPassport lists both in Norway but StreamFilm lists only subscription/rental. Viaplay direct paid page lists NOK 49 rental and Norwegian subtitles for 113-minute edition, versus 118 minutes in guide. No direct free entitlement verified."
+    },
+    {
+      "id": "scenario_eo_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://semerfilm.no/movie/785398",
+        "https://streampassport.com/movie/eo-2022/no",
+        "https://tvguide.vg.no/film/eo",
+        "https://streama.cineasterna.se/film/eo/"
+      ],
+      "note": "Three Norway-specific guides corroborate Filmoteket, two also Cineasterna; Swedish direct Cineasterna page identifies 88-minute Skolimowski edition and library access in Sweden. VG page open failed, preventing direct loan-link extraction. Norwegian title-specific borrowing remains unverified."
+    },
+    {
+      "id": "scenario_anatomy_of_a_fall_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.show-atlas.com/films/anatomy-of-a-fall/",
+        "https://tvguide-web.lab.vg.no/film/fritt-fall",
+        "https://watchwithvpn.com/movies/anatomy-of-a-fall",
+        "https://www.primevideo.com/-/nb/detail/0FPEIF3871HE25B0XEG4XWH7ZC"
+      ],
+      "note": "ShowAtlas crawled two days ago explicitly marks Norway rent/buy only, Denmark Filmstriben and Finland Cineasterna. VG lists four rental providers. December 10 international tracker identifies Finnish and Danish library options. Prime main edition unavailable, alternative trial excluded. No free Norwegian option in checked sources; retain existing paid routes."
+    },
+    {
+      "id": "scenario_wings_of_desire_1987",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://sofatid.no/t/film/144",
+        "https://streampassport.com/movie/wings-of-desire-1987/no",
+        "https://web.playpilot.com/no/movie/wings-of-desire-pptiOUJ/",
+        "https://tvguide.vg.no/program/wings-of-desire"
+      ],
+      "note": "Sofatid explicitly lists Pluto TV free in Norway, StreamPassport and PlayPilot corroborate both Pluto and Cineast; VG lists only subscriptions/rentals. Targeted provider search did not recover a direct Norwegian free title page. Retain lead."
+    },
+    {
+      "id": "scenario_winter_s_bone_2010",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.playpilot.com/no/movie/winters-bone-pptikrD/"
+      ],
+      "note": "Norwegian PlayPilot indexed three months ago explicitly lists Cineast and Rakuten TV Free. Targeted search did not recover a direct provider title page for Norwegian free viewing. Prior localized Plex uncertainty remains."
+    },
+    {
+      "id": "scenario_midnight_in_paris_2011",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://sofatid.no/t/film/59436"
+      ],
+      "note": "Norwegian Sofatid crawled two weeks ago explicitly reports Pluto TV free without subscription and also lists Cineasterna. Targeted Pluto provider search did not retrieve a matching direct title page for Norway. Retain lead."
+    },
+    {
+      "id": "scenario_police_story_1985",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.playpilot.com/no/movie/police-story-pptinc8N/",
+        "https://sofatid.no/t/film/9056"
+      ],
+      "note": "PlayPilot explicitly lists Cineast free in Norway for 99-minute Jackie Chan film. Sofatid corroborates library provider but labels it subscription. No direct Norwegian title loan verified; previous Swedish title evidence retained."
+    },
+    {
+      "id": "scenario_insomnia_1997",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.playpilot.com/no/movie/insomnia-pptiiSL/",
+        "https://semerfilm.no/movie/26610",
+        "https://norskfilm.org/film/insomnia/"
+      ],
+      "note": "Semerfilm crawled last week and PlayPilot explicitly list free Cineast for 96-minute 1997 Norwegian original by Erik Skjoldbjaerg. Norskfilm article updated October 2 2026 lists RiksTV Play. No direct Norwegian library title page recovered; do not substitute 2002 remake."
+    },
+    {
+      "id": "scenario_ringu_1998",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://wherefree.online/movie/2671-ring/norway",
+        "https://sofatid.no/t/film/2671",
+        "https://www.primevideo.com/-/nb/detail/0GAA67NKUSRE46UH70CUJF3EWN"
+      ],
+      "note": "New Norway-specific Wherefree page explicitly lists Rakuten TV and Cineasterna free for Japanese 1998 original; Sofatid corroborates providers but denies free. Prime USD rentals and trial excluded. Direct Norwegian free title page not recovered; retain lead."
+    },
+    {
+      "id": "scenario_force_majeure_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.playpilot.com/no/movie/turist-ppti9RV/",
+        "https://streama.cineasterna.se/film/turist/",
+        "https://tvguide.vg.no/film/turist",
+        "https://europeanscreen.com/titles/force-majeure/"
+      ],
+      "note": "Norwegian PlayPilot explicitly lists free Cineast for 119-minute Ostlund film; outbound link failed. Swedish direct Cineasterna page identifies 118-minute edition and Swedish library access, not Norway entitlement. VG lists paid only; European Screen lists Cineasterna in regional results without unambiguous country mapping. Retain lead."
     }
   ]
 }
