@@ -1,3 +1,4 @@
+import { NorwegianCanonSpecialStudio } from "./NorwegianCanonSpecialStudio";
 import { useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import { clampVisualLabFrame, motionPosition, timingState, VISUAL_LAB_FRAME_COUNT, type VisualLabKind, type VisualLabVariant } from "../../core/norwegianCanonVisualLab";
@@ -18,6 +19,7 @@ export function NorwegianCanonVisualLab({ kind, language }: { readonly kind: Vis
   return (
     <details className="norwegian-visual-lab" data-kind={kind}>
       <summary>{ui.title}</summary>
+   <NorwegianCanonSpecialStudio title={ui.title} language={language}>
       <p>{ui.original}</p>
       <div className="norwegian-visual-lab__controls" role="group" aria-label={ui.title}>
         {(["a", "b"] as const).map((v, i) => <button type="button" key={v} data-variant={v} aria-pressed={variant === v} onClick={() => setVariant(v)}>{copy[i]}</button>)}
@@ -62,8 +64,12 @@ export function NorwegianCanonVisualLab({ kind, language }: { readonly kind: Vis
         <button type="button" data-action="next" disabled={frame === VISUAL_LAB_FRAME_COUNT-1} onClick={() => setFrame(f => clampVisualLabFrame(f+1))}>{ui.next}</button>
         <button type="button" data-action="reset" onClick={() => setFrame(0)}>{ui.reset}</button>
       </div>
+      <div className="norwegian-special-studio__frames" role="group" aria-label={ui.frame}>
+       {Array.from({length:VISUAL_LAB_FRAME_COUNT},(_,index)=><button type="button" key={index} data-frame-jump={index} aria-label={ui.frame+" "+(index+1)} aria-pressed={frame===index} onClick={()=>setFrame(index)}>{index+1}</button>)}
+      </div>
       <p className="norwegian-visual-lab__status" role="status" aria-live="polite" data-frame={frame}>{ui.frame} {frame+1}/{VISUAL_LAB_FRAME_COUNT} · {copy[variant === "a" ? 0 : 1]}{kind === "timing" ? ` · ${ui.gesture}: ${state.gesture ? ui.active : ui.inactive} · ${ui.reaction}: ${state.reaction ? ui.active : ui.idle}` : ""}</p>
       <p>{copy[2]}</p>
-    </details>
+    </NorwegianCanonSpecialStudio>
+  </details>
   );
 }

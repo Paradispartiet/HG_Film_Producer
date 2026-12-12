@@ -1,3 +1,4 @@
+import { NorwegianCanonSpecialStudio } from "./NorwegianCanonSpecialStudio";
 import { useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import { ORIGINAL_EDIT, moveEditingShot, editingOrderKey, type EditingLabKind, type EditingOrder, type EditingShot } from "../../core/norwegianCanonEditingLab";
@@ -34,7 +35,8 @@ export function NorwegianCanonEditingLab({kind,language}:{readonly kind:EditingL
  const [order,setOrder]=useState<EditingOrder>(ORIGINAL_EDIT);
  const ui=labels[language], shots=ui[kind], first=kind==="chronology"?ui.chronologyFirst:ui.suspenseFirst;
  return <details className="norwegian-editing-lab" data-editing-kind={kind}>
-  <summary>{ui.title}</summary><p>{ui.note}</p>
+  <summary>{ui.title}</summary>
+   <NorwegianCanonSpecialStudio title={ui.title} language={language}><p>{ui.note}</p>
   <div className="norwegian-editing-lab__strip" data-editing-order={editingOrderKey(order)}>
    {order.map((shot,index)=><div className="norwegian-editing-lab__shot" key={shot} data-shot={shot}>
     <ShotDrawing kind={kind} shot={shot}/>
@@ -47,5 +49,6 @@ export function NorwegianCanonEditingLab({kind,language}:{readonly kind:EditingL
   </div>
   <div className="norwegian-visual-lab__controls"><button type="button" data-editing-reset onClick={()=>setOrder(ORIGINAL_EDIT)}>{ui.reset}</button></div>
   <p className="norwegian-editing-lab__status" role="status" aria-live="polite">{ui.opening}: {shots[order[0]]}. {first[order[0]]} {ui.ending}: {shots[order[2]]}.</p>
- </details>;
+ </NorwegianCanonSpecialStudio>
+  </details>;
 }
