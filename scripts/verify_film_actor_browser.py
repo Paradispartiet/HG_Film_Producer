@@ -78,7 +78,7 @@ with sync_playwright() as p:
         face_info=page.evaluate("FilmWorkActorInfo()")
         assert face_info["facialRig"] is True,face_info
         assert face_info["faceVertexCount"]>20,face_info
-        assert len(face_info["faceChannels"])==5,face_info
+        assert len(face_info["faceChannels"])==6,face_info
         before=page.evaluate("FilmWorkActorInfo().last.head")
         page.locator("#actorInstruction").select_option("curious")
         assert page.evaluate("FilmWorkActorInfo().last.head")!=before
@@ -101,6 +101,27 @@ with sync_playwright() as p:
         assert face_results[2]["face"][0]>0
         assert face_results[0]["png"]!=face_results[2]["png"],"Mouth deformation must change rendered pixels"
         assert face_results[0]["png"]==face_results[3]["png"]==face_results[4]["png"],"Face reset must be deterministic"
+        page.locator("#actorDuet").select_option("duet")
+        expect(page.locator("#actorPartner")).to_be_visible()
+        expect(page.locator("#actorVoice")).to_be_disabled()
+        pair=page.evaluate("FilmWorkActorInfo().last")
+        assert pair["actorCount"]==2 and pair["partner"]["independentRig"],pair
+        page.screenshot(path=str(out/"two-actors.png"))
+        page.locator("#actorDuet").select_option("solo")
+        assert page.evaluate("FilmWorkActorInfo().last.actorCount")==1
+        pair_results=page.evaluate("""async()=>{
+          const m=await import('./filmwork-actor3d.mjs'),canvas=document.createElement('canvas'),engine=await m.create(canvas);
+          const s={environment:0,direction:1,softness:1,fillLight:.65,power:.75,shot:0,composition:0,movement:0,acting:0,duet:true,lineId:"who",partnerLine:"leave",dialogAnimate:true};
+          const frames=[];
+          for(const time of [.1,.6,.1]){
+           engine.draw({...s,time});frames.push({state:engine.info().last,png:canvas.toDataURL()});
+          }
+          engine.dispose();return frames;
+        }""")
+        a,b,c=[f["state"] for f in pair_results]
+        assert a["speaking"]=="A" and a["face"][0]>0 and a["partner"]["face"][0]==0
+        assert b["speaking"]=="B" and b["face"][0]==0 and b["partner"]["face"][0]>0
+        assert pair_results[0]["png"]==pair_results[2]["png"],"Duet seek must be deterministic"
         assert not errors,errors
         print("PASS real textured 53-joint actor, three environments, three performances and deterministic seeking",flush=True)
     with p.chromium.launch(args=["--disable-webgl"]) as browser:

@@ -23,6 +23,9 @@ on:
       - 'scripts/build_film_actor.mjs'
       - 'scripts/verify_film_actor_browser.py'
       - 'public/filmwork-actor3d.mjs'
+      - 'public/filmwork-actor-*.mjs'
+      - 'scripts/verify_film_actor_face.mjs'
+      - 'scripts/verify_film_actor_duet.mjs'
       - 'public/actors/**'
       - 'public/vendor/three-r180/**'
       - 'scripts/verify_film_studio_hub.py'
@@ -75,6 +78,7 @@ jobs:
       - run: node scripts/verify_film_actor_asset.mjs --self-test
       - run: node scripts/verify_film_actor_import.mjs
       - run: node scripts/verify_film_actor_face.mjs
+      - run: node scripts/verify_film_actor_duet.mjs
       - run: npm ci
       - run: npm run build:ui
       - run: pip install playwright==1.51.0

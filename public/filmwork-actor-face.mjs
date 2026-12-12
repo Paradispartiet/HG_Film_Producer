@@ -1,5 +1,5 @@
 // Experimental mesh-space controls calibrated to the pinned actor-01 geometry.
-export const FACE_NAMES=Object.freeze(["mouthOpen","mouthRound","smile","browRaise","browLower"]);
+export const FACE_NAMES=Object.freeze(["mouthOpen","mouthRound","smile","browRaise","browLower","lidClose"]);
 const cap=x=>Math.max(0,Math.min(1,x));
 const smooth=x=>{x=cap(x);return x*x*(3-2*x);};
 const bell=(x,c,r)=>smooth(1-Math.abs(x-c)/r);
@@ -9,7 +9,8 @@ export function faceOffsets(x,y,z,headWeight){
  const split=Math.tanh((y-1.742)/.003);
  const brow=front*bell(Math.abs(x),.034,.026)*bell(y,1.834,.022);
  const corner=front*bell(Math.abs(x),.022,.023)*bell(y,1.743,.018);
- return [[0,mouth*(split<0?.011:.003)*split,0],[-x*.25*mouth,0,.004*mouth],[Math.sign(x)*.003*corner,.007*corner,0],[0,.007*brow,0],[-Math.sign(x)*.003*brow,-.005*brow,0]];
+ const lid=front*bell(Math.abs(x),.034,.022)*bell(y,1.811,.013);
+ return [[0,mouth*(split<0?.011:.003)*split,0],[-x*.25*mouth,0,.004*mouth],[Math.sign(x)*.003*corner,.007*corner,0],[0,.007*brow,0],[-Math.sign(x)*.003*brow,-.005*brow,0],[0,-.007*lid*Math.tanh((y-1.811)/.003),0]];
 }
 // Hand-authored cue timings, not synchronized with synthesized audio.
 const CUES={
@@ -26,5 +27,6 @@ export function facialPose(direction,line,seconds,animate=true){
  }
  const expressions={neutral:[0,0,0],guarded:[0,0,.35],curious:[.18,.65,0],uneasy:[0,.35,.25],resolved:[0,0,.6]};
  const [smile,raise,lower]=Object.hasOwn(expressions,direction)?expressions[direction]:expressions.neutral;
- return [cap(open),cap(round),smile,raise,lower];
+ const blink=animate&&Number.isFinite(seconds)?Math.max(bell(seconds,2.12,.13),bell(seconds,4.83,.15)):0;
+ return [cap(open),cap(round),smile,raise,lower,blink];
 }

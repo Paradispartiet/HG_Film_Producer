@@ -3,6 +3,7 @@ import * as THREE from "three";
 import {GLTFLoader} from "./vendor/three-r180/loaders/GLTFLoader.js";
 import {resolveDirection} from "./filmwork-actor-direction.mjs";
 import {FACE_NAMES,faceOffsets,facialPose} from "./filmwork-actor-face.mjs";
+import {duetFrame} from "./filmwork-actor-duet.mjs";
 
 const root=new URL("./actors/actor-01/",import.meta.url);
 const clamp=(v,lo,hi,fallback=lo)=>Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):fallback;
@@ -88,6 +89,27 @@ export async function create(canvas){
    }
   }
  }
+ // Clone the hierarchy and remap every skin bone; do not share mutable skeleton state.
+ let partner=null;
+ function ensurePartner(){
+  if(partner)return partner;
+  const model=actor.clone(true),source=[],target=[];actor.traverse(o=>source.push(o));model.traverse(o=>target.push(o));
+  const map=new Map(source.map((o,i)=>[o,target[i]])),suits=[];
+  source.forEach((o,i)=>{
+   if(!o.isMesh)return;
+   const copy=target[i];
+   copy.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();
+   for(const m of Array.isArray(copy.material)?copy.material:[copy.material])if(m.name==="Human.male_casualsuit01")suits.push({m,original:suitMaterials[0]?.original.clone()||m.color.clone()});
+   if(o.isSkinnedMesh){
+    const bones=o.skeleton.bones.map(b=>map.get(b));if(bones.some(b=>!b))throw Error("Incomplete partner skeleton");
+    copy.bind(new THREE.Skeleton(bones,o.skeleton.boneInverses.map(m=>m.clone())),o.bindMatrix.clone());
+    if(copy.geometry.morphAttributes.position?.length)copy.updateMorphTargets();
+   }
+  });
+  const rig=target.find(o=>o.isSkinnedMesh),partnerHead=rig.skeleton.bones.find(b=>b.name==="head"),partnerBody=target.find(o=>o.isSkinnedMesh&&o.material?.name==="Human.body");
+  const animation=new THREE.AnimationMixer(model),action=animation.clipAction(clips.get("idle"));action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;
+  scene.add(model);partner={model,head:partnerHead,body:partnerBody,suits,animation,action,rig};return partner;
+ }
  const key=new THREE.SpotLight(0xffddbb,30,13,.75,.5,2);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.near=.1;key.shadow.camera.far=13;key.shadow.bias=-.00035;key.shadow.normalBias=.015;scene.add(key,key.target);
  const fill=new THREE.DirectionalLight(0xb0c9ef,.35);fill.position.set(2.5,2.3,2.4);scene.add(fill);
  const ambient=new THREE.HemisphereLight(0xd6e4ff,0x5e4935,.3);scene.add(ambient);
@@ -106,8 +128,20 @@ export async function create(canvas){
   // Apply a head-direction offset to the sampled clip, not facial animation.
   const delta=new THREE.Quaternion().setFromEuler(new THREE.Euler(instruction.nod,instruction.turn,instruction.tilt,"XYZ"));
   head.quaternion.multiply(delta).normalize();
-  const face=facialPose(instruction.id,s.lineId,time*6,s.dialogAnimate===true);if(faceReady)face.forEach((v,i)=>body.morphTargetInfluences[i]=v);
-  const zoom=move===1?1-.16*time:move===2?.84+.16*time:1,dist=[3.2,1.75,.78][shot]*zoom,targetY=height*cast.height*[.66,.84,.9][shot],offset=clamp(s.composition,-1,1,0)*.17*dist;
+  const pair=s.duet===true,seconds=time*6,turn=duetFrame(seconds,s.lineId,s.partnerLine);
+  const face=facialPose(instruction.id,pair?turn.lineA:s.lineId,seconds,s.dialogAnimate===true);if(faceReady)face.forEach((v,i)=>body.morphTargetInfluences[i]=v);
+  actor.position.x=pair?-.62:0;actor.rotation.y=pair?.24:0;
+  let partnerInfo=null;
+  if(pair){
+   const p=ensurePartner(),other=resolveDirection({cast:s.partnerCast||"actor-01-b",directionId:s.partnerDirection||"curious"});
+   p.model.visible=true;p.model.position.set(.62,-bounds.min.y*other.cast.height,-.08);p.model.rotation.y=-.24;p.model.scale.set(other.cast.width,other.cast.height,other.cast.width);
+   for(const {m,original} of p.suits)m.color.copy(original).multiply(new THREE.Color(other.cast.suit));
+   p.action.reset().play();p.animation.setTime(seconds);
+   p.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(other.direction.nod,other.direction.turn,other.direction.tilt,"XYZ"))).normalize();
+   const pFace=facialPose(other.direction.id,turn.lineB,turn.timeB,s.dialogAnimate===true);if(faceReady&&p.body)pFace.forEach((v,i)=>p.body.morphTargetInfluences[i]=v);
+   partnerInfo={cast:other.cast.id,head:p.head.quaternion.toArray(),face:faceReady?pFace:[],independentRig:p.rig.skeleton.bones.every(b=>!skinned[0].skeleton.bones.includes(b))};
+  }else if(partner)partner.model.visible=false;
+  const zoom=move===1?1-.16*time:move===2?.84+.16*time:1,dist=(pair?[4.3,3.4,2.7]:[3.2,1.75,.78])[shot]*zoom,targetY=height*cast.height*[.66,.84,.9][shot],offset=clamp(s.composition,-1,1,0)*.17*dist;
   if(s.manualSet>.5){camera.position.set(clamp(s.cameraX,-2.45,2.45,0)*zoom,clamp(s.cameraY,.8,3.2,1.4),clamp(s.cameraZ,.7,3.6,3.2)*zoom);camera.lookAt(0,targetY,0);}
   else{camera.position.set(offset,targetY+.025,dist);camera.lookAt(offset,targetY,0);}
   key.position.set(...(s.manualSet>.5?[clamp(s.lampX,-2.45,2.45,-2),clamp(s.lampY,.8,3.2,2.4),clamp(s.lampZ,-2.8,3.6,1.5)]:direction===0?[env===2?-1.25:-2.15,2.42,1.45]:direction===1?[.08,2.45,2.45]:[1.22,2.4,-1.9]));
@@ -116,9 +150,9 @@ export async function create(canvas){
   fill.position.set(env===2?1.25:2.4,2.1,1.7);fill.intensity=.08+.65*fillLevel;ambient.intensity=.13+.35*fillLevel;rim.intensity=.08+.10*power;
   const w=options.playback?320:480,h=options.playback?180:270;if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false);
   renderer.render(scene,camera);
-  last={animation:name,time:time*6,head:head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h,cast:cast.id,directionId:instruction.id,face:faceReady?face:[]};
+  last={animation:name,time:time*6,head:head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h,cast:cast.id,directionId:instruction.id,face:faceReady?face:[],actorCount:pair?2:1,speaking:pair?turn.speaking:null,partner:partnerInfo};
  }
  function info(){return {model:manifest.id,meshes:skinned.length,joints:skinned[0].skeleton.bones.length,images:manifest.images,clips:[...clips.keys()],facialRig:faceReady,faceRigType:faceReady?"experimental-local-morphs":"none",faceVertexCount,faceChannels:faceReady?[...FACE_NAMES]:[],castVariantsShareModel:true,last};}
- function dispose(){mixer.stopAllAction();scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose();}}});renderer.dispose();}
+ function dispose(){mixer.stopAllAction();partner?.animation.stopAllAction();const disposed=new Set(),release=o=>{if(o&&!disposed.has(o)){disposed.add(o);o.dispose();}};scene.traverse(o=>{if(o.isSkinnedMesh)release(o.skeleton);if(o.isMesh){release(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m))if(v?.isTexture)release(v);release(m);}}});renderer.dispose();}
  return {draw,info,dispose};
 }
