@@ -14,6 +14,7 @@ export type RegisteredFilmOffer = {
 };
 // Indexed provider pages only. Availability stays unverified until separately evidenced.
 export const registeredOffers: readonly RegisteredFilmOffer[] = [
+  {"filmId":"scenario_death_is_a_caress_1949","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/doden-er-et-kjartegn","verifiedOn":"2026-12-12","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12","edition":"88-minute Norwegian edition; catalogue lists Norwegian audio and subtitles, from NOK 49. Playback not tested; distinct from 92-minute Filmarkivet listing."},
   {"filmId":"scenario_pandoras_box_1929","market":"no","provider":"Viaplay","url":"https://viaplay.no/store/pandoras-box-1929","verifiedOn":"2026-12-12","partner":"viaplay","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12","edition":"127-minute edition, Norwegian catalogue lists rental NOK 49, purchase NOK 129; playback not tested."},
   {"filmId":"scenario_rosetta_1999","market":"no","provider":"Viaplay","url":"https://viaplay.no/store/rosetta-1999","verifiedOn":"2026-12-10","partner":"viaplay","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10"},
   {"filmId":"scenario_kes_1969","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/kes/umc.cmc.748tgzbuwa8ov97bcz1z6ekqd","verifiedOn":"2026-12-10","partner":"apple","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10"},
