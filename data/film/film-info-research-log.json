@@ -6998,6 +6998,139 @@
         "https://amkino.com/titles/5204055-yeelen"
       ],
       "note": "Metatake dated 2026-09-13 locates free library access in US via Kanopy; Amkino explicitly selects US and lists Kanopy for correct 105-minute Cisse film. No Norwegian entitlement established. No Norwegian free route in checked sources."
+    },
+    {
+      "id": "scenario_chameleon_street_1990",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://streama.cineasterna.se/film/chameleon-street/",
+        "https://metatake.net/whereto/chameleon-street-1989",
+        "https://watch.plex.tv/no/movie/chameleon-street-1989?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1&supportsUdpReviewUgcCards=1"
+      ],
+      "note": "Cineasterna Swedish title page confirms free library lending for exact 94-minute film dated 1989 (1990 Sundance award). Metatake explicitly includes Norway among free markets but does not establish specific Norwegian provider entitlement in extracted summary. Direct Plex regional free catalogue corroboration missing. Retain lead."
+    },
+    {
+      "id": "scenario_slacker_1990",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/slacker"
+      ],
+      "note": "Norwegian-localized Plex page lists third-party Shout TV, Sling TV and Pluto TV free but no direct Plex watch control. Cached page five months old; Norwegian regional entitlement remains unverified."
+    },
+    {
+      "id": "scenario_the_living_end_1992",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://moviewiser.com/no/movie/33247",
+        "https://semerfilm.no/movie/33247",
+        "https://www.primevideo.com/-/nb/detail/0PPZAXMLILFJHBQYOHG06HZVPD"
+      ],
+      "note": "Two Norway guides list MUBI and MUBI Amazon Channel subscription. Prime shows USD rental and purchase, English subtitles only, and a trial. No free offer shown in this limited check; direct Norwegian subscription entitlement unverified."
+    },
+    {
+      "id": "scenario_naked_1993",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://semerfilm.no/movie/21450",
+        "https://streamingfilter.com/movie/21450-naked",
+        "https://tvguide-web.lab.vg.no/film/naked-1",
+        "https://www.cinemateket.no/filmer/naken"
+      ],
+      "note": "Two current regional sources list Cineasterna for Norway; VG lists only paid routes. Direct Norwegian library title URL not obtained. Cinemateket confirms 1993 Mike Leigh film and Norwegian subtitles on its 35 mm print only, not streaming."
+    },
+    {
+      "id": "scenario_bandit_queen_1994",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/bandit-queen",
+        "https://watch.plex.tv/no/discover/year/1994/on-plex",
+        "https://cinearium.com/movie/14785-bandit-queen"
+      ],
+      "note": "Direct Norwegian-localized Plex page offers free viewing of 119-minute 1994 Shekhar Kapur edition, and Norwegian-localized 1994 on-Plex catalogue marks title free. Regional guide explicitly lists Plex in US and Canada, not Norwegian entitlement. Registered catalogue-supported route; actual Norway playback and Norwegian subtitles unverified."
+    },
+    {
+      "id": "scenario_before_the_rain_1994",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/before-the-rain",
+        "https://www.netflix.com/title/60010129"
+      ],
+      "note": "Localized Plex lists Criterion Channel subscription only, Netflix says title unavailable in country. No free offer shown by checked sources; no verified Norwegian subscription access."
+    },
+    {
+      "id": "scenario_hoop_dreams_1994",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/hoop-dreams-1994"
+      ],
+      "note": "Norwegian-localized Plex page crawled two days ago identifies 174-minute Steve James documentary but lists HBO Max Amazon subscription and USD purchases rather than a direct free watch control. Earlier overseas free leads remain unverified in Norway."
+    },
+    {
+      "id": "scenario_the_white_balloon_1995",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://semerfilm.no/movie/46785"
+      ],
+      "note": "Recent Norwegian guide lists MUBI and MUBI Amazon Channel subscriptions for 85-minute Jafar Panahi film, no free offer shown. Direct Norwegian entitlement unverified."
+    },
+    {
+      "id": "scenario_fire_1996",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/fire"
+      ],
+      "note": "Localized Plex identifies 108-minute Deepa Mehta film and lists Hoopla free and Kanopy subscription, neither a direct Plex stream nor verified Norwegian library entitlement."
+    },
+    {
+      "id": "scenario_eves_bayou_1997",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/eves-bayou-1997?context.unit=HE",
+        "https://watch.plex.tv/no/on-demand/list/blackcinema",
+        "https://watch.plex.tv/no/on-demand/list/indies-festival-favorites",
+        "https://semerfilm.no/movie/45153"
+      ],
+      "note": "Direct localized Plex page offers free viewing of 108-minute Kasi Lemmons film; Norwegian-localized Black Cinema and Indies & Festival Favorites lists independently mark title free. Semerfilm lists TV 2 Play rental. Registered catalogue-supported Plex route, actual Norwegian playback and subtitles unverified."
     }
   ]
 }
