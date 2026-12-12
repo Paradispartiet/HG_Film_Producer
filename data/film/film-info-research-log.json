@@ -6438,6 +6438,62 @@
       "market": "no",
       "reviewedOn": "2026-12-12",
       "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_grand_tour_2024",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "urls": [
+        "https://mubi.com/en/no/films/grand-tour",
+        "https://mubimap.com/film/grand-tour/",
+        "https://www.atlasflix.com/title/grand-tour"
+      ],
+      "note": "Indexed MUBI Norwegian-market title page matches Miguel Gomes, 2024, 129 min; recent MubiMap explicitly lists Norway among subscription territories, corroborating existing MUBI registration. Direct pages could not be opened during review; no free offer shown, account playback not tested.",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_el_mariachi_1992",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "urls": [
+        "https://semerfilm.no/en/movie/9367",
+        "https://www.teliaplay.no/movie/m-6057-164624555",
+        "https://watch.plex.tv/no/movie/el-mariachi",
+        "https://www.primevideo.com/-/nb/detail/0FSC5ADFUZV6MO4BBNPCNNWYFK"
+      ],
+      "note": "Norwegian semerfilm guide lists Apple TV Store, Viaplay and Blockbuster rentals only. Telia title page confirms 1992 Rodriguez identity but does not show an offer. Plex and Prime display USD prices; Prime lists no Norwegian subtitles, Plex Norwegian subtitled trailer is not evidence for full film. No free offer in limited retrieved sources; direct local rental remains unresolved.",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_return_to_seoul_2022",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "urls": [
+        "https://filmoteket.no/",
+        "https://watchwithvpn.com/services/filmoteket",
+        "https://tvguide.vg.no/film/return-to-seoul"
+      ],
+      "note": "Official Filmoteket homepage indexed five days ago lists title among new films; independent catalogue change tracker reports addition on 2026-12-04. VG older guide lists only paid options. Strong catalogue evidence, individual Filmoteket title URL and loan still unverified.",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_eo_2022",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "urls": [
+        "https://solvberget-prod.solv.dev/anbefalinger/stroem-disse-polske-filmene-fra-filmoteket",
+        "https://barum.folkebibl.no/eo/"
+      ],
+      "note": "Sølvberget library editorial from 2023 lists EO specifically under physical DVD loans rather than its Filmoteket streaming recommendations; do not count that reference as streaming access. Bærum recommendation and previous Norwegian guides retain library lead, direct Norwegian streaming title URL unresolved.",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
     }
   ]
 }
