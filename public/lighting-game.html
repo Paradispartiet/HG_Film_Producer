@@ -70,7 +70,9 @@
 @media(orientation:portrait){.game[data-set="true"]{grid-template-rows:auto minmax(190px,1fr) auto}.game[data-set="true"] .controls{align-content:start}}
 @media(max-width:480px){#setWorkspace{gap:6px}#setMap{max-height:185px}#setWorkspace .heading p{font-size:16px}#setWorkspace .heading h1{font-size:24px}}
 #toEditing,#setToEditing{padding:6px 10px;border:1px solid #626c79;border-radius:8px;justify-content:center;min-height:44px}#setToEditing{justify-self:end}
+#actorStatus{position:absolute;left:8px;top:8px;max-width:55%;background:#101319df;color:#f4f2ee;font:12px/1.3 system-ui,sans-serif;padding:5px 8px;border-radius:5px;z-index:2;pointer-events:none}.game[data-cinema="true"] #actorStatus{display:none}
 </style>
+<script type="importmap">{"imports":{"three":"./vendor/three-r180/three.module.min.js"}}</script>
 </head>
 <body>
 <main class="game" id="game">
@@ -120,7 +122,7 @@
 <rect width="960" height="540" fill="url(#vignette)"/>
 <rect width="960" height="540" filter="url(#texture)" opacity=".055" style="mix-blend-mode:soft-light" pointer-events="none"/>
 <g fill="none" stroke="#eae8e3" opacity=".5" stroke-width="2"><path d="M22 58V22H58M902 22H938V58M22 482V518H58M902 518H938V482"/></g>
-</g></svg><canvas id="scene3d" width="480" height="270" aria-label="Tredimensjonal scene" hidden></canvas>
+</g></svg><span id="actorStatus" role="status" hidden></span><canvas id="scene3d" width="480" height="270" aria-label="Tredimensjonal scene" hidden></canvas>
 <span class="stage-label" id="cameraLabel">KAMERATEST · HALVNÆRT</span>
 <progress class="play-progress" id="playProgress" max="1" value="0" aria-label="Avspilling" hidden></progress><span class="light-hud" id="lightHud">LYS · 70 %</span><div class="camera-tools"><button id="playShot" type="button" hidden>Spill av scenen</button><button id="cinema" type="button" aria-pressed="false" hidden>Kino</button><button id="openSet" type="button" hidden>Filmsett</button><button id="compare" type="button" aria-pressed="false" hidden>Før / etter</button></div></div>
 </section>
@@ -160,6 +162,7 @@ const performanceStages=[
 ];
 let step=0,choices=[null,null,null],camera=[null,null,null],performanceChoice=[null,null],done=false,comparing=false,intensity=70,playing=false,raf=0,audio=null;
 const params=new URLSearchParams(location.search);
+const actorPilot=params.get("renderer")==="actor";
 const practice=["camera","sound"].includes(params.get("practice"))?params.get("practice"):null;
 const firstStep=practice==="sound"?8:0,lastStep=practice==="camera"?6:8;
 const total=lastStep-firstStep+1,duration=6;
@@ -178,7 +181,13 @@ const environments=[
  {title:"Skap nærhet",brief:"En mann venter alene i en leilighet. Hvordan skal lyset treffe ham?",action:"Han hører noen i oppgangen. Hvordan reagerer han?"},
  {title:"Skap forventning",brief:"En mann venter i en korridor om natten. Hvordan skal lyset treffe ham?",action:"Han hører en dør åpne seg utenfor bildet. Hvordan reagerer han?"}
 ];
-function fallback3d(){renderer3d=null;setMode=false;el("game").setAttribute("data-set","false");el("setWorkspace").hidden=true;el("openSet").hidden=true;environment=0;el("environment").value="0";el("environment").hidden=true;el("studioBrand").hidden=false;el("scene3d").hidden=true;el("cameraImage").removeAttribute("aria-hidden");el("game").setAttribute("data-renderer","svg");}
+function fallback3d(){if(actorPilot){try{renderer3d?.dispose?.();}catch{}el("actorStatus").hidden=false;el("actorStatus").textContent="Ny skuespiller utilgjengelig · 2D-reserve";}renderer3d=null;setMode=false;el("game").setAttribute("data-set","false");el("setWorkspace").hidden=true;el("openSet").hidden=true;environment=0;el("environment").value="0";el("environment").hidden=true;el("studioBrand").hidden=false;el("scene3d").hidden=true;el("cameraImage").removeAttribute("aria-hidden");el("game").setAttribute("data-renderer","svg");}
+function activateRenderer(engine,kind){renderer3d=engine;el("scene3d").hidden=false;el("cameraImage").setAttribute("aria-hidden","true");el("game").setAttribute("data-renderer",kind);el("environment").hidden=false;el("studioBrand").hidden=true;}
+async function initActor(){
+ el("actorStatus").hidden=false;el("actorStatus").textContent="Laster ny skuespiller …";
+ try{const module=await import("./filmwork-actor3d.mjs");const engine=await module.create(el("scene3d"));stopShot();activateRenderer(engine,"actor");selectRequestedEnvironment();render();if(el("game").getAttribute("data-renderer")!=="actor")throw Error("Actor render failed");el("actorStatus").textContent="Ny skuespiller · pilot";window.FilmWorkActorInfo=()=>engine.info();}
+ catch{fallback3d();el("actorStatus").textContent="Ny skuespiller utilgjengelig · 2D-reserve";render();}
+}
 function init3d(){if(new URLSearchParams(window.location.search).get("renderer")!=="3d")return;try{renderer3d=window.FilmWorkScene3D.create(el("scene3d"));el("scene3d").hidden=false;el("cameraImage").setAttribute("aria-hidden","true");el("game").setAttribute("data-renderer","webgl");el("environment").hidden=false;el("studioBrand").hidden=true;}catch{fallback3d();}}
 function sceneRecipe(t=0,animate=false,capture=false){const active=comparing?[null,null,null]:choices;const cam=comparing?[null,null,null]:camera;const index=(values,value)=>Math.max(0,values.indexOf(value));const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;return {environment,...(setMode&&setState&&!comparing?{manualSet:1,...setState}:{}),direction:index(["side","front","back"],active[0]),softness:active[1]==="soft"?1:0,fillLight:active[2]==="high"?.12:active[2]==="low"?.85:.45,power:(comparing?70:intensity)/100,shot:index(["room","close","detail"],cam[0]),composition:cam[1]==="left"?1:cam[1]==="right"?-1:0,movement:animate&&(!reduced||capture)?index(["static","push","pull"],cam[2]):0,acting:animate&&(!reduced||capture)?index(["still","glance","recoil"],performanceChoice[0]):0,time:animate&&!reduced?t:0};}
 function draw3d(t=0,animate=false){if(!renderer3d)return;try{renderer3d.draw(sceneRecipe(t,animate),{playback:animate&&t<1});}catch{fallback3d();}}
@@ -298,7 +307,7 @@ function describe(){
 }
 function render(focus=false){
  setMode=false;el("game").setAttribute("data-set","false");el("setWorkspace").hidden=true;stopShot();setCinema(false);comparing=false;el("compare").setAttribute("aria-pressed","false");el("compare").hidden=!done;el("saveTake").disabled=false;el("saveTake").textContent="Lagre opptak";el("saveSetTake").textContent="Lagre opptak";el("toEditing").hidden=true;el("setToEditing").hidden=true;
- el("saveTake").hidden=!done||Boolean(practice)||!renderer3d;el("saveSetTake").hidden=Boolean(practice)||!renderer3d;el("playShot").hidden=!done&&step<6;el("cinema").hidden=!done;el("openSet").hidden=!done||!renderer3d||practice==="sound";
+ el("saveTake").hidden=actorPilot||!done||Boolean(practice)||!renderer3d;el("saveSetTake").hidden=actorPilot||Boolean(practice)||!renderer3d;el("playShot").hidden=!done&&step<6;el("cinema").hidden=!done;el("openSet").hidden=!done||!renderer3d||practice==="sound";
  renderScene();
  el("counter").textContent=done?total+" / "+total:(step-firstStep+1)+" / "+total;
  el("fader").hidden=done||step!==3;
@@ -367,7 +376,7 @@ for(const [id,tool] of [["cameraHandle","camera"],["lampHandle","lamp"]]){
  h.addEventListener("keydown",e=>{const d={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];if(!setMode||!d)return;e.preventDefault();stopShot();setTool=tool;moveSet(tool,setState[tool+"X"]+d[0],setState[tool+"Z"]+d[1]);updateSetMap();});
 }
 function saveCurrentTake(button){
- if(!renderer3d||!done||practice||comparing)return;
+ if(actorPilot||!renderer3d||!done||practice||comparing)return;
  stopShot();
  try{const id="take-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);const take=window.FilmWorkTakes.save(localStorage,id,sceneRecipe(0,true,true),performanceChoice[1]);button.textContent=take.label+" lagret";el("toEditing").hidden=false;el("setToEditing").hidden=false;el("feedback").textContent=take.label+" er tilgjengelig i klipperommet.";}
  catch{button.textContent="Kunne ikke lagre";el("feedback").textContent="Opptaket ble ikke lagret. Kontroller lokal lagring eller opptaksgrensen.";}
@@ -402,7 +411,8 @@ if(practice){
  if(window.parent!==window){backLink.addEventListener("click",e=>{e.preventDefault();stopShot();window.parent.postMessage({type:"filmwork-practice-close"},location.origin);});}
 }
 if(!practice&&params.get("from")==="hub"){const link=document.querySelector(".top a");link.href="./?studio=1#/";link.textContent="‹ Filmstudio";link.setAttribute("aria-label","Tilbake til filmstudioet");}
-init3d();if(renderer3d&&!practice&&params.has("environment")){const requested=Number(params.get("environment"));if(Number.isInteger(requested)&&requested>=0&&requested<environments.length){environment=requested;el("environment").value=String(requested);}}render();
+function selectRequestedEnvironment(){if(renderer3d&&!practice&&params.has("environment")){const requested=Number(params.get("environment"));if(Number.isInteger(requested)&&requested>=0&&requested<environments.length){environment=requested;el("environment").value=String(requested);}}}
+init3d();selectRequestedEnvironment();render();if(actorPilot)initActor();
 </script>
 </body>
 </html>
