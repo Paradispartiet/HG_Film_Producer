@@ -10,6 +10,21 @@ with sync_playwright() as p:
         page.goto("http://127.0.0.1:4173/HG_Film_Producer/director-studio.html")
         expect(page.locator("#play")).to_be_enabled(timeout=120000)
         assert page.evaluate("FilmWorkDirectorInfo().duration")==15
+        page.locator("#sceneryPanel summary").click()
+        page.locator("#propType").select_option("lamp")
+        page.locator("#propAdd").click()
+        assert page.evaluate("FilmWorkDirectorInfo().render.scenery.lights")==1
+        page.locator("#prop-x").fill("0.9")
+        page.locator("#prop-z").click()
+        assert page.evaluate("FilmWorkDirectorInfo().render.scenery.props[0].x")==0.9
+        page.locator("#propDuplicate").click()
+        assert page.evaluate("FilmWorkDirectorInfo().render.scenery.props.length")==2
+        page.locator("#propRemove").click()
+        assert page.evaluate("FilmWorkDirectorInfo().render.scenery.props.length")==1
+        page.locator("#propExample").click()
+        assert page.evaluate("FilmWorkDirectorInfo().render.scenery.props.length")==3
+        page.screenshot(path=str(out/"scenery.png"))
+        page.locator("#sceneryPanel summary").click()
         page.locator("#seek").fill("1.2")
         assert page.evaluate("FilmWorkDirectorInfo().render.gesture.joints")>0
         assert page.evaluate("FilmWorkDirectorInfo().render.partner.gesture.joints")>0
@@ -59,6 +74,7 @@ with sync_playwright() as p:
         expect(page.locator("#title")).to_have_value("Min prøvefilm")
         expect(page.locator("#lines textarea").first).to_have_value("Ny replikk fra regissøren.")
         assert page.evaluate("FilmWorkDirectorInfo().duration")==19
+        assert page.evaluate("FilmWorkDirectorInfo().render.scenery.props.length")==3
         page.locator("#play").click()
         page.wait_for_function("FilmWorkDirectorInfo().frame.time>.2")
         page.locator("#play").click()

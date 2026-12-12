@@ -1,5 +1,6 @@
 // Pure, deterministic director scene model. Each line is one editable shot.
 import {MOTIONS,targetFor,compileMovement,movementAt} from "./filmwork-director-movement.mjs";
+import {normalizeProps} from "./filmwork-director-scenery.mjs";
 import {normalizeCamera} from "./filmwork-director-camera.mjs";
 import {GESTURES} from "./filmwork-actor-gesture.mjs";
 import {blockingFor} from "./filmwork-actor-direction.mjs";
@@ -14,7 +15,7 @@ export function normalizeScene(input={}){
  const role=(r,f)=>({cast:choices(r?.cast,["actor-01","actor-01-b","actor-01-c","actor-02","actor-03"],f),costume:choices(r?.costume,["default","charcoal","navy","olive","warm"],"default"),direction:choices(r?.direction,["neutral","guarded","curious","uneasy","resolved"],"neutral"),voiceURI:str(r?.voiceURI,300),rate:num(r?.rate,.7,1.4,1),pitch:num(r?.pitch,.7,1.4,1)});
  const lines=(Array.isArray(src.lines)?src.lines:[]).slice(0,MAX_LINES).map(l=>({role:choices(l?.role,["A","B"],"A"),text:str(l?.text,240),duration:num(l?.duration,2,10,4),camera:choices(l?.camera,CAMERAS,"wide"),cameraSetup:normalizeCamera(l?.cameraSetup,choices(l?.camera,CAMERAS,"wide")),direction:choices(l?.direction,["inherit","neutral","guarded","curious","uneasy","resolved"],"inherit"),gestureA:choices(l?.gestureA,GESTURES.map(g=>g.id),"none"),gestureB:choices(l?.gestureB,GESTURES.map(g=>g.id),"none"),gestureIntensity:num(l?.gestureIntensity,0,1,.7),motion:choices(l?.motion,MOTIONS.map(m=>m.id),"hold"),targetX:targetFor(l?.role==="B"?"B":"A",l?.targetX,l?.targetZ).x,targetZ:targetFor(l?.role==="B"?"B":"A",l?.targetX,l?.targetZ).z}));
  if(!lines.length)lines.push({role:"A",text:"",duration:4,camera:"wide",cameraSetup:normalizeCamera({},"wide"),direction:"inherit",gestureA:"none",gestureB:"none",gestureIntensity:.7,motion:"hold",targetX:-.65,targetZ:0});
- return {version:1,title:str(src.title,100)||"Min scene",A:role(src.A,"actor-01"),B:role(src.B,"actor-02"),environment:Math.round(num(src.environment,0,2,0)),blocking:choices(src.blocking,["dialogue","confrontation","distance"],"dialogue"),light:Math.round(num(src.light,0,2,0)),lines};
+ return {version:1,title:str(src.title,100)||"Min scene",A:role(src.A,"actor-01"),B:role(src.B,"actor-02"),environment:Math.round(num(src.environment,0,2,0)),blocking:choices(src.blocking,["dialogue","confrontation","distance"],"dialogue"),light:Math.round(num(src.light,0,2,0)),props:normalizeProps(src.props),lines};
 }
 export function defaultScene(){return normalizeScene({title:"Møtet",A:{cast:"actor-01",costume:"navy"},B:{cast:"actor-02",costume:"olive",direction:"curious"},lines:[{role:"A",text:"Jeg trodde ikke du kom.",duration:4,camera:"wide",gestureA:"guarded",gestureB:"listen"},{role:"B",text:"Jeg måtte snakke med deg.",duration:4,camera:"B",cameraSetup:{mode:"follow",lens:50,distance:1.4},motion:"walk",targetX:.65,targetZ:-.65},{role:"A",text:"Hva har skjedd?",duration:3,camera:"A",cameraSetup:{mode:"push",lens:50,distance:1.6,amount:.6},motion:"wave"},{role:"B",text:"Vi har ikke mye tid.",duration:4,camera:"B",gestureA:"listen",gestureB:"emphasis"}]});}
 export function compileScene(input){

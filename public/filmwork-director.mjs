@@ -5,16 +5,17 @@ import {defaultScene,normalizeScene,compileScene,frameAt,loadScene,saveScene,MAX
 import {MOTIONS,targetFor} from "./filmwork-director-movement.mjs";
 import {GESTURES} from "./filmwork-actor-gesture.mjs";
 import {CAMERA_MODES,LENSES,normalizeCamera} from "./filmwork-director-camera.mjs";
+import {PROPS,MAX_PROPS,normalizeProps,newProp,exampleProps,propFootprint,sceneryWarnings} from "./filmwork-director-scenery.mjs";
 const $=id=>document.getElementById(id);
 let scene;try{scene=loadScene(localStorage);}catch{scene=defaultScene();}
-let engine=null,voice=null,compiled=null,playing=false,raf=0,position=0,started=0,last=-Infinity;
+let selectedProp=null,engine=null,voice=null,compiled=null,playing=false,raf=0,position=0,started=0,last=-Infinity;
 const fields=["title","environment","blocking","light"];
 function options(select,items){select.replaceChildren(...items.map(i=>new Option(i.label,i.id)));}
 function fill(){
  options($("environment"),[{id:0,label:"Fabrikk"},{id:1,label:"Leilighet"},{id:2,label:"Korridor"}]);options($("blocking"),BLOCKING);options($("light"),[{id:0,label:"Sidelys"},{id:1,label:"Frontlys"},{id:2,label:"Baklys"}]);
  for(const r of ["A","B"]){options($(r+"cast"),EXPANDED_CAST);options($(r+"costume"),WARDROBE);options($(r+"direction"),DIRECTIONS);for(const k of ["cast","costume","direction","rate","pitch"])$(r+k).value=scene[r][k];}
  for(const k of fields)$(k).value=scene[k];
- refreshVoices();renderLines();update();
+ refreshVoices();renderLines();renderScenery();update();
 }
 function refreshVoices(){const voices=window.speechSynthesis?.getVoices?.().filter(v=>/^(nb|no|nn)(-|$)/i.test(v.lang))||[];for(const r of ["A","B"]){const select=$(r+"voiceURI");options(select,[{id:"",label:"Automatisk norsk"},...voices.map(v=>({id:v.voiceURI,label:v.name}))]);select.value=scene[r].voiceURI;if(select.selectedIndex<0)select.value="";}}
 function readFields(){for(const k of fields)scene[k]=$(k).value;for(const r of ["A","B"])for(const k of ["cast","costume","direction","voiceURI","rate","pitch"])scene[r][k]=$(r+k).value;scene=normalizeScene(scene);}
@@ -44,15 +45,42 @@ function renderLines(){
   const remove=document.createElement("button");remove.textContent="Fjern";remove.disabled=scene.lines.length===1;remove.onclick=()=>{stop();scene.lines.splice(i,1);renderLines();update();};actions.append(remove);row.append(actions);host.append(row);
  });$("add").disabled=scene.lines.length>=MAX_LINES;
 }
-function update(){compiled=compileScene(scene);position=Math.min(position,compiled.duration);$("seek").max=compiled.duration;$("seek").value=position;const host=$("timeline");host.replaceChildren(...compiled.slots.map(s=>{const b=document.createElement("button");b.style.flexGrow=s.duration;b.textContent=s.role+" · "+s.duration+"s";b.title=s.text;b.onclick=()=>{stop();position=s.start;draw();};return b;}));draw();}
+function update(){compiled=compileScene(scene);drawSceneryMap();position=Math.min(position,compiled.duration);$("seek").max=compiled.duration;$("seek").value=position;const host=$("timeline");host.replaceChildren(...compiled.slots.map(s=>{const b=document.createElement("button");b.style.flexGrow=s.duration;b.textContent=s.role+" · "+s.duration+"s";b.title=s.text;b.onclick=()=>{stop();position=s.start;draw();};return b;}));draw();}
 function draw(){if(!compiled)return;const f=frameAt(compiled,position),s=compiled.scene;$("seek").value=position;$("clock").textContent=position.toFixed(1)+" / "+compiled.duration.toFixed(1)+" s";$("caption").textContent=f.text?f.speaking+": "+f.text:"";$("cameraLabel").textContent=(f.camera==="wide"?"Totalbilde":"Nærbilde "+f.camera)+" · "+f.cameraSetup.lens+" mm";for(const [i,b] of [...$("timeline").children].entries())b.setAttribute("aria-pressed",String(f.slotId==="line-"+i));
  drawMap(f);
  if(!engine)return;
- try{engine.draw({environment:s.environment,direction:s.light,softness:1,fillLight:.55,power:.75,shot:0,duet:true,cast:s.A.cast,partnerCast:s.B.cast,costume:s.A.costume,partnerCostume:s.B.costume,directionId:f.directionA,partnerDirection:f.directionB,blocking:s.blocking,time:(position%6)/6,directorTime:position,directorFrame:f,dialogAnimate:!matchMedia("(prefers-reduced-motion: reduce)").matches,liveDialogue:true,speechState:playing?voice?.state():null},{playback:playing});}
+ try{engine.draw({directorProps:s.props,environment:s.environment,direction:s.light,softness:1,fillLight:.55,power:.75,shot:0,duet:true,cast:s.A.cast,partnerCast:s.B.cast,costume:s.A.costume,partnerCostume:s.B.costume,directionId:f.directionA,partnerDirection:f.directionB,blocking:s.blocking,time:(position%6)/6,directorTime:position,directorFrame:f,dialogAnimate:!matchMedia("(prefers-reduced-motion: reduce)").matches,liveDialogue:true,speechState:playing?voice?.state():null},{playback:playing});}
  catch(e){stop();engine.dispose();engine=null;$("play").disabled=true;$("status").textContent="3D-visningen stoppet: "+e.message;}
 }
 function drawMap(f){for(const r of ["A","B"]){const p=f.movement[r],g=$(r+"marker");g.setAttribute("transform","translate("+(160+p.x*95)+" "+(105+p.z*78)+")");}const slot=compiled.slots.find(s=>s.id===f.slotId);const target=$("moveTarget");if(slot){target.hidden=false;target.setAttribute("visibility","visible");target.setAttribute("cx",160+slot.targetX*95);target.setAttribute("cy",105+slot.targetZ*78);$("movementHint").textContent="Klipp "+(compiled.slots.indexOf(slot)+1)+" · rolle "+slot.role+" · trykk i rollefeltet for gangmål";}else{target.setAttribute("visibility","hidden");$("movementHint").textContent="Velg et klipp for å sette gangmål.";}}
 $("stageMap").addEventListener("pointerdown",e=>{if(!compiled)return;const slot=compiled.slots.find(s=>position>=s.start&&position<s.end);if(!slot)return;stop();const svg=$("stageMap"),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse()),t=targetFor(slot.role,(q.x-160)/95,(q.y-105)/78),i=compiled.slots.indexOf(slot);scene.lines[i]={...scene.lines[i],motion:"walk",targetX:t.x,targetZ:t.z};renderLines();update();});
+function renderScenery(){
+ scene.props=normalizeProps(scene.props);
+ if(!scene.props.some(p=>p.id===selectedProp))selectedProp=scene.props[0]?.id||null;
+ options($("propType"),PROPS);options($("propSelect"),scene.props.map(p=>({id:p.id,label:PROPS.find(d=>d.id===p.type).label+" · "+p.id})));$("propSelect").value=selectedProp||"";
+ $("propAdd").disabled=scene.props.length>=MAX_PROPS;$("propCount").textContent=scene.props.length+" / "+MAX_PROPS;
+ const p=scene.props.find(p=>p.id===selectedProp);$("propFields").hidden=!p;$("propRemove").disabled=!p;$("propDuplicate").disabled=!p||scene.props.length>=MAX_PROPS;
+ if(p){for(const k of ["x","z","rotation","scale","color"])$("prop-"+k).value=p[k];$("prop-lit").checked=p.lit;$("prop-lit").disabled=p.type!=="lamp";}
+ drawSceneryMap();
+}
+function drawSceneryMap(){
+ const host=$("propMarkers"),ns="http://www.w3.org/2000/svg";host.replaceChildren();
+ for(const p of scene.props||[]){
+  const d=PROPS.find(v=>v.id===p.type),g=document.createElementNS(ns,"g");g.setAttribute("transform","translate("+(160+p.x*105)+" "+(35+(-p.z-1.5)*70)+") rotate("+(-p.rotation)+")");
+  const rect=document.createElementNS(ns,"rect");rect.setAttribute("x",-d.width*p.scale*52.5);rect.setAttribute("y",-d.depth*p.scale*35);rect.setAttribute("width",d.width*p.scale*105);rect.setAttribute("height",d.depth*p.scale*70);rect.setAttribute("rx",4);rect.setAttribute("fill",p.color);rect.setAttribute("stroke",p.id===selectedProp?"#f5d79b":"#81909d");rect.setAttribute("stroke-width",p.id===selectedProp?3:1);g.append(rect);
+  const text=document.createElementNS(ns,"text");text.setAttribute("text-anchor","middle");text.setAttribute("y",4);text.setAttribute("font-size","10");text.setAttribute("fill","white");text.setAttribute("paint-order","stroke");text.setAttribute("stroke","#222");text.setAttribute("stroke-width","2");text.textContent=d.label;g.append(text);g.addEventListener("pointerdown",e=>{e.stopPropagation();selectedProp=p.id;renderScenery();});host.append(g);
+ }
+ const warnings=sceneryWarnings(scene.props,Number(scene.environment));$("propWarnings").textContent=warnings.length?warnings.map(w=>({wall:"Nær sideveggen",overlap:"Mulig overlapping","acting-area":"Nær spilleområdet","light-limit":"Maks tre aktive lamper"})[w.type]+": "+w.ids.join(", ")).join(" · "):"Ingen geometriske varsel i prøveområdet.";
+}
+function changeProp(key,value){const p=scene.props.find(p=>p.id===selectedProp);if(!p)return;stop();p[key]=value;scene.props=normalizeProps(scene.props);renderScenery();update();}
+$("propSelect").onchange=()=>{selectedProp=$("propSelect").value;renderScenery();};
+$("propAdd").onclick=()=>{stop();scene.props=newProp(scene.props,$("propType").value);selectedProp=scene.props.at(-1)?.id;renderScenery();update();};
+$("propRemove").onclick=()=>{stop();scene.props=scene.props.filter(p=>p.id!==selectedProp);selectedProp=null;renderScenery();update();};
+$("propDuplicate").onclick=()=>{const p=scene.props.find(p=>p.id===selectedProp);if(!p)return;stop();const next=newProp(scene.props,p.type);if(next.length===scene.props.length)return;const last=next.at(-1);Object.assign(last,{rotation:p.rotation,scale:p.scale,color:p.color,lit:p.lit});scene.props=normalizeProps(next);selectedProp=last.id;renderScenery();update();};
+$("propExample").onclick=()=>{stop();scene.props=exampleProps();selectedProp=null;renderScenery();update();};
+for(const k of ["x","z","rotation","scale","color"])$("prop-"+k).onchange=e=>changeProp(k,e.target.value);
+$("prop-lit").onchange=e=>changeProp("lit",e.target.checked);
+$("sceneryMap").addEventListener("pointerdown",e=>{const p=scene.props.find(p=>p.id===selectedProp);if(!p)return;const svg=$("sceneryMap"),q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const xy=q.matrixTransform(svg.getScreenCTM().inverse());stop();p.x=(xy.x-160)/105;p.z=-1.5-(xy.y-35)/70;scene.props=normalizeProps(scene.props);renderScenery();update();});
 function stop(){playing=false;cancelAnimationFrame(raf);voice?.stop();$("play").textContent="Spill scene";}
 function play(){if(playing){stop();draw();return;}if(!engine)return;stop();position=0;playing=true;started=performance.now();last=-Infinity;$("play").textContent="Stopp";if($("speech").checked&&voice)voice.begin(compiled.slots);function tick(now){if(!playing)return;position=Math.min(compiled.duration,(now-started)/1000);if(now-last>=1000/24||position===compiled.duration){voice?.advance(position);draw();last=now;}if(!playing)return;if(position<compiled.duration)raf=requestAnimationFrame(tick);else{stop();draw();}}raf=requestAnimationFrame(tick);}
 for(const k of [...fields,...["A","B"].flatMap(r=>["cast","costume","direction","voiceURI","rate","pitch"].map(k=>r+k))])$(k).addEventListener("change",()=>{stop();readFields();update();});
