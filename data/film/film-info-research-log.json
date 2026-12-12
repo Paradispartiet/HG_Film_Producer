@@ -927,6 +927,275 @@
         "https://www.cinemateket.no/filmer/pandoras-eske"
       ],
       "note": "Viaplay Norway lists 127-minute edition, rental NOK 49, purchase NOK 129, Norwegian subtitles. Guide lists library leads but direct title loan page not found. Cinemateket's 109-minute edition is distinct; no playback verified."
+    },
+    {
+      "id": "scenario_un_chien_andalou_1929",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://sofatid.no/t/film/626",
+        "https://www.primevideo.com/-/nb/detail/0GPGF1IJ3XMX8FJ6CDD9CKJQ93",
+        "https://www.flickatlas.com/title/tt0020530/un-chien-andalou"
+      ],
+      "note": "Norwegian guide lists Bloodstream subscription; direct provider title not established. Prime unavailable. No free Norway route."
+    },
+    {
+      "id": "scenario_earth_1930",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://online.dovzhenkocentre.org/en/product/earth/",
+        "https://www.acmi.net.au/works/80898--earth-zemlya/"
+      ],
+      "note": "Official Ukrainian archive offers ticketed 84-minute version, English subtitles. Norwegian checkout entitlement unverified; ACMI holding unavailable online."
+    },
+    {
+      "id": "scenario_enthusiasm_1930",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://online.dovzhenkocentre.org/en/product/enthusiasm-symphony-of-donbas/"
+      ],
+      "note": "Official archive offers ticketed 65-minute version; Norwegian entitlement not established."
+    },
+    {
+      "id": "scenario_sous_les_toits_de_paris_1930",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://www.justwatch.com/fr/film/sous-les-toits-de-paris-1930"
+      ],
+      "note": "French guide lists LaCinetek rental and purchase, no Norwegian offer established."
+    },
+    {
+      "id": "scenario_the_blue_angel_1930",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://sofatid.no/t/film/228",
+        "https://metatake.net/whereto/the-blue-angel-1930"
+      ],
+      "note": "Norwegian guide lists Artiflix subscription; no direct title offer established; free listings apply abroad."
+    },
+    {
+      "id": "scenario_the_neighbors_wife_and_mine_1931",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://nfad.nfaj.go.jp/det.php?data_id=1766"
+      ],
+      "note": "Japanese National Film Archive identifies a 56-minute 35mm print; catalogue holding not streaming."
+    },
+    {
+      "id": "scenario_l_atalante_1934",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://metatake.net/whereto/l-atalante-1934"
+      ],
+      "note": "Regional guide lists Criterion, Curzon and LaCinetek abroad; no Norway offer established."
+    },
+    {
+      "id": "scenario_top_hat_1935",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/3080",
+        "https://web.playpilot.com/no/movie/top-hat-pptiDml/",
+        "https://www.primevideo.com/-/nb/detail/0RZI9K5FYOCUTU7B2JUSORT8VO"
+      ],
+      "note": "Two Norwegian guides report no current offer; Prime prices in USD."
+    },
+    {
+      "id": "scenario_the_rules_of_the_game_1939",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/776",
+        "https://europeanscreen.com/titles/the-rules-of-the-game/"
+      ],
+      "note": "Norwegian guide reports no offer; regional listings elsewhere do not establish Norway access."
+    },
+    {
+      "id": "scenario_paisan_1946",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/8429",
+        "https://watch.plex.tv/no/movie/paisan"
+      ],
+      "note": "Norwegian guide reports no offer; Plex lists US services, no Norway entitlement."
+    },
+    {
+      "id": "scenario_out_of_the_past_1947",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/678",
+        "https://web.playpilot.com/no/movie/out-of-the-past-pptiNXU/",
+        "https://watch.plex.tv/no/movie/out-of-the-past"
+      ],
+      "note": "Two Norwegian guides report no offer; Plex USD prices not Norwegian entitlement."
+    },
+    {
+      "id": "scenario_bicycle_thieves_1948",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/5156",
+        "https://www.hbomax.com/movie/4dbdcb5c-6ce2-43b2-951d-73439cc92c61"
+      ],
+      "note": "Norwegian guide reports no offer; HBO Max page unavailable in retrieved region."
+    },
+    {
+      "id": "scenario_death_is_a_caress_1949",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/doden-er-et-kjartegn",
+        "https://tvguide-web.lab.vg.no/film/doeden-er-et-kjaertegn",
+        "https://filmarkivet.no/film/details.aspx?filmid=40049"
+      ],
+      "note": "SF Anytime Norway lists 88-minute edition from NOK 49, Norwegian audio and subtitles. VG corroborates price; Filmarkivet 92-minute edition has a preview, not free full viewing. Playback not tested."
+    },
+    {
+      "id": "scenario_los_olvidados_1950",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/800"
+      ],
+      "note": "Norwegian guide reports no current service."
+    },
+    {
+      "id": "scenario_la_strada_1954",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/405"
+      ],
+      "note": "Norwegian guide reports no current service."
+    },
+    {
+      "id": "scenario_ordet_1955",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/ordet-",
+        "https://tvguide.vg.no/film/ordet",
+        "https://watch.plex.tv/no/movie/ordet-1955"
+      ],
+      "note": "SF Norway explicitly unavailable; VG offers not shown in retrieved page; Plex lists foreign services."
+    },
+    {
+      "id": "scenario_ashes_and_diamonds_1958",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.netflix.com/title/60032451",
+        "https://europeanscreen.com/titles/ashes-and-diamonds/"
+      ],
+      "note": "Netflix unavailable in retrieved region; international guide lists other countries but not Norway."
+    },
+    {
+      "id": "scenario_the_hunt_1959",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://tvguide.vg.no/film/jakten",
+        "https://norskfilm.org/film/jakten/"
+      ],
+      "note": "VG identifies correct 1959 title, no offer in retrieved page; Norwegian film reference reports Blu-ray and two-minute preview, not full streaming."
+    },
+    {
+      "id": "scenario_breathless_1960",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://sofatid.no/t/film/269",
+        "https://www.primevideo.com/-/nb/detail/0P5W5LFUTD1QU5IJV6AZX97A4S",
+        "https://www.primevideo.com/detail/0TUTBE0SFKHGDR5Y8A1UZ9L4CR?tr=fm"
+      ],
+      "note": "Norwegian guide lists Amazon rental/purchase; retrieved provider versions unavailable or no local price, English-subtitled alternate; no direct Norwegian offer verified."
+    },
+    {
+      "id": "scenario_viridiana_1961",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://sofatid.no/t/film/4497",
+        "https://www.netflix.com/title/70043737",
+        "https://watch.plex.tv/no/movie/viridiana"
+      ],
+      "note": "Guide uses 1962 release year but matches cast; no Norway offer; Netflix unavailable and Plex USD/foreign services."
+    },
+    {
+      "id": "scenario_daisies_1966",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.netflix.com/title/70023491",
+        "https://www.hbomax.com/movie/df9c4f5b-78d8-4a6d-af16-67149afbc803",
+        "https://watch.plex.tv/no/movie/daisies"
+      ],
+      "note": "Netflix and HBO Max unavailable in retrieved region; Plex USD prices, no Norwegian entitlement shown."
+    },
+    {
+      "id": "scenario_hunger_1966",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://play.google.com/store/movies/details/Sult?hl=no&id=CF3C3E984C6B5DAFMV",
+        "https://filmklubb.no/film/sult/",
+        "https://watch.plex.tv/en-GB/movie/hunger-1966"
+      ],
+      "note": "Google Play Norwegian listing unavailable; Filmklubb DCP is screening hire, not consumer streaming."
+    },
+    {
+      "id": "scenario_marketa_lazarova_1967",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://tv.apple.com/no/movie/marketa-lazarova/umc.cmc.4khc382sjd5v9s912ov7nbbqm?l=nb",
+        "https://www.netflix.com/title/70274852",
+        "https://www.verdensteatret.no/movie/marketa-lazarova"
+      ],
+      "note": "Apple Norway metadata without rental/purchase offer in retrieved page; Netflix unavailable; cinema screening is not home viewing."
+    },
+    {
+      "id": "scenario_memories_of_underdevelopment_1968",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://player.bfi.org.uk/subscription/film/watch-memories-of-underdevelopment-1968-online",
+        "https://www.criterion.com/films/29220-memories-of-underdevelopment",
+        "https://metatake.net/whereto/memories-of-underdevelopment-1968"
+      ],
+      "note": "BFI UK unavailable; Criterion lists 98-minute restoration and disc edition; guide lists offers abroad, none verified in Norway."
     }
   ]
 }
