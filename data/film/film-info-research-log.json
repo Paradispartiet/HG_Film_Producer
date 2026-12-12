@@ -8445,6 +8445,335 @@
         "https://tvguide.vg.no/film/the-400-blows"
       ],
       "note": "Norwegian-localized Plex page shows free button for 1959 Truffaut 100-minute film, but Sofatid Norway lists MUBI and paid offers, not Plex; VG lists paid offers. Existing Plex route requires territorial review; localization alone is insufficient. No playback or subtitle confirmation."
+    },
+    {
+      "id": "scenario_beasts_of_the_southern_wild_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/168262",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2012, 93-minute edition and excludes playback outside Norway. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_in_the_house_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/171671",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2012, 105-minute edition and excludes playback outside Norway. Norwegian title I de beste hjem. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_amelie_2001",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/10008",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2001, 122-minute edition and excludes playback outside Norway. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_antonia_s_line_1995",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/183466",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 1995, 102-minute edition and excludes playback outside Norway. Original title Antonia. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_the_impossible_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/194928",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2012, 110-minute edition and excludes playback outside Norway. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/177544",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2014, 100-minute edition and excludes playback outside Norway. Roy Andersson, original Swedish title matches. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_victoria_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/180046",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2014, 140-minute edition and excludes playback outside Norway. Catalogue year 2014 differs from canon 2015; original title Victoria and single-take description identify film; preserve canonical ID. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_my_skinny_sister_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/180049",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2015, 97-minute edition and excludes playback outside Norway. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_rams_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/180717",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2015, 92-minute edition and excludes playback outside Norway. Original title Hrútar, Icelandic audio, loan form. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_amy_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/179603",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2015, 128-minute edition and excludes playback outside Norway. Amy Winehouse documentary. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_the_big_sick_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/184487",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2017, 119-minute edition and excludes playback outside Norway. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_on_body_and_soul_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/184748",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2017, 116-minute edition and excludes playback outside Norway. Ildikó Enyedi. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_tradgardsgatan_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/194367",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2017, 110-minute edition and excludes playback outside Norway. Original title Trädgårdsgatan; Swedish audio. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_a_monster_calls_2016",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/182333",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2016, 101-minute edition and excludes playback outside Norway. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_the_square_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/184756",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2017, 151-minute edition and excludes playback outside Norway. Ruben Östlund; English, Danish, Swedish audio. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_the_million_dollar_hotel_2000",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/195084",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2000, 117-minute edition and excludes playback outside Norway. Wim Wenders. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_the_florida_project_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/185680",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2017, 111-minute edition and excludes playback outside Norway. Sean Baker; library evidence independent of Plex. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_capernaum_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/187881",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2018, 123-minute edition and excludes playback outside Norway. Original title Capharnaüm; Arabic audio. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_psychobitch_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/196078",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2019, 109-minute edition and excludes playback outside Norway. Norwegian audio is distinct from a verified subtitle track. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_shoplifters_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/194517",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2018, 121-minute edition and excludes playback outside Norway. Original title Manbiki kazoku. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_birds_of_passage_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/193035",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2018, 125-minute edition and excludes playback outside Norway. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_happy_as_lazzaro_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing Filmoteket library route corroborated by retrieved title page; no authenticated playback.",
+      "urls": [
+        "https://filmoteket.no/film/190523",
+        "https://norgesfilm.no/filmoteket/"
+      ],
+      "note": "Direct Filmoteket title page identifies 2018, 128-minute edition and excludes playback outside Norway. Original title Lazzaro felice. Library eligibility and quota apply; Norwegian subtitles supported by provider-wide policy only, no title-specific subtitle track or account loan/playback tested."
+    },
+    {
+      "id": "scenario_down_by_law_1986",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Conflicting provider and regional guide evidence; Norwegian free playback unverified.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/down-by-law",
+        "https://sofatid.no/t/film/1554",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "Plex localized page offers free viewing of 107-minute 1986 Jim Jarmusch film; Sofatid explicitly reports no Norwegian streaming or free offer. Geographic licensing is title-specific. Existing registry route requires further verification."
+    },
+    {
+      "id": "scenario_leaving_las_vegas_1995",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Conflicting provider and regional guide evidence; Norwegian free playback unverified.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/leaving-las-vegas-1995?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1",
+        "https://sofatid.no/t/film/451",
+        "https://viaplay.no/store/leaving-las-vegas-1995"
+      ],
+      "note": "Plex localized page advertises 111-minute free edition; Sofatid explicitly reports no free Norwegian access. Viaplay lists distinct 107-minute edition with Norwegian subtitles, rental NOK 49. Do not transfer subtitle evidence across editions."
+    },
+    {
+      "id": "scenario_ex_machina_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Conflicting provider and regional guide evidence; Norwegian free playback unverified.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/ex-machina",
+        "https://tvguide.vg.no/film/ex-machina",
+        "https://www.playpilot.com/no/movie/ex-machina/",
+        "https://www.primevideo.com/-/nb/detail/0H067O6C6UON6626P5WZ0MD83G?tr=no"
+      ],
+      "note": "Plex offers localized free 108-minute 2014 edition; VG and PlayPilot Norway show paid listings only (2015 release). Prime Video Norwegian price NOK 39 rental, 103-minute edition lists English captions only. Norwegian Plex playback not corroborated; no subtitle inference."
     }
   ]
 }
