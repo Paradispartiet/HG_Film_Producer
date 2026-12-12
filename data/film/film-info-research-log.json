@@ -2285,7 +2285,8 @@
         "https://www.primevideo.com/-/nb/detail/0IGTH43T4ELIKPO10UYTAXRCJY",
         "https://filmklubb.no/film/city-lights/"
       ],
-      "note": "Free-route first pass: Norwegian guides list paid services only. Prime main edition unavailable; alternate free button has no confirmed Norway entitlement. Film club screening hire is not personal free access. Existing Apple paid listing retained."
+      "note": "Free-route first pass: Norwegian guides list paid services only. Prime main edition unavailable; alternate free button has no confirmed Norway entitlement. Film club screening hire is not personal free access. Existing Apple paid listing retained.",
+      "freeReview": "not-found"
     },
     {
       "id": "scenario_dracula_1931",
@@ -2297,7 +2298,8 @@
         "https://sofatid.no/t/film/138",
         "https://www.skyshowtime.com/no/what-to-watch/horror"
       ],
-      "note": "Free-route first pass: Norway guides list paid rental and subscription; SkyShowtime Norway catalogue includes correct 1931 title. No free route established; existing paid listing retained."
+      "note": "Free-route first pass: Norway guides list paid rental and subscription; SkyShowtime Norway catalogue includes correct 1931 title. No free route established; existing paid listing retained.",
+      "freeReview": "not-found"
     },
     {
       "id": "scenario_frankenstein_1931",
@@ -2308,7 +2310,8 @@
         "https://sofatid.no/t/film/3035",
         "https://www.skyshowtime.com/no/what-to-watch/horror"
       ],
-      "note": "Free-route first pass: Norway guide lists paid offers and subscriptions; official SkyShowtime Norway catalogue includes 1931 title. No free route established; existing paid listing retained."
+      "note": "Free-route first pass: Norway guide lists paid offers and subscriptions; official SkyShowtime Norway catalogue includes 1931 title. No free route established; existing paid listing retained.",
+      "freeReview": "not-found"
     },
     {
       "id": "scenario_the_public_enemy_1931",
@@ -2318,7 +2321,8 @@
       "urls": [
         "https://filmsok.no/film/the-public-enemy-1931/"
       ],
-      "note": "Free-route first pass: Norway guide checked Nov 30 lists rental/purchase only. Existing Apple paid listing retained; no free offer identified in consulted source."
+      "note": "Free-route first pass: Norway guide checked Nov 30 lists rental/purchase only. Existing Apple paid listing retained; no free offer identified in consulted source.",
+      "freeReview": "not-found"
     },
     {
       "id": "scenario_scarface_1932",
@@ -2329,7 +2333,8 @@
         "https://sofatid.no/t/film/877",
         "https://www.skyshowtime.com/no/what-to-watch/oscar-and-award-winning-movies"
       ],
-      "note": "Free-route first pass: Norway guide identifies Paul Muni version, paid rental and subscriptions; no free offer reported. Existing Viaplay listing retained."
+      "note": "Free-route first pass: Norway guide identifies Paul Muni version, paid rental and subscriptions; no free offer reported. Existing Viaplay listing retained.",
+      "freeReview": "not-found"
     },
     {
       "id": "scenario_42nd_street_1933",
@@ -2339,7 +2344,8 @@
       "urls": [
         "https://sofatid.no/t/film/3062"
       ],
-      "note": "Free-route first pass: Norway guide lists Apple rental/purchase only and explicitly no free route. Existing paid listing retained."
+      "note": "Free-route first pass: Norway guide lists Apple rental/purchase only and explicitly no free route. Existing paid listing retained.",
+      "freeReview": "not-found"
     },
     {
       "id": "scenario_king_kong_1933",
@@ -2350,7 +2356,8 @@
         "https://tvguide-web.lab.vg.no/film/king-kong",
         "https://sofatid.no/t/film/254"
       ],
-      "note": "Free-route first pass: VG identifies 1933 original and paid Apple/Google options. Sofatid result refers to 2005 remake and excluded. No free route evidenced; existing Apple listing retained."
+      "note": "Free-route first pass: VG identifies 1933 original and paid Apple/Google options. Sofatid result refers to 2005 remake and excluded. No free route evidenced; existing Apple listing retained.",
+      "freeReview": "not-found"
     },
     {
       "id": "scenario_it_happened_one_night_1934",
@@ -2361,7 +2368,8 @@
         "https://sofatid.no/t/film/3078",
         "https://tvguide-web.lab.vg.no/film/it-happened-one-night"
       ],
-      "note": "Free-route first pass: two Norway guides list Apple and Rakuten rental/purchase, no free offer. Existing Apple paid listing retained."
+      "note": "Free-route first pass: two Norway guides list Apple and Rakuten rental/purchase, no free offer. Existing Apple paid listing retained.",
+      "freeReview": "not-found"
     },
     {
       "id": "scenario_snow_white_and_the_seven_dwarfs_1937",
@@ -2371,7 +2379,8 @@
       "urls": [
         "https://sofatid.no/t/film/408"
       ],
-      "note": "Free-route first pass: guide uses 1938 release year but original voice cast matches 1937 film; Disney subscription and rental listed, no free route. Existing Apple paid listing retained."
+      "note": "Free-route first pass: guide uses 1938 release year but original voice cast matches 1937 film; Disney subscription and rental listed, no free route. Existing Apple paid listing retained.",
+      "freeReview": "not-found"
     },
     {
       "id": "scenario_gone_with_the_wind_1939",
@@ -2381,7 +2390,8 @@
       "urls": [
         "https://sofatid.no/t/film/770"
       ],
-      "note": "Free-route first pass: Norwegian guide lists paid providers and explicitly no free offer. Existing SF/Apple listings retained."
+      "note": "Free-route first pass: Norwegian guide lists paid providers and explicitly no free offer. Existing SF/Apple listings retained.",
+      "freeReview": "not-found"
     },
     {
       "id": "scenario_the_wizard_of_oz_1939",
@@ -2391,7 +2401,120 @@
       "urls": [
         "https://sofatid.no/t/film/630"
       ],
-      "note": "Free-route first pass: Norway guide lists Strim/HBO Max subscription and paid rentals; no free offer. Existing Apple/SF listings retained."
+      "note": "Free-route first pass: Norway guide lists Strim/HBO Max subscription and paid rentals; no free offer. Existing Apple/SF listings retained.",
+      "freeReview": "not-found"
+    },
+    {
+      "id": "scenario_metropolitan_1990",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "urls": [
+        "https://filmsok.no/film/metropolitan-1990/",
+        "https://streama.cineasterna.se/film/metropolitan/"
+      ],
+      "note": "Norway-specific guide reports free Cineasterna, checked Nov 28; Swedish provider confirms exact 99-minute film but Norway-specific loan page remains unverified. Existing paid offer retained."
+    },
+    {
+      "id": "scenario_the_class_2008",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "freeReview": "conflict",
+      "urls": [
+        "https://www.playpilot.com/no/movie/klassen-pptikae/",
+        "https://filmklubb.no/film/klassen/"
+      ],
+      "note": "PlayPilot Norway lists Cineast free; Filmklubb reports expired Norwegian screening rights and unresolved rights holder. Screening rights differ from streaming rights, but direct Norwegian loan page not obtained."
+    },
+    {
+      "id": "scenario_orions_belt_1985",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "urls": [
+        "https://filmoteket.no/film/195864",
+        "https://www.playpilot.com/no/movie/orions-belte-pptiNZM/",
+        "https://tvguide.vg.no/film/orions-belte"
+      ],
+      "note": "Filmoteket 89-minute Norway title page exists but no current loan form in retrieved copy; PlayPilot reports no service. VG rental listing not corroborated by direct provider. Retain catalogue-only."
+    },
+    {
+      "id": "scenario_growth_of_the_soil_1921",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "urls": [
+        "https://www.nb.no/filmografi/show?id=793756",
+        "https://urn.nb.no/URN:NBN:no-nb_video_2722",
+        "https://commons.wikimedia.org/wiki/File:Markens_Gr%C3%B8de_(1921)_.webm",
+        "https://www.filmweb.no/film/EDI20260263"
+      ],
+      "note": "Official filmography links to NB video URN, inaccessible during review. Commons public-domain labelled 96-minute copy differs from restored editions, rights of soundtrack and completeness unverified. No upgrade."
+    },
+    {
+      "id": "scenario_attack_on_a_china_mission_bluejackets_to_the_rescue_1900",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Attack_on_a_China_Mission_(1900).webm",
+        "https://en.wikipedia.org/wiki/Attack_on_a_China_Mission"
+      ],
+      "note": "Commons public-domain 69-second fragment is already recorded. Preservation account reports less than half original footage survives; not full film."
+    },
+    {
+      "id": "scenario_a_page_of_madness_1926",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:A_Page_of_Madness_(1926)_by_Teinosuke_Kinugasa.webm",
+        "https://commons.wikimedia.org/wiki/File:A_Page_of_Madness_1926.webm"
+      ],
+      "note": "71-minute Commons version explicitly flagged for potentially non-free soundtrack; 58-minute version has incomplete territorial rights evidence. Neither promoted."
+    },
+    {
+      "id": "scenario_the_phantom_carriage_1921",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "urls": [
+        "https://openclassiccinema.com/en/films/the-phantom-carriage-1921",
+        "https://www.filminstitutet.se/sv/se-och-samtala-om-film/biodistributionen/svenska-stumfilmer/",
+        "https://semerfilm.no/movie/58129"
+      ],
+      "note": "106-minute Internet Archive edition listed as US public domain only; rights of English intertitles and edition in Norway unverified. Swedish Film Institute booking is not free personal streaming."
+    },
+    {
+      "id": "scenario_the_last_laugh_1924",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/Category:Der_letzte_Mann_(1924)",
+        "https://commons.wikimedia.org/wiki/Commons:Village_pump/Copyright/Archive/2024/12"
+      ],
+      "note": "Commons category has only a 16-second opening shot, and prior full-file copyright status was disputed. No full verified Norway route."
+    },
+    {
+      "id": "scenario_cold_tracks_1962",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "urls": [
+        "https://filmoteket.no/film/171253",
+        "https://www.sfanytime.com/no/movie/kalde-spor"
+      ],
+      "note": "Direct Filmoteket title page exists, no loan confirmation visible in retrieved copy. Existing registered SF Anytime paid listing retained."
     }
   ]
 }
