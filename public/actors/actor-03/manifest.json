@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "actor-03",
+  "license": "CC0-1.0",
+  "source": "https://github.com/kunalkushwaha/vsim/blob/main/packages/assets/library/human.glb",
+  "sourceBlob": "76fb3eb2b23de748368b5fecc0862e06a0321e2c",
+  "byteLength": 2799928,
+  "parts": [
+    {
+      "file": "part-00.bin",
+      "bytes": 393216,
+      "gitBlob": "1492f9277c80fa1446a705039a1786ffaa34d8df"
+    },
+    {
+      "file": "part-01.bin",
+      "bytes": 393216,
+      "gitBlob": "1d93c21f227e63252a1660383a60bf0bed6f10ab"
+    },
+    {
+      "file": "part-02.bin",
+      "bytes": 393216,
+      "gitBlob": "3feab972b5221decffce33c60334d34f0509f16e"
+    },
+    {
+      "file": "part-03.bin",
+      "bytes": 393216,
+      "gitBlob": "77093e331345a1c0888773a80aacfc3544f87f0f"
+    },
+    {
+      "file": "part-04.bin",
+      "bytes": 393216,
+      "gitBlob": "6ed458a8c71e01aa3a2c7df5d90a2433fc8aac91"
+    },
+    {
+      "file": "part-05.bin",
+      "bytes": 393216,
+      "gitBlob": "06d21ff3a682cd212d76464ee6b96a969f20c17c"
+    },
+    {
+      "file": "part-06.bin",
+      "bytes": 393216,
+      "gitBlob": "61cdb6351af8460cb7515945dea4af8d42eea7f6"
+    },
+    {
+      "file": "part-07.bin",
+      "bytes": 47416,
+      "gitBlob": "b3790ebcf179592ab988c90c19ed75253f930402"
+    }
+  ],
+  "vertices": 21833,
+  "triangles": 36972,
+  "joints": 53,
+  "meshes": 1,
+  "images": 1,
+  "animations": [
+    "idle",
+    "run",
+    "walk",
+    "wave"
+  ],
+  "morphTargets": [],
+  "status": "asset-review",
+  "playable": false
+}

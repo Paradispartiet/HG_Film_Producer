@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "actor-02",
+  "license": "CC0-1.0",
+  "source": "https://github.com/kunalkushwaha/vsim/blob/main/packages/assets/library/speaker.glb",
+  "sourceBlob": "82e9537f21c163b85ee52db69e4813e8badc8775",
+  "byteLength": 2446884,
+  "parts": [
+    {
+      "file": "part-00.bin",
+      "bytes": 393216,
+      "gitBlob": "2135cd4725182f65ee9a104dc13832ff6dd09fd9"
+    },
+    {
+      "file": "part-01.bin",
+      "bytes": 393216,
+      "gitBlob": "519ad83d3c226fae4b73f9d8cdcbb53ed0614e1e"
+    },
+    {
+      "file": "part-02.bin",
+      "bytes": 393216,
+      "gitBlob": "ff61358aafedda2e9da49a43e6f035a044e1a99a"
+    },
+    {
+      "file": "part-03.bin",
+      "bytes": 393216,
+      "gitBlob": "4ec64cde54ca45d114b3cfa843c9d099d64a9a8e"
+    },
+    {
+      "file": "part-04.bin",
+      "bytes": 393216,
+      "gitBlob": "6d3d5707b8883fc73411e618d3ead13663bf626d"
+    },
+    {
+      "file": "part-05.bin",
+      "bytes": 393216,
+      "gitBlob": "62ed63450181d7b1af5d45c37e4bb72b7db733ca"
+    },
+    {
+      "file": "part-06.bin",
+      "bytes": 87588,
+      "gitBlob": "17a81be64b4ab21196d4859d83449f688185108a"
+    }
+  ],
+  "vertices": 21833,
+  "triangles": 36972,
+  "joints": 53,
+  "meshes": 1,
+  "images": 1,
+  "animations": [
+    "idle",
+    "run",
+    "walk",
+    "wave"
+  ],
+  "morphTargets": [
+    "mouthOpen"
+  ],
+  "status": "asset-review",
+  "playable": false
+}
