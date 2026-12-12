@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getFilmGuideSubtitleFlags, getFreeSubtitleEvidence, getFilmGuideLanguageFlags } from "./filmGuideSubtitles.js";
+import { getFilmGuideSubtitleFlags, getFreeSubtitleEvidence, getFilmGuideLanguageFlags, getEditionLanguageEvidence, getViewingSourceLabelKey } from "./filmGuideSubtitles.js";
 import { getViewingEntries, type ArchiveFilm } from "./filmViewingSources.js";
 
 const source: ArchiveFilm = { title: "Example", year: 2000, url: "https://example.com/film", provider: "Example", kind: "library" };
@@ -242,4 +242,25 @@ test("11.5 silent archive variants do not establish complete free viewing or Nor
   const museum = getViewingEntries("scenario_the_great_train_robbery_1903", "The Great Train Robbery", 1903, "no").find(s => s.provider === "Smithsonian National Postal Museum");
   assert.ok(museum);
   assert.equal(museum.kind, "unconfirmed");
+});
+
+test("11.6 catalogue language, intertitles and dialogue remain distinct from subtitles", () => {
+  const spoken = getViewingEntries("scenario_pathfinder_1987", "Veiviseren", 1987, "no").find(s => s.provider === "Filmoteket");
+  assert.ok(spoken);
+  assert.deepEqual(getEditionLanguageEvidence(spoken).catalogueLanguages, ["se"]);
+  assert.equal(spoken.norwegianSubtitlesListed, undefined);
+  assert.equal(getEditionLanguageEvidence(spoken).dialogueFree, false);
+  const mixed: ArchiveFilm = {...source, dialogueFree:true, intertitleLanguages:["en","en","nb"], catalogueLanguages:["no"], languageEvidenceUrl:"https://example.com/evidence"};
+  assert.deepEqual(getEditionLanguageEvidence(mixed), {dialogueFree:true, catalogueLanguages:["no"], intertitleLanguages:["en","nb"]});
+  assert.equal(getFreeSubtitleEvidence(mixed), undefined);
+  assert.deepEqual(getEditionLanguageEvidence({...mixed,languageEvidenceUrl:"http://example.com"}).intertitleLanguages, []);
+  assert.deepEqual(getEditionLanguageEvidence({...mixed,kind:"excerpt"}).catalogueLanguages, []);
+});
+test("11.6 unavailable rentals and subscriptions cannot be presented as active offers", () => {
+  assert.equal(getViewingSourceLabelKey({...source,kind:"official",access:"paid",catalogueOnly:true}), "catalogueOffer");
+  assert.equal(getViewingSourceLabelKey({...source,kind:"official",access:"subscription",catalogueOnly:true}), "catalogueOffer");
+  assert.equal(getViewingSourceLabelKey({...source,catalogueOnly:true}), "catalogueOnly");
+  assert.equal(getViewingSourceLabelKey({...source,access:"screening",catalogueOnly:true}), "screening");
+  assert.equal(getViewingSourceLabelKey({...source,kind:"official",access:"paid"}), "paid");
+  assert.equal(getViewingSourceLabelKey(source), "library");
 });

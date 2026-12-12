@@ -52,3 +52,23 @@ export function getFilmGuideLanguageFlags(sources: readonly ArchiveFilm[]) {
     freeNorwegianIntertitles: online.some(source => isFullFilm(source) && source.intertitleLanguages?.some(language => ["no","nb","nn"].includes(language))),
   };
 }
+
+/** Edition-level catalogue metadata only: language fields never imply a subtitle track. */
+export function getEditionLanguageEvidence(source: ArchiveFilm) {
+  const empty = { dialogueFree: false, catalogueLanguages: [] as string[], intertitleLanguages: [] as string[] };
+  if (!source.languageEvidenceUrl || source.kind === "excerpt") return empty;
+  try {
+    const url = new URL(source.languageEvidenceUrl);
+    if (url.protocol !== "https:" || url.username || url.password) return empty;
+  } catch { return empty; }
+  const codes = (values: readonly string[] | undefined) => [...new Set((values ?? []).filter(value => /^[a-z]{2,3}$/.test(value)))];
+  return { dialogueFree: source.dialogueFree === true, catalogueLanguages: codes(source.catalogueLanguages), intertitleLanguages: codes(source.intertitleLanguages) };
+}
+
+/** Do not label an unavailable catalogue entry as an active rental or subscription. */
+export function getViewingSourceLabelKey(source: ArchiveFilm) {
+  if (source.catalogueOnly && (!source.access || source.access === "paid" || source.access === "subscription")) {
+    return source.kind === "library" ? "catalogueOnly" : "catalogueOffer";
+  }
+  return source.access ?? source.kind ?? "archive";
+}
