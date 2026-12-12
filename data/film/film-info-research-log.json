@@ -2515,6 +2515,122 @@
         "https://www.sfanytime.com/no/movie/kalde-spor"
       ],
       "note": "Direct Filmoteket title page exists, no loan confirmation visible in retrieved copy. Existing registered SF Anytime paid listing retained."
+    },
+    {
+      "id": "scenario_the_corbett_fitzsimmons_fight_1897",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "freeReview": "not-found",
+      "urls": [
+        "https://www.loc.gov/item/2023602024/?embed=resources",
+        "https://catalog.afi.com/Catalog/moviedetails/28825"
+      ],
+      "note": "LOC and AFI establish that approximately 20 minutes survive of the original feature; LOC's online copy is a three-minute excerpt. No complete surviving version evidenced."
+    },
+    {
+      "id": "scenario_the_great_train_robbery_1903",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "urls": [
+        "https://www.loc.gov/item/00694220/",
+        "https://commons.wikimedia.org/wiki/File%3AThe_Great_Train_Robbery_1903.webm"
+      ],
+      "note": "LOC reports 11:54 at 18 fps and incomplete Edison holdings; the Commons 11:41 audio/video file is labelled full but its exact print and audio rights are not resolved. Keep existing unconfirmed classification."
+    },
+    {
+      "id": "scenario_the_story_of_the_kelly_gang_1906",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "freeReview": "not-found",
+      "urls": [
+        "https://www.unesco.org/en/memory-world/story-kelly-gang-1906",
+        "https://aso.gov.au/titles/features/story-kelly-gang/notes/",
+        "https://digital-classroom.nma.gov.au/videos/ned-kellys-last-stand-glenrowan-silent"
+      ],
+      "note": "UNESCO confirms only fragments survive; NFSA restoration contains around 17–18 minutes of a film originally over an hour. Free extracts are not the complete feature."
+    },
+    {
+      "id": "scenario_atlantis_1913",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "urls": [
+        "https://www.stumfilm.dk/stumfilm/streaming/film/atlantis",
+        "https://www.recordere.dk/2019/11/gratis-dansk-streamingtjeneste-for-de-aeldste-film/",
+        "https://archivewatch.org/item/atlantis-1913-720p/",
+        "https://www.danskefilm.dk/stumfilm.php?id=633"
+      ],
+      "note": "Existing DFI streaming URL could not be opened in this audit. Third-party site lists a 116-minute Archive copy; Danish film database lists 114 minutes. Exact transfer/music rights and Norway access not verified."
+    },
+    {
+      "id": "scenario_fantomas_1913",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "urls": [
+        "https://kinopoliscinema.com/films/9262bf31-e98a-4e45-b401-787b0d9024df",
+        "https://archivewatch.org/item/silent-fantmas-in-the-shadow-of-the-guillotine/",
+        "https://archivewatch.org/item/silent-fantmas-juve-versus-fantmas/"
+      ],
+      "note": "Five-part Kino-polis listing relies on US public domain; separate 54- and 61-minute first two episodes do not establish the complete serial or rights for the exact transfers in Norway."
+    },
+    {
+      "id": "scenario_traffic_in_souls_1913",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "urls": [
+        "https://www.loc.gov/item/93504516/",
+        "https://commons.wikimedia.org/wiki/File%3ATraffic_in_Souls_%281913%29.webm",
+        "https://t.silentera.com/PSFL/data/T/TrafficInSouls1913.html"
+      ],
+      "note": "LOC has catalogue metadata including possible 1924 reissue, not an online film; Commons rights text identifies Walter MacNamara (died 1957) and a US/life-plus-60 claim, not sufficient independent Norway evidence. Existing 56:45 copy has completeness concerns."
+    },
+    {
+      "id": "scenario_coeur_fidele_1923",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "urls": [
+        "https://www.cinematheque.fr/film/coeur-fidele-48086",
+        "https://archivewatch.org/item/ptp_coeur-fidle-aka-the-_jean-epstein_m2ts_bd25_1080p_221549/",
+        "https://3rada.silentera.com/PSFL/data/C/CoeurFidele1923.html"
+      ],
+      "note": "Cinémathèque lists 84 minutes and co-writer Marie Epstein; 87-minute archive upload is identified as a Blu-ray-derived file, rights holder unknown in Silent Era. No free Norwegian route confirmed."
+    },
+    {
+      "id": "scenario_entr_acte_1924",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "urls": [
+        "https://www.pathefilms.com/en/movies/entracte/dvd-blu-ray-vod",
+        "https://www.acmi.net.au/works/67209--entracte/",
+        "https://www.bfi.org.uk/film/d20e2874-df5a-59ee-a851-d62d5d11a068/entracte"
+      ],
+      "note": "Pathé's restored 22-minute version has explicit copyright credit and commercial release; ACMI says not digitised. BFI lists watch-at-home service without a verified Norwegian free offer."
+    },
+    {
+      "id": "scenario_napoleon_1927",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "freeReview": "not-found",
+      "urls": [
+        "https://player.bfi.org.uk/rentals/film/watch-napoleon-pt-1-1927-online",
+        "https://ftvpro.francetv.fr/contenu-de-presse/67680844",
+        "https://www.justwatch.com/fr/film/napoleon-1927"
+      ],
+      "note": "France TV's 2024 free window was explicitly 30 days; BFI UK rental/trial is a different restoration; French guide currently reports no streaming. No confirmed free Norwegian edition."
     }
   ]
 }
