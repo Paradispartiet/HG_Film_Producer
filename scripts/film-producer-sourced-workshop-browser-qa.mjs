@@ -345,6 +345,28 @@ async function check(browser, language, item) {
       }
       const modalWidth=await dialog.evaluate(node=>({client:node.clientWidth,scroll:node.scrollWidth}));
       assert.ok(modalWidth.scroll<=modalWidth.client+2,label+": focused special studio horizontal overflow");
+      if(editingKind){
+        const originalViewport=page.viewportSize();
+        if(originalViewport){
+          try{
+            for(const viewport of [{width:1440,height:900},{width:1024,height:768}]){
+              await page.setViewportSize(viewport);
+              await dialog.evaluate(node=>node.scrollTop=0);
+              const monitor=dialog.locator(".norwegian-edit-preview");
+              const strip=dialog.locator(".norwegian-editing-lab__strip");
+              const a=await monitor.boundingBox(), b=await strip.boundingBox();
+              assert.ok(a&&b&&a.x+a.width<=b.x+2,label+": monitor and timeline side by side");
+              assert.equal(await monitor.evaluate(node=>getComputedStyle(node).position),"sticky");
+              await dialog.locator('[data-shot="b"] [data-edit-duration="longer"]').click();
+              const screen=await dialog.locator("[data-edit-preview-shot]").boundingBox();
+              const header=await dialog.locator(".norwegian-studio__header").boundingBox();
+              assert.ok(screen&&header&&screen.y>=header.y+header.height-2&&screen.y+screen.height<=viewport.height+2,label+": preview visible during timeline editing");
+              await dialog.locator('[data-shot="b"] [data-edit-duration="shorter"]').click();
+              if(language==="nb") await dialog.screenshot({path:resolve(REPORT_DIR,label+"-edit-workspace-"+viewport.width+".png"),timeout:10000,animations:"disabled"});
+            }
+          }finally{await page.setViewportSize(originalViewport);}
+        }
+      }
       if(language==="nb") await dialog.screenshot({path:resolve(REPORT_DIR,label+"-special-studio-review.png"),timeout:10000,animations:"disabled"});
       await dialog.locator("[data-special-studio-close]").click();
       await dialog.waitFor({state:"detached"});
