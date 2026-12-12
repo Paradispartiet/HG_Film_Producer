@@ -6409,6 +6409,35 @@
       "market": "no",
       "reviewedOn": "2026-12-12",
       "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_leviathan_2014",
+      "outcome": "free",
+      "freeReview": "registered",
+      "urls": [
+        "https://filmoteket.no/film/177920",
+        "https://filmoteket.no/news/82",
+        "https://filmoteket.no/films?q=Russland"
+      ],
+      "note": "Official Sarpsborg library editorial links directly to exact 2014 film, 141 min, Zvyagintsev. Opened direct provider page cached 1.4 years ago contains Norway restriction and loan form; official catalogue indexed three weeks ago corroborates matching title and duration. Current account loan, playback and title-specific Norwegian subtitles unverified.",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_eo_2022",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "urls": [
+        "https://streama.cineasterna.se/film/eo/",
+        "https://barum.folkebibl.no/eo/",
+        "https://streampassport.com/movie/eo-2022/no",
+        "https://semerfilm.no/movie/785398"
+      ],
+      "note": "New direct Swedish Cineasterna page confirms 2022 Skolimowski film, 88 min, Swedish library entitlement. Norway-specific guides list both library providers; Bærum library recommends borrowing but direct link inaccessible. Swedish entitlement does not establish Norwegian title access.",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
     }
   ]
 }
