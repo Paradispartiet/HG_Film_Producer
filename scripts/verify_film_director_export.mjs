@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {editedDialogue,dialogueAfter} from "../public/filmwork-director-edit-dialogue.mjs";
+import {editedDialogue,dialogueAfter,subtitlesSrt,srtTimestamp} from "../public/filmwork-director-edit-dialogue.mjs";
 import {selectExportType,extensionFor,exportAvailable,exportPreset} from "../public/filmwork-director-export.mjs";
 const source={id:"take-a",director:{scene:{A:{rate:.9,pitch:1,voiceURI:"a"},B:{rate:1.1,voiceURI:"b"},lines:[{role:"A",text:"en to tre fire",duration:4},{role:"B",text:"fem seks",duration:2}]}}};
 const clips=[{id:"stock",source:"wide",start:0,end:3},{id:"a",source:"take-a",start:1,end:5},{id:"b",source:"take-a",start:0,end:4}];
@@ -7,4 +7,11 @@ const s=editedDialogue(clips,[source]);assert.equal(s.length,3);assert.equal(s[0
 assert.equal(dialogueAfter(s,4)[0].start,4);assert.equal(dialogueAfter(s,4)[0].text,"tre fire");assert.equal(dialogueAfter(s,11).length,0);
 assert.equal(selectExportType(t=>t==="video/webm"),"video/webm");assert.equal(selectExportType(t=>t==="video/mp4"),"video/mp4");assert.equal(selectExportType(()=>true),"video/webm;codecs=vp8,opus");assert.equal(selectExportType(()=>false),"");assert.equal(extensionFor("video/mp4"),"mp4");assert.equal(extensionFor("video/webm;codecs=vp8"),"webm");assert.equal(exportAvailable({captureStream(){}},{isTypeSupported:()=>true}),true);assert.equal(exportAvailable({},null),false);
 assert.equal(exportPreset("hd").width,1280);assert.equal(exportPreset("hd").height,720);assert.equal(exportPreset("unknown").width,480);
+assert.equal(srtTimestamp(3661.234),"01:01:01,234");
+assert.equal(srtTimestamp(59.9996),"00:01:00,000");
+const captions=subtitlesSrt(s);
+assert(captions.includes("1\r\n00:00:03,000 --> 00:00:06,000\r\nto tre fire"));
+assert(captions.includes("3\r\n00:00:07,000 --> 00:00:11,000"));
+assert.equal(subtitlesSrt([{start:0,end:0,text:"invalid"},{start:-1,end:1,text:"bad"}]),"");
+assert.equal(subtitlesSrt([{start:0,end:1,text:"a\nb"}]),"1\r\n00:00:00,000 --> 00:00:01,000\r\na b\r\n");
 console.log("PASS trimmed dialogue scheduling and export format capability checks");

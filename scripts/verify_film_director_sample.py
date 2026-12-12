@@ -67,6 +67,11 @@ with sync_playwright() as p:
         page.locator("#seek").fill("9.5")
         assert page.evaluate("FilmWorkEditorInfo().directorLast.mouthSource")=="recorded-amplitude"
         assert page.evaluate("FilmWorkEditorInfo().directorLast.mouthInput.A")>0
+        with page.expect_download() as subtitles:
+            page.locator("#exportSrt").click()
+        subtitles.value.save_as(out/"den-siste-nokkelen.srt")
+        captions=(out/"den-siste-nokkelen.srt").read_text(encoding="utf-8-sig")
+        assert captions.count(" --> ")==6 and "00:00:11,500 --> 00:00:14,000" in captions
         page.locator("#seek").fill("0")
         page.locator("#play").click()
         expect(page.locator("#deliverFilm")).to_be_visible(timeout=60000)
@@ -96,6 +101,16 @@ with sync_playwright() as p:
         hashes=subprocess.check_output(["ffmpeg","-v","error","-i",str(file),"-map","0:v:0","-an","-f","framemd5","-"]).decode().splitlines()
         assert len({line.rsplit(",",1)[-1].strip() for line in hashes if not line.startswith("#")})>=6
         (out/"media-probe.json").write_text(json.dumps(metadata,indent=2))
+        page.locator("#recordDialogue summary").click()
+        page.locator("#recordLevelA").fill("75")
+        expect(page.locator("#deliverFilm")).not_to_be_visible()
+        expect(page.locator("#videoDownload")).not_to_be_visible()
+        page.locator("#saveDialogue").click()
+        expect(page.locator("#recordStatus")).to_contain_text("Dialog lagret lokalt")
+        page.locator("#recordDialogue summary").click()
+        page.locator("#seek").fill("0")
+        page.locator("#play").click()
+        expect(page.locator("#deliverFilm")).to_be_visible(timeout=60000)
         page.locator("#deliverFilm").click()
         expect(page.locator("#brief")).to_have_value("free-film")
         page.locator("#title").fill("Den siste nøkkelen")
@@ -109,6 +124,7 @@ with sync_playwright() as p:
         page.wait_for_function("FilmWorkRecordedInfo().A?.duration===14 && FilmWorkRecordedInfo().B?.duration===14",timeout=30000)
         page.locator("#recordDialogue summary").click()
         expect(page.locator("#recordStatus")).to_contain_text("Arkivert dialog gjenopprettet")
+        assert page.evaluate("FilmWorkRecordedInfo().A.level")==.75
         expect(page.locator("#recordFileA")).to_be_disabled()
         expect(page.locator("#saveDialogue")).to_be_disabled()
         # Archived audio can be deleted without changing the active project audio.

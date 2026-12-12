@@ -22,3 +22,13 @@ export function dialogueAfter(slots,at){
   return {...s,start:at,text:words.slice(from).join(" ")};
  });
 }
+
+// SRT captions are derived from the edited timeline, including source trims.
+export function srtTimestamp(seconds){
+ const ms=Math.max(0,Math.round(seconds*1000)),pad=(v,n=2)=>String(v).padStart(n,"0");
+ return pad(Math.floor(ms/3600000))+":"+pad(Math.floor(ms/60000)%60)+":"+pad(Math.floor(ms/1000)%60)+","+pad(ms%1000,3);
+}
+export function subtitlesSrt(slots){
+ const valid=slots.filter(s=>Number.isFinite(s.start)&&Number.isFinite(s.end)&&s.start>=0&&s.end>s.start&&Math.round(s.end*1000)>Math.round(s.start*1000)&&typeof s.text==="string"&&s.text.trim()).slice().sort((a,b)=>a.start-b.start);
+ return valid.map((s,i)=>(i+1)+"\r\n"+srtTimestamp(s.start)+" --> "+srtTimestamp(s.end)+"\r\n"+s.text.replace(/[\r\n\t]+/g," ").trim()+"\r\n").join("\r\n");
+}
