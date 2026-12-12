@@ -1,5 +1,6 @@
 // Deterministic camera blocking on a 36 mm horizontal virtual film gate.
-// No depth-of-field, optical distortion, or collision solver is implied.
+// Cinematic look settings are normalized per shot.
+import {normalizeLook} from "./filmwork-director-look.mjs";
 export const CAMERA_MODES=Object.freeze([
  {id:"follow",label:"Følg motivet"},{id:"locked",label:"Låst stativ"},{id:"pan",label:"Panorering"},{id:"push",label:"Kjør inn"},{id:"pull",label:"Kjør ut"},{id:"truck",label:"Sidekjøring"},{id:"arc",label:"Buekjøring"},{id:"manual",label:"Manuell plassering"}
 ].map(Object.freeze));
@@ -8,7 +9,7 @@ const limit=(v,lo,hi,f)=>v===undefined||v===null||v===""||!Number.isFinite(Numbe
 const mix=(a,b,t)=>a+(b-a)*t;
 export function normalizeCamera(raw={},shot="wide"){
  const r=raw&&typeof raw==="object"?raw:{},wide=shot==="wide";
- return {mode:CAMERA_MODES.some(m=>m.id===r.mode)?r.mode:"follow",lens:LENSES.includes(Number(r.lens))?Number(r.lens):wide?28:50,angle:limit(r.angle,-35,35,0),height:limit(r.height,-.35,.65,0),distance:limit(r.distance,.8,5.5,wide?3.9:1.4),amount:limit(r.amount,0,1,.6),x:limit(r.x,-1.35,1.35,0),y:limit(r.y,.65,2.65,1.5),z:limit(r.z,.65,5.5,3)};
+ return {...normalizeLook(r),mode:CAMERA_MODES.some(m=>m.id===r.mode)?r.mode:"follow",lens:LENSES.includes(Number(r.lens))?Number(r.lens):wide?28:50,angle:limit(r.angle,-35,35,0),height:limit(r.height,-.35,.65,0),distance:limit(r.distance,.8,5.5,wide?3.9:1.4),amount:limit(r.amount,0,1,.6),x:limit(r.x,-1.35,1.35,0),y:limit(r.y,.65,2.65,1.5),z:limit(r.z,.65,5.5,3)};
 }
 export function cameraFov(lens,aspect=16/9){return 2*Math.atan(36/(2*aspect*lens))*180/Math.PI;}
 export function cameraPlan(frame,heights={A:1.8,B:1.8},aspect=16/9){

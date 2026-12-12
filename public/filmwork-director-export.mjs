@@ -47,7 +47,8 @@ export async function recordMovie({canvas,duration,draw,audioStream,startAudio,s
   recorder.onstop=()=>{if(error||aborted){reject(error||Error("Eksport avbrutt."));return;}const blob=new Blob(chunks,{type:recorder.mimeType||type});if(!blob.size){reject(Error("Tom videofil."));return;}resolve({blob,extension:extensionFor(blob.type)});};
   draw(0);await new Promise(requestAnimationFrame);if(signal?.aborted)throw Error("Eksport avbrutt.");recorder.start(1000);draw(0);stream.getVideoTracks()[0]?.requestFrame?.();await new Promise(requestAnimationFrame);if(signal?.aborted)throw Error("Eksport avbrutt.");startAudio?.();const start=performance.now();
   signal?.addEventListener("abort",abort,{once:true});
-  function tick(now){if(finished)return;try{const t=Math.min(duration,(now-start)/1000);draw(t);stream.getVideoTracks()[0]?.requestFrame?.();onProgress(t/duration);if(t>=duration)finish();else raf=requestAnimationFrame(tick);}catch(e){finish(e);}}
+  let lastDraw=-Infinity;
+  function tick(now){if(finished)return;try{const t=Math.min(duration,(now-start)/1000);if(t<duration&&now-lastDraw<1000/quality.fps-1){raf=requestAnimationFrame(tick);return;}lastDraw=now;draw(t);stream.getVideoTracks()[0]?.requestFrame?.();onProgress(t/duration);if(t>=duration)finish();else raf=requestAnimationFrame(tick);}catch(e){finish(e);}}
   raf=requestAnimationFrame(tick);return await done;
  }catch(e){if(recorder?.state==="recording"){try{recorder.stop();}catch{}}throw e;}
  finally{cancelAnimationFrame(raf);signal?.removeEventListener("abort",abort);try{stopAudio?.();}catch{}for(const track of stream.getTracks())track.stop();}

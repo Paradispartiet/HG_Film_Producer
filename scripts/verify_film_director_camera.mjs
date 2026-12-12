@@ -20,4 +20,5 @@ assert.notDeepEqual(plan("arc",0).position,plan("arc",1).position);
 assert.deepEqual(plan("manual",.5,{x:.1,y:1.5,z:3}).position,[.1,1.5,3]);
 assert.equal(normalizeCamera({lens:999,angle:999},"A").lens,50);
 assert.equal(normalizeCamera({angle:999},"A").angle,35);
+assert.equal(normalizeCamera({look:"noir",aperture:2},"A").look,"noir");assert.equal(normalizeCamera({look:"noir",aperture:2},"A").aperture,1);
 console.log("PASS eight camera modes, six focal lengths, deterministic paths and safe bounds");

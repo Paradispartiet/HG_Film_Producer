@@ -4,6 +4,7 @@ import {createDialogueVoice} from "./filmwork-actor-live-dialogue.mjs";
 import {defaultScene,normalizeScene,compileScene,frameAt,loadScene,saveScene,MAX_LINES} from "./filmwork-director-timeline.mjs";
 import {MOTIONS,targetFor} from "./filmwork-director-movement.mjs";
 import {GESTURES} from "./filmwork-actor-gesture.mjs";
+import {LOOKS} from "./filmwork-director-look.mjs";
 import {CAMERA_MODES,LENSES,normalizeCamera} from "./filmwork-director-camera.mjs";
 import {PROPS,MAX_PROPS,normalizeProps,newProp,exampleProps,propFootprint,sceneryWarnings} from "./filmwork-director-scenery.mjs";
 import {captureScene,directorRecipe} from "./filmwork-director-capture.mjs";
@@ -41,6 +42,8 @@ function renderLines(){
   const camField=(label,key,el)=>{const l=document.createElement("label");l.textContent=label;l.append(el);cameraControls.append(l);el.value=line.cameraSetup[key];el.addEventListener("change",()=>{stop();scene.lines[i].cameraSetup=normalizeCamera({...scene.lines[i].cameraSetup,[key]:el.value},scene.lines[i].camera);el.value=scene.lines[i].cameraSetup[key];summary.textContent="Kameraverksted · "+scene.lines[i].cameraSetup.lens+" mm";update();});return el;};
   const mode=document.createElement("select");options(mode,CAMERA_MODES);camField("Kamerabevegelse","mode",mode);const lens=document.createElement("select");options(lens,LENSES.map(n=>({id:n,label:n+" mm"})));camField("Objektiv","lens",lens);
   for(const [label,key,min,max,step] of [["Vinkel °","angle",-35,35,1],["Høydejustering","height",-.35,.65,.05],["Avstand","distance",.8,5.5,.1],["Bevegelsesstyrke","amount",0,1,.1],["Manuell X","x",-1.35,1.35,.05],["Manuell Y","y",.65,2.65,.05],["Manuell Z","z",.65,5.5,.1]]){const e=document.createElement("input");e.type="number";e.min=min;e.max=max;e.step=step;camField(label,key,e);}
+  const look=document.createElement("select");options(look,LOOKS);camField("Filmprofil","look",look);
+  for(const [label,key,min,max,step] of [["Dybdeuskarphet","aperture",0,1,.05],["Fokusjustering (m)","focusOffset",-.6,1.5,.05],["Eksponering (EV)","exposure",-1,1,.1],["Hovedlys","keyPower",.1,1,.05],["Utfyllingslys","fillPower",0,1,.05],["Reflektert lys","bounce",0,1,.05],["Lysmykhet","softness",0,1,.05]]){const e=document.createElement("input");e.type="number";e.min=min;e.max=max;e.step=step;camField(label,key,e);}
   row.append(cameraPanel);
   const actions=document.createElement("div");actions.className="line-actions";for(const [delta,label] of [[-1,"↑"],[1,"↓"]]){const move=document.createElement("button");move.textContent=label;move.setAttribute("aria-label",delta<0?"Flytt replikk opp":"Flytt replikk ned");move.disabled=i+delta<0||i+delta>=scene.lines.length;move.onclick=()=>{stop();[scene.lines[i],scene.lines[i+delta]]=[scene.lines[i+delta],scene.lines[i]];renderLines();update();};actions.append(move);}
   const remove=document.createElement("button");remove.textContent="Fjern";remove.disabled=scene.lines.length===1;remove.onclick=()=>{stop();scene.lines.splice(i,1);renderLines();update();};actions.append(remove);row.append(actions);host.append(row);

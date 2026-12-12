@@ -102,6 +102,7 @@ jobs:
       - run: node scripts/verify_film_actor_locomotion.mjs
       - run: node scripts/verify_film_director_timeline.mjs
       - run: node scripts/verify_film_director_camera.mjs
+      - run: node scripts/verify_film_director_look.mjs
       - run: node scripts/verify_film_director_scenery.mjs
       - run: node scripts/verify_film_director_capture.mjs
       - run: node scripts/verify_film_director_export.mjs

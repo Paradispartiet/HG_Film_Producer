@@ -45,6 +45,18 @@ with sync_playwright() as p:
         assert start["lens"]==35 and end["mode"]=="push"
         assert end["position"][2]<start["position"][2]
         page.screenshot(path=str(out/"camera-push.png"))
+        before=page.locator("#preview").evaluate("(c)=>c.toDataURL()")
+        first.get_by_label("Filmprofil").select_option("noir")
+        assert page.evaluate("FilmWorkDirectorInfo().render.cinematicLook.saturation")==0
+        assert page.locator("#preview").evaluate("(c)=>c.toDataURL()")!=before
+        first.get_by_label("Dybdeuskarphet").fill("0.8")
+        first.get_by_label("Fokusjustering (m)").click()
+        assert page.evaluate("FilmWorkDirectorInfo().render.cinematicLook.aperture")==.8
+        page.screenshot(path=str(out/"cinematic-look.png"))
+        first.get_by_label("Filmprofil").select_option("original")
+        first.get_by_label("Dybdeuskarphet").fill("0")
+        first.get_by_label("Fokusjustering (m)").click()
+        assert page.locator("#preview").evaluate("(c)=>c.toDataURL()")==before
         page.locator("#lines .line").first.get_by_label("Handling").select_option("walk")
         page.locator("#lines .line").first.get_by_label("Mål Z").fill("-0.8")
         page.locator("#clock").click()
