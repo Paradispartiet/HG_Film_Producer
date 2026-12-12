@@ -130,9 +130,9 @@ test("free-route queue uses latest explicitly targeted review, not later general
  assert.deepEqual(r.nextBatch.map(x=>x.id),["b","a"]);
 });
 test("free-route batch is bounded and prioritizes unreviewed titles without a route", () => {
- const rows=Array.from({length:60},(_,i)=>({id:String(i).padStart(2,"0"),year:2000,hasRoute:i<20,hasFree:false}));
+ const rows=Array.from({length:80},(_,i)=>({id:String(i).padStart(2,"0"),year:2000,hasRoute:i<20,hasFree:false}));
  const r=buildFreeResearchProgress(rows,[]);
- assert.equal(r.nextBatch.length,40);
- assert.equal(new Set(r.nextBatch.map(x=>x.id)).size,40);
+ assert.equal(r.nextBatch.length,50);
+ assert.equal(new Set(r.nextBatch.map(x=>x.id)).size,50);
  assert.ok(r.nextBatch.every(x=>!x.hasRoute));
 });
