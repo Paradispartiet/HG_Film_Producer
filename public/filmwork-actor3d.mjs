@@ -5,22 +5,10 @@ import {resolveDirection,wardrobeColor,blockingFor} from "./filmwork-actor-direc
 import {FACE_NAMES,faceOffsets,facialPose} from "./filmwork-actor-face.mjs";
 import {duetFrame} from "./filmwork-actor-duet.mjs";
 
-const root=new URL("./actors/actor-01/",import.meta.url);
+import {loadActorBytes} from "./filmwork-actor-assets.mjs";
 const clamp=(v,lo,hi,fallback=lo)=>Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):fallback;
-async function checkedFetch(url){const r=await fetch(url,{credentials:"same-origin"});if(!r.ok)throw Error("Actor asset HTTP "+r.status);return r;}
 async function loadAsset(){
- const manifest=await (await checkedFetch(new URL("manifest.json",root))).json();
- if(manifest.id!=="actor-01"||manifest.byteLength>8*1024*1024||!Array.isArray(manifest.parts)||manifest.parts.length!==13)throw Error("Invalid actor manifest");
- const pieces=await Promise.all(manifest.parts.map(async (p,i)=>{
-  if(p.file!=="part-"+String(i).padStart(2,"0")+".bin")throw Error("Invalid asset part name");
-  const b=new Uint8Array(await (await checkedFetch(new URL(p.file,root))).arrayBuffer());
-  if(b.length!==p.bytes)throw Error("Actor asset part length mismatch");
-  // Verify actual Git blob bytes when the secure-context Web Crypto API is available.
-  if(globalThis.crypto?.subtle){const head=new TextEncoder().encode("blob "+b.length+"\0"),data=new Uint8Array(head.length+b.length);data.set(head);data.set(b,head.length);const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-1",data)),n=>n.toString(16).padStart(2,"0")).join("");if(hash!==p.gitBlob)throw Error("Actor asset integrity mismatch");}
-  return b;
- }));
- const bytes=new Uint8Array(manifest.byteLength);let offset=0;for(const p of pieces){bytes.set(p,offset);offset+=p.length;}if(offset!==bytes.length)throw Error("Incomplete actor");
- const h=new DataView(bytes.buffer);if(h.getUint32(0,true)!==0x46546c67||h.getUint32(4,true)!==2||h.getUint32(8,true)!==bytes.length)throw Error("Invalid GLB");
+ const {manifest,bytes,root}=await loadActorBytes("actor-01");
  return {manifest,gltf:await new GLTFLoader().parseAsync(bytes.buffer,root.href)};
 }
 function block(group,xyz,size,color,options={}){
