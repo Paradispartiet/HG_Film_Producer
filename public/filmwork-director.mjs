@@ -6,6 +6,7 @@ import {MOTIONS,targetFor} from "./filmwork-director-movement.mjs";
 import {GESTURES} from "./filmwork-actor-gesture.mjs";
 import {CAMERA_MODES,LENSES,normalizeCamera} from "./filmwork-director-camera.mjs";
 import {PROPS,MAX_PROPS,normalizeProps,newProp,exampleProps,propFootprint,sceneryWarnings} from "./filmwork-director-scenery.mjs";
+import {captureScene,directorRecipe} from "./filmwork-director-capture.mjs";
 const $=id=>document.getElementById(id);
 let scene;try{scene=loadScene(localStorage);}catch{scene=defaultScene();}
 let selectedProp=null,engine=null,voice=null,compiled=null,playing=false,raf=0,position=0,started=0,last=-Infinity;
@@ -49,8 +50,8 @@ function update(){compiled=compileScene(scene);drawSceneryMap();position=Math.mi
 function draw(){if(!compiled)return;const f=frameAt(compiled,position),s=compiled.scene;$("seek").value=position;$("clock").textContent=position.toFixed(1)+" / "+compiled.duration.toFixed(1)+" s";$("caption").textContent=f.text?f.speaking+": "+f.text:"";$("cameraLabel").textContent=(f.camera==="wide"?"Totalbilde":"Nærbilde "+f.camera)+" · "+f.cameraSetup.lens+" mm";for(const [i,b] of [...$("timeline").children].entries())b.setAttribute("aria-pressed",String(f.slotId==="line-"+i));
  drawMap(f);
  if(!engine)return;
- try{engine.draw({directorProps:s.props,environment:s.environment,direction:s.light,softness:1,fillLight:.55,power:.75,shot:0,duet:true,cast:s.A.cast,partnerCast:s.B.cast,costume:s.A.costume,partnerCostume:s.B.costume,directionId:f.directionA,partnerDirection:f.directionB,blocking:s.blocking,time:(position%6)/6,directorTime:position,directorFrame:f,dialogAnimate:!matchMedia("(prefers-reduced-motion: reduce)").matches,liveDialogue:true,speechState:playing?voice?.state():null},{playback:playing});}
- catch(e){stop();engine.dispose();engine=null;$("play").disabled=true;$("status").textContent="3D-visningen stoppet: "+e.message;}
+ try{engine.draw(directorRecipe(compiled,position,{animate:!matchMedia("(prefers-reduced-motion: reduce)").matches,speechState:playing?voice?.state():null}),{playback:playing});}
+ catch(e){stop();engine.dispose();engine=null;$("play").disabled=true;$("capture").disabled=true;$("status").textContent="3D-visningen stoppet: "+e.message;}
 }
 function drawMap(f){for(const r of ["A","B"]){const p=f.movement[r],g=$(r+"marker");g.setAttribute("transform","translate("+(160+p.x*95)+" "+(105+p.z*78)+")");}const slot=compiled.slots.find(s=>s.id===f.slotId);const target=$("moveTarget");if(slot){target.hidden=false;target.setAttribute("visibility","visible");target.setAttribute("cx",160+slot.targetX*95);target.setAttribute("cy",105+slot.targetZ*78);$("movementHint").textContent="Klipp "+(compiled.slots.indexOf(slot)+1)+" · rolle "+slot.role+" · trykk i rollefeltet for gangmål";}else{target.setAttribute("visibility","hidden");$("movementHint").textContent="Velg et klipp for å sette gangmål.";}}
 $("stageMap").addEventListener("pointerdown",e=>{if(!compiled)return;const slot=compiled.slots.find(s=>position>=s.start&&position<s.end);if(!slot)return;stop();const svg=$("stageMap"),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse()),t=targetFor(slot.role,(q.x-160)/95,(q.y-105)/78),i=compiled.slots.indexOf(slot);scene.lines[i]={...scene.lines[i],motion:"walk",targetX:t.x,targetZ:t.z};renderLines();update();});
@@ -86,6 +87,7 @@ function play(){if(playing){stop();draw();return;}if(!engine)return;stop();posit
 for(const k of [...fields,...["A","B"].flatMap(r=>["cast","costume","direction","voiceURI","rate","pitch"].map(k=>r+k))])$(k).addEventListener("change",()=>{stop();readFields();update();});
 $("add").onclick=()=>{if(scene.lines.length>=MAX_LINES)return;stop();scene.lines.push({role:scene.lines.at(-1).role==="A"?"B":"A",text:"",duration:4,camera:"wide",direction:"inherit"});renderLines();update();};
 $("save").onclick=()=>{try{readFields();saveScene(localStorage,scene);$("status").textContent="Scene lagret på denne enheten.";}catch{$("status").textContent="Kunne ikke lagre scenen.";}};
+$("capture").onclick=()=>{if(!engine)return;stop();try{readFields();const snapshot=captureScene(scene),id="take-regi-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);const take=window.FilmWorkTakes.saveDirector(localStorage,id,snapshot);$("status").textContent="Opptak lagret · "+take.director.duration+" s";$("toEditor").href="./editing-room.html?take="+encodeURIComponent(take.id);$("toEditor").hidden=false;}catch(e){$("status").textContent="Opptak ikke lagret: "+e.message;}};
 $("reset").onclick=()=>{stop();scene=defaultScene();position=0;fill();};
 $("play").onclick=play;$("seek").oninput=()=>{stop();position=Number($("seek").value);draw();};$("speech").onchange=()=>{if(!$("speech").checked)voice?.stop();};
 window.speechSynthesis?.addEventListener?.("voiceschanged",refreshVoices);
@@ -94,4 +96,4 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
 window.addEventListener("pagehide",()=>{stop();engine?.dispose();});
 window.FilmWorkDirectorInfo=()=>({ready:!!engine,scene:compiled?.scene,duration:compiled?.duration,frame:compiled?frameAt(compiled,position):null,render:engine?.info().last});
 fill();
-try{engine=await create($("preview"),{expanded:true});$("play").disabled=false;$("status").textContent="Klar · eksperimentell 3D";draw();}catch(e){$("status").textContent="3D-visning utilgjengelig: "+e.message;}
+try{engine=await create($("preview"),{expanded:true});$("play").disabled=false;$("capture").disabled=false;$("status").textContent="Klar · eksperimentell 3D";draw();}catch(e){$("status").textContent="3D-visning utilgjengelig: "+e.message;}

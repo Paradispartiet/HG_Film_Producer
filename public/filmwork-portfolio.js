@@ -11,7 +11,7 @@ function evidence(clips,takes,mix,screened,briefId){
  const model=root.FilmWorkEditing,source=root.FilmWorkTakes;
  const clean=source.normalize(takes),ids=new Set(clips.map(c=>c.source)),used=clean.filter(t=>ids.has(t.id));
  const brief=briefs.find(b=>b.id===briefId),duration=model.duration(clips);
- const matching=used.filter(t=>t.recipe.environment===brief?.environment);
+ const matching=used.filter(t=>!t.director&&t.recipe.environment===brief?.environment);
  const own=used.length,shots=new Set(matching.map(t=>t.recipe.shot)).size;
  return {own,duration,shots,matching:matching.length,checks:{capture:!!brief&&matching.length>=brief.minTakes,edit:!!brief&&shots>=2&&duration>=4&&duration<=24,sound:!!mix,screened:screened===true}};
 }

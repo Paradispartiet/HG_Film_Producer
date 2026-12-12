@@ -7,8 +7,9 @@ const stock=Object.freeze([
  Object.freeze({id:"detail",label:"Detalj",shot:2,composition:0,movement:0,acting:2})
 ]);
 let sources=stock;
-function setTakes(takes){const list=root.FilmWorkTakes?root.FilmWorkTakes.normalize(takes):[];sources=Object.freeze([...stock,...list.map(t=>Object.freeze({id:t.id,label:t.label,...t.recipe,sound:t.sound}))]);return sources;}
+function setTakes(takes){const list=root.FilmWorkTakes?root.FilmWorkTakes.normalize(takes):[];sources=Object.freeze([...stock,...list.map(t=>Object.freeze({id:t.id,label:t.label,...t.recipe,sound:t.sound,...(t.director?{director:t.director}:{})}))]);return sources;}
 const LIMIT=6, SOURCE_LENGTH=6, MIN=.5;
+function sourceLength(source,available=sources){return available.find(s=>s.id===source)?.director?.duration??SOURCE_LENGTH;}
 const quantize=x=>Math.round(x*2)/2;
 const bounded=(x,min,max)=>Math.max(min,Math.min(max,quantize(x)));
 function normalize(input,available=sources){
@@ -16,7 +17,7 @@ function normalize(input,available=sources){
  const seen=new Set();
  return input.filter(c=>c&&typeof c.id==="string"&&c.id.length<=80&&available.some(s=>s.id===c.source)&&Number.isFinite(c.start)&&Number.isFinite(c.end)).slice(0,LIMIT).flatMap(c=>{
   if(seen.has(c.id))return [];seen.add(c.id);
-  const start=bounded(c.start,0,SOURCE_LENGTH-MIN),end=bounded(c.end,start+MIN,SOURCE_LENGTH);
+  const length=sourceLength(c.source,available),start=bounded(c.start,0,length-MIN),end=bounded(c.end,start+MIN,length);
   return [{id:c.id,source:c.source,start,end}];
  });
 }
@@ -30,10 +31,10 @@ function validate(input,takes){
 }
 function trim(clips,id,edge,delta){
  if(!Number.isFinite(delta))return normalize(clips);
- return normalize(clips).map(c=>c.id!==id?c:edge==="start"?{...c,start:bounded(c.start+delta,0,c.end-MIN)}:edge==="end"?{...c,end:bounded(c.end+delta,c.start+MIN,SOURCE_LENGTH)}:c);
+ return normalize(clips).map(c=>c.id!==id?c:edge==="start"?{...c,start:bounded(c.start+delta,0,c.end-MIN)}:edge==="end"?{...c,end:bounded(c.end+delta,c.start+MIN,sourceLength(c.source))}:c);
 }
 function move(clips,id,delta){const result=normalize(clips),i=result.findIndex(c=>c.id===id);if(i<0||![-1,1].includes(delta)||i+delta<0||i+delta>=result.length)return result;[result[i],result[i+delta]]=[result[i+delta],result[i]];return result;}
-function add(clips,source,id){return normalize([...normalize(clips),{id,source,start:0,end:3}]);}
+function add(clips,source,id){const s=sources.find(s=>s.id===source);return normalize([...normalize(clips),{id,source,start:0,end:s?.director?sourceLength(source):3}]);}
 function remove(clips,id){return normalize(clips).filter(c=>c.id!==id);}
 function duration(clips){return clips.reduce((sum,c)=>sum+c.end-c.start,0);}
 function locate(clips,time){
@@ -46,5 +47,5 @@ function locate(clips,time){
  }
  return null;
 }
-root.FilmWorkEditing={get sources(){return sources;},setTakes,LIMIT,SOURCE_LENGTH,normalize,validate,initial,trim,move,add,remove,duration,locate};
+root.FilmWorkEditing={get sources(){return sources;},setTakes,LIMIT,SOURCE_LENGTH,sourceLength,normalize,validate,initial,trim,move,add,remove,duration,locate};
 })(typeof window!=="undefined"?window:globalThis);

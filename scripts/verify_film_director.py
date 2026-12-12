@@ -80,5 +80,19 @@ with sync_playwright() as p:
         page.locator("#play").click()
         expect(page.locator("#play")).to_have_text("Spill scene")
         page.screenshot(path=str(out/"director-workspace.png"))
+        page.locator("#capture").click()
+        expect(page.locator("#toEditor")).to_be_visible()
+        page.locator("#toEditor").click()
+        expect(page.locator("#takeSource")).to_be_visible()
+        page.locator("#addTake").click()
+        page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+        assert page.evaluate("FilmWorkEditorInfo().duration")==27
+        assert page.evaluate("FilmWorkEditorInfo().directorLast.scenery.props.length")==3
+        assert page.evaluate("FilmWorkEditorInfo().directorLast.directorCamera")=="wide"
+        page.locator("#outMinus").click()
+        assert page.evaluate("FilmWorkEditorInfo().duration")==26.5
+        page.locator("#seek").fill("12.4")
+        assert page.evaluate("FilmWorkEditorInfo().directorLast.directorCamera")=="B"
+        page.screenshot(path=str(out/"director-editing.png"))
         assert not errors,errors
         print("PASS director editing, camera cut, persistence and playback",flush=True)
