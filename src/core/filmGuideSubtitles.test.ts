@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getFilmGuideSubtitleFlags, getFreeSubtitleEvidence } from "./filmGuideSubtitles.js";
-import type { ArchiveFilm } from "./filmViewingSources.js";
+import { getFilmGuideSubtitleFlags, getFreeSubtitleEvidence, getFilmGuideLanguageFlags } from "./filmGuideSubtitles.js";
+import { getViewingEntries, type ArchiveFilm } from "./filmViewingSources.js";
 
 const source: ArchiveFilm = { title: "Example", year: 2000, url: "https://example.com/film", provider: "Example", kind: "library" };
 test("a free source must itself list Norwegian subtitles", () => {
@@ -36,4 +36,44 @@ test("subscription subtitles are searchable but never satisfy the free subtitle 
   assert.deepEqual(getFilmGuideSubtitleFlags([subscription], []), { freeSubtitles: false, subtitles: true });
   assert.deepEqual(getFilmGuideSubtitleFlags([source, subscription], []), { freeSubtitles: false, subtitles: true });
   assert.deepEqual(getFilmGuideSubtitleFlags([{ ...subscription, catalogueOnly: true }], []), { freeSubtitles: false, subtitles: false });
+});
+
+test("dialogue-free library editions do not inherit subtitle policy, explicit tracks remain valid", () => {
+  const film: ArchiveFilm = {...source, provider:"Filmoteket", market:"no", url:"https://filmoteket.no/film/123", dialogueFree:true, languageEvidenceUrl:"https://example.com/evidence"};
+  assert.equal(getFreeSubtitleEvidence(film), undefined);
+  assert.equal(getFreeSubtitleEvidence({...film,norwegianSubtitlesListed:true}), "title");
+  assert.equal(getFilmGuideLanguageFlags([film]).freeDialogueFree,true);
+});
+test("intertitle language is not a subtitle track and cannot transfer across editions", () => {
+  const silent: ArchiveFilm = {...source, dialogueFree:true, intertitleLanguages:["en"], languageEvidenceUrl:"https://example.com/evidence"};
+  const screening: ArchiveFilm = {...silent, intertitleLanguages:["nb"], access:"screening", catalogueOnly:true};
+  const flags = getFilmGuideLanguageFlags([silent,screening]);
+  assert.equal(flags.norwegianIntertitles,true);
+  assert.equal(flags.freeNorwegianIntertitles,false);
+  assert.equal(flags.freeDialogueFree,true);
+  assert.equal(getFilmGuideSubtitleFlags([silent,screening],[]).subtitles,false);
+  assert.equal(getFilmGuideLanguageFlags([{...silent,intertitleLanguages:["nn"]}]).freeNorwegianIntertitles,true);
+  assert.equal(getFilmGuideLanguageFlags([{...source, dialogueFree:true, intertitleLanguages:["en"]}]).dialogueFree,false);
+});
+test("real editions retain separate language evidence", () => {
+  const flow = getViewingEntries("scenario_flow_2024","Flow",2024,"no");
+  assert.equal(getFilmGuideLanguageFlags(flow).freeDialogueFree,true);
+  assert.equal(getFilmGuideSubtitleFlags(flow,[]).freeSubtitles,false);
+  const city = getViewingEntries("scenario_city_lights_1931","City Lights",1931,"no");
+  assert.equal(getFilmGuideLanguageFlags(city).norwegianIntertitles,true);
+  assert.equal(getFilmGuideLanguageFlags(city).freeNorwegianIntertitles,false);
+  const modern = getViewingEntries("scenario_modern_times_1936","Modern Times",1936,"no");
+  assert.equal(getFilmGuideLanguageFlags(modern).dialogueFree,false);
+});
+
+test("10.2 archive language metadata remains specific to the viewing edition", () => {
+  const entries = getViewingEntries("scenario_man_with_a_movie_camera_1929","Man with a Movie Camera",1929,"no");
+  const eye = entries.find(s => s.provider === "Eye Film Player");
+  const russian = entries.find(s => s.intertitleLanguages?.includes("ru"));
+  assert.deepEqual(eye?.intertitleLanguages,["en"]);
+  assert.equal(russian?.kind,"unconfirmed");
+  assert.equal(getFilmGuideLanguageFlags(entries).freeDialogueFree,true);
+  assert.equal(getFilmGuideLanguageFlags(entries).freeNorwegianIntertitles,false);
+  const growth = getViewingEntries("scenario_growth_of_the_soil_1921","Growth of the Soil",1921,"no");
+  assert.equal(getFilmGuideLanguageFlags(growth).freeDialogueFree,false);
 });
