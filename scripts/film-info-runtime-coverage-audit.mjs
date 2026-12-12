@@ -12,7 +12,7 @@ const bundle = await build({
       export { getClassicFilmScenarios, getRepresentationAuditedFilmScenarios } from "./src/ui/data/filmScenarios.ts";
       export { getViewingEntries, getFreeFilmEntries } from "./src/core/filmViewingSources.ts";
       export { getFilmInfoOffers } from "./src/ui/components/FilmInfoPanel.tsx";
-      export { getFilmGuideSubtitleFlags } from "./src/core/filmGuideSubtitles.ts";
+      export { getFilmGuideSubtitleFlags, getFilmGuideLanguageFlags } from "./src/core/filmGuideSubtitles.ts";
       export { getFilmViewingCoverage } from "./src/core/filmViewingCoverage.ts";
     `,
     resolveDir: root, loader: "ts", sourcefile: "film-info-runtime-audit.ts",
@@ -50,6 +50,7 @@ const rows = scenarios.map(s => {
     hasFree: coverage.free, hasProvider: coverage.paid,
     hasSubscription: coverage.subscription, hasRoute: coverage.hasRoute,
     ...flags,
+    ...runtime.getFilmGuideLanguageFlags(sources),
     onlyOtherSource: coverage.referenceOnly,
     sourceCount: sources.length, freeCount: free.length, providerCount: offers.length,
   };
@@ -61,6 +62,7 @@ function summarize(group) {
     withRegisteredViewingRoute: count("hasRoute"),
     withoutRegisteredViewingRoute: group.length - count("hasRoute"),
     withNorwegianSubtitlesListed: count("subtitles"), withFreeNorwegianSubtitlesListed: count("freeSubtitles"),
+    withDialogueFree: count("dialogueFree"), withFreeDialogueFree: count("freeDialogueFree"), withIntertitles: count("intertitles"), withNorwegianIntertitles: count("norwegianIntertitles"), withFreeNorwegianIntertitles: count("freeNorwegianIntertitles"),
     onlyOtherSource: count("onlyOtherSource") };
 }
 const researchLog = JSON.parse(readFileSync(new URL("../data/film/film-info-research-log.json", import.meta.url), "utf8"));

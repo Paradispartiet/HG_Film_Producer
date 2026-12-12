@@ -17,6 +17,8 @@ export const FILMOTEKET_SUBTITLE_POLICY = {
 export function getFreeSubtitleEvidence(source: ArchiveFilm): "title" | "provider-policy" | undefined {
   if (!isFullFilm(source) || source.norwegianSubtitlesListed === false) return undefined;
   if (source.norwegianSubtitlesListed === true) return "title";
+  // No spoken dialogue is not evidence of a Norwegian subtitle track.
+  if (source.dialogueFree === true) return undefined;
   if (source.provider === "Filmoteket" && source.market === "no" && source.kind === "library") {
     try {
       const url = new URL(source.url);
@@ -36,4 +38,17 @@ export function getFilmGuideSubtitleFlags(sources: readonly ArchiveFilm[], offer
   const subscriptionSubtitles = sources.some(source => source.access === "subscription" && !source.catalogueOnly && source.kind === "official" && source.norwegianSubtitlesListed === true);
   const directPaidSubtitles = sources.some(source => isRegisteredDirectPaidSource(source) && source.norwegianSubtitlesListed === true);
   return { freeSubtitles, subtitles: freeSubtitles || paidSubtitles || subscriptionSubtitles || directPaidSubtitles };
+}
+
+/** Separate edition-level evidence from subtitle policy and from online entitlement. */
+export function getFilmGuideLanguageFlags(sources: readonly ArchiveFilm[]) {
+  const evidenced = sources.filter(source => source.languageEvidenceUrl && source.kind !== "excerpt");
+  const online = evidenced.filter(source => isFullFilm(source) || isRegisteredDirectPaidSource(source) || (source.kind === "official" && source.access === "subscription" && !source.catalogueOnly));
+  return {
+    dialogueFree: online.some(source => source.dialogueFree === true),
+    freeDialogueFree: online.some(source => isFullFilm(source) && source.dialogueFree === true),
+    intertitles: evidenced.some(source => (source.intertitleLanguages?.length ?? 0) > 0),
+    norwegianIntertitles: evidenced.some(source => source.intertitleLanguages?.some(language => ["no","nb","nn"].includes(language))),
+    freeNorwegianIntertitles: online.some(source => isFullFilm(source) && source.intertitleLanguages?.some(language => ["no","nb","nn"].includes(language))),
+  };
 }
