@@ -4,6 +4,7 @@ import {loadActorBytes,applyNativeMouth} from "./filmwork-actor-assets.mjs";
 import {makeGroundProbe} from "./filmwork-actor-grounding.mjs";
 import {prepareTransferredMouth} from "./filmwork-actor-mouth-transfer.mjs";
 import {prepareWardrobe} from "./filmwork-actor-wardrobe.mjs";
+import {eyePerformance} from "./filmwork-actor-eye-performance.mjs";
 import {facialPose} from "./filmwork-actor-face.mjs";
 import {applyGesture,restoreGesture} from "./filmwork-actor-gesture.mjs";
 export const EXTRA_IDS=Object.freeze(["actor-02","actor-03"]);
@@ -44,8 +45,9 @@ export async function createExtraCast(scene){
   const mode=performanceFor(acting);
   a.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(instruction.nod+listener.nod+(mode==="recoil"?-.16*beat:0),instruction.turn+listener.turn+(mode==="look"?.4*beat:0),instruction.tilt+listener.tilt,"XYZ"))).normalize();
   const face=facialPose(instruction.id,line,lineTime,animate);if(voiceMouth!==null)face[0]=voiceMouth;const native=a.meshes.some(m=>applyNativeMouth(m,face[0]));
+  const eyePose=eyePerformance({seconds,role,id:a.id,direction:instruction.id,speaking:voiceMouth!==null&&voiceMouth>.05,animate});a.wardrobe.eyes.pose(eyePose.yaw,eyePose.pitch);a.wardrobe.blink.set(eyePose.blink);
   const bodyGesture=applyGesture(a.meshes[0],gesture,motion?.motion);
-  const ground=a.ground(a.model,!!motion);return {ground,geometry:a.wardrobe.geometryInfo?.()||null,gesture:bodyGesture,id:a.id,height:a.height*cast.height,bones:a.meshes[0].skeleton.bones,head:a.head.quaternion.toArray(),face:native?[face[0]]:[],nativeMouth:native&&!a.transferred,mouthRig:a.transferred?"transferred":native?"native":"none",costume:costume==="default"?"charcoal":costume,position:a.model.position.toArray(),animation:clipName+" + "+mode};
+  const ground=a.ground(a.model,!!motion);return {ground,eyes:a.wardrobe.eyes.info(),blink:a.wardrobe.blink.info(),geometry:a.wardrobe.geometryInfo?.()||null,gesture:bodyGesture,id:a.id,height:a.height*cast.height,bones:a.meshes[0].skeleton.bones,head:a.head.quaternion.toArray(),face:native?[face[0]]:[],nativeMouth:native&&!a.transferred,mouthRig:a.transferred?"transferred":native?"native":"none",costume:costume==="default"?"charcoal":costume,position:a.model.position.toArray(),animation:clipName+" + "+mode};
  }
  function dispose(){for(const a of actors.values()){a.mixer.stopAllAction();a.mixer.uncacheRoot(a.model);scene.remove(a.model);release(a.model);}actors.clear();}
  return {hide,draw,dispose};

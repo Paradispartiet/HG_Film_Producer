@@ -27,6 +27,23 @@ with sync_playwright() as p:
             page.screenshot(path=str(out/f"{id}-face.png"))
             if index!=1:
                 assert info["eyes"]["triangles"]==280
+                assert info["blink"]["affected"]>1000 and info["blink"]["lash"]==250,info
+                page.locator("#gaze").fill(".3")
+                assert abs(page.evaluate("FilmWorkActorReviewInfo().eyes.yaw")-.3)<.001
+                assert pixels()!=frames[-1],"Gaze must change rendered pixels"
+                page.screenshot(path=str(out/f"{id}-gaze.png"))
+                page.locator("#gaze").fill("0")
+                assert pixels()==frames[-1]
+                page.locator("#blink").fill("1")
+                assert page.evaluate("FilmWorkActorReviewInfo().blink.weight")==1
+                assert pixels()!=frames[-1],"Lid morph must change rendered pixels"
+                page.screenshot(path=str(out/f"{id}-blink.png"))
+                page.locator("#mouth").fill(".8")
+                assert abs(page.evaluate("FilmWorkActorReviewInfo().mouth[0]")-.8)<.001
+                assert page.evaluate("FilmWorkActorReviewInfo().blink.weight")==1
+                page.locator("#mouth").fill("0")
+                page.locator("#blink").fill("0")
+                assert pixels()==frames[-1],"Independent blink and mouth must reset"
                 default_eye=info["eyes"]["palette"]
                 page.locator("#eyeColor").select_option("blue")
                 assert page.evaluate("FilmWorkActorReviewInfo().eyes.palette")=="blue"

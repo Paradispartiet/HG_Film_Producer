@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import {lidDeltas,eyePerformance} from "../public/filmwork-actor-eye-performance.mjs";
 import {eyeGeometry} from "../public/filmwork-actor-eye-data.mjs";
 import {MOUTH_DELTAS} from "../public/filmwork-actor-mouth-transfer-data.mjs";
 import {candidateSurface} from "../public/filmwork-actor-candidate-layers.mjs";
@@ -22,10 +23,14 @@ for(const id of ["actor-02","actor-03"]){
  const visible=partitionSurface({vertexCount:pos.count,indexCount:clean.kept.length,positionY:i=>pos.get(i,1),indexAt:i=>clean.kept[i],headWeight:i=>{let n=0;for(let k=0;k<4;k++)if(j.get(i,k)===head)n+=w.get(i,k);return n;}});
  const eyes=eyeGeometry(clean.kept,(i,k)=>pos.get(i,k));assert.deepEqual(eyes.counts,[140,140]);assert.equal(eyes.eyes.length,840);assert.equal(eyes.body.length/3,27764);
  for(const e of eyes.centers){assert(Math.abs(e.center[0])>.028&&Math.abs(e.center[0])<.030);assert(e.radius.every(r=>r>.014&&r<.016));}
- const retainedVertices=new Set(clean.kept);
+ const lid=lidDeltas({count:pos.count,position:(i,k)=>pos.get(i,k),centers:eyes.centers});assert.equal(lid.affected,id==="actor-02"?1060:1058);assert.equal(lid.lash,250);assert(lid.max<=.011);for(let i=17001;i<=17160;i++)assert.equal(lid.position[i*3+1],0);
+ const retainedVertices=new Set(clean.kept);for(let i=0;i<pos.count;i++)if(lid.position[i*3+1])assert(retainedVertices.has(i));
  assert.equal(MOUTH_DELTAS.length,104);for(const [i] of MOUTH_DELTAS)assert(retainedVertices.has(i),id+" missing morph vertex "+i);
  assert.equal(visible.counts.reduce((a,b)=>a+b),28044);assert.equal(clean.hidden.length,8928*3);
  // Every retained triangle preserves original indices, winding and morph correspondence.
  const keys=[];for(let i=0;i<clean.kept.length;i+=3)keys.push(clean.kept.slice(i,i+3).join(","));for(let i=0;i<clean.hidden.length;i+=3)keys.push(clean.hidden.slice(i,i+3).join(","));assert.deepEqual(keys.sort(),before.sort());
  console.log("PASS",id,"skin/top/trousers/shoes",visible.counts,"hidden helper triangles",clean.info.hiddenTriangles);
 }
+
+for(let i=0;i<1200;i++){const a=eyePerformance({seconds:i/24,role:"A"}),b=eyePerformance({seconds:i/24,role:"B"});assert(a.blink>=0&&a.blink<=1&&Math.abs(a.yaw)<=.19&&Math.abs(a.pitch)<=.13);assert.deepEqual(a,eyePerformance({seconds:i/24,role:"A"}));assert(Number.isFinite(b.blink));}
+assert.deepEqual(eyePerformance({seconds:1.5,animate:false}),{yaw:0,pitch:0,blink:0});assert(eyePerformance({seconds:1.5}).blink>.99);assert.notDeepEqual(eyePerformance({seconds:1.5,role:"B"}),eyePerformance({seconds:1.5}));console.log("PASS deterministic independent gaze and blink scheduling");
