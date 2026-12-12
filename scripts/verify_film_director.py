@@ -7,7 +7,7 @@ with sync_playwright() as p:
         page=browser.new_page(viewport={"width":1194,"height":834},has_touch=True)
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto("http://127.0.0.1:4173/HG_Film_Producer/director-studio.html")
+        page.goto("http://127.0.0.1:4173/HG_Film_Producer/director-studio.html?layout=classic")
         expect(page.locator("#play")).to_be_enabled(timeout=120000)
         assert page.evaluate("FilmWorkDirectorInfo().duration")==15
         page.locator("#sceneryPanel summary").click()
