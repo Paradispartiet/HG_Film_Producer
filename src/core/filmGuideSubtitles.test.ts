@@ -65,3 +65,15 @@ test("real editions retain separate language evidence", () => {
   const modern = getViewingEntries("scenario_modern_times_1936","Modern Times",1936,"no");
   assert.equal(getFilmGuideLanguageFlags(modern).dialogueFree,false);
 });
+
+test("10.2 archive language metadata remains specific to the viewing edition", () => {
+  const entries = getViewingEntries("scenario_man_with_a_movie_camera_1929","Man with a Movie Camera",1929,"no");
+  const eye = entries.find(s => s.provider === "Eye Film Player");
+  const russian = entries.find(s => s.intertitleLanguages?.includes("ru"));
+  assert.deepEqual(eye?.intertitleLanguages,["en"]);
+  assert.equal(russian?.kind,"unconfirmed");
+  assert.equal(getFilmGuideLanguageFlags(entries).freeDialogueFree,true);
+  assert.equal(getFilmGuideLanguageFlags(entries).freeNorwegianIntertitles,false);
+  const growth = getViewingEntries("scenario_growth_of_the_soil_1921","Growth of the Soil",1921,"no");
+  assert.equal(getFilmGuideLanguageFlags(growth).freeDialogueFree,false);
+});

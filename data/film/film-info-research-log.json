@@ -11007,6 +11007,84 @@
         "https://semerfilm.no/movie/24192"
       ],
       "note": "Norwegian guide lists Cineasterna free, Prime subscription and Blockbuster rental. No direct Norwegian library title URL confirmed."
+    },
+    {
+      "id": "scenario_man_with_a_movie_camera_1929",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Title-specific source metadata checked; no actual playback.",
+      "urls": [
+        "https://player.eyefilm.nl/films/man-with-a-movie-camera",
+        "https://commons.wikimedia.org/wiki/File%3A%D0%A7%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA_%D1%81_%D0%BA%D0%B8%D0%BD%D0%BE%D0%B0%D0%BF%D0%BF%D0%B0%D1%80%D0%B0%D1%82%D0%BE%D0%BC_%281929%29.webm",
+        "https://cinema.ucla.edu/events/man-with-a-movie-camera-u-s-s-r-1929-02-25-12/"
+      ],
+      "note": "Eye explicitly lists worldwide access, English title cards and Dutch subtitles for 68-minute streaming edition. Commons 2014 restoration describes Russian intertitles; UCLA 2012 screening describes Russian titles and English subtitles. Do not transfer language or rights between editions."
+    },
+    {
+      "id": "scenario_growth_of_the_soil_1921",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Title-specific source metadata checked; no actual playback.",
+      "urls": [
+        "https://www.nb.no/filmografi/show?id=793756",
+        "https://urn.nb.no/URN:NBN:no-nb_video_2722",
+        "https://www.barnevakten.no/film/markens-grode/",
+        "https://www.filmweb.no/film/EDI20260263"
+      ],
+      "note": "Official filmography has Se filmen link and identifies silent 117-minute film. URN cannot be retrieved, although Barnevakten reports free access. Filmweb identifies 104-minute restored version. Maintain catalogue-only status; exact intertitles and current playback unresolved."
+    },
+    {
+      "id": "scenario_the_general_1926",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Title-specific source metadata checked; no actual playback.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AThe_General_%281926%29.webm",
+        "https://filmoteket.no/film/189939"
+      ],
+      "note": "Commons identifies 75 min 52 s silent film copy; US expiry and life-plus-50 metadata do not establish Norwegian rights. Existing Filmoteket route remains; no new free entitlement or intertitle claim."
+    },
+    {
+      "id": "scenario_the_smiling_madame_beudet_1923",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Title-specific source metadata checked; no actual playback.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3ALa_Souriante_Madame_Beudet_%281923%29.webm"
+      ],
+      "note": "File description identifies silent film and 42 min 5 s copy; 1922 production / 1923 release discrepancy retained. Intertitle language not explicitly established."
+    },
+    {
+      "id": "scenario_a_trip_to_the_moon_1902",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Title-specific source metadata checked; no actual playback.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3ALe_Voyage_dans_la_Lune_%281902%29.webm"
+      ],
+      "note": "Specific 12 min 46 s Commons copy categorized as silent; intertitle language not established. No new viewing route or soundtrack rights claim."
+    },
+    {
+      "id": "scenario_battleship_potemkin_1925",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Title-specific source metadata checked; no actual playback.",
+      "urls": [
+        "https://www.mosfilm.ru/cinema/films/bronenosets-potemkin-1905-god-/"
+      ],
+      "note": "Mosfilm explicitly identifies 72-minute edition as silent. No Norwegian intertitle or playback claim."
     }
   ]
 }
