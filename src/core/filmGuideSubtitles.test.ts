@@ -136,3 +136,18 @@ test("10.6 cinema translation and incomplete archive copies do not create free v
   assert.ok(club);
   assert.equal(getFilmGuideSubtitleFlags([club], []).freeSubtitles, false);
 });
+
+test("10.8 institutional and foreign subscription references remain excluded from online coverage", () => {
+  const measure = getViewingEntries("scenario_the_measure_of_a_man_2015", "The Measure of a Man", 2015, "no");
+  const school = measure.find(s => s.provider === "Filmrommet");
+  assert.ok(school);
+  assert.equal(school.access, "institution");
+  assert.equal(school.catalogueOnly, true);
+  assert.equal(getFreeSubtitleEvidence(school), undefined);
+  const oasis = getViewingEntries("scenario_oasis_2002", "Oasis", 2002, "no");
+  const distributor = oasis.find(s => s.provider === "Film Movement Plus");
+  assert.ok(distributor);
+  assert.equal(distributor.catalogueOnly, true);
+  assert.equal(getFilmGuideSubtitleFlags([distributor], []).subtitles, false);
+  assert.equal(getFilmGuideLanguageFlags([distributor]).freeDialogueFree, false);
+});

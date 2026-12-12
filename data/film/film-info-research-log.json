@@ -11085,6 +11085,220 @@
         "https://www.mosfilm.ru/cinema/films/bronenosets-potemkin-1905-god-/"
       ],
       "note": "Mosfilm explicitly identifies 72-minute edition as silent. No Norwegian intertitle or playback claim."
+    },
+    {
+      "id": "scenario_laila_1929",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Synchronize previous FilmInfo 10.3–10.7 registry evidence; not an independent new source check.",
+      "urls": [
+        "https://www.tcm.com/articles/373952/laila",
+        "https://vimeo.com/ondemand/laila"
+      ],
+      "note": "Reconcile 10.3 registry: Norwegian intertitles documented for 2006 restoration, rental closed; no free online copy established."
+    },
+    {
+      "id": "scenario_the_passion_of_joan_of_arc_1928",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Synchronize previous FilmInfo 10.3–10.7 registry evidence; not an independent new source check.",
+      "urls": [
+        "https://filmoteket.no/film/185023"
+      ],
+      "note": "Reconcile 10.3 registry: existing library edition marked dialogue-free; Norwegian subtitle track not established."
+    },
+    {
+      "id": "scenario_workers_leaving_lumiere_factory_1895",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Synchronize previous FilmInfo 10.3–10.7 registry evidence; not an independent new source check.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/Category%3ALa_Sortie_de_l%27usine_Lumi%C3%A8re_%C3%A0_Lyon_%28first_version%29"
+      ],
+      "note": "Reconcile 10.4 first-version language metadata; no new viewing route."
+    },
+    {
+      "id": "scenario_atlantis_1913",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Synchronize previous FilmInfo 10.3–10.7 registry evidence; not an independent new source check.",
+      "urls": [
+        "https://nfi.hu/en/budapest-classic-film-marathon-2022/screenings/programme-sections/open-archives/atlantis.html"
+      ],
+      "note": "Reconcile 10.5 archive screening, Danish and English intertitles, Hungarian subtitles, no online access established."
+    },
+    {
+      "id": "scenario_the_lonely_villa_1909",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Synchronize previous FilmInfo 10.3–10.7 registry evidence; not an independent new source check.",
+      "urls": [
+        "https://www.loc.gov/item/2015600152/"
+      ],
+      "note": "Reconcile 10.5 archive language metadata, existing route; intertitle language not independently established."
+    },
+    {
+      "id": "scenario_pandoras_box_1929",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source evidence in 10.8; limited check, not authenticated viewing.",
+      "urls": [
+        "https://www.cinemateket.no/filmer/pandoras-eske",
+        "https://viaplay.no/store/pandoras-box-1929",
+        "https://semerfilm.no/en/movie/905"
+      ],
+      "note": "Current sources confirm cinema German intertitles plus Norwegian text, distinct existing Viaplay paid edition with Norwegian subtitles; exact library title page not found."
+    },
+    {
+      "id": "scenario_evil_does_not_exist_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source evidence in 10.8; limited check, not authenticated viewing.",
+      "urls": [
+        "https://filmoteket.no/news/506",
+        "https://filmoteket.no/Films/FilmList/14"
+      ],
+      "note": "Provider editorial and catalogue confirm title; individual library lending page inaccessible to audit. No promotion to free viewing."
+    },
+    {
+      "id": "scenario_the_great_train_robbery_1903",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source evidence in 10.8; limited check, not authenticated viewing.",
+      "urls": [
+        "https://www.loc.gov/item/00694220/"
+      ],
+      "note": "Current archive confirms silent digital copy and incomplete Edison Collection viewing material. Completeness not established."
+    },
+    {
+      "id": "scenario_traffic_in_souls_1913",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Synchronize previous FilmInfo 10.3–10.7 registry evidence; not an independent new source check.",
+      "urls": [
+        "https://www.loc.gov/item/93504516/"
+      ],
+      "note": "Reconcile 10.7 silent preservation holding; no digital playback confirmed."
+    },
+    {
+      "id": "scenario_the_phantom_carriage_1921",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Synchronize previous FilmInfo 10.3–10.7 registry evidence; not an independent new source check.",
+      "urls": [
+        "https://openclassiccinema.com/en/films/the-phantom-carriage-1921"
+      ],
+      "note": "Reconcile 10.7 English intertitles; edition and score rights unverified."
+    },
+    {
+      "id": "scenario_a_page_of_madness_1926",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Synchronize previous FilmInfo 10.3–10.7 registry evidence; not an independent new source check.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AA_Page_of_Madness_%281926%29_by_Teinosuke_Kinugasa.webm",
+        "https://commons.wikimedia.org/wiki/File%3AA_Page_of_Madness_1926.webm"
+      ],
+      "note": "Reconcile 10.7 two silent copies; soundtrack and regional rights unresolved."
+    },
+    {
+      "id": "scenario_the_measure_of_a_man_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source evidence in 10.8; limited check, not authenticated viewing.",
+      "urls": [
+        "https://tvguide.vg.no/film/the-measure-of-a-man",
+        "https://filmrommet.no/the-last-movie/%28c%29/laerervaerelset/home/markedets-lov",
+        "https://www.filmweb.no/film/FID20150638"
+      ],
+      "note": "New education reference confirms identity and 2015 production; VG reports Filmoteket but direct lending address not recovered."
+    },
+    {
+      "id": "scenario_oasis_2002",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source evidence in 10.8; limited check, not authenticated viewing.",
+      "urls": [
+        "https://www.filmmovementplus.com/oasis",
+        "https://filmmovement.com/product/oasis"
+      ],
+      "note": "Current distributor evidence confirms 133 min Korean audio, English subtitles, subscription/trial only; Norway access not verified."
+    },
+    {
+      "id": "scenario_peppermint_candy_1999",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "negative",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source evidence in 10.8; limited check, not authenticated viewing.",
+      "urls": [
+        "https://filmmovement.com/product/peppermint-candy",
+        "https://www.filmmovementplus.com/peppermint-candy"
+      ],
+      "note": "Current distributor lists subscription/trial; no free Norwegian route established in this limited check."
+    },
+    {
+      "id": "scenario_the_bothersome_man_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source evidence in 10.8; limited check, not authenticated viewing.",
+      "urls": [
+        "https://filmoteket.no/"
+      ],
+      "note": "Current indexed homepage lists new title; opened snapshot lacks individual links. No new free route."
+    },
+    {
+      "id": "scenario_return_to_seoul_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source evidence in 10.8; limited check, not authenticated viewing.",
+      "urls": [
+        "https://filmoteket.no/",
+        "https://filmsok.no/film/return-to-seoul-2022/"
+      ],
+      "note": "Current indexed homepage lists new title, November guide lists paid alternatives; individual loan address unresolved."
+    },
+    {
+      "id": "scenario_the_gleaners_and_i_2000",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source evidence in 10.8; limited check, not authenticated viewing.",
+      "urls": [
+        "https://filmoteket.no/search?search-type=film&sort=mostviewed"
+      ],
+      "note": "Current indexed most-viewed catalogue lists exact 82-minute 2000 title; individual loan page not retrieved."
     }
   ]
 }
