@@ -19,6 +19,12 @@ on:
       - 'scripts/verify_lighting_game_browser.py'
       - 'scripts/verify_film_visual_matrix.py'
       - 'scripts/verify_film_actor_asset.mjs'
+      - 'scripts/verify_film_actor_import.mjs'
+      - 'scripts/build_film_actor.mjs'
+      - 'scripts/verify_film_actor_browser.py'
+      - 'public/filmwork-actor3d.mjs'
+      - 'public/actors/**'
+      - 'public/vendor/three-r180/**'
       - 'scripts/verify_film_studio_hub.py'
       - 'src/ui/components/FilmStudioHub.tsx'
       - 'src/ui/components/filmStudioHub.css'
@@ -67,6 +73,7 @@ jobs:
           python-version: '3.12'
       - run: node scripts/verify_film_studio_storage.mjs
       - run: node scripts/verify_film_actor_asset.mjs --self-test
+      - run: node scripts/verify_film_actor_import.mjs
       - run: npm ci
       - run: npm run build:ui
       - run: pip install playwright==1.51.0
@@ -82,12 +89,14 @@ jobs:
           sound_status=0
           production_status=0
           portfolio_status=0
+          actor_status=0
           python scripts/verify_film_studio_hub.py || hub_status=$?
           python scripts/verify_film_editing_room.py || editing_status=$?
           python scripts/verify_film_sound_room.py || sound_status=$?
           python scripts/verify_film_production_flow.py || production_status=$?
           python scripts/verify_film_portfolio.py || portfolio_status=$?
-          test "$hub_status" -eq 0 && test "$editing_status" -eq 0 && test "$sound_status" -eq 0 && test "$production_status" -eq 0 && test "$portfolio_status" -eq 0
+          python scripts/verify_film_actor_browser.py || actor_status=$?
+          test "$hub_status" -eq 0 && test "$editing_status" -eq 0 && test "$sound_status" -eq 0 && test "$production_status" -eq 0 && test "$portfolio_status" -eq 0 && test "$actor_status" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
