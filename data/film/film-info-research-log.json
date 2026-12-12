@@ -7131,6 +7131,146 @@
         "https://semerfilm.no/movie/45153"
       ],
       "note": "Direct localized Plex page offers free viewing of 108-minute Kasi Lemmons film; Norwegian-localized Black Cinema and Indies & Festival Favorites lists independently mark title free. Semerfilm lists TV 2 Play rental. Registered catalogue-supported Plex route, actual Norwegian playback and subtitles unverified."
+    },
+    {
+      "id": "scenario_taste_of_cherry_1997",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://nahoko.si/no/filmer/taste-of-cherry-1997",
+        "https://www.flickatlas.com/title/tt0120265/taste-of-cherry",
+        "https://www.primevideo.com/-/nb/detail/0R39NJBYILO1FPI15FROWK2ZMS"
+      ],
+      "note": "Nahoko dated Nov 27 and FlickAtlas list MUBI specifically for Norway. Prime main edition unavailable; trial excluded. Norwegian MUBI page could not be opened. No free Norwegian offer in checked sources; subscription entitlement remains unverified."
+    },
+    {
+      "id": "scenario_tropical_malady_2004",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/en-GB/movie/tropical-malady-2004?context.unit=HC",
+        "https://www.blglofficialpairing.com/series-detail?series=tropical-malady-2004",
+        "https://wherewatch.online/where-to-watch/tropical-malady-2004"
+      ],
+      "note": "Correct 118-minute film. Archive explicitly describes Kanopy streaming as US; other guide does not establish region and mischaracterizes library service as ad-supported. No Norwegian library access established."
+    },
+    {
+      "id": "scenario_syndromes_and_a_century_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.kanopy.com/video/justwatch-12129734?frontend=kui",
+        "https://watch.plex.tv/no/movie/syndromes-and-a-century-2006",
+        "https://help.kanopy.com/en-us/4142.htm"
+      ],
+      "note": "Direct Kanopy title page identifies 106-minute Strand Releasing edition and director. Plex lists Kanopy, but provider documentation explains library-specific limitations. No Norwegian institutional entitlement verified."
+    },
+    {
+      "id": "scenario_still_walking_2008",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/still-walking",
+        "https://sofatid.no/t/film/25050"
+      ],
+      "note": "SF Anytime Norwegian title page identifies 114-minute Koreeda film without price or viewing control in retrieved text; Sofatid explicitly reports no Norwegian streaming, rental or free offer. Retain provider availability conflict and limited negative free classification."
+    },
+    {
+      "id": "scenario_virgin_mountain_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/virgin-mountain-2015?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1",
+        "https://watch.plex.tv/movie/virgin-mountain-2015",
+        "https://www.medietilsynet.no/filmdatabasen/8270?q=MOUNTAIN"
+      ],
+      "note": "Norwegian localized and global Plex pages explicitly report no viewing locations. Norwegian regulator confirms correct Dagur Kari 90-minute film. Limited negative check only; not proof of absence across providers."
+    },
+    {
+      "id": "scenario_tori_and_lokita_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://play.google.com/store/movies/details/Tori_og_Lokita?hl=no&id=UgCHAgz5xTI.P",
+        "https://web.playpilot.com/dk/movie/tori-og-lokita-ppti16uli/",
+        "https://watch.plex.tv/no/movie/tori-and-lokita",
+        "https://searchott.com/movies/tori-and-lokita"
+      ],
+      "note": "Google Play lists Danish subtitles, no price or Norwegian entitlement. Danish PlayPilot lists Filmstriben free in Denmark; localized Plex lists USD purchase and foreign subscription providers. No verified Norwegian access."
+    },
+    {
+      "id": "scenario_the_milk_of_sorrow_2009",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/title/70114357",
+        "https://www.moviefone.com/movie/the-milk-of-sorrow/37265/where-to-watch/",
+        "https://help.netflix.com/nb/node/125344"
+      ],
+      "note": "Netflix global metadata matches 2009 film but does not establish Norwegian entitlement. Moviefone explicitly US listing indicates filmingo and conflicts internally on access; no Norwegian free route verified. Netflix help confirms regional licensing differences."
+    },
+    {
+      "id": "scenario_tabu_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.sofazap.com/no/title/tabu-2012",
+        "https://europeanscreen.com/titles/tabu/"
+      ],
+      "note": "SofaZap Norway last confirmation Oct 9 lists MUBI subscription, no free offer. European Screen lists free filmfriend in regional results but extracted country mapping unclear. Direct Norwegian MUBI page inaccessible. Limited negative free classification."
+    },
+    {
+      "id": "scenario_horse_money_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://metatake.net/whereto/horse-money-2014",
+        "https://mubifinder.com/movie/horse-money/",
+        "https://mubi.com/en/gb/films/horse-money"
+      ],
+      "note": "Metatake explicitly identifies free options only in Canada and US in dated Sept 13 data; MubiFinder broad availability listing does not expose Norway in extracted result. Direct Norway MUBI page inaccessible; UK title page confirms film identity only. Limited negative free classification."
+    },
+    {
+      "id": "scenario_metropolitan_1990",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmsok.no/film/metropolitan-1990/",
+        "https://semerfilm.no/movie/15389",
+        "https://tvguide.vg.no/film/metropolitan",
+        "https://www.primevideo.com/-/nb/detail/0G7CV0EOPC9CGLZP4MCLRBCGNP"
+      ],
+      "note": "Filmsok checked Nov 28 and semerfilm list free Cineasterna in Norway; VG lists paid routes only, including Blockbuster from NOK 19. Prime main version unavailable. Direct Norwegian library title URL not established; retain lead."
     }
   ]
 }
