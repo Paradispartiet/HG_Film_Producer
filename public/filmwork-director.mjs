@@ -1,4 +1,5 @@
 import {create} from "./filmwork-actor3d.mjs";
+import {TOP_STYLES} from "./filmwork-actor-garment-data.mjs";
 import {BEARD_STYLES} from "./filmwork-actor-beard-data.mjs";
 import {HAIR_STYLES,HAIR_COLORS} from "./filmwork-actor-hair-data.mjs";
 import {EXPANDED_CAST,DIRECTIONS,WARDROBE,BLOCKING} from "./filmwork-actor-direction.mjs";
@@ -21,12 +22,12 @@ const fields=["title","environment","blocking","light"];const workspace=mountWor
 function options(select,items){select.replaceChildren(...items.map(i=>new Option(i.label,i.id)));}
 function fill(){
  options($("environment"),[{id:0,label:"Fabrikk"},{id:1,label:"Leilighet"},{id:2,label:"Korridor"}]);options($("blocking"),BLOCKING);options($("light"),[{id:0,label:"Sidelys"},{id:1,label:"Frontlys"},{id:2,label:"Baklys"}]);
- for(const r of ["A","B"]){options($(r+"cast"),EXPANDED_CAST);options($(r+"costume"),WARDROBE);options($(r+"hairStyle"),HAIR_STYLES);options($(r+"hairColor"),HAIR_COLORS);options($(r+"beardStyle"),BEARD_STYLES);options($(r+"beardColor"),HAIR_COLORS);options($(r+"direction"),DIRECTIONS);for(const k of ["cast","costume","hairStyle","hairColor","beardStyle","beardColor","direction","rate","pitch"])$(r+k).value=scene[r][k];}
+ for(const r of ["A","B"]){options($(r+"cast"),EXPANDED_CAST);options($(r+"costume"),WARDROBE);options($(r+"topStyle"),TOP_STYLES);options($(r+"hairStyle"),HAIR_STYLES);options($(r+"hairColor"),HAIR_COLORS);options($(r+"beardStyle"),BEARD_STYLES);options($(r+"beardColor"),HAIR_COLORS);options($(r+"direction"),DIRECTIONS);for(const k of ["cast","costume","topStyle","hairStyle","hairColor","beardStyle","beardColor","direction","rate","pitch"])$(r+k).value=scene[r][k];}
  for(const k of fields)$(k).value=scene[k];
  refreshVoices();renderLines();renderScenery();update();
 }
 function refreshVoices(){const voices=window.speechSynthesis?.getVoices?.().filter(v=>/^(nb|no|nn)(-|$)/i.test(v.lang))||[];for(const r of ["A","B"]){const select=$(r+"voiceURI");options(select,[{id:"",label:"Automatisk norsk"},...voices.map(v=>({id:v.voiceURI,label:v.name}))]);select.value=scene[r].voiceURI;if(select.selectedIndex<0)select.value="";}}
-function readFields(){for(const k of fields)scene[k]=$(k).value;for(const r of ["A","B"])for(const k of ["cast","costume","hairStyle","hairColor","beardStyle","beardColor","direction","voiceURI","rate","pitch"])scene[r][k]=$(r+k).value;scene=normalizeScene(scene);}
+function readFields(){for(const k of fields)scene[k]=$(k).value;for(const r of ["A","B"])for(const k of ["cast","costume","topStyle","hairStyle","hairColor","beardStyle","beardColor","direction","voiceURI","rate","pitch"])scene[r][k]=$(r+k).value;scene=normalizeScene(scene);}
 function renderLines(){
  scene=normalizeScene(scene);
  const host=$("lines");host.replaceChildren();
@@ -93,7 +94,7 @@ $("prop-lit").onchange=e=>changeProp("lit",e.target.checked);
 $("sceneryMap").addEventListener("pointerdown",e=>{const p=scene.props.find(p=>p.id===selectedProp);if(!p)return;const svg=$("sceneryMap"),q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const xy=q.matrixTransform(svg.getScreenCTM().inverse());stop();p.x=(xy.x-160)/105;p.z=-1.5-(xy.y-35)/70;scene.props=normalizeProps(scene.props);renderScenery();update();});
 function stop(){playing=false;cancelAnimationFrame(raf);voice?.stop();$("play").textContent="Spill scene";}
 function play(){if(playing){stop();draw();return;}if(!engine)return;stop();position=0;playing=true;started=performance.now();last=-Infinity;$("play").textContent="Stopp";if($("speech").checked&&voice)voice.begin(compiled.slots);function tick(now){if(!playing)return;position=Math.min(compiled.duration,(now-started)/1000);if(now-last>=1000/24||position===compiled.duration){voice?.advance(position);draw();last=now;}if(!playing)return;if(position<compiled.duration)raf=requestAnimationFrame(tick);else{stop();draw();}}raf=requestAnimationFrame(tick);}
-for(const k of [...fields,...["A","B"].flatMap(r=>["cast","costume","hairStyle","hairColor","beardStyle","beardColor","direction","voiceURI","rate","pitch"].map(k=>r+k))])$(k).addEventListener("change",()=>{stop();readFields();update();});
+for(const k of [...fields,...["A","B"].flatMap(r=>["cast","costume","topStyle","hairStyle","hairColor","beardStyle","beardColor","direction","voiceURI","rate","pitch"].map(k=>r+k))])$(k).addEventListener("change",()=>{stop();readFields();update();});
 $("add").onclick=()=>{if(scene.lines.length>=MAX_LINES)return;stop();scene.lines.push({role:scene.lines.at(-1).role==="A"?"B":"A",text:"",duration:4,camera:"wide",direction:"inherit"});renderLines();update();};
 $("save").onclick=()=>{try{readFields();saveScene(localStorage,scene);$("status").textContent="Scene lagret på denne enheten.";}catch{$("status").textContent="Kunne ikke lagre scenen.";}};
 $("capture").onclick=()=>{if(!engine)return;stop();try{readFields();const snapshot=captureScene(scene),id="take-regi-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);const take=window.FilmWorkTakes.saveDirector(localStorage,id,snapshot);try{saveScene(localStorage,snapshot.scene);}catch{}$("status").textContent="Opptak lagret · "+take.director.duration+" s";$("toEditor").href="./editing-room.html?take="+encodeURIComponent(take.id);$("toEditor").hidden=false;}catch(e){$("status").textContent="Opptak ikke lagret: "+e.message;}};

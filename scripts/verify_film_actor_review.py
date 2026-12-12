@@ -122,6 +122,15 @@ with sync_playwright() as p:
             expect(page.locator("#framing")).to_be_enabled()
             page.locator("#framing").select_option("full")
             before_costume=pixels()
+            if index!=1:
+                for style in ["shirt","sweater","jacket"]:
+                    page.locator("#topStyle").select_option(style)
+                    assert page.evaluate("FilmWorkActorReviewInfo().top.style")==style
+                    assert page.evaluate("FilmWorkActorReviewInfo().top.triangles")>100
+                    assert pixels()!=before_costume,style
+                    page.screenshot(path=str(out/f"{id}-top-{style}.png"))
+                page.locator("#topStyle").select_option("surface")
+                assert pixels()==before_costume,"Garment reset must restore original costume"
             page.screenshot(path=str(out/f"{id}-full.png"))
             page.locator("#costume").select_option("navy")
             assert pixels()!=before_costume,"Costume must change rendered pixels"
