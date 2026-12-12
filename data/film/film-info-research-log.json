@@ -2261,6 +2261,137 @@
         "https://www.justwatch.com/uk/movie/aheds-knee"
       ],
       "note": "USD purchase and Kanopy leads; JustWatch lists availability in other territories; Norway entitlement not established."
+    },
+    {
+      "id": "scenario_resurrection_2025",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/gjenf%C3%B8delse/umc.cmc.9z6qjot3xggdmpujzx9xzu5i?l=nb",
+        "https://www.playpilot.com/no/movie/gjenf%C3%B8delse-pptii0M9I/",
+        "https://www.filmweb.no/film/EDI20250733"
+      ],
+      "note": "Correct Bi Gan film, Norwegian title Gjenfodelse. Apple Norway lists Mandarin audio and Norwegian subtitles; PlayPilot Norway corroborates rental/purchase. Price and account playback not verified. No free route established."
+    },
+    {
+      "id": "scenario_city_lights_1931",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://sofatid.no/t/film/901",
+        "https://tvguide.vg.no/film/city-lights",
+        "https://www.primevideo.com/-/nb/detail/0IGTH43T4ELIKPO10UYTAXRCJY",
+        "https://filmklubb.no/film/city-lights/"
+      ],
+      "note": "Free-route first pass: Norwegian guides list paid services only. Prime main edition unavailable; alternate free button has no confirmed Norway entitlement. Film club screening hire is not personal free access. Existing Apple paid listing retained."
+    },
+    {
+      "id": "scenario_dracula_1931",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://filmsok.no/film/dracula-1931/",
+        "https://sofatid.no/t/film/138",
+        "https://www.skyshowtime.com/no/what-to-watch/horror"
+      ],
+      "note": "Free-route first pass: Norway guides list paid rental and subscription; SkyShowtime Norway catalogue includes correct 1931 title. No free route established; existing paid listing retained."
+    },
+    {
+      "id": "scenario_frankenstein_1931",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://sofatid.no/t/film/3035",
+        "https://www.skyshowtime.com/no/what-to-watch/horror"
+      ],
+      "note": "Free-route first pass: Norway guide lists paid offers and subscriptions; official SkyShowtime Norway catalogue includes 1931 title. No free route established; existing paid listing retained."
+    },
+    {
+      "id": "scenario_the_public_enemy_1931",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://filmsok.no/film/the-public-enemy-1931/"
+      ],
+      "note": "Free-route first pass: Norway guide checked Nov 30 lists rental/purchase only. Existing Apple paid listing retained; no free offer identified in consulted source."
+    },
+    {
+      "id": "scenario_scarface_1932",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://sofatid.no/t/film/877",
+        "https://www.skyshowtime.com/no/what-to-watch/oscar-and-award-winning-movies"
+      ],
+      "note": "Free-route first pass: Norway guide identifies Paul Muni version, paid rental and subscriptions; no free offer reported. Existing Viaplay listing retained."
+    },
+    {
+      "id": "scenario_42nd_street_1933",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://sofatid.no/t/film/3062"
+      ],
+      "note": "Free-route first pass: Norway guide lists Apple rental/purchase only and explicitly no free route. Existing paid listing retained."
+    },
+    {
+      "id": "scenario_king_kong_1933",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://tvguide-web.lab.vg.no/film/king-kong",
+        "https://sofatid.no/t/film/254"
+      ],
+      "note": "Free-route first pass: VG identifies 1933 original and paid Apple/Google options. Sofatid result refers to 2005 remake and excluded. No free route evidenced; existing Apple listing retained."
+    },
+    {
+      "id": "scenario_it_happened_one_night_1934",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://sofatid.no/t/film/3078",
+        "https://tvguide-web.lab.vg.no/film/it-happened-one-night"
+      ],
+      "note": "Free-route first pass: two Norway guides list Apple and Rakuten rental/purchase, no free offer. Existing Apple paid listing retained."
+    },
+    {
+      "id": "scenario_snow_white_and_the_seven_dwarfs_1937",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://sofatid.no/t/film/408"
+      ],
+      "note": "Free-route first pass: guide uses 1938 release year but original voice cast matches 1937 film; Disney subscription and rental listed, no free route. Existing Apple paid listing retained."
+    },
+    {
+      "id": "scenario_gone_with_the_wind_1939",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://sofatid.no/t/film/770"
+      ],
+      "note": "Free-route first pass: Norwegian guide lists paid providers and explicitly no free offer. Existing SF/Apple listings retained."
+    },
+    {
+      "id": "scenario_the_wizard_of_oz_1939",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://sofatid.no/t/film/630"
+      ],
+      "note": "Free-route first pass: Norway guide lists Strim/HBO Max subscription and paid rentals; no free offer. Existing Apple/SF listings retained."
     }
   ]
 }
