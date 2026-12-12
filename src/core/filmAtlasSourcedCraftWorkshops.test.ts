@@ -1,6 +1,6 @@
 import { NORWEGIAN_STORYBOARD_ART, getNorwegianStoryboardArt } from "./norwegianCanonStoryboardArt.js";
 import { getNorwegianComparisonLab, comparisonLayout, NORWEGIAN_COMPARISON_LABS } from "./norwegianCanonComparisonLab.js";
-import { getNorwegianSoundLab, soundLabSamples, soundLabWav, soundLabCueStart, SOUND_LAB_RATE, SOUND_LAB_SECONDS } from "./norwegianCanonSoundLab.js";
+import { getNorwegianSoundLab, soundLabSamples, soundLabWav, soundLabCueStart, SOUND_LAB_RATE, SOUND_LAB_SECONDS, defaultSoundLabMix, normalizeSoundLabMix, SOUND_LAB_GAINS } from "./norwegianCanonSoundLab.js";
 import { getNorwegianEditingLab, ORIGINAL_EDIT, moveEditingShot, editingOrderKey, DEFAULT_EDITING_DURATIONS, changeEditingDuration, editingTimeline, editingTotalDuration, editingShotAtTime } from "./norwegianCanonEditingLab.js";
 import { getNorwegianLightLab, lightLabScene } from "./norwegianCanonLightLab.js";
 import { getNorwegianCameraLab, cameraLabScene } from "./norwegianCanonCameraLab.js";
@@ -2916,4 +2916,22 @@ test("Animation playback shows twelve discrete frames at each selected rate and 
    assert.deepEqual(visualLabAdvance(frame,true),{frame:0,finished:false});
    assert.equal(visualLabFrameDuration(rate)*12,12000/rate);
  }
+});
+
+test("Sound mixer preserves presets, mutes layers, bounds cue timing and encodes actual PCM",()=>{
+ const preset=defaultSoundLabMix("a");
+ assert.deepEqual(SOUND_LAB_GAINS,[0,25,50,75,100]);
+ assert.deepEqual(soundLabSamples("effort","a",{...preset,breath:0}),soundLabSamples("effort","b"));
+ assert.ok(soundLabSamples("effort","a",{...preset,steps:0,breath:0}).every(n=>n===0));
+ assert.ok(soundLabSamples("cue","a",{...preset,cue:0}).every(n=>n===0));
+ const shifted={...preset,cueStartMs:2000};
+ const pcm=soundLabSamples("cue","a",shifted);
+ assert.ok(pcm.slice(0,32000).every(n=>n===0));
+ assert.ok(pcm.slice(32000,44800).some(n=>n!==0));
+ assert.ok(pcm.slice(44800).every(n=>n===0));
+ const half=soundLabSamples("cue","a",{...shifted,cue:50});
+ for(let i=0;i<pcm.length;i++)assert.ok(Math.abs((half[i]??0)*2-(pcm[i]??0))<=1);
+ const bytes=soundLabWav("cue","a",shifted), view=new DataView(bytes.buffer);
+ for(let i=0;i<pcm.length;i++)assert.equal(view.getInt16(44+i*2,true),pcm[i]);
+ assert.deepEqual(normalizeSoundLabMix({steps:-20,breath:Infinity,cue:200,cueStartMs:5000}),{steps:0,breath:0,cue:100,cueStartMs:3200});
 });
