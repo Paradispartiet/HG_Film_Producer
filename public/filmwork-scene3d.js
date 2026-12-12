@@ -143,21 +143,36 @@ vec3 normalAt(vec3 p){
  vec3 n=a*scene(p+e*a).x+b*scene(p+e*b).x+c*scene(p+e*c).x+d*scene(p+e*d).x;
  return n/max(length(n),.000001);
 }
-float shadowAt(vec3 p,vec3 l,float distanceToLight){
- // Trace from a normal-biased surface; estimate the penumbra between steps.
- // Never use the surface's own initial distance as an occluder.
- float t=.045,vis=1.,previous=.10;
- for(int i=0;i<30;i++){
-  if(t>=distanceToLight-.025)break;
-  float h=scene(p+l*t).x;
-  if(h<.0008){return softness<.5?.08:clamp(vis*.45,.08,.45);}
-  float y=h*h/(2.*max(previous,.001));
-  float d=sqrt(max(0.,h*h-y*y));
-  if(t>.075)vis=min(vis,mix(40.,8.,softness)*d/max(.025,t-y));
-  previous=h;
-  t+=clamp(h*.75,.012,.32);
+float traceLight(vec3 origin,vec3 lamp,float soft){
+ vec3 delta=lamp-origin;
+ float limit=length(delta);
+ vec3 ray=delta/max(limit,.001);
+ float t=.045,clearance=1.;
+ for(int i=0;i<48;i++){
+  if(t>=limit-.025)break;
+  float h=scene(origin+ray*t).x;
+  // A hit has one consistent result. Do not return a different shade depending
+  // on the iteration at which the marcher encountered the same surface.
+  if(h<.0008)return .08;
+  if(soft>.5&&t>.085)clearance=min(clearance,clamp(12.*h/t,0.,1.));
+  t+=clamp(h*.85,.012,.40);
  }
- return mix(.08,1.,smoothstep(0.,1.,clamp(vis,0.,1.)));
+ return soft>.5?mix(.08,1.,smoothstep(0.,1.,clearance)):1.;
+}
+float shadowAt(vec3 origin,vec3 lamp){
+ if(softness<.5)return traceLight(origin,lamp,0.);
+ // Approximate an extended emitter with symmetric samples. No random noise
+ // or previous-step penumbra calculation, so motion remains deterministic.
+ vec3 axis=normalize(lamp-origin);
+ vec3 tangent=normalize(cross(axis,abs(axis.y)>.95?vec3(1.,0.,0.):vec3(0.,1.,0.)));
+ vec3 bitangent=cross(axis,tangent);
+ float radius=.17;
+ float visibility=traceLight(origin,lamp,1.)*.40;
+ visibility+=traceLight(origin,lamp+tangent*radius,1.)*.15;
+ visibility+=traceLight(origin,lamp-tangent*radius,1.)*.15;
+ visibility+=traceLight(origin,lamp+bitangent*radius,1.)*.15;
+ visibility+=traceLight(origin,lamp-bitangent*radius,1.)*.15;
+ return clamp(visibility,.08,1.);
 }
 float contactOcclusion(vec3 p,vec3 n){
  float occ=0.,weight=1.;
@@ -251,7 +266,7 @@ void main(){
   float ndl=clamp(dot(n,light),-1.,1.);
   float wrap=.24*softness;
   float diffuse=clamp((ndl+wrap)/(1.+wrap),0.,1.);
-  float sh=diffuse>.005?shadowAt(p+n*.018,light,distanceToLight):1.;
+  float sh=diffuse>.005?shadowAt(p+n*.025,lamp):1.;
   vec3 base=colorAt(h.y,p);
   vec3 lightColor=environment<.5?vec3(1.,.79,.58):environment<1.5?vec3(1.,.72,.42):vec3(.64,.83,1.);
   float strength=(.15+2.2*power)*lampFalloff(distanceToLight);
