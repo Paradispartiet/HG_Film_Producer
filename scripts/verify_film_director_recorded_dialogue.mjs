@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {normalizeRecording,recordingWindow,createRecordedDialogue,decodeRecording,MAX_DIALOGUE_BYTES} from "../public/filmwork-director-recorded-dialogue.mjs";
+const r={buffer:{duration:10},offset:3,level:.7};
+assert.deepEqual(recordingWindow(r,0,8),{delay:3,sourceOffset:0,duration:5,level:.7});
+assert.deepEqual(recordingWindow(r,5,20),{delay:0,sourceOffset:2,duration:8,level:.7});
+assert.equal(recordingWindow(r,13,20),null);assert.equal(recordingWindow({...r,mute:true},0,20),null);assert.equal(recordingWindow(r,0,3),null);
+assert.deepEqual(normalizeRecording({offset:-1,level:99}),{offset:0,level:1,mute:false});
+const calls=[],gains=[];const ctx={currentTime:100,destination:{},createBufferSource(){return {connect(){},disconnect(){},start(...v){calls.push(v)},stop(){calls.push("stop")}}},createGain(){const g={gain:{value:0},connect(){},disconnect(){}};gains.push(g);return g;}};
+const mixer=createRecordedDialogue(ctx);mixer.start([r,{buffer:{duration:2},offset:0,level:1}],1,8,.5);assert.deepEqual(calls,[[102,0,5],[100,1,1]]);assert.equal(gains[0].gain.value,.35);assert.equal(gains[1].gain.value,.5);mixer.stop();assert.deepEqual(calls.slice(2),["stop","stop"]);
+const buf={duration:2};assert.equal(await decodeRecording({size:12,arrayBuffer:async()=>new ArrayBuffer(12)},{decodeAudioData:async()=>buf}),buf);
+await assert.rejects(()=>decodeRecording({size:MAX_DIALOGUE_BYTES+1},{}));
+await assert.rejects(()=>decodeRecording({size:12,arrayBuffer:async()=>new ArrayBuffer(12)},{decodeAudioData:async()=>({duration:481})}));
+console.log("PASS recorded dialogue offsets, trimming, gains, cancellation and file bounds");

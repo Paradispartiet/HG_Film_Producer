@@ -47,8 +47,8 @@ on:
       - '.github/workflows/filmwork-game-browser.yml'
   workflow_dispatch:
 concurrency:
-  group: filmwork-game-preview-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: filmwork-game-preview-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -102,6 +102,7 @@ jobs:
       - run: node scripts/verify_film_director_capture.mjs
       - run: node scripts/verify_film_director_export.mjs
       - run: node scripts/verify_film_director_production.mjs
+      - run: node scripts/verify_film_director_recorded_dialogue.mjs
       - run: npm ci
       - run: npm run build:ui
       - run: pip install playwright==1.51.0
@@ -123,6 +124,7 @@ jobs:
           director_status=0
           export_status=0
           production_hub_status=0
+          recorded_dialogue_status=0
           python scripts/verify_film_studio_hub.py || hub_status=$?
           python scripts/verify_film_editing_room.py || editing_status=$?
           python scripts/verify_film_sound_room.py || sound_status=$?
@@ -134,7 +136,8 @@ jobs:
           python scripts/verify_film_director.py || director_status=$?
           python scripts/verify_film_director_export.py || export_status=$?
           python scripts/verify_film_director_production.py || production_hub_status=$?
-          test "$hub_status" -eq 0 && test "$editing_status" -eq 0 && test "$sound_status" -eq 0 && test "$production_status" -eq 0 && test "$portfolio_status" -eq 0 && test "$actor_status" -eq 0 && test "$review_status" -eq 0 && test "$casting_status" -eq 0 && test "$director_status" -eq 0 && test "$export_status" -eq 0 && test "$production_hub_status" -eq 0
+          python scripts/verify_film_director_recorded_dialogue.py || recorded_dialogue_status=$?
+          test "$hub_status" -eq 0 && test "$editing_status" -eq 0 && test "$sound_status" -eq 0 && test "$production_status" -eq 0 && test "$portfolio_status" -eq 0 && test "$actor_status" -eq 0 && test "$review_status" -eq 0 && test "$casting_status" -eq 0 && test "$director_status" -eq 0 && test "$export_status" -eq 0 && test "$production_hub_status" -eq 0 && test "$recorded_dialogue_status" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:

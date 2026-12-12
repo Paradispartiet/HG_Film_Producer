@@ -14,7 +14,7 @@ assert.equal(productionStatus(db,deps).next,"editing");
 const clips=[{id:"one",source:take.id,start:0,end:4}];
 db.setItem("filmwork-editing-pilot-v1",JSON.stringify(clips));
 assert.equal(productionStatus(db,deps).next,"sound");
-const mix=deps.sound.defaults();db.setItem("filmwork-sound-pilot-v1",JSON.stringify(mix));
+const mix=deps.sound.defaults();db.setItem("filmwork-screening-v1",deps.portfolio.signature(clips,[take],mix));assert.equal(productionStatus(db,deps).screened,true);assert.equal(productionStatus(db,deps).next,"cinema");db.data.delete("filmwork-screening-v1");db.setItem("filmwork-sound-pilot-v1",JSON.stringify(mix));
 const before=JSON.stringify([...db.data]);let s=productionStatus(db,deps);assert.equal(s.next,"cinema");assert.equal(s.duration,4);assert.equal(s.ownClips,1);assert.equal(s.screened,false);assert.equal(JSON.stringify([...db.data]),before);
 db.setItem("filmwork-screening-v1",deps.portfolio.signature(clips,[take],mix));assert.equal(productionStatus(db,deps).screened,true);
 db.setItem("filmwork-editing-pilot-v1","invalid");assert.equal(productionStatus(db,deps).next,"review");assert.equal(db.getItem("filmwork-editing-pilot-v1"),"invalid");
