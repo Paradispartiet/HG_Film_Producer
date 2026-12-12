@@ -4,7 +4,7 @@
 const tracks=Object.freeze(["room","pulse","effect"]);
 const defaults=()=>({room:{level:.55,mute:false},pulse:{level:.3,mute:true},effect:{level:.65,mute:false},cue:2,master:.65});
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
-function normalize(input){const d=defaults(),o=input&&typeof input==="object"?input:{};for(const k of tracks){const t=o[k];if(t&&typeof t==="object"){if(Number.isFinite(t.level))d[k].level=clamp(t.level,0,1);if(typeof t.mute==="boolean")d[k].mute=t.mute;}}if(Number.isFinite(o.cue))d.cue=clamp(o.cue,0,36);if(Number.isFinite(o.master))d.master=clamp(o.master,0,1);return d;}
+function normalize(input){const d=defaults(),o=input&&typeof input==="object"?input:{};for(const k of tracks){const t=o[k];if(t&&typeof t==="object"){if(Number.isFinite(t.level))d[k].level=clamp(t.level,0,1);if(typeof t.mute==="boolean")d[k].mute=t.mute;}}if(Number.isFinite(o.cue))d.cue=clamp(o.cue,0,480);if(Number.isFinite(o.master))d.master=clamp(o.master,0,1);return d;}
 function gains(input,solo=null){const m=normalize(input);return Object.fromEntries(tracks.map(k=>[k,(m[k].mute||(solo&&solo!==k)?0:m[k].level)*m.master*.28]));}
 function cueOffset(cue,start,end){return cue>=start&&cue<end?cue-start:null;}
 function createAudio(ctx){

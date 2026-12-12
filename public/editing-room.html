@@ -62,10 +62,26 @@ function setupMix(){document.title="Lydstudioet · FilmWork";el("roomTitle").tex
  mix.cue=Math.min(mix.cue,m.duration(clips));el("master").addEventListener("input",()=>{mix.master=Number(el("master").value)/100;updateMix();});el("cue").addEventListener("input",()=>{mix.cue=Number(el("cue").value);updateMix();audio?.reschedule();});el("allMute").addEventListener("click",()=>{for(const k of sound.tracks)mix[k].mute=true;solo=null;updateMix();});el("resetMix").addEventListener("click",()=>{mix=sound.defaults();mix.cue=Math.min(mix.cue,m.duration(clips));solo=null;updateMix();audio?.reschedule();});renderMix();}
 function save(){if(storageBlocked)return;try{localStorage.setItem(key,JSON.stringify(clips));el("saved").textContent="Lagret på enheten";}catch{el("saved").textContent="Ikke lagret";}}
 function stop(){fullScreening=false;screeningAudio=false;playGeneration++;audio?.stop();if(raf)cancelAnimationFrame(raf);raf=0;playing=false;el("play").textContent="Spill av";}
+function needsDirector(){return clips.some(c=>m.sources.find(s=>s.id===c.source)?.director);}
+function ensureDirector(){
+ if(directorFailed)return Promise.resolve(false);
+ if(directorEngine)return Promise.resolve(true);
+ if(!directorLoading){
+  directorLoading=Promise.all([import("./filmwork-actor3d.mjs"),import("./filmwork-director-capture.mjs"),import("./filmwork-director-timeline.mjs")]).then(async([actor,capture,timeline])=>{
+   directorModule={capture,timeline};directorEngine=await actor.create(el("directorScene"),{expanded:true});return true;
+  }).catch(()=>{directorFailed=true;return false;}).finally(()=>{directorLoading=null;});
+ }
+ return directorLoading;
+}
 function showDirector(source,pos,still){
  el("scene").hidden=true;el("fallback").hidden=true;el("directorScene").hidden=false;el("directorCaption").hidden=true;
- if(!directorEngine){el("modeLabel").textContent=directorFailed?"Regiscene utilgjengelig":"Laster regiscene";if(!directorLoading&&!directorFailed){directorLoading=Promise.all([import("./filmwork-actor3d.mjs"),import("./filmwork-director-capture.mjs"),import("./filmwork-director-timeline.mjs")]).then(async([actor,capture,timeline])=>{directorModule={capture,timeline};directorEngine=await actor.create(el("directorScene"),{expanded:true});}).then(()=>{directorLoading=null;render();}).catch(()=>{directorFailed=true;directorLoading=null;stop();render();});}el("play").disabled=true;return;}
- try{let compiled=directorCache.get(source.id);if(!compiled){compiled=directorModule.timeline.compileScene(source.director.scene);if(compiled.duration!==source.director.duration)throw Error("Opptakslengde stemmer ikke");directorCache.set(source.id,compiled);}const recipe=directorModule.capture.directorRecipe(compiled,pos.sourceTime);directorEngine.draw(recipe,{playback:playing&&!still});directorLast=directorEngine.info().last;const f=recipe.directorFrame;el("directorCaption").textContent=f.text?f.speaking+": "+f.text:"";el("directorCaption").hidden=!f.text;el("modeLabel").textContent="Regi · 3D";}catch{directorFailed=true;stop();el("modeLabel").textContent="Regiscene utilgjengelig";el("play").disabled=true;}
+ if(!directorEngine||directorFailed){el("modeLabel").textContent=directorFailed?"Regiscene utilgjengelig":"Laster regiscene";el("play").disabled=true;return;}
+ try{
+  let compiled=directorCache.get(source.id);if(!compiled){compiled=directorModule.timeline.compileScene(source.director.scene);if(compiled.duration!==source.director.duration)throw Error("Opptakslengde stemmer ikke");directorCache.set(source.id,compiled);}
+  const recipe=directorModule.capture.directorRecipe(compiled,pos.sourceTime,{animate:!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches});
+  directorEngine.draw(recipe,{playback:playing&&!still});directorLast=directorEngine.info().last;
+  const f=recipe.directorFrame;el("directorCaption").textContent=f.text?f.speaking+": "+f.text:"";el("directorCaption").hidden=!f.text;el("modeLabel").textContent="Regi · 3D";
+ }catch{directorFailed=true;stop();el("directorScene").hidden=true;el("modeLabel").textContent="Regiscene utilgjengelig";el("play").disabled=true;}
 }
 function useFallback(){engine=null;el("scene").hidden=true;el("fallback").hidden=false;el("modeLabel").textContent="2D-skisse";}
 try{engine=window.FilmWorkScene3D.create(el("scene"));}catch{useFallback();}
@@ -82,7 +98,7 @@ function preview(still=false){
  if(!pos){el("shotLabel").textContent="Ingen klipp";const c=el("fallback");c.getContext("2d").clearRect(0,0,c.width,c.height);if(engine){el("scene").hidden=true;el("fallback").hidden=false;}return;}
  const source=m.sources.find(s=>s.id===pos.clip.source);el("shotLabel").textContent=source.label+" · "+fmt(pos.sourceTime)+" s";
  if(source.director){showDirector(source,pos,still);return;}
- el("modeLabel").textContent=engine?"3D":"2D-skisse";el("play").disabled=!clips.length;
+ el("modeLabel").textContent=engine?"3D":"2D-skisse";
  if(engine){el("scene").hidden=false;el("fallback").hidden=true;try{engine.draw({environment:0,direction:0,softness:1,fillLight:.6,power:.75,...source,time:pos.sourceTime/6},{playback:playing&&!still});}catch{useFallback();sketch(source,pos.sourceTime);}}
  else sketch(source,pos.sourceTime);
 }
@@ -96,6 +112,8 @@ function render(){
  for(const b of document.querySelectorAll("[data-add]"))b.disabled=clips.length>=m.LIMIT;el("addTake").disabled=clips.length>=m.LIMIT||!takes.length;el("play").disabled=!clips.length;el("seek").disabled=!clips.length;
  el("hint").textContent=clips.length?"Velg et klipp. Endre inn- og utpunkt eller rekkefølgen. Spill deretter av scenen.":"Legg til et opptak for å starte klippingen.";
  if(storageBlocked&&!archivedFilm){for(const b of document.querySelectorAll(".workspace button,.workspace input,.workspace select"))b.disabled=true;el("hint").textContent="Et lagret opptak mangler, eller prosjektet kan ikke leses. Ingen lagrede data er overskrevet.";el("audioStatus").textContent="Prosjektet kan ikke leses. Lagring er sperret.";}time=Math.min(time,m.duration(clips));preview();
+ if(needsDirector()&&!directorEngine&&!directorFailed&&!directorLoading){el("play").disabled=true;ensureDirector().then(()=>render());}
+ if(needsDirector()&&(directorLoading||directorFailed)){el("play").disabled=true;el("hint").textContent=directorFailed?"Regiscenen kunne ikke lastes. Fjern regiklippet for å spille øvrige opptak.":"Laster regiscener før avspilling.";if(cinemaMode)el("cinemaStatus").textContent=directorFailed?"Regiscene utilgjengelig.":"Laster regiscener …";if(soundMode)el("audioStatus").textContent=directorFailed?"Regiscene utilgjengelig.":"Laster regiscener …";}
 }
 function change(next){if(storageBlocked)return;stop();clips=next;if(!clips.some(c=>c.id===selected))selected=clips[0]?.id??null;seekSelected();save();render();}
 function addSource(source){if(clips.length>=m.LIMIT||!m.sources.some(s=>s.id===source))return;let id;do{id="clip-"+Date.now()+"-"+(++nextId);}while(clips.some(c=>c.id===id));selected=id;change(m.add(clips,source,id));}
@@ -108,7 +126,7 @@ el("left").addEventListener("click",()=>change(m.move(clips,selected,-1)));el("r
 el("reset").addEventListener("click",()=>{selected="a";change(m.initial());});
 el("seek").addEventListener("input",()=>{stop();time=Number(el("seek").value);preview();});
 function tick(now){if(!playing)return;time=Math.min(m.duration(clips),startTime+(now-started)/1000);if(now-lastFrame>=66||time>=m.duration(clips)){lastFrame=now;preview();}if(time>=m.duration(clips)){markScreened();stop();preview(true);return;}raf=requestAnimationFrame(tick);}
-el("play").addEventListener("click",async()=>{if(playing){stop();preview(true);return;}if(!clips.length)return;if(clips.some(c=>m.sources.find(s=>s.id===c.source)?.director)&&!directorEngine){const c=clips.find(c=>m.sources.find(s=>s.id===c.source)?.director);selected=c.id;seekSelected();render();return;}if(time>=m.duration(clips))time=0;fullScreening=cinemaMode&&time===0;screeningAudio=false;playing=true;const generation=++playGeneration;el("play").textContent="Pause";
+el("play").addEventListener("click",async()=>{if(playing){stop();preview(true);return;}if(!clips.length)return;if(needsDirector()&&(!directorEngine||directorFailed))return;if(time>=m.duration(clips))time=0;fullScreening=cinemaMode&&time===0;screeningAudio=false;playing=true;const generation=++playGeneration;el("play").textContent="Pause";
  if(soundMode||cinemaMode){try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error("No Web Audio");ctx=ctx||new Audio();await ctx.resume();if(generation!==playGeneration||!playing)return;audio=audio||sound.createAudio(ctx);audio.start(time,m.duration(clips),mix,solo);screeningAudio=true;el(cinemaMode?"cinemaStatus":"audioStatus").textContent="Lydmiksen spilles av.";}catch{el(cinemaMode?"cinemaStatus":"audioStatus").textContent="Lyd utilgjengelig. Bildet kan fortsatt spilles av.";}}
  if(generation!==playGeneration||!playing)return;startTime=time;started=performance.now();lastFrame=-1;raf=requestAnimationFrame(tick);});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});window.addEventListener("pagehide",()=>{stop();directorEngine?.dispose();});window.FilmWorkEditorInfo=()=>({clips:clips.map(c=>({...c})),duration:m.duration(clips),directorReady:!!directorEngine,directorLast,source:m.locate(clips,time)?.clip.source||null});

@@ -1,4 +1,4 @@
-/* A take is an immutable six-second virtual scene recipe, not a video file. */
+/* Takes are immutable virtual scene recipes (legacy 6s or director 2–80s), not video files. */
 (function(root){
 "use strict";
 const KEY="filmwork-takes-v1",LIMIT=24;
