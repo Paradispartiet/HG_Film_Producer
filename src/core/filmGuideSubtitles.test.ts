@@ -104,3 +104,15 @@ test("10.4 first Lumiere edition is dialogue-free without invented intertitle la
   assert.equal(getFilmGuideLanguageFlags([first]).intertitles, false);
   assert.equal(getFilmGuideLanguageFlags([first]).freeNorwegianIntertitles, false);
 });
+
+test("10.5 Atlantis archive screening does not establish online language availability", () => {
+  const entries = getViewingEntries("scenario_atlantis_1913", "Atlantis", 1913, "no");
+  const screening = entries.find(s => s.provider === "National Film Institute Hungary / Danish Film Institute");
+  assert.ok(screening);
+  assert.deepEqual(screening.intertitleLanguages, ["da", "en"]);
+  const flags = getFilmGuideLanguageFlags([screening]);
+  assert.equal(flags.intertitles, true);
+  assert.equal(flags.norwegianIntertitles, false);
+  assert.equal(flags.freeDialogueFree, false);
+  assert.equal(flags.freeNorwegianIntertitles, false);
+});
