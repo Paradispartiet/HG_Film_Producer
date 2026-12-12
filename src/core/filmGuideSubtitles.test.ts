@@ -53,7 +53,7 @@ test("intertitle language is not a subtitle track and cannot transfer across edi
   assert.equal(flags.freeDialogueFree,true);
   assert.equal(getFilmGuideSubtitleFlags([silent,screening],[]).subtitles,false);
   assert.equal(getFilmGuideLanguageFlags([{...silent,intertitleLanguages:["nn"]}]).freeNorwegianIntertitles,true);
-  assert.equal(getFilmGuideLanguageFlags([{...silent,languageEvidenceUrl:undefined}]).dialogueFree,false);
+  assert.equal(getFilmGuideLanguageFlags([{...source, dialogueFree:true, intertitleLanguages:["en"]}]).dialogueFree,false);
 });
 test("real editions retain separate language evidence", () => {
   const flow = getViewingEntries("scenario_flow_2024","Flow",2024,"no");
