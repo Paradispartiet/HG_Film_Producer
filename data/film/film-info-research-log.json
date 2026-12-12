@@ -5717,6 +5717,181 @@
         "https://www.netflix.com/no/title/81127997"
       ],
       "note": "Norwegian Netflix title page lists subscription and Norwegian subtitles; no free offer shown."
+    },
+    {
+      "id": "scenario_emilia_perez_2024",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/film/196354",
+        "https://filmsok.no/film/emilia-perez-2024/",
+        "https://www.playpilot.com/no/movie/emilia-p%C3%A9rez-pptigpAqz/"
+      ],
+      "note": "Direct Filmoteket page matches director, year and 132 min and Norway-only playback. Norwegian guide lists Filmoteket and Cineast; direct Cineast loan and Filmoteket account playback not verified."
+    },
+    {
+      "id": "scenario_nitram_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmsok.no/film/nitram-2021/",
+        "https://tvguide.vg.no/film/nitram"
+      ],
+      "note": "Two Norwegian guides list Filmoteket for Justin Kurzel's 112-minute 2021 film. Direct loan page not retrieved."
+    },
+    {
+      "id": "scenario_all_the_beauty_and_the_bloodshed_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tvguide-web.lab.vg.no/film/all-the-beauty-and-the-bloodshed"
+      ],
+      "note": "VG lists Filmoteket for Laura Poitras documentary; direct loan page not retrieved."
+    },
+    {
+      "id": "scenario_all_quiet_on_the_western_front_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/no-en/title/81260280"
+      ],
+      "note": "Norwegian Netflix catalogue lists subscription and Norwegian subtitles; no free offer shown."
+    },
+    {
+      "id": "scenario_guillermo_del_toros_pinocchio_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/no/title/80218455"
+      ],
+      "note": "Norwegian Netflix title page lists subscription, Norwegian audio and subtitles; no free offer shown."
+    },
+    {
+      "id": "scenario_atlantics_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/no-en/title/81082007"
+      ],
+      "note": "Norwegian Netflix title page lists Norwegian subtitles; no free offer shown."
+    },
+    {
+      "id": "scenario_the_disciple_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/no-en/title/81387783"
+      ],
+      "note": "Netflix lists 2021 release, matching Chaitanya Tamhane film premiered 2020, Aditya Modak and Marathi audio; Norwegian subtitles listed, no free offer shown."
+    },
+    {
+      "id": "scenario_kpop_demon_hunters_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/no-en/title/81498621"
+      ],
+      "note": "Correct 2025 feature rather than 2026 series; Norwegian audio and subtitles listed; no free offer shown."
+    },
+    {
+      "id": "scenario_wolfwalkers_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tv.apple.com/no/movie/wolfwalkers/umc.cmc.amuoq00hqelfi98j0gvg641x",
+        "https://sofatid.no/t/film/441130"
+      ],
+      "note": "Norwegian Apple page offers paid subscription after trial; trial excluded from free routes. Norwegian guide explicitly denies free availability."
+    },
+    {
+      "id": "scenario_stars_at_noon_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://viaplay.no/store/stars-at-noon-2022",
+        "https://tvguide-web.lab.vg.no/film/stars-at-noon"
+      ],
+      "note": "Viaplay lists NOK 49 rental, NOK 69 purchase and Norwegian subtitles; VG lists paid offers only."
+    },
+    {
+      "id": "scenario_bad_luck_banging_or_loony_porn_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tvguide.vg.no/film/bad-luck-banging-or-looney-porn"
+      ],
+      "note": "VG lists SF Anytime rental only; no free offer shown."
+    },
+    {
+      "id": "scenario_the_house_that_jack_built_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmsok.no/film/the-house-that-jack-built-2018/",
+        "https://sofatid.no/t/film/398173"
+      ],
+      "note": "Norwegian guides list subscriptions and rentals; Sofatid explicitly denies free offer."
+    },
+    {
+      "id": "scenario_coda_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://sofatid.no/t/film/776503"
+      ],
+      "note": "Norwegian guide lists Viaplay and Strim subscriptions and rentals; explicitly denies free."
+    },
+    {
+      "id": "scenario_the_room_next_door_2024",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://viaplay.no/store/the-room-next-door-2024",
+        "https://tvguide.vg.no/film/the-room-next-door"
+      ],
+      "note": "Viaplay lists NOK 59 rental, NOK 109 purchase and Norwegian subtitles; VG lists Netflix and paid routes, no free shown."
     }
   ]
 }
