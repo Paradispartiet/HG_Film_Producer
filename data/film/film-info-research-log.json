@@ -3748,6 +3748,467 @@
         "https://sofatid.no/t/film/862"
       ],
       "note": "Norwegian title guide explicitly reports no free access. Existing registered paid route retained; not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_troll_hunter_2010",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://www.playpilot.com/no/movie/trolljegeren-pptiEYU/",
+        "https://filmsok.no/film/trolljegeren-2010/"
+      ],
+      "note": "Two Norwegian guides list paid routes only. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_45_years_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://web.playpilot.com/no/movie/45-years-pptiuCl/",
+        "https://viaplay.no/store/45-ar-2015"
+      ],
+      "note": "PlayPilot Norway lists Cineast free; direct library URL not obtained. Viaplay rental 49 NOK with Norwegian subtitles. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_mommy_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://www.playpilot.com/no/movie/mommy-pptiuBt/",
+        "https://tvguide.vg.no/program/mamma"
+      ],
+      "note": "PlayPilot lists Rakuten free; VG lists Rakuten paid. Direct Norwegian free offer not obtained; runtime differs (138 vs 132 minutes). Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_hunt_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/103663",
+        "https://www.playpilot.com/no/movie/jakten-ppti9CS/"
+      ],
+      "note": "Norway guides list paid routes for Vinterberg film, not 1959 Norwegian film. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_celebration_1998",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://www.playpilot.com/no/movie/festen-pptiP4b/",
+        "https://filmsok.no/film/festen-1998/"
+      ],
+      "note": "Norway guides list paid routes. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_adam_s_apples_2005",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://www.playpilot.com/no/movie/adams-epler-pptiiDD/",
+        "https://filmsok.no/film/adams-epler-2005/"
+      ],
+      "note": "Two Norway guides list paid routes. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_a_somewhat_gentle_man_2010",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://www.playpilot.com/no/movie/en-ganske-snill-mann-pptiDgF/"
+      ],
+      "note": "Guide lists Cineast free in Norway; outgoing title-specific link blocked. Direct lending URL unresolved. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_dheepan_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://filmsok.no/film/dheepan-2015/",
+        "https://tvguide-web.lab.vg.no/film/dheepan",
+        "https://watch.plex.tv/no/movie/dheepan"
+      ],
+      "note": "Norwegian guides list rental only; Plex localized page lists USD purchases, not confirmed Norwegian free playback. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_i_daniel_blake_2016",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://streampassport.com/movie/i-daniel-blake-2016/no",
+        "https://www.flickatlas.com/title/tt5168192/i-daniel-blake",
+        "https://europeanscreen.com/titles/i-daniel-blake/",
+        "https://tvguide.vg.no/program/i-daniel-blake"
+      ],
+      "note": "Regional guides list Norway Cineasterna and Pluto TV; VG lists paid only. Direct provider entitlement unresolved. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_cold_war_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://streampassport.com/movie/cold-war-2018/no",
+        "https://tvguide-web.lab.vg.no/film/cold-war",
+        "https://www.primevideo.com/-/nb/detail/0NZ8XB1JHSLBPT6T6280XDJXF0"
+      ],
+      "note": "Regional guide lists Cineasterna, Pluto TV and Rakuten; VG paid only. Prime main version unavailable, alternate free claim unverified. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_hateful_eight_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://tvguide.vg.no/film/the-hateful-eight",
+        "https://semerfilm.no/movie/273248",
+        "https://wherefree.online/movie/273248-the-hateful-eight/norway",
+        "https://streama.cineasterna.se/film/the-hateful-eight/"
+      ],
+      "note": "Multiple Norway guides list Filmoteket and Cineasterna free; Swedish provider exact title page corroborates identity, not Norway rights. Direct Norwegian library URL unresolved. Editions differ (168 vs 188 min). Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_room_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://www.playpilot.com/no/movie/room-pptiifzi/",
+        "https://semerfilm.no/movie/264644"
+      ],
+      "note": "Norway guides list rental/purchase only. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_blue_jasmine_2013",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://tvguide.vg.no/film/blue-jasmine"
+      ],
+      "note": "VG lists paid subscription and rentals only. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_lobster_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/254320"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_oppenheimer_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/872585"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_barbie_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/346698"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_dune_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/438631"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_get_out_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/419430"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_goodfellas_1990",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/769"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_gravity_2013",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/49047"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_revenant_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/281957"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_collateral_2004",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/1538"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_zodiac_2007",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/1949"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_big_lebowski_1998",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/115"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_lost_in_translation_2003",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/153"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_no_country_for_old_men_2007",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/6977"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_groundhog_day_1993",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/137"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_fargo_1996",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/275"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_mad_max_fury_road_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/76341"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_tenet_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/577922"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_top_gun_maverick_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/361743"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_district_9_2009",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/17654"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_before_sunrise_1995",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/76"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_before_sunset_2004",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/80"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_favourite_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/375262"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_lighthouse_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/503919"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
+    },
+    {
+      "id": "scenario_the_game_1997",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/2649"
+      ],
+      "note": "Norwegian title guide explicitly reports no free offer; paid options listed. Existing paid registration retained; limited check, not a comprehensive absence finding."
     }
   ]
 }
