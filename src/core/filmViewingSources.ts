@@ -1,4 +1,5 @@
 import type { FilmAffiliateMarket } from "./filmInfoAffiliate.js";
+import { canonicalFilmInfoId } from "./filmInfoRegistry.js";
 
 export type ArchiveFilm = { readonly id?: string; readonly title: string; readonly year: number; readonly provider: string; readonly url: string; readonly market?: FilmAffiliateMarket; readonly edition?: string; readonly kind?: "archive" | "library" | "excerpt" | "unconfirmed" | "official" | "ad-supported"; readonly reviewedOn?: string; readonly norwegianSubtitlesListed?: boolean; readonly catalogueOnly?: boolean; readonly access?: "paid" | "institution" | "screening" | "cinema" | "subscription" };
 export const filmViewingSources: readonly ArchiveFilm[] = [
@@ -409,7 +410,7 @@ function normalize(title: string) {
 }
 
 export function getViewingEntries(filmId: string, title: string, year: number, market: FilmAffiliateMarket) {
-  return filmViewingSources.filter(film => film.year === year && (film.id ? film.id === filmId : normalize(film.title) === normalize(title)) && (!film.market || film.market === market));
+  return filmViewingSources.filter(film => film.year === year && (film.id ? canonicalFilmInfoId(film.id) === canonicalFilmInfoId(filmId) : normalize(film.title) === normalize(title)) && (!film.market || film.market === market));
 }
 
 export function getFilmArchiveEntries(filmId: string, title: string, year: number, market: FilmAffiliateMarket) {
