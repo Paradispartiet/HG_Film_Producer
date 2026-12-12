@@ -1,0 +1,175 @@
+name: FilmWork game browser preview
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'public/lighting-game.html'
+      - 'public/filmwork-scene3d.js'
+      - 'public/filmwork-editing.js'
+      - 'public/filmwork-sound.js'
+      - 'public/filmwork-takes.js'
+      - 'public/filmwork-portfolio.js'
+      - 'public/studio-portfolio.html'
+      - 'scripts/verify_film_portfolio.py'
+      - 'scripts/verify_film_studio_storage.mjs'
+      - 'scripts/verify_film_production_flow.py'
+      - 'scripts/verify_film_sound_room.py'
+      - 'public/editing-room.html'
+      - 'scripts/verify_film_editing_room.py'
+      - 'scripts/verify_lighting_game_browser.py'
+      - 'scripts/verify_film_visual_matrix.py'
+      - 'scripts/verify_film_actor_asset.mjs'
+      - 'scripts/verify_film_actor_import.mjs'
+      - 'scripts/build_film_actor.mjs'
+      - 'scripts/verify_film_actor_browser.py'
+      - 'public/filmwork-actor3d.mjs'
+      - 'public/filmwork-actor-*.mjs'
+      - 'scripts/verify_film_actor_face.mjs'
+      - 'scripts/verify_film_actor_duet.mjs'
+      - 'scripts/verify_film_actor_catalog.mjs'
+      - 'scripts/verify_film_actor_assets.mjs'
+      - 'scripts/verify_film_actor_wardrobe.mjs'
+      - 'scripts/verify_film_actor_skin_visibility.mjs'
+      - 'scripts/verify_film_actor_geometry_audit.mjs'
+      - 'scripts/verify_film_actor_mouth_transfer.mjs'
+      - 'scripts/verify_film_live_dialogue.mjs'
+      - 'scripts/verify_film_actor_gesture.mjs'
+      - 'scripts/verify_film_actor_locomotion.mjs'
+      - 'scripts/verify_film_actor_review.py'
+      - 'scripts/verify_film_expanded_cast.py'
+      - 'public/actor-review.html'
+      - 'public/director-studio.html'
+      - 'public/production-studio.html'
+      - 'public/filmwork-director*.mjs'
+      - 'scripts/verify_film_director*'
+      - 'public/actors/**'
+      - 'public/vendor/three-r180/**'
+      - 'scripts/verify_film_studio_hub.py'
+      - 'src/ui/components/FilmStudioHub.tsx'
+      - 'src/ui/components/filmStudioHub.css'
+      - 'src/ui/components/LandingScreen.tsx'
+      - '.github/workflows/filmwork-game-browser.yml'
+  workflow_dispatch:
+concurrency:
+  group: filmwork-game-preview-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  browser-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: |
+          visual_status=0
+          gameplay_status=0
+          python scripts/verify_film_visual_matrix.py || visual_status=$?
+          python scripts/verify_lighting_game_browser.py || gameplay_status=$?
+          test "$visual_status" -eq 0 && test "$gameplay_status" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: filmwork-game-screenshots
+          path: lighting-game-browser-artifacts/
+          if-no-files-found: ignore
+  studio-hub:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node scripts/verify_film_studio_storage.mjs
+      - run: node scripts/verify_film_actor_asset.mjs --self-test
+      - run: node scripts/verify_film_actor_import.mjs
+      - run: node scripts/verify_film_actor_face.mjs
+      - run: node scripts/verify_film_actor_duet.mjs
+      - run: node scripts/verify_film_actor_catalog.mjs
+      - run: node scripts/verify_film_actor_assets.mjs
+      - run: node scripts/verify_film_actor_wardrobe.mjs
+      - run: node scripts/verify_film_actor_skin_visibility.mjs
+      - run: node scripts/verify_film_actor_geometry_audit.mjs
+      - run: node scripts/verify_film_actor_mouth_transfer.mjs
+      - run: node scripts/verify_film_live_dialogue.mjs
+      - run: node scripts/verify_film_actor_gesture.mjs
+      - run: node scripts/verify_film_actor_locomotion.mjs
+      - run: node scripts/verify_film_director_timeline.mjs
+      - run: node scripts/verify_film_director_camera.mjs
+      - run: node scripts/verify_film_director_look.mjs
+      - run: node scripts/verify_film_director_interaction.mjs
+      - run: node scripts/verify_film_director_sample.mjs
+      - run: node scripts/verify_film_director_scenery.mjs
+      - run: node scripts/verify_film_director_capture.mjs
+      - run: node scripts/verify_film_director_export.mjs
+      - run: node scripts/verify_film_director_frame_export.mjs
+      - run: node scripts/verify_film_director_production.mjs
+      - run: node scripts/verify_film_director_recorded_dialogue.mjs
+      - run: node scripts/verify_film_director_dialogue_library.mjs
+      - run: node scripts/verify_film_director_lipsync.mjs
+      - run: npm ci
+      - run: npm run build:ui
+      - name: Install independent media verifier
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffprobe -version
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/filmwork-preview.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4173/HG_Film_Producer/ >/dev/null; then break; fi
+            sleep 1
+          done
+          hub_status=0
+          editing_status=0
+          sound_status=0
+          production_status=0
+          portfolio_status=0
+          actor_status=0
+          review_status=0
+          casting_status=0
+          director_status=0
+          workspace_status=0
+          sample_status=0
+          fixed_status=0
+          export_status=0
+          production_hub_status=0
+          recorded_dialogue_status=0
+          mic_status=0
+          python scripts/verify_film_studio_hub.py || hub_status=$?
+          python scripts/verify_film_editing_room.py || editing_status=$?
+          python scripts/verify_film_sound_room.py || sound_status=$?
+          python scripts/verify_film_production_flow.py || production_status=$?
+          python scripts/verify_film_portfolio.py || portfolio_status=$?
+          python scripts/verify_film_actor_browser.py || actor_status=$?
+          python scripts/verify_film_actor_review.py || review_status=$?
+          python scripts/verify_film_expanded_cast.py || casting_status=$?
+          python scripts/verify_film_director.py || director_status=$?
+          python scripts/verify_film_director_workspace.py || workspace_status=$?
+          python scripts/verify_film_director_export.py || export_status=$?
+          python scripts/verify_film_director_production.py || production_hub_status=$?
+          python scripts/verify_film_director_recorded_dialogue.py || recorded_dialogue_status=$?
+          python scripts/verify_film_director_microphone.py || mic_status=$?
+          python scripts/verify_film_director_sample.py || sample_status=$?
+          python scripts/verify_film_director_frame_export.py || fixed_status=$?
+          test "$hub_status" -eq 0 && test "$editing_status" -eq 0 && test "$sound_status" -eq 0 && test "$production_status" -eq 0 && test "$portfolio_status" -eq 0 && test "$actor_status" -eq 0 && test "$review_status" -eq 0 && test "$casting_status" -eq 0 && test "$director_status" -eq 0 && test "$workspace_status" -eq 0 && test "$export_status" -eq 0 && test "$production_hub_status" -eq 0 && test "$recorded_dialogue_status" -eq 0 && test "$mic_status" -eq 0 && test "$sample_status" -eq 0 && test "$fixed_status" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: filmwork-studio-hub-screenshots
+          path: lighting-game-browser-artifacts/
+          if-no-files-found: ignore

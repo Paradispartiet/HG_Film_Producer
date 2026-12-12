@@ -1,0 +1,79 @@
+import * as THREE from "three";
+import {GLTFLoader} from "./vendor/three-r180/loaders/GLTFLoader.js";
+import {ACTOR_IDS,loadActorBytes,applyNativeMouth} from "./filmwork-actor-assets.mjs";
+import {prepareTransferredMouth} from "./filmwork-actor-mouth-transfer.mjs";
+import {prepareWardrobe} from "./filmwork-actor-wardrobe.mjs";
+const el=id=>document.getElementById(id);
+const ui={canvas:el("preview"),actor:el("actor"),clip:el("clip"),phase:el("phase"),mouth:el("mouth"),angle:el("angle"),framing:el("framing"),costume:el("costume"),skin:el("skinMode"),diagnostic:el("diagnosticMode"),status:el("status"),play:el("play"),info:el("info")};
+let renderer, current=null, loading=false, generation=0, playing=false, raf=0, lastTime=0;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x202831);
+const camera=new THREE.PerspectiveCamera(35,1,.01,30);
+const clay=new THREE.MeshStandardMaterial({color:0xaaa7a0,roughness:.9,metalness:0,side:THREE.DoubleSide});
+const normals=new THREE.MeshNormalMaterial({side:THREE.DoubleSide});
+const key=new THREE.DirectionalLight(0xffe4d0,3);key.position.set(-2,3,4);scene.add(key);
+const fill=new THREE.DirectionalLight(0xc3d9ff,1.3);fill.position.set(3,2,2);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xffd9a0,2);rim.position.set(0,2,-3);scene.add(rim,new THREE.HemisphereLight(0xe6edff,0x51433a,1.4));
+function release(model){
+ const seen=new Set(),dispose=x=>{if(x&&!seen.has(x)){seen.add(x);x.dispose?.();}};
+ model.traverse(o=>{if(o.isSkinnedMesh)dispose(o.skeleton);if(o.isMesh){dispose(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m))if(v?.isTexture)dispose(v);dispose(m);}}});
+}
+function stop(){playing=false;cancelAnimationFrame(raf);ui.play.textContent="Spill av";ui.play.setAttribute("aria-pressed","false");}
+function removeCurrent(){if(!current)return;current.mixer.stopAllAction();current.mixer.uncacheRoot(current.model);scene.remove(current.model);for(const m of current.unlit.values())m.dispose();release(current.model);current=null;}
+function resize(){if(!renderer)return;const w=Math.max(1,ui.canvas.clientWidth),h=Math.max(1,ui.canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+function draw(){
+ if(!current||!renderer||loading)return;
+ const {model,mixer,clips,head,bounds,height,manifest,meshes}=current;
+ const clip=clips.get(ui.clip.value);if(!clip)return;
+ const phase=Number(ui.phase.value),mouth=Number(ui.mouth.value);
+ mixer.stopAllAction();const action=mixer.clipAction(clip);action.reset().setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();mixer.setTime(phase*clip.duration);
+ for(const mesh of meshes)applyNativeMouth(mesh,mouth);
+ model.updateMatrixWorld(true);
+ current.wardrobe.set(ui.costume.value);current.wardrobe.skin?.set(ui.skin.value);
+ const full=ui.framing.value==="full";
+ const target=full?bounds.getCenter(new THREE.Vector3()):head.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,height*.047,0));
+ const distance=full?height*1.9:height*.36,angle=Number(ui.angle.value)*Math.PI/180;
+ camera.position.set(target.x+Math.sin(angle)*distance,target.y,target.z+Math.cos(angle)*distance);camera.lookAt(target);
+ const mode=ui.diagnostic.value,swaps=[];
+ try{
+  if(mode==="clay"||mode==="normals")scene.overrideMaterial=mode==="clay"?clay:normals;
+  if(mode==="texture")for(const mesh of meshes){const original=mesh.material,items=Array.isArray(original)?original:[original],mapped=items.map(m=>{let basic=current.unlit.get(m);if(!basic){basic=new THREE.MeshBasicMaterial({map:m.map,color:m.color||0xffffff,side:m.side,toneMapped:false});current.unlit.set(m,basic);}basic.color.copy(m.color);basic.transparent=m.transparent;basic.depthWrite=m.depthWrite;basic.depthTest=m.depthTest;if(basic.alphaTest!==m.alphaTest){basic.alphaTest=m.alphaTest;basic.needsUpdate=true;}return basic;});swaps.push([mesh,original]);mesh.material=Array.isArray(original)?mapped:mapped[0];}
+  renderer.render(scene,camera);
+ }finally{scene.overrideMaterial=null;for(const [mesh,original] of swaps)mesh.material=original;}
+}
+function controls(enabled){
+ for(const e of [ui.clip,ui.phase,ui.angle,ui.play])e.disabled=!enabled;
+ ui.mouth.disabled=!enabled||!(current?.capabilities.nativeMouthMorph||current?.transferred);
+ ui.framing.disabled=!enabled;
+ ui.costume.disabled=!enabled;ui.skin.disabled=!enabled||!current?.wardrobe.skin;ui.diagnostic.disabled=!enabled;
+}
+async function select(id){
+ stop();const token=++generation;loading=true;controls(false);ui.status.textContent="Laster "+id+" …";ui.info.textContent="";
+ removeCurrent();if(renderer)renderer.clear();
+ let model;
+ try{
+  if(!renderer){renderer=new THREE.WebGLRenderer({canvas:ui.canvas,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;resize();}
+  const {manifest,bytes,root,capabilities}=await loadActorBytes(id);
+  const gltf=await new GLTFLoader().parseAsync(bytes.buffer,root.href);model=gltf.scene;
+  if(token!==generation){release(model);return;}
+  const meshes=[];model.traverse(o=>{if(o.isSkinnedMesh){meshes.push(o);o.frustumCulled=false;}});
+  if(meshes.length!==manifest.meshes||meshes.some(m=>m.skeleton.bones.length!==manifest.joints))throw Error("Skjelett avviker fra manifestet");
+  model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),height=bounds.max.y-bounds.min.y;
+  if(!Number.isFinite(height)||height<.8||height>3)throw Error("Uventet modellhøyde");
+  const head=meshes[0].skeleton.bones.find(b=>b.name==="head");if(!head)throw Error("Mangler hodeledd");
+  const clips=new Map(gltf.animations.map(c=>[c.name,c]));if(!clips.has("idle"))throw Error("Mangler hvileanimasjon");
+  const transferred=id==="actor-03"&&prepareTransferredMouth(meshes[0],id);const wardrobe=prepareWardrobe(model,id);
+  current={model,manifest,capabilities,meshes,head,bounds,height,clips,wardrobe,transferred,unlit:new Map(),mixer:new THREE.AnimationMixer(model)};scene.add(model);
+  ui.clip.replaceChildren(...[...clips.keys()].map(n=>new Option(({idle:"Hvile",glance:"Blikk",recoil:"Reaksjon",run:"Løp",walk:"Gange",wave:"Vinke"})[n]||n,n)));
+  ui.skin.value="depth";ui.diagnostic.value="standard";ui.clip.value="idle";ui.phase.value="0";ui.mouth.value="0";ui.angle.value="0";ui.framing.value="face";
+  ui.costume.options[0].disabled=id!=="actor-01";ui.costume.value=id==="actor-01"?"original":"charcoal";
+  ui.info.textContent=manifest.joints+" ledd · "+meshes.length+" skinnede mesh · "+clips.size+" animasjoner · "+(capabilities.nativeMouthMorph?"Original munnform":transferred?"Overført munnform · prototype":"Ingen anatomisk munnform")+" · "+(capabilities.hasSeparateSuit?"Separat kostyme":"Overflatekostyme · prototype");
+  loading=false;controls(true);draw();ui.status.textContent="Klar for modellprøve";if(id!=="actor-01"){ui.info.textContent+=" · Ikke visuelt godkjent: ansiktsartefakter";}
+ }catch(e){if(token!==generation){if(model)release(model);return;}if(current)removeCurrent();else if(model)release(model);loading=false;controls(false);ui.status.textContent="Modellen kunne ikke vises: "+e.message;}
+}
+ui.actor.addEventListener("change",()=>select(ui.actor.value));
+for(const e of [ui.clip,ui.phase,ui.mouth,ui.angle,ui.framing,ui.costume,ui.skin,ui.diagnostic])e.addEventListener("input",()=>{stop();draw();});
+ui.play.addEventListener("click",()=>{if(playing){stop();return;}if(!current)return;playing=true;ui.play.textContent="Pause";ui.play.setAttribute("aria-pressed","true");lastTime=performance.now();const tick=t=>{if(!playing||!current)return;const clip=current.clips.get(ui.clip.value);ui.phase.value=(Number(ui.phase.value)+(t-lastTime)/1000/Math.max(.01,clip.duration))%1;lastTime=t;draw();raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);});
+new ResizeObserver(()=>{resize();draw();}).observe(ui.canvas);
+window.addEventListener("pagehide",()=>{generation++;stop();removeCurrent();clay.dispose();normals.dispose();renderer?.dispose();});
+window.FilmWorkActorReviewInfo=()=>current&&!loading?{id:current.manifest.id,joints:current.manifest.joints,meshes:current.meshes.length,clips:[...current.clips.keys()],mouth:current.meshes.map(m=>m.morphTargetInfluences?.[m.morphTargetDictionary?.mouthOpen]??null),mouthRig:current.transferred?"transferred":current.capabilities.nativeMouthMorph?"native":"none",capabilities:current.capabilities,skin:current.wardrobe.skin?.info()||null,diagnostic:ui.diagnostic.value,wardrobe:{kind:current.wardrobe.kind,counts:current.wardrobe.counts,palette:ui.costume.value}}:null;
+const initial=new URLSearchParams(location.search).get("actor");ui.actor.value=ACTOR_IDS.includes(initial)?initial:"actor-01";select(ui.actor.value);

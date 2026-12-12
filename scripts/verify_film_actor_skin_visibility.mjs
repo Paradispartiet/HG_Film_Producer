@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {skinVisibility} from "../public/filmwork-actor-skin-visibility.mjs";
+const material={name:"Human.body",map:{},transparent:true,depthWrite:false,depthTest:true,alphaTest:0};
+const original={...material};const skin=skinVisibility(material);
+assert.deepEqual(skin.info(),{mode:"depth",transparent:false,depthWrite:true,depthTest:true,alphaTest:.5});
+assert.equal(material.map,original.map);assert.equal(material.needsUpdate,true);
+material.needsUpdate=false;skin.set("depth");assert.equal(material.needsUpdate,false);
+skin.set("source");assert.deepEqual(skin.info(),{mode:"source",transparent:true,depthWrite:false,depthTest:true,alphaTest:0});
+skin.set("depth");assert.equal(material.alphaTest,.5);assert.throws(()=>skin.set("bad"));
+assert.throws(()=>skinVisibility({name:"Human.body"}));assert.throws(()=>skinVisibility({name:"cloth",map:{}}));
+console.log("PASS candidate skin depth policy, exact source restoration and texture preservation");

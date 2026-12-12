@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "actors": [
+    {
+      "id": "actor-01",
+      "playable": true,
+      "review": [
+        "visual"
+      ],
+      "nativeMouthMorph": false
+    },
+    {
+      "id": "actor-02",
+      "source": "https://github.com/kunalkushwaha/vsim/blob/main/packages/assets/library/speaker.glb",
+      "sourceBlob": "82e9537f21c163b85ee52db69e4813e8badc8775",
+      "playable": false,
+      "review": [
+        "clothing",
+        "visual",
+        "rig-retargeting"
+      ],
+      "nativeMouthMorph": true
+    },
+    {
+      "id": "actor-03",
+      "source": "https://github.com/kunalkushwaha/vsim/blob/main/packages/assets/library/human.glb",
+      "sourceBlob": "76fb3eb2b23de748368b5fecc0862e06a0321e2c",
+      "playable": false,
+      "review": [
+        "clothing",
+        "visual",
+        "rig-retargeting"
+      ],
+      "nativeMouthMorph": false
+    }
+  ]
+}
