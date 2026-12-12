@@ -10876,6 +10876,137 @@
         "https://filmoteket.no/faq"
       ],
       "note": "Retrieved Filmoteket title-specific indexed page: 2025, 109 minutes.  Existing library route, not new availability; library eligibility/quota and Norway IP restriction apply. No authenticated loan, playback or individual subtitle track tested."
+    },
+    {
+      "id": "scenario_boyhood_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external catalogue/guide evidence; not authenticated playback.",
+      "urls": [
+        "https://viaplay.no/store/boyhood-2014",
+        "https://filmsok.no/film/boyhood-2014/"
+      ],
+      "note": "Viaplay 49 NOK rental, Norwegian subtitles, 158 minutes; Filmsøk Norway lists rentals only. Existing Plex free route not revalidated."
+    },
+    {
+      "id": "scenario_buffalo_66_1998",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New external catalogue/guide evidence; not authenticated playback.",
+      "urls": [
+        "https://web.playpilot.com/no/movie/buffalo-66-pptiij9/",
+        "https://watch.plex.tv/no/movie/buffalo-66"
+      ],
+      "note": "PlayPilot Norway reports no service; Plex inaccessible. Retain Plex as catalogue-only."
+    },
+    {
+      "id": "scenario_detachment_2011",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New external catalogue/guide evidence; not authenticated playback.",
+      "urls": [
+        "https://sofatid.no/t/film/74308",
+        "https://watch.plex.tv/no/movie/detachment-2011"
+      ],
+      "note": "Sofatid reports no free access; existing rentals listed. Plex inaccessible; retain as catalogue-only."
+    },
+    {
+      "id": "scenario_good_time_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external catalogue/guide evidence; not authenticated playback.",
+      "urls": [
+        "https://viaplay.no/filmer/good-time-2017",
+        "https://www.playpilot.com/no/movie/good-time/",
+        "https://filmsok.no/film/good-time-2017/"
+      ],
+      "note": "Viaplay 97-minute subscription edition with Norwegian subtitles; Cineast library lead from PlayPilot and Filmsøk, direct lending URL unresolved."
+    },
+    {
+      "id": "scenario_red_rocket_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external catalogue/guide evidence; not authenticated playback.",
+      "urls": [
+        "https://tv.apple.com/no/movie/red-rocket/umc.cmc.66a7q10ezt21isapaf3ravb9p?l=nb",
+        "https://filmsok.no/film/red-rocket-2021/"
+      ],
+      "note": "Apple Norwegian indexed catalogue lists Norwegian subtitles, Norwegian guide corroborates rent/buy. Live title page inaccessible; no playback or price verified. Existing Plex not revalidated."
+    },
+    {
+      "id": "scenario_requiem_for_a_dream_2000",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New external catalogue/guide evidence; not authenticated playback.",
+      "urls": [
+        "https://watch.plex.tv/no/movie/requiem-for-a-dream",
+        "https://sofatid.no/t/film/641",
+        "https://tvguide.vg.no/film/requiem-for-a-dream"
+      ],
+      "note": "Plex retrieved title page shows paid foreign offers, no free button. Norwegian guides list rentals; Sofatid explicitly denies free. Retain Plex as catalogue-only."
+    },
+    {
+      "id": "scenario_tangerines_2013",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "New external catalogue/guide evidence; not authenticated playback.",
+      "urls": [
+        "https://www.sofazap.com/no/title/tangerines-2013",
+        "https://watch.plex.tv/no/movie/tangerines"
+      ],
+      "note": "SofaZap lists Plex Free for Norway, last confirmation 4 Nov; Plex indexed page shows free button. No playback or subtitles verified."
+    },
+    {
+      "id": "scenario_the_brand_new_testament_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external catalogue/guide evidence; not authenticated playback.",
+      "urls": [
+        "https://tvguide.vg.no/program/the-brand-new-testament",
+        "https://www.primevideo.com/-/nb/detail/0KGKW17D7WTAQCQRFPRED4D8VV"
+      ],
+      "note": "VG lists rentals; Prime reports unavailable with alternative trial. Norwegian free Plex entitlement remains uncorroborated."
+    },
+    {
+      "id": "scenario_the_broken_circle_breakdown_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external catalogue/guide evidence; not authenticated playback.",
+      "urls": [
+        "https://www.sofazap.com/no/title/the-broken-circle-breakdown-2012",
+        "https://watch.plex.tv/no/movie/the-broken-circle-breakdown"
+      ],
+      "note": "Plex localized free button; SofaZap Norway lists MUBI subscription. No independent confirmation of Plex free access."
+    },
+    {
+      "id": "scenario_the_gospel_according_to_st_matthew_1964",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external catalogue/guide evidence; not authenticated playback.",
+      "urls": [
+        "https://semerfilm.no/movie/24192"
+      ],
+      "note": "Norwegian guide lists Cineasterna free, Prime subscription and Blockbuster rental. No direct Norwegian library title URL confirmed."
     }
   ]
 }
