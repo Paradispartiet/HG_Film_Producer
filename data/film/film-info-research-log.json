@@ -6217,6 +6217,63 @@
         "https://filmoteket.no/Films/FilmList/13"
       ],
       "note": "Recent indexed official Norwegian film category lists Uno, 2004, 103 minutes. Opened older catalogue lacks title, so direct link and current lending not established."
+    },
+    {
+      "id": "scenario_nitram_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/film/195130",
+        "https://filmsok.no/film/nitram-2021/",
+        "https://tvguide.vg.no/film/nitram",
+        "https://semerfilm.no/movie/797457"
+      ],
+      "note": "Recovered direct Filmoteket destination from VG/JustWatch Norwegian free redirect. Direct provider page identifies Justin Kurzel film, 2021, 110 min, Norway-only playback and library-card loan form. Recent guides corroborate. Account loan, playback and title-specific subtitles not verified."
+    },
+    {
+      "id": "scenario_all_the_beauty_and_the_bloodshed_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/film/195296",
+        "https://tvguide.vg.no/film/all-the-beauty-and-the-bloodshed"
+      ],
+      "note": "Recovered direct Filmoteket destination from VG/JustWatch Norwegian free redirect. Direct provider page identifies Laura Poitras documentary, 2022, 122 min, Norway-only playback and library-card loan form. VG corroborates with alternate duration. Account loan, playback and title-specific subtitles not verified."
+    },
+    {
+      "id": "scenario_the_host_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://semerfilm.no/movie/1255",
+        "https://wherefree.online/movie/1255-the-host/norway",
+        "https://sofatid.no/t/film/1255",
+        "https://cineast.zendesk.com/hc/nb/articles/19460427926161-Koster-det-noe-%C3%A5-l%C3%A5ne-via-Cineasterna"
+      ],
+      "note": "Two guides identify Norwegian Cineasterna free offer. Sofatid labels Cineasterna subscription, but provider FAQ explicitly confirms service free with participating library card. Title-specific Norwegian loan URL remains unresolved."
+    },
+    {
+      "id": "scenario_the_assassin_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.playpilot.com/no/movie/the-assassin-pptije4/",
+        "https://web.playpilot.com/no/movie/the-assassin-pptije4/",
+        "https://cineasterna-com.gitbook.io/cineast-no/sporsmal-og-svar"
+      ],
+      "note": "Norwegian PlayPilot lists free Cineast, whose official FAQ confirms free loans with eligible library card. Direct title page inaccessible; no individual loan verified."
     }
   ]
 }
