@@ -6089,6 +6089,134 @@
         "https://sofatid.no/t/film/1054867"
       ],
       "note": "Norwegian title guide lists Strim and HBO Max subscriptions plus paid offers and explicitly denies free availability."
+    },
+    {
+      "id": "scenario_brothers_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.teliaplay.no/movie/m-nrk-5957815",
+        "https://www.teliaplay.no/movie/m-all-130941570",
+        "https://tv.apple.com/no/movie/br%C3%B8dre/umc.cmc.63m27xlhw95yd09p407ixr53l?l=nb"
+      ],
+      "note": "New Norwegian Telia NRK-labelled catalogue route identifies Aslaug Holm film but requires login; possible NRK lead, not proof of free private access. Another Telia edition lists availability over three months without price. Apple confirms Norwegian original audio."
+    },
+    {
+      "id": "scenario_the_boy_and_the_heron_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/no/browse/genre/89844",
+        "https://www.playpilot.com/no/movie/gutten-og-hegren-ppti1or7f/",
+        "https://tvguide.vg.no/program/gutten-og-hegren",
+        "https://www.primevideo.com/-/nb/detail/0GWNO738JCMU6DUCRRSQFOYXZL"
+      ],
+      "note": "Netflix Norwegian award-winning catalogue indexed today lists feature, two Norwegian guides corroborate subscription, while prior title page stated unavailable; Prime also unavailable. No free offer in retrieved sources; subscription entitlement conflict remains, no playback tested."
+    },
+    {
+      "id": "scenario_it_was_just_an_accident_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.show-atlas.com/films/it-was-just-an-accident/",
+        "https://www.primevideo.com/-/nb/detail/0H2KE369B86QL5HW9OBU2E7SGG",
+        "https://metatake.net/whereto/it-was-just-an-accident-2025"
+      ],
+      "note": "ShowAtlas country table checked 2026-10-07 lists Norway rent/buy, free library offers only in Denmark and US in Metatake. Prime main edition unavailable. Norwegian paid provider still not established; no Norwegian free offer shown in this limited check."
+    },
+    {
+      "id": "scenario_on_the_adamant_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.cinemateket.no/filmer/ladamant-hjerterom-pa-seinen",
+        "https://filmklubb.no/film/adamant-hjerterom-pa-seinen/"
+      ],
+      "note": "Cinemateket confirms Norwegian subtitles on DCP and a past free event 2026-09-30, not ongoing streaming access. Film club offers paid institutional screening. Keep private free access unresolved."
+    },
+    {
+      "id": "scenario_el_mariachi_1992",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0FSC5ADFUZV6MO4BBNPCNNWYFK"
+      ],
+      "note": "Prime identifies Rodriguez film under 1993 release but prices in USD and offers trial only. Norwegian entitlement not established."
+    },
+    {
+      "id": "scenario_grand_tour_2024",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.atlasflix.com/title/grand-tour",
+        "https://europeanscreen.com/titles/grand-tour/",
+        "https://www.primevideo.com/-/nb/detail/0NZ4B4LJIAXLEV988YXJ2NBSDM"
+      ],
+      "note": "Atlasflix synced Nov 27 identifies Miguel Gomes film, European Screen includes Norway in country selector without clear extracted country-to-offer mapping. Prime USD rental and trial do not establish Norwegian access."
+    },
+    {
+      "id": "scenario_evil_does_not_exist_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/news/506",
+        "https://filmoteket.no/"
+      ],
+      "note": "Filmoteket dated 2026-10-01 editorial explicitly recommends watching Hjortestien; recent homepage lists it among most viewed. Individual loan URL inaccessible."
+    },
+    {
+      "id": "scenario_the_bothersome_man_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/"
+      ],
+      "note": "Filmoteket homepage indexed five days ago lists Den brysomme mannen among newly published films; older opened homepage lacks individual title links."
+    },
+    {
+      "id": "scenario_return_to_seoul_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/"
+      ],
+      "note": "Recent indexed Filmoteket homepage lists Return to Seoul among new films; title URL still unresolved."
+    },
+    {
+      "id": "scenario_uno_2004",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmoteket.no/Films/FilmList/13"
+      ],
+      "note": "Recent indexed official Norwegian film category lists Uno, 2004, 103 minutes. Opened older catalogue lacks title, so direct link and current lending not established."
     }
   ]
 }
