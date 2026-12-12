@@ -12,7 +12,7 @@ import {createScenery} from "./filmwork-director-scenery3d.mjs";
 import {cameraPlan} from "./filmwork-director-camera.mjs";
 import {applyGesture,restoreGesture} from "./filmwork-actor-gesture.mjs";
 import {gaitPose} from "./filmwork-actor-locomotion-data.mjs";
-import {lookPlan} from "./filmwork-director-look.mjs";
+import {lookPlan,directorFill} from "./filmwork-director-look.mjs";
 import {createCinematicPass} from "./filmwork-actor-cinematic.mjs";
 import {makeGroundProbe} from "./filmwork-actor-grounding.mjs";
 const gaitSaved=new WeakMap();
@@ -114,6 +114,7 @@ export async function create(canvas,{expanded=false}={}){
  }
  const key=new THREE.SpotLight(0xffddbb,30,13,.75,.5,2);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.near=.1;key.shadow.camera.far=13;key.shadow.bias=-.00035;key.shadow.normalBias=.015;scene.add(key,key.target);
  const fill=new THREE.DirectionalLight(0xb0c9ef,.35);fill.position.set(2.5,2.3,2.4);scene.add(fill);
+ const cameraFill=new THREE.DirectionalLight(0xe4eaff,0);scene.add(cameraFill,cameraFill.target);
  const ambient=new THREE.HemisphereLight(0xd6e4ff,0x5e4935,.3);scene.add(ambient);
  const bounce=new THREE.HemisphereLight(0xe2d5bf,0x9d8166,0);scene.add(bounce);
  const rim=new THREE.DirectionalLight(0x8ca6bf,.12);rim.position.set(-1,2,-2);scene.add(rim);
@@ -180,9 +181,11 @@ export async function create(canvas,{expanded=false}={}){
   const look=s.directorFrame?lookPlan(s.directorFrame.cameraSetup,optical?camera.position.distanceTo(new THREE.Vector3(...optical.target)):dist):null;
   renderer.toneMappingExposure=1.05*(look?.exposureScale??1);
   bounce.intensity=(look?.bounce??0)*.45;bounce.groundColor.setHex(env===1?0x9d7655:env===2?0x607c8b:0x7a8589);
-  if(look){key.intensity=5+look.keyPower*36;key.penumbra=.12+look.softness*.65;key.shadow.radius=1+look.softness*3;key.angle=.6+look.softness*.14;fill.intensity=.08+.65*look.fillPower;ambient.intensity=.13+.35*look.fillPower;}
+  const facialLighting=look?directorFill(env,look):null;
+  cameraFill.intensity=facialLighting?.camera??0;cameraFill.position.copy(camera.position);cameraFill.position.y+=.5;cameraFill.target.position.set(...(optical?.target||[0,targetY,0]));
+  if(look){key.intensity=5+look.keyPower*36;key.penumbra=.12+look.softness*.65;key.shadow.radius=1+look.softness*3;key.angle=.6+look.softness*.14;fill.intensity=.08+.65*look.fillPower;ambient.intensity=facialLighting.ambient;}
   if(look?.post){cinematic??=createCinematicPass(renderer);cinematic.draw(scene,camera,w,h,look);}else renderer.render(scene,camera);
-  last={model:actualA?.id||"actor-01",nativeMouth:actualA?.nativeMouth||false,mouthRig:actualA?.mouthRig||(faceReady?"experimental":"none"),animation:actualA?.animation||name,time:time*6,head:actualA?.head||head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h,cast:cast.id,directionId:instruction.id,face:actualA?actualA.face:faceReady?face:[],actorCount:pair?2:1,costume:actualA?.costume??wardrobeColor(s.costume,cast.suit),blocking:pair?blocking.id:null,position:actualA?.position||actor.position.toArray(),speaking:pair?turn.speaking:null,ground:actualA?.ground||groundA,gesture:actualA?.gesture||gestureA,movementA:motionA||null,movementB:motionB||null,scenery:scenery.info(),cameraPlan:optical,cinematicLook:look,directorCamera:s.directorFrame?.camera||null,mouthSource:s.recordedMouth?.source||"script",mouthInput:{A:voiceA,B:voiceB},speechPhase:s.speechState?.phase||"manual",listenerA:listenA,listenerB:listenB,partner:partnerInfo};
+  last={model:actualA?.id||"actor-01",nativeMouth:actualA?.nativeMouth||false,mouthRig:actualA?.mouthRig||(faceReady?"experimental":"none"),animation:actualA?.animation||name,time:time*6,head:actualA?.head||head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h,cast:cast.id,directionId:instruction.id,face:actualA?actualA.face:faceReady?face:[],actorCount:pair?2:1,costume:actualA?.costume??wardrobeColor(s.costume,cast.suit),blocking:pair?blocking.id:null,position:actualA?.position||actor.position.toArray(),speaking:pair?turn.speaking:null,ground:actualA?.ground||groundA,gesture:actualA?.gesture||gestureA,movementA:motionA||null,movementB:motionB||null,scenery:scenery.info(),cameraPlan:optical,cinematicLook:look,facialLighting,directorCamera:s.directorFrame?.camera||null,mouthSource:s.recordedMouth?.source||"script",mouthInput:{A:voiceA,B:voiceB},speechPhase:s.speechState?.phase||"manual",listenerA:listenA,listenerB:listenB,partner:partnerInfo};
  }
  function floorAt(u,v){if(!last||![u,v].every(Number.isFinite)||u<0||u>1||v<0||v>1)return null;camera.updateMatrixWorld(true);const ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(u*2-1,1-v*2),camera);const p=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),new THREE.Vector3());return p&&Math.abs(p.x)<12&&Math.abs(p.z)<20?{x:p.x,z:p.z}:null;}
  function info(){return {model:manifest.id,meshes:skinned.length,joints:skinned[0].skeleton.bones.length,images:manifest.images,clips:[...clips.keys()],facialRig:faceReady,faceRigType:faceReady?"experimental-local-morphs":"none",faceVertexCount,faceChannels:faceReady?[...FACE_NAMES]:[],castVariantsShareModel:!extra,expandedCasting:!!extra,last};}

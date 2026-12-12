@@ -29,8 +29,12 @@ with sync_playwright() as p:
         expect(page.locator("#propSelect")).to_have_value("prop-1")
         page.locator('[data-panel="cast"]').click()
         expect(page.locator("#Acast")).to_be_visible()
+        def check_role_fields():
+            assert page.evaluate("""()=>{const p=document.querySelector("#panel-cast"),r=p.getBoundingClientRect();return [...p.querySelectorAll("select,input")].every(e=>{const b=e.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1;});}"""),"Role fields overflow the dock"
+        check_role_fields()
         page.screenshot(path=str(out/"studio-ipad.png"))
         page.set_viewport_size({"width":390,"height":844})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
+        check_role_fields()
         page.screenshot(path=str(out/"studio-mobile.png"))
         print("PASS stage-first game workspace, timeline, pointer camera, floor target and mobile width",flush=True)

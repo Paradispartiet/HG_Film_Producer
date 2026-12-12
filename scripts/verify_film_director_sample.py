@@ -34,6 +34,10 @@ with sync_playwright() as p:
         assert page.evaluate("FilmWorkDirectorInfo().render.model")=="actor-03"
         assert page.evaluate("FilmWorkDirectorInfo().render.mouthRig")=="transferred"
         assert page.evaluate("FilmWorkDirectorInfo().render.cinematicLook.look")=="cool"
+        assert page.evaluate("FilmWorkDirectorInfo().render.facialLighting.camera")>=1
+        night=page.locator("#preview").evaluate("""c=>{const probe=document.createElement("canvas");probe.width=c.width;probe.height=c.height;const ctx=probe.getContext("2d");ctx.drawImage(c,0,0);const a=ctx.getImageData(0,0,c.width,c.height).data;let sum=0,dark=0;for(let i=0;i<a.length;i+=4){const v=(a[i]+a[i+1]+a[i+2])/3;sum+=v;if(v<12)dark++;}return {mean:sum/(a.length/4),dark:dark/(a.length/4)};}""")
+        assert night["mean"]>9 and night["dark"]<.88,night
+        (out/"night-luminance.json").write_text(json.dumps(night,indent=2))
         page.screenshot(path=str(out/"scene-2.png"))
         page.locator("#capture").click()
         second=page.evaluate("JSON.parse(localStorage.getItem('filmwork-takes-v1'))[1].id")
@@ -92,7 +96,11 @@ with sync_playwright() as p:
         assert (video["width"],video["height"])==(480,270)
         assert int(audio["sample_rate"])>0
         frames=json.loads(subprocess.check_output([probe,"-v","error","-select_streams","v:0","-count_frames","-show_entries","stream=nb_read_frames","-of","json",str(file)]))
-        assert int(frames["streams"][0]["nb_read_frames"])>=12,frames
+        frame_count=int(frames["streams"][0]["nb_read_frames"])
+        assert frame_count>=12,frames
+        # Real-time recorder does not guarantee 24 FPS; report actual count and rate.
+        (out/"frame-rate.json").write_text(json.dumps({"frames":frame_count,"timelineSeconds":14,"effectiveFps":frame_count/14,"requestedFps":24},indent=2))
+        print("SAMPLE effective FPS:",round(frame_count/14,2),flush=True)
         # Verify decodable audio samples and non-identical decoded video frames, independent of the browser.
         pcm=subprocess.check_output(["ffmpeg","-v","error","-i",str(file),"-map","0:a:0","-ac","1","-ar","16000","-f","s16le","-"])
         assert len(pcm)>16000*2*12, len(pcm)

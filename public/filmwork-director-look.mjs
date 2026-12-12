@@ -18,3 +18,10 @@ export function blurRadius(depth,focus,aperture,width){
  if(!Number.isFinite(depth)||depth<=0||!Number.isFinite(focus)||focus<=0)return 0;
  return Math.min(1,Math.abs(depth-focus)/Math.max(depth,.12)*1.8)*bound(aperture,0,1,0)*width*.012;
 }
+
+// Camera-side fill for director shots. Zero fill remains a deliberate creative choice.
+// Preserve mood in dark sets without forcing the actor into a silhouette.
+export function directorFill(environment,raw){
+ const p=normalizeLook(raw),night=environment===2;
+ return {camera: p.fillPower*(night?1.25:.85),ambient:.13+p.fillPower*(night?.85:.48),bounce:p.bounce*.45};
+}

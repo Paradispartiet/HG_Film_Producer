@@ -11,12 +11,14 @@ export function createCinematicPass(renderer){
  varying vec2 vUv;
  float depthAt(vec2 p){float z=texture2D(depthMap,p).r;return nearPlane*farPlane/(farPlane-z*(farPlane-nearPlane));}
  void main(){
- float d=depthAt(vUv);float blur=min(1.0,abs(d-focus)/max(d,.12)*1.8)*aperture*size.x*.012;
  vec3 c=texture2D(image,vUv).rgb;float weight=1.0;
+ if(aperture>.001){float d=depthAt(vUv);float blur=min(1.0,abs(d-focus)/max(d,.12)*1.8)*aperture*size.x*.012;
  for(int i=0;i<12;i++){float a=float(i)*2.399963;float r=sqrt((float(i)+.5)/12.0);
  vec2 uv=clamp(vUv+vec2(cos(a),sin(a))*r*blur/size,vec2(0.0),vec2(1.0));
- float sd=depthAt(uv);float w=1.0-smoothstep(.04,.35,abs(sd-d)/max(d,.12));c+=texture2D(image,uv).rgb*w;weight+=w;}
- c=c/weight*grade;float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,saturation);c=max(vec3(0.0),(c-vec3(.18))*contrast+vec3(.18));
+ float sd=depthAt(uv);float w=1.0-smoothstep(.04,.35,abs(sd-d)/max(d,.12));c+=texture2D(image,uv).rgb*w;weight+=w;}}
+ c=c/weight*grade;float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,saturation);vec3 linear=max(vec3(0.0),(c-vec3(.18))*contrast+vec3(.18));
+ // Preserve the shadow toe; avoid crushing a dark set to black.
+ c=mix(c*min(1.0,contrast),linear,smoothstep(vec3(0.0),vec3(.18),c));
  gl_FragColor=vec4(c,1.0);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
