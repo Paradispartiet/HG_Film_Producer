@@ -5892,6 +5892,203 @@
         "https://tvguide.vg.no/film/the-room-next-door"
       ],
       "note": "Viaplay lists NOK 59 rental, NOK 109 purchase and Norwegian subtitles; VG lists Netflix and paid routes, no free shown."
+    },
+    {
+      "id": "scenario_el_mariachi_1992",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.teliaplay.no/movie/m-6057-164624555",
+        "https://watch.plex.tv/no/movie/el-mariachi-1992?context.unit=HE"
+      ],
+      "note": "Telia identifies Rodriguez film, but no access offer shown. Plex localized page lists USD purchases rather than Norwegian free access."
+    },
+    {
+      "id": "scenario_brothers_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.euforia.no/filmer/brodre"
+      ],
+      "note": "Distributor confirms Aslaug Holm documentary, 106 minutes, Norwegian original audio; no streaming entitlement shown."
+    },
+    {
+      "id": "scenario_spider_man_into_the_spider_verse_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.playpilot.com/no/movie/spider-man-into-the-spider-verse-pptiF9o/",
+        "https://viaplay.no/store/spider-man-into-the-spider-verse-2018"
+      ],
+      "note": "Norwegian guide lists subscription and paid options; Viaplay title page lists Norwegian audio and subtitles. No free offer shown."
+    },
+    {
+      "id": "scenario_soul_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://sofatid.no/t/film/508442"
+      ],
+      "note": "Norwegian title guide lists Disney Plus subscription, paid alternatives and explicitly denies free access."
+    },
+    {
+      "id": "scenario_avatar_the_way_of_water_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://viaplay.no/store/avatar-the-way-of-water-2022",
+        "https://streamfilm.no/stream/avatar-the-way-of-water-2022"
+      ],
+      "note": "Viaplay lists NOK 55 rental and NOK 179 purchase, Norwegian subtitles. Norwegian guide lists Disney Plus subscription and paid routes only."
+    },
+    {
+      "id": "scenario_the_banshees_of_inisherin_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.playpilot.com/no/movie/the-banshees-of-inisherin-ppti18YMJ/",
+        "https://tvguide.vg.no/program/the-banshees-of-inisherin"
+      ],
+      "note": "Norwegian guides list Disney Plus subscription and paid rentals/purchases; no free offer shown."
+    },
+    {
+      "id": "scenario_killers_of_the_flower_moon_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.primevideo.com/detail/0G26PO4P99AD0D6SOI2HP95ER9?tr=no",
+        "https://tv.apple.com/no/movie/killers-of-the-flower-moon/umc.cmc.5x1fg9vferlfeutzpq6rra1zf",
+        "https://tvguide.vg.no/film/killers-of-the-flower-moon"
+      ],
+      "note": "Norwegian Prime listing offers NOK 39 rental and NOK 99 purchase; Apple subscription trial is not free access. VG corroborates paid routes."
+    },
+    {
+      "id": "scenario_on_the_adamant_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tv.apple.com/no/movie/adamant---hjerterom-pa-seinen/umc.cmc.4fl330u15tfbrdb9kvxaeqw16?l=nb",
+        "https://filmklubb.no/film/adamant-hjerterom-pa-seinen/",
+        "https://www.nfkino.no/film/adamant-hjerterom-pa-seinen"
+      ],
+      "note": "Apple Norwegian catalogue lists Norwegian subtitles, 109 min and 2024 local edition; film club confirms 2023 identity. Cinema has no scheduled shows. No private free access established."
+    },
+    {
+      "id": "scenario_spider_man_across_the_spider_verse_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://streampassport.com/movie/spider-man-across-the-spider-verse-2023/no"
+      ],
+      "note": "Country-specific guide lists Viaplay subscription and paid rental/purchase only."
+    },
+    {
+      "id": "scenario_the_boy_and_the_heron_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/no-en/title/81725555",
+        "https://www.primevideo.com/-/nb/detail/0HQE6H0YHUK8WFGKOV5T5Y8JDW"
+      ],
+      "note": "Netflix Norway catalogue lists Norwegian subtitles but explicitly says unavailable in country; Prime main edition unavailable. Alternative trial does not establish Norway access. Keep free research unresolved."
+    },
+    {
+      "id": "scenario_furiosa_a_mad_max_saga_2024",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://sofatid.no/t/film/786892",
+        "https://tvguide.vg.no/film/furiosa-a-mad-max-saga"
+      ],
+      "note": "Norwegian guides list paid rentals/purchases; Sofatid explicitly denies free access."
+    },
+    {
+      "id": "scenario_grand_tour_2024",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.filmweb.no/streamingguide/film/123950"
+      ],
+      "note": "Filmweb confirms Miguel Gomes 2024 film, 129 min, but retrieved page does not list viewing access."
+    },
+    {
+      "id": "scenario_f1_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tv.apple.com/no/movie/f1-the-movie/umc.cmc.3t6dvnnr87zwd4wmvpdx5came?ctx_agid=d386f2c0&l=nb"
+      ],
+      "note": "Norwegian Apple title page offers seven-day trial followed by NOK 119 per month; trial excluded from free access."
+    },
+    {
+      "id": "scenario_father_mother_sister_brother_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tvguide-web.lab.vg.no/film/father-mother-sister-brother",
+        "https://web.playpilot.com/no/movie/father-mother-sister-brother-pptihZE4K/"
+      ],
+      "note": "Two Norwegian guides list rental/purchase only; no free offer shown."
+    },
+    {
+      "id": "scenario_it_was_just_an_accident_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0H2KE369B86QL5HW9OBU2E7SGG"
+      ],
+      "note": "Localized Prime page identifies Panahi film but main edition unavailable and alternate paid edition lacks verified Norwegian transaction. No free route established."
+    },
+    {
+      "id": "scenario_one_battle_after_another_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://sofatid.no/t/film/1054867"
+      ],
+      "note": "Norwegian title guide lists Strim and HBO Max subscriptions plus paid offers and explicitly denies free availability."
     }
   ]
 }
