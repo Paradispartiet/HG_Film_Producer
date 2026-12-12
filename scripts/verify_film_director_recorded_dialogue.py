@@ -25,6 +25,12 @@ with sync_playwright() as p:
         expect(page.locator("#cinemaDialogue")).to_be_disabled()
         result=page.evaluate("""async()=>{const m=await import('./filmwork-director-recorded-dialogue.mjs');const ctx=new OfflineAudioContext(1,48000,16000);const b=ctx.createBuffer(1,16000,16000);b.getChannelData(0).fill(.5);m.createRecordedDialogue(ctx).start([{buffer:b,offset:1.5,level:.6}],0,3,.5);const out=await ctx.startRendering(),v=out.getChannelData(0);return [v[1000],v[26000],v[45000]];}""")
         assert abs(result[0])<.001 and .14<result[1]<.16 and abs(result[2])<.001,result
+        page.locator("#saveDialogue").click()
+        expect(page.locator("#recordStatus")).to_contain_text("Dialog lagret lokalt")
+        page.reload()
+        page.wait_for_function("FilmWorkRecordedInfo().A?.duration===1 && FilmWorkRecordedInfo().B?.offset===1.5")
+        page.locator("#recordDialogue summary").click()
+        expect(page.locator("#recordNameA")).to_contain_text("A.wav")
         page.locator("#recordDialogue summary").click()
         page.locator("#exportFilm").click()
         expect(page.locator("#videoDownload")).to_be_visible(timeout=30000)
@@ -34,4 +40,11 @@ with sync_playwright() as p:
         file=out/dl.value.suggested_filename
         dl.value.save_as(file)
         assert file.stat().st_size>1000
-        print("PASS two imported audio files, actual audio buffer scheduling and video export",flush=True)
+        page.locator("#recordDialogue summary").click()
+        page.on("dialog",lambda d:d.accept())
+        page.locator("#deleteDialogue").click()
+        expect(page.locator("#recordStatus")).to_contain_text("Lagret dialog slettet")
+        page.reload()
+        page.wait_for_function("document.getElementById('saveDialogue').disabled===false")
+        assert page.evaluate("FilmWorkRecordedInfo().A")==None
+        print("PASS local dialogue persistence, deletion and video export",flush=True)

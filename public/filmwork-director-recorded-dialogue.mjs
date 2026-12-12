@@ -1,5 +1,5 @@
 // User-supplied recorded dialogue; independent tracks on the EDITED film timeline.
-// Audio files remain in memory for this page session and are not archived.
+// Audio buffers are in memory; source blobs can be saved explicitly in IndexedDB.
 export const MAX_DIALOGUE_BYTES=40*1024*1024;
 export const MAX_DIALOGUE_SECONDS=480;
 const bounded=(v,lo,hi,f)=>Number.isFinite(Number(v))?Math.max(lo,Math.min(hi,Number(v))):f;
