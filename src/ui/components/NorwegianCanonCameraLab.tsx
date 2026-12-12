@@ -1,3 +1,4 @@
+import { NorwegianCanonSpecialStudio } from "./NorwegianCanonSpecialStudio";
 import { useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import { cameraLabScene, type CameraLabKind, type CameraLabVariant } from "../../core/norwegianCanonCameraLab";
@@ -18,6 +19,7 @@ export function NorwegianCanonCameraLab({kind,language}:{readonly kind:CameraLab
  return (
   <details className="norwegian-camera-lab" data-camera-kind={kind}>
    <summary>{ui.title}</summary>
+   <NorwegianCanonSpecialStudio title={ui.title} language={language}>
    <p>{ui.note}</p>
    <div className="norwegian-visual-lab__controls" role="group" aria-label={ui.title}>
     <button type="button" data-camera-variant="a" aria-pressed={variant==="a"} onClick={()=>setVariant("a")}>{pair[0]}</button>
@@ -60,6 +62,7 @@ export function NorwegianCanonCameraLab({kind,language}:{readonly kind:CameraLab
     </>}
    </svg>
    <p role="status" aria-live="polite" className="norwegian-camera-lab__status" data-camera-selected={variant}>{pair[variant==="a"?2:3]}</p>
+  </NorwegianCanonSpecialStudio>
   </details>
  );
 }

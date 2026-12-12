@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { NorwegianCanonSpecialStudio } from "./NorwegianCanonSpecialStudio";
+import { useCallback, useMemo, useRef, useState } from "react";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import { SOUND_LAB_SECONDS, soundLabCueStart, soundLabWav, soundLabSamples, type SoundLabKind, type SoundLabVariant } from "../../core/norwegianCanonSoundLab";
 type Pair=readonly [string,string,string,string];
@@ -19,7 +20,7 @@ export function NorwegianCanonSoundLab({kind,language}:{readonly kind:SoundLabKi
  const [variant,setVariant]=useState<SoundLabVariant>("a");
  const [phase,setPhase]=useState<Phase>("ready");
  const [elapsed,setElapsed]=useState(0);
- const audioRef=useRef<HTMLAudioElement>(null);
+ const audioRef=useRef<HTMLAudioElement | null>(null);
  const playbackRequest=useRef(0);
  const ui=labels[language], pair=ui[kind];
  const peaks=useMemo(()=>{
@@ -38,7 +39,15 @@ export function NorwegianCanonSoundLab({kind,language}:{readonly kind:SoundLabKi
    if(audio){audio.pause();audio.removeAttribute("src");audio.load();}
    setPhase("ready");setElapsed(0);
  };
- useEffect(()=>{const audio=audioRef.current;return()=>{if(audio){audio.pause();audio.removeAttribute("src");audio.load();}};},[]);
+ // Moving between inline and focused presentation replaces the audio node.
+ const bindAudio=useCallback((node:HTMLAudioElement|null)=>{
+   const previous=audioRef.current;
+   if(previous && previous!==node){
+     playbackRequest.current++;
+     previous.pause();previous.removeAttribute("src");previous.load();
+   }
+   audioRef.current=node;
+ },[]);
  const select=(v:SoundLabVariant)=>{stop();setVariant(v);};
  const play=()=>{
    const audio=audioRef.current;if(!audio)return;
@@ -52,7 +61,8 @@ export function NorwegianCanonSoundLab({kind,language}:{readonly kind:SoundLabKi
  };
  const x=(t:number)=>20+70*t;
  return <details className="norwegian-sound-lab" data-sound-kind={kind} onToggle={e=>{if(!e.currentTarget.open)stop();}}>
-  <summary>{ui.title}</summary><p>{ui.note}</p>
+  <summary>{ui.title}</summary>
+   <NorwegianCanonSpecialStudio title={ui.title} language={language} onModeChange={stop}><p>{ui.note}</p>
   <div className="norwegian-visual-lab__controls" role="group" aria-label={ui.title}>
    <button type="button" data-sound-variant="a" aria-pressed={variant==="a"} onClick={()=>select("a")}>{pair[0]}</button>
    <button type="button" data-sound-variant="b" aria-pressed={variant==="b"} onClick={()=>select("b")}>{pair[1]}</button>
@@ -76,11 +86,12 @@ export function NorwegianCanonSoundLab({kind,language}:{readonly kind:SoundLabKi
    <path d={`M${x(elapsed)} 8V77`} stroke="#fff" strokeWidth="2"/>
   </svg>
   {kind==="cue"&&<p>{ui.event}: 2 s · {ui.cueLabel}: {soundLabCueStart(variant)} s</p>}
-  <audio ref={audioRef} preload="none" onTimeUpdate={()=>setElapsed(Math.min(SOUND_LAB_SECONDS,audioRef.current?.currentTime??0))} onEnded={()=>{setPhase("ended");setElapsed(SOUND_LAB_SECONDS);}} onError={()=>{if(audioRef.current?.getAttribute("src"))setPhase("error");}}/>
+  <audio ref={bindAudio} preload="none" onTimeUpdate={()=>setElapsed(Math.min(SOUND_LAB_SECONDS,audioRef.current?.currentTime??0))} onEnded={()=>{setPhase("ended");setElapsed(SOUND_LAB_SECONDS);}} onError={()=>{if(audioRef.current?.getAttribute("src"))setPhase("error");}}/>
   <div className="norwegian-visual-lab__controls">
    <button type="button" data-sound-play onClick={play} disabled={phase==="playing"}>{ui.play}</button>
    <button type="button" data-sound-stop onClick={stop} disabled={phase==="ready"}>{ui.stop}</button>
   </div>
   <p role="status" aria-live="polite" className="norwegian-sound-lab__status" data-sound-phase={phase} data-sound-selected={variant}>{ui[phase]} · {pair[variant==="a"?2:3]}</p>
- </details>;
+ </NorwegianCanonSpecialStudio>
+  </details>;
 }

@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useRef, useState} from "react";
 import { NorwegianCanonStoryboardArt } from "./NorwegianCanonStoryboardArt";
 import { getNorwegianStoryboardArt } from "../../core/norwegianCanonStoryboardArt";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
@@ -9,6 +9,12 @@ const labels:Record<FilmWorkLanguage,{title:string;note:string;hide:Pair;order:P
  en:{title:"Interactive storyboard study",note:"Original symbolic images and visual models, not film footage or sound recordings.",hide:["Show all elements","Omit middle element"],order:["Original opening","Swap first two"],focus:["Emphasize first subject","Emphasize last subject"],overlap:["Separate lines","Overlapping lines"],mix:["Stronger ambience","Weaker ambience"],pause:["Short pause","Long pause"]},
  fr:{title:"Étude interactive de storyboard",note:"Images symboliques et modèles visuels originaux, sans extraits ni enregistrements du film.",hide:["Afficher tous les éléments","Omettre l’élément central"],order:["Ouverture initiale","Inverser les deux premiers"],focus:["Privilégier le premier motif","Privilégier le dernier motif"],overlap:["Répliques séparées","Répliques superposées"],mix:["Ambiance plus forte","Ambiance plus faible"],pause:["Pause courte","Pause longue"]},
  pt:{title:"Estudo interativo de storyboard",note:"Imagens simbólicas e modelos visuais originais, sem excertos ou gravações do filme.",hide:["Mostrar todos os elementos","Omitir o elemento central"],order:["Abertura inicial","Trocar os dois primeiros"],focus:["Destacar o primeiro motivo","Destacar o último motivo"],overlap:["Falas separadas","Falas sobrepostas"],mix:["Ambiente mais forte","Ambiente mais fraco"],pause:["Pausa curta","Pausa longa"]},
+};
+const studioLabels:Record<FilmWorkLanguage,{open:string;title:string;close:string;previous:string;next:string;timeline:string;reflection:string;hideReflection:string;shot:string;versions:string}>={
+ nb:{open:"Åpne filmstudio",title:"Storyboardstudio",close:"Lukk studio",previous:"Forrige bilde",next:"Neste bilde",timeline:"Bildesekvens",reflection:"Vis faglig refleksjon",hideReflection:"Skjul refleksjon",shot:"Bilde",versions:"Sammenlign versjoner"},
+ en:{open:"Open film studio",title:"Storyboard studio",close:"Close studio",previous:"Previous shot",next:"Next shot",timeline:"Shot sequence",reflection:"Show craft reflection",hideReflection:"Hide reflection",shot:"Shot",versions:"Compare versions"},
+ fr:{open:"Ouvrir le studio",title:"Studio de storyboard",close:"Fermer le studio",previous:"Plan précédent",next:"Plan suivant",timeline:"Séquence de plans",reflection:"Afficher la réflexion",hideReflection:"Masquer la réflexion",shot:"Plan",versions:"Comparer les versions"},
+ pt:{open:"Abrir estúdio",title:"Estúdio de storyboard",close:"Fechar estúdio",previous:"Plano anterior",next:"Plano seguinte",timeline:"Sequência de planos",reflection:"Mostrar reflexão",hideReflection:"Ocultar reflexão",shot:"Plano",versions:"Comparar versões"}
 };
 function Motif({icon,level}:{icon:string;level:number}){
  const people=["person","face","gesture","group"].includes(icon);
@@ -32,12 +38,28 @@ function Motif({icon,level}:{icon:string;level:number}){
 }
 export function NorwegianCanonComparisonLab({lab,language,scenarioId}:{readonly lab:ComparisonLab;readonly language:FilmWorkLanguage;readonly scenarioId:string}){
  const [variant,setVariant]=useState<ComparisonVariant>("a");
+ const dialog=useRef<HTMLDialogElement>(null);
+ const opener=useRef<HTMLButtonElement>(null);
+ const [studioOpen,setStudioOpen]=useState(false);
+ const [position,setPosition]=useState(0);
+ const [showReflection,setShowReflection]=useState(false);
+ const studio=studioLabels[language];
  const art=getNorwegianStoryboardArt(scenarioId);
  const ui=labels[language], copy=lab.copy[language], layout=comparisonLayout(lab.mode,variant);
+ const activePosition=Math.min(position,layout.order.length-1);
+ const activeShot=layout.order[activePosition] ?? 0;
+ const renderShot=(i:0|1|2)=>art ? <NorwegianCanonStoryboardArt art={art} shot={i} scenarioId={scenarioId} {...(lab.mode==="mix" && lab.icons[i]==="wave" ? {waveLevel:layout.level} : {})}/> : <Motif icon={lab.icons[i]} level={layout.level}/>;
+ const changeVariant=(v:ComparisonVariant)=>{setVariant(v);setPosition(0);};
+ const openStudio=()=>{
+  if(!dialog.current || dialog.current.open) return;
+  setPosition(0);setShowReflection(false);setStudioOpen(true);
+  dialog.current.showModal();
+ };
  return <details className="norwegian-comparison-lab" data-comparison-mode={lab.mode}>
   <summary>{ui.title}</summary><p>{ui.note}</p>
+  <button type="button" ref={opener} className="norwegian-studio__launch" data-studio-open onClick={openStudio}>{studio.open}</button>
   <div className="norwegian-visual-lab__controls" role="group" aria-label={ui.title}>
-   {(["a","b"] as const).map((v,i)=><button type="button" key={v} data-comparison-variant={v} aria-pressed={variant===v} onClick={()=>setVariant(v)}>{ui[lab.mode][i]}</button>)}
+   {(["a","b"] as const).map((v,i)=><button type="button" key={v} data-comparison-variant={v} aria-pressed={variant===v} onClick={()=>changeVariant(v)}>{ui[lab.mode][i]}</button>)}
   </div>
   <div className={"norwegian-comparison-lab__strip"+(layout.overlap?" is-overlap":"")} data-comparison-order={layout.order.join("")} data-comparison-level={layout.level} data-comparison-widths={layout.widths.join(",")}>
    {layout.order.map(i=><div key={i} className="norwegian-comparison-lab__shot" data-comparison-shot={i} style={{flexGrow:layout.widths[i]}}>
@@ -45,5 +67,30 @@ export function NorwegianCanonComparisonLab({lab,language,scenarioId}:{readonly 
    </div>)}
   </div>
   <p className="norwegian-comparison-lab__status" role="status" aria-live="polite" data-comparison-selected={variant}>{ui[lab.mode][variant==="a"?0:1]}. {copy.reflection}</p>
+  <dialog ref={dialog} className="norwegian-studio norwegian-storyboard-studio" aria-label={studio.title} onClose={()=>{setStudioOpen(false);opener.current?.focus();}}>
+   <header className="norwegian-studio__header">
+    <h4>{studio.title}</h4>
+    <button type="button" data-studio-close onClick={()=>dialog.current?.close()}>{studio.close}</button>
+   </header>
+   {studioOpen && <div className="norwegian-studio__body norwegian-storyboard-studio__body">
+    <div className="norwegian-studio__versions" role="group" aria-label={studio.versions}>
+     {(["a","b"] as const).map((v,i)=><button type="button" key={v} data-studio-variant={v} aria-pressed={variant===v} onClick={()=>changeVariant(v)}><span>{v.toUpperCase()}</span> {ui[lab.mode][i]}</button>)}
+    </div>
+    <div className="norwegian-studio__viewer" data-studio-shot={activeShot}>
+     {renderShot(activeShot)}
+     <div className="norwegian-studio__caption" role="status" aria-live="polite">{studio.shot} {activePosition+1}/{layout.order.length} · {copy.shots[activeShot]}</div>
+    </div>
+    <div className="norwegian-studio__navigation">
+     <button type="button" data-studio-prev disabled={activePosition===0} onClick={()=>setPosition(activePosition-1)}>{studio.previous}</button>
+     <button type="button" data-studio-next disabled={activePosition===layout.order.length-1} onClick={()=>setPosition(activePosition+1)}>{studio.next}</button>
+    </div>
+    <div className={"norwegian-studio__timeline"+(layout.overlap?" is-overlap":"")} data-studio-order={layout.order.join("")} role="group" aria-label={studio.timeline}>
+     {layout.order.map((i,index)=><button type="button" key={i} data-studio-frame={i} aria-pressed={activePosition===index} style={{flexGrow:layout.widths[i]}} onClick={()=>setPosition(index)}>{renderShot(i)}<span>{index+1}. {copy.shots[i]}</span></button>)}
+    </div>
+    <button type="button" className="norwegian-studio__reflection-toggle" data-studio-reflection aria-expanded={showReflection} onClick={()=>setShowReflection(v=>!v)}>{showReflection?studio.hideReflection:studio.reflection}</button>
+    {showReflection && <p className="norwegian-studio__reflection" data-studio-reflection-text>{copy.reflection}</p>}
+    <p className="norwegian-studio__note">{ui.note}</p>
+   </div>}
+  </dialog>
  </details>;
 }
