@@ -1,0 +1,1 @@
+Exact upstream Three.js r180 files from https://github.com/mrdoob/three.js/tree/r180 (MIT); vendored locally for the opt-in actor renderer. No runtime CDN imports. See LICENSE.
