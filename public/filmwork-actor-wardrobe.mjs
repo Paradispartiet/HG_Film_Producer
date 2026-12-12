@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import {prepareCandidateHair} from "./filmwork-actor-hair.mjs";
 import {prepareCandidateExpression} from "./filmwork-actor-expression.mjs";
 import {prepareCandidateBlink} from "./filmwork-actor-blink.mjs";
 import {eyeGeometry} from "./filmwork-actor-eye-data.mjs";
@@ -20,7 +21,7 @@ export function prepareWardrobe(model,id){
  const raw=Array.from(idx.array),layers=candidateSurface({id,vertexCount:p.count,indexCount:idx.count,indexAt:i=>raw[i]});
  const partition=indices=>partitionSurface({vertexCount:p.count,indexCount:indices.length,positionY:i=>p.getY(i),indexAt:i=>indices[i],headWeight:i=>{let n=0;for(let k=0;k<4;k++)if(j.getComponent(i,k)===head)n+=w.getComponent(i,k);return n;}});
  const eye=eyeGeometry(layers.kept,(i,k)=>p.getComponent(i,k)),eyes=createEyeMaterial(id,eye.centers),blink=prepareCandidateBlink(mesh,eye.centers);
- const expression=prepareCandidateExpression(mesh,eye.centers,layers.kept);
+ const expression=prepareCandidateExpression(mesh,eye.centers,layers.kept),hair=prepareCandidateHair(mesh);
  const clean=partition(eye.body);clean.groups.push(eye.eyes);clean.counts.push(eye.eyes.length/3);
  const original=partition(raw),count=clean.counts;let mode=null;
  function geometryMode(next="clean"){if(next===mode)return;if(!["clean","source"].includes(next))throw Error("Unknown geometry mode");const r=next==="clean"?clean:original,joined=new idx.array.constructor(r.groups.reduce((n,x)=>n+x.length,0));let offset=0;g.clearGroups();r.groups.forEach((indices,slot)=>{joined.set(indices,offset);g.addGroup(offset,indices.length,slot);offset+=indices.length;});g.setIndex(new THREE.BufferAttribute(joined,1));mode=next;}
@@ -29,6 +30,6 @@ export function prepareWardrobe(model,id){
  
  const weave=weaveTexture();const cloth=[1,2,3].map((slot)=>new THREE.MeshStandardMaterial({roughness:slot===3?.78:.88,metalness:0,side:THREE.DoubleSide,...(slot===3?{}:{bumpMap:weave,bumpScale:.0012})}));
  mesh.material=[mesh.material,...cloth,eyes.material];
- const wardrobe={kind:"surface-prototype",counts:count,skin,eyes,blink,expression,geometryMode,geometryInfo:()=>({...layers.info,mode}),set(id){const c=fabricFor(id);[c.top,c.trousers,c.shoes].forEach((color,i)=>cloth[i].color.setHex(color));}};
+ const wardrobe={kind:"surface-prototype",counts:count,skin,eyes,blink,expression,hair,geometryMode,geometryInfo:()=>({...layers.info,mode}),set(id){const c=fabricFor(id);[c.top,c.trousers,c.shoes].forEach((color,i)=>cloth[i].color.setHex(color));}};
  wardrobe.set("charcoal");return wardrobe;
 }

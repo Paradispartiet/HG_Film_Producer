@@ -37,10 +37,10 @@ export async function createExtraCast(scene){
   }
  }catch(e){for(const a of actors.values()){scene.remove(a.model);try{release(a.model);}catch{}}throw e;}
  function hide(){for(const a of actors.values())a.model.visible=false;}
- function draw(role,{cast,instruction,costume,position,rotation,seconds,line,lineTime,animate,voiceMouth=null,listener={nod:0,turn:0,tilt:0},acting=0,motion=null,gesture=null,expressionPose=null,speaking=null}){
+ function draw(role,{cast,instruction,costume,position,rotation,seconds,line,lineTime,animate,voiceMouth=null,listener={nod:0,turn:0,tilt:0},acting=0,motion=null,gesture=null,expressionPose=null,speaking=null,hairStyle="none",hairColor="brown"}){
   const a=actors.get(role+":"+cast.id);if(!a)return null;
   a.model.visible=true;a.model.position.set(position[0],-a.minY*cast.height,position[2]);a.model.rotation.y=rotation;a.model.scale.set(cast.width,cast.height,cast.width);
-  a.wardrobe.set(costume==="default"?"charcoal":costume);
+  a.wardrobe.set(costume==="default"?"charcoal":costume);a.wardrobe.hair.set(hairStyle,hairColor);
   const clipName=motion&&a.actions.has(motion.motion)?motion.motion:"idle",clip=a.actions.get(clipName),idle=a.actions.get("idle");restoreGesture(a.meshes[0]);a.mixer.stopAllAction();
   const blend=clipName==="idle"?0:Math.max(0,Math.min(1,motion.blend??1));idle.action.reset().setEffectiveWeight(1-blend).play();idle.action.time=Math.max(0,seconds)%idle.duration;if(clipName!=="idle"){clip.action.reset().setEffectiveWeight(blend).play();clip.action.time=Math.max(0,motion.phase)%clip.duration;}a.mixer.update(0);
   const beat=animate?Math.sin(Math.PI*Math.min(1,Math.max(0,(seconds-.6)/1.8))):0;
@@ -50,7 +50,7 @@ export async function createExtraCast(scene){
   const eyePose=eyePerformance({seconds,role,id:a.id,direction:instruction.id,speaking:speaking??(voiceMouth!==null&&voiceMouth>.05),animate});a.wardrobe.eyes.pose(eyePose.yaw,eyePose.pitch);a.wardrobe.blink.set(eyePose.blink);
   if(expressionPose)a.wardrobe.expression.setTimeline(expressionPose);else a.wardrobe.expression.set(...directedExpression(instruction.id));
   const bodyGesture=applyGesture(a.meshes[0],gesture,motion?.motion);
-  const ground=a.ground(a.model,!!motion);return {ground,eyes:a.wardrobe.eyes.info(),blink:a.wardrobe.blink.info(),expression:a.wardrobe.expression.info(),geometry:a.wardrobe.geometryInfo?.()||null,gesture:bodyGesture,id:a.id,height:a.height*cast.height,bones:a.meshes[0].skeleton.bones,head:a.head.quaternion.toArray(),face:native?[face[0]]:[],nativeMouth:native&&!a.transferred,mouthRig:a.transferred?"transferred":native?"native":"none",costume:costume==="default"?"charcoal":costume,position:a.model.position.toArray(),animation:clipName+" + "+mode};
+  const ground=a.ground(a.model,!!motion);return {ground,eyes:a.wardrobe.eyes.info(),blink:a.wardrobe.blink.info(),expression:a.wardrobe.expression.info(),hair:a.wardrobe.hair.info(),geometry:a.wardrobe.geometryInfo?.()||null,gesture:bodyGesture,id:a.id,height:a.height*cast.height,bones:a.meshes[0].skeleton.bones,head:a.head.quaternion.toArray(),face:native?[face[0]]:[],nativeMouth:native&&!a.transferred,mouthRig:a.transferred?"transferred":native?"native":"none",costume:costume==="default"?"charcoal":costume,position:a.model.position.toArray(),animation:clipName+" + "+mode};
  }
  function dispose(){for(const a of actors.values()){a.mixer.stopAllAction();a.mixer.uncacheRoot(a.model);scene.remove(a.model);release(a.model);}actors.clear();}
  return {hide,draw,dispose};

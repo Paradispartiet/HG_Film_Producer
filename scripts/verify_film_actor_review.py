@@ -61,6 +61,18 @@ with sync_playwright() as p:
                 page.locator("#expression").select_option("neutral")
                 page.locator("#expressionIntensity").fill("1")
                 assert pixels()==frames[-1],"Expressions must reset independently"
+                for style in ["buzz","part","swept"]:
+                    page.locator("#hairStyle").select_option(style)
+                    assert page.evaluate("FilmWorkActorReviewInfo().hair.style")==style
+                    assert page.evaluate("FilmWorkActorReviewInfo().hair.triangles")==2496
+                    assert pixels()!=frames[-1],style
+                    page.screenshot(path=str(out/f"{id}-hair-{style}.png"))
+                before_color=pixels()
+                page.locator("#hairColor").select_option("blond")
+                assert pixels()!=before_color,"Hair color must affect rendered pixels"
+                page.locator("#hairStyle").select_option("none")
+                page.locator("#hairColor").select_option("brown")
+                assert pixels()==frames[-1],"Hair removal must restore unchanged model"
                 default_eye=info["eyes"]["palette"]
                 page.locator("#eyeColor").select_option("blue")
                 assert page.evaluate("FilmWorkActorReviewInfo().eyes.palette")=="blue"

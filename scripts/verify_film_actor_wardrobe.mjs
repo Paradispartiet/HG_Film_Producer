@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import {hairMesh,scalpFit,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
 import {expressionDeltas,expressionWeights,EXPRESSIONS,directedExpression} from "../public/filmwork-actor-expression-data.mjs";
 import {lidDeltas,eyePerformance} from "../public/filmwork-actor-eye-performance.mjs";
 import {eyeGeometry} from "../public/filmwork-actor-eye-data.mjs";
@@ -35,6 +36,7 @@ for(const id of ["actor-02","actor-03"]){
  for(const e of eyes.centers){assert(Math.abs(e.center[0])>.028&&Math.abs(e.center[0])<.030);assert(e.radius.every(r=>r>.014&&r<.016));}
  const lid=lidDeltas({count:pos.count,position:(i,k)=>pos.get(i,k),centers:eyes.centers});assert.equal(lid.affected,id==="actor-02"?1060:1058);assert.equal(lid.lash,250);assert(lid.max<=.011);for(let i=17001;i<=17160;i++)assert.equal(lid.position[i*3+1],0);
  const retainedVertices=new Set(clean.kept);
+ const fit=scalpFit({count:pos.count,position:(i,k)=>pos.get(i,k)});assert.equal(hairMesh(fit,"none"),null);for(const style of HAIR_STYLES.slice(1)){const h=hairMesh(fit,style.id);assert.equal(h.positions.length,1281*3);assert.equal(h.indices.length,2496*3);assert(h.positions.every(Number.isFinite));assert(h.indices.every(i=>Number.isInteger(i)&&i>=0&&i<1281));assert.deepEqual(h,hairMesh(fit,style.id));}assert.equal(HAIR_COLORS.length,5);assert.equal(hairStyle("invalid").id,"none");assert.equal(hairColor("invalid").id,"brown");
  const expression=expressionDeltas({count:pos.count,position:(i,k)=>pos.get(i,k),centers:eyes.centers,retained:retainedVertices});
  assert.equal(expression.values.length,4);for(let k=0;k<4;k++){assert(expression.affected[k]>0);assert(expression.max[k]<.006);for(let i=0;i<pos.count;i++){const a=expression.values[k].subarray(i*3,i*3+3);assert(a.every(Number.isFinite));if(a.some(v=>v!==0))assert(i<=14516&&retainedVertices.has(i));}}
  console.log("PASS",id,"expression vertices",expression.affected);for(let i=0;i<pos.count;i++)if(lid.position[i*3+1])assert(retainedVertices.has(i));

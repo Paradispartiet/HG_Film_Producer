@@ -24,3 +24,5 @@ assert.notDeepEqual(frameAt(acting,1).expressions.A.weights,frameAt(acting,1).ex
 for(let i=0;i<=960;i++){const t=i/120,f=frameAt(acting,t);assert.deepEqual(f,frameAt(acting,t));for(const role of ["A","B"])assert(f.expressions[role].weights.every(w=>Number.isFinite(w)&&w>=0&&w<=1));}
 for(const t of [3,6,8])for(const role of ["A","B"]){const a=frameAt(acting,t-1e-6).expressions[role].weights,b=frameAt(acting,t+1e-6).expressions[role].weights;assert(a.every((v,i)=>Math.abs(v-b[i])<1e-4));}
 console.log("PASS continuous and independently seekable facial expression tracks");
+
+const hairScene=compileScene({A:{cast:"actor-02",hairStyle:"part",hairColor:"grey"},B:{cast:"actor-03",hairStyle:"swept",hairColor:"blond"}});assert.equal(hairScene.scene.A.hairStyle,"part");assert.equal(hairScene.scene.B.hairColor,"blond");saveScene(storage,hairScene.scene);assert.deepEqual(loadScene(storage),hairScene.scene);assert.equal(normalizeScene({A:{hairStyle:"bad",hairColor:"bad"}}).A.hairStyle,"none");console.log("PASS saved independent hair choices");
