@@ -61,12 +61,17 @@ with sync_playwright() as p:
                 page.locator("#expression").select_option("neutral")
                 page.locator("#expressionIntensity").fill("1")
                 assert pixels()==frames[-1],"Expressions must reset independently"
-                for style in ["buzz","part","swept"]:
+                for style in ["buzz","part","swept","curly","nape"]:
                     page.locator("#hairStyle").select_option(style)
                     assert page.evaluate("FilmWorkActorReviewInfo().hair.style")==style
-                    assert page.evaluate("FilmWorkActorReviewInfo().hair.triangles")==2496
+                    hair=page.evaluate("FilmWorkActorReviewInfo().hair")
+                    assert hair["locks"]==(96 if style=="buzz" else 128)
+                    assert hair["triangles"]==2496+hair["locks"]*16
                     assert pixels()!=frames[-1],style
                     page.screenshot(path=str(out/f"{id}-hair-{style}.png"))
+                page.locator("#angle").fill("60")
+                page.screenshot(path=str(out/f"{id}-hair-nape-side.png"))
+                page.locator("#angle").fill("0")
                 before_color=pixels()
                 page.locator("#hairColor").select_option("blond")
                 assert pixels()!=before_color,"Hair color must affect rendered pixels"
