@@ -67,6 +67,24 @@ with sync_playwright() as p:
         assert results["result"][2][1]["pose"]!=results["result"][2][0]["pose"],"Recoil bone must move"
         assert len({frames[1]["png"] for frames in results["result"]})==3,"Three performances must render differently"
         assert results["size"]==[320,180],results["size"]
+        # Shared-model casting and direction must change rendered frames.
+        page.locator("#actorDirection summary").click()
+        page.locator("#actorCast").select_option("actor-01-b")
+        assert page.evaluate("FilmWorkActorInfo().last.cast")=="actor-01-b"
+        variant_b=pixels()
+        page.locator("#actorCast").select_option("actor-01-c")
+        assert page.evaluate("FilmWorkActorInfo().last.cast")=="actor-01-c"
+        assert pixels()!=variant_b,"Cast variants must render differently"
+        assert page.evaluate("FilmWorkActorInfo().facialRig") is False
+        before=page.evaluate("FilmWorkActorInfo().last.head")
+        page.locator("#actorInstruction").select_option("curious")
+        assert page.evaluate("FilmWorkActorInfo().last.head")!=before
+        page.locator("#actorLine").select_option("who")
+        page.locator("#playShot").click()
+        expect(page.locator("#actorCaption")).to_have_text("Hvem er der?")
+        expect(page.locator("#actorCaption")).to_be_visible()
+        page.locator("#playShot").click()
+        expect(page.locator("#actorCaption")).to_be_hidden()
         assert not errors,errors
         print("PASS real textured 53-joint actor, three environments, three performances and deterministic seeking",flush=True)
     with p.chromium.launch(args=["--disable-webgl"]) as browser:

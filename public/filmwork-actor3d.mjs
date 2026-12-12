@@ -1,6 +1,7 @@
 /* Experimental real-mesh renderer. Existing ray-marched and SVG paths remain independent. */
 import * as THREE from "three";
 import {GLTFLoader} from "./vendor/three-r180/loaders/GLTFLoader.js";
+import {resolveDirection} from "./filmwork-actor-direction.mjs";
 
 const root=new URL("./actors/actor-01/",import.meta.url);
 const clamp=(v,lo,hi,fallback=lo)=>Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):fallback;
@@ -62,6 +63,7 @@ export async function create(canvas){
  actor.position.y=-bounds.min.y;
  const skinned=[];actor.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}if(o.isSkinnedMesh){skinned.push(o);o.frustumCulled=false;}});
  if(skinned.length!==3||skinned.some(o=>o.skeleton.bones.length!==53))throw Error("Unexpected actor rig");
+ const suitMaterials=[];actor.traverse(o=>{if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material])if(m?.name==="Human.male_casualsuit01"&&m.color)suitMaterials.push({m,original:m.color.clone()});});
  scene.add(actor);
  const mixer=new THREE.AnimationMixer(actor),clips=new Map(gltf.animations.map(c=>[c.name,c]));
  if(!manifest.animations.every(name=>clips.has(name)))throw Error("Missing actor animation");
@@ -78,7 +80,13 @@ export async function create(canvas){
   rooms.forEach((r,i)=>r.visible=i===env);
   const name=["idle","glance","recoil"][Math.round(clamp(s.acting,0,2))];if(name!==activeName){mixer.stopAllAction();active=mixer.clipAction(clips.get(name));active.setLoop(THREE.LoopOnce,1);active.clampWhenFinished=true;activeName=name;}
   active.reset().play();mixer.setTime(time*6);
-  const zoom=move===1?1-.16*time:move===2?.84+.16*time:1,dist=[3.2,1.75,.78][shot]*zoom,targetY=height*[.66,.84,.9][shot],offset=clamp(s.composition,-1,1,0)*.17*dist;
+  const {cast,direction:instruction}=resolveDirection(s);
+  actor.scale.set(cast.width,cast.height,cast.width);actor.position.y=-bounds.min.y*cast.height;
+  for(const {m,original} of suitMaterials)m.color.copy(original).multiply(new THREE.Color(cast.suit));
+  // Apply a head-direction offset to the sampled clip, not facial animation.
+  const delta=new THREE.Quaternion().setFromEuler(new THREE.Euler(instruction.nod,instruction.turn,instruction.tilt,"XYZ"));
+  head.quaternion.multiply(delta).normalize();
+  const zoom=move===1?1-.16*time:move===2?.84+.16*time:1,dist=[3.2,1.75,.78][shot]*zoom,targetY=height*cast.height*[.66,.84,.9][shot],offset=clamp(s.composition,-1,1,0)*.17*dist;
   if(s.manualSet>.5){camera.position.set(clamp(s.cameraX,-2.45,2.45,0)*zoom,clamp(s.cameraY,.8,3.2,1.4),clamp(s.cameraZ,.7,3.6,3.2)*zoom);camera.lookAt(0,targetY,0);}
   else{camera.position.set(offset,targetY+.025,dist);camera.lookAt(offset,targetY,0);}
   key.position.set(...(s.manualSet>.5?[clamp(s.lampX,-2.45,2.45,-2),clamp(s.lampY,.8,3.2,2.4),clamp(s.lampZ,-2.8,3.6,1.5)]:direction===0?[env===2?-1.25:-2.15,2.42,1.45]:direction===1?[.08,2.45,2.45]:[1.22,2.4,-1.9]));
@@ -87,9 +95,9 @@ export async function create(canvas){
   fill.position.set(env===2?1.25:2.4,2.1,1.7);fill.intensity=.08+.65*fillLevel;ambient.intensity=.13+.35*fillLevel;rim.intensity=.08+.10*power;
   const w=options.playback?320:480,h=options.playback?180:270;if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false);
   renderer.render(scene,camera);
-  last={animation:name,time:time*6,head:head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h};
+  last={animation:name,time:time*6,head:head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h,cast:cast.id,directionId:instruction.id};
  }
- function info(){return {model:manifest.id,meshes:skinned.length,joints:skinned[0].skeleton.bones.length,images:manifest.images,clips:[...clips.keys()],last};}
+ function info(){return {model:manifest.id,meshes:skinned.length,joints:skinned[0].skeleton.bones.length,images:manifest.images,clips:[...clips.keys()],facialRig:false,castVariantsShareModel:true,last};}
  function dispose(){mixer.stopAllAction();scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose();}}});renderer.dispose();}
  return {draw,info,dispose};
 }
