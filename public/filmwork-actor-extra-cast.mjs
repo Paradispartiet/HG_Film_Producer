@@ -31,15 +31,15 @@ export async function createExtraCast(scene){
   }
  }catch(e){for(const a of actors.values()){scene.remove(a.model);release(a.model);}throw e;}
  function hide(){for(const a of actors.values())a.model.visible=false;}
- function draw(role,{cast,instruction,costume,position,rotation,seconds,line,lineTime,animate,acting=0}){
+ function draw(role,{cast,instruction,costume,position,rotation,seconds,line,lineTime,animate,voiceMouth=null,listener={nod:0,turn:0,tilt:0},acting=0}){
   const a=actors.get(role+":"+cast.id);if(!a)return null;
   a.model.visible=true;a.model.position.set(position[0],-a.minY*cast.height,position[2]);a.model.rotation.y=rotation;a.model.scale.set(cast.width,cast.height,cast.width);
   a.wardrobe.set(costume==="default"?"charcoal":costume);
   a.action.reset().play();a.mixer.setTime(Math.min(a.idle.duration,Math.max(0,seconds)%a.idle.duration));
   const beat=animate?Math.sin(Math.PI*Math.min(1,Math.max(0,(seconds-.6)/1.8))):0;
   const mode=performanceFor(acting);
-  a.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(instruction.nod+(mode==="recoil"?-.16*beat:0),instruction.turn+(mode==="look"?.4*beat:0),instruction.tilt,"XYZ"))).normalize();
-  const face=facialPose(instruction.id,line,lineTime,animate),native=a.meshes.some(m=>applyNativeMouth(m,face[0]));
+  a.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(instruction.nod+listener.nod+(mode==="recoil"?-.16*beat:0),instruction.turn+listener.turn+(mode==="look"?.4*beat:0),instruction.tilt+listener.tilt,"XYZ"))).normalize();
+  const face=facialPose(instruction.id,line,lineTime,animate);if(voiceMouth!==null)face[0]=voiceMouth;const native=a.meshes.some(m=>applyNativeMouth(m,face[0]));
   return {id:a.id,height:a.height*cast.height,bones:a.meshes[0].skeleton.bones,head:a.head.quaternion.toArray(),face:native?[face[0]]:[],nativeMouth:native,costume:costume==="default"?"charcoal":costume,position:a.model.position.toArray(),animation:"idle + "+mode};
  }
  function dispose(){for(const a of actors.values()){a.mixer.stopAllAction();a.mixer.uncacheRoot(a.model);scene.remove(a.model);release(a.model);}actors.clear();}

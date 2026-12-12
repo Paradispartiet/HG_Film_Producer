@@ -1,0 +1,44 @@
+// Fixed six-second film take. Browser speech is optional and boundary cues are approximate.
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+export function dialogueSlots(a,b,pair){return pair?[{...a,role:"A",start:0,end:2.7},{...b,role:"B",start:3,end:5.65}]:[{...a,role:"A",start:0,end:6}];}
+export function listeningPose(role,speaking,seconds){
+ if(!speaking||speaking===role||!Number.isFinite(seconds))return {turn:0,nod:0,tilt:0};
+ const t=Math.max(0,seconds),pulse=Math.sin(Math.PI*clamp((t%3-.3)/1.4,0,1));
+ return {turn:role==="A"?.17:-.17,nod:.055*pulse,tilt:role==="A"?.025:-.025};
+}
+export function speechMouth(state,role,t){
+ if(!state||!state.enabled)return null;
+ if(state.role!==role||state.phase!=="speaking")return 0;
+ const elapsed=Math.max(0,t-(state.boundaryAt??state.startedAt??t));
+ // Word-event envelope, not phoneme alignment or recorded-audio analysis.
+ return clamp((.24+.32*Math.abs(Math.sin(elapsed*17)))*Math.max(.2,1-elapsed*.35),0,.75);
+}
+export function createDialogueVoice({synth,makeUtterance,onStatus=()=>{}}){
+ let slots=[],active=null,used=new Set(),now=0,enabled=false,generation=0;
+ let state={enabled:false,role:null,phase:"idle"};
+ function cancel(){generation++;const old=active;active=null;if(old)try{synth.cancel();}catch{}}
+ function stop(){cancel();enabled=false;slots=[];used.clear();state={enabled:false,role:null,phase:"idle"};}
+ function begin(next){stop();slots=next.filter(s=>s.text&&s.end>s.start);enabled=true;state={enabled:true,role:null,phase:"idle"};advance(0);}
+ function advance(seconds){
+  if(!enabled||!Number.isFinite(seconds))return;
+  now=seconds;
+  const slot=slots.find(s=>now>=s.start&&now<s.end);
+  if(active&&active.slot!==slot){cancel();state={enabled:true,role:null,phase:"idle"};}
+  if(!slot){state={enabled:true,role:null,phase:"idle"};return;}
+  if(used.has(slot.role))return;
+  used.add(slot.role);
+  const token=++generation;
+  try{
+   const u=makeUtterance(slot.text);u.lang="nb-NO";u.rate=slot.rate??1;u.pitch=slot.pitch??1;
+   const voice=synth.getVoices?.().find(v=>v.voiceURI===slot.voiceURI);if(voice)u.voice=voice;
+   active={slot,u};state={enabled:true,role:slot.role,phase:"pending"};
+   const valid=()=>token===generation&&active?.u===u;
+   u.onstart=()=>{if(valid()){state={enabled:true,role:slot.role,phase:"speaking",startedAt:now};onStatus("Tale · "+slot.role);}};
+   u.onboundary=()=>{if(valid()&&state.phase==="speaking")state={...state,boundaryAt:now};};
+   u.onend=()=>{if(valid()){active=null;state={enabled:true,role:slot.role,phase:"ended"};}};
+   u.onerror=()=>{if(valid()){active=null;state={enabled:true,role:slot.role,phase:"error"};onStatus("Stemme utilgjengelig · teksting fortsetter");}};
+   synth.speak(u);
+  }catch{active=null;state={enabled:true,role:slot.role,phase:"error"};onStatus("Stemme utilgjengelig · teksting fortsetter");}
+ }
+ return {begin,advance,stop,state:()=>({...state})};
+}
