@@ -44,7 +44,9 @@
         "https://sofatid.no/t/film/7857",
         "https://www.primevideo.com/-/nb/detail/0QL406GWQJYU03NEPB388MU8GU"
       ],
-      "note": "Norwegian guide and Prime unavailable."
+      "note": "Norwegian guide and Prime unavailable.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_tampopo_1985",
@@ -271,7 +273,9 @@
       "urls": [
         "https://www.primevideo.com/-/nb/detail/0QONA6MRXD52RLTL3L4FJPQZ8A"
       ],
-      "note": "USD price, no Norwegian offer."
+      "note": "USD price, no Norwegian offer.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_the_vanishing_1988",
@@ -305,7 +309,9 @@
       "urls": [
         "https://sofatid.no/filmer-med/69488-nanni-moretti"
       ],
-      "note": "Only director listing; no exact offer established."
+      "note": "Only director listing; no exact offer established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_my_beautiful_laundrette_1985",
@@ -315,7 +321,9 @@
       "urls": [
         "https://sofatid.no/filmer-med/11856-daniel-day-lewis"
       ],
-      "note": "Only actor listing; no exact offer established."
+      "note": "Only actor listing; no exact offer established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_salaam_bombay_1988",
@@ -325,7 +333,9 @@
       "urls": [
         "https://sofatid.no/filmer-med/84956-nana-patekar"
       ],
-      "note": "Only actor listing; no exact offer established."
+      "note": "Only actor listing; no exact offer established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_missing_1982",
@@ -335,7 +345,9 @@
       "urls": [
         "https://sofatid.no/filmer-med/3151-jack-lemmon"
       ],
-      "note": "Only actor listing; unrelated titles excluded."
+      "note": "Only actor listing; unrelated titles excluded.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_safe_1995",
@@ -345,7 +357,9 @@
       "urls": [
         "https://sofatid.no/filmer-med/80966-janelle-moloney"
       ],
-      "note": "Only actor listing; 2012 title rejected."
+      "note": "Only actor listing; 2012 title rejected.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_underground_1995",
@@ -355,7 +369,9 @@
       "urls": [
         "https://sofatid.no/filmer-med/15254-emir-kusturica"
       ],
-      "note": "Only director listing; no exact offer established."
+      "note": "Only director listing; no exact offer established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_blindness_2008",
@@ -399,7 +415,9 @@
         "https://tv.apple.com/no/movie/the-watermelon-woman/umc.cmc.5k2o2zst570ssivwvkynl0s39",
         "https://semerfilm.no/movie/44479"
       ],
-      "note": "Apple Norway metadata lists 2016 reissue, copyright 1996; no rental button shown. Guide lists MUBI; Prime trial URL country India; no verified Norwegian route."
+      "note": "Apple Norway metadata lists 2016 reissue, copyright 1996; no rental button shown. Guide lists MUBI; Prime trial URL country India; no verified Norwegian route.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_mississippi_masala_1991",
@@ -485,7 +503,9 @@
         "https://filmmovement.com/product/oasis",
         "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20020226"
       ],
-      "note": "Distributor subscription and US/Canada provider links, Korean archive identity confirmed; Norwegian access not established."
+      "note": "Distributor subscription and US/Canada provider links, Korean archive identity confirmed; Norwegian access not established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_peppermint_candy_1999",
@@ -573,7 +593,9 @@
         "https://tvguide.vg.no/film/the-straight-story",
         "https://www.primevideo.com/-/nb/detail/0Q7FZCTWBAH1TUSN5FT6IPOK33"
       ],
-      "note": "SF indexed page explicitly unavailable (Swedish interface), Norwegian Sofatid and VG list rental from 49 NOK; Prime USD only. No upgrade."
+      "note": "SF indexed page explicitly unavailable (Swedish interface), Norwegian Sofatid and VG list rental from 49 NOK; Prime USD only. No upgrade.",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_the_lives_of_others_2006",
@@ -760,7 +782,9 @@
         "https://www.playpilot.com/no/movie/idiotene-pptiFcj/",
         "https://www.primevideo.com/-/nb/detail/0K7VUTJYSDXIDQ3RJYO2ARE0PA"
       ],
-      "note": "109–110 minute 1998 film; Sofatid lists Strim, PlayPilot and Prime report no access. Direct Strim title page not established."
+      "note": "109–110 minute 1998 film; Sofatid lists Strim, PlayPilot and Prime report no access. Direct Strim title page not established.",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_man_of_iron_1981",
@@ -771,7 +795,9 @@
         "https://sofatid.no/t/film/225",
         "https://watch.plex.tv/no/movie/man-of-iron-1981"
       ],
-      "note": "147-minute 1981 Wajda film; guides list MUBI but Plex also lists non-Norwegian services. No direct Norwegian subscription entitlement established."
+      "note": "147-minute 1981 Wajda film; guides list MUBI but Plex also lists non-Norwegian services. No direct Norwegian subscription entitlement established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_rome_open_city_1945",
@@ -781,7 +807,9 @@
       "urls": [
         "https://sofatid.no/t/film/307"
       ],
-      "note": "1945 Rossellini film; Norway guide lists Artiflix subscription, no direct provider title page retrieved."
+      "note": "1945 Rossellini film; Norway guide lists Artiflix subscription, no direct provider title page retrieved.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_mesrine_killer_instinct_2008",
@@ -791,7 +819,9 @@
       "urls": [
         "https://tvguide.vg.no/film/mesrine-killer-instinct"
       ],
-      "note": "113-minute first film; VG uses 2009 Norwegian release and lists Blockbuster from NOK 19. Direct provider title page not established."
+      "note": "113-minute first film; VG uses 2009 Norwegian release and lists Blockbuster from NOK 19. Direct provider title page not established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_mesrine_public_enemy_no_1_2008",
@@ -801,7 +831,9 @@
       "urls": [
         "https://filmsok.no/film/l-ennemi-public-n-1-2008/"
       ],
-      "note": "133-minute second film, original release 2008; Filmsøk Norway lists Blockbuster as of 30 November. Direct provider page not established."
+      "note": "133-minute second film, original release 2008; Filmsøk Norway lists Blockbuster as of 30 November. Direct provider page not established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_the_match_factory_girl_1990",
@@ -1338,7 +1370,9 @@
       "urls": [
         "https://www.nb.no/filmografi/show%3Bjsessionid%3D115DB500678D2B2EC95593CDB66416BB?id=794353"
       ],
-      "note": "National Library filmography identifies correct 1972 film; no full viewing offer evidenced."
+      "note": "National Library filmography identifies correct 1972 film; no full viewing offer evidenced.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_touki_bouki_1973",
@@ -1349,7 +1383,9 @@
         "https://sofatid.no/t/film/77771",
         "https://www.primevideo.com/-/nb/detail/0LG9RAWJNVQQJ40LE0QIKQJZO2"
       ],
-      "note": "Norwegian guide lists MUBI; direct Norwegian MUBI offer not retrieved. Prime page lists multiple languages but no Norwegian subtitle evidence or local entitlement."
+      "note": "Norwegian guide lists MUBI; direct Norwegian MUBI offer not retrieved. Prime page lists multiple languages but no Norwegian subtitle evidence or local entitlement.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_scenes_from_a_marriage_1974",
@@ -1372,7 +1408,9 @@
         "https://www.moviezine.no/nyheter/tidens-beste-film-er-na-tilgjengelig-for-streaming-men-klarer-du-a-se-alle-de-202-minuttene",
         "https://europeanscreen.com/titles/jeanne-dielman"
       ],
-      "note": "November 8 Norwegian-language article reports MUBI; regional provider entitlement not directly confirmed."
+      "note": "November 8 Norwegian-language article reports MUBI; regional provider entitlement not directly confirmed.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_manila_in_the_claws_of_light_1975",
@@ -1423,7 +1461,9 @@
         "https://watchany.stream/movie/27432-killer-of-sheep",
         "https://www.netflix.com/title/70067839"
       ],
-      "note": "Two guides indicate MUBI Norway for 1978 release of 1977 production; Netflix unavailable. Direct Norwegian MUBI offer not established."
+      "note": "Two guides indicate MUBI Norway for 1978 release of 1977 production; Netflix unavailable. Direct Norwegian MUBI offer not established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_kagemusha_1980",
@@ -1496,7 +1536,9 @@
       "urls": [
         "https://www.sfanytime.com/no/movie/blood-simple"
       ],
-      "note": "SF Norway explicitly says unavailable; catalogue lists Finnish and Swedish subtitles only. This is not evidence of absence at other providers."
+      "note": "SF Norway explicitly says unavailable; catalogue lists Finnish and Swedish subtitles only. This is not evidence of absence at other providers.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_yellow_earth_1984",
@@ -1506,7 +1548,9 @@
       "urls": [
         "https://www.bfi.org.uk/features/360-classic-feature-films-how-archive-project-sought-show-canon-all-year-round"
       ],
-      "note": "BFI archive programming confirms title and year; no home viewing offer evidenced in retrieved page."
+      "note": "BFI archive programming confirms title and year; no home viewing offer evidenced in retrieved page.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_farewell_solidarity_1985",
@@ -1516,7 +1560,9 @@
       "urls": [
         "https://www.filmweb.no/streamingguide/film/106566"
       ],
-      "note": "Filmweb confirms 1985 title and 141-minute runtime; no offer shown in retrieved page."
+      "note": "Filmweb confirms 1985 title and 141-minute runtime; no offer shown in retrieved page.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_orions_belt_1985",
@@ -1565,7 +1611,9 @@
         "https://filmarkivet.no/film/details.aspx?filmid=46116",
         "https://filmklubb.no/film/x/"
       ],
-      "note": "Correct Oddvar Einarson film in Filmarkivet; film club lists screening by arrangement, not consumer online viewing. No full offer established."
+      "note": "Correct Oddvar Einarson film in Filmarkivet; film club lists screening by arrangement, not consumer online viewing. No full offer established.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_where_is_the_friend_s_house_1987",
@@ -1588,7 +1636,9 @@
       "urls": [
         "https://watch.plex.tv/no/movie/yeelen-1987?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1"
       ],
-      "note": "Plex lists Kanopy subscription; Norwegian entitlement not established."
+      "note": "Plex lists Kanopy subscription; Norwegian entitlement not established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_landscape_in_the_mist_1988",
@@ -1751,7 +1801,9 @@
         "https://moviewiser.com/no/movie/33247",
         "https://www.primevideo.com/-/nb/detail/0PPZAXMLILFJHBQYOHG06HZVPD"
       ],
-      "note": "Norwegian guides list MUBI; Prime page shows USD pricing and subscription trial, no direct Norway entitlement verified."
+      "note": "Norwegian guides list MUBI; Prime page shows USD pricing and subscription trial, no direct Norway entitlement verified.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_naked_1993",
@@ -1790,7 +1842,9 @@
         "https://www.primevideo.com/-/nb/detail/0N90YNVGFJNNQZWBXPYEPC4PNM",
         "https://www.primevideo.com/-/nb/detail/0JQCJ57WDT4FB033FVVQLSEFO9"
       ],
-      "note": "Prime 102-minute version unavailable; alternate 119-minute subscription trial and English audio, Norwegian entitlement unclear."
+      "note": "Prime 102-minute version unavailable; alternate 119-minute subscription trial and English audio, Norwegian entitlement unclear.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_before_the_rain_1994",
@@ -1800,7 +1854,9 @@
       "urls": [
         "https://watch.plex.tv/no/movie/before-the-rain"
       ],
-      "note": "Plex lists Criterion Channel subscription; Norway entitlement not established."
+      "note": "Plex lists Criterion Channel subscription; Norway entitlement not established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_hoop_dreams_1994",
@@ -1839,7 +1895,9 @@
         "https://watch.plex.tv/en-GB/movie/vive-lamour",
         "https://www.primevideo.com/-/nb/detail/0OSPCZYBXGDZL8EL19EOMUJVWC"
       ],
-      "note": "Correct Tsai Ming-liang film; Plex lists USD and Hoopla, Prime USD price and alternate release date; no Norway entitlement."
+      "note": "Correct Tsai Ming-liang film; Plex lists USD and Hoopla, Prime USD price and alternate release date; no Norway entitlement.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_cyclo_1995",
@@ -1875,7 +1933,9 @@
       "urls": [
         "https://watch.plex.tv/no/movie/the-white-balloon-1995?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1"
       ],
-      "note": "Plex lists Criterion Channel subscription, but Norwegian entitlement not established."
+      "note": "Plex lists Criterion Channel subscription, but Norwegian entitlement not established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_fire_1996",
@@ -1910,7 +1970,9 @@
       "urls": [
         "https://www.flickfinder.net/movie/eve-s-bayou-1997-45153"
       ],
-      "note": "Regional guide reports several foreign services; no Norwegian provider title page established."
+      "note": "Regional guide reports several foreign services; no Norwegian provider title page established.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_taste_of_cherry_1997",
@@ -1922,7 +1984,9 @@
         "https://www.flickatlas.com/title/tt0120265/taste-of-cherry",
         "https://www.primevideo.com/-/nb/detail/0R39NJBYILO1FPI15FROWK2ZMS"
       ],
-      "note": "Two guides list MUBI Norway; direct Norwegian MUBI URL not retrievable, Prime unavailable for main version. Keep existing catalogue-only lead."
+      "note": "Two guides list MUBI Norway; direct Norwegian MUBI URL not retrievable, Prime unavailable for main version. Keep existing catalogue-only lead.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_after_life_1998",
@@ -1946,7 +2010,9 @@
         "https://watch.plex.tv/no/movie/eternity-and-a-day",
         "https://europeanscreen.com/titles/eternity-and-a-day/"
       ],
-      "note": "Plex reports no locations; regional guide dated Dec 6 lists four countries, excludes Norway."
+      "note": "Plex reports no locations; regional guide dated Dec 6 lists four countries, excludes Norway.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_run_lola_run_1998",
@@ -1958,7 +2024,9 @@
         "https://semerfilm.no/en/movie/104",
         "https://www.primevideo.com/-/nb/detail/0T60AR1CQSBS9QICBEY50UKRT8?tr=se"
       ],
-      "note": "Norwegian Sofatid reports no service, semerfilm English page lists several US services, Prime unavailable in retrieved page. Do not infer Norwegian free viewing."
+      "note": "Norwegian Sofatid reports no service, semerfilm English page lists several US services, Prime unavailable in retrieved page. Do not infer Norwegian free viewing.",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_george_washington_2000",
@@ -1968,7 +2036,9 @@
       "urls": [
         "https://www.primevideo.com/-/nb/detail/0HVSOUDTO7W8XWNO72QG1DAZ4J"
       ],
-      "note": "Prime explicitly no longer available in retrieved region; alternate edition listed without local offer confirmation."
+      "note": "Prime explicitly no longer available in retrieved region; alternate edition listed without local offer confirmation.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_platform_2000",
@@ -2089,7 +2159,9 @@
       "urls": [
         "https://www.primevideo.com/-/nb/detail/0P8B4W9FL0CT4G9E0OBALVUDWC"
       ],
-      "note": "Correct Zvyagintsev film, Prime reports unavailable in retrieved region; unrelated Swedish 2006 film excluded."
+      "note": "Correct Zvyagintsev film, Prime reports unavailable in retrieved region; unrelated Swedish 2006 film excluded.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_bombon_el_perro_2004",
@@ -2162,7 +2234,9 @@
       "urls": [
         "https://www.netflix.com/title/70069200"
       ],
-      "note": "Netflix reports unavailable in retrieved region; no local offer established."
+      "note": "Netflix reports unavailable in retrieved region; no local offer established.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_4_months_3_weeks_and_2_days_2007",
@@ -2184,7 +2258,9 @@
       "urls": [
         "https://www.sfanytime.com/no/movie/still-walking"
       ],
-      "note": "Correct title and runtime listed, but retrieved page does not establish a rental price or playable offer."
+      "note": "Correct title and runtime listed, but retrieved page does not establish a rental price or playable offer.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_the_class_2008",
@@ -2205,7 +2281,9 @@
       "urls": [
         "https://www.sfanytime.com/no/movie/waltz-with-bashir"
       ],
-      "note": "SF Norway explicitly unavailable."
+      "note": "SF Norway explicitly unavailable.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_wendy_and_lucy_2008",
@@ -2326,7 +2404,9 @@
         "https://www.netflix.com/title/70114357",
         "https://watch.plex.tv/en-GB/movie/the-milk-of-sorrow"
       ],
-      "note": "Netflix metadata without established Norwegian entitlement; Plex reports no locations."
+      "note": "Netflix metadata without established Norwegian entitlement; Plex reports no locations.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_uncle_boonmee_2010",
@@ -2336,7 +2416,9 @@
       "urls": [
         "https://www.filmweb.no/streamingguide/film/90799"
       ],
-      "note": "Norwegian Filmweb guide reports no streaming locations."
+      "note": "Norwegian Filmweb guide reports no streaming locations.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_tabu_2012",
@@ -2348,7 +2430,9 @@
         "https://tv.apple.com/no/movie/tabu/umc.cmc.2gffmf5ip20dqjk2l4jcf5ml4?l=nb",
         "https://mubi.com/en/us/films/tabu"
       ],
-      "note": "Norwegian guide lists MUBI confirmed Oct 9 without direct link; Apple Norway metadata only; US MUBI page not Norway entitlement."
+      "note": "Norwegian guide lists MUBI confirmed Oct 9 without direct link; Apple Norway metadata only; US MUBI page not Norway entitlement.",
+      "freeReview": "lead",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_a_touch_of_sin_2013",
@@ -2359,7 +2443,9 @@
         "https://web.playpilot.com/no/movie/a-touch-of-sin-pptiNOz/",
         "https://moviewiser.com/no/movie/187022"
       ],
-      "note": "Two Norwegian guides report no streaming offer."
+      "note": "Two Norwegian guides report no streaming offer.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_norte_the_end_of_history_2013",
@@ -2370,7 +2456,9 @@
         "https://web.playpilot.com/no/movie/norte-the-end-of-history-pptiDs4/",
         "https://www.netflix.com/title/70285700"
       ],
-      "note": "PlayPilot lists local 2014 release, correct Lav Diaz title, no offer; Netflix unavailable."
+      "note": "PlayPilot lists local 2014 release, correct Lav Diaz title, no offer; Netflix unavailable.",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Preliminary classification from existing dated source evidence on 2026-12-12; no fresh external search, no comprehensive absence claim. Retain for targeted follow-up."
     },
     {
       "id": "scenario_court_2014",
@@ -3285,6 +3373,85 @@
         "https://tvguide-web.lab.vg.no/film/the-lost-weekend"
       ],
       "note": "VG lists rental only, incorrectly dates title 1964, but original title, Billy Wilder, Ray Milland and Jane Wyman identify 1945 film. No free option in consulted guide; existing paid route retained."
+    },
+    {
+      "id": "scenario_enthusiasm_1930",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://online.dovzhenkocentre.org/en/product/enthusiasm-symphony-of-donbas/"
+      ],
+      "note": "Official Dovzhenko Centre 65-minute edition requires ticket purchase; no free access shown. Previous unconfirmed archive copy remains separate."
+    },
+    {
+      "id": "scenario_breathless_1960",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://www.cinemateket.no/filmer/til-siste-andedrag",
+        "https://www.filmfestivalen.no/f/til-siste-andedrag/1070",
+        "https://www.medietilsynet.no/filmdatabasen/32884"
+      ],
+      "note": "Norwegian sources identify 90-minute 1960 edition; cinema programme and festival listing (no available screenings) are not free online viewing. Norwegian subtitles listed for festival edition only. Prior paid-provider conflict remains."
+    },
+    {
+      "id": "scenario_closely_watched_trains_1966",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://archivewatch.org/item/closely-watched-trains-1966-czech/",
+        "https://nfa.cz/en/25799-closely-watched-trains/for-cinemas"
+      ],
+      "note": "Third-party 92-minute archive copy lacks independent Norwegian rights evidence; national archive offers 88/90-minute cinema distribution by arrangement. No free route promoted."
+    },
+    {
+      "id": "scenario_marketa_lazarova_1967",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://archivewatch.org/item/marketa-lazarova-1967-czech/",
+        "https://www.justwatch.com/cz/film/marketa-lazarova"
+      ],
+      "note": "Third-party 165-minute archive upload lacks rights evidence; Czech guide checked Nov 30 lists paid options and no free offer in Czechia. Norwegian entitlement not established."
+    },
+    {
+      "id": "scenario_the_cremator_1969",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "negative",
+      "freeReview": "conflict",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://archivewatch.org/item/the-cremator-1969-czech/",
+        "https://www.filmovyprehled.cz/en/film/396780/cremator",
+        "https://www.nfa.cz/en/25858-cremator/o-filmu"
+      ],
+      "note": "Archive Watch labels 100-minute upload public domain; official Czech film catalogue identifies Státní fond audiovize as copyright holder; national archive records 97-minute film. No authorized free Norwegian route established."
+    },
+    {
+      "id": "scenario_scenes_from_a_marriage_1974",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "New external source check 2026-12-12",
+      "urls": [
+        "https://sofatid.no/t/film/133919",
+        "https://www.streamwhere.online/movie/movie-133919-scenes-from-a-marriage"
+      ],
+      "note": "Norwegian guide explicitly reports no free option, paid subscription and rental. Regional guide lists free Cineasterna in Sweden and Finland, not Norway. 1974 theatrical cut, not series."
     }
   ]
 }
