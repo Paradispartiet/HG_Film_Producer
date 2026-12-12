@@ -363,6 +363,21 @@ async function check(browser, language, item) {
       if(soundKind){
         assert.equal(await dialog.locator("audio").getAttribute("src"),null,label+": no automatic playback");
         await dialog.locator('[data-sound-variant="b"]').click();
+        const mixer=dialog.locator("[data-mix-custom]");
+        const track=dialog.locator('[data-mix-track="'+(soundKind==="effort"?"steps":"cue")+'"]');
+        await track.locator('[data-mix-value="0"]').click();
+        assert.equal(await mixer.getAttribute("data-mix-silent"),"true");
+        await track.locator('[data-mix-value="50"]').click();
+        assert.equal(await track.getAttribute("data-mix-gain"),"50");
+        assert.equal(await mixer.getAttribute("data-mix-custom"),"true");
+        assert.equal(await dialog.locator("audio").getAttribute("src"),null);
+        if(soundKind==="cue"){
+          await dialog.locator("[data-cue-earlier]").click();
+          assert.equal(await dialog.locator("[data-cue-start-ms]").getAttribute("data-cue-start-ms"),"2400");
+        }
+        await dialog.locator("[data-mix-reset]").click();
+        assert.equal(await mixer.getAttribute("data-mix-custom"),"false");
+        assert.equal(await track.getAttribute("data-mix-gain"),"100");
         await dialog.locator("[data-sound-play]").click();
         assert.ok((await dialog.locator("audio").getAttribute("src"))?.startsWith("data:audio/wav;base64,"));
       }
