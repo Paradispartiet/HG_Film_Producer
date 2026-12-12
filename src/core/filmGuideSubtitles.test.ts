@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getFilmGuideSubtitleFlags, getFreeSubtitleEvidence, getFilmGuideLanguageFlags, getEditionLanguageEvidence, getViewingSourceLabelKey } from "./filmGuideSubtitles.js";
+import { getFilmGuideSubtitleFlags, getFreeSubtitleEvidence, getFilmGuideLanguageFlags, getEditionLanguageEvidence, getViewingSourceLabelKey, getFilmGuideCatalogueLanguages } from "./filmGuideSubtitles.js";
 import { getViewingEntries, type ArchiveFilm } from "./filmViewingSources.js";
 
 const source: ArchiveFilm = { title: "Example", year: 2000, url: "https://example.com/film", provider: "Example", kind: "library" };
@@ -263,4 +263,19 @@ test("11.6 unavailable rentals and subscriptions cannot be presented as active o
   assert.equal(getViewingSourceLabelKey({...source,access:"screening",catalogueOnly:true}), "screening");
   assert.equal(getViewingSourceLabelKey({...source,kind:"official",access:"paid"}), "paid");
   assert.equal(getViewingSourceLabelKey(source), "library");
+});
+ 
+test("11.7 language search never borrows a language from a different free edition", () => {
+  const french = {...source, catalogueOnly:true, catalogueLanguages:["fr"], languageEvidenceUrl:"https://example.com/french"};
+  const english = {...source, catalogueLanguages:["en"], languageEvidenceUrl:"https://example.com/english"};
+  assert.deepEqual(getFilmGuideCatalogueLanguages([french, english]), {catalogueLanguages:["en","fr"], freeCatalogueLanguages:["en"]});
+  assert.deepEqual(getFilmGuideCatalogueLanguages([{...english, catalogueLanguages:["nb","nn","no"]}]), {catalogueLanguages:["no"], freeCatalogueLanguages:["no"]});
+  assert.deepEqual(getFilmGuideCatalogueLanguages([{...english, languageEvidenceUrl:"https://user@example.com"}]), {catalogueLanguages:[],freeCatalogueLanguages:[]});
+});
+test("11.7 multilingual and catalogue-only real editions remain distinct", () => {
+  const flee = getViewingEntries("scenario_flee_2021", "Flee", 2021, "no");
+  assert.deepEqual(getFilmGuideCatalogueLanguages(flee).freeCatalogueLanguages, ["da","fa"]);
+  const gospel = getViewingEntries("scenario_the_gospel_according_to_st_matthew_1964", "The Gospel According to St. Matthew", 1964, "no");
+  assert.ok(getFilmGuideCatalogueLanguages(gospel).catalogueLanguages.includes("it"));
+  assert.deepEqual(getFilmGuideCatalogueLanguages(gospel).freeCatalogueLanguages, []);
 });

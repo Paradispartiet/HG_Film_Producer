@@ -72,3 +72,11 @@ export function getViewingSourceLabelKey(source: ArchiveFilm) {
   }
   return source.access ?? source.kind ?? "archive";
 }
+
+/** Film-language filters use the same edition for the language and its free route. */
+export function getFilmGuideCatalogueLanguages(sources: readonly ArchiveFilm[]) {
+  const collect = (entries: readonly ArchiveFilm[]) => [...new Set(entries.flatMap(source =>
+    getEditionLanguageEvidence(source).catalogueLanguages.map(code => ["nb", "nn"].includes(code) ? "no" : code)
+  ))].sort();
+  return { catalogueLanguages: collect(sources), freeCatalogueLanguages: collect(sources.filter(isFullFilm)) };
+}

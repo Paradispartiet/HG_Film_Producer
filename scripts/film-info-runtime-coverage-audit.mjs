@@ -12,7 +12,7 @@ const bundle = await build({
       export { getClassicFilmScenarios, getRepresentationAuditedFilmScenarios } from "./src/ui/data/filmScenarios.ts";
       export { getViewingEntries, getFreeFilmEntries } from "./src/core/filmViewingSources.ts";
       export { getFilmInfoOffers } from "./src/ui/components/FilmInfoPanel.tsx";
-      export { getFilmGuideSubtitleFlags, getFilmGuideLanguageFlags } from "./src/core/filmGuideSubtitles.ts";
+      export { getFilmGuideSubtitleFlags, getFilmGuideLanguageFlags, getFilmGuideCatalogueLanguages } from "./src/core/filmGuideSubtitles.ts";
       export { getFilmViewingCoverage } from "./src/core/filmViewingCoverage.ts";
     `,
     resolveDir: root, loader: "ts", sourcefile: "film-info-runtime-audit.ts",
@@ -51,6 +51,7 @@ const rows = scenarios.map(s => {
     hasSubscription: coverage.subscription, hasRoute: coverage.hasRoute,
     ...flags,
     ...runtime.getFilmGuideLanguageFlags(sources),
+    ...runtime.getFilmGuideCatalogueLanguages(sources),
     onlyOtherSource: coverage.referenceOnly,
     sourceCount: sources.length, freeCount: free.length, providerCount: offers.length,
   };
@@ -63,6 +64,10 @@ function summarize(group) {
     withoutRegisteredViewingRoute: group.length - count("hasRoute"),
     withNorwegianSubtitlesListed: count("subtitles"), withFreeNorwegianSubtitlesListed: count("freeSubtitles"),
     withDialogueFree: count("dialogueFree"), withFreeDialogueFree: count("freeDialogueFree"), withIntertitles: count("intertitles"), withNorwegianIntertitles: count("norwegianIntertitles"), withFreeNorwegianIntertitles: count("freeNorwegianIntertitles"),
+    withCatalogueLanguage: group.filter(r => r.catalogueLanguages.length > 0).length,
+    withFreeCatalogueLanguage: group.filter(r => r.freeCatalogueLanguages.length > 0).length,
+    withNorwegianCatalogueLanguage: group.filter(r => r.catalogueLanguages.includes("no")).length,
+    withFreeNorwegianCatalogueLanguage: group.filter(r => r.freeCatalogueLanguages.includes("no")).length,
     onlyOtherSource: count("onlyOtherSource") };
 }
 const researchLog = JSON.parse(readFileSync(new URL("../data/film/film-info-research-log.json", import.meta.url), "utf8"));
