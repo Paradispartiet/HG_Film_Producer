@@ -7689,6 +7689,148 @@
         "https://europeanscreen.com/titles/force-majeure/"
       ],
       "note": "Norwegian PlayPilot explicitly lists free Cineast for 119-minute Ostlund film; outbound link failed. Swedish direct Cineasterna page identifies 118-minute edition and Swedish library access, not Norway entitlement. VG lists paid only; European Screen lists Cineasterna in regional results without unambiguous country mapping. Retain lead."
+    },
+    {
+      "id": "scenario_the_host_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://sofatid.no/t/film/1255",
+        "https://www.playpilot.com/no/movie/the-host-pptiuKN/",
+        "https://cineast.zendesk.com/hc/nb/articles/20379331733137-Kan-jeg-bruke-tjenesten-deres-uten-%C3%A5-ha-et-l%C3%A5nekort"
+      ],
+      "note": "Sofatid recent index and PlayPilot both list Cineast in Norway for Bong Joon-ho film; Sofatid misclassifies library lending as subscription. Official Cineast requires a card from a participating library. No direct title loan recovered."
+    },
+    {
+      "id": "scenario_the_assassin_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.playpilot.com/no/movie/the-assassin-pptije4/",
+        "https://www.playpilot.com/se/movie/the-assassin-pptije4/",
+        "https://www.filmweb.no/film/AWE20150780"
+      ],
+      "note": "Norwegian PlayPilot explicitly lists free Cineast for 105-minute Hou Hsiao-hsien film; Swedish guide also lists Cineasterna. Filmweb verifies original 2015 production and 2016 Norway premiere. Direct Norwegian title loan not established."
+    },
+    {
+      "id": "scenario_loveless_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://streamingfilter.com/movie/429174-loveless",
+        "https://europeanscreen.com/titles/loveless/",
+        "https://cineuropa.org/en/film/325143/en/index/rl/1/"
+      ],
+      "note": "Streamingfilter explicitly lists Cineasterna in Norway. European Screen checked Dec 6 lists free library routes but extracted region mapping is unclear. Cineuropa verifies 2017 production, 127 min and Jan 2018 Norwegian premiere. Direct title loan unresolved."
+    },
+    {
+      "id": "scenario_black_coal_thin_ice_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://web.playpilot.com/no/movie/black-coal-thin-ice-pptikfa/",
+        "https://tvguide.vg.no/film/black-coal-thin-ice"
+      ],
+      "note": "PlayPilot Norwegian listing explicitly marks Cineast free, VG lists only rentals for matching 110-minute film, from NOK 9 at Apple. No direct lending route established; retain conflict."
+    },
+    {
+      "id": "scenario_homesick_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/homesick-2015-1",
+        "https://www.show-atlas.com/films/homesick/",
+        "https://streamingfilter.com/movie/308403-homesick",
+        "https://semerfilm.no/movie/308403"
+      ],
+      "note": "Norwegian-localized Plex page displays free control, but ShowAtlas explicitly assigns Plex to US, Australia and New Zealand only, Norway to Cineasterna and Strim. Streamingfilter Norway row excludes Plex, and Semerfilm lists free Cineasterna. Do not promote Plex; retain Norwegian library lead."
+    },
+    {
+      "id": "scenario_the_measure_of_a_man_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tvguide.vg.no/film/the-measure-of-a-man",
+        "https://tvguide-web.lab.vg.no/medvirkende/matthieu-schaller",
+        "https://www.filmweb.no/film/FID20150638"
+      ],
+      "note": "VG title and actor listings corroborate Filmoteket for matching Brize feature, 91 min and Norwegian release year 2016. Filmweb confirms original 2015 production, 93-minute edition. VG direct open failed; individual library URL not recovered."
+    },
+    {
+      "id": "scenario_nerve_2016",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmsok.no/film/nerve-2016/",
+        "https://watchwithvpn.com/movies/nerve",
+        "https://moviewiser.com/no/movie/328387",
+        "https://support.rakuten.tv/hc/no/articles/360036407474-Hva-er-Rakuten-TV-Gratis",
+        "https://viaplay.no/store/nerve-2016"
+      ],
+      "note": "Filmsok checked Nov 30 and WatchWithVPN checked Nov 27 explicitly list ad-supported Rakuten in Norway, but MovieWiser lists rental/purchase only. Rakuten confirms free ad-supported service, not title entitlement. Viaplay title lists Norwegian subtitles, no free viewing. Direct free title link unresolved."
+    },
+    {
+      "id": "scenario_brothers_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.euforia.no/filmer/brodre",
+        "https://www.nb.no/filmografi/show?id=1062623",
+        "https://www.filmweb.no/streamingguide/film/73356",
+        "https://www.teliaplay.no/movie/m-nrk-5957815"
+      ],
+      "note": "Distributor confirms Aslaug Holm documentary, Norwegian language, 106 min; NB lists 101 min. Filmweb confirms correct identity. NRK-labelled Telia URL failed to open. No verified direct free offer."
+    },
+    {
+      "id": "scenario_pather_panchali_1955",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/movie/pather-panchali-1955?autoplay=1&catalog=1",
+        "https://watch.plex.tv/no/on-demand/category/history?context.groupID=activityFeed&context.groupIndex=0&context.itemIndex=2&context.page=metadataRatingsAndReviews",
+        "https://wherefree.online/movie/5801-pather-panchali",
+        "https://semerfilm.no/movie/5801"
+      ],
+      "note": "Existing Plex route rechecked: direct 124-minute Ray film page offers free viewing; localized Plex history catalogue lists it free. Wherefree explicitly includes Norway for Plex and Semerfilm corroborates. Existing route only, no duplicate added. Actual playback and Norwegian subtitles unverified."
+    },
+    {
+      "id": "scenario_on_the_adamant_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0I4J5HZRSY2E0EV794IRMX7ZWS"
+      ],
+      "note": "Prime localized page matches 109-minute Nicolas Philibert documentary but shows USD rental/purchase and subscription trial, French audio and English subtitles. No verified Norwegian free access in this limited review. Prior Apple Norwegian subtitle metadata is for a different provider listing."
     }
   ]
 }
