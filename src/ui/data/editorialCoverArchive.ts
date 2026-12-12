@@ -55,6 +55,86 @@ import archiveCover53 from "../assets/filmcover-archive/the_shape_of_water_2017.
 import archiveCover54 from "../assets/filmcover-archive/the_conversation_1974.svg";
 import archiveCover55 from "../assets/filmcover-archive/the_last_picture_show_1971.svg";
 import archiveCover56 from "../assets/filmcover-archive/a_serious_man_2009.svg";
+import archiveCover57 from "../assets/filmcover-archive/the_girl_with_the_needle_2024.svg";
+import archiveCover58 from "../assets/filmcover-archive/le_havre_2011.svg";
+import archiveCover59 from "../assets/filmcover-archive/the_other_side_of_hope_2017.svg";
+import archiveCover60 from "../assets/filmcover-archive/the_white_tiger_2021.svg";
+import archiveCover61 from "../assets/filmcover-archive/after_the_wedding_2006.svg";
+import archiveCover62 from "../assets/filmcover-archive/pusher_1996.svg";
+import archiveCover63 from "../assets/filmcover-archive/in_a_better_world_2010.svg";
+import archiveCover64 from "../assets/filmcover-archive/the_long_goodbye_1973.svg";
+import archiveCover65 from "../assets/filmcover-archive/the_ice_storm_1997.svg";
+import archiveCover66 from "../assets/filmcover-archive/the_player_1992.svg";
+import archiveCover67 from "../assets/filmcover-archive/short_cuts_1993.svg";
+import archiveCover68 from "../assets/filmcover-archive/nashville_1975.svg";
+import archiveCover69 from "../assets/filmcover-archive/the_age_of_innocence_1993.svg";
+import archiveCover70 from "../assets/filmcover-archive/the_thin_blue_line_1988.svg";
+import archiveCover71 from "../assets/filmcover-archive/the_last_detail_1973.svg";
+import archiveCover72 from "../assets/filmcover-archive/the_remains_of_the_day_1993.svg";
+import archiveCover73 from "../assets/filmcover-archive/the_story_of_qiu_ju_1992.svg";
+import archiveCover74 from "../assets/filmcover-archive/the_act_of_killing_2012.svg";
+import archiveCover75 from "../assets/filmcover-archive/the_deep_blue_sea_2011.svg";
+import archiveCover76 from "../assets/filmcover-archive/the_forgiveness_of_blood_2011.svg";
+import archiveCover77 from "../assets/filmcover-archive/the_kindergarten_teacher_2014.svg";
+import archiveCover78 from "../assets/filmcover-archive/the_selfish_giant_2013.svg";
+import archiveCover79 from "../assets/filmcover-archive/the_white_crow_2018.svg";
+import archiveCover80 from "../assets/filmcover-archive/theeb_2014.svg";
+import archiveCover81 from "../assets/filmcover-archive/the_golden_glove_2019.svg";
+import archiveCover82 from "../assets/filmcover-archive/last_resort_2000.svg";
+import archiveCover83 from "../assets/filmcover-archive/the_look_of_silence_2014.svg";
+import archiveCover84 from "../assets/filmcover-archive/a_fantastic_woman_2017.svg";
+import archiveCover85 from "../assets/filmcover-archive/the_farewell_2019.svg";
+import archiveCover86 from "../assets/filmcover-archive/the_tale_2018.svg";
+import archiveCover87 from "../assets/filmcover-archive/the_last_black_man_in_san_francisco_2019.svg";
+import archiveCover88 from "../assets/filmcover-archive/the_father_2020.svg";
+import archiveCover89 from "../assets/filmcover-archive/the_tragedy_of_macbeth_2021.svg";
+import archiveCover90 from "../assets/filmcover-archive/the_lost_daughter_2021.svg";
+import archiveCover91 from "../assets/filmcover-archive/minari_2020.svg";
+import archiveCover92 from "../assets/filmcover-archive/the_assistant_2019.svg";
+import archiveCover93 from "../assets/filmcover-archive/the_card_counter_2021.svg";
+import archiveCover94 from "../assets/filmcover-archive/the_green_knight_2021.svg";
+import archiveCover95 from "../assets/filmcover-archive/songs_my_brothers_taught_me_2015.svg";
+import archiveCover96 from "../assets/filmcover-archive/you_were_never_really_here_2017.svg";
+import archiveCover97 from "../assets/filmcover-archive/timbuktu_2014.svg";
+import archiveCover98 from "../assets/filmcover-archive/the_eternal_daughter_2022.svg";
+import archiveCover99 from "../assets/filmcover-archive/a_chiara_2021.svg";
+import archiveCover100 from "../assets/filmcover-archive/mustang_2015.svg";
+import archiveCover101 from "../assets/filmcover-archive/corpus_christi_2019.svg";
+import archiveCover102 from "../assets/filmcover-archive/the_teachers_lounge_2023.svg";
+import archiveCover103 from "../assets/filmcover-archive/graduation_2016.svg";
+import archiveCover104 from "../assets/filmcover-archive/bpm_2017.svg";
+import archiveCover105 from "../assets/filmcover-archive/the_souvenir_part_ii_2021.svg";
+import archiveCover106 from "../assets/filmcover-archive/the_red_turtle_2016.svg";
+import archiveCover107 from "../assets/filmcover-archive/prayers_for_the_stolen_2021.svg";
+import archiveCover108 from "../assets/filmcover-archive/the_hand_of_god_2021.svg";
+import archiveCover109 from "../assets/filmcover-archive/the_last_of_the_mohicans_1992.svg";
+import archiveCover110 from "../assets/filmcover-archive/the_unknown_country_2022.svg";
+import archiveCover111 from "../assets/filmcover-archive/the_delinquents_2023.svg";
+import archiveCover112 from "../assets/filmcover-archive/the_settlers_2023.svg";
+import archiveCover113 from "../assets/filmcover-archive/the_taste_of_things_2023.svg";
+import archiveCover114 from "../assets/filmcover-archive/the_old_oak_2023.svg";
+import archiveCover115 from "../assets/filmcover-archive/the_nightingale_2018.svg";
+import archiveCover116 from "../assets/filmcover-archive/showing_up_2022.svg";
+import archiveCover117 from "../assets/filmcover-archive/passages_2023.svg";
+import archiveCover118 from "../assets/filmcover-archive/the_woman_who_ran_2020.svg";
+import archiveCover119 from "../assets/filmcover-archive/afire_2023.svg";
+import archiveCover120 from "../assets/filmcover-archive/the_beasts_2022.svg";
+import archiveCover121 from "../assets/filmcover-archive/mary_and_max_2009.svg";
+import archiveCover122 from "../assets/filmcover-archive/the_triplets_of_belleville_2003.svg";
+import archiveCover123 from "../assets/filmcover-archive/the_secret_of_kells_2009.svg";
+import archiveCover124 from "../assets/filmcover-archive/the_breadwinner_2017.svg";
+import archiveCover125 from "../assets/filmcover-archive/i_lost_my_body_2019.svg";
+import archiveCover126 from "../assets/filmcover-archive/persepolis_2007.svg";
+import archiveCover127 from "../assets/filmcover-archive/the_illusionist_2010.svg";
+import archiveCover128 from "../assets/filmcover-archive/the_wind_rises_2013.svg";
+import archiveCover129 from "../assets/filmcover-archive/the_tale_of_princess_kaguya_2013.svg";
+import archiveCover130 from "../assets/filmcover-archive/the_congress_2013.svg";
+import archiveCover131 from "../assets/filmcover-archive/an_american_tail_1986.svg";
+import archiveCover132 from "../assets/filmcover-archive/the_iron_giant_1999.svg";
+import archiveCover133 from "../assets/filmcover-archive/the_painting_2011.svg";
+import archiveCover134 from "../assets/filmcover-archive/isle_of_dogs_2018.svg";
+import archiveCover135 from "../assets/filmcover-archive/song_of_the_sea_2014.svg";
+import archiveCover136 from "../assets/filmcover-archive/tokyo_godfathers_2003.svg";
 
 export const editorialCoverArchive = [
   { title: "A Brighter Summer Day", year: 1991, src: archiveCover0 },
@@ -114,4 +194,84 @@ export const editorialCoverArchive = [
   { title: "The Conversation", year: 1974, src: archiveCover54 },
   { title: "The Last Picture Show", year: 1971, src: archiveCover55 },
   { title: "A Serious Man", year: 2009, src: archiveCover56 },
+  { title: "The Girl with the Needle", year: 2024, src: archiveCover57 },
+  { title: "Le Havre", year: 2011, src: archiveCover58 },
+  { title: "The Other Side of Hope", year: 2017, src: archiveCover59 },
+  { title: "The White Tiger", year: 2021, src: archiveCover60 },
+  { title: "After the Wedding", year: 2006, src: archiveCover61 },
+  { title: "Pusher", year: 1996, src: archiveCover62 },
+  { title: "In a Better World", year: 2010, src: archiveCover63 },
+  { title: "The Long Goodbye", year: 1973, src: archiveCover64 },
+  { title: "The Ice Storm", year: 1997, src: archiveCover65 },
+  { title: "The Player", year: 1992, src: archiveCover66 },
+  { title: "Short Cuts", year: 1993, src: archiveCover67 },
+  { title: "Nashville", year: 1975, src: archiveCover68 },
+  { title: "The Age of Innocence", year: 1993, src: archiveCover69 },
+  { title: "The Thin Blue Line", year: 1988, src: archiveCover70 },
+  { title: "The Last Detail", year: 1973, src: archiveCover71 },
+  { title: "The Remains of the Day", year: 1993, src: archiveCover72 },
+  { title: "The Story of Qiu Ju", year: 1992, src: archiveCover73 },
+  { title: "The Act of Killing", year: 2012, src: archiveCover74 },
+  { title: "The Deep Blue Sea", year: 2011, src: archiveCover75 },
+  { title: "The Forgiveness of Blood", year: 2011, src: archiveCover76 },
+  { title: "The Kindergarten Teacher", year: 2014, src: archiveCover77 },
+  { title: "The Selfish Giant", year: 2013, src: archiveCover78 },
+  { title: "The White Crow", year: 2018, src: archiveCover79 },
+  { title: "Theeb", year: 2014, src: archiveCover80 },
+  { title: "The Golden Glove", year: 2019, src: archiveCover81 },
+  { title: "Last Resort", year: 2000, src: archiveCover82 },
+  { title: "The Look of Silence", year: 2014, src: archiveCover83 },
+  { title: "A Fantastic Woman", year: 2017, src: archiveCover84 },
+  { title: "The Farewell", year: 2019, src: archiveCover85 },
+  { title: "The Tale", year: 2018, src: archiveCover86 },
+  { title: "The Last Black Man in San Francisco", year: 2019, src: archiveCover87 },
+  { title: "The Father", year: 2020, src: archiveCover88 },
+  { title: "The Tragedy of Macbeth", year: 2021, src: archiveCover89 },
+  { title: "The Lost Daughter", year: 2021, src: archiveCover90 },
+  { title: "Minari", year: 2020, src: archiveCover91 },
+  { title: "The Assistant", year: 2019, src: archiveCover92 },
+  { title: "The Card Counter", year: 2021, src: archiveCover93 },
+  { title: "The Green Knight", year: 2021, src: archiveCover94 },
+  { title: "Songs My Brothers Taught Me", year: 2015, src: archiveCover95 },
+  { title: "You Were Never Really Here", year: 2017, src: archiveCover96 },
+  { title: "Timbuktu", year: 2014, src: archiveCover97 },
+  { title: "The Eternal Daughter", year: 2022, src: archiveCover98 },
+  { title: "A Chiara", year: 2021, src: archiveCover99 },
+  { title: "Mustang", year: 2015, src: archiveCover100 },
+  { title: "Corpus Christi", year: 2019, src: archiveCover101 },
+  { title: "The Teachers’ Lounge", year: 2023, src: archiveCover102 },
+  { title: "Graduation", year: 2016, src: archiveCover103 },
+  { title: "BPM (Beats per Minute)", year: 2017, src: archiveCover104 },
+  { title: "The Souvenir Part II", year: 2021, src: archiveCover105 },
+  { title: "The Red Turtle", year: 2016, src: archiveCover106 },
+  { title: "Prayers for the Stolen", year: 2021, src: archiveCover107 },
+  { title: "The Hand of God", year: 2021, src: archiveCover108 },
+  { title: "The Last of the Mohicans", year: 1992, src: archiveCover109 },
+  { title: "The Unknown Country", year: 2022, src: archiveCover110 },
+  { title: "The Delinquents", year: 2023, src: archiveCover111 },
+  { title: "The Settlers", year: 2023, src: archiveCover112 },
+  { title: "The Taste of Things", year: 2023, src: archiveCover113 },
+  { title: "The Old Oak", year: 2023, src: archiveCover114 },
+  { title: "The Nightingale", year: 2018, src: archiveCover115 },
+  { title: "Showing Up", year: 2022, src: archiveCover116 },
+  { title: "Passages", year: 2023, src: archiveCover117 },
+  { title: "The Woman Who Ran", year: 2020, src: archiveCover118 },
+  { title: "Afire", year: 2023, src: archiveCover119 },
+  { title: "The Beasts", year: 2022, src: archiveCover120 },
+  { title: "Mary and Max", year: 2009, src: archiveCover121 },
+  { title: "The Triplets of Belleville", year: 2003, src: archiveCover122 },
+  { title: "The Secret of Kells", year: 2009, src: archiveCover123 },
+  { title: "The Breadwinner", year: 2017, src: archiveCover124 },
+  { title: "I Lost My Body", year: 2019, src: archiveCover125 },
+  { title: "Persepolis", year: 2007, src: archiveCover126 },
+  { title: "The Illusionist", year: 2010, src: archiveCover127 },
+  { title: "The Wind Rises", year: 2013, src: archiveCover128 },
+  { title: "The Tale of the Princess Kaguya", year: 2013, src: archiveCover129 },
+  { title: "The Congress", year: 2013, src: archiveCover130 },
+  { title: "An American Tail", year: 1986, src: archiveCover131 },
+  { title: "The Iron Giant", year: 1999, src: archiveCover132 },
+  { title: "The Painting", year: 2011, src: archiveCover133 },
+  { title: "Isle of Dogs", year: 2018, src: archiveCover134 },
+  { title: "Song of the Sea", year: 2014, src: archiveCover135 },
+  { title: "Tokyo Godfathers", year: 2003, src: archiveCover136 },
 ] as const;
