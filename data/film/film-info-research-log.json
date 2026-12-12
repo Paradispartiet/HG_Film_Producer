@@ -1196,6 +1196,205 @@
         "https://metatake.net/whereto/memories-of-underdevelopment-1968"
       ],
       "note": "BFI UK unavailable; Criterion lists 98-minute restoration and disc edition; guide lists offers abroad, none verified in Norway."
+    },
+    {
+      "id": "scenario_the_cremator_1969",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.netflix.com/title/70113746",
+        "https://watch.plex.tv/no/movie/the-cremator"
+      ],
+      "note": "Netflix reports unavailable in retrieved region; Plex lists Criterion subscription but Norway entitlement not established."
+    },
+    {
+      "id": "scenario_remonstrance_1972",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.nb.no/filmografi/show%3Bjsessionid%3D115DB500678D2B2EC95593CDB66416BB?id=794353"
+      ],
+      "note": "National Library filmography identifies correct 1972 film; no full viewing offer evidenced."
+    },
+    {
+      "id": "scenario_touki_bouki_1973",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://sofatid.no/t/film/77771",
+        "https://www.primevideo.com/-/nb/detail/0LG9RAWJNVQQJ40LE0QIKQJZO2"
+      ],
+      "note": "Norwegian guide lists MUBI; direct Norwegian MUBI offer not retrieved. Prime page lists multiple languages but no Norwegian subtitle evidence or local entitlement."
+    },
+    {
+      "id": "scenario_scenes_from_a_marriage_1974",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://tvguide.vg.no/film/scener-fra-et-ekteskap-1",
+        "https://www.playpilot.com/no/movie/scener-fra-et-ekteskap-pptiCyD/",
+        "https://sofatid.no/t/film/133919"
+      ],
+      "note": "Three Norwegian guides list 169-minute theatrical edition on TV 2 Play and/or Viaplay, not 1973 series. Direct provider title link not established."
+    },
+    {
+      "id": "scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.moviezine.no/nyheter/tidens-beste-film-er-na-tilgjengelig-for-streaming-men-klarer-du-a-se-alle-de-202-minuttene",
+        "https://europeanscreen.com/titles/jeanne-dielman"
+      ],
+      "note": "November 8 Norwegian-language article reports MUBI; regional provider entitlement not directly confirmed."
+    },
+    {
+      "id": "scenario_manila_in_the_claws_of_light_1975",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "foreign_only",
+      "urls": [
+        "https://player.bfi.org.uk/rentals/film/watch-manila-in-the-claws-of-light-1975-online",
+        "https://searchott.com/movies/manila-in-the-claws-of-light",
+        "https://watch.plex.tv/no/movie/manila-in-the-claws-of-light"
+      ],
+      "note": "BFI listing currently unavailable; regional guide lists US, Canada, France; Plex USD offer. No Norwegian route evidenced."
+    },
+    {
+      "id": "scenario_pinchcliffe_grand_prix_1975",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/flaklypa-grand-prix",
+        "https://tvguide.vg.no/film/flaaklypa-grand-prix",
+        "https://www.playpilot.com/no/movie/fl%C3%A5klypa-grand-prix-pptiDdf/"
+      ],
+      "note": "SF Norway 88-minute 1975 film from NOK 49, Norwegian audio listed, no subtitle listing in retrieved page. Two Norwegian guides corroborate paid offer; no playback tested."
+    },
+    {
+      "id": "scenario_cria_cuervos_1976",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://film.one/film/cria?region=NO",
+        "https://www.primevideo.com/-/nb/detail/0L8KA6Z6JX92G7HQMJ5LF2TQ87"
+      ],
+      "note": "Norway guide reports no offer; retrieved Prime edition unavailable."
+    },
+    {
+      "id": "scenario_killer_of_sheep_1977",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://moviewiser.com/no/movie/27432",
+        "https://watchany.stream/movie/27432-killer-of-sheep",
+        "https://www.netflix.com/title/70067839"
+      ],
+      "note": "Two guides indicate MUBI Norway for 1978 release of 1977 production; Netflix unavailable. Direct Norwegian MUBI offer not established."
+    },
+    {
+      "id": "scenario_kagemusha_1980",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.filmweb.no/streamingguide/film/97641",
+        "https://www.primevideo.com/-/nb/detail/0RQUV7KEQ01NTL50EZWG8M2VKV"
+      ],
+      "note": "Filmweb reports no streaming option; retrieved Prime page reports expired rights."
+    },
+    {
+      "id": "scenario_betrayal_1981",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/loperjenten",
+        "https://tvguide-web.lab.vg.no/medvirkende/vibeke-loekkeberg",
+        "https://www.filmweb.no/streamingguide/film/90922"
+      ],
+      "note": "SF Norway identifies Loperjenten, 1981, 110 minutes, NOK 49, Norwegian audio and English/Norwegian subtitles. VG lists same provider and title. Playback not tested."
+    },
+    {
+      "id": "scenario_yol_1982",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://watch.plex.tv/no/movie/yol-1982",
+        "https://tvguide.vg.no/film/yol"
+      ],
+      "note": "Plex reports no offer; VG title listing shows no offer in retrieved page."
+    },
+    {
+      "id": "scenario_sugar_cane_alley_1983",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://watch.plex.tv/no/movie/sugar-cane-alley-1983?supportsMentions=1&supportsPublicPosts=1&supportsUdpDiscussionUgcCards=1"
+      ],
+      "note": "Plex reports no available viewing source for exact 1983 film."
+    },
+    {
+      "id": "scenario_the_ballad_of_narayama_1983",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://metatake.net/whereto/the-ballad-of-narayama-1983",
+        "https://lookupvod.com/en/movie/42113-the-ballad-of-narayama"
+      ],
+      "note": "Regional aggregator lists free options in US/Russia and subscription in several territories; Norway entitlement not established."
+    },
+    {
+      "id": "scenario_blood_simple_1984",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "negative",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/blood-simple"
+      ],
+      "note": "SF Norway explicitly says unavailable; catalogue lists Finnish and Swedish subtitles only. This is not evidence of absence at other providers."
+    },
+    {
+      "id": "scenario_yellow_earth_1984",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.bfi.org.uk/features/360-classic-feature-films-how-archive-project-sought-show-canon-all-year-round"
+      ],
+      "note": "BFI archive programming confirms title and year; no home viewing offer evidenced in retrieved page."
+    },
+    {
+      "id": "scenario_farewell_solidarity_1985",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "lead",
+      "urls": [
+        "https://www.filmweb.no/streamingguide/film/106566"
+      ],
+      "note": "Filmweb confirms 1985 title and 141-minute runtime; no offer shown in retrieved page."
+    },
+    {
+      "id": "scenario_orions_belt_1985",
+      "reviewedOn": "2026-12-12",
+      "market": "no",
+      "outcome": "conflict",
+      "urls": [
+        "https://tvguide.vg.no/film/orions-belte",
+        "https://www.playpilot.com/no/movie/orions-belte-pptiNZM/",
+        "https://www.sfanytime.com/no/movie/orions-belte"
+      ],
+      "note": "VG lists Google Play rental for 1985 film; PlayPilot reports no service. SF catalogue uses 1986 year and does not show a price in retrieved page. No direct current paid route established."
     }
   ]
 }
