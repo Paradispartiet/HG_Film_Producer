@@ -104,7 +104,13 @@ with sync_playwright() as p:
         page.locator("#actorDuet").select_option("duet")
         expect(page.locator("#actorPartner")).to_be_visible()
         expect(page.locator("#actorVoice")).to_be_disabled()
+        page.locator("#actorCostume").select_option("olive")
+        page.locator("#partnerCostume").select_option("navy")
+        before=page.evaluate("FilmWorkActorInfo().last")
+        page.locator("#actorBlocking").select_option("distance")
         pair=page.evaluate("FilmWorkActorInfo().last")
+        assert pair["blocking"]=="distance" and pair["position"]!=before["position"]
+        assert pair["costume"]==0x95ad74 and pair["partner"]["costume"]==0x7094d0
         assert pair["actorCount"]==2 and pair["partner"]["independentRig"],pair
         page.screenshot(path=str(out/"two-actors.png"))
         page.locator("#actorDuet").select_option("solo")

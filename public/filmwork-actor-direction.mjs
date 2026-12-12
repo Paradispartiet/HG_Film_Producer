@@ -27,3 +27,14 @@ export function captionAt(id,seconds){
  const line=LINES.find(p=>p.id===id)||LINES[0];
  return Number.isFinite(seconds)&&seconds>=0&&seconds<line.end?line.text:"";
 }
+
+export const WARDROBE=Object.freeze([
+ {id:"default",label:"Original kostyme",color:null},{id:"charcoal",label:"Koksgrå",color:0x777b85},{id:"navy",label:"Marineblå",color:0x7094d0},{id:"olive",label:"Olivengrønn",color:0x95ad74},{id:"warm",label:"Varm brun",color:0xcaa17d}
+].map(Object.freeze));
+export const BLOCKING=Object.freeze([
+ {id:"dialogue",label:"Samtale",ax:-.62,az:0,ay:.24,bx:.62,bz:-.08,by:-.24},
+ {id:"confrontation",label:"Konfrontasjon",ax:-.72,az:0,ay:.64,bx:.72,bz:0,by:-.64},
+ {id:"distance",label:"Avstand",ax:-.9,az:.12,ay:.12,bx:.9,bz:-.48,by:-.38}
+].map(Object.freeze));
+export const wardrobeColor=(id,fallback)=>WARDROBE.find(w=>w.id===id)?.color??fallback;
+export const blockingFor=id=>BLOCKING.find(b=>b.id===id)||BLOCKING[0];
