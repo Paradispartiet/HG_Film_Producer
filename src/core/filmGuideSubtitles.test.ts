@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getFilmGuideSubtitleFlags, getFreeSubtitleEvidence } from "./filmGuideSubtitles.js";
-import type { ArchiveFilm } from "./filmViewingSources.js";
+import { getFilmGuideSubtitleFlags, getFreeSubtitleEvidence, getFilmGuideLanguageFlags } from "./filmGuideSubtitles.js";
+import { getViewingEntries, type ArchiveFilm } from "./filmViewingSources.js";
 
 const source: ArchiveFilm = { title: "Example", year: 2000, url: "https://example.com/film", provider: "Example", kind: "library" };
 test("a free source must itself list Norwegian subtitles", () => {
@@ -36,4 +36,118 @@ test("subscription subtitles are searchable but never satisfy the free subtitle 
   assert.deepEqual(getFilmGuideSubtitleFlags([subscription], []), { freeSubtitles: false, subtitles: true });
   assert.deepEqual(getFilmGuideSubtitleFlags([source, subscription], []), { freeSubtitles: false, subtitles: true });
   assert.deepEqual(getFilmGuideSubtitleFlags([{ ...subscription, catalogueOnly: true }], []), { freeSubtitles: false, subtitles: false });
+});
+
+test("dialogue-free library editions do not inherit subtitle policy, explicit tracks remain valid", () => {
+  const film: ArchiveFilm = {...source, provider:"Filmoteket", market:"no", url:"https://filmoteket.no/film/123", dialogueFree:true, languageEvidenceUrl:"https://example.com/evidence"};
+  assert.equal(getFreeSubtitleEvidence(film), undefined);
+  assert.equal(getFreeSubtitleEvidence({...film,norwegianSubtitlesListed:true}), "title");
+  assert.equal(getFilmGuideLanguageFlags([film]).freeDialogueFree,true);
+});
+test("intertitle language is not a subtitle track and cannot transfer across editions", () => {
+  const silent: ArchiveFilm = {...source, dialogueFree:true, intertitleLanguages:["en"], languageEvidenceUrl:"https://example.com/evidence"};
+  const screening: ArchiveFilm = {...silent, intertitleLanguages:["nb"], access:"screening", catalogueOnly:true};
+  const flags = getFilmGuideLanguageFlags([silent,screening]);
+  assert.equal(flags.norwegianIntertitles,true);
+  assert.equal(flags.freeNorwegianIntertitles,false);
+  assert.equal(flags.freeDialogueFree,true);
+  assert.equal(getFilmGuideSubtitleFlags([silent,screening],[]).subtitles,false);
+  assert.equal(getFilmGuideLanguageFlags([{...silent,intertitleLanguages:["nn"]}]).freeNorwegianIntertitles,true);
+  assert.equal(getFilmGuideLanguageFlags([{...source, dialogueFree:true, intertitleLanguages:["en"]}]).dialogueFree,false);
+});
+test("real editions retain separate language evidence", () => {
+  const flow = getViewingEntries("scenario_flow_2024","Flow",2024,"no");
+  assert.equal(getFilmGuideLanguageFlags(flow).freeDialogueFree,true);
+  assert.equal(getFilmGuideSubtitleFlags(flow,[]).freeSubtitles,false);
+  const city = getViewingEntries("scenario_city_lights_1931","City Lights",1931,"no");
+  assert.equal(getFilmGuideLanguageFlags(city).norwegianIntertitles,true);
+  assert.equal(getFilmGuideLanguageFlags(city).freeNorwegianIntertitles,false);
+  const modern = getViewingEntries("scenario_modern_times_1936","Modern Times",1936,"no");
+  assert.equal(getFilmGuideLanguageFlags(modern).dialogueFree,false);
+});
+
+test("10.2 archive language metadata remains specific to the viewing edition", () => {
+  const entries = getViewingEntries("scenario_man_with_a_movie_camera_1929","Man with a Movie Camera",1929,"no");
+  const eye = entries.find(s => s.provider === "Eye Film Player");
+  const russian = entries.find(s => s.intertitleLanguages?.includes("ru"));
+  assert.deepEqual(eye?.intertitleLanguages,["en"]);
+  assert.equal(russian?.kind,"unconfirmed");
+  assert.equal(getFilmGuideLanguageFlags(entries).freeDialogueFree,true);
+  assert.equal(getFilmGuideLanguageFlags(entries).freeNorwegianIntertitles,false);
+  const growth = getViewingEntries("scenario_growth_of_the_soil_1921","Growth of the Soil",1921,"no");
+  assert.equal(getFilmGuideLanguageFlags(growth).freeDialogueFree,false);
+});
+
+test("10.3 restoration evidence cannot make a closed rental or catalogue entry free", () => {
+  const laila = getViewingEntries("scenario_laila_1929", "Laila", 1929, "no");
+  const tcm = laila.find(s => s.provider === "TCM");
+  const closed = laila.find(s => s.provider === "Flicker Alley / Vimeo");
+  assert.deepEqual(tcm?.intertitleLanguages, ["no"]);
+  assert.equal(tcm?.catalogueOnly, true);
+  assert.equal(closed?.catalogueOnly, true);
+  assert.equal(getFilmGuideLanguageFlags(laila).norwegianIntertitles, true);
+  assert.equal(getFilmGuideLanguageFlags(laila).freeNorwegianIntertitles, false);
+  const gold = getViewingEntries("scenario_the_gold_rush_1925", "The Gold Rush", 1925, "no");
+  assert.equal(gold.find(s => s.provider === "Filmoteket")?.dialogueFree, undefined);
+  const passion = getViewingEntries("scenario_the_passion_of_joan_of_arc_1928", "The Passion of Joan of Arc", 1928, "no");
+  const loan = passion.find(s => s.provider === "Filmoteket");
+  assert.ok(loan);
+  assert.equal(getFilmGuideLanguageFlags([loan]).freeDialogueFree, true);
+  assert.equal(getFreeSubtitleEvidence(loan), undefined);
+});
+
+test("10.4 first Lumiere edition is dialogue-free without invented intertitle language", () => {
+  const entries = getViewingEntries("scenario_workers_leaving_lumiere_factory_1895", "Workers Leaving the Lumière Factory", 1895, "no");
+  const first = entries.find(s => s.provider === "Wikimedia Commons / Institut Lumière");
+  assert.ok(first);
+  assert.equal(getFilmGuideLanguageFlags([first]).freeDialogueFree, true);
+  assert.equal(getFilmGuideLanguageFlags([first]).intertitles, false);
+  assert.equal(getFilmGuideLanguageFlags([first]).freeNorwegianIntertitles, false);
+});
+
+test("10.5 Atlantis archive screening does not establish online language availability", () => {
+  const entries = getViewingEntries("scenario_atlantis_1913", "Atlantis", 1913, "no");
+  const screening = entries.find(s => s.provider === "National Film Institute Hungary / Danish Film Institute");
+  assert.ok(screening);
+  assert.deepEqual(screening.intertitleLanguages, ["da", "en"]);
+  const flags = getFilmGuideLanguageFlags([screening]);
+  assert.equal(flags.intertitles, true);
+  assert.equal(flags.norwegianIntertitles, false);
+  assert.equal(flags.freeDialogueFree, false);
+  assert.equal(flags.freeNorwegianIntertitles, false);
+});
+
+test("10.6 cinema translation and incomplete archive copies do not create free viewing claims", () => {
+  const pandora = getViewingEntries("scenario_pandoras_box_1929", "Pandora's Box", 1929, "no");
+  const cinema = pandora.find(s => s.provider === "Cinemateket");
+  assert.ok(cinema);
+  assert.deepEqual(cinema.intertitleLanguages, ["de"]);
+  const flags = getFilmGuideLanguageFlags([cinema]);
+  assert.equal(flags.intertitles, true);
+  assert.equal(flags.norwegianIntertitles, false);
+  assert.equal(flags.freeDialogueFree, false);
+  const robbery = getViewingEntries("scenario_the_great_train_robbery_1903", "The Great Train Robbery", 1903, "no");
+  const loc = robbery.find(s => s.provider === "Library of Congress");
+  assert.ok(loc);
+  assert.equal(loc.dialogueFree, true);
+  assert.equal(getFilmGuideLanguageFlags([loc]).freeDialogueFree, false);
+  const evil = getViewingEntries("scenario_evil_does_not_exist_2023", "Evil Does Not Exist", 2023, "no");
+  const club = evil.find(s => s.provider === "Norsk filmklubbforbund");
+  assert.ok(club);
+  assert.equal(getFilmGuideSubtitleFlags([club], []).freeSubtitles, false);
+});
+
+test("10.8 institutional and foreign subscription references remain excluded from online coverage", () => {
+  const measure = getViewingEntries("scenario_the_measure_of_a_man_2015", "The Measure of a Man", 2015, "no");
+  const school = measure.find(s => s.provider === "Filmrommet");
+  assert.ok(school);
+  assert.equal(school.access, "institution");
+  assert.equal(school.catalogueOnly, true);
+  assert.equal(getFreeSubtitleEvidence(school), undefined);
+  const oasis = getViewingEntries("scenario_oasis_2002", "Oasis", 2002, "no");
+  const distributor = oasis.find(s => s.provider === "Film Movement Plus");
+  assert.ok(distributor);
+  assert.equal(distributor.catalogueOnly, true);
+  assert.equal(getFilmGuideSubtitleFlags([distributor], []).subtitles, false);
+  assert.equal(getFilmGuideLanguageFlags([distributor]).freeDialogueFree, false);
 });

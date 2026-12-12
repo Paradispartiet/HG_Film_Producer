@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildResearchProgress } from "./film-info-research-progress.mjs";
+import { buildResearchProgress, buildFreeResearchProgress } from "./film-info-research-progress.mjs";
 const rows = [
   {
     "id": "a",
@@ -113,4 +113,26 @@ test("after first pass, missing-route retries retain priority", () => {
  const rows=[{id:"paid",title:"Paid",year:1900,hasRoute:true,hasProvider:true},{id:"missing",title:"Missing",year:2000,hasRoute:false}];
  const entries=rows.map(r=>({id:r.id,outcome:"lead",reviewedOn:"2026-12-10"}));
  assert.deepEqual(buildResearchProgress(rows,entries).nextBatch.map(r=>r.id),["missing","paid"]);
+});
+
+test("free-route review is independent of paid or general research", () => {
+ const rows=[{id:"paid",year:1900,hasRoute:true,hasFree:false},{id:"missing",year:1920,hasRoute:false,hasFree:false},{id:"free",year:1930,hasRoute:true,hasFree:true}];
+ const entries=[{id:"paid",outcome:"paid",reviewedOn:"2026-12-12"},{id:"missing",outcome:"negative",freeReview:"not-found",reviewedOn:"2026-12-12"}];
+ const r=buildFreeResearchProgress(rows,entries);
+ assert.deepEqual(r.summary,{total:3,withFree:1,withoutFree:2,researchedWithoutFree:1,unreviewed:1,leads:0,conflicts:0,notFound:1,routeMismatch:0});
+ assert.deepEqual(r.nextBatch.map(x=>x.id),["paid","missing"]);
+});
+test("free-route queue uses latest explicitly targeted review, not later general entries", () => {
+ const rows=[{id:"a",year:1920,hasRoute:false,hasFree:false},{id:"b",year:1920,hasRoute:true,hasFree:false}];
+ const entries=[{id:"a",freeReview:"not-found",reviewedOn:"2026-12-10"},{id:"a",freeReview:"lead",reviewedOn:"2026-12-11"},{id:"a",outcome:"negative",reviewedOn:"2026-12-12"},{id:"b",freeReview:"registered",reviewedOn:"2026-12-12"}];
+ const r=buildFreeResearchProgress(rows,entries);
+ assert.equal(r.summary.leads,1);assert.equal(r.summary.routeMismatch,1);
+ assert.deepEqual(r.nextBatch.map(x=>x.id),["b","a"]);
+});
+test("free-route batch is bounded and prioritizes unreviewed titles without a route", () => {
+ const rows=Array.from({length:80},(_,i)=>({id:String(i).padStart(2,"0"),year:2000,hasRoute:i<20,hasFree:false}));
+ const r=buildFreeResearchProgress(rows,[]);
+ assert.equal(r.nextBatch.length,50);
+ assert.equal(new Set(r.nextBatch.map(x=>x.id)).size,50);
+ assert.ok(r.nextBatch.every(x=>!x.hasRoute));
 });

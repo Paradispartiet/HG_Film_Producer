@@ -95,3 +95,16 @@ test("viewing registry has no duplicate canonical URLs or Plex sharing parameter
   assert.equal(new Set(keys).size, keys.length);
   // Keep meaningful identifiers, including Filmarkivet filmid and YouTube v.
 });
+
+test("10.0 territorial conflicts retain references but not free offers", () => {
+  for (const [id, title, year] of [
+    ["scenario_requiem_for_a_dream_2000", "Requiem for a Dream", 2000],
+    ["scenario_detachment_2011", "Detachment", 2011],
+    ["scenario_buffalo_66_1998", "Buffalo '66", 1998],
+  ] as const) {
+    assert.ok(getViewingEntries(id, title, year, "no").some(s => s.provider === "Plex" && s.catalogueOnly));
+    assert.ok(getFreeFilmEntries(id, title, year, "no").every(s => s.provider !== "Plex"));
+  }
+  const goodTime = getViewingEntries("scenario_good_time_2017", "Good Time", 2017, "no").find(s => s.provider === "Viaplay");
+  assert.ok(goodTime && goodTime.access === "subscription" && goodTime.norwegianSubtitlesListed && !isFullFilm(goodTime));
+});
