@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
 import { build } from "esbuild";
-import { buildResearchProgress } from "./film-info-research-progress.mjs";
+import { buildResearchProgress, buildFreeResearchProgress } from "./film-info-research-progress.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const bundle = await build({
@@ -60,6 +60,7 @@ const researchLog = JSON.parse(readFileSync(new URL("../data/film/film-info-rese
 assert.equal(researchLog.schemaVersion, 1);
 assert.equal(researchLog.market, market);
 const latestReview = new Map();
+const validFreeReviews = new Set(["registered", "lead", "conflict", "not-found"]);
 const knownIds = new Set(rows.map(r => r.id));
 const validOutcomes = new Set(["free", "paid", "subscription", "negative", "foreign_only", "conflict", "lead", "inconclusive"]);
 for (const entry of researchLog.entries) {
@@ -69,12 +70,14 @@ for (const entry of researchLog.entries) {
   assert.match(entry.reviewedOn, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(entry.urls.length > 0 && entry.urls.every(url => new URL(url).protocol === "https:"));
   assert.ok(entry.note.trim());
+  if (entry.freeReview !== undefined) assert.ok(validFreeReviews.has(entry.freeReview), `Invalid free review: ${entry.id}`);
   latestReview.set(entry.id, entry);
 }
 const unresolved = rows.filter(r => !r.hasRoute);
 const queueRank = r => !latestReview.has(r.id) ? 0 : ["lead", "conflict", "inconclusive"].includes(latestReview.get(r.id).outcome) ? 1 : 2;
 const researchQueue = [...unresolved].sort((a,b) => queueRank(a) - queueRank(b) || a.year - b.year || a.id.localeCompare(b.id)).map(({id,title,year,onlyOtherSource}) => ({id,title,year,referenceOnly:onlyOtherSource,previousReview:latestReview.get(id) ?? null}));
 const progress = buildResearchProgress(rows, researchLog.entries);
+const freeProgress = buildFreeResearchProgress(rows, researchLog.entries);
 const result = {
   market, observedAt: new Date(now).toISOString(),
   scope: "Runtime canon only; registered evidence, not verified playback or live availability",
@@ -84,9 +87,12 @@ const result = {
   research: { attempts: researchLog.entries.length, uniqueTitles: latestReview.size, unresolvedWithoutLoggedReview: unresolved.filter(r => !latestReview.has(r.id)).length, unresolvedWithLoggedReview: unresolved.filter(r => latestReview.has(r.id)).length },
   researchProgress: progress.summary,
   nextResearchBatch: progress.nextBatch,
+  freeResearchProgress: freeProgress.summary,
+  nextFreeResearchBatch: freeProgress.nextBatch,
   priorities: {
     researchQueue,
     pendingResearch: progress.pending,
+    pendingFreeResearch: freeProgress.pending,
     reviewedRevisit: progress.revisit,
     missingSource: rows.filter(r => !r.hasSource).map(({id,title,year}) => ({id,title,year})),
     withoutViewing: rows.filter(r => !r.hasRoute).map(({id,title,year,onlyOtherSource}) => ({id,title,year,referenceOnly:onlyOtherSource})),
