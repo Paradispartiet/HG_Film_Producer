@@ -30,6 +30,7 @@ on:
       - 'scripts/verify_film_actor_assets.mjs'
       - 'scripts/verify_film_actor_wardrobe.mjs'
       - 'scripts/verify_film_live_dialogue.mjs'
+      - 'scripts/verify_film_actor_gesture.mjs'
       - 'scripts/verify_film_actor_review.py'
       - 'scripts/verify_film_expanded_cast.py'
       - 'public/actor-review.html'
@@ -93,6 +94,7 @@ jobs:
       - run: node scripts/verify_film_actor_assets.mjs
       - run: node scripts/verify_film_actor_wardrobe.mjs
       - run: node scripts/verify_film_live_dialogue.mjs
+      - run: node scripts/verify_film_actor_gesture.mjs
       - run: node scripts/verify_film_director_timeline.mjs
       - run: npm ci
       - run: npm run build:ui

@@ -10,6 +10,15 @@ with sync_playwright() as p:
         page.goto("http://127.0.0.1:4173/HG_Film_Producer/director-studio.html")
         expect(page.locator("#play")).to_be_enabled(timeout=120000)
         assert page.evaluate("FilmWorkDirectorInfo().duration")==15
+        page.locator("#seek").fill("1.2")
+        assert page.evaluate("FilmWorkDirectorInfo().render.gesture.joints")>0
+        assert page.evaluate("FilmWorkDirectorInfo().render.partner.gesture.joints")>0
+        page.locator("#lines .line").first.get_by_label("Kroppsspråk A").select_option("anger")
+        assert page.evaluate("FilmWorkDirectorInfo().render.gesture.id")=="anger"
+        page.locator("#seek").fill("0")
+        assert page.evaluate("FilmWorkDirectorInfo().render.gesture.joints")==0
+        page.locator("#seek").fill("1.2")
+        page.screenshot(path=str(out/"body-language.png"))
         page.locator("#lines .line").first.get_by_label("Handling").select_option("walk")
         page.locator("#lines .line").first.get_by_label("Mål Z").fill("-0.8")
         page.locator("#clock").click()

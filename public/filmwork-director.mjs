@@ -3,6 +3,7 @@ import {EXPANDED_CAST,DIRECTIONS,WARDROBE,BLOCKING} from "./filmwork-actor-direc
 import {createDialogueVoice} from "./filmwork-actor-live-dialogue.mjs";
 import {defaultScene,normalizeScene,compileScene,frameAt,loadScene,saveScene,MAX_LINES} from "./filmwork-director-timeline.mjs";
 import {MOTIONS,targetFor} from "./filmwork-director-movement.mjs";
+import {GESTURES} from "./filmwork-actor-gesture.mjs";
 const $=id=>document.getElementById(id);
 let scene;try{scene=loadScene(localStorage);}catch{scene=defaultScene();}
 let engine=null,voice=null,compiled=null,playing=false,raf=0,position=0,started=0,last=-Infinity;
@@ -30,6 +31,9 @@ function renderLines(){
   const tx=add("Mål X",document.createElement("input")),tz=add("Mål Z",document.createElement("input"));for(const [el,key] of [[tx,"targetX"],[tz,"targetZ"]]){el.type="number";el.step=.1;el.value=line[key];}tx.min=line.role==="A"?-1.1:.35;tx.max=line.role==="A"?-.35:1.1;tz.min=-.9;tz.max=.4;
   const dir=add("Instruksjon",document.createElement("select"));options(dir,[{id:"inherit",label:"Fra rollen"},...DIRECTIONS]);dir.value=line.direction;
   for(const [key,input] of Object.entries({role,text,duration,camera,direction:dir,motion,targetX:tx,targetZ:tz}))input.addEventListener("change",()=>{stop();scene.lines[i][key]=input.value;scene=normalizeScene(scene);duration.value=scene.lines[i].duration;tx.value=scene.lines[i].targetX;tz.value=scene.lines[i].targetZ;tx.min=scene.lines[i].role==="A"?-1.1:.35;tx.max=scene.lines[i].role==="A"?-.35:1.1;update();});
+  const gestureFields=document.createElement("div");gestureFields.className="gesture-fields";
+  for(const r of ["A","B"]){const select=add("Kroppsspråk "+r,document.createElement("select"));gestureFields.append(select.parentElement);options(select,GESTURES);select.value=line["gesture"+r];select.addEventListener("change",()=>{stop();scene.lines[i]["gesture"+r]=select.value;update();});}
+  const strength=add("Intensitet",document.createElement("input"));gestureFields.append(strength.parentElement);strength.type="range";strength.min=0;strength.max=1;strength.step=.1;strength.value=line.gestureIntensity;strength.addEventListener("input",()=>{stop();scene.lines[i].gestureIntensity=Number(strength.value);update();});row.append(gestureFields);
   const actions=document.createElement("div");actions.className="line-actions";for(const [delta,label] of [[-1,"↑"],[1,"↓"]]){const move=document.createElement("button");move.textContent=label;move.setAttribute("aria-label",delta<0?"Flytt replikk opp":"Flytt replikk ned");move.disabled=i+delta<0||i+delta>=scene.lines.length;move.onclick=()=>{stop();[scene.lines[i],scene.lines[i+delta]]=[scene.lines[i+delta],scene.lines[i]];renderLines();update();};actions.append(move);}
   const remove=document.createElement("button");remove.textContent="Fjern";remove.disabled=scene.lines.length===1;remove.onclick=()=>{stop();scene.lines.splice(i,1);renderLines();update();};actions.append(remove);row.append(actions);host.append(row);
  });$("add").disabled=scene.lines.length>=MAX_LINES;

@@ -3,6 +3,7 @@ import {GLTFLoader} from "./vendor/three-r180/loaders/GLTFLoader.js";
 import {loadActorBytes,applyNativeMouth} from "./filmwork-actor-assets.mjs";
 import {prepareWardrobe} from "./filmwork-actor-wardrobe.mjs";
 import {facialPose} from "./filmwork-actor-face.mjs";
+import {applyGesture,restoreGesture} from "./filmwork-actor-gesture.mjs";
 export const EXTRA_IDS=Object.freeze(["actor-02","actor-03"]);
 export function performanceFor(acting){return acting===1?"look":acting===2?"recoil":"idle";}
 function release(model){const seen=new Set(),free=o=>{if(o&&!seen.has(o)){seen.add(o);o.dispose?.();}};model.traverse(o=>{if(o.isSkinnedMesh)free(o.skeleton);if(o.isMesh){free(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m))if(v?.isTexture)free(v);free(m);}}});}
@@ -31,16 +32,17 @@ export async function createExtraCast(scene){
   }
  }catch(e){for(const a of actors.values()){scene.remove(a.model);release(a.model);}throw e;}
  function hide(){for(const a of actors.values())a.model.visible=false;}
- function draw(role,{cast,instruction,costume,position,rotation,seconds,line,lineTime,animate,voiceMouth=null,listener={nod:0,turn:0,tilt:0},acting=0,motion=null}){
+ function draw(role,{cast,instruction,costume,position,rotation,seconds,line,lineTime,animate,voiceMouth=null,listener={nod:0,turn:0,tilt:0},acting=0,motion=null,gesture=null}){
   const a=actors.get(role+":"+cast.id);if(!a)return null;
   a.model.visible=true;a.model.position.set(position[0],-a.minY*cast.height,position[2]);a.model.rotation.y=rotation;a.model.scale.set(cast.width,cast.height,cast.width);
   a.wardrobe.set(costume==="default"?"charcoal":costume);
-  const clipName=motion&&a.actions.has(motion.motion)?motion.motion:"idle",clip=a.actions.get(clipName);a.mixer.stopAllAction();clip.action.reset().play();a.mixer.setTime(Math.max(0,clipName==="idle"?seconds:motion.phase)%clip.duration);
+  const clipName=motion&&a.actions.has(motion.motion)?motion.motion:"idle",clip=a.actions.get(clipName);restoreGesture(a.meshes[0]);a.mixer.stopAllAction();clip.action.reset().play();a.mixer.setTime(Math.max(0,clipName==="idle"?seconds:motion.phase)%clip.duration);
   const beat=animate?Math.sin(Math.PI*Math.min(1,Math.max(0,(seconds-.6)/1.8))):0;
   const mode=performanceFor(acting);
   a.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(instruction.nod+listener.nod+(mode==="recoil"?-.16*beat:0),instruction.turn+listener.turn+(mode==="look"?.4*beat:0),instruction.tilt+listener.tilt,"XYZ"))).normalize();
   const face=facialPose(instruction.id,line,lineTime,animate);if(voiceMouth!==null)face[0]=voiceMouth;const native=a.meshes.some(m=>applyNativeMouth(m,face[0]));
-  return {id:a.id,height:a.height*cast.height,bones:a.meshes[0].skeleton.bones,head:a.head.quaternion.toArray(),face:native?[face[0]]:[],nativeMouth:native,costume:costume==="default"?"charcoal":costume,position:a.model.position.toArray(),animation:clipName+" + "+mode};
+  const bodyGesture=applyGesture(a.meshes[0],gesture,motion?.motion);
+  return {gesture:bodyGesture,id:a.id,height:a.height*cast.height,bones:a.meshes[0].skeleton.bones,head:a.head.quaternion.toArray(),face:native?[face[0]]:[],nativeMouth:native,costume:costume==="default"?"charcoal":costume,position:a.model.position.toArray(),animation:clipName+" + "+mode};
  }
  function dispose(){for(const a of actors.values()){a.mixer.stopAllAction();a.mixer.uncacheRoot(a.model);scene.remove(a.model);release(a.model);}actors.clear();}
  return {hide,draw,dispose};
