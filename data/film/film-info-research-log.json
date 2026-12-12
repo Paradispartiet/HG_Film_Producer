@@ -6380,6 +6380,35 @@
         "https://filmoteket.no/Films/FilmList/13"
       ],
       "note": "Recent indexed official Norwegian category lists Uno 2004 103 min; opened older snapshot lacks it. No direct loan URL retrieved."
+    },
+    {
+      "id": "scenario_cold_tracks_1962",
+      "outcome": "free",
+      "freeReview": "registered",
+      "urls": [
+        "https://filmoteket.no/film/171253",
+        "https://tvguide-web.lab.vg.no/medvirkende/arne-skouen",
+        "https://tvguide-web.lab.vg.no/film/kalde-spor",
+        "https://www.nb.no/filmografi/show?id=792184",
+        "https://www.sfanytime.com/no/movie/kalde-spor"
+      ],
+      "note": "Opened provider title page shows library loan form, Norwegian-only playback and correct 1962 Skouen film; older cached copy seven months old, indexed copy two months old. VG director listing corroborates Filmoteket but title-specific VG lists paid SF only. Registered catalogue-supported library route with explicit uncertainty; account loan/playback not verified. Filmoteket 90 min vs NB 96 min; SF paid listing Norwegian subtitles, not evidence for library edition.",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_leviathan_2014",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "urls": [
+        "https://filmoteket.no/films?q=Russland",
+        "https://filmoteket.no/news/82"
+      ],
+      "note": "New indexed official catalogue search for Russia explicitly lists Leviatan 2014, 141 min. Official 2021 editorial also identifies film; opened catalogue snapshot is old and loads dynamically, individual loan URL unresolved.",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
     }
   ]
 }
