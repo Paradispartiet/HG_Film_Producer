@@ -5458,6 +5458,265 @@
         "https://searchott.com/movies/on-the-adamant"
       ],
       "note": "NFK identifies matching 109-minute film and paid institutional DCP screening, not private streaming. International streaming guide does not establish Norwegian route. Keep free review unresolved."
+    },
+    {
+      "id": "scenario_shes_gotta_have_it_1986",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/no/title/60034929"
+      ],
+      "note": "Direct Norwegian Netflix catalogue confirms Spike Lee film and Norwegian subtitles; subscription, no free offer shown."
+    },
+    {
+      "id": "scenario_el_mariachi_1992",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.teliaplay.no/movie/m-6057-164624555",
+        "https://watch.plex.tv/no/movie/el-mariachi"
+      ],
+      "note": "Telia identifies film but no transaction shown; Plex localized listing actually shows USD purchase and foreign services, no Norwegian free route established."
+    },
+    {
+      "id": "scenario_clockers_1995",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmsok.no/film/clockers-1995/"
+      ],
+      "note": "Norwegian guide checked 28 Nov lists rental/purchase only."
+    },
+    {
+      "id": "scenario_the_man_who_wasn_t_there_2001",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tvguide.vg.no/film/the-man-who-wasnt-there",
+        "https://web.playpilot.com/no/movie/the-man-who-wasnt-there-pptisJx/"
+      ],
+      "note": "Two Norway guides list Apple/Amazon rental or purchase; no free option shown."
+    },
+    {
+      "id": "scenario_star_wars_episode_ii_attack_of_the_clones_2002",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://sofatid.no/t/film/1894",
+        "https://tvguide.vg.no/film/star-wars-episode-ii-attack-of-the-clones"
+      ],
+      "note": "Norwegian guides list Disney+ subscription and paid rental; Sofatid explicitly denies free."
+    },
+    {
+      "id": "scenario_american_splendor_2003",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://sofatid.no/t/film/2771"
+      ],
+      "note": "Norwegian guide explicitly denies free and lists HBO Max/Strim subscriptions."
+    },
+    {
+      "id": "scenario_elephant_2003",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmsok.no/film/elephant-2003/",
+        "https://www.playpilot.com/no/movie/elefanten-pptiDrz/"
+      ],
+      "note": "Norway guides identify matching Gus Van Sant film, HBO Max/Strim subscription, no free route shown."
+    },
+    {
+      "id": "scenario_somewhere_2010",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tvguide.vg.no/program/somewhere",
+        "https://tvguide-web.lab.vg.no/film/somewhere"
+      ],
+      "note": "VG listings show paid Blockbuster only or additional paid Google Play listing; no free offer shown."
+    },
+    {
+      "id": "scenario_pariah_2011",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://semerfilm.no/movie/73939"
+      ],
+      "note": "Norwegian guide lists Amazon and Apple rentals for matching Dee Rees film; no free offer shown."
+    },
+    {
+      "id": "scenario_pieta_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "paid",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tvguide-web.lab.vg.no/film/pieta"
+      ],
+      "note": "VG lists SF Anytime rental for matching Kim Ki-duk film; no free offer shown."
+    },
+    {
+      "id": "scenario_black_coal_thin_ice_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://web.playpilot.com/no/movie/black-coal-thin-ice-pptikfa/",
+        "https://semerfilm.no/movie/255756",
+        "https://tvguide.vg.no/film/black-coal-thin-ice"
+      ],
+      "note": "PlayPilot Norway lists free Cineast; semerfilm lists Cineasterna and Rakuten ad-supported. VG lists paid only. Direct Norwegian title access not established."
+    },
+    {
+      "id": "scenario_leviathan_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tvguide-web.lab.vg.no/film/leviathan",
+        "https://www.primevideo.com/-/nb/detail/0L8EYVV0FL0NQFD5RG0ITT4XFU"
+      ],
+      "note": "VG lists Filmoteket for matching Zvyagintsev 2014 film under 2015 Norwegian release; direct loan page not established. Prime reports unavailable."
+    },
+    {
+      "id": "scenario_brothers_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "inconclusive",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.euforia.no/filmer/brodre",
+        "https://www.filmweb.no/streamingguide/film/73356"
+      ],
+      "note": "Norwegian distributor and Filmweb confirm Aslaug Holm documentary; retrieved pages do not establish viewing availability."
+    },
+    {
+      "id": "scenario_homesick_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://watch.plex.tv/no/movie/homesick-2015-1"
+      ],
+      "note": "Direct localized Plex page for Anne Sewitsky's De nærmeste displays free watch control; Norway-specific entitlement and actual playback not established."
+    },
+    {
+      "id": "scenario_the_measure_of_a_man_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://tvguide.vg.no/film/the-measure-of-a-man"
+      ],
+      "note": "VG lists Filmoteket for Stephane Brize film under 2016 Norwegian release. Direct loan page not established."
+    },
+    {
+      "id": "scenario_nerve_2016",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://filmsok.no/film/nerve-2016/"
+      ],
+      "note": "Norwegian guide checked 30 Nov explicitly lists Rakuten TV free, but links to search rather than direct title. Direct free playback not established."
+    },
+    {
+      "id": "scenario_roma_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/no/title/80240715"
+      ],
+      "note": "Norwegian Netflix title page lists subscription and Norwegian subtitles; no free offer shown."
+    },
+    {
+      "id": "scenario_the_irishman_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/no/title/80175798"
+      ],
+      "note": "Direct Norwegian Netflix catalogue confirms film and Norwegian subtitles; no free offer shown."
+    },
+    {
+      "id": "scenario_don_t_look_up_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/no-en/title/81252357"
+      ],
+      "note": "Norwegian Netflix title page lists subscription and Norwegian subtitles; no free offer shown."
+    },
+    {
+      "id": "scenario_the_mitchells_vs_the_machines_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/no-en/title/81399614"
+      ],
+      "note": "Norwegian Netflix title page lists subscription, Norwegian audio and subtitles; no free offer shown."
+    },
+    {
+      "id": "scenario_the_power_of_the_dog_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "subscription",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere",
+      "urls": [
+        "https://www.netflix.com/no/title/81127997"
+      ],
+      "note": "Norwegian Netflix title page lists subscription and Norwegian subtitles; no free offer shown."
     }
   ]
 }
