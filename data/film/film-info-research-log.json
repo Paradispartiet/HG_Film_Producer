@@ -8774,6 +8774,319 @@
         "https://www.primevideo.com/-/nb/detail/0H067O6C6UON6626P5WZ0MD83G?tr=no"
       ],
       "note": "Plex offers localized free 108-minute 2014 edition; VG and PlayPilot Norway show paid listings only (2015 release). Prime Video Norwegian price NOK 39 rental, 103-minute edition lists English captions only. Norwegian Plex playback not corroborated; no subtitle inference."
+    },
+    {
+      "id": "scenario_m_1931",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route; retrieved provider catalogue, not live playback.",
+      "urls": [
+        "https://filmoteket.no/film/194183"
+      ],
+      "note": "Filmoteket lists Fritz Lang, 1931, 117 minutes, German audio. Distinct from registered 109-minute Plex edition. Norway-only playback restriction. Existing library route retained; eligibility, quota and provider-policy Norwegian subtitle evidence are distinct from authenticated borrowing and title-specific playback."
+    },
+    {
+      "id": "scenario_the_general_1926",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route; retrieved provider catalogue, not live playback.",
+      "urls": [
+        "https://filmoteket.no/film/189939"
+      ],
+      "note": "Filmoteket lists Buster Keaton and Clyde Bruckman, 1926, 67 minutes, English language metadata; differs from 76-minute archive and 74-minute Plex copies. Intertitle language not independently established. Norway-only playback restriction. Existing library route retained; eligibility, quota and provider-policy Norwegian subtitle evidence are distinct from authenticated borrowing and title-specific playback."
+    },
+    {
+      "id": "scenario_modern_times_1936",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route; retrieved provider catalogue, not live playback.",
+      "urls": [
+        "https://filmoteket.no/film/183174"
+      ],
+      "note": "Filmoteket lists Charlie Chaplin, 1936, 87 minutes, English metadata. Provider describes film as nearly dialogue-free, not a silent film; do not label as fully dialogue-free or Norwegian-subtitled on that basis. Norway-only playback restriction. Existing library route retained; eligibility, quota and provider-policy Norwegian subtitle evidence are distinct from authenticated borrowing and title-specific playback."
+    },
+    {
+      "id": "scenario_metropolis_1927",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route; retrieved provider catalogue, not live playback.",
+      "urls": [
+        "https://filmoteket.no/film/181524"
+      ],
+      "note": "Filmoteket lists Fritz Lang, 1927, 153 minutes. Provider explicitly lists no dialogue; this does not establish intertitle language or Norwegian captions. Norway-only playback restriction. Existing library route retained; eligibility, quota and provider-policy Norwegian subtitle evidence are distinct from authenticated borrowing and title-specific playback."
+    },
+    {
+      "id": "scenario_casablanca_1942",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route; retrieved provider catalogue, not live playback.",
+      "urls": [
+        "https://filmoteket.no/film/196047"
+      ],
+      "note": "Filmoteket lists Michael Curtiz, 1942, 102 minutes, English audio. Direct provider loan form visible. Norway-only playback restriction. Existing library route retained; eligibility, quota and provider-policy Norwegian subtitle evidence are distinct from authenticated borrowing and title-specific playback."
+    },
+    {
+      "id": "scenario_the_gold_rush_1925",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route; retrieved provider catalogue, not live playback.",
+      "urls": [
+        "https://filmoteket.no/film/185820"
+      ],
+      "note": "Filmoteket lists Charlie Chaplin, 1925, 80 minutes, English metadata. Indexed page nine months old; newer classics list corroborates. Distinct from 95-minute unconfirmed archive copy; do not assume original silent edition or narration language. Norway-only playback restriction. Existing library route retained; eligibility, quota and provider-policy Norwegian subtitle evidence are distinct from authenticated borrowing and title-specific playback."
+    },
+    {
+      "id": "scenario_nosferatu_1922",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route; retrieved provider catalogue, not live playback.",
+      "urls": [
+        "https://filmoteket.no/film/190896"
+      ],
+      "note": "Filmoteket lists F. W. Murnau, 1922, 94 minutes, silent/German metadata and library loan form. Direct page cache 1.3 years old; current availability uncertain; distinct from 84-minute English-intertitle archive edition. Norway-only playback restriction. Existing library route retained; eligibility, quota and provider-policy Norwegian subtitle evidence are distinct from authenticated borrowing and title-specific playback."
+    },
+    {
+      "id": "scenario_brief_encounter_1945",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered library route; retrieved provider catalogue, not live playback.",
+      "urls": [
+        "https://filmoteket.no/film/193079"
+      ],
+      "note": "Filmoteket lists David Lean, 1945, 82 minutes, English and French metadata. Direct page cache nine months old, recent classics list corroborates. Norway-only playback restriction. Existing library route retained; eligibility, quota and provider-policy Norwegian subtitle evidence are distinct from authenticated borrowing and title-specific playback."
+    },
+    {
+      "id": "scenario_citizen_kane_1941",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "conflict",
+      "freeReview": "conflict",
+      "freeReviewBasis": "Catalogue identity matches but duration anomaly unresolved.",
+      "urls": [
+        "https://filmoteket.no/film/196065",
+        "https://filmoteket.no/Films/FilmList/58"
+      ],
+      "note": "Both provider pages identify Orson Welles 1941 but list 199 minutes, an anomalous duration requiring edition verification. Norway restriction listed. Existing library route retained without new subtitle or availability claim."
+    },
+    {
+      "id": "scenario_fire_1901",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered archive route; retrieved source metadata, not playback or a new territory determination.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AJames_Williamson_Fire%21_%281901%29.webm"
+      ],
+      "note": "James Williamson 1901 silent short, 4 min 48 s, 640 x 480; source is a YouTube upload, not a preservation-master assertion. Norwegian text and playback not checked."
+    },
+    {
+      "id": "scenario_a_trip_to_the_moon_1902",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered archive route; retrieved source metadata, not playback or a new territory determination.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3ALe_Voyage_dans_la_Lune_%281902%29.webm"
+      ],
+      "note": "Georges Méliès, 12 min 46 s; file page identifies 1902 work, upload-history markup gives 1916 date, preserve canon date. Separate hand-colored restoration lasts 14 min 32 s; no assumption that rights or language transfer."
+    },
+    {
+      "id": "scenario_rescued_by_rover_1905",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered archive route; retrieved source metadata, not playback or a new territory determination.",
+      "urls": [
+        "https://elmbridgemuseum.org.uk/online-exhibitions/cecil-hepworth-cinemas-forgotten-pioneer/"
+      ],
+      "note": "Museum explicitly offers restored 1905 Cecil Hepworth short in embedded video. Existing museum link retained; no Norwegian territory or intertitle check."
+    },
+    {
+      "id": "scenario_uncle_josh_at_the_moving_picture_show_1902",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered archive route; retrieved source metadata, not playback or a new territory determination.",
+      "urls": [
+        "https://www.loc.gov/item/00694324"
+      ],
+      "note": "Library of Congress digital viewing copy includes MP4 and MOV download options. Exact title and year; silent film, no verified Norwegian captions."
+    },
+    {
+      "id": "scenario_histoire_d_un_crime_1901",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered archive route; retrieved source metadata, not playback or a new territory determination.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AHistoire_d%27un_crime.webm"
+      ],
+      "note": "Ferdinand Zecca 1901, 4 min 35 s. Commons lists public-domain mark and PD-old-70-expired; file provenance YouTube. Completeness and intertitles not verified."
+    },
+    {
+      "id": "scenario_the_lonely_villa_1909",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered archive route; retrieved source metadata, not playback or a new territory determination.",
+      "urls": [
+        "https://www.loc.gov/item/2015600152/"
+      ],
+      "note": "Library of Congress confirms 1909 D. W. Griffith production, silent short, digital viewing copy, English catalogue language. LOC advises item-specific rights assessment; language metadata not proof of subtitle track."
+    },
+    {
+      "id": "scenario_queen_elizabeth_1912",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered archive route; retrieved source metadata, not playback or a new territory determination.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3ALes_Amours_de_la_reine_%C3%89lisabeth_%281912%29.webm"
+      ],
+      "note": "50 min 17 s, Sarah Bernhardt, Mercanton and Desfontaines, public domain mark and life-plus-70 tag. Multiple YouTube sources listed; completeness and intertitle language unverified."
+    },
+    {
+      "id": "scenario_the_cabinet_of_dr_caligari_1920",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered archive route; retrieved source metadata, not playback or a new territory determination.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AThe_Cabinet_of_Dr._Caligari_%281920%29.webm"
+      ],
+      "note": "75 min 27 s, 2014 Murnau Foundation restoration; German intertitles and English/Spanish closed captions explicitly listed. Norwegian captions not listed. Public domain mark on file; no playback or separate restoration-rights review."
+    },
+    {
+      "id": "scenario_the_smiling_madame_beudet_1923",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered archive route; retrieved source metadata, not playback or a new territory determination.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3ALa_Souriante_Madame_Beudet_%281923%29.webm"
+      ],
+      "note": "42 min 5 s; file description dates production 1922, Commons category lists 1923 French publication. Preserve canon ID; French-language category not proof of exact intertitles. Public-domain mark listed."
+    },
+    {
+      "id": "scenario_mother_1926",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered archive route; retrieved source metadata, not playback or a new territory determination.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AMother_%281926%29.webm"
+      ],
+      "note": "87 min 1 s, English intertitles explicitly described, source Flicker Alley Blu-ray, public-domain tag based on Pudovkin death 1953. Norwegian intertitles not evidenced; restoration rights and playback not checked."
+    },
+    {
+      "id": "scenario_battleship_potemkin_1925",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered archive route; retrieved source metadata, not playback or a new territory determination.",
+      "urls": [
+        "https://www.mosfilm.ru/cinema/films/bronenosets-potemkin-1905-god-/"
+      ],
+      "note": "Official Mosfilm page offers viewing, 1925, 72 minutes, silent, music credits Shostakovich/Kryukov. Existing studio route retained; embedded YouTube playback and Norwegian intertitles not checked."
+    },
+    {
+      "id": "scenario_mr_west_bolsheviks_1924",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "Existing registered archive route; retrieved source metadata, not playback or a new territory determination.",
+      "urls": [
+        "https://www.mosfilm.ru/cinema/films/neobychaynye-priklyucheniya-mistera-vesta-v-strane-bolshevikov-chem-eto-konchitsya-mister-vest-/"
+      ],
+      "note": "Official Mosfilm page offers viewing of 63-minute 1924 Kuleshov silent film. Distinct from longer unconfirmed Commons copy. Norway playback and Norwegian intertitles not established."
+    },
+    {
+      "id": "scenario_cabiria_1914",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Existing registered route under review; source evidence does not settle Norwegian rights or exact edition.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3ACabiria_%281914%29.webm"
+      ],
+      "note": "123 min 27 s Italian silent film, English edition listed. Rights tags cite life-plus-60 and US expiry; director died 1959, and page lists restrictions in several life-plus-70 territories. Norwegian rights not resolved. Do not infer from US status."
+    },
+    {
+      "id": "scenario_the_crowd_1928",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Existing registered route under review; source evidence does not settle Norwegian rights or exact edition.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AThe_Crowd_%281928%29.webm"
+      ],
+      "note": "93 min 14 s, King Vidor; provenance is TCM web rip from Internet Archive citing another upload. US expiry does not settle Norwegian rights or restoration permissions."
+    },
+    {
+      "id": "scenario_it_1927",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Existing registered route under review; source evidence does not settle Norwegian rights or exact edition.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AIt_%281927%29.webm"
+      ],
+      "note": "75 min 28 s, Victor Fleming, source YouTube; US public-domain tag only. Norwegian rights, music and intertitle language unverified."
+    },
+    {
+      "id": "scenario_the_cheat_1915",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Existing registered route under review; source evidence does not settle Norwegian rights or exact edition.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AThe_Cheat_%281915%29.webm"
+      ],
+      "note": "58 min 54 s, Cecil B. DeMille, source YouTube; US public-domain label. Norwegian rights and music not independently assessed."
+    },
+    {
+      "id": "scenario_wings_1927",
+      "market": "no",
+      "reviewedOn": "2026-12-12",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Existing registered route under review; source evidence does not settle Norwegian rights or exact edition.",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AWings_%281927%29.webm"
+      ],
+      "note": "138 min 38 s, 1440 x 1080 file documented. Exact restoration/soundtrack rights, Norwegian territory and intertitles unverified."
     }
   ]
 }
