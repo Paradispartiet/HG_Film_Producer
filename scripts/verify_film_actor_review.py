@@ -73,6 +73,19 @@ with sync_playwright() as p:
                 page.locator("#hairStyle").select_option("none")
                 page.locator("#hairColor").select_option("brown")
                 assert pixels()==frames[-1],"Hair removal must restore unchanged model"
+                for style in ["stubble","mustache","goatee","full"]:
+                    page.locator("#beardStyle").select_option(style)
+                    assert page.evaluate("FilmWorkActorReviewInfo().beard.style")==style
+                    assert page.evaluate("FilmWorkActorReviewInfo().beard.morphChannels")==6
+                    assert pixels()!=frames[-1],style
+                    page.screenshot(path=str(out/f"{id}-beard-{style}.png"))
+                page.locator("#mouth").fill(".8")
+                page.locator("#expression").select_option("smile")
+                page.screenshot(path=str(out/f"{id}-beard-speaking.png"))
+                page.locator("#mouth").fill("0")
+                page.locator("#expression").select_option("neutral")
+                page.locator("#beardStyle").select_option("none")
+                assert pixels()==frames[-1],"Beard removal must restore unchanged face"
                 default_eye=info["eyes"]["palette"]
                 page.locator("#eyeColor").select_option("blue")
                 assert page.evaluate("FilmWorkActorReviewInfo().eyes.palette")=="blue"

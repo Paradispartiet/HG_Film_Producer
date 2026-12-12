@@ -26,3 +26,5 @@ for(const t of [3,6,8])for(const role of ["A","B"]){const a=frameAt(acting,t-1e-
 console.log("PASS continuous and independently seekable facial expression tracks");
 
 const hairScene=compileScene({A:{cast:"actor-02",hairStyle:"part",hairColor:"grey"},B:{cast:"actor-03",hairStyle:"swept",hairColor:"blond"}});assert.equal(hairScene.scene.A.hairStyle,"part");assert.equal(hairScene.scene.B.hairColor,"blond");saveScene(storage,hairScene.scene);assert.deepEqual(loadScene(storage),hairScene.scene);assert.equal(normalizeScene({A:{hairStyle:"bad",hairColor:"bad"}}).A.hairStyle,"none");console.log("PASS saved independent hair choices");
+
+const beardScene=compileScene({A:{cast:"actor-02",beardStyle:"full",beardColor:"grey"},B:{cast:"actor-03",beardStyle:"mustache",beardColor:"red"}});assert.equal(beardScene.scene.A.beardStyle,"full");assert.equal(beardScene.scene.B.beardColor,"red");saveScene(storage,beardScene.scene);assert.deepEqual(loadScene(storage),beardScene.scene);assert.equal(normalizeScene({A:{beardStyle:"bad",beardColor:"bad"}}).A.beardStyle,"none");console.log("PASS independent facial hair choices");

@@ -7,5 +7,5 @@ export function captureScene(input){
 }
 export function directorRecipe(compiled,seconds,{speechState=null,recordedMouth=null,animate=true}={}){
  const f=frameAt(compiled,seconds),s=compiled.scene;
- return {directorProps:s.props,environment:s.environment,direction:s.light,softness:1,fillLight:.55,power:.75,shot:0,duet:true,cast:s.A.cast,partnerCast:s.B.cast,costume:s.A.costume,partnerCostume:s.B.costume,hairStyle:s.A.hairStyle,hairColor:s.A.hairColor,partnerHairStyle:s.B.hairStyle,partnerHairColor:s.B.hairColor,directionId:f.directionA,partnerDirection:f.directionB,blocking:s.blocking,time:(f.time%6)/6,directorTime:f.time,directorFrame:f,dialogAnimate:animate,liveDialogue:true,speechState,recordedMouth};
+ return {directorProps:s.props,environment:s.environment,direction:s.light,softness:1,fillLight:.55,power:.75,shot:0,duet:true,cast:s.A.cast,partnerCast:s.B.cast,costume:s.A.costume,partnerCostume:s.B.costume,hairStyle:s.A.hairStyle,hairColor:s.A.hairColor,partnerHairStyle:s.B.hairStyle,partnerHairColor:s.B.hairColor,beardStyle:s.A.beardStyle,beardColor:s.A.beardColor,partnerBeardStyle:s.B.beardStyle,partnerBeardColor:s.B.beardColor,directionId:f.directionA,partnerDirection:f.directionB,blocking:s.blocking,time:(f.time%6)/6,directorTime:f.time,directorFrame:f,dialogAnimate:animate,liveDialogue:true,speechState,recordedMouth};
 }
