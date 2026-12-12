@@ -45,7 +45,7 @@ export async function createExtraCast(scene){
   a.head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(instruction.nod+listener.nod+(mode==="recoil"?-.16*beat:0),instruction.turn+listener.turn+(mode==="look"?.4*beat:0),instruction.tilt+listener.tilt,"XYZ"))).normalize();
   const face=facialPose(instruction.id,line,lineTime,animate);if(voiceMouth!==null)face[0]=voiceMouth;const native=a.meshes.some(m=>applyNativeMouth(m,face[0]));
   const bodyGesture=applyGesture(a.meshes[0],gesture,motion?.motion);
-  const ground=a.ground(a.model,!!motion);return {ground,gesture:bodyGesture,id:a.id,height:a.height*cast.height,bones:a.meshes[0].skeleton.bones,head:a.head.quaternion.toArray(),face:native?[face[0]]:[],nativeMouth:native&&!a.transferred,mouthRig:a.transferred?"transferred":native?"native":"none",costume:costume==="default"?"charcoal":costume,position:a.model.position.toArray(),animation:clipName+" + "+mode};
+  const ground=a.ground(a.model,!!motion);return {ground,geometry:a.wardrobe.geometryInfo?.()||null,gesture:bodyGesture,id:a.id,height:a.height*cast.height,bones:a.meshes[0].skeleton.bones,head:a.head.quaternion.toArray(),face:native?[face[0]]:[],nativeMouth:native&&!a.transferred,mouthRig:a.transferred?"transferred":native?"native":"none",costume:costume==="default"?"charcoal":costume,position:a.model.position.toArray(),animation:clipName+" + "+mode};
  }
  function dispose(){for(const a of actors.values()){a.mixer.stopAllAction();a.mixer.uncacheRoot(a.model);scene.remove(a.model);release(a.model);}actors.clear();}
  return {hide,draw,dispose};

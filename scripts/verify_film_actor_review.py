@@ -26,6 +26,12 @@ with sync_playwright() as p:
             frames.append(pixels())
             page.screenshot(path=str(out/f"{id}-face.png"))
             if index!=1:
+                page.locator("#geometryMode").select_option("source")
+                assert page.evaluate("FilmWorkActorReviewInfo().geometry.mode")=="source"
+                assert pixels()!=frames[-1],"Removing helper geometry must change rendered pixels"
+                page.screenshot(path=str(out/f"{id}-all-source-layers.png"))
+                page.locator("#geometryMode").select_option("clean")
+                assert pixels()==frames[-1],"Clean geometry must restore exactly"
                 assert info["skin"]=={"mode":"depth","transparent":False,"depthWrite":True,"depthTest":True,"alphaTest":.5},info
                 page.locator("#skinMode").select_option("source")
                 original=page.evaluate("FilmWorkActorReviewInfo().skin")
@@ -52,7 +58,8 @@ with sync_playwright() as p:
             assert pixels()==before_costume,"Costume reset must be deterministic"
             if index!=1:
                 assert info["wardrobe"]["kind"]=="surface-prototype"
-                assert sum(info["wardrobe"]["counts"])==36972
+                assert sum(info["wardrobe"]["counts"])==28044
+                assert info["geometry"]=={"sourceTriangles":36972,"visibleTriangles":28044,"hiddenTriangles":8928,"visibleVertices":15316,"mode":"clean"},info
             page.locator("#framing").select_option("face")
             if index in (2,3):
                 assert info["mouthRig"]==("native" if index==2 else "transferred")
