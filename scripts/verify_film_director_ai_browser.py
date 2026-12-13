@@ -57,6 +57,23 @@ with sync_playwright() as p:
         assert page.evaluate("FilmWorkDirectorInfo().frame.cameraSetup.fillPower") == .35
         assert page.evaluate("FilmWorkDirectorInfo().frame.directionA") == "guarded"
         assert page.evaluate("FilmWorkDirectorInfo().scene.lines[0].text") == "Manuell replikk"
+        before_compound = page.evaluate("FilmWorkDirectorInfo().scene")
+        prompt.fill("Behold dialogen; bruk 70 mm objektiv; sett eksponeringen til -0,5; spill mer urolig")
+        preview.click()
+        expect(apply).to_be_enabled()
+        expect(panel).to_contain_text("Bevaringsregler: dialog")
+        assert page.evaluate("FilmWorkDirectorInfo().scene") == before_compound
+        apply.click()
+        assert page.evaluate("FilmWorkDirectorInfo().frame.cameraSetup.lens") == 70
+        assert page.evaluate("FilmWorkDirectorInfo().frame.cameraSetup.exposure") == -.5
+        assert page.evaluate("FilmWorkDirectorInfo().frame.directionA") == "uneasy"
+        assert page.evaluate("FilmWorkDirectorInfo().scene.lines[0].text") == "Manuell replikk"
+        undo.click()
+        assert page.evaluate("FilmWorkDirectorInfo().scene") == before_compound
+        prompt.fill("Kjør inn og slett alt")
+        preview.click()
+        expect(apply).to_be_disabled()
+        assert page.evaluate("FilmWorkDirectorInfo().scene") == before_compound
         page.locator("#save").click()
         saved = page.evaluate("FilmWorkDirectorInfo().scene")
         page.reload()
