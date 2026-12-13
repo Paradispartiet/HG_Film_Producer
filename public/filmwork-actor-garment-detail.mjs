@@ -10,11 +10,12 @@ export function detailGarment(data,kind){
  const n=data.vertices.length,positions=data.positions.slice(),normals=data.normals.slice(),colors=data.colors.slice(),vertices=data.vertices.slice(),indices=data.indices.slice();
  const top=Math.max(...Array.from({length:n},(_,i)=>positions[i*3+1])),bottom=Math.min(...Array.from({length:n},(_,i)=>positions[i*3+1])),height=top-bottom;
  if(height<=0||positions.length!==n*3||normals.length!==n*3||colors.length!==n*3)throw Error("Invalid garment detail geometry");
- const foldAmplitude=kind==="shoes"?.00025:kind==="trousers"?.0009:.0011;
+ const foldAmplitude=({shirt:.0008,sweater:.0013,jacket:.00055,straight:.0006,denim:.00105,wide:.00115,trainer:.0003,formal:.00012,boot:.00045})[data.style]??.0005;
  for(let i=0;i<n;i++){
   const [x,y,z]=point(data.positions,i),u=(y-bottom)/height;
-  const envelope=Math.sin(Math.PI*clamp(u,0,1));
-  const fold=foldAmplitude*envelope*Math.sin(y*116+x*39)*Math.sin(z*34+x*17);
+  const edgeFade=Math.sin(Math.PI*clamp(u,0,1));
+  const zone=kind==="trousers"?.35+.65*Math.exp(-((u-.43)**2)/.035):kind==="top"?.4+.6*Math.exp(-((u-.29)**2)/.04):.4+.6*Math.exp(-((u-.63)**2)/.06);
+  const fold=foldAmplitude*edgeFade*zone*Math.sin(y*116+x*39)*Math.sin(z*34+x*17);
   for(let k=0;k<3;k++)positions[i*3+k]+=normals[i*3+k]*fold;
  }
  // Weld coincident positions for edge detection only, to ignore UV splits.
@@ -39,7 +40,7 @@ export function detailGarment(data,kind){
   if(count!==1)continue;
   const pa=point(positions,a),pb=point(positions,b),pc=point(positions,c),na=point(normals,a),nb=point(normals,b),mid=mix(pa,pb,.5);
   if(dist(pa,pb)<.0001||dist(pa,pc)<.0001||dist(pb,pc)<.0001)continue;
-  const type=classify(mid),width=type==="collar"?.004:type==="cuff"||type==="hem"||type==="waist"?.003:.0015;
+  const type=classify(mid),width=(type==="collar"?(data.style==="jacket"?.006:.004):type==="cuff"||type==="hem"||type==="waist"?(data.style==="sweater"?.004:.003):.0015);
   const ta=clamp(width/dist(pa,pc),.03,.22),tb=clamp(width/dist(pb,pc),.03,.22),raise=type==="collar"?.0018:.0012;
   const q=[lift(pa,na,raise),lift(pb,nb,raise),lift(mix(pb,pc,tb),nb,raise),lift(mix(pa,pc,ta),na,raise)];
   const offset=vertices.length;
