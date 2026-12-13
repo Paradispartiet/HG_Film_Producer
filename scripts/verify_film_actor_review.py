@@ -28,7 +28,7 @@ with sync_playwright() as p:
             if index!=1:
                 assert info["eyes"]["triangles"]==280
                 assert info["blink"]["affected"]>1000 and info["blink"]["lash"]==250,info
-                page.locator("#gaze").fill(".3")
+                page.locator("#gaze").fill("0.3")
                 assert abs(page.evaluate("FilmWorkActorReviewInfo().eyes.yaw")-.3)<.001
                 assert pixels()!=frames[-1],"Gaze must change rendered pixels"
                 page.screenshot(path=str(out/f"{id}-gaze.png"))
@@ -38,7 +38,7 @@ with sync_playwright() as p:
                 assert page.evaluate("FilmWorkActorReviewInfo().blink.weight")==1
                 assert pixels()!=frames[-1],"Lid morph must change rendered pixels"
                 page.screenshot(path=str(out/f"{id}-blink.png"))
-                page.locator("#mouth").fill(".8")
+                page.locator("#mouth").fill("0.8")
                 assert abs(page.evaluate("FilmWorkActorReviewInfo().mouth[0]")-.8)<.001
                 assert page.evaluate("FilmWorkActorReviewInfo().blink.weight")==1
                 page.locator("#mouth").fill("0")
@@ -50,8 +50,8 @@ with sync_playwright() as p:
                     assert pixels()!=frames[-1],expression
                     page.screenshot(path=str(out/f"{id}-{expression}.png"))
                 page.locator("#expression").select_option("smile")
-                page.locator("#expressionIntensity").fill(".5")
-                page.locator("#mouth").fill(".8")
+                page.locator("#expressionIntensity").fill("0.5")
+                page.locator("#mouth").fill("0.8")
                 page.locator("#blink").fill("1")
                 state=page.evaluate("FilmWorkActorReviewInfo()")
                 assert state["expression"]["weights"][0]==.5 and state["blink"]["weight"]==1
