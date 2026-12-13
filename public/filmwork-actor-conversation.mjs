@@ -42,6 +42,6 @@ export function conversationExpression(compiled,seconds,role){
   weights=blend(weights,weightsForSlot(current,scene,actor,t),edge);
   break;
  }
- const speaking=current?.text?.trim()?current.role:null;
+ const speaking=current?.text?.trim()&&t>=(current.speechStart??current.start)&&t<(current.speechEnd??current.end)?current.role:null;
  return {weights:weights.map(cap),activity:speaking===actor?"speaking":speaking?"listening":"rest",method:"timeline-expression-v1"};
 }

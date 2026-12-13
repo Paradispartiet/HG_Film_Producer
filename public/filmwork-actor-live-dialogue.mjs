@@ -1,4 +1,5 @@
 // Fixed six-second film take. Browser speech is optional and boundary cues are approximate.
+import {speechSchedule} from "./filmwork-dialogue-prosody.mjs";
 import {configureUtterance} from "./filmwork-voice-profiles.mjs";
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export function dialogueSlots(a,b,pair){return pair?[{...a,role:"A",start:0,end:2.7},{...b,role:"B",start:3,end:5.65}]:[{...a,role:"A",start:0,end:6}];}
@@ -20,7 +21,7 @@ export function createDialogueVoice({synth,makeUtterance,onStatus=()=>{}}){
  let state={enabled:false,role:null,phase:"idle"};
  function cancel(){generation++;const old=active;active=null;if(old)try{synth.cancel();}catch{}}
  function stop(){cancel();enabled=false;slots=[];used.clear();state={enabled:false,role:null,phase:"idle"};}
- function begin(next,at=0){stop();slots=next.filter(s=>s.text&&s.end>s.start);enabled=true;state={enabled:true,role:null,phase:"idle"};advance(at);}
+ function begin(next,at=0){stop();slots=speechSchedule(next,at);enabled=true;state={enabled:true,role:null,phase:"idle"};advance(at);}
  function advance(seconds){
   if(!enabled||!Number.isFinite(seconds))return;
   now=seconds;

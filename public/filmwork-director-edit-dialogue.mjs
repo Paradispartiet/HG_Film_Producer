@@ -1,4 +1,5 @@
 // Dialogue time is edited-film time. Trimmed phrases are approximated by word positions.
+import {normalizeProsody,speechWindow,trimSpeech} from "./filmwork-dialogue-prosody.mjs";
 import {normalizeVoice} from "./filmwork-voice-profiles.mjs";
 export function editedDialogue(clips,sources){
  const slots=[];let offset=0;
@@ -9,8 +10,9 @@ export function editedDialogue(clips,sources){
    const a=Math.max(start,clip.start),b=Math.min(end,clip.end);
    if(b<=a||!line.text.trim())continue;
    const words=line.text.trim().split(/\s+/),from=Math.min(words.length-1,Math.floor((a-start)/line.duration*words.length)),to=Math.max(from+1,Math.ceil((b-start)/line.duration*words.length));
-   const role=scene[line.role]||{};
-   slots.push({id:clip.id+"-"+slots.length,role:line.role,text:words.slice(from,to).join(" "),start:offset+a-clip.start,end:offset+b-clip.start,...normalizeVoice(role)});
+   const role=scene[line.role]||{},prosody=normalizeProsody(line,line.duration),w=speechWindow({...line,start,end});
+   const sa=Math.max(a,w.speechStart),sb=Math.min(b,w.speechEnd),speechText=trimSpeech(line.text,w.speechStart,w.speechEnd,sa,sb);
+   slots.push({id:clip.id+"-"+slots.length,role:line.role,text:words.slice(from,to).join(" "),start:offset+a-clip.start,end:offset+b-clip.start,...normalizeVoice(role),delivery:prosody.delivery,speechStart:offset+sa-clip.start,speechEnd:offset+sb-clip.start,speechText});
   }
   offset+=clip.end-clip.start;
  }
@@ -20,7 +22,8 @@ export function dialogueAfter(slots,at){
  return slots.filter(s=>s.end>at).map(s=>{
   if(s.start>=at)return s;
   const words=s.text.split(/\s+/),from=Math.min(words.length-1,Math.floor((at-s.start)/(s.end-s.start)*words.length));
-  return {...s,start:at,text:words.slice(from).join(" ")};
+  const a=Math.max(at,s.speechStart??s.start),b=s.speechEnd??s.end;
+  return {...s,start:at,text:words.slice(from).join(" "),...(s.speechText!==undefined?{speechStart:a,speechText:trimSpeech(s.speechText,s.speechStart,s.speechEnd,a,b)}:{})};
  });
 }
 
