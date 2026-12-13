@@ -47,7 +47,7 @@ export function FilmInfoCatalogue({ scenarios, language, onOpen }: { readonly sc
  const languageNames = (code: string) => {
    try { return new Intl.DisplayNames([language], { type: "language" }).of(code) ?? code; } catch { return code; }
  };
- const languageOptions = [...new Set(["no", ...rows.flatMap(row => row.catalogueLanguages)])].sort((a,b) => languageNames(a).localeCompare(languageNames(b), language));
+ const languageOptions = [...new Set(["no", filmLanguage, ...rows.flatMap(row => row.catalogueLanguages)])].sort((a,b) => languageNames(a).localeCompare(languageNames(b), language));
  const matchesFilter = (row: typeof rows[number], f: Filter) => f === "all" ? true : f === "filmLanguage" ? row.catalogueLanguages.includes(filmLanguage) : f === "freeFilmLanguage" ? row.freeCatalogueLanguages.includes(filmLanguage) : row[f];
  const matches = rows.filter(row => (!query.trim() || normalize([row.title,row.original,row.year,...row.directors].join(" ")).includes(normalize(query.trim()))) && matchesFilter(row, filter));
  return <section className="film-info-catalogue">

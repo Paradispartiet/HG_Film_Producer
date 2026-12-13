@@ -279,3 +279,25 @@ test("11.7 multilingual and catalogue-only real editions remain distinct", () =>
   assert.ok(getFilmGuideCatalogueLanguages(gospel).catalogueLanguages.includes("it"));
   assert.deepEqual(getFilmGuideCatalogueLanguages(gospel).freeCatalogueLanguages, []);
 });
+
+test("11.8 language flags share the same evidence validation across filters", () => {
+  const silent: ArchiveFilm = {...source, dialogueFree:true, intertitleLanguages:["nb","EN","not-a-code"], languageEvidenceUrl:"https://example.com/evidence"};
+  assert.equal(getFilmGuideLanguageFlags([silent]).freeNorwegianIntertitles, true);
+  assert.equal(getFilmGuideLanguageFlags([silent]).freeDialogueFree, true);
+  assert.deepEqual(getEditionLanguageEvidence(silent).intertitleLanguages, ["nb"]);
+  for (const url of ["http://example.com", "https://user@example.com", "not-a-url", "javascript:alert(1)"]) {
+    const invalid = {...silent, languageEvidenceUrl:url};
+    assert.deepEqual(getFilmGuideLanguageFlags([invalid]), {dialogueFree:false,freeDialogueFree:false,intertitles:false,norwegianIntertitles:false,freeNorwegianIntertitles:false});
+  }
+});
+test("11.8 documented multilingual library editions and paid Norwegian versions do not share free status", () => {
+  const kitchen = getViewingEntries("scenario_kitchen_stories_2003", "Kitchen Stories", 2003, "no");
+  assert.deepEqual(getFilmGuideCatalogueLanguages(kitchen).freeCatalogueLanguages, ["no","sv"]);
+  const square = getViewingEntries("scenario_the_square_2017", "The Square", 2017, "no");
+  assert.deepEqual(getFilmGuideCatalogueLanguages(square).freeCatalogueLanguages, ["da","en","sv"]);
+  const pinocchio = getViewingEntries("scenario_guillermo_del_toros_pinocchio_2022", "Guillermo del Toro's Pinocchio", 2022, "no");
+  const netflix = pinocchio.find(s => s.provider === "Netflix");
+  assert.ok(netflix);
+  assert.deepEqual(getFilmGuideCatalogueLanguages([netflix]).catalogueLanguages, ["no"]);
+  assert.deepEqual(getFilmGuideCatalogueLanguages([netflix]).freeCatalogueLanguages, []);
+});

@@ -42,14 +42,15 @@ export function getFilmGuideSubtitleFlags(sources: readonly ArchiveFilm[], offer
 
 /** Separate edition-level evidence from subtitle policy and from online entitlement. */
 export function getFilmGuideLanguageFlags(sources: readonly ArchiveFilm[]) {
-  const evidenced = sources.filter(source => source.languageEvidenceUrl && source.kind !== "excerpt");
-  const online = evidenced.filter(source => isFullFilm(source) || isRegisteredDirectPaidSource(source) || (source.kind === "official" && source.access === "subscription" && !source.catalogueOnly));
+  const evidenced = sources.map(source => ({ source, ...getEditionLanguageEvidence(source) }));
+  const online = evidenced.filter(({ source }) => isFullFilm(source) || isRegisteredDirectPaidSource(source) || (source.kind === "official" && source.access === "subscription" && !source.catalogueOnly));
+  const norwegian = (language: string) => ["no","nb","nn"].includes(language);
   return {
-    dialogueFree: online.some(source => source.dialogueFree === true),
-    freeDialogueFree: online.some(source => isFullFilm(source) && source.dialogueFree === true),
-    intertitles: evidenced.some(source => (source.intertitleLanguages?.length ?? 0) > 0),
-    norwegianIntertitles: evidenced.some(source => source.intertitleLanguages?.some(language => ["no","nb","nn"].includes(language))),
-    freeNorwegianIntertitles: online.some(source => isFullFilm(source) && source.intertitleLanguages?.some(language => ["no","nb","nn"].includes(language))),
+    dialogueFree: online.some(entry => entry.dialogueFree),
+    freeDialogueFree: online.some(entry => isFullFilm(entry.source) && entry.dialogueFree),
+    intertitles: evidenced.some(entry => entry.intertitleLanguages.length > 0),
+    norwegianIntertitles: evidenced.some(entry => entry.intertitleLanguages.some(norwegian)),
+    freeNorwegianIntertitles: online.some(entry => isFullFilm(entry.source) && entry.intertitleLanguages.some(norwegian)),
   };
 }
 
