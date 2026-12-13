@@ -18,6 +18,8 @@ on:
       - 'public/filmwork-actor-extra-cast.mjs'
       - 'public/filmwork-actor3d.mjs'
       - 'scripts/verify_film_actor_attention.mjs'
+      - 'public/filmwork-actor-gesture.mjs'
+      - 'scripts/verify_film_actor_gesture.mjs'
       - 'public/filmwork-actor-hair-data.mjs'
       - 'public/filmwork-actor-hair.mjs'
       - 'public/filmwork-actor-beard-data.mjs'
@@ -76,6 +78,8 @@ jobs:
         run: node scripts/verify_film_director_frame_export.mjs
       - name: Verify actor gaze and dialogue reactions
         run: node scripts/verify_film_actor_attention.mjs
+      - name: Verify individual body acting and pose restoration
+        run: node scripts/verify_film_actor_gesture.mjs
       - name: Verify real actor wardrobe, hair and beard geometry
         run: node scripts/verify_film_actor_wardrobe.mjs
       - run: npm ci
