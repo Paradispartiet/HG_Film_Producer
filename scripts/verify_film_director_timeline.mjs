@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {compileVisemes,visemeAt} from "../public/filmwork-actor-viseme-data.mjs";
 import {saveProfile,loadProfiles,deleteProfile,applyProfile,APPEARANCE_FIELDS,MAX_PROFILES} from "../public/filmwork-actor-profiles.mjs";
 import {defaultScene,normalizeScene,compileScene,frameAt,loadScene,saveScene,MAX_LINES} from "../public/filmwork-director-timeline.mjs";
 const c=compileScene(defaultScene());assert.equal(c.duration,15);assert.equal(c.slots.length,4);assert.equal(frameAt(c,4.4).movement.B.motion,"walk");assert(frameAt(c,4.4).movement.B.z<-.08);
@@ -43,3 +44,5 @@ assert.equal(loadProfiles(storage).length,1);assert.throws(()=>saveProfile(stora
 const role=applyProfile({direction:"guarded",voiceURI:"test",pitch:1.1},profile);
 assert.equal(role.eyeColor,"blue");assert.equal(role.costume,"cream");assert.equal(role.direction,"guarded");assert.equal(role.voiceURI,"test");assert.equal(role.pitch,1.1);
 assert.equal(APPEARANCE_FIELDS.length,16);deleteProfile(storage,profile.name);assert.equal(loadProfiles(storage).length,0);console.log("PASS named local actor profiles");
+
+const speech=compileScene({lines:[{role:"A",text:"Mamma, vi må gå.",duration:3},{role:"B",text:"Fy, så fint!",duration:3}]});for(let i=0;i<=720;i++){const f=frameAt(speech,i/120);assert.deepEqual(f,frameAt(speech,i/120));for(const role of ["A","B"]){const v=f.visemes[role];assert([v.jaw,...v.weights].every(x=>Number.isFinite(x)&&x>=0&&x<=1));if(f.speaking!==role)assert.equal(v.jaw,0);}}assert.equal(compileVisemes("   ",3).length,0);assert.equal(visemeAt([],0).jaw,0);console.log("PASS Norwegian text-based viseme track and silent partner");

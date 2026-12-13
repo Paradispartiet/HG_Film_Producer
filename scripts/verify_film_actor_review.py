@@ -28,7 +28,7 @@ with sync_playwright() as p:
             if index!=1:
                 assert info["eyes"]["triangles"]==280
                 assert info["blink"]["affected"]>1000 and info["blink"]["lash"]==250,info
-                page.locator("#gaze").fill(".3")
+                page.locator("#gaze").fill("0.3")
                 assert abs(page.evaluate("FilmWorkActorReviewInfo().eyes.yaw")-.3)<.001
                 assert pixels()!=frames[-1],"Gaze must change rendered pixels"
                 page.screenshot(path=str(out/f"{id}-gaze.png"))
@@ -38,20 +38,27 @@ with sync_playwright() as p:
                 assert page.evaluate("FilmWorkActorReviewInfo().blink.weight")==1
                 assert pixels()!=frames[-1],"Lid morph must change rendered pixels"
                 page.screenshot(path=str(out/f"{id}-blink.png"))
-                page.locator("#mouth").fill(".8")
+                page.locator("#mouth").fill("0.8")
                 assert abs(page.evaluate("FilmWorkActorReviewInfo().mouth[0]")-.8)<.001
                 assert page.evaluate("FilmWorkActorReviewInfo().blink.weight")==1
                 page.locator("#mouth").fill("0")
                 page.locator("#blink").fill("0")
                 assert pixels()==frames[-1],"Independent blink and mouth must reset"
+                for form in ["round","spread","closed","contact"]:
+                    page.locator("#viseme").select_option(form)
+                    assert page.evaluate("FilmWorkActorReviewInfo().viseme.id")==form
+                    assert pixels()!=frames[-1],form
+                    page.screenshot(path=str(out/f"{id}-viseme-{form}.png"))
+                page.locator("#viseme").select_option("rest")
+                assert pixels()==frames[-1],"Mouth shapes must reset independently"
                 for expression in ["smile","anger","sadness","fear","surprise","focus"]:
                     page.locator("#expression").select_option(expression)
                     assert page.evaluate("FilmWorkActorReviewInfo().expression.id")==expression
                     assert pixels()!=frames[-1],expression
                     page.screenshot(path=str(out/f"{id}-{expression}.png"))
                 page.locator("#expression").select_option("smile")
-                page.locator("#expressionIntensity").fill(".5")
-                page.locator("#mouth").fill(".8")
+                page.locator("#expressionIntensity").fill("0.5")
+                page.locator("#mouth").fill("0.8")
                 page.locator("#blink").fill("1")
                 state=page.evaluate("FilmWorkActorReviewInfo()")
                 assert state["expression"]["weights"][0]==.5 and state["blink"]["weight"]==1
@@ -81,10 +88,10 @@ with sync_playwright() as p:
                 for style in ["stubble","mustache","goatee","full"]:
                     page.locator("#beardStyle").select_option(style)
                     assert page.evaluate("FilmWorkActorReviewInfo().beard.style")==style
-                    assert page.evaluate("FilmWorkActorReviewInfo().beard.morphChannels")==6
+                    assert page.evaluate("FilmWorkActorReviewInfo().beard.morphChannels")==9
                     assert pixels()!=frames[-1],style
                     page.screenshot(path=str(out/f"{id}-beard-{style}.png"))
-                page.locator("#mouth").fill(".8")
+                page.locator("#mouth").fill("0.8")
                 page.locator("#expression").select_option("smile")
                 page.screenshot(path=str(out/f"{id}-beard-speaking.png"))
                 page.locator("#mouth").fill("0")

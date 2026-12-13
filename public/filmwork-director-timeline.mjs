@@ -7,6 +7,7 @@ import {garmentColor,garmentMaterial} from "./filmwork-actor-garment-appearance.
 import {topStyle,trouserStyle,shoeStyle} from "./filmwork-actor-garment-data.mjs";
 import {beardStyle} from "./filmwork-actor-beard-data.mjs";
 import {hairStyle,hairColor} from "./filmwork-actor-hair-data.mjs";
+import {compileVisemes,visemeAt} from "./filmwork-actor-viseme-data.mjs";
 import {conversationExpression} from "./filmwork-actor-conversation.mjs";
 import {blockingFor} from "./filmwork-actor-direction.mjs";
 export const STORAGE_KEY="filmwork-director-v1";
@@ -26,7 +27,7 @@ export function defaultScene(){return normalizeScene({title:"Møtet",A:{cast:"ac
 export function compileScene(input){
  const scene=normalizeScene(input);let t=0;
  const slots=scene.lines.map((l,i)=>{const start=t;t+=l.duration;return {...l,id:"line-"+i,start,end:t,...{voiceURI:scene[l.role].voiceURI,rate:scene[l.role].rate,pitch:scene[l.role].pitch}};});
- return {scene,slots:compileMovement(slots,blockingFor(scene.blocking)),duration:t};
+ return {scene,slots:compileMovement(slots,blockingFor(scene.blocking)).map(s=>({...s,visemeTrack:compileVisemes(s.text,s.duration)})),duration:t};
 }
 export function frameAt(compiled,seconds){
  const t=num(seconds,0,compiled.duration,0),slot=compiled.slots.find(s=>t>=s.start&&t<s.end),last=compiled.slots.at(-1),camera=(slot||last).camera;
@@ -35,7 +36,8 @@ export function frameAt(compiled,seconds){
  const mouth=speaking?Math.min(1,local*6,(slot.end-t)*6)*(.22+.34*Math.abs(Math.sin(local*13))):0;
  const cue=r=>({id:slot?.["gesture"+r]||"none",local,duration:slot?.duration||0,intensity:slot?.gestureIntensity||0});
  const cameraSlot=slot||last;
- return {expressions:{A:conversationExpression(compiled,t,"A"),B:conversationExpression(compiled,t,"B")},cameraSetup:cameraSlot.cameraSetup,cameraProgress:slot?local/slot.duration:1,cameraAnchor:movementAt(compiled.slots,cameraSlot.start),gestures:{A:cue("A"),B:cue("B")},movement:movementAt(compiled.slots,t),time:t,slotId:slot?.id||null,camera,speaking,text:speaking?slot.text:"",directionA:slot?.role==="A"&&slot.direction!=="inherit"?slot.direction:compiled.scene.A.direction,directionB:slot?.role==="B"&&slot.direction!=="inherit"?slot.direction:compiled.scene.B.direction,mouthA:speaking==="A"?mouth:0,mouthB:speaking==="B"?mouth:0};
+ const rest=visemeAt([],0),pose=speaking?visemeAt(slot.visemeTrack,local):rest;
+ return {visemes:{A:speaking==="A"?pose:rest,B:speaking==="B"?pose:rest},expressions:{A:conversationExpression(compiled,t,"A"),B:conversationExpression(compiled,t,"B")},cameraSetup:cameraSlot.cameraSetup,cameraProgress:slot?local/slot.duration:1,cameraAnchor:movementAt(compiled.slots,cameraSlot.start),gestures:{A:cue("A"),B:cue("B")},movement:movementAt(compiled.slots,t),time:t,slotId:slot?.id||null,camera,speaking,text:speaking?slot.text:"",directionA:slot?.role==="A"&&slot.direction!=="inherit"?slot.direction:compiled.scene.A.direction,directionB:slot?.role==="B"&&slot.direction!=="inherit"?slot.direction:compiled.scene.B.direction,mouthA:speaking==="A"?mouth:0,mouthB:speaking==="B"?mouth:0};
 }
 export function loadScene(storage){try{const raw=storage.getItem(STORAGE_KEY);return raw?normalizeScene(JSON.parse(raw)):defaultScene();}catch{return defaultScene();}}
 export function saveScene(storage,scene){storage.setItem(STORAGE_KEY,JSON.stringify(normalizeScene(scene)));}
