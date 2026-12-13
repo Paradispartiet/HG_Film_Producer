@@ -106,10 +106,17 @@ with sync_playwright() as p:
                     page.screenshot(path=str(out/f"{id}-beard-{style}.png"))
                     if style=="stubble":
                         state=page.evaluate("FilmWorkActorReviewInfo().beard")
-                        assert state["method"]=="skin-attached-stubble-v1" and state["triangles"]==0 and state["surfaceVertices"]>=30,state
+                        assert state["method"]=="skin-attached-stubble-v2" and state["triangles"]==0 and state["surfaceVertices"]>=30,state
+                        brown_stubble=pixels()
+                        page.locator("#beardColor").select_option("black")
+                        assert pixels()!=brown_stubble,"Black stubble must differ from brown"
+                        page.screenshot(path=str(out/f"{id}-stubble-black.png"))
+                        black_stubble=pixels()
                         page.locator("#beardColor").select_option("blond")
-                        assert pixels()!=frames[-1]
+                        assert pixels()!=black_stubble and pixels()!=frames[-1]
+                        page.screenshot(path=str(out/f"{id}-stubble-blond.png"))
                         page.locator("#beardColor").select_option("brown")
+                        assert pixels()==brown_stubble,"Stubble color reset must reproduce the same pixels"
                         for angle in ["-35","35","60"]:
                             page.locator("#angle").fill(angle)
                             page.screenshot(path=str(out/f"{id}-stubble-angle-{angle}.png"))
