@@ -33,30 +33,36 @@ export function splitTopUnderlay({vertexCount,position,joint,weight,bones,indice
  let min=Infinity,max=-Infinity;
  for(let i=0;i<vertexCount;i++){const y=position(i,1);min=Math.min(min,y);max=Math.max(max,y);}
  const h=max-min;if(!Number.isFinite(h)||h<=0)throw Error("Invalid underlay height");
- const eligible=new Uint8Array(vertexCount),waist=new Uint8Array(vertexCount);
+ const eligible=new Uint8Array(vertexCount),waist=new Uint8Array(vertexCount),shoulder=new Uint8Array(vertexCount);
  for(let i=0;i<=14516;i++){
   const y=(position(i,1)-min)/h,x=Math.abs(position(i,0));
-  let torso=0,pelvis=0,limb=0;
+  let torso=0,pelvis=0,limb=0,shoulderWeight=0,neckWeight=0;
   for(let k=0;k<4;k++){
    const name=bones[joint(i,k)],w=weight(i,k);
    if(!Number.isFinite(w)||w<0)throw Error("Invalid underlay weight");
    if(/^(pelvis|spine_|clavicle_)/.test(name))torso+=w;
    if(/^(pelvis$|thigh_|spine_01$)/.test(name))pelvis+=w;
+   if(/^(spine_03$|clavicle_|upperarm_)/.test(name))shoulderWeight+=w;
+   if(/^(head$|neck)/.test(name))neckWeight+=w;
    if(/^(upperarm_|lowerarm_|hand_|head$|neck)/.test(name))limb+=w;
   }
   if(y>=.49&&y<=.82&&x<=.18&&torso>=.5)eligible[i]=1;
+  // Protect the lateral shoulder while leaving the neck opening and sleeve free.
+  if(y>=.79&&y<=.86&&x>=.065&&x<=.19&&shoulderWeight>=.65&&neckWeight<=.12)shoulder[i]=1;
   // Pelvis/thigh-weighted transition triangles can belong to the old top group
   // merely because one vertex crosses its height boundary. Keep those dressed.
   if(y>=.39&&y<=.57&&x<=.26&&pelvis>=.48&&limb<=.12)waist[i]=1;
  }
- const core=[],waistband=[],exposed=[];let recovered=0;
+ const core=[],waistband=[],exposed=[];let recovered=0,recoveredShoulder=0;
  for(let i=0;i<indices.length;i+=3){
   const t=indices.slice(i,i+3);
   if(t.every(v=>waist[v])){
    waistband.push(...t);
    if(!t.every(v=>eligible[v]))recovered++;
-  }else (t.every(v=>eligible[v])?core:exposed).push(...t);
+  }else if(t.every(v=>eligible[v]||shoulder[v])){
+   core.push(...t);if(!t.every(v=>eligible[v]))recoveredShoulder++;
+  }else exposed.push(...t);
  }
  if(!core.length||!exposed.length||!waistband.length||!recovered)throw Error("Incomplete top underlay partition");
- return {core,waistband,exposed,recovered};
+ return {core,waistband,exposed,recovered,recoveredShoulder};
 }
