@@ -1,4 +1,5 @@
 // Deterministic amplitude and broad spectral cues; not phoneme recognition or forced alignment.
+import {phonePoseAt} from "./filmwork-director-phonemes.mjs";
 export const ENVELOPE_HZ=50;
 const clamp01=v=>Math.max(0,Math.min(1,Number.isFinite(v)?v:0));
 export function analyseDialogue(buffer){
@@ -35,6 +36,7 @@ export function mouthAt(recording,seconds){
 export function recordedViseme(recording,seconds){
  const jaw=mouthAt(recording,seconds);if(jaw===null)return null;
  const e=recording.envelope,t=seconds-(Number(recording.offset)||0);
+ if(recording.phoneTrack){if(recording.mute||recording.level===0||!Number.isFinite(t)||t<0||t>=e.duration)return phonePoseAt(null,0);return phonePoseAt(recording.phoneTrack,t);}
  if(!jaw||!e.round||!e.spread)return {id:"rest",jaw,weights:[0,0,0],source:"recorded-spectral-proxy"};
  const x=t*e.hz,i=Math.floor(x),p=x-i,at=a=>clamp01((a[i]||0)+((a[i+1]||0)-(a[i]||0))*p),r=at(e.round),s=at(e.spread);
  return {id:jaw<.012?"rest":r>s?"round":s>r?"spread":"other",jaw,weights:[Math.min(jaw,r),Math.min(jaw,s),0],source:"recorded-spectral-proxy"};
@@ -42,5 +44,6 @@ export function recordedViseme(recording,seconds){
 export function recordedFace(recordings,seconds,enabled=true){
  if(!enabled)return null;
  const A=mouthAt(recordings?.A,seconds),B=mouthAt(recordings?.B,seconds);
- return A===null&&B===null?null:{A,B,source:"recorded-amplitude",visemes:{A:recordedViseme(recordings?.A,seconds),B:recordedViseme(recordings?.B,seconds)}};
+ const va=recordedViseme(recordings?.A,seconds),vb=recordedViseme(recordings?.B,seconds);
+ return A===null&&B===null?null:{A:va?.jaw??A,B:vb?.jaw??B,source:recordings?.A?.phoneTrack||recordings?.B?.phoneTrack?"recorded-phoneme-timing":"recorded-amplitude",visemes:{A:va,B:vb}};
 }

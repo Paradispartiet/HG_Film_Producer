@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {normalizePhoneTrack,phonePoseAt,parsePhoneTrack} from "../public/filmwork-director-phonemes.mjs";
 import {analyseDialogue,mouthAt,recordedFace,recordedViseme,ENVELOPE_HZ} from "../public/filmwork-director-lipsync.mjs";
 const rate=16000,signal=new Float32Array(rate*2);
 for(let i=rate/2;i<rate;i++)signal[i]=.35*Math.sin(i*2*Math.PI*180/rate);
@@ -26,3 +27,16 @@ for(const recording of [{...a,mute:true},{...a,level:0}])assert.deepEqual(record
 assert.equal(recordedViseme(null,2.75),null);assert.equal(recordedFace({A:a},2.75).visemes.B,null);
 assert.deepEqual(recordedViseme({...a,envelope:{hz:e.hz,duration:e.duration,values:e.values}},2.75).weights,[0,0,0]);
 console.log("PASS spectral proxy, independent roles, offset, silence, stereo, and legacy amplitude");
+
+const aligned=normalizePhoneTrack({version:1,unit:"seconds",cues:[{start:.2,end:.4,phoneme:"m"},{start:.4,end:.7,phoneme:"ɑː"},{start:.8,end:1,phoneme:"ʉ"}]},2);
+const alignedA={...a,phoneTrack:aligned};
+assert.equal(recordedFace({A:alignedA,B:b},2.3).visemes.A.id,"closed");
+assert.equal(recordedFace({A:alignedA,B:b},2.55).A,.8);
+assert.equal(recordedFace({A:alignedA,B:b},2.75).A,0);
+assert.equal(recordedFace({A:{...alignedA,mute:true}},2.55).A,0);
+assert.equal(recordedFace({A:alignedA,B:b},2.55).visemes.B.source,"recorded-spectral-proxy");
+assert.deepEqual(parsePhoneTrack(JSON.stringify(aligned),2),aligned);
+assert.throws(()=>normalizePhoneTrack({...aligned,cues:[{start:0,end:3,phoneme:"m"}]},2));
+assert.throws(()=>normalizePhoneTrack({...aligned,cues:[{start:0,end:1,phoneme:"?"}]},2));
+assert.throws(()=>normalizePhoneTrack({...aligned,cues:[{start:0,end:1,phoneme:"m"},{start:.9,end:1.2,phoneme:"a"}]},2));
+console.log("PASS imported phone alignment, silent gaps, offsets, mute and validation");
