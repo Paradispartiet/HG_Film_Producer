@@ -17,8 +17,10 @@ function weightsForSlot(slot,scene,role,t){
  if(spec)result=blend(result,expressionWeights(...spec),cap(slot.gestureIntensity)*envelope);
  else if(listening){
   // Delayed, small response to the other role. No interpretation of text.
-  const pulse=smooth((local-.2)/.4)*smooth((slot.duration-local)/.5);
-  result=blend(result,expressionWeights("focus",.24),pulse*.3);
+  const speechStart=slot.speechStart??slot.start,speechEnd=slot.speechEnd??slot.end;
+  const delay=role==="A"?.22:.34;
+  const pulse=smooth((t-speechStart-delay)/.35)*smooth((speechEnd+.14-t)/.48);
+  result=blend(result,expressionWeights("focus",.36),pulse*.42);
  }else if(talking){
   result=blend(result,expressionWeights("focus",.2),envelope*.1);
  }
@@ -43,5 +45,12 @@ export function conversationExpression(compiled,seconds,role){
   break;
  }
  const speaking=current?.text?.trim()&&t>=(current.speechStart??current.start)&&t<(current.speechEnd??current.end)?current.role:null;
- return {weights:weights.map(cap),activity:speaking===actor?"speaking":speaking?"listening":"rest",method:"timeline-expression-v1"};
+ const attention=slots.reduce((value,slot)=>{
+  if(!slot.text?.trim())return value;
+  const start=slot.speechStart??slot.start,end=slot.speechEnd??slot.end;
+  const listener=slot.role!==actor,delay=listener?(actor==="A"?.16:.24):0;
+  const pulse=smooth((t-start-delay)/.32)*smooth((end+.20-t)/.38);
+  return Math.max(value,pulse*(listener?.92:.62));
+ },0);
+ return {weights:weights.map(cap),attention:cap(attention),activity:speaking===actor?"speaking":speaking?"listening":"rest",method:"timeline-expression-v1"};
 }
