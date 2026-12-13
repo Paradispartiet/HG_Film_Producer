@@ -15528,6 +15528,78 @@
       "outcome": "lead",
       "freeReview": "lead",
       "freeReviewBasis": "Official catalogue review 2026-12-13; Norwegian free playback not established."
+    },
+    {
+      "id": "scenario_uno_2004",
+      "urls": [
+        "https://filmoteket.no/Films/FilmList/13",
+        "https://filmsok.no/film/uno-2004/"
+      ],
+      "note": "15.2 Indexed Filmoteket Norwegian films category crawled last week lists exact 2004 title, 103 min; filmsok explicitly reports Norwegian free library access checked 2026-11-30. Opened older provider category omits title. Direct title-specific loan URL not recovered; retain paid register and free lead.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted indexed catalogue and corroborating source review 2026-12-13; direct Norwegian loan address and playback not confirmed."
+    },
+    {
+      "id": "scenario_the_bothersome_man_2006",
+      "urls": [
+        "https://filmoteket.no/",
+        "https://watchwithvpn.com/services/filmoteket",
+        "https://semerfilm.no/movie/13318",
+        "https://www.teliaplay.no/movie/m-nrk-198867965"
+      ],
+      "note": "15.2 Provider homepage indexed six days earlier lists exact title among new releases; independent catalogue tracker records addition Dec 9. Semerfilm reports NRK and Cineasterna free, Telia NRK-labelled page requires login. No exact Filmoteket loan or NRK playback page verified.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted indexed catalogue and corroborating source review 2026-12-13; direct Norwegian loan address and playback not confirmed."
+    },
+    {
+      "id": "scenario_return_to_seoul_2022",
+      "urls": [
+        "https://filmoteket.no/",
+        "https://watchwithvpn.com/services/filmoteket",
+        "https://agoodmovietowatch.com/no/mood/mind-blowing/movies/"
+      ],
+      "note": "15.2 Filmoteket new-release index and independent tracker corroborate title added Dec 4 2026; Norway-specific guide also lists Filmoteket. Older opened homepage omits links, exact loan URL unresolved.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted indexed catalogue and corroborating source review 2026-12-13; direct Norwegian loan address and playback not confirmed."
+    },
+    {
+      "id": "scenario_evil_does_not_exist_2023",
+      "urls": [
+        "https://filmoteket.no/news/506",
+        "https://filmoteket.no/Films/FilmList/14",
+        "https://filmoteket.no/",
+        "https://filmklubb.no/film/hjortestien/"
+      ],
+      "note": "15.2 Provider dated editorial (Oct 1 2026), category index (106 min) and current most-viewed list corroborate exact title. Editorial could not be opened to extract direct title link. Filmklubbforbundet confirms distinct paid screening editions; not library entitlement.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted indexed catalogue and corroborating source review 2026-12-13; direct Norwegian loan address and playback not confirmed."
+    },
+    {
+      "id": "scenario_the_gleaners_and_i_2000",
+      "urls": [
+        "https://filmoteket.no/Films/FilmList/2",
+        "https://semerfilm.no/movie/44379",
+        "https://streamingfilter.com/movie/44379-the-gleaners-and-i",
+        "https://www.criterion.com/films/30368-the-gleaners-and-i"
+      ],
+      "note": "15.2 Filmoteket indexed new-releases page lists exact 82-minute 2000 film, distinguished from 63-minute 2002 sequel. Semerfilm labels Filmoteket and Cineasterna free; Streamingfilter maps both explicitly to Norway. Criterion confirms 82 min and French. No title-specific Norwegian loan URL recovered.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted indexed catalogue and corroborating source review 2026-12-13; direct Norwegian loan address and playback not confirmed."
     }
   ]
 }
