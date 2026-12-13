@@ -14112,6 +14112,326 @@
         "https://www.sfanytime.com/no/movie/2001-a-space-odyssey"
       ],
       "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_my_beautiful_laundrette_1985",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/my-beautiful-laundrette"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_chameleon_street_1990",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/chameleon-street"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update. Provider year 1989, canon 1990; director and runtime match."
+    },
+    {
+      "id": "scenario_metropolitan_1990",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/metropolitan"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_russian_ark_2002",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/russian-ark"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: ru. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_cleo_from_5_to_7_1962",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/cleo-from-5-to-7"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: fr. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_hiroshima_mon_amour_1959",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/hiroshima-mon-amour"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: fr. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_cold_tracks_1962",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/kalde-spor"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: no. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_uno_2004",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/uno"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: no. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_reprise_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/reprise"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: no. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_the_terminator_1984",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-terminator"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_toy_story_1995",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/toy-story"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: sv, da, en, fi, no. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_the_piano_1993",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-piano"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_moonlight_2016",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/moonlight"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_the_social_network_2010",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-social-network"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_dunkirk_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/dunkirk"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_brokeback_mountain_2005",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/brokeback-mountain"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_oppenheimer_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/oppenheimer"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_anora_2024",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/anora"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_perfect_days_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/perfect-days"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: ja. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_parasite_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/parasite"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: ko. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_decision_to_leave_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/decision-to-leave"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: ko. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_drive_my_car_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/drive-my-car"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: ja. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update. Local listing year 2022, canon 2021; director and cast match."
+    },
+    {
+      "id": "scenario_fallen_leaves_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/fallen-leaves"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: fi. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_flee_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/flee"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: da. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_slumdog_millionaire_2008",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/slumdog-millionaire"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_the_pianist_2002",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-pianist"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_the_big_sick_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-big-sick"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_capernaum_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/capernaum"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: ar. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_the_impossible_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-impossible"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: en. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_the_square_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-square"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: sv. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_shoplifters_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/shoplifters"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: ja. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_the_guilty_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/den-skyldige"
+      ],
+      "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: da. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
     }
   ]
 }
