@@ -314,7 +314,7 @@ export function creativePlan({state,index,role,text}){
 export function createDirectorAiPilot({getScene,setScene,normalizeScene,teamFactory,creativePlan,adapters,copy}){
  const ids={director:'film:director-cue',camera:'film:camera-shots',lighting:'film:lighting-shots'};
  const actor='local-director',project='current-scene',context={actor,project};
- let revision=0,signature=null;
+ let revision=0,signature=null,committing=false;
  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  function read(){
   const scene=copy(getScene()),next=JSON.stringify(scene);
@@ -325,7 +325,8 @@ export function createDirectorAiPilot({getScene,setScene,normalizeScene,teamFact
   if(read().revision!==expected)return false;
   const scene=normalizeScene(copy(state.scene));
   if(!equal(scene,state.scene))throw Error('Forslaget endrer verdier utenfor scenemodellen.');
-  setScene(copy(scene));signature=JSON.stringify(scene);revision++;return true;
+  committing=true;
+  try{setScene(copy(scene));signature=JSON.stringify(scene);revision++;return true;}finally{committing=false;}
  }
  const actions={};for(const [k,id] of Object.entries(ids))actions[id]=adapters[k].actions[id];
  const team=teamFactory({read,write,authorize:(a,k,c)=>a===actor&&c.world==='film'&&c.project===project&&(k==='film:team'||Object.values(ids).includes(k)),actions,copy});
@@ -346,5 +347,5 @@ export function createDirectorAiPilot({getScene,setScene,normalizeScene,teamFact
   const p=team.preview({...context,expectedRevision:revision,steps});
   return {...p,clip:index+1,role,scope:'local-scene'};
  }
- return {propose,observe:()=>read().revision,apply:id=>team.apply({actor,id}),undo:id=>team.undo({actor,id}),discard:id=>team.discard({actor,id})};
+ return {propose,observe:()=>committing?revision:read().revision,apply:id=>team.apply({actor,id}),undo:id=>team.undo({actor,id}),discard:id=>team.discard({actor,id})};
 }
