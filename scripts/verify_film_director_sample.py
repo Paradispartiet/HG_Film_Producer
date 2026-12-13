@@ -3,10 +3,14 @@ import io, wave, math, struct, json, subprocess, shutil, os, time
 from playwright.sync_api import sync_playwright, expect
 fixed=os.environ.get("FILMWORK_FIXED_SAMPLE")=="1"
 spoken=os.environ.get("FILMWORK_SPOKEN_SAMPLE")=="1"
+hd=os.environ.get("FILMWORK_SAMPLE_HD")=="1"
+assert not hd or (fixed and spoken), "HD sample requires fixed spoken export"
+quality="hd" if hd else "preview"
+expected_size=(1280,720) if hd else (480,270)
 if spoken:
     from filmwork_sample_speech import make_speech, verify_speech_mix
     speech_tracks,speech_report=make_speech()
-out=Path("lighting-game-browser-artifacts")/("spoken-sample-film" if spoken else "fixed-sample-film" if fixed else "sample-film")
+out=Path("lighting-game-browser-artifacts")/("spoken-hd-sample-film" if hd else "spoken-sample-film" if spoken else "fixed-sample-film" if fixed else "sample-film")
 out.mkdir(parents=True,exist_ok=True)
 if spoken:
     for role,data in speech_tracks.items(): (out/f"dialogue-{role}.wav").write_bytes(data)
@@ -137,7 +141,7 @@ with sync_playwright() as p:
                 other="B" if line["role"]=="A" else "A"
                 assert max(x[other] for x in samples)<.04,line
                 peak=max(range(len(samples)),key=lambda i:samples[i][line["role"]])
-                at=round(line["speechStart"]+(line["speechEnd"]-line["speechStart"])*(peak+.5)/12,2)
+                at=round(round((line["speechStart"]+(line["speechEnd"]-line["speechStart"])*(peak+.5)/12)/.05)*.05,2)
                 page.locator("#seek").fill(str(at))
                 actual=page.evaluate("FilmWorkEditorInfo().directorLast")
                 for role,actor in [("A",actual),("B",actual["partner"])]:
@@ -158,8 +162,9 @@ with sync_playwright() as p:
         page.locator("#seek").fill("0")
         page.locator("#play").click()
         expect(page.locator("#deliverFilm")).to_be_visible(timeout=60000)
+        page.locator("#exportQuality").select_option(quality)
         if fixed:
-            assert page.evaluate("async()=> (await import('./filmwork-director-frame-export.mjs')).frameExportSupported()")
+            assert page.evaluate("async quality=> (await import('./filmwork-director-frame-export.mjs')).frameExportSupported(quality)",quality)
             page.locator("#exportMethod").select_option("frames")
         start=time.monotonic()
         page.locator("#exportFilm").click()
@@ -168,7 +173,7 @@ with sync_playwright() as p:
             print("SAMPLE EXPORT STATUS:",page.locator("#exportStatus").inner_text(),flush=True)
             raise
         with page.expect_download() as dl: page.locator("#videoDownload").click()
-        file=out/("den-siste-nokkelen"+Path(dl.value.suggested_filename).suffix)
+        file=out/("den-siste-nokkelen"+("-hd" if hd else "")+Path(dl.value.suggested_filename).suffix)
         dl.value.save_as(file)
         assert file.stat().st_size>1000
         probe=shutil.which("ffprobe")
@@ -176,7 +181,7 @@ with sync_playwright() as p:
         metadata=json.loads(subprocess.check_output([probe,"-v","error","-show_streams","-show_format","-of","json",str(file)]))
         video=next(s for s in metadata["streams"] if s["codec_type"]=="video")
         audio=next(s for s in metadata["streams"] if s["codec_type"]=="audio")
-        assert (video["width"],video["height"])==(480,270)
+        assert (video["width"],video["height"])==expected_size,video
         assert int(audio["sample_rate"])>0
         frames=json.loads(subprocess.check_output([probe,"-v","error","-select_streams","v:0","-count_frames","-show_entries","stream=nb_read_frames","-of","json",str(file)]))
         frame_count=int(frames["streams"][0]["nb_read_frames"])
@@ -208,7 +213,7 @@ with sync_playwright() as p:
             if spoken:
                 matches=verify_speech_mix(pcm,speech_tracks,speech_report)
                 (out/"speech-verification.json").write_text(json.dumps(matches,ensure_ascii=False,indent=2))
-                print("PASS six independently matched Norwegian synthesized speech windows and 336 video timestamps",flush=True)
+                print("PASS six independently matched Norwegian synthesized speech windows and 336 video timestamps",expected_size,flush=True)
             else:
                 for at,role in [(1,"A"),(3.2,"B"),(5.5,"A"),(8,"B"),(10,"A"),(12.5,"B")]:
                     a,b=power_at(220,at),power_at(330,at)
