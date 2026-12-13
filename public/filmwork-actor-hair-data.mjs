@@ -95,7 +95,7 @@ export function sourceScalp({count,position,indices},fit){
  if(triangles.length<100)throw Error("Missing retained scalp surface");
  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a.reduce((n,v,k)=>n+v*b[k],0);
  const cache=new Map();
- function ray(a,theta){
+ function trace(a,theta){
   const key=a.toFixed(5)+":"+theta.toFixed(5);
   if(cache.has(key))return cache.get(key);
   const d=[fit.rx*Math.sin(theta)*Math.sin(a),.101*Math.cos(theta),fit.rz*Math.sin(theta)*Math.cos(a)];
@@ -108,6 +108,26 @@ export function sourceScalp({count,position,indices},fit){
   }
   const result=best>0?{point:center.map((v,k)=>v+unit[k]*best),direction:unit}:null;
   cache.set(key,result);return result;
+ }
+ // Interpolate radial distance on a shared angular grid. This also avoids
+ // thousands of redundant triangle searches per hairstyle and actor instance.
+ const around=64,vertical=48;
+ function ray(a,theta){
+  const u=((a/(2*Math.PI)*around)%around+around)%around;
+  const v=Math.max(0,Math.min(vertical,theta/Math.PI*vertical));
+  const i=Math.floor(u),j=Math.min(vertical-1,Math.floor(v)),x=u-i,y=v-j;
+  const samples=[[i,j,(1-x)*(1-y)],[(i+1)%around,j,x*(1-y)],[i,j+1,(1-x)*y],[(i+1)%around,j+1,x*y]];
+  let total=0,radius=0;
+  for(const [k,l,w] of samples){
+   if(w<1e-9)continue;
+   const hit=trace(k/around*2*Math.PI,l/vertical*Math.PI);
+   if(!hit)continue;
+   total+=w;radius+=w*Math.hypot(...hit.point.map((p,n)=>p-center[n]));
+  }
+  if(total<.999)return null;
+  const d=[fit.rx*Math.sin(theta)*Math.sin(a),.101*Math.cos(theta),fit.rz*Math.sin(theta)*Math.cos(a)];
+  const unit=d.map(v=>v/Math.hypot(...d));
+  return {point:center.map((p,k)=>p+unit[k]*radius/total),direction:unit};
  }
  return {ray,triangleCount:triangles.length};
 }
