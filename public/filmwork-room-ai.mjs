@@ -211,13 +211,13 @@ export function createRoomAi({mode,read,commit,editing,sound,checkDialogue,copy}
 }
 export function mountRoomAi({host,mode,pilot}){
  const d=document,el=(tag,text)=>{const n=d.createElement(tag);if(text)n.textContent=text;return n;};
- const launch=el('button','FilmMaker AI');launch.type='button';host.append(launch);
+ const launch=el('button','AI');launch.type='button';launch.setAttribute('aria-label','FilmMaker AI');host.append(launch);
  const dialog=el('dialog');dialog.className='room-ai-dialog';dialog.setAttribute('aria-label',mode==='editing'?'Klippe AI':'Lyd AI');d.body.append(dialog);
  const title=el('h2',mode==='editing'?'Klippe AI':'Lyd AI'),help=el('p',mode==='editing'?'Velg et prøveklipp. AI-klipping krever dempet effektspor og kontroll av dialogbiblioteket.':'Juster romlyd, pulstone, lydeffekt eller hovednivå.');const label=el('label','Instruksjon');const input=el('textarea');input.rows=3;input.maxLength=250;label.append(input);
  const status=el('p');status.setAttribute('role','status');const changes=el('ul');let pending=null,receipt=null,running=false;
  const btn=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b;};
  function clear(){if(pending)pilot.discard(pending);pending=null;changes.replaceChildren();apply.disabled=true;}
- async function run(fn){if(running)return;running=true;preview.disabled=true;apply.disabled=true;undo.disabled=true;close.disabled=true;try{await fn();}catch(e){clear();status.textContent=e.message;}finally{running=false;preview.disabled=false;apply.disabled=!pending;undo.disabled=!receipt;close.disabled=false;}}
+ async function run(fn){if(running)return;running=true;preview.disabled=true;apply.disabled=true;undo.disabled=true;close.disabled=true;input.disabled=true;try{await fn();}catch(e){clear();status.textContent=e.message;}finally{running=false;preview.disabled=false;apply.disabled=!pending;undo.disabled=!receipt;close.disabled=false;input.disabled=false;}}
  const preview=btn('Foreslå endring',()=>run(async()=>{clear();const p=await pilot.propose(input.value);if(p.status!=='preview'){status.textContent=p.message||'Prøv en konkret instruksjon.';return;}pending=p.id;if(mode==='editing'){changes.append(el('li','Varighet: '+p.changes.durationBefore+' → '+p.changes.durationAfter+' s'));for(const c of p.changes.after)changes.append(el('li',c.source+': '+c.start+'–'+c.end+' s'));}else for(const c of p.changes)changes.append(el('li',c.target+' '+c.field+': '+c.before+' → '+c.after));status.textContent='Forslag klart. '+p.caveat;}));
  const apply=btn('Gjennomfør',()=>run(async()=>{const id=pending;await pilot.apply(id);clear();receipt=id;status.textContent='Endring lagret. Spill av for å vurdere.';}));
  const undo=btn('Angre AI-endring',()=>run(async()=>{await pilot.undo(receipt);receipt=null;clear();status.textContent='Originalen er gjenopprettet.';}));
