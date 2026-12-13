@@ -1,5 +1,6 @@
 """Experimental actor review: load all real GLBs and inspect Chromium output."""
 from pathlib import Path
+import json
 from playwright.sync_api import sync_playwright, expect
 out=Path("lighting-game-browser-artifacts")/"actor-review"
 out.mkdir(parents=True,exist_ok=True)
@@ -16,6 +17,26 @@ with sync_playwright() as p:
             expect(page.locator("#status")).to_have_text("Klar for modellprøve",timeout=120000)
         def pixels():
             return page.locator("#preview").evaluate("(c)=>c.toDataURL()")
+        def pixel_contrast(clean,stubble):
+            return page.evaluate("""async ([a,b])=>{
+              async function read(src){
+                const img=new Image();img.src=src;await img.decode();
+                const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+                const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+                return {width:c.width,height:c.height,data:ctx.getImageData(0,0,c.width,c.height).data};
+              }
+              const x=await read(a),y=await read(b);
+              if(x.width!==y.width||x.height!==y.height)throw Error('Canvas dimensions differ');
+              let changed=0,total=0,at10=0,at20=0,max=0,minX=x.width,minY=x.height,maxX=0,maxY=0;
+              for(let i=0;i<x.data.length;i+=4){
+                const d=Math.max(...[0,1,2].map(k=>Math.abs(x.data[i+k]-y.data[i+k])));
+                if(!d)continue;
+                changed++;total+=d;max=Math.max(max,d);if(d>=10)at10++;if(d>=20)at20++;
+                const px=(i/4)%x.width,py=Math.floor(i/4/x.width);
+                minX=Math.min(minX,px);minY=Math.min(minY,py);maxX=Math.max(maxX,px);maxY=Math.max(maxY,py);
+              }
+              return {width:x.width,height:x.height,changed,mean:changed?total/changed:0,at10,at20,max,bbox:[minX,minY,maxX,maxY]};
+            }""",[clean,stubble])
         for index in range(1,4):
             id=f"actor-0{index}"
             page.locator("#actor").select_option(id)
@@ -109,8 +130,13 @@ with sync_playwright() as p:
                     page.screenshot(path=str(out/f"{id}-beard-{style}.png"))
                     if style=="stubble":
                         state=page.evaluate("FilmWorkActorReviewInfo().beard")
-                        assert state["method"]=="skin-attached-stubble-v2" and state["triangles"]==0 and state["surfaceVertices"]>=30,state
+                        assert state["method"]=="skin-attached-stubble-v3" and state["triangles"]==0 and state["surfaceVertices"]>=30,state
                         brown_stubble=pixels()
+                        contrast=pixel_contrast(frames[-1],brown_stubble)
+                        (out/f"{id}-stubble-contrast.json").write_text(json.dumps(contrast,indent=2))
+                        print("STUBBLE CONTRAST",id,contrast,flush=True)
+                        assert contrast["at20"]>=100 and contrast["mean"]>=7.5,contrast
+                        assert contrast["changed"]<contrast["width"]*contrast["height"]*.1,contrast
                         page.locator("#beardColor").select_option("black")
                         assert pixels()!=brown_stubble,"Black stubble must differ from brown"
                         page.screenshot(path=str(out/f"{id}-stubble-black.png"))
