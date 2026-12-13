@@ -13,6 +13,12 @@ expected_size=(1280,720) if hd else (480,270)
 if spoken:
     from filmwork_sample_speech import make_speech, verify_speech_mix
     speech_tracks,speech_report=make_speech()
+    if os.environ.get("FILMWORK_REQUIRE_DISTINCT_VOICES")=="1":
+        identities={role:{(line["voice"]["modelSha256"],line["voice"]["speakerId"]) for line in speech_report if line["role"]==role} for role in ("A","B")}
+        assert all(len(ids)==1 for ids in identities.values()),identities
+        assert identities["A"].isdisjoint(identities["B"]),identities
+        assert all(line["voice"]["distinctIdentity"] and line["voice"]["fitTempo"]==1 and line["voice"]["alignment"]["speechCoverage"]>=.95 for line in speech_report)
+        print("PASS separate stable actor voice identities and native timing for all six lines",flush=True)
 out=Path("lighting-game-browser-artifacts")/("neural-hd-sample-film" if neural and hd else "neural-sample-film" if neural else "spoken-hd-sample-film" if hd else "spoken-sample-film" if spoken else "fixed-sample-film" if fixed else "sample-film")
 out.mkdir(parents=True,exist_ok=True)
 if spoken:
@@ -150,7 +156,8 @@ with sync_playwright() as p:
                 assert max(x[other] for x in samples)<.04,line
                 peak=max(range(len(samples)),key=lambda i:samples[i][line["role"]])
                 at=round(round((line["speechStart"]+(line["speechEnd"]-line["speechStart"])*(peak+.5)/12)/.05)*.05,2)
-                page.locator("#seek").fill(str(at))
+                page.locator("#seek").fill(format(at, ".2f").rstrip("0").rstrip("."))
+                assert abs(float(page.locator("#seek").input_value())-at)<1e-7, at
                 actual=page.evaluate("FilmWorkEditorInfo().directorLast")
                 for role,actor in [("A",actual),("B",actual["partner"])]:
                     assert actor["viseme"]["source"]=="recorded-spectral-proxy",(at,role,actor["viseme"])
@@ -179,7 +186,8 @@ with sync_playwright() as p:
                 peak=max(range(len(poses)),key=lambda i:poses[i][role])
                 at=candidates[peak]
                 assert poses[peak][role]>.1 and poses[peak][other]==0,(line,poses[peak])
-                page.locator("#seek").fill(str(at))
+                page.locator("#seek").fill(format(at, ".2f").rstrip("0").rstrip("."))
+                assert abs(float(page.locator("#seek").input_value())-at)<1e-7, at
                 actual=page.evaluate("FilmWorkEditorInfo().directorLast")
                 for actor in [actual,actual["partner"]]: assert actor["viseme"]["source"]=="piper-synthesis-alignment",actor["viseme"]
                 native_checks.append({"time":at,"role":role,"mouthInput":actual["mouthInput"]})
