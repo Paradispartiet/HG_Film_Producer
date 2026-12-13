@@ -52,10 +52,10 @@ export function ScriptChoicePanel({ run, onApply }: ScriptChoicePanelProps) {
         <h3>{notesCopy.heading}</h3>
         <p>{notesCopy.intro}</p>
       </div>
-      {language === "nb" && <details className="script-note-preview">
+      {language === "nb" && <details className="film-ai-choice" data-ai-workspace="script" style={{minWidth:0, maxWidth:"100%", padding:"0.75rem 0"}}>
         <summary>Manus AI</summary>
         <p>Velg hva du vil styrke i manusutkastet. AI foreslår et eksisterende manusvalg; du godkjenner det selv.</p>
-        <label>Instruksjon <select value={aiText} onChange={e => { setAiText(e.target.value); setAiChoice(null); setAiMessage(""); }}><option value="">Velg kreativ instruksjon</option>{["Gi karakterene mer dybde","Styrk karakterutviklingen","Øk konflikten","Gjør konflikten tydeligere","Øk tempoet","Manuset går for sakte"].map(instruction => <option key={instruction} value={instruction}>{instruction}</option>)}</select></label>
+        <label>Instruksjon <select style={{display:"block", width:"100%", maxWidth:"100%", minHeight:44}} value={aiText} onChange={e => { setAiText(e.target.value); setAiChoice(null); setAiMessage(""); }}><option value="">Velg kreativ instruksjon</option>{["Gi karakterene mer dybde","Styrk karakterutviklingen","Øk konflikten","Gjør konflikten tydeligere","Øk tempoet","Manuset går for sakte"].map(instruction => <option key={instruction} value={instruction}>{instruction}</option>)}</select></label>
         <button type="button" className="secondary-button" onClick={suggestNote}>Foreslå manusvalg</button>
         <p role="status">{aiMessage}</p>
         {aiChoice && <><strong>{notesCopy.options[aiChoice].title}</strong><p>{notesCopy.options[aiChoice].tradeoff}</p><button type="button" className="secondary-button" onClick={() => { setSelectedNoteId(aiChoice); setAiChoice(null); setAiMessage("Valget er forhåndsvist. Bruk den ordinære manusknappen for å godkjenne utkastet."); }}>Forhåndsvis manusvalg</button></>}
