@@ -6,7 +6,7 @@ export function mountWorkspace(){
  const dock=document.createElement("aside");dock.className="game-dock";dock.setAttribute("aria-label","Verktøy");
  const tabs=document.createElement("nav");tabs.className="game-tabs";tabs.setAttribute("aria-label","Verksteder");dock.append(tabs);
  const panels={},buttons={};
- for(const [id,label] of [["script","Manus"],["cast","Roller"],["motion","Bevegelse"],["scenery","Kulisser"],["setup","Scene"]]){
+ for(const [id,label] of [["script","Manus"],["cast","Roller"],["motion","Bevegelse"],["scenery","Kulisser"],["setup","Scene"],["ai","AI"]]){
   const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.panel=id;b.setAttribute("aria-controls","panel-"+id);tabs.append(b);buttons[id]=b;
   const p=document.createElement("section");p.id="panel-"+id;p.className="game-panel";p.setAttribute("aria-label",label);p.hidden=true;dock.append(p);panels[id]=p;
  }
@@ -23,5 +23,5 @@ export function mountWorkspace(){
  let index=0;function highlight(i){index=i;for(const row of lines.children){const on=Number(row.dataset.index)===index;row.classList.toggle("current-line",on);row.hidden=!toggle.checked&&!on;}}
  toggle.onchange=()=>highlight(index);select("script");
  document.getElementById("classicLayout").hidden=false;
- return {select,highlight,active:()=>active};
+ return {select,highlight,active:()=>active,aiHost:panels.ai};
 }
