@@ -18,7 +18,8 @@ const BULK=Object.freeze({buzz:.004,part:.013,swept:.019,curly:.023,nape:.014});
 function hairPoint(fit,style,a,u,offset=0){
  const {top,cx,cz,rx,rz}=fit,front=Math.cos(a),side=Math.sin(a),bulk=BULK[style];
  const ry=.101,cy=top-ry;
- const edge=1.62-.43*front+.06*Math.cos(2*a)+(style==="nape"?.23*Math.max(0,-front):0);
+ const hairline=.018*Math.sin(11*a+.4)+.009*Math.sin(23*a-1.1);
+ const edge=1.62-.43*front+.06*Math.cos(2*a)+hairline+(style==="nape"?.23*Math.max(0,-front):0);
  const theta=edge*u,sin=Math.sin(theta),cos=Math.cos(theta);
  const ridge=style==="part"?Math.pow(Math.max(0,Math.cos(a-.6)),4)*Math.sin(Math.PI*u)*.007:style==="swept"?Math.max(0,front)*Math.sin(Math.PI*u)*.013:0;
  const wave=style==="curly"?.0036*Math.sin(19*a+14*u)*Math.sin(25*a-9*u):style==="buzz"?0:.0012*Math.sin(14*a+5*u+(style==="swept"?2*u:0));
@@ -44,9 +45,13 @@ export function hairMesh(fit,id){
   for(let j=0;j<=steps;j++){
    const t=j/steps,u=start+(end-start)*t;
    const flow=style==="part"?.28*Math.sin(a0-.55)*t:style==="swept"?-.18*Math.sin(a0)*t:style==="curly"?.055*Math.sin(t*12+i):style==="nape"?.09*Math.sin(a0)*t:0;
-   const a=a0+flow,width=(style==="buzz"?.004:.009)*(.35+.65*Math.sin(Math.PI*t)),lift=(style==="buzz"?.0009:.0016)+.0006*Math.sin(Math.PI*t);
-   vertex(hairPoint(fit,style,a-width,u,lift),.63+.16*((i*19)%71)/70);
-   vertex(hairPoint(fit,style,a+width,u,lift),.82+.15*((i*19)%71)/70);
+   const variation=((i*47)%103)/102,arch=Math.sin(Math.PI*t);
+   const a=a0+flow+.014*Math.sin(i*2.17+t*6)*arch;
+   const width=(style==="buzz"?.004:.009)*(.55+.65*variation)*(.16+.84*arch);
+   const lift=.00035+(style==="buzz"?.0009:.0022)*(.65+.7*variation)*arch;
+   const shade=.78+.14*variation,grain=.035*Math.sin(t*17+i*1.7);
+   vertex(hairPoint(fit,style,a-width,u,lift),shade-.12+grain);
+   vertex(hairPoint(fit,style,a+width,u,lift),shade+.06+grain);
    if(j>0){const q=base+2*(j-1);indices.push(q,q+2,q+1,q+1,q+2,q+3);}
   }
  }
