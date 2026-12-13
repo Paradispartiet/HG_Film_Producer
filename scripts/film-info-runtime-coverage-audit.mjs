@@ -51,7 +51,7 @@ const rows = scenarios.map(s => {
     hasSubscription: coverage.subscription, hasRoute: coverage.hasRoute,
     ...flags,
     ...runtime.getFilmGuideLanguageFlags(sources),
-    ...runtime.getFilmGuideCatalogueLanguages(sources),
+    ...runtime.getFilmGuideCatalogueLanguages(sources, offers),
     onlyOtherSource: coverage.referenceOnly,
     sourceCount: sources.length, freeCount: free.length, providerCount: offers.length,
   };

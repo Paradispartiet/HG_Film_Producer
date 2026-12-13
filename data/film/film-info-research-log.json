@@ -13892,6 +13892,226 @@
         "https://filmoteket.no/film/137206"
       ],
       "note": "12.4 direct provider language metadata: Filmoteket lists English and nonspecific 'Indisk' (Indian). Only the unambiguous English code recorded; no inference of Hindi from that label. No changes to existing access or subtitle flags."
+    },
+    {
+      "id": "scenario_resurrection_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/gjenf%C3%B8delse/umc.cmc.9z6qjot3xggdmpujzx9xzu5i?l=nb"
+      ],
+      "note": "12.5 Structured previously recorded provider audio evidence dated 2026-12-12; not newly retrieved. Audio codes zh. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_pinchcliffe_grand_prix_1975",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/flaklypa-grand-prix"
+      ],
+      "note": "12.5 Structured previously recorded provider audio evidence dated 2026-12-12; not newly retrieved. Audio codes no. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_betrayal_1981",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/loperjenten"
+      ],
+      "note": "12.5 Structured previously recorded provider audio evidence dated 2026-12-12; not newly retrieved. Audio codes no. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_death_is_a_caress_1949",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/doden-er-et-kjartegn"
+      ],
+      "note": "12.5 Structured previously recorded provider audio evidence dated 2026-12-12; not newly retrieved. Audio codes no. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_farewell_my_concubine_1993",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/farewell-my-concubine"
+      ],
+      "note": "12.5 Structured previously recorded provider audio evidence dated 2026-12-10; not newly retrieved. Audio codes zh. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_back_to_the_future_1985",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/back-to-the-future"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_blade_runner_1982",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/blade-runner"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_pulp_fiction_1994",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/pulp-fiction"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_titanic_1997",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/titanic"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_the_matrix_1999",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-matrix"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_forrest_gump_1994",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/forrest-gump"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_the_godfather_1972",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-godfather"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_jaws_1975",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/jaws"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_casablanca_1942",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/casablanca"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_psycho_1960",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/psycho"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_reservoir_dogs_1992",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/reservoir-dogs"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_the_wizard_of_oz_1939",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-wizard-of-oz"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_the_banshees_of_inisherin_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-banshees-of-inisherin"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_citizen_kane_1941",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/citizen-kane"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_breakfast_at_tiffany_s_1961",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/breakfast-at-tiffanys"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_lawrence_of_arabia_1962",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/lawrence-of-arabia"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
+    },
+    {
+      "id": "scenario_2001_a_space_odyssey_1968",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/2001-a-space-odyssey"
+      ],
+      "note": "12.5 Retrieved Norwegian SF Anytime title-page snapshot (4–9 months old); explicit English audio field. Audio codes en. Historical metadata only; no new claim about price, subtitle tracks or current entitlement. Existing offer and free status unchanged."
     }
   ]
 }

@@ -74,10 +74,19 @@ export function getViewingSourceLabelKey(source: ArchiveFilm) {
   return source.access ?? source.kind ?? "archive";
 }
 
-/** Film-language filters use the same edition for the language and its free route. */
-export function getFilmGuideCatalogueLanguages(sources: readonly ArchiveFilm[]) {
-  const collect = (entries: readonly ArchiveFilm[]) => [...new Set(entries.flatMap(source =>
-    getEditionLanguageEvidence(source).catalogueLanguages.map(code => ["nb", "nn"].includes(code) ? "no" : code)
-  ))].sort();
-  return { catalogueLanguages: collect(sources), freeCatalogueLanguages: collect(sources.filter(isFullFilm)) };
+/** Historical audio metadata for registered provider offers. Never implies current availability. */
+export function getOfferCatalogueLanguages(offer: { readonly catalogueLanguages?: readonly string[]; readonly languageEvidenceUrl?: string }) {
+  if (!offer.languageEvidenceUrl) return [];
+  try {
+    const url = new URL(offer.languageEvidenceUrl);
+    if (url.protocol !== "https:" || url.username || url.password) return [];
+  } catch { return []; }
+  return [...new Set((offer.catalogueLanguages ?? []).filter(code => /^[a-z]{2,3}$/.test(code)))];
+}
+
+/** Paid offers may contribute catalogue language but never free-edition language. */
+export function getFilmGuideCatalogueLanguages(sources: readonly ArchiveFilm[], offers: readonly { readonly catalogueLanguages?: readonly string[]; readonly languageEvidenceUrl?: string }[] = []) {
+  const normalize = (codes: readonly string[]) => [...new Set(codes.map(code => ["nb", "nn"].includes(code) ? "no" : code))].sort();
+  const collect = (entries: readonly ArchiveFilm[]) => entries.flatMap(source => getEditionLanguageEvidence(source).catalogueLanguages);
+  return { catalogueLanguages: normalize([...collect(sources), ...offers.flatMap(getOfferCatalogueLanguages)]), freeCatalogueLanguages: normalize(collect(sources.filter(isFullFilm))) };
 }

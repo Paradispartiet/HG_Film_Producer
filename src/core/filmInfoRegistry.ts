@@ -11,24 +11,27 @@ export type RegisteredFilmOffer = {
   readonly edition?: string;
   // Historical catalogue metadata, not live availability or playback evidence.
   readonly norwegianSubtitlesCatalogRetrievedOn?: string;
+  /** Historical provider audio metadata, not an exhaustive dialogue or subtitle inventory. */
+  readonly catalogueLanguages?: readonly string[];
+  readonly languageEvidenceUrl?: string;
 };
 // Indexed provider pages only. Availability stays unverified until separately evidenced.
 export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_red_rocket_2021","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/red-rocket/umc.cmc.66a7q10ezt21isapaf3ravb9p?l=nb","verifiedOn":"2026-12-12","partner":"apple","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12","edition":"Norwegian indexed Apple title page lists Norwegian subtitles; Filmsøk Norway corroborates rent/buy. Direct live page and playback not verified."},
   {"filmId":"scenario_boyhood_2014","market":"no","provider":"Viaplay","url":"https://viaplay.no/store/boyhood-2014","verifiedOn":"2026-12-12","partner":"viaplay","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12","edition":"158-minute Viaplay edition lists Norwegian subtitles and rental NOK 49; distinct from 165-minute edition. Playback not tested."},
   {"filmId":"scenario_my_beautiful_laundrette_1985","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/my-beautiful-laundrette","verifiedOn":"2026-12-12","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12","edition":"1985, 97 minutes; provider lists Norwegian subtitles and rental from NOK 49. VG Norway corroborates paid listing. Playback not tested."},
-  {"filmId":"scenario_resurrection_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/gjenf%C3%B8delse/umc.cmc.9z6qjot3xggdmpujzx9xzu5i?l=nb","verifiedOn":"2026-12-12","partner":"apple","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12","edition":"Bi Gan, 2025, 160 minutes; Apple Norway lists Mandarin audio and Norwegian subtitles. PlayPilot Norway lists Apple rental/purchase; no authenticated playback or price verified."},
+  {"filmId":"scenario_resurrection_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/gjenf%C3%B8delse/umc.cmc.9z6qjot3xggdmpujzx9xzu5i?l=nb","verifiedOn":"2026-12-12","partner":"apple","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12","edition":"Bi Gan, 2025, 160 minutes; Apple Norway lists Mandarin audio and Norwegian subtitles. PlayPilot Norway lists Apple rental/purchase; no authenticated playback or price verified." ,"catalogueLanguages":["zh"],"languageEvidenceUrl":"https://tv.apple.com/no/movie/gjenf%C3%B8delse/umc.cmc.9z6qjot3xggdmpujzx9xzu5i?l=nb"},
   {"filmId":"scenario_chameleon_street_1990","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/chameleon-street","verifiedOn":"2026-12-12","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12","edition":"Provider dates film 1989, canon 1990; director Wendell B. Harris Jr. and 94-minute runtime match. Norwegian subtitles and NOK 49 listed; playback not tested."},
   {"filmId":"scenario_metropolitan_1990","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/metropolitan","verifiedOn":"2026-12-12","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12","edition":"1990 Whit Stillman film, 98 minutes; Norwegian subtitles listed, from NOK 49; playback not tested."},
-  {"filmId":"scenario_pinchcliffe_grand_prix_1975","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/flaklypa-grand-prix","verifiedOn":"2026-12-12","partner":"sf-anytime","edition":"1975, 88 minutes; Norwegian audio listed, rental from NOK 49; no subtitle listing retrieved; playback not tested."},
-  {"filmId":"scenario_betrayal_1981","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/loperjenten","verifiedOn":"2026-12-12","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12","edition":"Loperjenten, 1981, 110 minutes; Norwegian audio and subtitles listed, from NOK 49; playback not tested."},
-  {"filmId":"scenario_death_is_a_caress_1949","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/doden-er-et-kjartegn","verifiedOn":"2026-12-12","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12","edition":"88-minute Norwegian edition; catalogue lists Norwegian audio and subtitles, from NOK 49. Playback not tested; distinct from 92-minute Filmarkivet listing."},
+  {"filmId":"scenario_pinchcliffe_grand_prix_1975","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/flaklypa-grand-prix","verifiedOn":"2026-12-12","partner":"sf-anytime","edition":"1975, 88 minutes; Norwegian audio listed, rental from NOK 49; no subtitle listing retrieved; playback not tested." ,"catalogueLanguages":["no"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/flaklypa-grand-prix"},
+  {"filmId":"scenario_betrayal_1981","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/loperjenten","verifiedOn":"2026-12-12","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12","edition":"Loperjenten, 1981, 110 minutes; Norwegian audio and subtitles listed, from NOK 49; playback not tested." ,"catalogueLanguages":["no"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/loperjenten"},
+  {"filmId":"scenario_death_is_a_caress_1949","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/doden-er-et-kjartegn","verifiedOn":"2026-12-12","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12","edition":"88-minute Norwegian edition; catalogue lists Norwegian audio and subtitles, from NOK 49. Playback not tested; distinct from 92-minute Filmarkivet listing." ,"catalogueLanguages":["no"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/doden-er-et-kjartegn"},
   {"filmId":"scenario_pandoras_box_1929","market":"no","provider":"Viaplay","url":"https://viaplay.no/store/pandoras-box-1929","verifiedOn":"2026-12-12","partner":"viaplay","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12","edition":"127-minute edition, Norwegian catalogue lists rental NOK 49, purchase NOK 129; playback not tested."},
   {"filmId":"scenario_rosetta_1999","market":"no","provider":"Viaplay","url":"https://viaplay.no/store/rosetta-1999","verifiedOn":"2026-12-10","partner":"viaplay","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10"},
   {"filmId":"scenario_kes_1969","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/kes/umc.cmc.748tgzbuwa8ov97bcz1z6ekqd","verifiedOn":"2026-12-10","partner":"apple","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10"},
   {"filmId":"scenario_the_spirit_of_the_beehive_1973","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-spirit-of-the-beehive/umc.cmc.748htwh42oa7gaehzfmdx8ta1","verifiedOn":"2026-12-10","partner":"apple"},
   {"filmId":"scenario_russian_ark_2002","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/russian-ark","verifiedOn":"2026-12-10","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10"},
-  {"filmId":"scenario_farewell_my_concubine_1993","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/farewell-my-concubine","verifiedOn":"2026-12-10","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10","edition":"157-minute 1993 cut (SF Norway); Chinese audio, Norwegian subtitles listed, from NOK 49 in indexed page. Not the 171-minute library-guide edition; playback not tested."},
+  {"filmId":"scenario_farewell_my_concubine_1993","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/farewell-my-concubine","verifiedOn":"2026-12-10","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10","edition":"157-minute 1993 cut (SF Norway); Chinese audio, Norwegian subtitles listed, from NOK 49 in indexed page. Not the 171-minute library-guide edition; playback not tested." ,"catalogueLanguages":["zh"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/farewell-my-concubine"},
   {"filmId":"scenario_young_mothers_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/unge-m%C3%B8dre/umc.cmc.5xjmbysbvj57no7j0944dr9st?l=nb","verifiedOn":"2026-12-10","partner":"apple","norwegianSubtitlesCatalogRetrievedOn":"2026-12-10"},
   {"filmId":"scenario_cleo_from_5_to_7_1962","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/cleo-from-5-to-7","verifiedOn":"2026-12-09","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},
   {"filmId":"scenario_hiroshima_mon_amour_1959","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/hiroshima-mon-amour","verifiedOn":"2026-12-09","partner":"sf-anytime","norwegianSubtitlesCatalogRetrievedOn":"2026-12-09"},
@@ -46,7 +49,7 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
     "url": "https://www.sfanytime.com/no/movie/back-to-the-future","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04",
     "verifiedOn": "2026-11-29",
     "partner": "sf-anytime"
-  },
+   ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/back-to-the-future"},
   {
     "filmId": "scenario_blade_runner_1982",
     "market": "no",
@@ -54,7 +57,7 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
     "url": "https://www.sfanytime.com/no/movie/blade-runner","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04",
     "verifiedOn": "2026-11-29",
     "partner": "sf-anytime"
-  },
+   ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/blade-runner"},
   {
     "filmId": "scenario_pulp_fiction_1994",
     "market": "no",
@@ -62,7 +65,7 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
     "url": "https://www.sfanytime.com/no/movie/pulp-fiction","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04",
     "verifiedOn": "2026-11-29",
     "partner": "sf-anytime"
-  },
+   ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/pulp-fiction"},
   {
     "filmId": "scenario_titanic_1997",
     "market": "no",
@@ -70,7 +73,7 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
     "url": "https://www.sfanytime.com/no/movie/titanic","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04",
     "verifiedOn": "2026-11-29",
     "partner": "sf-anytime"
-  },
+   ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/titanic"},
   {
     "filmId": "scenario_the_matrix_1999",
     "market": "no",
@@ -78,8 +81,8 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
     "url": "https://www.sfanytime.com/no/movie/the-matrix","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04",
     "verifiedOn": "2026-11-29",
     "partner": "sf-anytime"
-  },
-  {"filmId":"scenario_forrest_gump_1994","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/forrest-gump","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
+   ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/the-matrix"},
+  {"filmId":"scenario_forrest_gump_1994","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/forrest-gump","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime" ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/forrest-gump"},
   {"filmId":"scenario_the_truman_show_1998","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/truman-show","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_the_terminator_1984","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-terminator","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime"},
   {"filmId":"scenario_aliens_1986","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/aliens-special-edition","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-11-29","partner":"sf-anytime","edition":"Special Edition"},
@@ -562,17 +565,17 @@ export const registeredOffers: readonly RegisteredFilmOffer[] = [
   {"filmId":"scenario_the_little_sister_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/the-little-sister/umc.cmc.6uuycav1djq1gssatag6emnqu","verifiedOn":"2026-12-01","partner":"apple","norwegianSubtitlesCatalogRetrievedOn":"2026-12-12"},
   {"filmId":"scenario_on_the_adamant_2023","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/on-the-adamant/umc.cmc.4fl330u15tfbrdb9kvxaeqw16","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"apple"},
   {"filmId":"scenario_father_mother_sister_brother_2025","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/father-mother-sister-brother/umc.cmc.4gc839mlciax6zjcxzovu1hae?l=nb","verifiedOn":"2026-12-01","partner":"apple"},
-  {"filmId":"scenario_the_godfather_1972","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-godfather","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime"},
-  {"filmId":"scenario_jaws_1975","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/jaws","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime"},
-  {"filmId":"scenario_casablanca_1942","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/casablanca","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime"},
-  {"filmId":"scenario_psycho_1960","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/psycho","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime"},
-  {"filmId":"scenario_reservoir_dogs_1992","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/reservoir-dogs","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime"},
-  {"filmId":"scenario_the_wizard_of_oz_1939","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-wizard-of-oz","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime"},
-  {"filmId":"scenario_the_banshees_of_inisherin_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-banshees-of-inisherin","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime"},
-  {"filmId":"scenario_citizen_kane_1941","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/citizen-kane","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime"},
-  {"filmId":"scenario_breakfast_at_tiffany_s_1961","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/breakfast-at-tiffanys","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime"},
-  {"filmId":"scenario_lawrence_of_arabia_1962","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/lawrence-of-arabia","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime"},
-  {"filmId":"scenario_2001_a_space_odyssey_1968","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/2001-a-space-odyssey","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime"},
+  {"filmId":"scenario_the_godfather_1972","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-godfather","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime" ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/the-godfather"},
+  {"filmId":"scenario_jaws_1975","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/jaws","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime" ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/jaws"},
+  {"filmId":"scenario_casablanca_1942","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/casablanca","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime" ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/casablanca"},
+  {"filmId":"scenario_psycho_1960","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/psycho","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime" ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/psycho"},
+  {"filmId":"scenario_reservoir_dogs_1992","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/reservoir-dogs","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime" ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/reservoir-dogs"},
+  {"filmId":"scenario_the_wizard_of_oz_1939","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-wizard-of-oz","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime" ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/the-wizard-of-oz"},
+  {"filmId":"scenario_the_banshees_of_inisherin_2022","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/the-banshees-of-inisherin","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime" ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/the-banshees-of-inisherin"},
+  {"filmId":"scenario_citizen_kane_1941","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/citizen-kane","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime" ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/citizen-kane"},
+  {"filmId":"scenario_breakfast_at_tiffany_s_1961","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/breakfast-at-tiffanys","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime" ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/breakfast-at-tiffanys"},
+  {"filmId":"scenario_lawrence_of_arabia_1962","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/lawrence-of-arabia","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime" ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/lawrence-of-arabia"},
+  {"filmId":"scenario_2001_a_space_odyssey_1968","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/2001-a-space-odyssey","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime" ,"catalogueLanguages":["en"],"languageEvidenceUrl":"https://www.sfanytime.com/no/movie/2001-a-space-odyssey"},
   {"filmId":"scenario_in_the_name_of_the_father_1993","market":"no","provider":"SF Anytime","url":"https://www.sfanytime.com/no/movie/in-the-name-of-the-father","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"sf-anytime"},
   {"filmId":"scenario_collective_2020","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/collective/umc.cmc.iwnl7n111ztb91m0flp0ocd8","verifiedOn":"2026-12-01","partner":"apple"},
   {"filmId":"scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014","market":"no","provider":"Apple TV","url":"https://tv.apple.com/no/movie/a-pigeon-sat-on-a-branch-reflecting-on-existence/umc.cmc.1uc6ux3mln3k2mfr4qbylh1q7","norwegianSubtitlesCatalogRetrievedOn":"2026-12-04","verifiedOn":"2026-12-01","partner":"apple"},

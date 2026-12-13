@@ -42,7 +42,7 @@ export function FilmInfoCatalogue({ scenarios, language, onOpen }: { readonly sc
    const offers = getFilmInfoOffers(film.id, market);
    const sources = getViewingEntries(film.id, film.title, film.year, market);
    const coverage = getFilmViewingCoverage(sources, offers.length);
-   return { ...film, ...coverage, ...getFilmGuideSubtitleFlags(sources, offers), ...getFilmGuideLanguageFlags(sources), ...getFilmGuideCatalogueLanguages(sources), archive: getFilmArchiveEntries(film.id, film.title, film.year, market).length > 0, media: hasFilmMedia(film.id) };
+   return { ...film, ...coverage, ...getFilmGuideSubtitleFlags(sources, offers), ...getFilmGuideLanguageFlags(sources), ...getFilmGuideCatalogueLanguages(sources, offers), archive: getFilmArchiveEntries(film.id, film.title, film.year, market).length > 0, media: hasFilmMedia(film.id) };
  }).sort((a,b) => Number(b.free) - Number(a.free)), [catalogue, market]);
  const languageNames = (code: string) => {
    try { return new Intl.DisplayNames([language], { type: "language" }).of(code) ?? code; } catch { return code; }

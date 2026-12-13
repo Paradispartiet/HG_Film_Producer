@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getFilmGuideSubtitleFlags, getFreeSubtitleEvidence, getFilmGuideLanguageFlags, getEditionLanguageEvidence, getViewingSourceLabelKey, getFilmGuideCatalogueLanguages } from "./filmGuideSubtitles.js";
+import { getFilmGuideSubtitleFlags, getFreeSubtitleEvidence, getFilmGuideLanguageFlags, getEditionLanguageEvidence, getViewingSourceLabelKey, getFilmGuideCatalogueLanguages, getOfferCatalogueLanguages } from "./filmGuideSubtitles.js";
 import { getViewingEntries, type ArchiveFilm } from "./filmViewingSources.js";
+
+import { registeredOffers } from "./filmInfoRegistry.js";
 
 const source: ArchiveFilm = { title: "Example", year: 2000, url: "https://example.com/film", provider: "Example", kind: "library" };
 test("a free source must itself list Norwegian subtitles", () => {
@@ -726,4 +728,21 @@ test("12.4 non-library language evidence does not promote paid or unavailable ed
     assert.equal(evidence.dialogueFree, dialogueFree, title);
     assert.deepEqual(getFilmGuideCatalogueLanguages([edition]).freeCatalogueLanguages, registeredFree ? [...languages].sort() : [], title);
   }
+});
+
+
+test("12.5 registered paid audio metadata never qualifies as a free language", () => {
+  const cases = [["scenario_resurrection_2025","https://tv.apple.com/no/movie/gjenf%C3%B8delse/umc.cmc.9z6qjot3xggdmpujzx9xzu5i?l=nb",["zh"]],["scenario_pinchcliffe_grand_prix_1975","https://www.sfanytime.com/no/movie/flaklypa-grand-prix",["no"]],["scenario_betrayal_1981","https://www.sfanytime.com/no/movie/loperjenten",["no"]],["scenario_death_is_a_caress_1949","https://www.sfanytime.com/no/movie/doden-er-et-kjartegn",["no"]],["scenario_farewell_my_concubine_1993","https://www.sfanytime.com/no/movie/farewell-my-concubine",["zh"]],["scenario_back_to_the_future_1985","https://www.sfanytime.com/no/movie/back-to-the-future",["en"]],["scenario_blade_runner_1982","https://www.sfanytime.com/no/movie/blade-runner",["en"]],["scenario_pulp_fiction_1994","https://www.sfanytime.com/no/movie/pulp-fiction",["en"]],["scenario_titanic_1997","https://www.sfanytime.com/no/movie/titanic",["en"]],["scenario_the_matrix_1999","https://www.sfanytime.com/no/movie/the-matrix",["en"]],["scenario_forrest_gump_1994","https://www.sfanytime.com/no/movie/forrest-gump",["en"]],["scenario_the_godfather_1972","https://www.sfanytime.com/no/movie/the-godfather",["en"]],["scenario_jaws_1975","https://www.sfanytime.com/no/movie/jaws",["en"]],["scenario_casablanca_1942","https://www.sfanytime.com/no/movie/casablanca",["en"]],["scenario_psycho_1960","https://www.sfanytime.com/no/movie/psycho",["en"]],["scenario_reservoir_dogs_1992","https://www.sfanytime.com/no/movie/reservoir-dogs",["en"]],["scenario_the_wizard_of_oz_1939","https://www.sfanytime.com/no/movie/the-wizard-of-oz",["en"]],["scenario_the_banshees_of_inisherin_2022","https://www.sfanytime.com/no/movie/the-banshees-of-inisherin",["en"]],["scenario_citizen_kane_1941","https://www.sfanytime.com/no/movie/citizen-kane",["en"]],["scenario_breakfast_at_tiffany_s_1961","https://www.sfanytime.com/no/movie/breakfast-at-tiffanys",["en"]],["scenario_lawrence_of_arabia_1962","https://www.sfanytime.com/no/movie/lawrence-of-arabia",["en"]],["scenario_2001_a_space_odyssey_1968","https://www.sfanytime.com/no/movie/2001-a-space-odyssey",["en"]]] as const;
+  for (const [id, url, languages] of cases) {
+    const offer = registeredOffers.find(o => o.filmId === id && o.market === "no" && o.url === url);
+    assert.ok(offer, url);
+    assert.deepEqual(getOfferCatalogueLanguages(offer), [...languages]);
+    assert.deepEqual(getFilmGuideCatalogueLanguages([], [offer]), { catalogueLanguages: [...languages].sort(), freeCatalogueLanguages: [] });
+  }
+  const paid = { catalogueLanguages: ["fr"], languageEvidenceUrl: "https://example.com/paid" };
+  const library = { ...source, catalogueLanguages: ["en"], languageEvidenceUrl: source.url };
+  assert.deepEqual(getFilmGuideCatalogueLanguages([library], [paid]), { catalogueLanguages: ["en","fr"], freeCatalogueLanguages: ["en"] });
+  assert.deepEqual(getOfferCatalogueLanguages({ ...paid, languageEvidenceUrl: "http://example.com" }), []);
+  assert.deepEqual(getOfferCatalogueLanguages({ ...paid, languageEvidenceUrl: "https://user@example.com" }), []);
+  assert.deepEqual(getOfferCatalogueLanguages({ catalogueLanguages: ["fr"] }), []);
 });
