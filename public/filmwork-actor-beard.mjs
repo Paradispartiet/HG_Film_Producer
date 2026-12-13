@@ -19,12 +19,18 @@ export function prepareCandidateBeard(mesh,indices){
    float fwGrain=fract(sin(dot(floor(fwCell),vec3(12.9898,78.233,37.719)))*43758.5453);
    vec3 fwWidth=fwidth(fwCell);
    float fwFade=smoothstep(${gl(pLook.fadeStart)},${gl(pLook.fadeEnd)},max(fwWidth.x,max(fwWidth.y,fwWidth.z)));
-   float fwFleck=mix(smoothstep(0.38,0.78,fwGrain),${gl(pLook.average)},fwFade);
+   vec3 fwClusterPoint=fwBeardPoint*${gl(pLook.clusterFrequency)};
+   vec3 fwCWidth=fwidth(fwClusterPoint);
+   float fwClusterFade=smoothstep(0.35,1.5,max(fwCWidth.x,max(fwCWidth.y,fwCWidth.z)));
+   float fwCluster=fract(sin(dot(floor(fwClusterPoint),vec3(41.27,23.73,17.19)))*43758.5453);
+   float fwFine=mix(smoothstep(0.38,0.78,fwGrain),${gl(pLook.average)},fwFade);
+   float fwCoarse=mix(smoothstep(0.38,0.78,fwCluster),${gl(pLook.average)},fwClusterFade);
+   float fwFleck=mix(fwFine,fwCoarse,${gl(pLook.clusterWeight)});
    float fwCoverage=fwStubbleEnabled*clamp(fwBeardDensity,0.0,1.0)*(${gl(pLook.base)}+${gl(pLook.grain)}*fwFleck);
    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*${gl(1-pLook.pigment)}+fwStubbleTint*${gl(pLook.pigment)},fwCoverage);
   `);
  };
- skin.customProgramCacheKey=()=>originalKey+"|filmwork-stubble-surface-v2";
+ skin.customProgramCacheKey=()=>originalKey+"|filmwork-stubble-surface-v3";
  skin.needsUpdate=true;
  const material=new THREE.MeshStandardMaterial({roughness:.84,metalness:0,vertexColors:true,side:THREE.DoubleSide});
  const items=new Map(),names=Object.keys(mesh.morphTargetDictionary);
@@ -49,5 +55,5 @@ export function prepareCandidateBeard(mesh,indices){
  }
  let selected="none",palette="brown";
  function sync(){const beard=items.get(selected);if(!beard)return;for(const name of names)beard.morphTargetInfluences[beard.morphTargetDictionary[name]]=mesh.morphTargetInfluences[mesh.morphTargetDictionary[name]];}
- return {set(style,color){selected=beardStyle(style).id;palette=hairColor(color).id;material.color.setHex(hairColor(palette).hex);tint.value.setHex(hairColor(palette).hex);enabled.value=selected==="stubble"?1:0;for(const [id,beard] of items)beard.visible=id===selected;sync();},sync,info:()=>({style:selected,color:palette,triangles:(items.get(selected)?.geometry.index.count||0)/3,morphChannels:names.length,featheredVertices:items.get(selected)?.geometry.userData.featheredVertices||0,surfaceVertices:selected==="stubble"?density.affected:0,method:selected==="stubble"?"skin-attached-stubble-v2":"skinned-facial-hair-v1"})};
+ return {set(style,color){selected=beardStyle(style).id;palette=hairColor(color).id;material.color.setHex(hairColor(palette).hex);tint.value.setHex(hairColor(palette).hex);enabled.value=selected==="stubble"?1:0;for(const [id,beard] of items)beard.visible=id===selected;sync();},sync,info:()=>({style:selected,color:palette,triangles:(items.get(selected)?.geometry.index.count||0)/3,morphChannels:names.length,featheredVertices:items.get(selected)?.geometry.userData.featheredVertices||0,surfaceVertices:selected==="stubble"?density.affected:0,method:selected==="stubble"?"skin-attached-stubble-v3":"skinned-facial-hair-v1"})};
 }
