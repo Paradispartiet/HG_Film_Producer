@@ -11,11 +11,14 @@ import {captureScene,directorRecipe} from "./filmwork-director-capture.mjs";
 import {TOOLS,viewportPoint,cameraDrag,lineIndex} from "./filmwork-director-interaction.mjs";
 import {sampleScene} from "./filmwork-director-sample.mjs";
 import {mountWorkspace} from "./filmwork-director-workspace.mjs";
+import {createDirectorAiPilot,createDirectorAssistant,createCameraAssistant,createLightingAssistant,createFilmTeam,creativePlan} from "./filmwork-director-ai-core.mjs";
+import {mountDirectorAiPanel} from "./filmwork-director-ai-panel.mjs";
 const $=id=>document.getElementById(id);
 let scene;try{scene=loadScene(localStorage);}catch{scene=defaultScene();}
 const requestedSample=sampleScene(new URLSearchParams(location.search).get("sample"));if(requestedSample)scene=requestedSample;
 let selectedProp=null,engine=null,voice=null,compiled=null,playing=false,raf=0,position=0,started=0,last=-Infinity;
 const fields=["title","environment","blocking","light"];const workspace=mountWorkspace();
+let aiPanel=null;
 function options(select,items){select.replaceChildren(...items.map(i=>new Option(i.label,i.id)));}
 function fill(){
  options($("environment"),[{id:0,label:"Fabrikk"},{id:1,label:"Leilighet"},{id:2,label:"Korridor"}]);options($("blocking"),BLOCKING);options($("light"),[{id:0,label:"Sidelys"},{id:1,label:"Frontlys"},{id:2,label:"Baklys"}]);
@@ -55,7 +58,7 @@ function renderLines(){
 }
 function update(){compiled=compileScene(scene);drawSceneryMap();position=Math.min(position,compiled.duration);$("seek").max=compiled.duration;$("seek").value=position;const host=$("timeline");host.replaceChildren(...compiled.slots.map(s=>{const b=document.createElement("button");b.style.flexGrow=s.duration;b.textContent=s.role+" · "+s.duration+"s";b.title=s.text;b.onclick=()=>{stop();position=s.start;draw();};return b;}));draw();}
 function draw(){if(!compiled)return;const f=frameAt(compiled,position),s=compiled.scene;$("seek").value=position;$("clock").textContent=position.toFixed(1)+" / "+compiled.duration.toFixed(1)+" s";$("caption").textContent=f.text?f.speaking+": "+f.text:"";$("cameraLabel").textContent=(f.camera==="wide"?"Totalbilde":"Nærbilde "+f.camera)+" · "+f.cameraSetup.lens+" mm";for(const [i,b] of [...$("timeline").children].entries())b.setAttribute("aria-pressed",String(f.slotId==="line-"+i));
- workspace?.highlight(lineIndex(compiled.slots,position));drawMap(f);
+ workspace?.highlight(lineIndex(compiled.slots,position));aiPanel?.highlight(lineIndex(compiled.slots,position));drawMap(f);
  if(!engine)return;
  try{engine.draw(directorRecipe(compiled,position,{animate:!matchMedia("(prefers-reduced-motion: reduce)").matches,speechState:playing?voice?.state():null}),{playback:playing});}
  catch(e){stop();engine.dispose();engine=null;$("play").disabled=true;$("capture").disabled=true;$("status").textContent="3D-visningen stoppet: "+e.message;}
@@ -124,5 +127,15 @@ if(workspace){
  });
 }
 
+if(workspace?.aiHost){
+ const copy=value=>structuredClone(value);
+ const adapters={
+  director:createDirectorAssistant({directions:DIRECTIONS,gestures:GESTURES,motions:MOTIONS,blocking:BLOCKING,copy}),
+  camera:createCameraAssistant({modes:CAMERA_MODES,lenses:LENSES,copy}),
+  lighting:createLightingAssistant({looks:LOOKS,copy})
+ };
+ const pilot=createDirectorAiPilot({getScene:()=>normalizeScene(scene),setScene:next=>{stop();scene=next;fill();},normalizeScene,teamFactory:createFilmTeam,creativePlan,adapters,copy});
+ aiPanel=mountDirectorAiPanel({host:workspace.aiHost,pilot,getScene:()=>scene,getIndex:()=>compiled?lineIndex(compiled.slots,position):0});
+}
 fill();
 try{engine=await create($("preview"),{expanded:true});$("play").disabled=false;$("capture").disabled=false;$("status").textContent=requestedSample?"Prøvescene · ikke lagret":"Klar · eksperimentell 3D";draw();}catch(e){$("status").textContent="3D-visning utilgjengelig: "+e.message;}
