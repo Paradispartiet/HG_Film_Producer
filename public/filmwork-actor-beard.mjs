@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import {BEARD_STYLES,beardStyle,beardRegions,beardMesh,beardDetail,stubbleMask} from "./filmwork-actor-beard-data.mjs";
+import {BEARD_STYLES,beardStyle,beardRegions,beardMesh,beardDetail,stubbleMask,STUBBLE_LOOK} from "./filmwork-actor-beard-data.mjs";
 import {hairColor} from "./filmwork-actor-hair-data.mjs";
 export function prepareCandidateBeard(mesh,indices){
  const source=mesh.geometry,p=source.getAttribute("position"),n=source.getAttribute("normal");
@@ -8,22 +8,23 @@ export function prepareCandidateBeard(mesh,indices){
  source.setAttribute("fwStubbleDensity",new THREE.BufferAttribute(density.values,1));
  const skin=mesh.material,enabled={value:0},tint={value:new THREE.Color(hairColor("brown").hex)};
  const originalCompile=skin.onBeforeCompile,originalKey=skin.customProgramCacheKey();
+ const pLook=STUBBLE_LOOK;const gl=n=>Number(n).toFixed(6);
  skin.onBeforeCompile=function(shader,renderer){
   originalCompile.call(this,shader,renderer);
   shader.uniforms.fwStubbleEnabled=enabled;
   shader.uniforms.fwStubbleTint=tint;
   shader.vertexShader="attribute float fwStubbleDensity; varying float fwBeardDensity; varying vec3 fwBeardPoint;\n"+shader.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nfwBeardDensity=fwStubbleDensity; fwBeardPoint=position;");
   shader.fragmentShader="uniform float fwStubbleEnabled; uniform vec3 fwStubbleTint; varying float fwBeardDensity; varying vec3 fwBeardPoint;\n"+shader.fragmentShader.replace("#include <color_fragment>",`#include <color_fragment>
-   vec3 fwCell=fwBeardPoint*1700.0;
+   vec3 fwCell=fwBeardPoint*${gl(pLook.frequency)};
    float fwGrain=fract(sin(dot(floor(fwCell),vec3(12.9898,78.233,37.719)))*43758.5453);
    vec3 fwWidth=fwidth(fwCell);
-   float fwFade=smoothstep(0.35,1.5,max(fwWidth.x,max(fwWidth.y,fwWidth.z)));
-   float fwFleck=mix(smoothstep(0.42,0.79,fwGrain),0.45,fwFade);
-   float fwCoverage=fwStubbleEnabled*clamp(fwBeardDensity,0.0,1.0)*(0.12+0.38*fwFleck);
-   diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*0.38+fwStubbleTint*0.62,fwCoverage);
+   float fwFade=smoothstep(${gl(pLook.fadeStart)},${gl(pLook.fadeEnd)},max(fwWidth.x,max(fwWidth.y,fwWidth.z)));
+   float fwFleck=mix(smoothstep(0.38,0.78,fwGrain),${gl(pLook.average)},fwFade);
+   float fwCoverage=fwStubbleEnabled*clamp(fwBeardDensity,0.0,1.0)*(${gl(pLook.base)}+${gl(pLook.grain)}*fwFleck);
+   diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*${gl(1-pLook.pigment)}+fwStubbleTint*${gl(pLook.pigment)},fwCoverage);
   `);
  };
- skin.customProgramCacheKey=()=>originalKey+"|filmwork-stubble-surface-v1";
+ skin.customProgramCacheKey=()=>originalKey+"|filmwork-stubble-surface-v2";
  skin.needsUpdate=true;
  const material=new THREE.MeshStandardMaterial({roughness:.84,metalness:0,vertexColors:true,side:THREE.DoubleSide});
  const items=new Map(),names=Object.keys(mesh.morphTargetDictionary);
@@ -48,5 +49,5 @@ export function prepareCandidateBeard(mesh,indices){
  }
  let selected="none",palette="brown";
  function sync(){const beard=items.get(selected);if(!beard)return;for(const name of names)beard.morphTargetInfluences[beard.morphTargetDictionary[name]]=mesh.morphTargetInfluences[mesh.morphTargetDictionary[name]];}
- return {set(style,color){selected=beardStyle(style).id;palette=hairColor(color).id;material.color.setHex(hairColor(palette).hex);tint.value.setHex(hairColor(palette).hex);enabled.value=selected==="stubble"?1:0;for(const [id,beard] of items)beard.visible=id===selected;sync();},sync,info:()=>({style:selected,color:palette,triangles:(items.get(selected)?.geometry.index.count||0)/3,morphChannels:names.length,featheredVertices:items.get(selected)?.geometry.userData.featheredVertices||0,surfaceVertices:selected==="stubble"?density.affected:0,method:selected==="stubble"?"skin-attached-stubble-v1":"skinned-facial-hair-v1"})};
+ return {set(style,color){selected=beardStyle(style).id;palette=hairColor(color).id;material.color.setHex(hairColor(palette).hex);tint.value.setHex(hairColor(palette).hex);enabled.value=selected==="stubble"?1:0;for(const [id,beard] of items)beard.visible=id===selected;sync();},sync,info:()=>({style:selected,color:palette,triangles:(items.get(selected)?.geometry.index.count||0)/3,morphChannels:names.length,featheredVertices:items.get(selected)?.geometry.userData.featheredVertices||0,surfaceVertices:selected==="stubble"?density.affected:0,method:selected==="stubble"?"skin-attached-stubble-v2":"skinned-facial-hair-v1"})};
 }
