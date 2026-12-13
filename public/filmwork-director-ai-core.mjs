@@ -346,5 +346,5 @@ export function createDirectorAiPilot({getScene,setScene,normalizeScene,teamFact
   const p=team.preview({...context,expectedRevision:revision,steps});
   return {...p,clip:index+1,role,scope:'local-scene'};
  }
- return {propose,apply:id=>team.apply({actor,id}),undo:id=>team.undo({actor,id}),discard:id=>team.discard({actor,id})};
+ return {propose,observe:()=>read().revision,apply:id=>team.apply({actor,id}),undo:id=>team.undo({actor,id}),discard:id=>team.discard({actor,id})};
 }
