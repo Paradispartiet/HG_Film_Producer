@@ -78,3 +78,59 @@ export function hairMesh(fit,id){
  }
  return {positions,colors,indices,style,capTriangles,locks,detailTriangles:locks*steps*2};
 }
+
+// RC18: sample the actual retained scalp along rays. Never reuse the hidden helper head shell.
+// Ellipsoid coordinates select a direction, not the final surface position.
+export function sourceScalp({count,position,indices},fit){
+ if(count!==21833||indices.length%3)throw Error("Unverified source scalp");
+ const center=[fit.cx,fit.top-.101,fit.cz],triangles=[];
+ for(let i=0;i<indices.length;i+=3){
+  const ids=indices.slice(i,i+3);
+  if(ids.some(v=>v>14516))continue;
+  const p=ids.map(v=>[position(v,0)-center[0],position(v,1)-center[1],position(v,2)-center[2]]);
+  if(p.some(v=>v[1]<-.065)||p.every(v=>v[1]<-.045))continue;
+  const sub=(a,b)=>a.map((v,k)=>v-b[k]),e1=sub(p[1],p[0]),e2=sub(p[2],p[0]);
+  triangles.push([p[0],e1,e2]);
+ }
+ if(triangles.length<100)throw Error("Missing retained scalp surface");
+ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a.reduce((n,v,k)=>n+v*b[k],0);
+ const cache=new Map();
+ function ray(a,theta){
+  const key=a.toFixed(5)+":"+theta.toFixed(5);
+  if(cache.has(key))return cache.get(key);
+  const d=[fit.rx*Math.sin(theta)*Math.sin(a),.101*Math.cos(theta),fit.rz*Math.sin(theta)*Math.cos(a)];
+  const unit=d.map(v=>v/Math.hypot(...d));let best=0;
+  for(const [p,e1,e2] of triangles){
+   const h=cross(unit,e2),det=dot(e1,h);if(Math.abs(det)<1e-10)continue;
+   const s=p.map(v=>-v),u=dot(s,h)/det;if(u<0||u>1)continue;
+   const q=cross(s,e1),v=dot(unit,q)/det;if(v<0||u+v>1)continue;
+   const t=dot(e2,q)/det;if(t>best&&t<.17)best=t;
+  }
+  const result=best>0?{point:center.map((v,k)=>v+unit[k]*best),direction:unit}:null;
+  cache.set(key,result);return result;
+ }
+ return {ray,triangleCount:triangles.length};
+}
+// Short hair uses sampled scalp; longer styles retain a shaped envelope over the
+// same surface. The old method remains available to compare and diagnose.
+export function sourceFittedHair(fit,id,scalp){
+ const h=hairMesh(fit,id);if(!h)return null;
+ const center=[fit.cx,fit.top-.101,fit.cz];
+ let fitted=0,fallback=0;
+ const positions=h.positions.slice();
+ // Map every generated vertex back toward the true scalp with a bounded shift.
+ // Keep the displacement common to the underlying cap and nearby ribbons.
+ for(let i=0;i<positions.length;i+=3){
+  const d=[(positions[i]-center[0])/fit.rx,(positions[i+1]-center[1])/.101,(positions[i+2]-center[2])/fit.rz],len=Math.hypot(...d);
+  if(!Number.isFinite(len)||len<1e-6){fallback++;continue;}
+  const a=Math.atan2(d[0],d[2]),theta=Math.acos(Math.max(-1,Math.min(1,d[1]/len)));
+  const hit=scalp.ray(a,theta);
+  if(!hit){fallback++;continue;}
+  const ideal=[center[0]+fit.rx*Math.sin(theta)*Math.sin(a),center[1]+.101*Math.cos(theta),center[2]+fit.rz*Math.sin(theta)*Math.cos(a)];
+  const delta=hit.point.map((v,k)=>v-ideal[k]),length=Math.hypot(...delta),scale=length>.018?.018/length:1;
+  const mix=id==="buzz"?.85:.72;
+  for(let k=0;k<3;k++)positions[i+k]+=delta[k]*scale*mix;
+  fitted++;
+ }
+ return {...h,positions,sourceFit:{fitted,fallback,sourceTriangles:scalp.triangleCount}};
+}
