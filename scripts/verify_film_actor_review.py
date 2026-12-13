@@ -98,7 +98,10 @@ with sync_playwright() as p:
                     assert layer["strands"]==hair["locks"]*(4 if style=="buzz" else 6)
                     assert layer["strandTriangles"]==layer["strands"]*16
                     assert hair["triangles"]==2496+hair["locks"]*16+layer["strandTriangles"]
-                    assert hair["method"]=="source-fitted-strand-layers-v4"
+                    assert hair["method"]=="source-fitted-feathered-hairline-v5"
+                    edge=hair["hairline"]
+                    assert edge["masked"]==256 and edge["moved"]>=192,edge
+                    assert edge["moved"]+edge["fallback"]==256,edge
                     fit=hair["sourceFit"]
                     assert fit["fitted"]>0.75*(fit["fitted"]+fit["fallback"]),fit
                     assert fit["sourceTriangles"]>=100
