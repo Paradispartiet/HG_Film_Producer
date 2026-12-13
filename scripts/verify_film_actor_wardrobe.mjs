@@ -4,7 +4,7 @@ import {visemeDeltas,VISEME_CHANNELS} from "../public/filmwork-actor-viseme-data
 import {detailGarment} from "../public/filmwork-actor-garment-detail.mjs";
 import {garmentAppearance,garmentTexture,GARMENT_COLORS,GARMENT_MATERIALS} from "../public/filmwork-actor-garment-appearance.mjs";
 import {garmentMesh,tailoredOffset,TOP_STYLES,lowerGarmentMesh,TROUSER_STYLES,SHOE_STYLES} from "../public/filmwork-actor-garment-data.mjs";
-import {beardRegions,beardMesh,beardDetail,BEARD_STYLES} from "../public/filmwork-actor-beard-data.mjs";
+import {beardRegions,beardMesh,beardDetail,stubbleMask,stubbleDensity,BEARD_STYLES} from "../public/filmwork-actor-beard-data.mjs";
 import {hairMesh,scalpFit,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
 import {expressionDeltas,expressionWeights,EXPRESSIONS,directedExpression} from "../public/filmwork-actor-expression-data.mjs";
 import {lidDeltas,eyePerformance} from "../public/filmwork-actor-eye-performance.mjs";
@@ -41,6 +41,14 @@ for(const id of ["actor-02","actor-03"]){
  for(const e of eyes.centers){assert(Math.abs(e.center[0])>.028&&Math.abs(e.center[0])<.030);assert(e.radius.every(r=>r>.014&&r<.016));}
  const lid=lidDeltas({count:pos.count,position:(i,k)=>pos.get(i,k),centers:eyes.centers});assert.equal(lid.affected,id==="actor-02"?1060:1058);assert.equal(lid.lash,250);assert(lid.max<=.011);for(let i=17001;i<=17160;i++)assert.equal(lid.position[i*3+1],0);
  const retainedVertices=new Set(clean.kept);
+ const skinNormal=accessor(p.attributes.NORMAL);
+ const stubbleInput={count:pos.count,position:(i,k)=>pos.get(i,k),normal:(i,k)=>skinNormal.get(i,k),indices:clean.kept};
+ const stubble=stubbleMask(stubbleInput);
+ assert(stubble.affected>=30&&stubble.max>0&&stubble.max<=1);
+ assert.deepEqual(stubble,stubbleMask(stubbleInput));
+ for(let i=0;i<pos.count;i++){const d=stubble.values[i];assert(Number.isFinite(d)&&d>=0&&d<=1);if(d>0)assert(i<=14516&&retainedVertices.has(i));}
+ console.log("PASS",id,"continuous skin stubble density",stubble.affected,"vertices");
+
  const speech=visemeDeltas({count:pos.count,position:(i,k)=>pos.get(i,k),retained:retainedVertices});assert.equal(speech.values.length,3);for(let k=0;k<3;k++){assert(speech.affected[k]>0&&speech.max[k]<.006);for(let i=0;i<pos.count;i++){const a=speech.values[k].subarray(i*3,i*3+3);assert(a.every(Number.isFinite));if(a.some(v=>v!==0))assert(i<=14516&&retainedVertices.has(i));}}console.log("PASS",id,"viseme geometry",speech.affected);
  const norm=accessor(p.attributes.NORMAL),regions=beardRegions({count:pos.count,position:(i,k)=>pos.get(i,k),normal:(i,k)=>norm.get(i,k),indices:clean.kept});assert.equal(beardMesh(regions,"none"),null);for(const style of BEARD_STYLES.slice(1)){const d=beardMesh(regions,style.id);assert(d.indices.length>0);assert(d.vertices.every(v=>v<=14516&&retainedVertices.has(v)));assert(d.indices.every(i=>Number.isInteger(i)&&i>=0&&i<d.vertices.length));assert.deepEqual(d,beardMesh(regions,style.id));const detail=beardDetail(d);assert.deepEqual(detail,beardDetail(d));assert.equal(detail.lengths.length,d.vertices.length);assert.equal(detail.shades.length,d.vertices.length);assert(detail.boundary>0&&detail.boundary<=d.vertices.length);assert(detail.lengths.every(v=>v>=d.length*.35&&v<=d.length*1.15+1e-12));assert(detail.shades.every(v=>v>=.65&&v<=1+1e-12));assert.equal(detail.lengths.filter(v=>v<d.length*.71).length,detail.boundary);}
  function verifyDetails(d,kind){const a=detailGarment(d,kind);assert.deepEqual(a,detailGarment(d,kind));assert(a.detail.detailTriangles>0);assert.equal(a.detail.baseTriangles,d.indices.length/3);assert.deepEqual(a.indices.slice(0,d.indices.length),d.indices);assert.deepEqual(a.vertices.slice(0,d.vertices.length),d.vertices);assert(a.vertices.every(v=>retainedVertices.has(v)));assert(a.positions.every(Number.isFinite));assert(a.indices.every(i=>Number.isInteger(i)&&i>=0&&i<a.vertices.length));assert.equal(a.positions.length,a.vertices.length*3);assert.equal(a.detail.detailTriangles,2*Object.values(a.detail.bands).reduce((x,y)=>x+y,0));for(let i=d.indices.length;i<a.indices.length;i+=3){const [p,q,r]=a.indices.slice(i,i+3).map(v=>a.positions.slice(3*v,3*v+3));const u=q.map((v,k)=>v-p[k]),v=r.map((v,k)=>v-p[k]);assert(Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])>0);}console.log("PASS",id,kind,d.style,a.detail);}
@@ -97,3 +105,21 @@ for(const material of ["cotton","wool","denim","leather"]){
  assert(Math.max(...values)-Math.min(...values)>10);
 }
 console.log("PASS "+tailoringSamples+" bounded style-specific tailoring samples and fabric grain checks");
+
+let stubbleSamples=0;
+for(let ix=0;ix<=90;ix++)for(let iy=0;iy<=120;iy++){
+ const x=ix/1000,y=(iy-70)/1000,z=-.01;
+ const d=stubbleDensity(x,y,z,.8);
+ assert(d>=0&&d<=1&&Number.isFinite(d));
+ assert.equal(d,stubbleDensity(-x,y,z,.8));
+ if(Math.hypot(x/.038,y/.013)<=1||x>=.079||y>=.043||y<=-.058)assert.equal(d,0);
+ assert.equal(stubbleDensity(x,y,-.09,.8),0);
+ assert.equal(stubbleDensity(x,y,z,-1),0);
+ if(ix)assert(Math.abs(d-stubbleDensity(x-.001,y,z,.8))<.16);
+ if(iy)assert(Math.abs(d-stubbleDensity(x,y-.001,z,.8))<.16);
+ stubbleSamples++;
+}
+assert(stubbleDensity(.02,-.035,-.01,.8)>.3);
+assert(stubbleDensity(.05,.006,-.02,.8)>.3);
+assert.equal(stubbleDensity(NaN,0,0,1),0);
+console.log("PASS "+stubbleSamples+" smooth stubble density samples, lip clearance and rear-face exclusion");
