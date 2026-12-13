@@ -10,7 +10,7 @@ import {createEyeMaterial} from "./filmwork-actor-eyes.mjs";
 import {candidateSurface} from "./filmwork-actor-candidate-layers.mjs";
 import {prepareSkinMaterial} from "./filmwork-actor-skin-material.mjs";
 import {skinVisibility} from "./filmwork-actor-skin-visibility.mjs";
-import {partitionSurface,fabricFor} from "./filmwork-actor-wardrobe-data.mjs";
+import {partitionSurface,splitTopUnderlay,fabricFor} from "./filmwork-actor-wardrobe-data.mjs";
 function weaveTexture(){const size=32,data=new Uint8Array(size*size*4);for(let y=0;y<size;y++)for(let x=0;x<size;x++){const v=128+((x%4<2)!==(y%4<2)?18:-18)+((x*17+y*29)%7-3),i=(y*size+x)*4;data[i]=data[i+1]=data[i+2]=v;data[i+3]=255;}const texture=new THREE.DataTexture(data,size,size);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(36,36);texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.needsUpdate=true;return texture;}
 export function prepareWardrobe(model,id){
  if(id==="actor-01"){
@@ -27,8 +27,9 @@ export function prepareWardrobe(model,id){
  const eye=eyeGeometry(layers.kept,(i,k)=>p.getComponent(i,k)),eyes=createEyeMaterial(id,eye.centers),blink=prepareCandidateBlink(mesh,eye.centers);
  const expression=prepareCandidateExpression(mesh,eye.centers,layers.kept),visemes=prepareCandidateVisemes(mesh,layers.kept),hair=prepareCandidateHair(mesh,layers.kept),beard=prepareCandidateBeard(mesh,layers.kept);
  const clean=partition(eye.body);clean.groups.push(eye.eyes);clean.counts.push(eye.eyes.length/3);
- const original=partition(raw),count=clean.counts,tops=prepareCandidateTops(mesh,clean.groups[1]),trousers=prepareCandidateLower(mesh,[...clean.groups[1],...clean.groups[2]],"trousers"),shoes=prepareCandidateLower(mesh,[...clean.groups[2],...clean.groups[3]],"shoes");let mode=null;
- function geometryMode(next="clean"){if(next===mode)return;if(!["clean","source"].includes(next))throw Error("Unknown geometry mode");const r=next==="clean"?clean:original,joined=new idx.array.constructor(r.groups.reduce((n,x)=>n+x.length,0));let offset=0;g.clearGroups();r.groups.forEach((indices,slot)=>{joined.set(indices,offset);g.addGroup(offset,indices.length,slot);offset+=indices.length;});g.setIndex(new THREE.BufferAttribute(joined,1));mode=next;tops.sync(mode);trousers.sync(mode);shoes.sync(mode);}
+ const underlay=splitTopUnderlay({vertexCount:p.count,position:(i,k)=>p.getComponent(i,k),joint:(i,k)=>j.getComponent(i,k),weight:(i,k)=>w.getComponent(i,k),bones:mesh.skeleton.bones.map(b=>b.name),indices:clean.groups[1]});
+ const original=partition(raw),count=clean.counts,tops=prepareCandidateTops(mesh,[...clean.groups[1],...clean.groups[2]]),trousers=prepareCandidateLower(mesh,[...clean.groups[1],...clean.groups[2]],"trousers"),shoes=prepareCandidateLower(mesh,[...clean.groups[2],...clean.groups[3]],"shoes");let mode=null;
+ function geometryMode(next="clean"){if(next===mode)return;if(!["clean","source"].includes(next))throw Error("Unknown geometry mode");const r=next==="clean"?clean:original,joined=new idx.array.constructor(r.groups.reduce((n,x)=>n+x.length,0));let offset=0;g.clearGroups();r.groups.forEach((indices,slot)=>{if(next==='clean'&&slot===1){for(const [key,part] of Object.entries(underlay)){joined.set(part,offset);g.addGroup(offset,part.length,1);g.groups.at(-1).fwTop=key;offset+=part.length;}}else{joined.set(indices,offset);g.addGroup(offset,indices.length,slot);offset+=indices.length;}});g.setIndex(new THREE.BufferAttribute(joined,1));mode=next;tops.sync(mode);trousers.sync(mode);shoes.sync(mode);}
  geometryMode();
  const skin=skinVisibility(mesh.material);prepareSkinMaterial(mesh,eye.body);
  
