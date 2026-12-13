@@ -76,19 +76,19 @@ with sync_playwright() as p:
         assert ground["samples"]>0 and abs(ground["correction"])<=.16,ground
         assert page.locator("#preview").evaluate("(c)=>c.toDataURL()")!=before
         page.screenshot(path=str(out/"close-b.png"))
-        page.locator("#lines textarea").first.fill("Ny replikk fra regissøren.")
+        page.locator("#lines textarea[data-field=text]").first.fill("Ny replikk fra regissøren.")
         page.locator("#title").fill("Min prøvefilm")
         page.locator("#add").click()
         expect(page.locator("#lines .line")).to_have_count(5)
         page.get_by_role("button",name="Flytt replikk ned").first.click()
-        expect(page.locator("#lines textarea").nth(1)).to_have_value("Ny replikk fra regissøren.")
+        expect(page.locator("#lines textarea[data-field=text]").nth(1)).to_have_value("Ny replikk fra regissøren.")
         page.locator("#lines .line").nth(1).get_by_role("button",name="Flytt replikk opp").click()
-        expect(page.locator("#lines textarea").first).to_have_value("Ny replikk fra regissøren.")
+        expect(page.locator("#lines textarea[data-field=text]").first).to_have_value("Ny replikk fra regissøren.")
         page.locator("#save").click()
         page.reload()
         expect(page.locator("#play")).to_be_enabled(timeout=120000)
         expect(page.locator("#title")).to_have_value("Min prøvefilm")
-        expect(page.locator("#lines textarea").first).to_have_value("Ny replikk fra regissøren.")
+        expect(page.locator("#lines textarea[data-field=text]").first).to_have_value("Ny replikk fra regissøren.")
         assert page.evaluate("FilmWorkDirectorInfo().duration")==19
         assert page.evaluate("FilmWorkDirectorInfo().render.scenery.props.length")==3
         page.locator("#play").click()

@@ -53,8 +53,8 @@ function renderLines(){
   const row=document.createElement("div");row.className="line";row.dataset.index=i;
   const add=(label,input)=>{const l=document.createElement("label");l.textContent=label;l.append(input);row.append(l);return input;};
   const role=add("Rolle",document.createElement("select"));options(role,[{id:"A",label:"A"},{id:"B",label:"B"}]);role.value=line.role;
-  const text=add("Replikk",document.createElement("textarea"));text.rows=2;text.maxLength=240;text.value=line.text;
-  const spokenText=add("Uttale (valgfritt)",document.createElement("textarea"));spokenText.rows=2;spokenText.maxLength=240;spokenText.value=line.spokenText;spokenText.placeholder="Alternativ skrivemåte for talesyntese; underteksten beholdes";
+  const text=add("Replikk",document.createElement("textarea"));text.rows=2;text.maxLength=240;text.value=line.text;text.dataset.field="text";
+  const spokenText=add("Uttale (valgfritt)",document.createElement("textarea"));spokenText.rows=2;spokenText.maxLength=240;spokenText.value=line.spokenText;spokenText.dataset.field="spokenText";spokenText.placeholder="Alternativ skrivemåte for talesyntese; underteksten beholdes";
   const duration=add("Sekunder",document.createElement("input"));duration.type="number";duration.min=2;duration.max=10;duration.step=.5;duration.value=line.duration;
   const camera=add("Kamera",document.createElement("select"));options(camera,[{id:"wide",label:"Begge"},{id:"A",label:"Nær A"},{id:"B",label:"Nær B"}]);camera.value=line.camera;
   const motion=add("Handling",document.createElement("select"));options(motion,MOTIONS);motion.value=line.motion||"hold";

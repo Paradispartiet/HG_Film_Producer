@@ -10,7 +10,7 @@ with sync_playwright() as p:
         expect(page.locator(".line:visible")).to_have_count(1)
         assert page.evaluate("document.documentElement.scrollHeight <= innerHeight+2")
         page.locator("#timeline button").nth(1).click()
-        expect(page.locator(".line:visible textarea")).to_have_value("Jeg måtte snakke med deg.")
+        expect(page.locator(".line:visible textarea[data-field=text]")).to_have_value("Jeg måtte snakke med deg.")
         page.locator("#allLines").check()
         expect(page.locator(".line:visible")).to_have_count(4)
         page.locator("#allLines").uncheck()

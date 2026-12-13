@@ -306,12 +306,13 @@ jobs:
           pip install piper-tts==1.9.0
           mkdir -p /tmp/filmwork-piper
           cd /tmp/filmwork-piper
-          base=https://huggingface.co/rhasspy/piper-voices/resolve/6b9cfaa/no/no_NO/talesyntese/medium
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3/no/no_NO/talesyntese/medium
           curl --fail --location --retry 3 "$base/no_NO-talesyntese-medium.onnx" -o no_NO-talesyntese-medium.onnx
           curl --fail --location --retry 3 "$base/no_NO-talesyntese-medium.onnx.json" -o no_NO-talesyntese-medium.onnx.json
           curl --fail --location --retry 3 "$base/MODEL_CARD" -o MODEL_CARD
           echo "b12ae76eb11287d6f8abb56b9c49adcf  no_NO-talesyntese-medium.onnx" | md5sum -c -
-          echo "9f94b03557e3f800f11c9ec9d4930908  no_NO-talesyntese-medium.onnx.json" | md5sum -c -
+          echo "134793a174befbc161190ffe9acd7164  no_NO-talesyntese-medium.onnx.json" | md5sum -c -
+          echo "b16b4e50e3da2f4fc7177fbfd7172bd5  MODEL_CARD" | md5sum -c -
           cat MODEL_CARD
           echo "FILMWORK_PIPER_MODEL=/tmp/filmwork-piper/no_NO-talesyntese-medium.onnx" >> "$GITHUB_ENV"
           echo "FILMWORK_SPEECH_ENGINE=piper" >> "$GITHUB_ENV"
