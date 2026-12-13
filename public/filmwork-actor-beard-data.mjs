@@ -81,7 +81,7 @@ export function stubbleMask({count,position,normal,indices}){
 
 // Stable average coverage when follicles become smaller than a screen pixel.
 // Keep pigment bounded; preserve the continuous anatomical density mask.
-export const STUBBLE_LOOK=Object.freeze({frequency:1450,base:.24,grain:.46,average:.48,fadeStart:.35,fadeEnd:1.5,pigment:.76});
+export const STUBBLE_LOOK=Object.freeze({frequency:1450,clusterFrequency:460,base:.34,grain:.44,average:.52,fadeStart:.35,fadeEnd:1.5,pigment:.90,clusterWeight:.32});
 export function stubbleCoverage(density,grain,footprint,enabled=true){
  if(!enabled||![density,grain,footprint].every(Number.isFinite))return 0;
  const c=x=>Math.max(0,Math.min(1,x)),p=STUBBLE_LOOK;
