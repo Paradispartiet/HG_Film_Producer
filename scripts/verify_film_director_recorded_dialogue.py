@@ -26,10 +26,15 @@ with sync_playwright() as p:
         assert lip["visemes"]["A"]["source"]=="recorded-spectral-proxy" and lip["visemes"]["A"]["jaw"]>0
         assert lip["visemes"]["B"]["weights"]==[0,0,0],lip
         assert page.evaluate("FilmWorkLipInfo(2).visemes.B.jaw")>0
+        page.locator("#alignmentTextA").fill("Mamma")
+        page.locator("#estimatePhonesA").click()
+        page.wait_for_function("FilmWorkRecordedInfo().A.phoneMethod===\"script-estimate-v1\"")
+        assert page.evaluate("FilmWorkLipInfo(0.5).visemes.A.source")=="estimated-script-alignment"
         import json
         cues={"version":1,"unit":"seconds","cues":[{"start":0.1,"end":0.4,"phoneme":"m"},{"start":0.4,"end":0.8,"phoneme":"a"}]}
         page.locator("#phoneFileA").set_input_files({"name":"A.json","mimeType":"application/json","buffer":json.dumps(cues).encode()})
         page.wait_for_function("FilmWorkRecordedInfo().A.phoneCues===2")
+        expect(page.locator("#estimatePhonesA")).to_be_disabled()
         assert page.evaluate("FilmWorkLipInfo(0.25).visemes.A.id")=="closed"
         assert page.evaluate("FilmWorkLipInfo(0.6).visemes.A.id")=="open"
         expect(page.locator("#cinemaDialogue")).to_be_disabled()

@@ -36,7 +36,7 @@ export function mouthAt(recording,seconds){
 export function recordedViseme(recording,seconds){
  const jaw=mouthAt(recording,seconds);if(jaw===null)return null;
  const e=recording.envelope,t=seconds-(Number(recording.offset)||0);
- if(recording.phoneTrack){if(recording.mute||recording.level===0||!Number.isFinite(t)||t<0||t>=e.duration)return phonePoseAt(null,0);return phonePoseAt(recording.phoneTrack,t);}
+ if(recording.phoneTrack){if(recording.mute||recording.level===0||!Number.isFinite(t)||t<0||t>=e.duration)return phonePoseAt(recording.phoneTrack,-1);return phonePoseAt(recording.phoneTrack,t);}
  if(!jaw||!e.round||!e.spread)return {id:"rest",jaw,weights:[0,0,0],source:"recorded-spectral-proxy"};
  const x=t*e.hz,i=Math.floor(x),p=x-i,at=a=>clamp01((a[i]||0)+((a[i+1]||0)-(a[i]||0))*p),r=at(e.round),s=at(e.spread);
  return {id:jaw<.012?"rest":r>s?"round":s>r?"spread":"other",jaw,weights:[Math.min(jaw,r),Math.min(jaw,s),0],source:"recorded-spectral-proxy"};
@@ -45,5 +45,5 @@ export function recordedFace(recordings,seconds,enabled=true){
  if(!enabled)return null;
  const A=mouthAt(recordings?.A,seconds),B=mouthAt(recordings?.B,seconds);
  const va=recordedViseme(recordings?.A,seconds),vb=recordedViseme(recordings?.B,seconds);
- return A===null&&B===null?null:{A:va?.jaw??A,B:vb?.jaw??B,source:recordings?.A?.phoneTrack||recordings?.B?.phoneTrack?"recorded-phoneme-timing":"recorded-amplitude",visemes:{A:va,B:vb}};
+ return A===null&&B===null?null:{A:va?.jaw??A,B:vb?.jaw??B,source:[recordings?.A,recordings?.B].some(r=>r?.phoneTrack&&r.phoneTrack.method!=="script-estimate-v1")?"recorded-phoneme-timing":[recordings?.A,recordings?.B].some(r=>r?.phoneTrack?.method==="script-estimate-v1")?"recorded-estimated-alignment":"recorded-amplitude",visemes:{A:va,B:vb}};
 }

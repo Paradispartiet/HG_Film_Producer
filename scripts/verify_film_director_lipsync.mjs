@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {estimatedTrack,estimatePhones} from "../public/filmwork-director-estimated-alignment.mjs";
 import {normalizePhoneTrack,phonePoseAt,parsePhoneTrack} from "../public/filmwork-director-phonemes.mjs";
 import {analyseDialogue,mouthAt,recordedFace,recordedViseme,ENVELOPE_HZ} from "../public/filmwork-director-lipsync.mjs";
 const rate=16000,signal=new Float32Array(rate*2);
@@ -40,3 +41,5 @@ assert.throws(()=>normalizePhoneTrack({...aligned,cues:[{start:0,end:3,phoneme:"
 assert.throws(()=>normalizePhoneTrack({...aligned,cues:[{start:0,end:1,phoneme:"?"}]},2));
 assert.throws(()=>normalizePhoneTrack({...aligned,cues:[{start:0,end:1,phoneme:"m"},{start:.9,end:1.2,phoneme:"a"}]},2));
 console.log("PASS imported phone alignment, silent gaps, offsets, mute and validation");
+
+const estimated=estimatedTrack("Mamma",e);assert.equal(estimated.method,"script-estimate-v1");assert.deepEqual(estimatePhones("skjorte"),["ʂ","u","ʈ","e"]);assert.deepEqual(normalizePhoneTrack(estimated,2),estimated);assert(estimated.cues.every(c=>c.start>=.4&&c.end<=1.3));assert.equal(recordedFace({A:{...a,phoneTrack:estimated}},2.1).visemes.A.source,"estimated-script-alignment");assert.equal(recordedFace({A:{...a,phoneTrack:estimated}},2.1).A,0);assert.throws(()=>estimatedTrack("Mamma",silent));assert.throws(()=>estimatedTrack("   ",e));console.log("PASS estimated script alignment, quiet gaps and explicit provenance");
