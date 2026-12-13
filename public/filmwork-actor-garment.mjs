@@ -1,6 +1,25 @@
 import * as THREE from "three";
 import {TOP_STYLES,topStyle,garmentMesh,TROUSER_STYLES,SHOE_STYLES,trouserStyle,shoeStyle,lowerGarmentMesh} from "./filmwork-actor-garment-data.mjs";
+import {garmentAppearance,garmentMaterial,garmentTexture} from "./filmwork-actor-garment-appearance.mjs";
 import {fabricFor} from "./filmwork-actor-wardrobe-data.mjs";
+function appearanceController(items,kind){
+ let currentMaterial="inherit",texture=null;
+ function apply(palette,color,material){
+  const selected=garmentMaterial(material).id;
+  if(selected!==currentMaterial){const d=garmentTexture(selected),previous=texture;texture=null;
+   if(d){texture=new THREE.DataTexture(d.data,d.size,d.size);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(36,36);texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.needsUpdate=true;}
+   currentMaterial=selected;
+   for(const item of items.values()){item.material.bumpMap=texture;item.material.needsUpdate=true;}
+   previous?.dispose();
+  }
+  for(const item of items.values()){const m=item.material,a=garmentAppearance(kind,palette,color,selected,m.userData.baseRoughness);m.color.setHex(a.hex);m.roughness=a.roughness;m.bumpScale=a.bump;}
+ }
+ return apply;
+}
+function copyUV(source,g,vertices){
+ const uv=source.getAttribute("uv");if(!uv)throw Error("Missing garment UV");
+ const arr=new Float32Array(vertices.length*2);vertices.forEach((v,i)=>{arr[i*2]=uv.getX(v);arr[i*2+1]=uv.getY(v);});g.setAttribute("uv",new THREE.BufferAttribute(arr,2));
+}
 export function prepareCandidateTops(mesh,indices){
  const source=mesh.geometry,p=source.getAttribute("position"),n=source.getAttribute("normal"),j=source.getAttribute("skinIndex"),w=source.getAttribute("skinWeight");
  const items=new Map(),bones=mesh.skeleton.bones.map(b=>b.name);
@@ -8,12 +27,12 @@ export function prepareCandidateTops(mesh,indices){
   const d=garmentMesh({count:p.count,position:(i,k)=>p.getComponent(i,k),normal:(i,k)=>n.getComponent(i,k),joint:(i,k)=>j.getComponent(i,k),weight:(i,k)=>w.getComponent(i,k),bones,indices},style.id);
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(d.positions,3));g.setAttribute("normal",new THREE.Float32BufferAttribute(d.normals,3));g.setAttribute("color",new THREE.Float32BufferAttribute(d.colors,3));
   for(const key of ["skinIndex","skinWeight"]){const a=source.getAttribute(key),arr=new a.array.constructor(d.vertices.length*a.itemSize);d.vertices.forEach((v,i)=>{for(let k=0;k<a.itemSize;k++)arr[i*a.itemSize+k]=a.array[v*a.itemSize+k];});g.setAttribute(key,new THREE.BufferAttribute(arr,a.itemSize,a.normalized));}
-  g.setIndex(d.indices);const m=new THREE.MeshStandardMaterial({roughness:d.roughness,metalness:0,vertexColors:true,side:THREE.DoubleSide});
+  copyUV(source,g,d.vertices);g.setIndex(d.indices);const m=new THREE.MeshStandardMaterial({roughness:d.roughness,metalness:0,vertexColors:true,side:THREE.DoubleSide});m.userData.baseRoughness=d.roughness;
   const top=new THREE.SkinnedMesh(g,m);top.name="FilmWork.top."+style.id;top.bind(mesh.skeleton,mesh.bindMatrix.clone());top.frustumCulled=false;top.visible=false;top.castShadow=true;top.receiveShadow=true;mesh.add(top);items.set(style.id,top);
  }
- let selected="surface",palette="charcoal";
+ let selected="surface",palette="charcoal",appearance=null;const apply=appearanceController(items,"top");
  function sync(mode="clean"){for(const [id,top] of items)top.visible=mode==="clean"&&id===selected;if(source.groups[1])source.groups[1].materialIndex=mode==="clean"&&selected!=="surface"?0:1;}
- return {set(style,color,mode){selected=topStyle(style).id;palette=fabricFor(color).id;for(const top of items.values())top.material.color.setHex(fabricFor(palette).top);sync(mode);},sync,info:()=>({style:selected,color:palette,triangles:(items.get(selected)?.geometry.index.count||0)/3,method:"independent-skinned-upper-shell-v1"})};
+ return {set(style,color,mode,override="inherit",material="inherit"){selected=topStyle(style).id;palette=fabricFor(color).id;apply(palette,override,material);appearance=garmentAppearance("top",palette,override,material,items.get(selected)?.material.userData.baseRoughness??.88);sync(mode);},sync,info:()=>({style:selected,color:palette,appearance,triangles:(items.get(selected)?.geometry.index.count||0)/3,method:"independent-skinned-upper-shell-v1"})};
 }
 
 export function prepareCandidateLower(mesh,indices,kind){
@@ -23,10 +42,10 @@ export function prepareCandidateLower(mesh,indices,kind){
   const d=lowerGarmentMesh({count:p.count,position:(i,k)=>p.getComponent(i,k),normal:(i,k)=>n.getComponent(i,k),joint:(i,k)=>j.getComponent(i,k),weight:(i,k)=>w.getComponent(i,k),bones,indices},kind,style.id);
   const g=new THREE.BufferGeometry();for(const [name,data] of [["position",d.positions],["normal",d.normals],["color",d.colors]])g.setAttribute(name,new THREE.Float32BufferAttribute(data,3));
   for(const key of ["skinIndex","skinWeight"]){const a=source.getAttribute(key),arr=new a.array.constructor(d.vertices.length*a.itemSize);d.vertices.forEach((v,i)=>{for(let k=0;k<a.itemSize;k++)arr[i*a.itemSize+k]=a.array[v*a.itemSize+k];});g.setAttribute(key,new THREE.BufferAttribute(arr,a.itemSize,a.normalized));}
-  g.setIndex(d.indices);const m=new THREE.MeshStandardMaterial({roughness:d.roughness,metalness:0,vertexColors:true,side:THREE.DoubleSide});
+  copyUV(source,g,d.vertices);g.setIndex(d.indices);const m=new THREE.MeshStandardMaterial({roughness:d.roughness,metalness:0,vertexColors:true,side:THREE.DoubleSide});m.userData.baseRoughness=d.roughness;
   const item=new THREE.SkinnedMesh(g,m);item.name="FilmWork."+kind+"."+style.id;item.bind(mesh.skeleton,mesh.bindMatrix.clone());item.frustumCulled=false;item.visible=false;item.castShadow=true;item.receiveShadow=true;mesh.add(item);items.set(style.id,item);
  }
- let selected="surface",palette="charcoal";
+ let selected="surface",palette="charcoal",appearance=null;const apply=appearanceController(items,kind);
  function sync(mode="clean"){for(const [id,item] of items)item.visible=mode==="clean"&&id===selected;}
- return {set(style,color,mode){selected=normalize(style).id;palette=fabricFor(color).id;for(const item of items.values())item.material.color.setHex(fabricFor(palette)[kind]);sync(mode);},sync,info:()=>({style:selected,color:palette,triangles:(items.get(selected)?.geometry.index.count||0)/3,method:"independent-skinned-lower-shell-v1"})};
+ return {set(style,color,mode,override="inherit",material="inherit"){selected=normalize(style).id;palette=fabricFor(color).id;apply(palette,override,material);appearance=garmentAppearance(kind,palette,override,material,items.get(selected)?.material.userData.baseRoughness??.88);sync(mode);},sync,info:()=>({style:selected,color:palette,appearance,triangles:(items.get(selected)?.geometry.index.count||0)/3,method:"independent-skinned-lower-shell-v1"})};
 }

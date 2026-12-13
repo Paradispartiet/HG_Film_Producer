@@ -131,6 +131,18 @@ with sync_playwright() as p:
                     page.screenshot(path=str(out/f"{id}-top-{style}.png"))
                 page.locator("#topStyle").select_option("surface")
                 assert pixels()==before_costume,"Garment reset must restore original costume"
+                page.locator("#topStyle").select_option("shirt")
+                before_appearance=pixels()
+                page.locator("#topColor").select_option("red")
+                page.locator("#topMaterial").select_option("wool")
+                assert page.evaluate("FilmWorkActorReviewInfo().top.appearance.material")=="wool"
+                assert pixels()!=before_appearance
+                page.screenshot(path=str(out/f"{id}-red-wool-shirt.png"))
+                page.locator("#topColor").select_option("inherit")
+                page.locator("#topMaterial").select_option("inherit")
+                assert pixels()==before_appearance,"Appearance reset"
+                page.locator("#topStyle").select_option("surface")
+                assert pixels()==before_costume
                 for control,field,styles in [("trouserStyle","trousers",["straight","denim","wide"]),("shoeStyle","shoes",["trainer","formal","boot"])]:
                     for style in styles:
                         page.locator("#"+control).select_option(style)

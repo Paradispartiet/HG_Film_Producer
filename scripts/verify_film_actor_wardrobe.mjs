@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import {garmentAppearance,garmentTexture,GARMENT_COLORS,GARMENT_MATERIALS} from "../public/filmwork-actor-garment-appearance.mjs";
 import {garmentMesh,TOP_STYLES,lowerGarmentMesh,TROUSER_STYLES,SHOE_STYLES} from "../public/filmwork-actor-garment-data.mjs";
 import {beardRegions,beardMesh,BEARD_STYLES} from "../public/filmwork-actor-beard-data.mjs";
 import {hairMesh,scalpFit,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
@@ -58,3 +59,5 @@ assert.deepEqual(eyePerformance({seconds:1.5,animate:false}),{yaw:0,pitch:0,blin
 assert.equal(Object.keys(EXPRESSIONS).length,7);
 for(const name of Object.keys(EXPRESSIONS)){assert.deepEqual(expressionWeights(name,0),[0,0,0,0]);assert.deepEqual(expressionWeights(name,.5),expressionWeights(name,1).map(v=>v*.5));}
 assert.deepEqual(expressionWeights("unknown",1),[0,0,0,0]);assert.deepEqual(expressionWeights("smile",2),expressionWeights("smile",1));assert.deepEqual(expressionWeights("fear",NaN),[0,0,0,0]);assert.deepEqual(directedExpression("uneasy"),["fear",.55]);console.log("PASS independent bounded expression presets");
+
+for(const kind of ["top","trousers","shoes"])for(const palette of FABRICS)for(const color of GARMENT_COLORS)for(const material of GARMENT_MATERIALS){const a=garmentAppearance(kind,palette.id,color.id,material.id,.83);assert.equal(a.hex,color.hex??palette[kind]);assert.equal(a.roughness,material.roughness??.83);assert.equal(a.bump,material.bump??0);assert.deepEqual(a,garmentAppearance(kind,palette.id,color.id,material.id,.83));}for(const material of GARMENT_MATERIALS){const t=garmentTexture(material.id);if(material.bump){assert.equal(t.data.length,4096);assert.deepEqual(t,garmentTexture(material.id));}else assert.equal(t,null);}console.log("PASS independent appearance and deterministic texture data");
