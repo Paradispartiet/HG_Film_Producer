@@ -270,10 +270,10 @@ export function PostProductionPanel({
         )}
         <small>{handoffCopy.limits}</small>
       </section>
-      {language === "nb" && <details className="editing-handoff">
+      {language === "nb" && <details className="film-ai-choice" data-ai-workspace="post" style={{minWidth:0, maxWidth:"100%", padding:"0.75rem 0"}}>
         <summary>Postproduksjon AI</summary>
         <p>Få forslag til eksisterende klippe-, lyd-, musikk- og fargevalg. AI låser ikke filmen.</p>
-        <label>Instruksjon <select value={aiText} onChange={e => { setAiText(e.target.value); setAiProposal(null); setAiMessage(""); }}><option value="">Velg kreativ instruksjon</option>{["Behold lange tagninger","Stram opp andre akt","Bruk montasje","Gjør dialogen tydeligere","Bruk stillhet for spenning","Bruk mindre filmmusikk","Bruk tilbakevendende musikalsk motiv","Bruk naturlige farger","Gi filmen et kaldere urbant uttrykk","Bruk noir-kontrast"].map(instruction => <option key={instruction} value={instruction}>{instruction}</option>)}</select></label>
+        <label>Instruksjon <select style={{display:"block", width:"100%", maxWidth:"100%", minHeight:44}} value={aiText} onChange={e => { setAiText(e.target.value); setAiProposal(null); setAiMessage(""); }}><option value="">Velg kreativ instruksjon</option>{["Behold lange tagninger","Stram opp andre akt","Bruk montasje","Gjør dialogen tydeligere","Bruk stillhet for spenning","Bruk mindre filmmusikk","Bruk tilbakevendende musikalsk motiv","Bruk naturlige farger","Gi filmen et kaldere urbant uttrykk","Bruk noir-kontrast"].map(instruction => <option key={instruction} value={instruction}>{instruction}</option>)}</select></label>
         <button type="button" className="secondary-button" onClick={suggestPostChoice}>Foreslå produksjonsvalg</button>
         <p role="status">{aiMessage}</p>
         {aiProposal && <><strong>{aiProposal.title}</strong><p>{aiProposal.description}</p><p>Kostnad i spillet: {aiProposal.cost.toLocaleString("nb-NO")} USD (ikke kostnadsforskjell).</p><button type="button" className="secondary-button" onClick={applyPostChoice}>Velg foreslått alternativ</button></>}
