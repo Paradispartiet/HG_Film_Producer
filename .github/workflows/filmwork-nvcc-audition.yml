@@ -32,6 +32,8 @@ on:
       - 'public/filmwork-actor-skin-material.mjs'
       - 'public/filmwork-actor-skin-material-data.mjs'
       - 'public/filmwork-actor-garment-data.mjs'
+      - 'public/filmwork-actor-garment.mjs'
+      - 'public/filmwork-actor-wardrobe-data.mjs'
       - 'public/filmwork-actor-garment-detail.mjs'
       - 'public/filmwork-actor-garment-appearance.mjs'
       - 'scripts/verify_film_actor_wardrobe.mjs'
