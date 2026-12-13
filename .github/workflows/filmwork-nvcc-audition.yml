@@ -18,6 +18,11 @@ on:
       - 'public/filmwork-actor-extra-cast.mjs'
       - 'public/filmwork-actor3d.mjs'
       - 'scripts/verify_film_actor_attention.mjs'
+      - 'public/filmwork-actor-hair-data.mjs'
+      - 'public/filmwork-actor-hair.mjs'
+      - 'public/filmwork-actor-beard-data.mjs'
+      - 'public/filmwork-actor-beard.mjs'
+      - 'scripts/verify_film_actor_wardrobe.mjs'
 permissions:
   contents: read
 jobs:
@@ -68,6 +73,8 @@ jobs:
         run: node scripts/verify_film_director_frame_export.mjs
       - name: Verify actor gaze and dialogue reactions
         run: node scripts/verify_film_actor_attention.mjs
+      - name: Verify real actor wardrobe, hair and beard geometry
+        run: node scripts/verify_film_actor_wardrobe.mjs
       - run: npm ci
       - run: npm run build:ui
       - name: Install preview film dependencies
@@ -98,6 +105,7 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:4173/HG_Film_Producer/ >/dev/null
+          python scripts/verify_film_actor_review.py
           python scripts/verify_film_director_sample.py
       - uses: actions/upload-artifact@v4
         if: always()
