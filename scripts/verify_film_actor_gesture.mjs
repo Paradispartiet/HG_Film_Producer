@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {GESTURES,gesturePose,applyGesture,restoreGesture} from "../public/filmwork-actor-gesture.mjs";
+import {GESTURES,gesturePose,microPerformance,applyGesture,restoreGesture} from "../public/filmwork-actor-gesture.mjs";
 const cue=id=>({id,local:1.2,duration:4,intensity:.8});
 for(const g of GESTURES){
  const p=gesturePose(cue(g.id));
@@ -18,3 +18,31 @@ assert.equal(applyGesture(rig,cue("listen"),"hold").joints,1);const moved=bone.q
 applyGesture(rig,cue("listen"),"hold");assert.equal(bone.quaternion.v,moved);
 restoreGesture(rig);assert.equal(bone.quaternion.v,.2);
 console.log("PASS eight gesture modes, envelopes, locomotion masking and additive restore");
+
+let samples=0;
+for(const id of ["actor-02","actor-03"])for(const role of ["A","B"]){
+ let previous=null;
+ for(let i=0;i<=840;i++){
+  const opts={seconds:i/60,id,role,attention:.8,direction:"guarded"};
+  const p=microPerformance(opts);
+  assert.deepEqual(p,microPerformance(opts));
+  assert.equal(Object.keys(p).length,5);
+  for(const [name,v] of Object.entries(p)){
+   assert(!/head|hand|leg|pelvis|Root/.test(name));
+   assert(v.every(x=>Number.isFinite(x)&&Math.abs(x)<=.025));
+   if(previous)assert(v.every((x,k)=>Math.abs(x-previous[name][k])<.002));
+  }
+  previous=p;samples++;
+ }
+}
+for(const motion of ["walk","run","wave"])assert.deepEqual(microPerformance({seconds:2,motion}),{});
+assert.deepEqual(microPerformance({seconds:2,animate:false}),{});
+assert.deepEqual(microPerformance({seconds:NaN}),{});
+assert.notDeepEqual(microPerformance({seconds:1,role:"A"}),microPerformance({seconds:1,role:"B"}));
+const opts={seconds:1.2,role:"A",attention:.8};
+const mixed=applyGesture(rig,cue("listen"),"hold",opts);
+assert.equal(mixed.joints,1);assert.equal(Object.keys(mixed.microPerformance).length,5);
+const combined=bone.quaternion.v;
+applyGesture(rig,cue("listen"),"hold",opts);assert.equal(bone.quaternion.v,combined);
+restoreGesture(rig);assert.equal(bone.quaternion.v,.2);
+console.log("PASS "+samples+" individual micro-acting samples, gait isolation, bounds and pose restoration");
