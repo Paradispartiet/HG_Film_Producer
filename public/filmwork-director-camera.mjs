@@ -16,7 +16,7 @@ export function cameraPlan(frame,heights={A:1.8,B:1.8},aspect=16/9){
  const shot=frame.camera||"wide",c=normalizeCamera(frame.cameraSetup,shot),wide=shot==="wide",anchor=frame.cameraAnchor||frame.movement,current=frame.movement||anchor;
  const safeHeight=r=>limit(heights[r],1.2,2.5,1.8);
  const aim=positions=>wide?[(positions.A.x+positions.B.x)/2,Math.max(safeHeight("A"),safeHeight("B"))*.66,(positions.A.z+positions.B.z)/2]:[positions[shot].x,safeHeight(shot)*.91,positions[shot].z];
- const a=aim(anchor),b=aim(current),t=limit(frame.cameraProgress,0,1,0),e=t*t*(3-2*t);
+ const a=aim(anchor),b=aim(current),t=limit(frame.cameraProgress,0,1,0),e=t*t*t*(t*(t*6-15)+10);
  const offset=(target,distance,angle,side=0)=>{const rad=angle*Math.PI/180;return [target[0]+Math.sin(rad)*distance+side,target[1]+c.height,target[2]+Math.cos(rad)*distance];};
  let target=b,position;
  switch(c.mode){
