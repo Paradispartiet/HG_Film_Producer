@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {GESTURES,gesturePose,microPerformance,headAccent,applyGesture,restoreGesture} from "../public/filmwork-actor-gesture.mjs";
+import {GESTURES,gesturePose,microPerformance,headAccent,shoulderFollow,applyGesture,restoreGesture} from "../public/filmwork-actor-gesture.mjs";
 const cue=id=>({id,local:1.2,duration:4,intensity:.8});
 for(const g of GESTURES){
  const p=gesturePose(cue(g.id));
@@ -81,3 +81,33 @@ for(const id of ["actor-02","actor-03"])for(const role of ["A","B"]){
 assert.deepEqual(headAccent({seconds:2,attention:0}),{});
 assert.deepEqual(headAccent({seconds:2,attention:1,animate:false}),{});
 console.log("PASS "+transitionSamples+" locomotion transition samples and "+accents+" conversation head accent samples");
+
+let shoulderSamples=0;
+for(const g of GESTURES){
+ let prev={};
+ for(let i=0;i<=240;i++){
+  const p=gesturePose({...cue(g.id),local:i/60}),s=shoulderFollow(p);
+  assert.deepEqual(s,shoulderFollow(p));
+  for(const name of ["clavicle_l","clavicle_r"]){
+   const v=s[name]||[0,0,0],before=prev[name]||[0,0,0];
+   assert(v.every((x,k)=>Number.isFinite(x)&&Math.abs(x)<=[.065,.04,.075][k]));
+   assert(v.every((x,k)=>Math.abs(x-before[k])<.012));
+   if(s[name])assert(p[name.replace("clavicle","upperarm")]);
+  }
+  prev=s;shoulderSamples++;
+ }
+}
+assert.deepEqual(shoulderFollow({upperarm_r:[NaN,0,0]}),{});
+assert.deepEqual(shoulderFollow(gesturePose(cue("emphasis")),"walk"),{});
+assert.deepEqual(shoulderFollow({upperarm_r:[0,0,0]}),{});
+assert(shoulderFollow(gesturePose(cue("emphasis"))).clavicle_r);
+assert(!shoulderFollow(gesturePose(cue("emphasis"))).clavicle_l);
+const shoulderBone={...bone,name:"clavicle_r",quaternion:new Q(.32)};
+const shoulderRig={skeleton:{bones:[shoulderBone]}};
+const applied=applyGesture(shoulderRig,cue("emphasis"),"hold");
+assert.equal(applied.joints,1);assert(applied.shoulderFollow.clavicle_r);
+const shoulderValue=shoulderBone.quaternion.v;
+assert.notEqual(shoulderValue,.32);
+applyGesture(shoulderRig,cue("emphasis"),"hold");assert.equal(shoulderBone.quaternion.v,shoulderValue);
+restoreGesture(shoulderRig);assert.equal(shoulderBone.quaternion.v,.32);
+console.log("PASS "+shoulderSamples+" coordinated shoulder gesture samples and exact pose restoration");
