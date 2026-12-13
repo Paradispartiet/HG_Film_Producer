@@ -216,7 +216,7 @@ export function FilmWorkshopCatalogue({ scenarios, language, onOpenFilm, initial
     <progress value={statusById.get(selected.id)?.answered ?? 0} max={selected.workshop.questions.length} aria-label={pc.heading} />
     <p className="film-workshop-notice">{saved.available ? pc.local : pc.unavailable}</p>
     {enableNotebook && <FilmNoteEditor key={selected.workshop.scenarioId} id={selected.workshop.scenarioId} notes={notes} language={language} onSave={saveNote} />}
-    <ScenarioProductionSourceWorkshop key={selected.id} scenarioId={selected.id} language={language}
+    <ScenarioProductionSourceWorkshop key={selected.id} scenarioId={selected.id} language={language} enableStudioPractice
       savedSelections={validWorkshopAnswers(saved.data[selected.workshop.scenarioId], selected.workshop.questions)}
       onSelectOption={(questionId, optionId) => save(current => recordWorkshopAnswer(current, selected.workshop.scenarioId, selected.workshop.questions, questionId, optionId))} />
     <button type="button" className="filmverket-secondary-action" onClick={() => save(current => resetWorkshopAnswers(current, selected.workshop.scenarioId))} disabled={!statusById.get(selected.id)?.answered}>{pc.reset}</button>
