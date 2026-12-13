@@ -1,14 +1,39 @@
-// Deterministic candidate gaze and blink motion in bind coordinates. No random frame state.
+// Deterministic candidate gaze and blink motion in bind coordinates.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,Number.isFinite(v)?v:0));
 const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
-export function eyePerformance({seconds=0,role="A",id="actor-02",direction="neutral",speaking=false,animate=true}={}){
- const t=Math.max(0,Number.isFinite(seconds)?seconds:0),offset=(role==="B"?.76:0)+(id==="actor-03"?.42:0);
+const cadence=Object.freeze({
+ "actor-01":[3.17,4.62,2.78,5.11],
+ "actor-02":[4.18,2.91,4.79,3.32],
+ "actor-03":[2.94,5.02,3.77,4.21]
+});
+export function partnerGazeYaw(position,rotation,target){
+ if(!Array.isArray(position)||!Array.isArray(target)||![position[0],position[2],target[0],target[2],rotation].every(Number.isFinite))return 0;
+ const x=target[0]-position[0],z=target[2]-position[2];
+ if(Math.hypot(x,z)<.001)return 0;
+ const angle=Math.atan2(x,z)-rotation;
+ const local=Math.atan2(Math.sin(angle),Math.cos(angle));
+ // The eyes cannot look behind the head; full turns belong to the body rig.
+ return Math.abs(local)>Math.PI/2?0:clamp(local,-.24,.24);
+}
+export function eyePerformance({seconds=0,role="A",id="actor-02",direction="neutral",speaking=false,animate=true,attention=0,targetYaw=0}={}){
+ const t=clamp(seconds,0,480),offset=(role==="B"?.83:0)+(id==="actor-03"?.42:0);
  if(!animate)return {yaw:0,pitch:0,blink:0};
  const directionBias={neutral:0,guarded:-.045,curious:.06,uneasy:-.085,resolved:0}[direction]??0;
- const yaw=clamp(directionBias+Math.sin((t+offset)*1.21)*.055+(speaking?.018:-.025)*(role==="B"?-1:1),-.19,.19);
- const pitch=clamp(Math.sin((t+offset)*.85)*.035+(direction==="uneasy"?-.045:0),-.13,.13);
- const cycle=(t+offset+1.1)%3.8,d=cycle-2.6;
- const blink=d<0?smooth(1+d/.085):smooth(1-d/.16);
+ const focus=clamp(attention,0,1),target=clamp(targetYaw,-.24,.24);
+ // A subtle drifting baseline and eased, intermittent focus toward the partner.
+ const glance=smooth((Math.sin((t+offset)*1.37)+.55)/1.35);
+ const contact=focus*(.60+.40*glance);
+ const idleYaw=directionBias+Math.sin((t+offset)*1.21)*.045;
+ const yaw=clamp(idleYaw*(1-contact)+target*contact,-.24,.24);
+ const pitch=clamp(Math.sin((t+offset)*.85)*(.035-.015*contact)+(direction==="uneasy"?-.045:0),-.13,.13);
+ const intervals=cadence[id]??cadence["actor-02"];
+ let center=1.54+offset,blink=0,index=0;
+ // Actor- and role-specific intervals; deterministic when seeking backwards.
+ while(center<=t+.2){
+  const d=t-center,close=.075+index%3*.008,open=.13+index%2*.025;
+  blink=Math.max(blink,d<0?smooth(1+d/close):smooth(1-d/open));
+  center+=intervals[index++%intervals.length];
+ }
  return {yaw,pitch,blink};
 }
 export function lidDeltas({count,position,centers}){
