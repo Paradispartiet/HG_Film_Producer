@@ -207,6 +207,7 @@ with sync_playwright() as p:
                     assert top["method"]=="independent-skinned-upper-shell-v3"
                     assert top["underlayTriangles"]>100
                     assert top["waistbandTriangles"]>=top["recoveredWaistTriangles"]>0,top
+                    assert top["recoveredShoulderTriangles"]>0,top
                     page.screenshot(path=str(out/f"{id}-top-{style}-waist-front.png"))
                     page.locator("#angle").fill("-35")
                     page.screenshot(path=str(out/f"{id}-top-{style}-waist-left.png"))
