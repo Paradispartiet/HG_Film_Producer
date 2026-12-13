@@ -74,6 +74,11 @@ with sync_playwright() as p:
                     hair=page.evaluate("FilmWorkActorReviewInfo().hair")
                     assert hair["locks"]==(96 if style=="buzz" else 128)
                     assert hair["triangles"]==2496+hair["locks"]*16
+                    assert hair["method"]=="source-fitted-locks-v3"
+                    fit=hair["sourceFit"]
+                    assert fit["fitted"]>0.75*(fit["fitted"]+fit["fallback"]),fit
+                    assert fit["sourceTriangles"]>=100
+
                     assert pixels()!=frames[-1],style
                     page.screenshot(path=str(out/f"{id}-hair-{style}.png"))
                     front_hair=pixels()
