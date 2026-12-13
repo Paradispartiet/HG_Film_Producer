@@ -43,3 +43,7 @@ assert.throws(()=>normalizePhoneTrack({...aligned,cues:[{start:0,end:1,phoneme:"
 console.log("PASS imported phone alignment, silent gaps, offsets, mute and validation");
 
 const estimated=estimatedTrack("Mamma",e);assert.equal(estimated.method,"script-estimate-v1");assert.deepEqual(estimatePhones("skjorte"),["ʂ","u","ʈ","e"]);assert.deepEqual(normalizePhoneTrack(estimated,2),estimated);assert(estimated.cues.every(c=>c.start>=.4&&c.end<=1.3));assert.equal(recordedFace({A:{...a,phoneTrack:estimated}},2.1).visemes.A.source,"estimated-script-alignment");assert.equal(recordedFace({A:{...a,phoneTrack:estimated}},2.1).A,0);assert.throws(()=>estimatedTrack("Mamma",silent));assert.throws(()=>estimatedTrack("   ",e));console.log("PASS estimated script alignment, quiet gaps and explicit provenance");
+
+const piperTrack=normalizePhoneTrack({version:1,unit:"seconds",method:"piper-synthesis-alignment-v1",cues:[{start:.2,end:.5,phoneme:"m"},{start:.5,end:1,phoneme:"ɑ"}]},2);
+assert.equal(phonePoseAt(piperTrack,.7).source,"piper-synthesis-alignment");assert.equal(phonePoseAt(piperTrack,1.5).source,"piper-synthesis-alignment");assert.deepEqual(parsePhoneTrack(JSON.stringify(piperTrack),2),piperTrack);
+console.log("PASS native synthesis timing provenance");

@@ -5,6 +5,7 @@ fixed=os.environ.get("FILMWORK_FIXED_SAMPLE")=="1"
 spoken=os.environ.get("FILMWORK_SPOKEN_SAMPLE")=="1"
 hd=os.environ.get("FILMWORK_SAMPLE_HD")=="1"
 neural=os.environ.get("FILMWORK_SPEECH_ENGINE")=="piper"
+aligned=os.environ.get("FILMWORK_PIPER_ALIGNMENT")=="1"
 assert not neural or spoken, "Neural speech requires spoken sample"
 assert not hd or (fixed and spoken), "HD sample requires fixed spoken export"
 quality="hd" if hd else "preview"
@@ -17,6 +18,11 @@ out.mkdir(parents=True,exist_ok=True)
 if spoken:
     for role,data in speech_tracks.items(): (out/f"dialogue-{role}.wav").write_bytes(data)
     (out/"speech-manifest.json").write_text(json.dumps(speech_report,ensure_ascii=False,indent=2))
+    if aligned:
+        for role in ["A","B"]:
+            cues=[cue for line in speech_report if line["role"]==role for cue in line["phoneCues"]]
+            assert len(cues)>=6
+            (out/f"phonemes-{role}.json").write_text(json.dumps({"version":1,"unit":"seconds","method":"piper-synthesis-alignment-v1","cues":cues},ensure_ascii=False))
 base="http://127.0.0.1:4173/HG_Film_Producer/"
 # Synthetic dialogue test signal, NOT spoken words.
 def role_audio(role):
@@ -156,6 +162,30 @@ with sync_playwright() as p:
             (out/"spoken-lip-verification.json").write_text(json.dumps(lip_checks,indent=2))
             print("PASS six rendered speech poses, independent lips and continuous cast",flush=True)
         else: assert page.evaluate("FilmWorkEditorInfo().directorLast.mouthInput.A")>0
+        if aligned:
+            page.locator("#recordDialogue summary").click()
+            for role in ["A","B"]:
+                page.locator("#phoneFile"+role).set_input_files(str(out/f"phonemes-{role}.json"))
+                page.wait_for_function("r=>FilmWorkRecordedInfo()[r]?.phoneMethod==='piper-synthesis-alignment-v1'",arg=role)
+            page.locator("#saveDialogue").click()
+            expect(page.locator("#recordStatus")).to_contain_text("Dialog lagret lokalt")
+            page.reload()
+            page.wait_for_function("FilmWorkEditorInfo().directorReady && FilmWorkRecordedInfo().A?.phoneMethod==='piper-synthesis-alignment-v1' && FilmWorkRecordedInfo().B?.phoneMethod==='piper-synthesis-alignment-v1'",timeout=120000)
+            native_checks=[]
+            for line in speech_report:
+                role=line["role"];other="B" if role=="A" else "A"
+                candidates=[i/20 for i in range(math.ceil(line["speechStart"]*20),math.floor(line["speechEnd"]*20)+1)]
+                poses=page.evaluate("times=>times.map(t=>FilmWorkLipInfo(t))",candidates)
+                peak=max(range(len(poses)),key=lambda i:poses[i][role])
+                at=candidates[peak]
+                assert poses[peak][role]>.1 and poses[peak][other]==0,(line,poses[peak])
+                page.locator("#seek").fill(str(at))
+                actual=page.evaluate("FilmWorkEditorInfo().directorLast")
+                for actor in [actual,actual["partner"]]: assert actor["viseme"]["source"]=="piper-synthesis-alignment",actor["viseme"]
+                native_checks.append({"time":at,"role":role,"mouthInput":actual["mouthInput"]})
+                page.screenshot(path=str(out/f"native-phone-{len(native_checks)}.png"))
+            (out/"native-phone-verification.json").write_text(json.dumps(native_checks,indent=2))
+            print("PASS six native synthesis phoneme poses and persisted alignment tracks",flush=True)
         with page.expect_download() as subtitles:
             page.locator("#exportSrt").click()
         subtitles.value.save_as(out/"den-siste-nokkelen.srt")

@@ -43,6 +43,7 @@ on:
       - 'public/filmwork-director*.mjs'
       - 'scripts/verify_film_director*'
       - 'scripts/filmwork_sample_speech.py'
+      - 'scripts/filmwork_piper_alignment.py'
       - 'public/actors/**'
       - 'public/vendor/three-r180/**'
       - 'scripts/verify_film_studio_hub.py'
@@ -118,6 +119,7 @@ jobs:
       - run: node scripts/verify_film_director_recorded_dialogue.mjs
       - run: node scripts/verify_film_director_dialogue_library.mjs
       - run: node scripts/verify_film_director_lipsync.mjs
+      - run: python scripts/filmwork_piper_alignment.py
       - run: npm ci
       - run: npm run build:ui
       - name: Install independent media verifier
@@ -303,7 +305,7 @@ jobs:
           fi
       - name: Install pinned neural speech engine and Norwegian model
         run: |
-          pip install piper-tts==1.9.0
+          pip install 'piper-tts[alignment]==1.9.0'
           mkdir -p /tmp/filmwork-piper
           cd /tmp/filmwork-piper
           base=https://huggingface.co/rhasspy/piper-voices/resolve/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3/no/no_NO/talesyntese/medium
@@ -316,6 +318,7 @@ jobs:
           cat MODEL_CARD
           echo "FILMWORK_PIPER_MODEL=/tmp/filmwork-piper/no_NO-talesyntese-medium.onnx" >> "$GITHUB_ENV"
           echo "FILMWORK_SPEECH_ENGINE=piper" >> "$GITHUB_ENV"
+          echo "FILMWORK_PIPER_ALIGNMENT=1" >> "$GITHUB_ENV"
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - run: |

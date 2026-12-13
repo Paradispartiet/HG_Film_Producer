@@ -14,10 +14,10 @@ export function normalizePhoneTrack(raw,duration=480){
   if(!id||phoneme.length>12)throw Error("Ukjent IPA-fonem: "+phoneme.slice(0,12));
   previous=c.end;return {start:c.start,end:Math.min(c.end,duration),phoneme};
  });
- return {version:1,unit:"seconds",...(raw.method==="script-estimate-v1"?{method:"script-estimate-v1"}:{}),cues};
+ return {version:1,unit:"seconds",...(["script-estimate-v1","piper-synthesis-alignment-v1"].includes(raw.method)?{method:raw.method}:{}),cues};
 }
 export function parsePhoneTrack(text,duration){if(typeof text!=="string"||text.length>MAX_PHONE_BYTES)throw Error("Fonemfilen er for stor.");return normalizePhoneTrack(JSON.parse(text),duration);}
-const sourceFor=track=>track?.method==="script-estimate-v1"?"estimated-script-alignment":"imported-phoneme-timing";
+const sourceFor=track=>track?.method==="script-estimate-v1"?"estimated-script-alignment":track?.method==="piper-synthesis-alignment-v1"?"piper-synthesis-alignment":"imported-phoneme-timing";
 const rest=track=>({id:"rest",jaw:0,weights:[0,0,0],source:sourceFor(track)});
 const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 const mix=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*t);

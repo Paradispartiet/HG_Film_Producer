@@ -21,6 +21,7 @@ def speech_backend():
         return speak
     if backend!='piper': raise ValueError('Unknown speech engine')
     from piper_tts import PiperVoice, SynthesisConfig
+    align=os.environ.get("FILMWORK_PIPER_ALIGNMENT")=="1"
     voices={}
     for role in ('A','B'):
         path=os.environ.get('FILMWORK_PIPER_MODEL_'+role) or os.environ.get('FILMWORK_PIPER_MODEL')
@@ -28,14 +29,14 @@ def speech_backend():
         path=Path(path).resolve()
         if path not in voices:
             with path.open('rb') as model: digest=hashlib.file_digest(model,'sha256').hexdigest()
-            voices[path]=(PiperVoice.load(path),digest)
+            voices[path]=(PiperVoice.load(path,include_alignments=align),digest)
         voices[role]=(path,*voices[path])
     def speak(role,text):
         path,voice,digest=voices[role]; scale=.92 if role=='A' else .84
         b=io.BytesIO()
         with wave.open(b,'wb') as w:
-            voice.synthesize_wav(text,w,syn_config=SynthesisConfig(length_scale=scale,noise_scale=.5,noise_w_scale=.333,sentence_silence=.08))
-        return b.getvalue(), {'engine':'piper','model':path.name,'modelSha256':digest,'lengthScale':scale,'distinctModel':voices['A'][2]!=voices['B'][2]}
+            phone_alignments=voice.synthesize_wav(text,w,syn_config=SynthesisConfig(length_scale=scale,noise_scale=.5,noise_w_scale=.333,sentence_silence=.08),include_alignments=align)
+        return b.getvalue(), {'engine':'piper','model':path.name,'modelSha256':digest,'lengthScale':scale,'distinctModel':voices['A'][2]!=voices['B'][2], '_alignments':phone_alignments}
     return speak
 
 def make_speech():
@@ -50,11 +51,19 @@ def make_speech():
             tempo=min(2,max(1,len(pcm)/limit*1.04))
             pcm=decode(raw,tempo)
         provenance['fitTempo']=tempo
+        alignments=provenance.pop('_alignments',None)
+        if os.environ.get('FILMWORK_PIPER_ALIGNMENT')=='1' and not alignments: raise RuntimeError('Piper returned no phoneme sample alignments')
         peak=max(abs(v) for v in pcm)
         assert 0<len(pcm)<=limit and peak>100 and len(set(pcm))>100,(text,len(pcm),limit)
         pcm=array.array('h',(round(v*11000/peak) for v in pcm)); pos=round((start+.12)*RATE)
         tracks[role][pos:pos+len(pcm)]=pcm
-        report.append({'role':role,'text':text,'start':start,'end':end,'speechStart':pos/RATE,'speechEnd':(pos+len(pcm))/RATE,'peak':max(abs(v) for v in pcm),'voice':provenance})
+        phone_cues=[]
+        if alignments:
+            from filmwork_piper_alignment import make_cues
+            with wave.open(io.BytesIO(raw),'rb') as w: raw_frames=w.getnframes()
+            phone_cues,alignment_info=make_cues(alignments,raw_frames,pos/RATE,(pos+len(pcm))/RATE)
+            provenance['alignment']=alignment_info
+        report.append({'phoneCues':phone_cues,'role':role,'text':text,'start':start,'end':end,'speechStart':pos/RATE,'speechEnd':(pos+len(pcm))/RATE,'peak':max(abs(v) for v in pcm),'voice':provenance})
     return {r:wav_bytes(s) for r,s in tracks.items()},report
 
 def verify_speech_mix(pcm,tracks,report):
