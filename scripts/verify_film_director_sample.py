@@ -235,6 +235,16 @@ with sync_playwright() as p:
             assert all(abs(t-i/24)<.009 for i,t in enumerate(ts)),ts[:10]
             assert all(b>a for a,b in zip(ts,ts[1:]))
             (out/"frame-timestamps.json").write_text(json.dumps(ts))
+            packets=json.loads(subprocess.check_output([probe,"-v","error","-select_streams","a:0","-show_packets","-show_entries","packet=pts_time,dts_time,duration_time","-of","json",str(file)]))["packets"]
+            audio_pts=[float(p["pts_time"]) for p in packets]
+            audio_dts=[float(p["dts_time"]) for p in packets]
+            assert len(audio_pts)>=700 and len(audio_pts)<=702, len(audio_pts)
+            assert all(math.isfinite(t) for t in audio_pts+audio_dts)
+            assert all(b>a for a,b in zip(audio_pts,audio_pts[1:])), "Duplicate or reversed audio PTS"
+            assert all(b>a for a,b in zip(audio_dts,audio_dts[1:])), "Duplicate or reversed audio DTS"
+            assert all(abs(b-a-.020)<.002 for a,b in zip(audio_pts,audio_pts[1:])), "Unexpected Opus packet gap"
+            (out/"audio-packet-timestamps.json").write_text(json.dumps({"packets":packets,"count":len(packets),"strictlyIncreasing":True},indent=2))
+            print("PASS independent audio packet timeline",len(audio_pts),"packets",flush=True)
         # Real-time recorder does not guarantee 24 FPS; report actual count and rate.
         (out/"frame-rate.json").write_text(json.dumps({"frames":frame_count,"timelineSeconds":14,"effectiveFps":frame_count/14,"requestedFps":24},indent=2))
         print("SAMPLE effective FPS:",round(frame_count/14,2),"export seconds:",round(time.monotonic()-start,2),flush=True)
