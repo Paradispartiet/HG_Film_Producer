@@ -26,7 +26,10 @@ export async function renderFrameMovie({canvas,duration,preset="preview",draw,ma
   const n=960,l=pcm.getChannelData(0),r=pcm.getChannelData(1);
   for(let i=0;i<pcm.length;i+=n){check();const size=Math.min(n,pcm.length-i),data=new Float32Array(n*2);data.set(l.subarray(i,i+size),0);data.set(r.subarray(i,i+size),n);
    const f=new AudioData({format:"f32-planar",sampleRate:48000,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(i/48000*1e6),data});try{ae.encode(f);}finally{f.close();}
-   if(ae.encodeQueueSize>=64){await ae.flush();onProgress(.86+.12*Math.min(1,(i+n)/pcm.length),{phase:"audio"});await new Promise(requestAnimationFrame);}}
+   // Flushing Opus midstream can emit padding and duplicate the next packet's PTS.
+   // Drain queued input by yielding instead; flush exactly once, at end of stream.
+   while(ae.encodeQueueSize>=64){check();await new Promise(resolve=>setTimeout(resolve,10));}
+   if((i/n)%64===0||i+n>=pcm.length){onProgress(.86+.12*Math.min(1,(i+n)/pcm.length),{phase:"audio"});await new Promise(requestAnimationFrame);}}
   await ae.flush();check();onProgress(.99,{phase:"mux"});
   const data=muxWebm({width:q.width,height:q.height,fps:q.fps,duration,video,audio,opusPrivate:privateData});
   onProgress(1,{phase:"complete"});return {blob:new Blob([data],{type:"video/webm"}),extension:"webm",frames:video.length,fps:q.fps};
