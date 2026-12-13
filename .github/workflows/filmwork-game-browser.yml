@@ -45,6 +45,10 @@ on:
       - 'scripts/verify_film_room_ai*'
       - 'public/filmwork-room-ai.mjs'
       - 'public/filmwork-ai-mentor-catalog.json'
+      - 'src/ui/filmCraftLanguage.*'
+      - 'src/ui/components/ScriptChoicePanel.tsx'
+      - 'src/ui/components/PostProductionPanel.tsx'
+      - 'scripts/verify_film_craft_language.mjs'
       - 'data/film/mentor_lessons.json'
       - 'data/film/mentors.json'
       - 'data/film/knowledge_entries.json'
@@ -117,6 +121,7 @@ jobs:
       - run: node scripts/verify_film_director_ai_integration.mjs
       - run: node scripts/verify_film_room_ai.mjs
       - run: node scripts/verify_film_director_ai_review.mjs
+      - run: node scripts/verify_film_craft_language.mjs
       - run: node scripts/verify_film_director_camera.mjs
       - run: node scripts/verify_film_director_look.mjs
       - run: node scripts/verify_film_director_interaction.mjs
