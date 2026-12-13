@@ -11,6 +11,28 @@ SUPPORTED = set("a \u0251 \u00e6 \u025b e \u028c \u0259 \u0250 u \u0289 o \u0254
 REST = set("^ $ _ , . ! ? ; : - \u2026 sil sp pau".split()) | {" ", "", "\n"}
 MODIFIERS = "\u02d0\u02d1\u02c8\u02cc"
 MIN_SPEECH_COVERAGE = .95
+STRESS = "\u02c8\u02cc"
+LENGTH = "\u02d0\u02d1"
+
+
+def resolve_modifier(items, index):
+    """Approximate a prosodic marker pose using an adjacent supported phone.
+
+    Zero-sample tokens do not occupy time. Never bridge a real pause or
+    unknown positive-duration symbol. Length extends an adjacent vowel or
+    consonant; stress anticipates the next phone. This is a visual heuristic.
+    """
+    symbol = items[index][0]
+    direction = 1 if symbol in STRESS else -1
+    j = index + direction
+    while 0 <= j < len(items):
+        raw, n = items[j]
+        if not n or raw in MODIFIERS and raw:
+            j += direction
+            continue
+        phone = unicodedata.normalize("NFC", raw).translate(str.maketrans("", "", MODIFIERS))
+        return phone if phone in SUPPORTED else None
+    return None
 
 
 def make_cues(alignments, raw_frames, start, end):
@@ -24,16 +46,27 @@ def make_cues(alignments, raw_frames, start, end):
     if total <= 0 or abs(total - raw_frames) > max(512, raw_frames * .03):
         raise ValueError(f"Alignment/sample mismatch: {total} vs {raw_frames}")
     cues, unknown = [], {}
-    cursor = spoken = silence = missing = 0
-    for symbol, n in items:
+    cursor = spoken = silence = missing = modifier_samples = 0
+    modifier_counts = {}
+    for index, (symbol, n) in enumerate(items):
         a = start + (end - start) * cursor / total
         cursor += n
         b = end if cursor == total else start + (end - start) * cursor / total
         if not n:
             continue
         phone = unicodedata.normalize("NFC", symbol)
-        # Standalone stress/length markers with duration are not proven silence.
-        if phone in REST:
+        # Separate Piper prosodic tokens can carry real duration.
+        if phone and phone in MODIFIERS:
+            resolved = resolve_modifier(items, index)
+            if resolved is None:
+                missing += n
+                unknown[symbol] = unknown.get(symbol, 0) + n
+                continue
+            modifier_samples += n
+            modifier_counts[symbol] = modifier_counts.get(symbol, 0) + n
+            phone = resolved
+            spoken += n
+        elif phone in REST:
             phone = "sil"
             silence += n
         else:
@@ -51,6 +84,8 @@ def make_cues(alignments, raw_frames, start, end):
     return cues, {"coverage": (spoken + silence) / total,
                   "speechCoverage": speech_coverage, "speechSamples": spoken,
                   "silenceSamples": silence, "unknownSpeechSamples": missing,
+                  "prosodyMappedSamples": modifier_samples, "prosodyMappedBySymbol": modifier_counts,
+                  "prosodyMapping": "adjacent-phone-visual-heuristic",
                   "unknownSamples": unknown, "rawSamples": raw_frames,
                   "alignmentSamples": total, "sampleMismatch": total - raw_frames,
                   "timeMapping": "global-proportional"}
@@ -91,8 +126,20 @@ if __name__ == "__main__":
             for a,b in [(-1,1),(1,1),(float('nan'),1),(0,float('inf'))]:
                 with self.subTest(a=a,b=b), self.assertRaises(ValueError):
                     make_cues(seq(("m",1000)),1000,a,b)
-        def test_standalone_modifier_not_silence(self):
-            with self.assertRaises(ValueError): make_cues(seq(("m",900),("\u02d0",100)),1000,0,1)
+        def test_prosody_tokens_with_duration(self):
+            c,r = make_cues(seq(("\u02c8",1536),("m",4096),("a",6656),("\u02d0",1792)),14080,0,1)
+            self.assertEqual([x["phoneme"] for x in c],["m","m","a","a"])
+            self.assertEqual(r["prosodyMappedSamples"],3328)
+            self.assertEqual(r["speechCoverage"],1)
+            self.assertEqual(r["silenceSamples"],0)
+        def test_orphan_modifier_not_silence(self):
+            with self.assertRaises(ValueError): make_cues(seq(("m",800),("_",100),("\u02d0",100)),1000,0,1)
+        def test_stress_does_not_cross_pause(self):
+            with self.assertRaises(ValueError): make_cues(seq(("\u02c8",100),("_",100),("a",800)),1000,0,1)
+        def test_modifier_resolves_across_zero_padding(self):
+            c,r = make_cues(seq(("\u02c8",100),("_",0),("a",900)),1000,0,1)
+            self.assertEqual(c[0]["phoneme"],"a")
+            self.assertEqual(r["prosodyMappedSamples"],100)
         def test_zero_count_unknown_ignored(self):
             _,r = make_cues(seq(("m",1000),("?unknown",0)),1000,0,1)
             self.assertEqual(r["unknownSamples"],{})
