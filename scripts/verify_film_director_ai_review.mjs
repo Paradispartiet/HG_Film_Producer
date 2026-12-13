@@ -20,3 +20,9 @@ function checks(factory,mentorFactory,analysisFactory,catalog){
  return out;
 }
 for(const c of checks(createStudioReview,createFilmMentor,createFilmAnalysis,catalog)){assert.ok(c.pass,c.name+': '+c.error);console.log('PASS '+c.name);}
+
+// Ensure the bundled teaching catalog cannot silently drift from the source files.
+for(const [key,name] of Object.entries({lessons:'mentor_lessons',mentors:'mentors',knowledge:'knowledge_entries',techniques:'techniques',films:'films'})){
+ assert.deepEqual(catalog[key],JSON.parse(readFileSync(new URL('../data/film/'+name+'.json',import.meta.url),'utf8')), 'Stale mentor catalog: '+name);
+ console.log('PASS catalog matches source '+name);
+}
