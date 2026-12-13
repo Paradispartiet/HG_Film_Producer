@@ -91,6 +91,23 @@ with sync_playwright() as p:
                     assert page.evaluate("FilmWorkActorReviewInfo().beard.morphChannels")==9
                     assert pixels()!=frames[-1],style
                     page.screenshot(path=str(out/f"{id}-beard-{style}.png"))
+                    if style=="stubble":
+                        state=page.evaluate("FilmWorkActorReviewInfo().beard")
+                        assert state["method"]=="skin-attached-stubble-v1" and state["triangles"]==0 and state["surfaceVertices"]>=30,state
+                        page.locator("#beardColor").select_option("blond")
+                        assert pixels()!=frames[-1]
+                        page.locator("#beardColor").select_option("brown")
+                        for angle in ["-35","35","60"]:
+                            page.locator("#angle").fill(angle)
+                            page.screenshot(path=str(out/f"{id}-stubble-angle-{angle}.png"))
+                        page.locator("#angle").fill("0")
+                        page.locator("#mouth").fill("0.8")
+                        assert abs(page.evaluate("FilmWorkActorReviewInfo().mouth[0]")-.8)<.001
+                        page.screenshot(path=str(out/f"{id}-stubble-speaking.png"))
+                        page.locator("#mouth").fill("0")
+                        page.locator("#beardStyle").select_option("none")
+                        assert pixels()==frames[-1],"Skin-attached stubble must restore exact original face"
+
                 page.locator("#mouth").fill("0.8")
                 page.locator("#expression").select_option("smile")
                 page.screenshot(path=str(out/f"{id}-beard-speaking.png"))
