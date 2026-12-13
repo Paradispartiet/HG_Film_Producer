@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {GESTURES,gesturePose,microPerformance,applyGesture,restoreGesture} from "../public/filmwork-actor-gesture.mjs";
+import {GESTURES,gesturePose,microPerformance,headAccent,applyGesture,restoreGesture} from "../public/filmwork-actor-gesture.mjs";
 const cue=id=>({id,local:1.2,duration:4,intensity:.8});
 for(const g of GESTURES){
  const p=gesturePose(cue(g.id));
@@ -46,3 +46,38 @@ const combined=bone.quaternion.v;
 applyGesture(rig,cue("listen"),"hold",opts);assert.equal(bone.quaternion.v,combined);
 restoreGesture(rig);assert.equal(bone.quaternion.v,.2);
 console.log("PASS "+samples+" individual micro-acting samples, gait isolation, bounds and pose restoration");
+
+let transitionSamples=0;
+for(const id of ["actor-02","actor-03"])for(const role of ["A","B"])for(const motion of ["walk","run","wave"]){
+ const opts={seconds:1.37,id,role,attention:.85,animate:true};
+ const idle=microPerformance(opts),head=headAccent(opts);
+ assert.deepEqual(microPerformance({...opts,motion,motionBlend:0}),idle);
+ assert.deepEqual(headAccent({...opts,motion,motionBlend:0}),head);
+ let previous={...idle,...head};
+ for(let i=0;i<=100;i++){
+  const motionBlend=i/100,params={...opts,motion,motionBlend};
+  const p={...microPerformance(params),...headAccent(params)};
+  assert.deepEqual(p,{...microPerformance(params),...headAccent(params)});
+  for(const name of Object.keys(previous)){
+   const v=p[name]||[0,0,0];
+   assert(v.every((x,k)=>Number.isFinite(x)&&Math.abs(x-previous[name][k])<.001));
+  }
+  previous=p;transitionSamples++;
+ }
+ assert.deepEqual(microPerformance({...opts,motion,motionBlend:1}),{});
+ assert.deepEqual(headAccent({...opts,motion,motionBlend:1}),{});
+}
+let accents=0;
+for(const id of ["actor-02","actor-03"])for(const role of ["A","B"]){
+ let prev=null;
+ for(let i=0;i<=840;i++){
+  const t=i/60,attention=Math.sin(Math.PI*t/14)**2,opts={seconds:t,id,role,attention};
+  const a=headAccent(opts).head||[0,0,0];
+  assert(a.every(v=>Number.isFinite(v)&&Math.abs(v)<=.0271));
+  if(prev)assert(a.every((v,k)=>Math.abs(v-prev[k])<.002));
+  prev=a;accents++;
+ }
+}
+assert.deepEqual(headAccent({seconds:2,attention:0}),{});
+assert.deepEqual(headAccent({seconds:2,attention:1,animate:false}),{});
+console.log("PASS "+transitionSamples+" locomotion transition samples and "+accents+" conversation head accent samples");
