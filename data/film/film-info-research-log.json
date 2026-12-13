@@ -15263,6 +15263,79 @@
         "https://tv.apple.com/no/movie/f1-the-movie/umc.cmc.3t6dvnnr87zwd4wmvpdx5came?ctx_agid=d386f2c0&l=nb"
       ],
       "note": "14.7 Norwegian Apple TV indexed title page (crawled two days earlier) explicitly lists a subscription trial then NOK 119/month. Register as paid subscription only; no free or subtitle promotion."
+    },
+    {
+      "id": "scenario_american_splendor_2003",
+      "outcome": "subscription",
+      "urls": [
+        "https://sofatid.no/t/film/2771",
+        "https://tvguide.vg.no/film/american-splendor",
+        "https://www.hbomax.com/movie/1ca82c2d-a897-4ad2-84c7-b672c442edf3"
+      ],
+      "note": "14.8 Two Norway guides report HBO Max/Strim. Global provider page says unavailable in country; Norway-specific endpoint could not be retrieved. This is a reported subscription, not a verified direct Norwegian route. Retain mismatch for review.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_elephant_2003",
+      "outcome": "subscription",
+      "urls": [
+        "https://filmsok.no/film/elephant-2003/",
+        "https://sofatid.no/t/film/1807",
+        "https://tvguide.vg.no/program/elephant"
+      ],
+      "note": "14.8 Three Norwegian guides corroborate HBO Max/Strim, but Norwegian direct provider endpoint could not be retrieved. Keep mismatch; no direct entitlement verified.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_the_house_that_jack_built_2018",
+      "outcome": "conflict",
+      "urls": [
+        "https://www.netflix.com/no/title/81001406",
+        "https://qr.netflix.com/no/title/81001406",
+        "https://sofatid.no/t/film/398173",
+        "https://filmsok.no/film/the-house-that-jack-built-2018/"
+      ],
+      "note": "14.8 Indexed Netflix Norway explicitly says unavailable despite regional guide subscription claims; source snapshots have different dates. English original audio and Norwegian subtitles are edition metadata only. Registered Netflix catalogue-only, not an active subscription. Other subscriptions remain unresolved.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_coda_2021",
+      "outcome": "subscription",
+      "urls": [
+        "https://sofatid.no/t/film/776503",
+        "https://tvguide.vg.no/film/coda",
+        "https://viaplay.no/store/coda-2021",
+        "https://tv.apple.com/no/movie/coda/umc.cmc.3hqkbis4othcpslua41ljnjqu"
+      ],
+      "note": "14.8 Regional guides report Viaplay/Strim subscription; direct Viaplay store lists 106 min and Nordic subtitles but no unambiguous active title transaction or subscription entitlement. Apple Norway lists 111 min, English audio and Norwegian SDH; added English catalogue metadata to existing Apple offer only. No active subscription promoted.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_one_battle_after_another_2025",
+      "outcome": "subscription",
+      "urls": [
+        "https://sofatid.no/t/film/1054867",
+        "https://tvguide.vg.no/film/one-battle-after-another",
+        "https://www.hbomax.com/no/en/movie/bebe611d-8178-481a-a4f2-de743b5b135a",
+        "https://www.hbomax.com/no/en/movie/711f5d63-3baa-4dd2-8eec-a73a91e48536"
+      ],
+      "note": "14.8 Two Norway guides report HBO Max/Strim; main HBO Max Norway URL renders US dollar plans and US rating, while ASL version explicitly unavailable. Norway-specific entitlement not established; retain mismatch, distinguish versions.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
     }
   ]
 }
