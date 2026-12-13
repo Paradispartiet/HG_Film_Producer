@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {visemeDeltas,VISEME_CHANNELS} from "../public/filmwork-actor-viseme-data.mjs";
 import {detailGarment} from "../public/filmwork-actor-garment-detail.mjs";
 import {garmentAppearance,garmentTexture,GARMENT_COLORS,GARMENT_MATERIALS} from "../public/filmwork-actor-garment-appearance.mjs";
-import {garmentMesh,TOP_STYLES,lowerGarmentMesh,TROUSER_STYLES,SHOE_STYLES} from "../public/filmwork-actor-garment-data.mjs";
+import {garmentMesh,tailoredOffset,TOP_STYLES,lowerGarmentMesh,TROUSER_STYLES,SHOE_STYLES} from "../public/filmwork-actor-garment-data.mjs";
 import {beardRegions,beardMesh,beardDetail,BEARD_STYLES} from "../public/filmwork-actor-beard-data.mjs";
 import {hairMesh,scalpFit,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
 import {expressionDeltas,expressionWeights,EXPRESSIONS,directedExpression} from "../public/filmwork-actor-expression-data.mjs";
@@ -65,3 +65,35 @@ for(const name of Object.keys(EXPRESSIONS)){assert.deepEqual(expressionWeights(n
 assert.deepEqual(expressionWeights("unknown",1),[0,0,0,0]);assert.deepEqual(expressionWeights("smile",2),expressionWeights("smile",1));assert.deepEqual(expressionWeights("fear",NaN),[0,0,0,0]);assert.deepEqual(directedExpression("uneasy"),["fear",.55]);console.log("PASS independent bounded expression presets");
 
 for(const kind of ["top","trousers","shoes"])for(const palette of FABRICS)for(const color of GARMENT_COLORS)for(const material of GARMENT_MATERIALS){const a=garmentAppearance(kind,palette.id,color.id,material.id,.83);assert.equal(a.hex,color.hex??palette[kind]);assert.equal(a.roughness,material.roughness??.83);assert.equal(a.bump,material.bump??0);assert.deepEqual(a,garmentAppearance(kind,palette.id,color.id,material.id,.83));}for(const material of GARMENT_MATERIALS){const t=garmentTexture(material.id);if(material.bump){assert.equal(t.data.length,4096);assert.deepEqual(t,garmentTexture(material.id));}else assert.equal(t,null);}console.log("PASS independent appearance and deterministic texture data");
+
+const styleGroups={top:["shirt","sweater","jacket"],trousers:["straight","denim","wide"],shoes:["trainer","formal","boot"]};
+let tailoringSamples=0;
+for(const [kind,styles] of Object.entries(styleGroups))for(const style of styles){
+ for(let i=0;i<=100;i++)for(const x of [0,.05,.15,.25,.35]){
+  const y=i/100,z=.1;
+  const d=tailoredOffset(kind,style,{x,y,z});
+  assert(Number.isFinite(d)&&d>=.003&&d<=.03,{kind,style,x,y,d});
+  assert(Math.abs(d-tailoredOffset(kind,style,{x:-x,y,z}))<.0025);
+  if(i>0){
+   const prev=tailoredOffset(kind,style,{x,y:(i-1)/100,z});
+   assert(Math.abs(d-prev)<.003,{kind,style,x,y,d,prev});
+  }
+  tailoringSamples++;
+ }
+}
+const offset=(kind,style,y,x=0)=>tailoredOffset(kind,style,{x,y,z:.1});
+assert(offset("top","jacket",.80)>offset("top","jacket",.64));
+assert(offset("top","jacket",.80)>offset("top","jacket",.80,.35));
+assert(offset("top","shirt",.60)<offset("top","shirt",.70));
+assert(offset("trousers","wide",.08)>offset("trousers","wide",.40));
+assert(offset("trousers","denim",.08)<offset("trousers","denim",.40));
+assert(offset("shoes","boot",.10)>offset("shoes","boot",.05));
+assert.throws(()=>tailoredOffset("top","jacket",{x:NaN,y:0,z:0}));
+assert.throws(()=>tailoredOffset("top","invalid",{x:0,y:0,z:0}));
+for(const material of ["cotton","wool","denim","leather"]){
+ const t=garmentTexture(material),values=[];
+ assert.equal(t.data.length,4096);
+ for(let i=0;i<t.data.length;i+=4){assert.equal(t.data[i],t.data[i+1]);assert.equal(t.data[i],t.data[i+2]);assert.equal(t.data[i+3],255);values.push(t.data[i]);}
+ assert(Math.max(...values)-Math.min(...values)>10);
+}
+console.log("PASS "+tailoringSamples+" bounded style-specific tailoring samples and fabric grain checks");
