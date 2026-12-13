@@ -73,8 +73,11 @@ with sync_playwright() as p:
                     assert page.evaluate("FilmWorkActorReviewInfo().hair.style")==style
                     hair=page.evaluate("FilmWorkActorReviewInfo().hair")
                     assert hair["locks"]==(96 if style=="buzz" else 128)
-                    assert hair["triangles"]==2496+hair["locks"]*16
-                    assert hair["method"]=="source-fitted-locks-v3"
+                    layer=hair["layer"]
+                    assert layer["strands"]==hair["locks"]*(4 if style=="buzz" else 6)
+                    assert layer["strandTriangles"]==layer["strands"]*16
+                    assert hair["triangles"]==2496+hair["locks"]*16+layer["strandTriangles"]
+                    assert hair["method"]=="source-fitted-strand-layers-v4"
                     fit=hair["sourceFit"]
                     assert fit["fitted"]>0.75*(fit["fitted"]+fit["fallback"]),fit
                     assert fit["sourceTriangles"]>=100
