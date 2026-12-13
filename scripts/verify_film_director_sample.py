@@ -150,7 +150,8 @@ with sync_playwright() as p:
                 assert max(x[other] for x in samples)<.04,line
                 peak=max(range(len(samples)),key=lambda i:samples[i][line["role"]])
                 at=round(round((line["speechStart"]+(line["speechEnd"]-line["speechStart"])*(peak+.5)/12)/.05)*.05,2)
-                page.locator("#seek").fill(str(at))
+                page.locator("#seek").fill(format(at, ".2f").rstrip("0").rstrip("."))
+                assert abs(float(page.locator("#seek").input_value())-at)<1e-7, at
                 actual=page.evaluate("FilmWorkEditorInfo().directorLast")
                 for role,actor in [("A",actual),("B",actual["partner"])]:
                     assert actor["viseme"]["source"]=="recorded-spectral-proxy",(at,role,actor["viseme"])
@@ -179,7 +180,8 @@ with sync_playwright() as p:
                 peak=max(range(len(poses)),key=lambda i:poses[i][role])
                 at=candidates[peak]
                 assert poses[peak][role]>.1 and poses[peak][other]==0,(line,poses[peak])
-                page.locator("#seek").fill(str(at))
+                page.locator("#seek").fill(format(at, ".2f").rstrip("0").rstrip("."))
+                assert abs(float(page.locator("#seek").input_value())-at)<1e-7, at
                 actual=page.evaluate("FilmWorkEditorInfo().directorLast")
                 for actor in [actual,actual["partner"]]: assert actor["viseme"]["source"]=="piper-synthesis-alignment",actor["viseme"]
                 native_checks.append({"time":at,"role":role,"mouthInput":actual["mouthInput"]})
