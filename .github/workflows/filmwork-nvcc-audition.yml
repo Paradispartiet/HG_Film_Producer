@@ -1,0 +1,52 @@
+name: FilmWork NVCC voice audition
+on:
+  push:
+    branches:
+      - filmwork-rc14-9-voice-identity
+    paths:
+      - '.github/workflows/filmwork-nvcc-audition.yml'
+      - 'scripts/verify_filmwork_nvcc_voices.py'
+      - 'scripts/verify_filmwork_speaker_selection.py'
+      - 'scripts/filmwork_sample_speech.py'
+      - 'scripts/filmwork_piper_alignment.py'
+permissions:
+  contents: read
+jobs:
+  audition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify speaker selection and alignment regression
+        run: |
+          python scripts/verify_filmwork_speaker_selection.py
+          python scripts/filmwork_piper_alignment.py
+      - name: Install pinned engine and experimental voice
+        run: |
+          python -m pip install 'piper-tts[alignment]==1.9.0'
+          mkdir -p /tmp/filmwork-nvcc
+          cd /tmp/filmwork-nvcc
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/7c89b592e94392a56c789bd35a860fec66a6583f/no/no_NO/nvcc/medium
+          for file in no_NO-nvcc-medium.onnx no_NO-nvcc-medium.onnx.json MODEL_CARD; do
+            curl --fail --location --retry 3 --max-time 180 "$base/$file" -o "$file"
+          done
+          echo '56324c58437c9946fcaaf345a85bac62  no_NO-nvcc-medium.onnx' | md5sum -c -
+          echo 'd831a4a7431ab0d290b74e5e30a266c6  no_NO-nvcc-medium.onnx.json' | md5sum -c -
+          echo 'f362ee42574a623299481ef4f28d0fa5  MODEL_CARD' | md5sum -c -
+          cat MODEL_CARD
+          echo 'FILMWORK_NVCC_MODEL=/tmp/filmwork-nvcc/no_NO-nvcc-medium.onnx' >> "$GITHUB_ENV"
+      - name: Generate and verify twenty voice samples
+        run: |
+          mkdir -p filmwork-nvcc-audition
+          cp /tmp/filmwork-nvcc/MODEL_CARD filmwork-nvcc-audition/
+          python scripts/verify_filmwork_nvcc_voices.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: filmwork-nvcc-audition
+          path: filmwork-nvcc-audition/
+          retention-days: 14
+          if-no-files-found: ignore
