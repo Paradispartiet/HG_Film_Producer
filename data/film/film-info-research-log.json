@@ -15241,6 +15241,28 @@
         "https://commons.wikimedia.org/wiki/File:Uncle_Josh_at_the_moving_picture_show.webm"
       ],
       "note": "13.1 direct archive description retrieved 2026-12-13. Exact Commons file description identifies American silent short, 1902, 2:22; source Library of Congress digital ID edmp.1917. No intertitle language specified. Existing access classification retained; no authenticated playback or new territorial rights determination."
+    },
+    {
+      "id": "scenario_soul_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "subscription",
+      "urls": [
+        "https://www.disneyplus.com/nb-no/browse/entity-5f055dc5-cc07-43f2-839e-bf073b16a823",
+        "https://sofatid.no/t/film/508442",
+        "https://tvguide.vg.no/film/soul"
+      ],
+      "note": "14.7 Norwegian provider catalogue and two regional guides support a registered Disney+ subscription reference, not verified playback. No free or subtitle promotion."
+    },
+    {
+      "id": "scenario_f1_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "subscription",
+      "urls": [
+        "https://tv.apple.com/no/movie/f1-the-movie/umc.cmc.3t6dvnnr87zwd4wmvpdx5came?ctx_agid=d386f2c0&l=nb"
+      ],
+      "note": "14.7 Norwegian Apple TV indexed title page (crawled two days earlier) explicitly lists a subscription trial then NOK 119/month. Register as paid subscription only; no free or subtitle promotion."
     }
   ]
 }
