@@ -13,6 +13,11 @@ on:
       - 'public/filmwork-director-frame-export.mjs'
       - 'public/filmwork-director-webm.mjs'
       - 'scripts/verify_film_director_frame_export.mjs'
+      - 'public/filmwork-actor-eye-performance.mjs'
+      - 'public/filmwork-actor-conversation.mjs'
+      - 'public/filmwork-actor-extra-cast.mjs'
+      - 'public/filmwork-actor3d.mjs'
+      - 'scripts/verify_film_actor_attention.mjs'
 permissions:
   contents: read
 jobs:
@@ -61,6 +66,8 @@ jobs:
           cache: npm
       - name: Verify fixed export and Opus timestamp regressions
         run: node scripts/verify_film_director_frame_export.mjs
+      - name: Verify actor gaze and dialogue reactions
+        run: node scripts/verify_film_actor_attention.mjs
       - run: npm ci
       - run: npm run build:ui
       - name: Install preview film dependencies
