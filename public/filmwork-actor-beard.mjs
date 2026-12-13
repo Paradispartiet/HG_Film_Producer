@@ -1,22 +1,23 @@
 import * as THREE from "three";
-import {BEARD_STYLES,beardStyle,beardRegions,beardMesh} from "./filmwork-actor-beard-data.mjs";
+import {BEARD_STYLES,beardStyle,beardRegions,beardMesh,beardDetail} from "./filmwork-actor-beard-data.mjs";
 import {hairColor} from "./filmwork-actor-hair-data.mjs";
 export function prepareCandidateBeard(mesh,indices){
  const source=mesh.geometry,p=source.getAttribute("position"),n=source.getAttribute("normal");
  const regions=beardRegions({count:p.count,position:(i,k)=>p.getComponent(i,k),normal:(i,k)=>n.getComponent(i,k),indices});
- const material=new THREE.MeshStandardMaterial({roughness:1,metalness:0,vertexColors:true,side:THREE.DoubleSide});
+ const material=new THREE.MeshStandardMaterial({roughness:.84,metalness:0,vertexColors:true,side:THREE.DoubleSide});
  const items=new Map(),names=Object.keys(mesh.morphTargetDictionary);
  for(const option of BEARD_STYLES){
   const d=beardMesh(regions,option.id);if(!d)continue;
+  const detail=beardDetail(d);
   const g=new THREE.BufferGeometry();
   for(const key of ["position","normal","skinIndex","skinWeight"]){
    const a=source.getAttribute(key),arr=new a.array.constructor(d.vertices.length*a.itemSize);
    d.vertices.forEach((v,i)=>{for(let k=0;k<a.itemSize;k++)arr[i*a.itemSize+k]=a.array[v*a.itemSize+k];});
-   if(key==="position")d.vertices.forEach((v,i)=>{const scale=d.length*(.8+.2*Math.sin(v*12.9898)**2);for(let k=0;k<3;k++)arr[i*3+k]+=n.getComponent(v,k)*scale;});
+   if(key==="position")d.vertices.forEach((v,i)=>{const scale=detail.lengths[i];for(let k=0;k<3;k++)arr[i*3+k]+=n.getComponent(v,k)*scale;});
    g.setAttribute(key,new THREE.BufferAttribute(arr,a.itemSize,a.normalized));
   }
-  const colors=[];for(const v of d.vertices){const c=.68+.32*Math.sin(v*78.233)**2;colors.push(c,c,c);}
-  g.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));g.setIndex(d.indices);
+  const colors=[];for(const c of detail.shades)colors.push(c,c,c);
+  g.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));g.setIndex(d.indices);g.userData.featheredVertices=detail.boundary;
   g.morphTargetsRelative=source.morphTargetsRelative;
   for(const key of ["position","normal"])g.morphAttributes[key]=source.morphAttributes[key].map(a=>{const arr=new Float32Array(d.vertices.length*3);d.vertices.forEach((v,i)=>{for(let k=0;k<3;k++)arr[i*3+k]=a.getComponent(v,k);});const out=new THREE.BufferAttribute(arr,3);out.name=a.name;return out;});
   const beard=new THREE.SkinnedMesh(g,material);beard.name="FilmWork.beard."+option.id;beard.bind(mesh.skeleton,mesh.bindMatrix.clone());beard.frustumCulled=false;beard.visible=false;beard.castShadow=false;beard.receiveShadow=true;
@@ -25,5 +26,5 @@ export function prepareCandidateBeard(mesh,indices){
  }
  let selected="none",palette="brown";
  function sync(){const beard=items.get(selected);if(!beard)return;for(const name of names)beard.morphTargetInfluences[beard.morphTargetDictionary[name]]=mesh.morphTargetInfluences[mesh.morphTargetDictionary[name]];}
- return {set(style,color){selected=beardStyle(style).id;palette=hairColor(color).id;material.color.setHex(hairColor(palette).hex);for(const [id,beard] of items)beard.visible=id===selected;sync();},sync,info:()=>({style:selected,color:palette,triangles:(items.get(selected)?.geometry.index.count||0)/3,morphChannels:names.length,method:"skinned-facial-hair-v1"})};
+ return {set(style,color){selected=beardStyle(style).id;palette=hairColor(color).id;material.color.setHex(hairColor(palette).hex);for(const [id,beard] of items)beard.visible=id===selected;sync();},sync,info:()=>({style:selected,color:palette,triangles:(items.get(selected)?.geometry.index.count||0)/3,morphChannels:names.length,featheredVertices:items.get(selected)?.geometry.userData.featheredVertices||0,method:"skinned-facial-hair-v1"})};
 }
