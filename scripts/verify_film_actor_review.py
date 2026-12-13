@@ -76,6 +76,14 @@ with sync_playwright() as p:
                     assert hair["triangles"]==2496+hair["locks"]*16
                     assert pixels()!=frames[-1],style
                     page.screenshot(path=str(out/f"{id}-hair-{style}.png"))
+                    front_hair=pixels()
+                    for angle in ["-35","60"]:
+                        page.locator("#angle").fill(angle)
+                        assert pixels()!=front_hair
+                        page.screenshot(path=str(out/f"{id}-hair-{style}-angle-{angle}.png"))
+                    page.locator("#angle").fill("0")
+                    assert pixels()==front_hair,"Hair camera reset must be deterministic"
+
                 page.locator("#angle").fill("60")
                 page.screenshot(path=str(out/f"{id}-hair-nape-side.png"))
                 page.locator("#angle").fill("0")
