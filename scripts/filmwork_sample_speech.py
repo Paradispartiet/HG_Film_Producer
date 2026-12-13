@@ -31,26 +31,56 @@ def speech_backend():
             with path.open('rb') as model: digest=hashlib.file_digest(model,'sha256').hexdigest()
             voices[path]=(PiperVoice.load(path,include_alignments=align),digest)
         voices[role]=(path,*voices[path])
-    def speak(role,text):
-        path,voice,digest=voices[role]; scale=.92 if role=='A' else .84
+    def speak(role,text,length_scale=None):
+        path,voice,digest=voices[role]; scale=length_scale if length_scale is not None else (.92 if role=='A' else .84)
         b=io.BytesIO()
         with wave.open(b,'wb') as w:
             phone_alignments=voice.synthesize_wav(text,w,syn_config=SynthesisConfig(length_scale=scale,noise_scale=.5,noise_w_scale=.333,sentence_silence=.08),include_alignments=align)
         return b.getvalue(), {'engine':'piper','model':path.name,'modelSha256':digest,'lengthScale':scale,'distinctModel':voices['A'][2]!=voices['B'][2], '_alignments':phone_alignments}
     return speak
 
+def fit_speech(speak, decode, role, text, limit, require_alignment=False):
+    """Prefer native synthesis timing; never time-stretch aligned speech."""
+    if limit <= 0:
+        raise ValueError('Invalid dialogue window')
+    raw, provenance = speak(role, text)
+    pcm = decode(raw)
+    attempts = 1
+    if not len(pcm):
+        raise ValueError('Empty synthesized speech')
+    if provenance.get('engine') == 'piper':
+        while len(pcm) > limit and attempts < 4:
+            old_scale = provenance['lengthScale']
+            scale = max(.70, old_scale * min(.94, limit / len(pcm) * .97))
+            if scale >= old_scale - .0001:
+                break
+            raw, provenance = speak(role, text, length_scale=scale)
+            pcm = decode(raw)
+            attempts += 1
+            if not len(pcm):
+                raise ValueError('Empty synthesized speech')
+    tempo = 1
+    if len(pcm) > limit:
+        if require_alignment:
+            raise ValueError(f'Native speech exceeds dialogue window for {role}: {len(pcm)} > {limit}; extend the shot or change the script')
+        tempo = min(2, max(1, len(pcm) / limit * 1.04))
+        pcm = decode(raw, tempo)
+    if not 0 < len(pcm) <= limit:
+        raise ValueError('Speech does not fit dialogue window')
+    provenance.update(fitTempo=tempo, synthesisAttempts=attempts,
+                      fitMethod='native-synthesis' if tempo == 1 else 'atempo-approximate')
+    return raw, pcm, provenance
+
 def make_speech():
     speak=speech_backend()
     tracks={r:array.array('h',[0])*(RATE*14) for r in ('A','B')}; report=[]
     for role,start,end,text in LINES:
-        raw,provenance=speak(role,text)
         def decode(data,tempo=1):
-            return array.array('h',subprocess.check_output(['ffmpeg','-v','error','-i','pipe:0','-af',f'atempo={tempo}','-ac','1','-ar',str(RATE),'-f','s16le','pipe:1'],input=data))
-        pcm=decode(raw); limit=int((end-start-.24)*RATE); tempo=1
-        if len(pcm)>limit:
-            tempo=min(2,max(1,len(pcm)/limit*1.04))
-            pcm=decode(raw,tempo)
-        provenance['fitTempo']=tempo
+            filters=['-af',f'atempo={tempo}'] if tempo != 1 else []
+            return array.array('h',subprocess.check_output(['ffmpeg','-v','error','-i','pipe:0',*filters,'-ac','1','-ar',str(RATE),'-f','s16le','pipe:1'],input=data))
+        limit=int((end-start-.24)*RATE)
+        raw,pcm,provenance=fit_speech(speak,decode,role,text,limit,
+            require_alignment=os.environ.get('FILMWORK_PIPER_ALIGNMENT')=='1')
         alignments=provenance.pop('_alignments',None)
         if os.environ.get('FILMWORK_PIPER_ALIGNMENT')=='1' and not alignments: raise RuntimeError('Piper returned no phoneme sample alignments')
         peak=max(abs(v) for v in pcm)
