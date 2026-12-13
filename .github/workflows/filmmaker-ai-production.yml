@@ -26,12 +26,21 @@ jobs:
           python-version: '3.12'
       - run: npm ci
       - run: npm run build:ui
-      - run: |
+      - name: Restrict ephemeral CI package installation to signed Ubuntu sources
+        run: |
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          # Third-party Microsoft repository returned HTTP 403. Neither the
+          # independent media verifier nor browser dependencies require it.
+          # Preserve normal Ubuntu package-signature verification.
+          printf '%s\n' 'Dir::Etc::sourcelist "/etc/apt/sources.list.d/ubuntu.sources";' 'Dir::Etc::sourceparts "-";' | sudo tee /etc/apt/apt.conf.d/99filmwork-ci-ubuntu-only >/dev/null
+      - name: Install independent media verifier
+        run: |
           if ! command -v ffprobe >/dev/null; then
             sudo apt-get update
             sudo apt-get install -y ffmpeg
           fi
           ffprobe -version
+          ffmpeg -version
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - name: Verify AI-adjusted film from scene to archived media
