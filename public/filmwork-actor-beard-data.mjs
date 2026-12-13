@@ -55,7 +55,7 @@ const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
 export function stubbleDensity(x,y,z,nz){
  if(![x,y,z,nz].every(Number.isFinite))return 0;
  x=Math.abs(x);
- const lipClearance=smooth((Math.hypot(x/.038,y/.013)-1)/.42);
+ const lipClearance=smooth((Math.hypot(x/.038,y/.013)-1)/.8);
  const front=smooth((z+.068)/.025)*smooth((nz+.18)/.45);
  const edge=smooth((.079-x)/.017)*smooth((y+.058)/.018)*smooth((.043-y)/.014);
  const chin=smooth((-.004-y)/.016)*smooth((.060-x)/.02);
