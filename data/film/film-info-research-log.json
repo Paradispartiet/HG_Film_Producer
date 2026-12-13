@@ -15336,6 +15336,89 @@
       "reviewedOn": "2026-12-13",
       "freeReview": "not-found",
       "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_contempt_1963",
+      "urls": [
+        "https://streama.cineasterna.se/film/foraktet/",
+        "https://sofatid.no/t/film/266",
+        "https://watchany.stream/movie/266-contempt",
+        "https://cineasterna-com.gitbook.io/cineast-no/sporsmal-og-svar"
+      ],
+      "note": "14.9 Swedish Cineasterna direct title confirms French language, 103 min, 48h free library lending in Sweden. Two regional guides list Norway but disagree about free versus subscription. Provider's Norway FAQ says catalogue can vary locally due to rights. Record Swedish catalogue-only; no verified Norwegian loan.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted source review on 2026-12-13; Norwegian free playback or loan not established."
+    },
+    {
+      "id": "scenario_slacker_1990",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0SP4VMED4DZY6P8S5ULS1RUNSH",
+        "https://watch.plex.tv/no/movie/slacker"
+      ],
+      "note": "14.9 Prime Video localized page confirms matching director/cast, English audio and CC and HBO Max trial. Film listed as 1991, 100 min; original film identity 1990 retained. Trial excluded from free; Plex lists third-party free providers but geographic entitlement not confirmed.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted source review on 2026-12-13; Norwegian free playback or loan not established."
+    },
+    {
+      "id": "scenario_hoop_dreams_1994",
+      "urls": [
+        "https://www.criterion.com/films/906",
+        "https://www.criterionchannel.com/films/pWp0x3ZW/hoop-dreams",
+        "https://www.criterionchannel.com/sundance-favorites/videos/hoop-dreams"
+      ],
+      "note": "14.9 Criterion disc edition lists English, 172 min and English SDH. Criterion Channel lists 172-minute subscription film and trial; not proof of Norwegian free access. Register disc metadata only.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted source review on 2026-12-13; Norwegian free playback or loan not established."
+    },
+    {
+      "id": "scenario_naked_1993",
+      "urls": [
+        "https://semerfilm.no/movie/21450",
+        "https://www.atlasflix.com/title/naked-1993",
+        "https://www.primevideo.com/-/nb/detail/0G172NGWNCTHSJK6E6T4S9MVI0",
+        "https://tvguide-web.lab.vg.no/film/naked-1"
+      ],
+      "note": "14.9 Regional guide repeats Cineasterna free lead; Atlasflix lists Norway among streaming territories without explicit provider-to-country mapping in retrieved content. Prime Video displays USD prices, VG paid offers. Direct Norwegian library title URL still not located.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted source review on 2026-12-13; Norwegian free playback or loan not established."
+    },
+    {
+      "id": "scenario_bandit_queen_1994",
+      "urls": [
+        "https://watch.plex.tv/no/movie/bandit-queen",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "14.9 Localized Plex still displays free watch in indexed result; geographic licensing is title-specific and Norwegian entitlement remains unverified. Preserve existing catalogue-only classification.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "conflict",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted source review on 2026-12-13; Norwegian free playback or loan not established."
+    },
+    {
+      "id": "scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975",
+      "urls": [
+        "https://europeanscreen.com/titles/jeanne-dielman",
+        "https://cineasterna-com.gitbook.io/cineast-no/sporsmal-og-svar"
+      ],
+      "note": "14.9 Multi-country guide shows multiple providers, but retrieved text does not reliably map a free Norwegian edition. Norwegian library provider FAQ explicitly permits local rights variation. No direct Norway title-level evidence.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted source review on 2026-12-13; Norwegian free playback or loan not established."
     }
   ]
 }
