@@ -4,7 +4,7 @@ import {visemeDeltas,VISEME_CHANNELS} from "../public/filmwork-actor-viseme-data
 import {detailGarment} from "../public/filmwork-actor-garment-detail.mjs";
 import {garmentAppearance,garmentTexture,GARMENT_COLORS,GARMENT_MATERIALS} from "../public/filmwork-actor-garment-appearance.mjs";
 import {garmentMesh,tailoredOffset,upperCoverage,TOP_STYLES,lowerGarmentMesh,TROUSER_STYLES,SHOE_STYLES} from "../public/filmwork-actor-garment-data.mjs";
-import {beardRegions,beardMesh,beardDetail,stubbleMask,stubbleDensity,BEARD_STYLES} from "../public/filmwork-actor-beard-data.mjs";
+import {beardRegions,beardMesh,beardDetail,stubbleMask,stubbleDensity,stubbleCoverage,STUBBLE_LOOK,BEARD_STYLES} from "../public/filmwork-actor-beard-data.mjs";
 import {hairMesh,scalpFit,scalpContour,sourceScalp,sourceFittedHair,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
 import {expressionDeltas,expressionWeights,EXPRESSIONS,directedExpression} from "../public/filmwork-actor-expression-data.mjs";
 import {lidDeltas,eyePerformance} from "../public/filmwork-actor-eye-performance.mjs";
@@ -157,3 +157,18 @@ assert(upperCoverage({...coverageBase,y:.875,torso:.7,other:.3}));
 assert(!upperCoverage({...coverageBase,y:.89}));
 assert(!upperCoverage({...coverageBase,y:.65,x:.23,torso:.1,upper:.4,lower:.4,other:.1,style:"shirt"}));
 console.log("PASS waist and shoulder expansion with neck and short sleeve exclusion");
+
+let pigmentSamples=0;
+for(let d=0;d<=20;d++)for(let g=0;g<=20;g++)for(let f=0;f<=20;f++){
+ const density=d/20,grain=g/20,footprint=f/5,v=stubbleCoverage(density,grain,footprint);
+ assert(v>=0&&v<=density*.7+1e-12);
+ assert.equal(stubbleCoverage(density,grain,footprint,false),0);
+ if(d)assert(v>=stubbleCoverage((d-1)/20,grain,footprint));
+ if(footprint>=STUBBLE_LOOK.fadeEnd)assert(Math.abs(v-density*(STUBBLE_LOOK.base+STUBBLE_LOOK.grain*STUBBLE_LOOK.average))<1e-12);
+ if(f)assert(Math.abs(v-stubbleCoverage(density,grain,(f-1)/5))<.13);
+ pigmentSamples++;
+}
+assert.equal(stubbleCoverage(0,1,0),0);
+assert.equal(stubbleCoverage(NaN,1,0),0);
+assert(stubbleCoverage(1,.5,4)>.4);
+console.log("PASS "+pigmentSamples+" bounded stubble pigment samples with distance-stable coverage");
