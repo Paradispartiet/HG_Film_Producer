@@ -8,7 +8,7 @@ export function mountDirectorAiPanel({host,pilot,getScene,getIndex}){
  const specialist=el('select');for(const [id,name] of [['team','Filmteamet'],['director','Regi'],['camera','Kamera'],['lighting','Lys']]){const o=el('option',name);o.value=id;specialist.append(o);}
  const input=el('textarea');input.rows=3;input.maxLength=250;input.placeholder='Gjør scenen roligere';input.style.width='100%';
  const status=el('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');const changes=el('ul');changes.style.paddingLeft='20px';
- let pending=null,receipt=null;
+ let pending=null,receipt=null,selectedIndex=null;
  function clear(){if(pending){try{pilot.discard(pending);}catch{}pending=null;}changes.replaceChildren();apply.disabled=true;discard.disabled=true;}
  function report(e){status.textContent='Ingen endring: '+(e?.message||'Ukjent feil');}
  const preview=button('Foreslå endring',()=>{
@@ -31,5 +31,5 @@ export function mountDirectorAiPanel({host,pilot,getScene,getIndex}){
  const controls=el('div');controls.className='toolbar';controls.append(preview,apply,discard,undo);
  input.addEventListener('input',clear);specialist.addEventListener('change',clear);
  host.append(heading,help,target,label('Fagassistent',specialist),label('Instruksjon',input),examples,controls,status,changes);
- return {highlight(index){target.textContent='Valgt klipp: '+(index+1);}};
+ return {highlight(index){if(selectedIndex!==null&&selectedIndex!==index&&pending){clear();status.textContent='Klippet er endret. Lag et nytt forslag.';}selectedIndex=index;target.textContent='Valgt klipp: '+(index+1);}};
 }
