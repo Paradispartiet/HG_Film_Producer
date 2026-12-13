@@ -27,6 +27,19 @@ function checks(factory,m){
  test('normalizer mismatch blocks write',()=>{const f=fixture(s=>({...copy(s),title:'changed'})),p=f.run('camera','kjør inn');throws(()=>f.p.apply(p.id),'Forslaget endrer verdier utenfor scenemodellen.');eq(f.writes(),0);});
  test('tampered preview ignored',()=>{const f=fixture(),p=f.run('camera','kjør inn');p.changes[0].after='manual';f.p.apply(p.id);eq(f.get().lines[0].cameraSetup.mode,'push');});
  test('no change',()=>eq(fixture().run('camera','følg motivet').status,'no-change'));
+ test('compound language actual three adapters',()=>{const f=fixture(),p=f.run('team','Jeg synes scenen virker kunstig. Skuespilleren beveger seg for mye, lyset er for sterkt og kameraet kommer for tett på. Jeg ønsker et mer realistisk uttrykk.');eq(p.status,'preview');eq(p.interpretations.length,3);eq(f.writes(),0);f.p.apply(p.id);eq(f.get().lines[0].motion,'hold');eq(f.get().lines[0].cameraSetup.exposure,-.25);eq(f.get().lines[0].cameraSetup.distance,1.8);eq(f.get().lines[0].text,'Hei');f.p.undo(p.id);eq(f.get(),original);});
+ test('compound with protected dialogue',()=>{const f=fixture(),p=f.run('team','behold dialogen; kjør forsiktig inn; gjør lyset mykere');eq(p.status,'preview');eq(p.constraints,['dialogue']);f.p.apply(p.id);eq(f.get().lines[0].text,'Hei');});
+ test('compound unknown tail blocks all',()=>{const f=fixture();eq(f.run('team','kjør inn og slett alt').status,'clarify');eq(f.writes(),0);});
+ test('compound conflicting commands',()=>eq(fixture().run('team','kjør inn og kjør ut').status,'clarify'));
+ test('compound protected camera conflict',()=>eq(fixture().run('team','behold kameraet; kjør inn').status,'clarify'));
+ test('compound unavailable sound blocks all',()=>{const f=fixture();eq(f.run('team','kjør inn og demp musikken').status,'clarify');eq(f.writes(),0);});
+ test('compound invalid numeric setting blocks all',()=>eq(fixture().run('team','bruk 999 mm objektiv; gjør bildet mørkere').status,'clarify'));
+ test('compound decimal comma preserved',()=>{const f=fixture(),p=f.run('team','sett kameraavstanden til 1,5 meter; sett eksponeringen til -0,5');eq(p.status,'preview');f.p.apply(p.id);eq(f.get().lines[0].cameraSetup.distance,1.5);eq(f.get().lines[0].cameraSetup.exposure,-.5);});
+ test('compound one no-op still valid',()=>{const p=fixture().run('team','følg motivet; gjør bildet mørkere');eq(p.status,'preview');eq(p.notes.length,1);});
+ test('compound stale manual revision',()=>{const f=fixture(),p=f.run('team','kjør inn; gjør bildet mørkere');f.manual(s=>s.title='Ny');throws(()=>f.p.apply(p.id),'stale proposal');});
+ test('compound goal alone asks for clarification',()=>eq(fixture().run('team','jeg ønsker et mer realistisk uttrykk').status,'clarify'));
+ test('compound negative instruction not executed',()=>eq(fixture().run('team','ikke kjør inn; gjør bildet mørkere').status,'clarify'));
+ test('compound preserves other shot',()=>{const f=fixture(),p=f.run('team','spill mer tilbakeholdent; gjør bildet mørkere');f.p.apply(p.id);eq(f.get().lines[1],original.lines[1]);});
  return out;
 }
 for(const c of checks(createDirectorAiPilot,{director:createDirectorAssistant,camera:createCameraAssistant,lighting:createLightingAssistant,team:{createFilmTeam,creativePlan}}))test(c.name,()=>assert.ok(c.pass,c.error));
