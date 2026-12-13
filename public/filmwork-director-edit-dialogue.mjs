@@ -11,7 +11,7 @@ export function editedDialogue(clips,sources){
    if(b<=a||!line.text.trim())continue;
    const words=line.text.trim().split(/\s+/),from=Math.min(words.length-1,Math.floor((a-start)/line.duration*words.length)),to=Math.max(from+1,Math.ceil((b-start)/line.duration*words.length));
    const role=scene[line.role]||{},prosody=normalizeProsody(line,line.duration),w=speechWindow({...line,start,end});
-   const sa=Math.max(a,w.speechStart),sb=Math.min(b,w.speechEnd),speechText=trimSpeech(line.text,w.speechStart,w.speechEnd,sa,sb);
+   const sa=Math.max(a,w.speechStart),sb=Math.min(b,w.speechEnd),speechText=trimSpeech(line.spokenText?.trim()||line.text,w.speechStart,w.speechEnd,sa,sb);
    slots.push({id:clip.id+"-"+slots.length,role:line.role,text:words.slice(from,to).join(" "),start:offset+a-clip.start,end:offset+b-clip.start,...normalizeVoice(role),delivery:prosody.delivery,speechStart:offset+sa-clip.start,speechEnd:offset+sb-clip.start,speechText});
   }
   offset+=clip.end-clip.start;

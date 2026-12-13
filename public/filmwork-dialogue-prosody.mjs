@@ -26,7 +26,7 @@ export function trimSpeech(text,start,end,a,b){
 export function speechSchedule(slots,at=0){
  return slots.flatMap(slot=>{
   const w=Number.isFinite(slot.speechStart)&&Number.isFinite(slot.speechEnd)?slot:speechWindow(slot);
-  const start=Math.max(slot.start,w.speechStart),end=Math.min(slot.end,w.speechEnd),a=Math.max(start,at),text=slot.speechText??slot.text;
+  const start=Math.max(slot.start,w.speechStart),end=Math.min(slot.end,w.speechEnd),a=Math.max(start,at),text=slot.speechText??(slot.text?.trim()?(slot.spokenText?.trim()||slot.text):"");
   if(!text?.trim()||!Number.isFinite(a)||!Number.isFinite(end)||a>=end)return [];
   return [{...slot,...deliveredVoice(slot),text:trimSpeech(text,start,end,a,end),start:a,end}];
  });
