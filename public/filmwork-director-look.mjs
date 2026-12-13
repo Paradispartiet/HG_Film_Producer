@@ -25,3 +25,10 @@ export function directorFill(environment,raw){
  const p=normalizeLook(raw),night=environment===2;
  return {camera: p.fillPower*(night?1.25:.85),ambient:.13+p.fillPower*(night?.85:.48),bounce:p.bounce*.45};
 }
+
+// Bounded motivated rim light: separation from dark sets without overpowering key.
+export function rimPlan(environment,raw){
+ const p=normalizeLook(raw),night=environment===2;
+ return {intensity:.06+p.keyPower*(night?.24:.14)+p.bounce*.08,
+  color:night?0x9bbbd5:environment===1?0xffd8ae:0xffe2c7};
+}
