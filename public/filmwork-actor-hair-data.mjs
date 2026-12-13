@@ -154,3 +154,41 @@ export function sourceFittedHair(fit,id,scalp){
  }
  return {...h,positions,sourceFit:{fitted,fallback,sourceTriangles:scalp.triangleCount}};
 }
+
+// RC19: fine tapered ribbons following the direction of each fitted lock.
+// These are individual stylized strand strips, not simulated cylindrical fibers.
+export function layeredHair(fit,id,scalp){
+ const base=sourceFittedHair(fit,id,scalp);if(!base)return null;
+ const positions=base.positions.slice(),colors=base.colors.slice(),indices=base.indices.slice();
+ const rootVertices=positions.length/3,rootTriangles=indices.length/3,steps=8;
+ const strandsPerLock=id==="buzz"?4:6,center=[fit.cx,fit.top-.101,fit.cz],strands=[];
+ const point=i=>base.positions.slice(i*3,i*3+3);
+ const mix=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*t);
+ const unit=v=>{const d=Math.hypot(...v);if(d<1e-10)throw Error("Collapsed hair direction");return v.map(x=>x/d);};
+ for(let lock=0;lock<base.locks;lock++){
+  const start=1281+lock*18;
+  for(let s=0;s<strandsPerLock;s++){
+   const seed=((lock*53+s*29)%127)/126,offset=(s+.5)/strandsPerLock;
+   const begin=.02+.10*seed,end=.88+.12*((lock*17+s*47)%101)/100;
+   const width=(id==="buzz"?.000095:.000145)*(.75+.5*seed);
+   const lift=(id==="buzz"?.00028:.00055)*(.8+.7*seed);
+   const shade=.78+.19*seed,startIndex=positions.length/3;
+   for(let j=0;j<=steps;j++){
+    const t=j/steps,u=(begin+(end-begin)*t)*8,k=Math.min(7,Math.floor(u)),q=u-k;
+    const left=mix(point(start+2*k),point(start+2*k+2),q),right=mix(point(start+2*k+1),point(start+2*k+3),q);
+    const side=unit(right.map((v,i)=>v-left[i]));
+    const middle=mix(left,right,offset+.045*Math.sin(t*5+seed*6));
+    const radial=unit(middle.map((v,i)=>v-center[i]));
+    const arch=Math.sin(Math.PI*t),taper=.12+.88*Math.sin(Math.PI*(.14+.86*t));
+    const p=middle.map((v,i)=>v+radial[i]*lift*(.45+.55*arch));
+    for(const sign of [-1,1]){
+     positions.push(...p.map((v,i)=>v+side[i]*width*taper*sign));
+     const c=shade*(sign<0?.87:1.04);colors.push(c,c,c);
+    }
+    if(j){const v=startIndex+2*(j-1);indices.push(v,v+2,v+1,v+1,v+2,v+3);}
+   }
+   strands.push({start:startIndex,width,tipWidth:width*.12});
+  }
+ }
+ return {...base,positions,colors,indices,layer:{rootVertices,rootTriangles,strands:strands.length,strandTriangles:strands.length*16,strandsPerLock},strands};
+}
