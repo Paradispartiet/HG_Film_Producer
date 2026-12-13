@@ -27,6 +27,15 @@ export function tailoredOffset(kind,style,{x,y,z}){
  const fold=.00065*knee*Math.sin(y*140+x*35);
  return Math.max(.003,base+fold+(style==="wide"?.006*ankle:style==="denim"?-.0012*ankle:0));
 }
+// A shared waist band overlaps the trouser rise. Neck clearance follows the
+// source neck, not the bounding height of the generated shell.
+export function upperCoverage({x,y,torso,upper,lower,other,style}){
+ const short=style==="shirt",sleeve=short?upper:upper+lower;
+ const central=Math.abs(x)<.18,waist=central&&y>=.475&&y<.53&&torso>=.52&&other<.48;
+ const shoulder=central&&y>=.79&&y<=.877&&torso+upper>=.65&&other<.35;
+ const regular=y>=.49&&y<=.87&&other<.26&&torso+sleeve>=.74;
+ return (waist||shoulder||regular)&&(!short||lower<.12);
+}
 export function garmentMesh({count,position,normal,joint,weight,bones,indices},id){
  const style=topStyle(id).id;if(style==="surface")return null;
  if(count!==21833||bones.length!==53||indices.length%3)throw Error("Unverified garment topology");
@@ -41,7 +50,7 @@ export function garmentMesh({count,position,normal,joint,weight,bones,indices},i
    if(/^(pelvis|spine_|clavicle_)/.test(name))torso+=w;else if(/^upperarm_/.test(name))upper+=w;else if(/^lowerarm_/.test(name))lower+=w;else other+=w;
   }
   const sleeve=spec.sleeve==="short"?upper:upper+lower;
-  if(y>=.49&&y<=.87&&other<.26&&torso+sleeve>=.74&&(spec.sleeve!=="short"||lower<.12))allowed[i]=1;
+  if(upperCoverage({x:position(i,0),y,torso,upper,lower,other,style}))allowed[i]=1;
  }
  const source=[];for(let i=0;i<indices.length;i+=3){const a=indices[i],b=indices[i+1],c=indices[i+2];if(allowed[a]&&allowed[b]&&allowed[c])source.push(a,b,c);}
  const vertices=[...new Set(source)],map=new Map(vertices.map((v,i)=>[v,i])),positions=[],normals=[],colors=[],shellOffsets=[];
