@@ -89,3 +89,8 @@ export function stubbleCoverage(density,grain,footprint,enabled=true){
  const detail=smooth((c(grain)-.38)/.4);
  return c(density)*(p.base+p.grain*(detail*(1-fade)+p.average*fade));
 }
+export function layeredStubbleCoverage(density,fine,coarse,footprint,enabled=true){
+ if(!enabled||![density,fine,coarse,footprint].every(Number.isFinite))return 0;
+ const p=STUBBLE_LOOK;
+ return stubbleCoverage(density,fine,footprint)*(1-p.clusterWeight)+stubbleCoverage(density,coarse,footprint*p.clusterFrequency/p.frequency)*p.clusterWeight;
+}
