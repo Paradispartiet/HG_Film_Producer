@@ -12,7 +12,7 @@ import {createScenery} from "./filmwork-director-scenery3d.mjs";
 import {cameraPlan} from "./filmwork-director-camera.mjs";
 import {applyGesture,restoreGesture} from "./filmwork-actor-gesture.mjs";
 import {gaitPose} from "./filmwork-actor-locomotion-data.mjs";
-import {lookPlan,directorFill} from "./filmwork-director-look.mjs";
+import {lookPlan,directorFill,rimPlan} from "./filmwork-director-look.mjs";
 import {createCinematicPass} from "./filmwork-actor-cinematic.mjs";
 import {makeGroundProbe} from "./filmwork-actor-grounding.mjs";
 const gaitSaved=new WeakMap();
@@ -176,7 +176,7 @@ export async function create(canvas,{expanded=false}={}){
   key.position.set(...(s.manualSet>.5?[clamp(s.lampX,-2.45,2.45,-2),clamp(s.lampY,.8,3.2,2.4),clamp(s.lampZ,-2.8,3.6,1.5)]:direction===0?[env===2?-1.25:-2.15,2.42,1.45]:direction===1?[.08,2.45,2.45]:[1.22,2.4,-1.9]));
   key.target.position.set(0,sceneHeight*.75,0);
   key.color.setHex(env===0?0xffd3aa:env===1?0xffc98c:0xb2d9ff);key.intensity=5+power*36;key.angle=.6+soft*.14;key.penumbra=.12+soft*.65;key.shadow.radius=1+soft*3;
-  fill.position.set(env===2?1.25:2.4,2.1,1.7);fill.intensity=.08+.65*fillLevel;ambient.intensity=.13+.35*fillLevel;rim.intensity=.08+.10*power;
+  fill.position.set(env===2?1.25:2.4,2.1,1.7);fill.intensity=.08+.65*fillLevel;ambient.intensity=.13+.35*fillLevel;rim.intensity=.08+.10*power;rim.color.setHex(0x8ca6bf);
   const w=options.exportHD?1280:options.playback?320:480,h=options.exportHD?720:options.playback?180:270;if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false);
   camera.updateProjectionMatrix();
   const look=s.directorFrame?lookPlan(s.directorFrame.cameraSetup,optical?camera.position.distanceTo(new THREE.Vector3(...optical.target)):dist):null;
@@ -184,7 +184,7 @@ export async function create(canvas,{expanded=false}={}){
   bounce.intensity=(look?.bounce??0)*.45;bounce.groundColor.setHex(env===1?0x9d7655:env===2?0x607c8b:0x7a8589);
   const facialLighting=look?directorFill(env,look):null;
   cameraFill.intensity=facialLighting?.camera??0;cameraFill.position.copy(camera.position);cameraFill.position.y+=.5;cameraFill.target.position.set(...(optical?.target||[0,targetY,0]));
-  if(look){key.intensity=5+look.keyPower*36;key.penumbra=.12+look.softness*.65;key.shadow.radius=1+look.softness*3;key.angle=.6+look.softness*.14;fill.intensity=.08+.65*look.fillPower;ambient.intensity=facialLighting.ambient;}
+  if(look){key.intensity=5+look.keyPower*36;key.penumbra=.12+look.softness*.65;key.shadow.radius=1+look.softness*3;key.angle=.6+look.softness*.14;fill.intensity=.08+.65*look.fillPower;ambient.intensity=facialLighting.ambient;const edge=rimPlan(env,look);rim.intensity=edge.intensity;rim.color.setHex(edge.color);}
   if(look?.post){cinematic??=createCinematicPass(renderer);cinematic.draw(scene,camera,w,h,look);}else renderer.render(scene,camera);
   last={model:actualA?.id||"actor-01",eyes:actualA?.eyes||null,blink:actualA?.blink||null,expression:actualA?.expression||null,viseme:actualA?.viseme||null,hair:actualA?.hair||null,beard:actualA?.beard||null,top:actualA?.top||null,trousers:actualA?.trousers||null,shoes:actualA?.shoes||null,geometry:actualA?.geometry||null,nativeMouth:actualA?.nativeMouth||false,mouthRig:actualA?.mouthRig||(faceReady?"experimental":"none"),animation:actualA?.animation||name,time:time*6,head:actualA?.head||head.quaternion.toArray(),environment:env,shot,renderWidth:w,renderHeight:h,cast:cast.id,directionId:instruction.id,face:actualA?actualA.face:faceReady?face:[],actorCount:pair?2:1,costume:actualA?.costume??wardrobeColor(s.costume,cast.suit),blocking:pair?blocking.id:null,position:actualA?.position||actor.position.toArray(),speaking:pair?turn.speaking:null,ground:actualA?.ground||groundA,gesture:actualA?.gesture||gestureA,movementA:motionA||null,movementB:motionB||null,scenery:scenery.info(),cameraPlan:optical,cinematicLook:look,facialLighting,directorCamera:s.directorFrame?.camera||null,mouthSource:s.recordedMouth?.source||"script",mouthInput:{A:voiceA,B:voiceB},speechPhase:s.speechState?.phase||"manual",listenerA:listenA,listenerB:listenB,partner:partnerInfo};
  }
