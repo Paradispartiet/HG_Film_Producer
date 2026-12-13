@@ -757,3 +757,21 @@ test("12.6 SF Anytime audio fields stay distinct from free-edition language", ()
     assert.deepEqual(getFilmGuideCatalogueLanguages([], [offer]), { catalogueLanguages: [...languages].sort(), freeCatalogueLanguages: [] }, url);
   }
 });
+
+
+test("12.7 Apple TV audio tracks remain separate from other providers and free editions", () => {
+  const cases = [["scenario_kes_1969","https://tv.apple.com/no/movie/kes/umc.cmc.748tgzbuwa8ov97bcz1z6ekqd",["en"]],["scenario_toy_story_1995","https://tv.apple.com/no/movie/toy-story/umc.cmc.qrdx9s4xrk47f4taowt4tx82",["en"]],["scenario_another_round_2020","https://tv.apple.com/no/movie/another-round/umc.cmc.3mcqgmi9vb3ifxj9r8knajtzr",["da"]],["scenario_the_hunt_2012","https://tv.apple.com/no/movie/the-hunt/umc.cmc.46ha0yistrl29rowoi94t26qq",["da"]],["scenario_close_2022","https://tv.apple.com/no/movie/close/umc.cmc.1ldgkydezahpjwnb60btcr6hl",["fr"]],["scenario_amour_2012","https://tv.apple.com/no/movie/amour/umc.cmc.6unhxgooyohjelip1zcsstgsc",["fr"]],["scenario_city_of_god_2002","https://tv.apple.com/no/movie/city-of-god/umc.cmc.5gm6ep1tkdtkx8nnohlu9of7f",["en","pt"]],["scenario_triangle_of_sadness_2022","https://tv.apple.com/no/movie/triangle-of-sadness/umc.cmc.6oh5rve3nyng22546ojytkc9x",["en"]],["scenario_decision_to_leave_2022","https://tv.apple.com/no/movie/decision-to-leave/umc.cmc.7ikt8jklfvyxvrj5i0r0ola8c",["ko"]],["scenario_perfect_days_2023","https://tv.apple.com/no/movie/perfect-days/umc.cmc.4144icbf4p6lsxokikch0zfzq",["ja"]],["scenario_the_zone_of_interest_2023","https://tv.apple.com/no/movie/the-zone-of-interest/umc.cmc.7kkyptyet8f8uon4ijegjj1di",["de"]],["scenario_inside_out_2015","https://tv.apple.com/no/movie/inside-out/umc.cmc.e8rnwzv7klnnt9d5gq9m45nv",["en","no"]]] as const;
+  for (const [id, url, languages] of cases) {
+    const offer = registeredOffers.find(o => o.filmId === id && o.market === "no" && o.url === url);
+    assert.ok(offer, url);
+    assert.deepEqual(getOfferCatalogueLanguages(offer), [...languages], url);
+    assert.deepEqual(getFilmGuideCatalogueLanguages([], [offer]), { catalogueLanguages: [...languages].sort(), freeCatalogueLanguages: [] }, url);
+  }
+  const toy = registeredOffers.filter(o => o.filmId === "scenario_toy_story_1995" && o.market === "no");
+  const apple = toy.find(o => o.provider === "Apple TV");
+  const sf = toy.find(o => o.provider === "SF Anytime");
+  assert.ok(apple && sf);
+  assert.deepEqual(getOfferCatalogueLanguages(apple), ["en"]);
+  assert.ok(getOfferCatalogueLanguages(sf).includes("no"));
+  assert.deepEqual(getFilmGuideCatalogueLanguages([], [apple, sf]).freeCatalogueLanguages, []);
+});

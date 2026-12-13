@@ -14432,6 +14432,126 @@
         "https://www.sfanytime.com/no/movie/den-skyldige"
       ],
       "note": "12.6 retrieved SF Anytime /no/ title-page historical snapshot (4–15 months old), explicit audio field: da. Not exhaustive dialogue inventory or verified audio playback. No current entitlement, price or subtitle update."
+    },
+    {
+      "id": "scenario_kes_1969",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/kes/umc.cmc.748tgzbuwa8ov97bcz1z6ekqd"
+      ],
+      "note": "12.7 Norwegian Apple TV catalogue snapshot (4–9 months old), explicit Audio field, distinct from Original Audio and Subtitles. Codes: en. No new availability or playback claim; existing offer and subtitle flags unchanged. Apple local release year differs from canon; director/cast and film identity match."
+    },
+    {
+      "id": "scenario_toy_story_1995",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/toy-story/umc.cmc.qrdx9s4xrk47f4taowt4tx82"
+      ],
+      "note": "12.7 Norwegian Apple TV catalogue snapshot (4–9 months old), explicit Audio field, distinct from Original Audio and Subtitles. Codes: en. No new availability or playback claim; existing offer and subtitle flags unchanged. Apple lists English only; separate SF Anytime Nordic audio edition must not be merged."
+    },
+    {
+      "id": "scenario_another_round_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/another-round/umc.cmc.3mcqgmi9vb3ifxj9r8knajtzr"
+      ],
+      "note": "12.7 Norwegian Apple TV catalogue snapshot (4–9 months old), explicit Audio field, distinct from Original Audio and Subtitles. Codes: da. No new availability or playback claim; existing offer and subtitle flags unchanged."
+    },
+    {
+      "id": "scenario_the_hunt_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/the-hunt/umc.cmc.46ha0yistrl29rowoi94t26qq"
+      ],
+      "note": "12.7 Norwegian Apple TV catalogue snapshot (4–9 months old), explicit Audio field, distinct from Original Audio and Subtitles. Codes: da. No new availability or playback claim; existing offer and subtitle flags unchanged. Apple local release year differs from canon; director/cast and film identity match."
+    },
+    {
+      "id": "scenario_close_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/close/umc.cmc.1ldgkydezahpjwnb60btcr6hl"
+      ],
+      "note": "12.7 Norwegian Apple TV catalogue snapshot (4–9 months old), explicit Audio field, distinct from Original Audio and Subtitles. Codes: fr. No new availability or playback claim; existing offer and subtitle flags unchanged. Audio track listed French (Belgium), not all original dialogue languages."
+    },
+    {
+      "id": "scenario_amour_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/amour/umc.cmc.6unhxgooyohjelip1zcsstgsc"
+      ],
+      "note": "12.7 Norwegian Apple TV catalogue snapshot (4–9 months old), explicit Audio field, distinct from Original Audio and Subtitles. Codes: fr. No new availability or playback claim; existing offer and subtitle flags unchanged."
+    },
+    {
+      "id": "scenario_city_of_god_2002",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/city-of-god/umc.cmc.5gm6ep1tkdtkx8nnohlu9of7f"
+      ],
+      "note": "12.7 Norwegian Apple TV catalogue snapshot (4–9 months old), explicit Audio field, distinct from Original Audio and Subtitles. Codes: en, pt. No new availability or playback claim; existing offer and subtitle flags unchanged. Apple labels Portuguese audio Portugal; original audio includes Brazilian Portuguese. Language code does not certify dialect or original mix."
+    },
+    {
+      "id": "scenario_triangle_of_sadness_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/triangle-of-sadness/umc.cmc.6oh5rve3nyng22546ojytkc9x"
+      ],
+      "note": "12.7 Norwegian Apple TV catalogue snapshot (4–9 months old), explicit Audio field, distinct from Original Audio and Subtitles. Codes: en. No new availability or playback claim; existing offer and subtitle flags unchanged."
+    },
+    {
+      "id": "scenario_decision_to_leave_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/decision-to-leave/umc.cmc.7ikt8jklfvyxvrj5i0r0ola8c"
+      ],
+      "note": "12.7 Norwegian Apple TV catalogue snapshot (4–9 months old), explicit Audio field, distinct from Original Audio and Subtitles. Codes: ko. No new availability or playback claim; existing offer and subtitle flags unchanged. Retrieved subtitles list English, French and Turkish, not Norwegian; existing subtitle evidence not changed pending separate conflict review."
+    },
+    {
+      "id": "scenario_perfect_days_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/perfect-days/umc.cmc.4144icbf4p6lsxokikch0zfzq"
+      ],
+      "note": "12.7 Norwegian Apple TV catalogue snapshot (4–9 months old), explicit Audio field, distinct from Original Audio and Subtitles. Codes: ja. No new availability or playback claim; existing offer and subtitle flags unchanged. Apple local release year differs from canon; director/cast and film identity match."
+    },
+    {
+      "id": "scenario_the_zone_of_interest_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/the-zone-of-interest/umc.cmc.7kkyptyet8f8uon4ijegjj1di"
+      ],
+      "note": "12.7 Norwegian Apple TV catalogue snapshot (4–9 months old), explicit Audio field, distinct from Original Audio and Subtitles. Codes: de. No new availability or playback claim; existing offer and subtitle flags unchanged. Apple local release year differs from canon; director/cast and film identity match."
+    },
+    {
+      "id": "scenario_inside_out_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://tv.apple.com/no/movie/inside-out/umc.cmc.e8rnwzv7klnnt9d5gq9m45nv"
+      ],
+      "note": "12.7 Norwegian Apple TV catalogue snapshot (4–9 months old), explicit Audio field, distinct from Original Audio and Subtitles. Codes: en, no. No new availability or playback claim; existing offer and subtitle flags unchanged."
     }
   ]
 }
