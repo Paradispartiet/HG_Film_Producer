@@ -22,6 +22,10 @@ with sync_playwright() as p:
         page.locator("#recordOffsetB").fill("1.5")
         page.locator("#recordLevelB").click()
         assert page.evaluate("FilmWorkRecordedInfo().B.offset")==1.5
+        lip=page.evaluate("FilmWorkLipInfo(0.5)")
+        assert lip["visemes"]["A"]["source"]=="recorded-spectral-proxy" and lip["visemes"]["A"]["jaw"]>0
+        assert lip["visemes"]["B"]["weights"]==[0,0,0],lip
+        assert page.evaluate("FilmWorkLipInfo(2).visemes.B.jaw")>0
         expect(page.locator("#cinemaDialogue")).to_be_disabled()
         result=page.evaluate("""async()=>{const m=await import('./filmwork-director-recorded-dialogue.mjs');const ctx=new OfflineAudioContext(1,48000,16000);const b=ctx.createBuffer(1,16000,16000);b.getChannelData(0).fill(.5);m.createRecordedDialogue(ctx).start([{buffer:b,offset:1.5,level:.6}],0,3,.5);const out=await ctx.startRendering(),v=out.getChannelData(0);return [v[1000],v[26000],v[45000]];}""")
         assert abs(result[0])<.001 and .14<result[1]<.16 and abs(result[2])<.001,result
