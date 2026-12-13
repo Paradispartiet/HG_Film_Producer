@@ -10,6 +10,9 @@ on:
       - 'scripts/verify_filmwork_speaker_selection.py'
       - 'scripts/filmwork_sample_speech.py'
       - 'scripts/filmwork_piper_alignment.py'
+      - 'public/filmwork-director-frame-export.mjs'
+      - 'public/filmwork-director-webm.mjs'
+      - 'scripts/verify_film_director_frame_export.mjs'
 permissions:
   contents: read
 jobs:
@@ -56,6 +59,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Verify fixed export and Opus timestamp regressions
+        run: node scripts/verify_film_director_frame_export.mjs
       - run: npm ci
       - run: npm run build:ui
       - name: Install preview film dependencies
