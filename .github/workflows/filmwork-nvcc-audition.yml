@@ -22,6 +22,9 @@ on:
       - 'public/filmwork-actor-hair.mjs'
       - 'public/filmwork-actor-beard-data.mjs'
       - 'public/filmwork-actor-beard.mjs'
+      - 'public/filmwork-actor-garment-data.mjs'
+      - 'public/filmwork-actor-garment-detail.mjs'
+      - 'public/filmwork-actor-garment-appearance.mjs'
       - 'scripts/verify_film_actor_wardrobe.mjs'
 permissions:
   contents: read
