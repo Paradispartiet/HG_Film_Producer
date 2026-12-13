@@ -1,0 +1,54 @@
+name: FilmMaker AI end-to-end production
+on:
+  push:
+    branches: [filmmaker-ai-1-9-production-test]
+    paths:
+      - 'scripts/verify_film_ai_sample_production.py'
+      - '.github/workflows/filmmaker-ai-production.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: filmmaker-ai-production-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  ai-production:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build:ui
+      - run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffprobe -version
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify AI-adjusted film from scene to archived media
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/filmwork-preview.log 2>&1 &
+          ready=0
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4173/HG_Film_Producer/ >/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" -eq 1
+          FILMWORK_FIXED_SAMPLE=1 python scripts/verify_film_ai_sample_production.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: filmmaker-ai-production-evidence
+          path: |
+            lighting-game-browser-artifacts/
+            /tmp/filmwork-preview.log
+          if-no-files-found: warn
