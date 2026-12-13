@@ -25,3 +25,27 @@ export function partitionSurface({vertexCount,indexCount,positionY,indexAt,headW
  if(groups.some(g=>!g.length))throw Error("Incomplete wardrobe regions");
  return {groups,counts:groups.map(g=>g.length/3)};
 }
+
+// Keep a conservative fabric underlay on the torso when an independent top is
+// selected. Do not color the neck, hands or exposed upper/lower arms.
+export function splitTopUnderlay({vertexCount,position,joint,weight,bones,indices}){
+ if(vertexCount!==21833||bones.length!==53||indices.length%3)throw Error("Unverified underlay topology");
+ let min=Infinity,max=-Infinity;
+ for(let i=0;i<vertexCount;i++){const y=position(i,1);min=Math.min(min,y);max=Math.max(max,y);}
+ const h=max-min;if(!Number.isFinite(h)||h<=0)throw Error("Invalid underlay height");
+ const eligible=new Uint8Array(vertexCount);
+ for(let i=0;i<=14516;i++){
+  const y=(position(i,1)-min)/h,x=Math.abs(position(i,0));
+  if(y<.49||y>.82||x>.18)continue;
+  let torso=0;
+  for(let k=0;k<4;k++)if(/^(pelvis|spine_|clavicle_)/.test(bones[joint(i,k)]))torso+=weight(i,k);
+  if(torso>=.5)eligible[i]=1;
+ }
+ const core=[],exposed=[];
+ for(let i=0;i<indices.length;i+=3){
+  const t=indices.slice(i,i+3);
+  (t.every(v=>eligible[v])?core:exposed).push(...t);
+ }
+ if(!core.length||!exposed.length)throw Error("Incomplete top underlay partition");
+ return {core,exposed};
+}
