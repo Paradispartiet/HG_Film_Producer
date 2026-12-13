@@ -127,6 +127,7 @@ with sync_playwright() as p:
                     page.locator("#topStyle").select_option(style)
                     assert page.evaluate("FilmWorkActorReviewInfo().top.style")==style
                     assert page.evaluate("FilmWorkActorReviewInfo().top.triangles")>100
+                    assert page.evaluate("FilmWorkActorReviewInfo().top.detail.detailTriangles")>0
                     assert pixels()!=before_costume,style
                     page.screenshot(path=str(out/f"{id}-top-{style}.png"))
                 page.locator("#topStyle").select_option("surface")
@@ -147,6 +148,7 @@ with sync_playwright() as p:
                     for style in styles:
                         page.locator("#"+control).select_option(style)
                         assert page.evaluate("FilmWorkActorReviewInfo()."+field+".style")==style
+                        assert page.evaluate("FilmWorkActorReviewInfo()."+field+".detail.detailTriangles")>0
                         assert pixels()!=before_costume,style
                         page.screenshot(path=str(out/f"{id}-{field}-{style}.png"))
                     page.locator("#"+control).select_option("surface")
