@@ -49,3 +49,32 @@ export function beardDetail(mesh){
  }
  return {lengths,shades,boundary:boundary.size};
 }
+
+// RC17: a continuous skin-attached density field, rather than a stubble shell.
+const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
+export function stubbleDensity(x,y,z,nz){
+ if(![x,y,z,nz].every(Number.isFinite))return 0;
+ x=Math.abs(x);
+ const lipClearance=smooth((Math.hypot(x/.038,y/.013)-1)/.42);
+ const front=smooth((z+.068)/.025)*smooth((nz+.18)/.45);
+ const edge=smooth((.079-x)/.017)*smooth((y+.058)/.018)*smooth((.043-y)/.014);
+ const chin=smooth((-.004-y)/.016)*smooth((.060-x)/.02);
+ const cheek=smooth((x-.026)/.021)*smooth((.043-y)/.019);
+ const upper=smooth((y-.013)/.009)*smooth((.033-y)/.009)*smooth((.034-x)/.012)*smooth((x-.004)/.007);
+ return Math.max(chin*.9,cheek*.76,upper*.64)*lipClearance*front*edge;
+}
+export function stubbleMask({count,position,normal,indices}){
+ if(count!==21833||indices.length%3)throw Error("Unverified stubble topology");
+ const anchors=MOUTH_DELTAS.map(([i])=>[position(i,1),position(i,2)]);
+ const my=anchors.reduce((a,p)=>a+p[0],0)/anchors.length,mz=Math.max(...anchors.map(p=>p[1]));
+ if(!Number.isFinite(my)||!Number.isFinite(mz)||my<1.35||my>1.5)throw Error("Unexpected stubble mouth anchors");
+ const values=new Float32Array(count),retained=new Set(indices);
+ let affected=0,max=0;
+ for(const i of retained){
+  if(i>14516)continue;
+  const v=stubbleDensity(position(i,0),position(i,1)-my,position(i,2)-mz,normal(i,2));
+  values[i]=v;if(v>0){affected++;max=Math.max(max,v);}
+ }
+ if(affected<30)throw Error("Missing stubble surface");
+ return {values,affected,max};
+}
