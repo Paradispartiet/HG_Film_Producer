@@ -699,3 +699,17 @@ test("12.2 source-backed library catalogue languages preserve availability", () 
     assert.deepEqual(getFilmGuideCatalogueLanguages([source]).freeCatalogueLanguages, registeredFree ? [...languages].sort() : [], title);
   }
 });
+
+
+test("12.3 library languages distinguish catalogue fields from confirmed dialogue and intertitles", () => {
+  const cases = [["scenario_modern_times_1936","Modern Times",1936,"https://filmoteket.no/film/183174",["en"],true,false],["scenario_the_general_1926","The General",1926,"https://filmoteket.no/film/189939",["en"],true,false],["scenario_sirat_2025","Sirat",2025,"https://filmoteket.no/film/196365",["es"],true,false],["scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014","A Pigeon Sat on a Branch Reflecting on Existence",2014,"https://filmoteket.no/film/177544",["sv"],true,false],["scenario_the_impossible_2012","The Impossible",2012,"https://filmoteket.no/film/194928",["en"],true,false],["scenario_the_big_sick_2017","The Big Sick",2017,"https://filmoteket.no/film/184487",["en"],true,false],["scenario_the_rider_2017","The Rider",2017,"https://filmoteket.no/film/189808",["en"],true,false],["scenario_woman_at_war_2018","Woman at War",2018,"https://filmoteket.no/film/190593",["is"],true,false],["scenario_the_great_beauty_2013","The Great Beauty",2013,"https://filmoteket.no/film/174301",["it"],true,false],["scenario_my_skinny_sister_2015","My Skinny Sister",2015,"https://filmoteket.no/film/180049",["sv"],true,false],["scenario_the_gold_rush_1925","The Gold Rush",1925,"https://filmoteket.no/film/185820",["en"],true,false],["scenario_night_of_the_living_dead_1968","Night of the Living Dead",1968,"https://filmoteket.no/film/195028",["en"],true,false],["scenario_columbus_2017","Columbus",2017,"https://filmoteket.no/film/195778",["en"],true,false],["scenario_searching_for_sugar_man_2012","Searching for Sugar Man",2012,"https://filmoteket.no/film/170224",["en"],true,false],["scenario_halloween_1978","Halloween",1978,"https://filmoteket.no/film/196012",["en"],true,false],["scenario_nosferatu_1922","Nosferatu",1922,"https://filmoteket.no/film/190896",["de"],true,true],["scenario_the_seed_of_the_sacred_fig_2024","The Seed of the Sacred Fig",2024,"https://filmoteket.no/film/196158",["fa"],true,false],["scenario_birds_of_passage_2018","Birds of Passage",2018,"https://filmoteket.no/film/193035",["es"],true,false]] as const;
+  for (const [id, title, year, url, languages, registeredFree, dialogueFree] of cases) {
+    const source = getViewingEntries(id, title, year, "no").find(s => s.provider === "Filmoteket" && s.url === url);
+    assert.ok(source, title);
+    const evidence = getEditionLanguageEvidence(source);
+    assert.deepEqual(evidence.catalogueLanguages, [...languages], title);
+    assert.equal(evidence.dialogueFree, dialogueFree, title);
+    assert.deepEqual(evidence.intertitleLanguages, [], title);
+    assert.deepEqual(getFilmGuideCatalogueLanguages([source]).freeCatalogueLanguages, registeredFree ? [...languages].sort() : [], title);
+  }
+});

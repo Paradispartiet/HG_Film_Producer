@@ -13575,6 +13575,222 @@
         "https://filmoteket.no/film/196242"
       ],
       "note": "Provider lists catalogue language code(s) ja. Catalogue field is not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes."
+    },
+    {
+      "id": "scenario_modern_times_1936",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/183174"
+      ],
+      "note": "Provider lists catalogue language code(s) en. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. Catalogue lists English; film includes recorded sound and limited vocal material, not independently inspected. No dialogue-free or intertitle inference."
+    },
+    {
+      "id": "scenario_the_general_1926",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/189939"
+      ],
+      "note": "Provider lists catalogue language code(s) en. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. Catalogue lists English without distinguishing audio and intertitles. No dialogue-free or intertitle inference for this edition."
+    },
+    {
+      "id": "scenario_sirat_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/196365"
+      ],
+      "note": "Provider lists catalogue language code(s) es. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. "
+    },
+    {
+      "id": "scenario_a_pigeon_sat_on_a_branch_reflecting_on_existence_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/177544"
+      ],
+      "note": "Provider lists catalogue language code(s) sv. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. "
+    },
+    {
+      "id": "scenario_the_impossible_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/194928"
+      ],
+      "note": "Provider lists catalogue language code(s) en. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. "
+    },
+    {
+      "id": "scenario_the_big_sick_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/184487"
+      ],
+      "note": "Provider lists catalogue language code(s) en. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. "
+    },
+    {
+      "id": "scenario_the_rider_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/189808"
+      ],
+      "note": "Provider lists catalogue language code(s) en. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. Provider uses 2018 local release year; canonical 2017 identity retained, director Chloé Zhao and cast match."
+    },
+    {
+      "id": "scenario_woman_at_war_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/190593"
+      ],
+      "note": "Provider lists catalogue language code(s) is. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. "
+    },
+    {
+      "id": "scenario_the_great_beauty_2013",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/174301"
+      ],
+      "note": "Provider lists catalogue language code(s) it. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. "
+    },
+    {
+      "id": "scenario_my_skinny_sister_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/180049"
+      ],
+      "note": "Provider lists catalogue language code(s) sv. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. "
+    },
+    {
+      "id": "scenario_the_gold_rush_1925",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/185820"
+      ],
+      "note": "Provider lists catalogue language code(s) en. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. Catalogue lists English; 1925 silent and 1942 narrated editions differ. Exact version remains unresolved; no dialogue-free or intertitle inference."
+    },
+    {
+      "id": "scenario_night_of_the_living_dead_1968",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195028"
+      ],
+      "note": "Provider lists catalogue language code(s) en. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. "
+    },
+    {
+      "id": "scenario_columbus_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195778"
+      ],
+      "note": "Provider lists catalogue language code(s) en. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. "
+    },
+    {
+      "id": "scenario_searching_for_sugar_man_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/170224"
+      ],
+      "note": "Provider lists catalogue language code(s) en. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. "
+    },
+    {
+      "id": "scenario_halloween_1978",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/196012"
+      ],
+      "note": "Provider lists catalogue language code(s) en. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. "
+    },
+    {
+      "id": "scenario_nosferatu_1922",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/190896"
+      ],
+      "note": "Provider lists catalogue language code(s) de. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. Catalogue explicitly lists silent film and German. Silent-film flag reflects catalogue classification only; exact intertitle language and playback remain unverified."
+    },
+    {
+      "id": "scenario_the_seed_of_the_sacred_fig_2024",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/196158"
+      ],
+      "note": "Provider lists catalogue language code(s) fa. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. "
+    },
+    {
+      "id": "scenario_birds_of_passage_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/193035"
+      ],
+      "note": "Provider lists catalogue language code(s) es. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. Provider lists Spanish; this does not exclude other dialogue languages."
     }
   ]
 }
