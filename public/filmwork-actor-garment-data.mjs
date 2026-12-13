@@ -2,6 +2,31 @@
 export const TOP_STYLES=Object.freeze([{id:"surface",label:"Standardkostyme"},{id:"shirt",label:"Kortermet skjorte"},{id:"sweater",label:"Genser"},{id:"jacket",label:"Jakke"}].map(Object.freeze));
 export const topStyle=id=>TOP_STYLES.find(s=>s.id===id)||TOP_STYLES[0];
 const SPECS=Object.freeze({shirt:{offset:.006,sleeve:"short",roughness:.83},sweater:{offset:.011,sleeve:"long",roughness:.97},jacket:{offset:.017,sleeve:"long",roughness:.72}});
+const cap=v=>Math.max(0,Math.min(1,v));
+const smooth=v=>{v=cap(v);return v*v*(3-2*v);};
+// Rest-pose tailoring only: retain original skin weights and a positive shell offset.
+export function tailoredOffset(kind,style,{x,y,z}){
+ if(![x,y,z].every(Number.isFinite))throw Error("Invalid tailoring coordinates");
+ if(kind==="top"){
+  const spec=SPECS[style];if(!spec)throw Error("Unknown tailored top");
+  const hem=.78+.22*smooth((y-.49)/.035);
+  const shoulder=smooth((y-.71)/.10)*smooth((.89-y)/.045);
+  const waist=smooth((y-.52)/.07)*smooth((.68-y)/.06);
+  const arm=smooth((Math.abs(x)-.12)/.15);
+  const ease=(style==="jacket"?.0045:style==="sweater"?.0028:.0015)*shoulder*(1-.65*arm);
+  const taper=(style==="jacket"?.002:style==="shirt"?.0014:.0006)*waist*(1-arm);
+  const rib=style==="sweater"?.0007*Math.sin(x*460):0;
+  return Math.max(.003,(spec.offset+ease-taper+rib)*hem);
+ }
+ if(kind!=="trousers"&&kind!=="shoes")throw Error("Unknown garment kind");
+ const base=(kind==="trousers"?{straight:.007,denim:.009,wide:.019}:{trainer:.012,formal:.007,boot:.013})[style];
+ if(!base)throw Error("Unknown lower garment");
+ if(kind==="shoes")return base+.0015*smooth((.03-y)/.018)+(style==="boot"?.0015*smooth((y-.06)/.045):0);
+ const knee=smooth((y-.18)/.06)*smooth((.36-y)/.07);
+ const ankle=smooth((.16-y)/.095);
+ const fold=.00065*knee*Math.sin(y*140+x*35);
+ return Math.max(.003,base+fold+(style==="wide"?.006*ankle:style==="denim"?-.0012*ankle:0));
+}
 export function garmentMesh({count,position,normal,joint,weight,bones,indices},id){
  const style=topStyle(id).id;if(style==="surface")return null;
  if(count!==21833||bones.length!==53||indices.length%3)throw Error("Unverified garment topology");
@@ -23,8 +48,7 @@ export function garmentMesh({count,position,normal,joint,weight,bones,indices},i
  if(source.length<300)throw Error("Incomplete upper garment");
  for(const v of vertices){const x=position(v,0),y=(position(v,1)-min)/h,z=position(v,2);
   const front=z>.07,zip=style==="jacket"&&front&&Math.abs(x)<.009&&y<.82;
-  const rib=style==="sweater"?.0011*Math.sin(x*460):0;
-  const hem=.75+.25*Math.min(1,Math.max(0,(y-.49)/.035)),offset=(spec.offset+rib)*hem;
+  const offset=tailoredOffset("top",style,{x,y,z});
   for(let k=0;k<3;k++){const n=normal(v,k);positions.push(position(v,k)+n*offset);normals.push(n);}
   const shade=zip?.42:style==="shirt"?.94+.035*Math.sin(x*220):style==="sweater"?.82+.12*Math.sin(x*460)**2:.9+.07*Math.sin(y*100)**2;colors.push(shade,shade,shade);
  }
@@ -51,9 +75,7 @@ export function lowerGarmentMesh(input,kind,id){
  const vertices=[...new Set(source)],map=new Map(vertices.map((v,i)=>[v,i])),positions=[],normals=[],colors=[];
  if(source.length<90)throw Error("Incomplete lower garment");
  for(const v of vertices){const x=position(v,0),y=(position(v,1)-min)/height,z=position(v,2);
-  const base={straight:.007,denim:.009,wide:.019,trainer:.012,formal:.007,boot:.013}[style];
-  const fold=kind==="trousers"?.0012*Math.sin(y*140+x*35):0;
-  const offset=base+fold+(style==="wide"?.01*Math.max(0,.5-y):0);
+  const offset=tailoredOffset(kind,style,{x,y,z});
   for(let k=0;k<3;k++){const n=normal(v,k);positions.push(position(v,k)+n*offset);normals.push(n);}
   const sole=kind==="shoes"&&y<.018,shade=sole?.52:style==="denim"?.85+.12*Math.sin(y*700)**2:style==="formal"?.98:.9+.07*Math.sin(z*250)**2;colors.push(shade,shade,shade);
  }
