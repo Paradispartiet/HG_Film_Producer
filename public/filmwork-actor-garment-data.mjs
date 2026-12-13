@@ -44,15 +44,15 @@ export function garmentMesh({count,position,normal,joint,weight,bones,indices},i
   if(y>=.49&&y<=.87&&other<.26&&torso+sleeve>=.74&&(spec.sleeve!=="short"||lower<.12))allowed[i]=1;
  }
  const source=[];for(let i=0;i<indices.length;i+=3){const a=indices[i],b=indices[i+1],c=indices[i+2];if(allowed[a]&&allowed[b]&&allowed[c])source.push(a,b,c);}
- const vertices=[...new Set(source)],map=new Map(vertices.map((v,i)=>[v,i])),positions=[],normals=[],colors=[];
+ const vertices=[...new Set(source)],map=new Map(vertices.map((v,i)=>[v,i])),positions=[],normals=[],colors=[],shellOffsets=[];
  if(source.length<300)throw Error("Incomplete upper garment");
  for(const v of vertices){const x=position(v,0),y=(position(v,1)-min)/h,z=position(v,2);
   const front=z>.07,zip=style==="jacket"&&front&&Math.abs(x)<.009&&y<.82;
-  const offset=tailoredOffset("top",style,{x,y,z});
+  const offset=tailoredOffset("top",style,{x,y,z});shellOffsets.push(offset);
   for(let k=0;k<3;k++){const n=normal(v,k);positions.push(position(v,k)+n*offset);normals.push(n);}
   const shade=zip?.42:style==="shirt"?.94+.035*Math.sin(x*220):style==="sweater"?.82+.12*Math.sin(x*460)**2:.9+.07*Math.sin(y*100)**2;colors.push(shade,shade,shade);
  }
- return {style,vertices,indices:source.map(v=>map.get(v)),positions,normals,colors,roughness:spec.roughness};
+ return {style,vertices,indices:source.map(v=>map.get(v)),positions,normals,colors,shellOffsets,roughness:spec.roughness};
 }
 
 // Separate lower garments; keep the original clothing base beneath the shells.
