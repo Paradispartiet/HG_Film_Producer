@@ -9,3 +9,15 @@ const m=muxWebm({width:480,height:270,fps:24,duration:1,video:[p],audio:[p]});
 assert.deepEqual([...m.slice(0,4)],[26,69,223,163]);assert(m.length>100);
 assert.throws(()=>muxWebm({width:480,height:270,fps:24,duration:1,video:[],audio:[p]}));
 console.log("PASS 336 fixed video timestamps, WebM structure and Opus header");
+
+const withAudio=audio=>muxWebm({width:480,height:270,fps:24,duration:2,video:[p],audio});
+const pkt=timestamp=>({...p,timestamp});
+assert.throws(()=>withAudio([pkt(0),pkt(20000),pkt(20000)]),/strictly increasing/);
+assert.throws(()=>withAudio([pkt(0),pkt(40000),pkt(20000)]),/strictly increasing/);
+assert.throws(()=>withAudio([pkt(0),pkt(499)]),/strictly increasing/);
+assert.throws(()=>withAudio([pkt(-6500),pkt(0)]),/strictly increasing/);
+assert.throws(()=>withAudio([pkt(NaN)]),/Invalid Opus/);
+assert.throws(()=>withAudio([pkt(Infinity)]),/Invalid Opus/);
+assert.throws(()=>withAudio([pkt(1.5)]),/Invalid Opus/);
+assert(withAudio(Array.from({length:100},(_,i)=>pkt(i*20000))).length>100);
+console.log("PASS eight Opus timestamp regression checks");
