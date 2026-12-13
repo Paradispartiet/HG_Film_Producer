@@ -797,3 +797,16 @@ test("12.9 international paid audio fields do not change free language results",
     assert.deepEqual(getFilmGuideCatalogueLanguages([], [offer]), { catalogueLanguages: [...languages].sort(), freeCatalogueLanguages: [] }, url);
   }
 });
+
+
+test("13.0 archive silent editions do not invent audio or intertitle language", () => {
+  const cases = [["scenario_uncle_josh_at_the_moving_picture_show_1902","Uncle Josh at the Moving Picture Show",1902,"https://www.loc.gov/item/00694324"],["scenario_the_crowd_1928","The Crowd",1928,"https://commons.wikimedia.org/wiki/File%3AThe_Crowd_%281928%29.webm"],["scenario_employees_leaving_browns_atlas_works_sheffield_1901","Employees Leaving Brown's Atlas Works, Sheffield",1901,"https://replay.bfi.org.uk/video/332/1750d95b-70c6-537f-a725-99304d87aff7"],["scenario_mr_west_bolsheviks_1924","The Extraordinary Adventures of Mr. West in the Land of the Bolsheviks",1924,"https://www.mosfilm.ru/cinema/films/neobychaynye-priklyucheniya-mistera-vesta-v-strane-bolshevikov-chem-eto-konchitsya-mister-vest-/"],["scenario_the_cheat_1915","The Cheat",1915,"https://commons.wikimedia.org/wiki/File%3AThe_Cheat_%281915%29.webm"],["scenario_it_1927","It",1927,"https://commons.wikimedia.org/wiki/File%3AIt_%281927%29.webm"],["scenario_wings_1927","Wings",1927,"https://commons.wikimedia.org/wiki/File%3AWings_%281927%29.webm"],["scenario_afgrunden_1910","Afgrunden",1910,"https://commons.wikimedia.org/wiki/File%3AThe_Abyss_%281910%29.webm"]] as const;
+  for (const [id, title, year, url] of cases) {
+    const edition = getViewingEntries(id, title, year, "no").find(s => s.url === url);
+    assert.ok(edition, url);
+    assert.deepEqual(getEditionLanguageEvidence(edition), { dialogueFree: true, catalogueLanguages: [], intertitleLanguages: [] }, url);
+    assert.equal(getFilmGuideLanguageFlags([edition]).freeDialogueFree, true, url);
+    assert.deepEqual(getFilmGuideCatalogueLanguages([edition]).freeCatalogueLanguages, [], url);
+    assert.equal(getFreeSubtitleEvidence(edition), undefined, url);
+  }
+});

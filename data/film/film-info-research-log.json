@@ -15102,6 +15102,86 @@
         "https://www.sfanytime.com/no/movie/the-assassin"
       ],
       "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 7 months old. Audio codes: zh. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory. Danish interface on Norwegian URL."
+    },
+    {
+      "id": "scenario_uncle_josh_at_the_moving_picture_show_1902",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "urls": [
+        "https://www.loc.gov/item/00694324"
+      ],
+      "note": "13.0 structured existing edition-specific silent-film evidence; no new source retrieval or playback verification. Prior research log: Library of Congress digital viewing copy includes MP4 and MOV download options. Exact title and year; silent film, no verified Norwegian captions.. No inference of intertitle language, subtitle language, current availability or rights. Existing route classification unchanged."
+    },
+    {
+      "id": "scenario_the_crowd_1928",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AThe_Crowd_%281928%29.webm"
+      ],
+      "note": "13.0 structured existing edition-specific silent-film evidence; no new source retrieval or playback verification. Existing edition description: 93 min 14 s · video-only silent copy · US public-domain label · Norwegian playback and local rights not independently verified. No inference of intertitle language, subtitle language, current availability or rights. Existing route classification unchanged."
+    },
+    {
+      "id": "scenario_employees_leaving_browns_atlas_works_sheffield_1901",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "urls": [
+        "https://replay.bfi.org.uk/video/332/1750d95b-70c6-537f-a725-99304d87aff7"
+      ],
+      "note": "13.0 structured existing edition-specific silent-film evidence; no new source retrieval or playback verification. Existing edition description: 2 min · silent · BFI listing marked Watch anywhere; Norwegian playback not tested. No inference of intertitle language, subtitle language, current availability or rights. Existing route classification unchanged."
+    },
+    {
+      "id": "scenario_mr_west_bolsheviks_1924",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "urls": [
+        "https://www.mosfilm.ru/cinema/films/neobychaynye-priklyucheniya-mistera-vesta-v-strane-bolshevikov-chem-eto-konchitsya-mister-vest-/"
+      ],
+      "note": "13.0 structured existing edition-specific silent-film evidence; no new source retrieval or playback verification. Existing edition description: 63 min · studio lists full-length silent film with viewing option; Norwegian playback not tested. No inference of intertitle language, subtitle language, current availability or rights. Existing route classification unchanged."
+    },
+    {
+      "id": "scenario_the_cheat_1915",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AThe_Cheat_%281915%29.webm"
+      ],
+      "note": "13.0 structured existing edition-specific silent-film evidence; no new source retrieval or playback verification. Existing edition description: 58 min 54 s · silent film copy. No inference of intertitle language, subtitle language, current availability or rights. Existing route classification unchanged."
+    },
+    {
+      "id": "scenario_it_1927",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AIt_%281927%29.webm"
+      ],
+      "note": "13.0 structured existing edition-specific silent-film evidence; no new source retrieval or playback verification. Existing edition description: 75 min 28 s · silent film copy. No inference of intertitle language, subtitle language, current availability or rights. Existing route classification unchanged."
+    },
+    {
+      "id": "scenario_wings_1927",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AWings_%281927%29.webm"
+      ],
+      "note": "13.0 structured existing edition-specific silent-film evidence; no new source retrieval or playback verification. Existing edition description: 138 min 38 s · silent film copy. No inference of intertitle language, subtitle language, current availability or rights. Existing route classification unchanged."
+    },
+    {
+      "id": "scenario_afgrunden_1910",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3AThe_Abyss_%281910%29.webm"
+      ],
+      "note": "13.0 structured existing edition-specific silent-film evidence; no new source retrieval or playback verification. Existing edition description: 37 min 5 s · silent film copy. No inference of intertitle language, subtitle language, current availability or rights. Existing route classification unchanged."
     }
   ]
 }
