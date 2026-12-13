@@ -10,6 +10,26 @@ def wav_bytes(samples):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(samples.tobytes())
     return b.getvalue()
 
+def select_speaker(config, requested, role):
+    """Resolve a numeric ID or a configured speaker key, without silent fallback."""
+    count = int(config.num_speakers)
+    if count < 1:
+        raise ValueError(f'Invalid speaker count for role {role}')
+    if requested is None:
+        speaker = getattr(config, 'default_speaker_id', 0)
+        speaker = 0 if speaker is None else speaker
+    elif requested in config.speaker_id_map:
+        speaker = config.speaker_id_map[requested]
+    else:
+        try:
+            speaker = int(requested)
+        except (ValueError, TypeError) as exc:
+            raise ValueError(f'Unknown speaker for role {role}: {requested}') from exc
+    if not isinstance(speaker, int) or not 0 <= speaker < count:
+        raise ValueError(f'Speaker out of range for role {role}: {speaker}/{count}')
+    return speaker
+
+
 def speech_backend():
     backend=os.environ.get('FILMWORK_SPEECH_ENGINE','espeak')
     if backend=='espeak':
@@ -30,13 +50,19 @@ def speech_backend():
         if path not in voices:
             with path.open('rb') as model: digest=hashlib.file_digest(model,'sha256').hexdigest()
             voices[path]=(PiperVoice.load(path,include_alignments=align),digest)
-        voices[role]=(path,*voices[path])
+        voice,digest=voices[path]
+        speaker=select_speaker(voice.config,os.environ.get('FILMWORK_PIPER_SPEAKER_'+role),role)
+        voices[role]=(path,voice,digest,speaker)
+    distinct_model=voices['A'][2]!=voices['B'][2]
+    distinct_identity=(voices['A'][2],voices['A'][3])!=(voices['B'][2],voices['B'][3])
+    if os.environ.get('FILMWORK_REQUIRE_DISTINCT_VOICES')=='1' and not distinct_identity:
+        raise ValueError('Roles A and B must use different model/speaker identities')
     def speak(role,text,length_scale=None):
-        path,voice,digest=voices[role]; scale=length_scale if length_scale is not None else (.92 if role=='A' else .84)
+        path,voice,digest,speaker=voices[role]; scale=length_scale if length_scale is not None else (.92 if role=='A' else .84)
         b=io.BytesIO()
         with wave.open(b,'wb') as w:
-            phone_alignments=voice.synthesize_wav(text,w,syn_config=SynthesisConfig(length_scale=scale,noise_scale=.5,noise_w_scale=.333,sentence_silence=.08),include_alignments=align)
-        return b.getvalue(), {'engine':'piper','model':path.name,'modelSha256':digest,'lengthScale':scale,'distinctModel':voices['A'][2]!=voices['B'][2], '_alignments':phone_alignments}
+            phone_alignments=voice.synthesize_wav(text,w,syn_config=SynthesisConfig(speaker_id=speaker if voice.config.num_speakers>1 else None,length_scale=scale,noise_scale=.5,noise_w_scale=.333,sentence_silence=.08),include_alignments=align)
+        return b.getvalue(), {'engine':'piper','model':path.name,'modelSha256':digest,'lengthScale':scale,'distinctModel':distinct_model,'distinctIdentity':distinct_identity,'speakerId':speaker,'speakerCount':voice.config.num_speakers, '_alignments':phone_alignments}
     return speak
 
 def fit_speech(speak, decode, role, text, limit, require_alignment=False):
