@@ -22,3 +22,13 @@ assert.equal(normalizeCamera({lens:999,angle:999},"A").lens,50);
 assert.equal(normalizeCamera({angle:999},"A").angle,35);
 assert.equal(normalizeCamera({look:"noir",aperture:2},"A").look,"noir");assert.equal(normalizeCamera({look:"noir",aperture:2},"A").aperture,1);
 console.log("PASS eight camera modes, six focal lengths, deterministic paths and safe bounds");
+
+const steady={...base,movement:anchor};
+for(const mode of ["push","pull","truck","arc"]){
+ const at=t=>cameraPlan({...steady,cameraProgress:t,cameraSetup:{mode,distance:2,angle:0,amount:.5}});
+ const distance=(a,b)=>Math.hypot(...a.position.map((v,i)=>v-b.position[i]));
+ assert(distance(at(0),at(.01))<distance(at(.49),at(.50))*.01,mode);
+ assert(distance(at(.99),at(1))<distance(at(.49),at(.50))*.01,mode);
+ for(let i=0;i<=240;i++){const p=at(i/240);assert(p.position.every(Number.isFinite));assert.deepEqual(p,at(i/240));}
+}
+console.log("PASS 964 eased camera samples and endpoint acceleration bounds");
