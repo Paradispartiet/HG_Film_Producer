@@ -28,7 +28,9 @@ export function detailGarment(data,kind){
    const prior=edges.get(key);if(prior)prior.count++;else edges.set(key,{a,b,c,count:1});
   }
  }
- const bands={collar:0,cuff:0,hem:0,waist:0,opening:0,edge:0},detailStart=indices.length/3;
+ const bands={collar:0,cuff:0,hem:0,waist:0,opening:0,edge:0,collarReturn:0},detailStart=indices.length/3;
+ const collarReturns=[];
+ if(kind==="top"&&(!Array.isArray(data.shellOffsets)||data.shellOffsets.length!==n||!data.shellOffsets.every(v=>Number.isFinite(v)&&v>=.003)))throw Error("Missing collar shell clearances");
  function classify(mid){
   const [x,y]=mid,u=(y-bottom)/height;
   if(kind==="top"){if(Math.abs(x)>.19)return "cuff";if(u>.72&&Math.abs(x)<.15)return "collar";if(u<.16)return "hem";}
@@ -46,6 +48,19 @@ export function detailGarment(data,kind){
   const offset=vertices.length;
   for(let k=0;k<4;k++){const v=k===0||k===3?a:b;vertices.push(data.vertices[v]);positions.push(...q[k]);normals.push(...point(normals,v));const color=point(colors,v).map(x=>x*(type==="collar"?.79:.86));colors.push(...color);}
   indices.push(offset,offset+1,offset+2,offset,offset+2,offset+3);bands[type]++;
+  // Turn the raised collar edge back toward the source skin. No cap across the neck.
+  // Each outer/inner pair retains the same source vertex and bone weights.
+  if(type==="collar"){
+   const depthA=Math.min(.018,Math.max(.001,data.shellOffsets[a]-.0025));
+   const depthB=Math.min(.018,Math.max(.001,data.shellOffsets[b]-.0025));
+   const start=vertices.length,returnPoints=[q[0],q[1],lift(pa,na,-depthA),lift(pb,nb,-depthB)];
+   for(let k=0;k<4;k++){
+    const v=k%2===0?a:b;vertices.push(data.vertices[v]);positions.push(...returnPoints[k]);normals.push(...point(normals,v));
+    colors.push(...point(colors,v).map(x=>x*(k<2?.83:.73)));
+   }
+   indices.push(start,start+2,start+1,start+1,start+2,start+3);
+   bands.collarReturn++;collarReturns.push({start,depthA,depthB});
+  }
  }
- return {...data,vertices,positions,normals,colors,indices,detail:{baseVertices:n,baseTriangles:detailStart,detailTriangles:indices.length/3-detailStart,bands,foldAmplitude,method:"raised-edge-bands-v1"}};
+ return {...data,vertices,positions,normals,colors,indices,detail:{baseVertices:n,baseTriangles:detailStart,detailTriangles:indices.length/3-detailStart,bands,collarReturns,foldAmplitude,method:"raised-edge-bands-v2"}};
 }
