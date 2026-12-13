@@ -647,9 +647,10 @@
       "urls": [
         "https://www.playpilot.com/no/movie/dr%C3%B8mmer-pptihSXWH/",
         "https://www.nfi.no/filmer-og-serier/drommer",
-        "https://skolekino.filmrommet.no/drommer"
+        "https://skolekino.filmrommet.no/drommer",
+        "https://www.cinemateket.no/filmer/drommer"
       ],
-      "note": "Norwegian guide no service; NFI confirms title, school resource not private playback.",
+      "note": "Norwegian guide no service; NFI confirms title, school resource not private playback. | 2026-12-13 provenance-only addendum (PR #1136, 13.4/13.6): Indexed exact Cinemateket page: Norwegian speech and text, 110 min DCP. Direct page inaccessible; cinema edition only. Original review date and access classification retained.",
       "freeReview": "not-found",
       "freeReviewBasis": "Preliminary classification from previously documented catalogue, archive or regional guide evidence on 2026-12-12; not a new external search and not proof of absence from other services. Eligible for targeted follow-up."
     },
@@ -1247,9 +1248,10 @@
       "urls": [
         "https://www.sfanytime.com/no/movie/ordet-",
         "https://tvguide.vg.no/film/ordet",
-        "https://watch.plex.tv/no/movie/ordet-1955"
+        "https://watch.plex.tv/no/movie/ordet-1955",
+        "https://www.cinemateket.no/filmer/ordet"
       ],
-      "note": "SF Norway explicitly unavailable; VG offers not shown in retrieved page; Plex lists foreign services.",
+      "note": "SF Norway explicitly unavailable; VG offers not shown in retrieved page; Plex lists foreign services. | 2026-12-13 provenance-only addendum (PR #1136, 13.4/13.6): Indexed exact Cinemateket page: Danish speech, English text, 126 min DCP. Direct page inaccessible; cinema edition only. Original review date and access classification retained.",
       "freeReview": "not-found",
       "freeReviewBasis": "Reclassified from existing dated source evidence on 2026-12-12; not a new external search or a comprehensive absence claim. Retain for further targeted review."
     },
@@ -2084,9 +2086,10 @@
       "urls": [
         "https://kinema.com/films/atanarjuat-the-fast-runner-yxy5ba",
         "https://www.isuma.tv/atanarjuat/facts-glance",
-        "https://www.isuma.tv/iu/movies/atanarjuat-the-fast-runner?cp=&pp=sdstream"
+        "https://www.isuma.tv/iu/movies/atanarjuat-the-fast-runner?cp=&pp=sdstream",
+        "https://www.nfb.ca/film/atanarjuat_the_fast_runner_en/"
       ],
-      "note": "Kinema lists 172-minute 2001 feature rental $4.99, worldwide except Canada, until 2028-01-01; Norway included by explicit territorial terms. Producer confirms 172-minute original. Isuma alternate 161-minute version requires rental/purchase; do not count as free. Norwegian subtitles and actual playback unverified.",
+      "note": "Kinema lists 172-minute 2001 feature rental $4.99, worldwide except Canada, until 2028-01-01; Norway included by explicit territorial terms. Producer confirms 172-minute original. Isuma alternate 161-minute version requires rental/purchase; do not count as free. Norwegian subtitles and actual playback unverified. | 2026-12-13 provenance-only addendum (PR #1136, 13.4/13.6): NFB catalogue: Inuktitut with English subtitles; rent/buy controls. No free Norwegian playback verified. Original review date and access classification retained.",
       "freeReview": "not-found",
       "freeReviewBasis": "Preliminary classification of earlier recorded evidence; not a new source search or comprehensive absence determination; targeted follow-up remains necessary."
     },
@@ -2631,9 +2634,10 @@
         "https://sofatid.no/t/film/901",
         "https://tvguide.vg.no/film/city-lights",
         "https://www.primevideo.com/-/nb/detail/0IGTH43T4ELIKPO10UYTAXRCJY",
-        "https://filmklubb.no/film/city-lights/"
+        "https://filmklubb.no/film/city-lights/",
+        "https://s3-eu-west-1.amazonaws.com/cinemateket-no/documents/Cinemateket_0226_LOW.pdf#page=15"
       ],
-      "note": "Free-route first pass: Norwegian guides list paid services only. Prime main edition unavailable; alternate free button has no confirmed Norway entitlement. Film club screening hire is not personal free access. Existing Apple paid listing retained.",
+      "note": "Free-route first pass: Norwegian guides list paid services only. Prime main edition unavailable; alternate free button has no confirmed Norway entitlement. Film club screening hire is not personal free access. Existing Apple paid listing retained. | 2026-12-13 provenance-only addendum (PR #1136, 13.4/13.6): Cinemateket historical programme page 15: 18 April 2026 screening, Norwegian intertitles, 35mm, 97 min. Not online availability. Original review date and access classification retained.",
       "freeReview": "not-found"
     },
     {
@@ -8246,9 +8250,10 @@
       "freeReviewBasis": "Existing registered free route in runtime audit; retrieved archive evidence adds identity/language context, not verified playback.",
       "urls": [
         "https://www.asset1.filmpreservation.org/dvds-and-books/clips/blacksmithing-scene-1893",
-        "https://www.loc.gov/programs/national-film-preservation-board/film-registry/descriptions-and-essays"
+        "https://www.loc.gov/programs/national-film-preservation-board/film-registry/descriptions-and-essays",
+        "https://commons.wikimedia.org/wiki/File%3ABlacksmith_Scene.ogv"
       ],
-      "note": "NFPF preservation notes identify the earliest surviving complete film and modern musical accompaniment; LOC gives duration of 30 seconds. Existing free registry entry retained. Norwegian captions not established; playback not tested."
+      "note": "NFPF preservation notes identify the earliest surviving complete film and modern musical accompaniment; LOC gives duration of 30 seconds. Existing free registry entry retained. Norwegian captions not established; playback not tested. | 2026-12-13 provenance-only addendum (PR #1136, 13.4/13.6): Indexed Commons file description: silent 40-second copy. Not verification of playback or territorial rights. Original review date and access classification retained."
     },
     {
       "id": "scenario_workers_leaving_lumiere_factory_1895",
@@ -11143,9 +11148,10 @@
       "freeReview": "registered",
       "freeReviewBasis": "Synchronize previous FilmInfo 10.3–10.7 registry evidence; not an independent new source check.",
       "urls": [
-        "https://www.loc.gov/item/2015600152/"
+        "https://www.loc.gov/item/2015600152/",
+        "https://commons.wikimedia.org/wiki/File%3ALonely_Villa_%281909%29.webm"
       ],
-      "note": "Reconcile 10.5 archive language metadata, existing route; intertitle language not independently established."
+      "note": "Reconcile 10.5 archive language metadata, existing route; intertitle language not independently established. | 2026-12-13 provenance-only addendum (PR #1136, 13.4/13.6): Commons LOC copy: 11m42s silent short, public-domain label. Norway rights/playback, soundtrack and English intertitles unverified. Original review date and access classification retained."
     },
     {
       "id": "scenario_pandoras_box_1929",
@@ -11219,9 +11225,10 @@
       "freeReviewBasis": "Synchronize previous FilmInfo 10.3–10.7 registry evidence; not an independent new source check.",
       "urls": [
         "https://commons.wikimedia.org/wiki/File%3AA_Page_of_Madness_%281926%29_by_Teinosuke_Kinugasa.webm",
-        "https://commons.wikimedia.org/wiki/File%3AA_Page_of_Madness_1926.webm"
+        "https://commons.wikimedia.org/wiki/File%3AA_Page_of_Madness_1926.webm",
+        "https://www.japansociety.org.uk/event?event=519&eventcat=6"
       ],
-      "note": "Reconcile 10.7 two silent copies; soundtrack and regional rights unresolved."
+      "note": "Reconcile 10.7 two silent copies; soundtrack and regional rights unresolved. | 2026-12-13 provenance-only addendum (PR #1136, 13.4/13.6): Japan Society archived 5 July 2023 event describes the film as silent without intertitles or subtitles. No transfer or soundtrack rights verification. Original review date and access classification retained."
     },
     {
       "id": "scenario_the_measure_of_a_man_2015",
@@ -11646,9 +11653,10 @@
       "urls": [
         "https://watch.plex.tv/no/movie/the-cabinet-of-dr-caligari-1920",
         "https://commons.wikimedia.org/wiki/File%3AThe_Cabinet_of_Dr._Caligari_%281920%29.webm",
-        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/",
+        "https://commons.wikimedia.org/wiki/File:The_Cabinet_of_Dr._Caligari_(1920).webm"
       ],
-      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained."
+      "note": "Plex moved to reference-only because the available corroboration concerns another provider or does not establish Norwegian Plex access. Separate registered free route retained. | 2026-12-13 provenance-only addendum (PR #1136, 13.4/13.6): Indexed Commons file description: 2014 silent restoration, German intertitles and English/Spanish captions. Norway playback unverified. Original review date and access classification retained."
     },
     {
       "id": "scenario_night_of_the_living_dead_1968",
@@ -13764,9 +13772,10 @@
       "freeReview": "registered",
       "freeReviewBasis": "12.3 direct Filmoteket title-page language field retrieved on 2026-12-13; existing route status retained. Not authenticated borrowing or playback.",
       "urls": [
-        "https://filmoteket.no/film/190896"
+        "https://filmoteket.no/film/190896",
+        "https://commons.wikimedia.org/wiki/File:Nosferatu_(1922,_English_titles_1947).webm"
       ],
-      "note": "Provider lists catalogue language code(s) de. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. Catalogue explicitly lists silent film and German. Silent-film flag reflects catalogue classification only; exact intertitle language and playback remain unverified."
+      "note": "Provider lists catalogue language code(s) de. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. Catalogue explicitly lists silent film and German. Silent-film flag reflects catalogue classification only; exact intertitle language and playback remain unverified. | 2026-12-13 provenance-only addendum (PR #1136, 13.4/13.6): Indexed Commons file description: 1947 English intertitles, no sound. Separate translated-title rights and Norway entitlement unresolved. Original review date and access classification retained."
     },
     {
       "id": "scenario_the_seed_of_the_sacred_fig_2024",
