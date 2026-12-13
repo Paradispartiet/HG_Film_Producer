@@ -15182,6 +15182,56 @@
         "https://commons.wikimedia.org/wiki/File%3AThe_Abyss_%281910%29.webm"
       ],
       "note": "13.0 structured existing edition-specific silent-film evidence; no new source retrieval or playback verification. Existing edition description: 37 min 5 s · silent film copy. No inference of intertitle language, subtitle language, current availability or rights. Existing route classification unchanged."
+    },
+    {
+      "id": "scenario_queen_elizabeth_1912",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Les_Amours_de_la_reine_%C3%89lisabeth_(1912).webm"
+      ],
+      "note": "13.1 direct archive description retrieved 2026-12-13. Exact Commons file description identifies French silent drama, 1912, 50:17. No intertitle language specified. Indexed snapshot two years old. Existing access classification retained; no authenticated playback or new territorial rights determination."
+    },
+    {
+      "id": "scenario_rescued_by_rover_1905",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "urls": [
+        "https://elmbridgemuseum.org.uk/online-exhibitions/cecil-hepworth-cinemas-forgotten-pioneer/"
+      ],
+      "note": "13.1 direct archive description retrieved 2026-12-13. Elmbridge Museum identifies restored Rescued By Rover, 1905, embedded video and explicitly notes absence of spoken words. No intertitle language or playback verification. Existing access classification retained; no authenticated playback or new territorial rights determination."
+    },
+    {
+      "id": "scenario_life_of_an_american_fireman_1903",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3ALife_of_an_American_Fireman_%28original_uncut_version%29.webm"
+      ],
+      "note": "13.1 direct archive description retrieved 2026-12-13. Exact Commons file describes Porter's silent short, shot 1902 and distributed 1903, 6:58; page date field 1913 is inconsistent. Preserve 1903 canon year; no intertitle or completeness inference. Existing access classification retained; no authenticated playback or new territorial rights determination."
+    },
+    {
+      "id": "scenario_cabiria_1914",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File%3ACabiria_%281914%29.webm"
+      ],
+      "note": "13.1 direct archive description retrieved 2026-12-13. Exact Commons file description identifies Italian silent feature, 1914, 123:27. Existing note says English edition but no explicit intertitle field, so no text-language code added. Existing regional rights uncertainty retained. Existing access classification retained; no authenticated playback or new territorial rights determination."
+    },
+    {
+      "id": "scenario_uncle_josh_at_the_moving_picture_show_1902",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "urls": [
+        "https://commons.wikimedia.org/wiki/File:Uncle_Josh_at_the_moving_picture_show.webm"
+      ],
+      "note": "13.1 direct archive description retrieved 2026-12-13. Exact Commons file description identifies American silent short, 1902, 2:22; source Library of Congress digital ID edmp.1917. No intertitle language specified. Existing access classification retained; no authenticated playback or new territorial rights determination."
     }
   ]
 }

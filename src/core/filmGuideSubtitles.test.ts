@@ -810,3 +810,15 @@ test("13.0 archive silent editions do not invent audio or intertitle language", 
     assert.equal(getFreeSubtitleEvidence(edition), undefined, url);
   }
 });
+
+
+test("13.1 archive file descriptions support silent edition classification only", () => {
+  const cases = [["scenario_queen_elizabeth_1912","Queen Elizabeth",1912,"https://commons.wikimedia.org/wiki/File:Les_Amours_de_la_reine_%C3%89lisabeth_(1912).webm"],["scenario_rescued_by_rover_1905","Rescued by Rover",1905,"https://elmbridgemuseum.org.uk/online-exhibitions/cecil-hepworth-cinemas-forgotten-pioneer/"],["scenario_life_of_an_american_fireman_1903","Life of an American Fireman",1903,"https://commons.wikimedia.org/wiki/File%3ALife_of_an_American_Fireman_%28original_uncut_version%29.webm"],["scenario_cabiria_1914","Cabiria",1914,"https://commons.wikimedia.org/wiki/File%3ACabiria_%281914%29.webm"],["scenario_uncle_josh_at_the_moving_picture_show_1902","Uncle Josh at the Moving Picture Show",1902,"https://commons.wikimedia.org/wiki/File:Uncle_Josh_at_the_moving_picture_show.webm"]] as const;
+  for (const [id, title, year, url] of cases) {
+    const edition = getViewingEntries(id, title, year, "no").find(s => s.url === url);
+    assert.ok(edition, url);
+    assert.deepEqual(getEditionLanguageEvidence(edition), { dialogueFree: true, catalogueLanguages: [], intertitleLanguages: [] }, url);
+    assert.equal(getFilmGuideLanguageFlags([edition]).freeDialogueFree, true, url);
+    assert.deepEqual(getFilmGuideCatalogueLanguages([edition]).freeCatalogueLanguages, [], url);
+  }
+});
