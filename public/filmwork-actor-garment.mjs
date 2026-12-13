@@ -32,8 +32,8 @@ export function prepareCandidateTops(mesh,indices){
   const top=new THREE.SkinnedMesh(g,m);top.name="FilmWork.top."+style.id;top.bind(mesh.skeleton,mesh.bindMatrix.clone());top.frustumCulled=false;top.visible=false;top.castShadow=true;top.receiveShadow=true;mesh.add(top);items.set(style.id,top);
  }
  let selected="surface",palette="charcoal",appearance=null;const apply=appearanceController(items,"top");
- function sync(mode="clean"){for(const [id,top] of items)top.visible=mode==="clean"&&id===selected;if(source.groups[1])source.groups[1].materialIndex=mode==="clean"&&selected!=="surface"?0:1;}
- return {set(style,color,mode,override="inherit",material="inherit"){selected=topStyle(style).id;palette=fabricFor(color).id;apply(palette,override,material);appearance=garmentAppearance("top",palette,override,material,items.get(selected)?.material.userData.baseRoughness??.88);sync(mode);},sync,info:()=>({style:selected,color:palette,appearance,triangles:(items.get(selected)?.geometry.index.count||0)/3,detail:items.get(selected)?.geometry.userData.garmentDetail||null,method:"independent-skinned-upper-shell-v1"})};
+ function sync(mode="clean"){for(const [id,top] of items)top.visible=mode==="clean"&&id===selected;for(const group of source.groups)if(group.fwTop)group.materialIndex=mode==="clean"&&selected!=="surface"&&group.fwTop==="exposed"?0:1;}
+ return {set(style,color,mode,override="inherit",material="inherit"){selected=topStyle(style).id;palette=fabricFor(color).id;apply(palette,override,material);appearance=garmentAppearance("top",palette,override,material,items.get(selected)?.material.userData.baseRoughness??.88);if(Array.isArray(mesh.material)&&mesh.material[1]?.color)mesh.material[1].color.setHex(mode==="clean"&&selected!=="surface"?appearance.hex:fabricFor(palette).top);sync(mode);},sync,info:()=>({style:selected,color:palette,appearance,triangles:(items.get(selected)?.geometry.index.count||0)/3,detail:items.get(selected)?.geometry.userData.garmentDetail||null,underlayTriangles:(source.groups.find(g=>g.fwTop==="core")?.count||0)/3,method:"independent-skinned-upper-shell-v2"})};
 }
 
 export function prepareCandidateLower(mesh,indices,kind){
