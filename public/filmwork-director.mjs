@@ -18,7 +18,7 @@ let scene;try{scene=loadScene(localStorage);}catch{scene=defaultScene();}
 const requestedSample=sampleScene(new URLSearchParams(location.search).get("sample"));if(requestedSample)scene=requestedSample;
 let selectedProp=null,engine=null,voice=null,compiled=null,playing=false,raf=0,position=0,started=0,last=-Infinity;
 const fields=["title","environment","blocking","light"];const workspace=mountWorkspace();
-let aiPanel=null;
+let aiPanel=null,aiPilot=null;
 function options(select,items){select.replaceChildren(...items.map(i=>new Option(i.label,i.id)));}
 function fill(){
  options($("environment"),[{id:0,label:"Fabrikk"},{id:1,label:"Leilighet"},{id:2,label:"Korridor"}]);options($("blocking"),BLOCKING);options($("light"),[{id:0,label:"Sidelys"},{id:1,label:"Frontlys"},{id:2,label:"Baklys"}]);
@@ -56,7 +56,7 @@ function renderLines(){
   const remove=document.createElement("button");remove.textContent="Fjern";remove.disabled=scene.lines.length===1;remove.onclick=()=>{stop();scene.lines.splice(i,1);renderLines();update();};actions.append(remove);row.append(actions);host.append(row);
  });$("add").disabled=scene.lines.length>=MAX_LINES;
 }
-function update(){compiled=compileScene(scene);drawSceneryMap();position=Math.min(position,compiled.duration);$("seek").max=compiled.duration;$("seek").value=position;const host=$("timeline");host.replaceChildren(...compiled.slots.map(s=>{const b=document.createElement("button");b.style.flexGrow=s.duration;b.textContent=s.role+" · "+s.duration+"s";b.title=s.text;b.onclick=()=>{stop();position=s.start;draw();};return b;}));draw();}
+function update(){aiPilot?.observe();compiled=compileScene(scene);drawSceneryMap();position=Math.min(position,compiled.duration);$("seek").max=compiled.duration;$("seek").value=position;const host=$("timeline");host.replaceChildren(...compiled.slots.map(s=>{const b=document.createElement("button");b.style.flexGrow=s.duration;b.textContent=s.role+" · "+s.duration+"s";b.title=s.text;b.onclick=()=>{stop();position=s.start;draw();};return b;}));draw();}
 function draw(){if(!compiled)return;const f=frameAt(compiled,position),s=compiled.scene;$("seek").value=position;$("clock").textContent=position.toFixed(1)+" / "+compiled.duration.toFixed(1)+" s";$("caption").textContent=f.text?f.speaking+": "+f.text:"";$("cameraLabel").textContent=(f.camera==="wide"?"Totalbilde":"Nærbilde "+f.camera)+" · "+f.cameraSetup.lens+" mm";for(const [i,b] of [...$("timeline").children].entries())b.setAttribute("aria-pressed",String(f.slotId==="line-"+i));
  workspace?.highlight(lineIndex(compiled.slots,position));aiPanel?.highlight(lineIndex(compiled.slots,position));drawMap(f);
  if(!engine)return;
@@ -135,6 +135,7 @@ if(workspace?.aiHost){
   lighting:createLightingAssistant({looks:LOOKS,copy})
  };
  const pilot=createDirectorAiPilot({getScene:()=>normalizeScene(scene),setScene:next=>{stop();scene=next;fill();},normalizeScene,teamFactory:createFilmTeam,creativePlan,adapters,copy});
+ aiPilot=pilot;
  aiPanel=mountDirectorAiPanel({host:workspace.aiHost,pilot,getScene:()=>scene,getIndex:()=>compiled?lineIndex(compiled.slots,position):0});
 }
 fill();
