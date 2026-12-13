@@ -28,3 +28,24 @@ export function beardMesh(regions,id){
  const vertices=[...new Set(source)],map=new Map(vertices.map((v,i)=>[v,i]));
  return {style,vertices,indices:source.map(v=>map.get(v)),length:LENGTHS[style]};
 }
+
+// Feather exposed triangle edges into shorter facial hair. Preserve source vertices and skinning.
+export function beardDetail(mesh){
+ const counts=new Map();
+ for(let i=0;i<mesh.indices.length;i+=3){
+  const tri=mesh.indices.slice(i,i+3);
+  for(let j=0;j<3;j++){
+   const a=tri[j],b=tri[(j+1)%3],key=Math.min(a,b)+":"+Math.max(a,b);
+   counts.set(key,(counts.get(key)||0)+1);
+  }
+ }
+ const boundary=new Set();
+ for(const [key,count] of counts)if(count===1)for(const v of key.split(":"))boundary.add(Number(v));
+ const lengths=[],shades=[];
+ for(let i=0;i<mesh.vertices.length;i++){
+  const v=mesh.vertices[i],variation=Math.sin(v*12.9898)**2;
+  lengths.push(mesh.length*(boundary.has(i)?.35+.35*variation:.8+.35*variation));
+  shades.push(.65+.25*variation+.1*Math.sin(v*78.233)**2);
+ }
+ return {lengths,shades,boundary:boundary.size};
+}
