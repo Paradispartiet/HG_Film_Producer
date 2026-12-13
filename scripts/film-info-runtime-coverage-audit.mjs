@@ -10,7 +10,7 @@ const bundle = await build({
   stdin: {
     contents: `
       export { getClassicFilmScenarios, getRepresentationAuditedFilmScenarios } from "./src/ui/data/filmScenarios.ts";
-      export { getViewingEntries, getFreeFilmEntries } from "./src/core/filmViewingSources.ts";
+      export { getViewingEntries, getFreeFilmEntries, filmViewingSources } from "./src/core/filmViewingSources.ts";
       export { getFilmInfoOffers } from "./src/ui/components/FilmInfoPanel.tsx";
       export { getFilmGuideSubtitleFlags, getFilmGuideLanguageFlags, getFilmGuideCatalogueLanguages } from "./src/core/filmGuideSubtitles.ts";
       export { getFilmViewingCoverage } from "./src/core/filmViewingCoverage.ts";
@@ -87,6 +87,20 @@ for (const entry of researchLog.entries) {
   if (entry.freeReview !== undefined) assert.ok(validFreeReviews.has(entry.freeReview), `Invalid free review: ${entry.id}`);
   latestReview.set(entry.id, entry);
 }
+// Editorial candidates have separate provenance and must never inflate runtime progress.
+const candidateLog = JSON.parse(readFileSync(new URL("../data/film/film-info-candidate-research-log.json", import.meta.url), "utf8"));
+assert.equal(candidateLog.schemaVersion, 1);
+assert.equal(candidateLog.market, market);
+for (const entry of candidateLog.entries) {
+  assert.ok(entry.id.startsWith("candidate_") && !knownIds.has(entry.id), `Invalid candidate identity: ${entry.id}`);
+  assert.equal(entry.market, market);
+  assert.ok(validOutcomes.has(entry.outcome));
+  assert.match(entry.reviewedOn, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(entry.urls.length > 0 && entry.urls.every(url => new URL(url).protocol === "https:"));
+  assert.ok(entry.note.trim());
+  assert.ok(runtime.filmViewingSources.some(s => s.id === entry.id && s.catalogueOnly && entry.urls.includes(s.url)), `Missing candidate catalogue reference: ${entry.id}`);
+  assert.notEqual(entry.freeReview, "registered");
+}
 const unresolved = rows.filter(r => !r.hasRoute);
 const queueRank = r => !latestReview.has(r.id) ? 0 : ["lead", "conflict", "inconclusive"].includes(latestReview.get(r.id).outcome) ? 1 : 2;
 const researchQueue = [...unresolved].sort((a,b) => queueRank(a) - queueRank(b) || a.year - b.year || a.id.localeCompare(b.id)).map(({id,title,year,onlyOtherSource}) => ({id,title,year,referenceOnly:onlyOtherSource,previousReview:latestReview.get(id) ?? null}));
@@ -98,7 +112,7 @@ const result = {
   total: summarize(rows),
   auditedCore: summarize(rows.filter(r => r.group === "audited-core")),
   norwegianExpansion: summarize(rows.filter(r => r.group === "norwegian-expansion")),
-  research: { attempts: researchLog.entries.length, uniqueTitles: latestReview.size, unresolvedWithoutLoggedReview: unresolved.filter(r => !latestReview.has(r.id)).length, unresolvedWithLoggedReview: unresolved.filter(r => latestReview.has(r.id)).length },
+  research: { editorialCandidateAttempts: candidateLog.entries.length, attempts: researchLog.entries.length, uniqueTitles: latestReview.size, unresolvedWithoutLoggedReview: unresolved.filter(r => !latestReview.has(r.id)).length, unresolvedWithLoggedReview: unresolved.filter(r => latestReview.has(r.id)).length },
   researchProgress: progress.summary,
   nextResearchBatch: progress.nextBatch,
   freeResearchProgress: freeProgress.summary,

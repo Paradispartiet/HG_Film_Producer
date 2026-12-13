@@ -688,3 +688,14 @@ test("12.1 international and catalogue-only library language profiles keep editi
     assert.deepEqual(getFilmGuideCatalogueLanguages([source]).freeCatalogueLanguages, registeredFree ? [...languages].sort() : [], title);
   }
 });
+
+
+test("12.2 source-backed library catalogue languages preserve availability", () => {
+  const cases = [["scenario_the_pot_au_feu_2023","The Taste of Things",2023,"https://filmoteket.no/film/195670",["fr"],true],["scenario_amelie_2001","Amélie",2001,"https://filmoteket.no/film/10008",["fr"],true],["scenario_blue_is_the_warmest_colour_2013","Blue Is the Warmest Colour",2013,"https://filmoteket.no/film/173129",["fr"],true],["scenario_titane_2021","Titane",2021,"https://filmoteket.no/film/194803",["fr"],true],["scenario_three_colours_red_1994","Three Colours: Red",1994,"https://filmoteket.no/film/183180",["fr"],true],["scenario_amour_2012","Amour",2012,"https://filmoteket.no/film/169644",["fr"],true],["scenario_the_double_life_of_veronique_1991","The Double Life of Véronique",1991,"https://filmoteket.no/film/181508",["fr","it","pl"],true],["scenario_happy_as_lazzaro_2018","Happy as Lazzaro",2018,"https://filmoteket.no/film/190523",["it"],true],["scenario_triangle_of_sadness_2022","Triangle of Sadness",2022,"https://filmoteket.no/film/195444",["en"],true],["scenario_cinema_paradiso_1988","Cinema Paradiso",1988,"https://filmoteket.no/film/187526",["it"],true],["scenario_secrets_and_lies_1996","Secrets & Lies",1996,"https://filmoteket.no/film/184451",["en"],true],["scenario_the_lunchbox_2013","The Lunchbox",2013,"https://filmoteket.no/film/195818",["hi"],true],["scenario_burning_2018","Burning",2018,"https://filmoteket.no/film/190594",["ko"],true],["scenario_toni_erdmann_2016","Toni Erdmann",2016,"https://filmoteket.no/film/183346",["de"],true],["scenario_tree_of_life_2011","The Tree of Life",2011,"https://filmoteket.no/film/162026",["en"],true],["scenario_amy_2015","Amy",2015,"https://filmoteket.no/film/179603",["en"],true],["scenario_the_million_dollar_hotel_2000","The Million Dollar Hotel",2000,"https://filmoteket.no/film/195084",["en"],true],["scenario_the_white_ribbon_2009","The White Ribbon",2009,"https://filmoteket.no/film/195182",["de"],true],["scenario_monster_kore_eda_2023","Monster",2023,"https://filmoteket.no/film/196242",["ja"],true]] as const;
+  for (const [id, title, year, url, languages, registeredFree] of cases) {
+    const source = getViewingEntries(id, title, year, "no").find(s => s.provider === "Filmoteket" && s.url === url);
+    assert.ok(source, title);
+    assert.deepEqual(getEditionLanguageEvidence(source).catalogueLanguages, [...languages], title);
+    assert.deepEqual(getFilmGuideCatalogueLanguages([source]).freeCatalogueLanguages, registeredFree ? [...languages].sort() : [], title);
+  }
+});
