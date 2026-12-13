@@ -14,7 +14,10 @@ export function garmentTexture(id){
  const size=32,data=new Uint8Array(size*size*4);
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const noise=((x*73+y*151+x*y*19)%31)-15;
-  const v=Math.round(128+(id==="cotton"?((x%4<2)!==(y%4<2)?18:-18):id==="wool"?26*Math.sin(x*1.7)*Math.sin(y*1.2):id==="denim"?24*Math.sin((x+y*2)*Math.PI/4):noise*1.4)+noise*.4);
+  // Periodic weave: the 32-pixel texture repeats without a directional discontinuity.
+  const u=2*Math.PI*x/size,vv=2*Math.PI*y/size;
+  const weave=id==="cotton"?18*Math.cos(8*u)*Math.cos(8*vv):id==="wool"?21*Math.sin(5*u)*Math.sin(6*vv)+7*Math.cos(3*u+4*vv):id==="denim"?23*Math.cos(4*u+8*vv)+5*Math.cos(8*u):12*Math.sin(7*u+3*vv)*Math.cos(3*u-5*vv);
+  const v=Math.max(0,Math.min(255,Math.round(128+weave+noise*.35)));
   const i=(y*size+x)*4;data[i]=data[i+1]=data[i+2]=v;data[i+3]=255;
  }
  return {size,data};
