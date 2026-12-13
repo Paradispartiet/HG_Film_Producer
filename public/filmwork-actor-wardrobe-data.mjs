@@ -33,19 +33,30 @@ export function splitTopUnderlay({vertexCount,position,joint,weight,bones,indice
  let min=Infinity,max=-Infinity;
  for(let i=0;i<vertexCount;i++){const y=position(i,1);min=Math.min(min,y);max=Math.max(max,y);}
  const h=max-min;if(!Number.isFinite(h)||h<=0)throw Error("Invalid underlay height");
- const eligible=new Uint8Array(vertexCount);
+ const eligible=new Uint8Array(vertexCount),waist=new Uint8Array(vertexCount);
  for(let i=0;i<=14516;i++){
   const y=(position(i,1)-min)/h,x=Math.abs(position(i,0));
-  if(y<.49||y>.82||x>.18)continue;
-  let torso=0;
-  for(let k=0;k<4;k++)if(/^(pelvis|spine_|clavicle_)/.test(bones[joint(i,k)]))torso+=weight(i,k);
-  if(torso>=.5)eligible[i]=1;
+  let torso=0,pelvis=0,limb=0;
+  for(let k=0;k<4;k++){
+   const name=bones[joint(i,k)],w=weight(i,k);
+   if(!Number.isFinite(w)||w<0)throw Error("Invalid underlay weight");
+   if(/^(pelvis|spine_|clavicle_)/.test(name))torso+=w;
+   if(/^(pelvis$|thigh_|spine_01$)/.test(name))pelvis+=w;
+   if(/^(upperarm_|lowerarm_|hand_|head$|neck)/.test(name))limb+=w;
+  }
+  if(y>=.49&&y<=.82&&x<=.18&&torso>=.5)eligible[i]=1;
+  // Pelvis/thigh-weighted transition triangles can belong to the old top group
+  // merely because one vertex crosses its height boundary. Keep those dressed.
+  if(y>=.39&&y<=.57&&x<=.26&&pelvis>=.48&&limb<=.12)waist[i]=1;
  }
- const core=[],exposed=[];
+ const core=[],waistband=[],exposed=[];let recovered=0;
  for(let i=0;i<indices.length;i+=3){
   const t=indices.slice(i,i+3);
-  (t.every(v=>eligible[v])?core:exposed).push(...t);
+  if(t.every(v=>waist[v])){
+   waistband.push(...t);
+   if(!t.every(v=>eligible[v]))recovered++;
+  }else (t.every(v=>eligible[v])?core:exposed).push(...t);
  }
- if(!core.length||!exposed.length)throw Error("Incomplete top underlay partition");
- return {core,exposed};
+ if(!core.length||!exposed.length||!waistband.length||!recovered)throw Error("Incomplete top underlay partition");
+ return {core,waistband,exposed,recovered};
 }
