@@ -32,6 +32,7 @@ on:
       - 'public/filmwork-actor-garment-detail.mjs'
       - 'public/filmwork-actor-garment-appearance.mjs'
       - 'scripts/verify_film_actor_wardrobe.mjs'
+      - 'scripts/verify_film_actor_review.py'
 permissions:
   contents: read
 jobs:
