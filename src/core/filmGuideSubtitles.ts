@@ -42,13 +42,51 @@ export function getFilmGuideSubtitleFlags(sources: readonly ArchiveFilm[], offer
 
 /** Separate edition-level evidence from subtitle policy and from online entitlement. */
 export function getFilmGuideLanguageFlags(sources: readonly ArchiveFilm[]) {
-  const evidenced = sources.filter(source => source.languageEvidenceUrl && source.kind !== "excerpt");
-  const online = evidenced.filter(source => isFullFilm(source) || isRegisteredDirectPaidSource(source) || (source.kind === "official" && source.access === "subscription" && !source.catalogueOnly));
+  const evidenced = sources.map(source => ({ source, ...getEditionLanguageEvidence(source) }));
+  const online = evidenced.filter(({ source }) => isFullFilm(source) || isRegisteredDirectPaidSource(source) || (source.kind === "official" && source.access === "subscription" && !source.catalogueOnly));
+  const norwegian = (language: string) => ["no","nb","nn"].includes(language);
   return {
-    dialogueFree: online.some(source => source.dialogueFree === true),
-    freeDialogueFree: online.some(source => isFullFilm(source) && source.dialogueFree === true),
-    intertitles: evidenced.some(source => (source.intertitleLanguages?.length ?? 0) > 0),
-    norwegianIntertitles: evidenced.some(source => source.intertitleLanguages?.some(language => ["no","nb","nn"].includes(language))),
-    freeNorwegianIntertitles: online.some(source => isFullFilm(source) && source.intertitleLanguages?.some(language => ["no","nb","nn"].includes(language))),
+    dialogueFree: online.some(entry => entry.dialogueFree),
+    freeDialogueFree: online.some(entry => isFullFilm(entry.source) && entry.dialogueFree),
+    intertitles: evidenced.some(entry => entry.intertitleLanguages.length > 0),
+    norwegianIntertitles: evidenced.some(entry => entry.intertitleLanguages.some(norwegian)),
+    freeNorwegianIntertitles: online.some(entry => isFullFilm(entry.source) && entry.intertitleLanguages.some(norwegian)),
   };
+}
+
+/** Edition-level catalogue metadata only: language fields never imply a subtitle track. */
+export function getEditionLanguageEvidence(source: ArchiveFilm) {
+  const empty = { dialogueFree: false, catalogueLanguages: [] as string[], intertitleLanguages: [] as string[] };
+  if (!source.languageEvidenceUrl || source.kind === "excerpt") return empty;
+  try {
+    const url = new URL(source.languageEvidenceUrl);
+    if (url.protocol !== "https:" || url.username || url.password) return empty;
+  } catch { return empty; }
+  const codes = (values: readonly string[] | undefined) => [...new Set((values ?? []).filter(value => /^[a-z]{2,3}$/.test(value)))];
+  return { dialogueFree: source.dialogueFree === true, catalogueLanguages: codes(source.catalogueLanguages), intertitleLanguages: codes(source.intertitleLanguages) };
+}
+
+/** Do not label an unavailable catalogue entry as an active rental or subscription. */
+export function getViewingSourceLabelKey(source: ArchiveFilm) {
+  if (source.catalogueOnly && (!source.access || source.access === "paid" || source.access === "subscription")) {
+    return source.kind === "library" ? "catalogueOnly" : "catalogueOffer";
+  }
+  return source.access ?? source.kind ?? "archive";
+}
+
+/** Historical audio metadata for registered provider offers. Never implies current availability. */
+export function getOfferCatalogueLanguages(offer: { readonly catalogueLanguages?: readonly string[]; readonly languageEvidenceUrl?: string }) {
+  if (!offer.languageEvidenceUrl) return [];
+  try {
+    const url = new URL(offer.languageEvidenceUrl);
+    if (url.protocol !== "https:" || url.username || url.password) return [];
+  } catch { return []; }
+  return [...new Set((offer.catalogueLanguages ?? []).filter(code => /^[a-z]{2,3}$/.test(code)))];
+}
+
+/** Paid offers may contribute catalogue language but never free-edition language. */
+export function getFilmGuideCatalogueLanguages(sources: readonly ArchiveFilm[], offers: readonly { readonly catalogueLanguages?: readonly string[]; readonly languageEvidenceUrl?: string }[] = []) {
+  const normalize = (codes: readonly string[]) => [...new Set(codes.map(code => ["nb", "nn"].includes(code) ? "no" : code))].sort();
+  const collect = (entries: readonly ArchiveFilm[]) => entries.flatMap(source => getEditionLanguageEvidence(source).catalogueLanguages);
+  return { catalogueLanguages: normalize([...collect(sources), ...offers.flatMap(getOfferCatalogueLanguages)]), freeCatalogueLanguages: normalize(collect(sources.filter(isFullFilm))) };
 }

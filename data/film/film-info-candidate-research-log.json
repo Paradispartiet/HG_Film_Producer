@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "market": "no",
+  "scope": "Editorial candidates only; excluded from runtime canon and free-route progress until explicitly admitted.",
+  "entries": [
+    {
+      "id": "candidate_fallen_angels_1995",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "12.0 direct Filmoteket title-page catalogue language field retrieved on 2026-12-13; existing catalogue-only reference retained, no authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/192005"
+      ],
+      "note": "Provider lists catalogue language code(s) en, ja, zh. Catalogue metadata is not an exhaustive dialogue, audio or subtitle-track inventory. No changes to availability or subtitle flags."
+    },
+    {
+      "id": "candidate_joint_security_area_2000",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "12.0 direct Filmoteket title-page catalogue language field retrieved on 2026-12-13; existing catalogue-only reference retained, no authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/196112"
+      ],
+      "note": "Provider lists catalogue language code(s) en, ko. Catalogue metadata is not an exhaustive dialogue, audio or subtitle-track inventory. No changes to availability or subtitle flags."
+    },
+    {
+      "id": "candidate_memories_of_murder_2003",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "12.0 direct Filmoteket title-page catalogue language field retrieved on 2026-12-13; existing catalogue-only reference retained, no authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/193016"
+      ],
+      "note": "Provider lists catalogue language code(s) ko. Catalogue metadata is not an exhaustive dialogue, audio or subtitle-track inventory. No changes to availability or subtitle flags."
+    },
+    {
+      "id": "candidate_2046_2004",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "12.0 direct Filmoteket title-page catalogue language field retrieved on 2026-12-13; existing catalogue-only reference retained, no authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/193255"
+      ],
+      "note": "Provider lists catalogue language code(s) zh. Catalogue metadata is not an exhaustive dialogue, audio or subtitle-track inventory. No changes to availability or subtitle flags."
+    },
+    {
+      "id": "candidate_the_grandmaster_2013",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "12.1 direct Filmoteket title page catalogue metadata (retrieval 2026-12-13); existing catalogue-only reference retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/172805"
+      ],
+      "note": "Provider language field: zh. Does not verify dialogue, audio tracks or subtitles. Access and subtitle flags unchanged."
+    },
+    {
+      "id": "candidate_girl_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "12.1 direct Filmoteket title page catalogue metadata (retrieval 2026-12-13); existing catalogue-only reference retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/194519"
+      ],
+      "note": "Provider language field: fr, nl. Does not verify dialogue, audio tracks or subtitles. Access and subtitle flags unchanged."
+    },
+    {
+      "id": "candidate_sorry_we_missed_you_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "12.1 direct Filmoteket title page catalogue metadata (retrieval 2026-12-13); existing catalogue-only reference retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/190249"
+      ],
+      "note": "Provider language field: en. Does not verify dialogue, audio tracks or subtitles. Access and subtitle flags unchanged."
+    },
+    {
+      "id": "candidate_the_old_oak_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "12.1 direct Filmoteket title page catalogue metadata (retrieval 2026-12-13); existing catalogue-only reference retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195652"
+      ],
+      "note": "Provider language field: en. Does not verify dialogue, audio tracks or subtitles. Access and subtitle flags unchanged."
+    },
+    {
+      "id": "candidate_vagabond_1985",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "12.1 direct Filmoteket title page catalogue metadata (retrieval 2026-12-13); existing catalogue-only reference retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/194093"
+      ],
+      "note": "Provider language field: fr. Does not verify dialogue, audio tracks or subtitles. Access and subtitle flags unchanged."
+    },
+    {
+      "id": "candidate_perfect_blue_1997",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "12.1 direct Filmoteket title page catalogue metadata (retrieval 2026-12-13); existing catalogue-only reference retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195157"
+      ],
+      "note": "Provider language field: ja. Does not verify dialogue, audio tracks or subtitles. Access and subtitle flags unchanged."
+    },
+    {
+      "id": "candidate_persepolis_2007",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "12.1 direct Filmoteket title page catalogue metadata (retrieval 2026-12-13); existing catalogue-only reference retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/118195"
+      ],
+      "note": "Provider language field: en, fr, fa, de. Does not verify dialogue, audio tracks or subtitles. Access and subtitle flags unchanged."
+    },
+    {
+      "id": "candidate_mother_2009",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "12.1 direct Filmoteket title page catalogue metadata (retrieval 2026-12-13); existing catalogue-only reference retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/193017"
+      ],
+      "note": "Provider language field: ko. Does not verify dialogue, audio tracks or subtitles. Access and subtitle flags unchanged."
+    },
+    {
+      "id": "candidate_tinker_tailor_soldier_spy_2011",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "12.1 direct Filmoteket title page catalogue metadata (retrieval 2026-12-13); existing catalogue-only reference retained. Not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/164114"
+      ],
+      "note": "Provider language field: en. Does not verify dialogue, audio tracks or subtitles. Access and subtitle flags unchanged."
+    }
+  ]
+}

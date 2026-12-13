@@ -2,11 +2,15 @@ import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import type { FilmAffiliateMarket } from "../../core/filmInfoAffiliate";
 
 import { getViewingEntries, isFullFilm } from "../../core/filmViewingSources";
-import { getFreeSubtitleEvidence, FILMOTEKET_SUBTITLE_POLICY } from "../../core/filmGuideSubtitles";
+import { getFreeSubtitleEvidence, FILMOTEKET_SUBTITLE_POLICY, getEditionLanguageEvidence, getViewingSourceLabelKey } from "../../core/filmGuideSubtitles";
 export { getFilmArchiveEntries, getFreeFilmEntries } from "../../core/filmViewingSources";
 
 const copy = {
   "nb": {
+    "catalogueLanguage": "Oppgitt filmspråk",
+    "dialogueFree": "Uten talt dialog",
+    "intertitles": "Mellomtekster",
+    "languageEvidence": "Språkkilde",
     "otherSources": "Andre visningskilder",
     "paid": "Leie eller kjøp (betalt)",
     "subscription": "Betalt strømmeabonnement",
@@ -29,6 +33,10 @@ const copy = {
     "unconfirmed": "Arkivkopi (fullstendighet ikke bekreftet)"
   },
   "en": {
+    "catalogueLanguage": "Listed film language",
+    "dialogueFree": "No spoken dialogue",
+    "intertitles": "Intertitles",
+    "languageEvidence": "Language source",
     "otherSources": "Other viewing sources",
     "paid": "Paid rental or purchase",
     "subscription": "Paid streaming subscription",
@@ -51,6 +59,10 @@ const copy = {
     "unconfirmed": "Archive copy (completeness unconfirmed)"
   },
   "fr": {
+    "catalogueLanguage": "Langue du film indiquée",
+    "dialogueFree": "Sans dialogue parlé",
+    "intertitles": "Intertitres",
+    "languageEvidence": "Source linguistique",
     "otherSources": "Autres sources de visionnage",
     "paid": "Location ou achat payant",
     "subscription": "Abonnement de streaming payant",
@@ -73,6 +85,10 @@ const copy = {
     "unconfirmed": "Copie d’archive (intégralité non confirmée)"
   },
   "pt": {
+    "catalogueLanguage": "Idioma do filme indicado",
+    "dialogueFree": "Sem diálogo falado",
+    "intertitles": "Intertítulos",
+    "languageEvidence": "Fonte linguística",
     "otherSources": "Outras fontes de visualização",
     "paid": "Aluguer ou compra pagos",
     "subscription": "Subscrição de streaming paga",
@@ -104,7 +120,22 @@ export function FilmArchivePanel({ filmId, title, year, language, market }: {
   const ui = copy[language];
   return <div className="film-info-archive">
     <h4>{entries.some(isFullFilm) ? ui.heading : entries.some(film => film.access) ? ui.otherSources : entries.some(film => film.catalogueOnly) ? (entries.some(film => film.catalogueOnly && film.kind !== "library") ? ui.catalogueOffer : ui.catalogueOnly) : entries.some(film => film.kind === "unconfirmed") ? ui.unconfirmed : ui.excerpt}</h4>
-    <div className="film-info-links">{entries.map(film => <a key={film.url} href={film.url} target="_blank" rel="noopener noreferrer">{film.access ? ui[film.access] : film.catalogueOnly ? (film.kind === "library" ? ui.catalogueOnly : ui.catalogueOffer) : ui[film.kind ?? "archive"]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : getFreeSubtitleEvidence(film) === "provider-policy" ? " · " + ui.norwegianSubtitlesProviderPolicy : film.provider === "Filmoteket" && !film.catalogueOnly ? " · " + ui.subtitlesUnchecked : ""} ↗</a>)}</div>
+    <div className="film-info-links">{entries.map(film => {
+      const evidence = getEditionLanguageEvidence(film);
+      const names = (codes: readonly string[]) => codes.map(code => {
+        try { return new Intl.DisplayNames([language], { type: "language" }).of(code) ?? code; }
+        catch { return code; }
+      }).join(", ");
+      const languageLabels = [
+        evidence.catalogueLanguages.length ? ui.catalogueLanguage + ": " + names(evidence.catalogueLanguages) : "",
+        evidence.dialogueFree ? ui.dialogueFree : "",
+        evidence.intertitleLanguages.length ? ui.intertitles + ": " + names(evidence.intertitleLanguages) : "",
+      ].filter(Boolean);
+      return <div key={film.url}>
+        <a href={film.url} target="_blank" rel="noopener noreferrer">{ui[getViewingSourceLabelKey(film)]} · {film.provider}{film.edition ? " · " + film.edition : ""}{film.norwegianSubtitlesListed ? " · " + ui.norwegianSubtitlesListed : getFreeSubtitleEvidence(film) === "provider-policy" ? " · " + ui.norwegianSubtitlesProviderPolicy : film.provider === "Filmoteket" && !film.catalogueOnly ? " · " + ui.subtitlesUnchecked : ""} ↗</a>
+        {languageLabels.length > 0 && <p className="film-info-note">{languageLabels.join(" · ")}{film.languageEvidenceUrl && <> · <a href={film.languageEvidenceUrl} target="_blank" rel="noopener noreferrer">{ui.languageEvidence} ↗</a></>}</p>}
+      </div>;
+    })}</div>
     {entries.some(film => getFreeSubtitleEvidence(film) === "provider-policy") && <p className="film-info-note"><a href={FILMOTEKET_SUBTITLE_POLICY.url} target="_blank" rel="noopener noreferrer">{ui.norwegianSubtitlesProviderPolicy} · Norgesfilm · {FILMOTEKET_SUBTITLE_POLICY.reviewedOn} ↗</a></p>}
     <p className="film-info-note">{ui.note}{entries.some(film => film.provider === "Cineast") ? " " + ui.cineastNote : ""}</p>
   </div>;
