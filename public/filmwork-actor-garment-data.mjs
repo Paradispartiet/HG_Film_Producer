@@ -30,3 +30,32 @@ export function garmentMesh({count,position,normal,joint,weight,bones,indices},i
  }
  return {style,vertices,indices:source.map(v=>map.get(v)),positions,normals,colors,roughness:spec.roughness};
 }
+
+// Separate lower garments; keep the original clothing base beneath the shells.
+export const TROUSER_STYLES=Object.freeze([{id:"surface",label:"Standardbukse"},{id:"straight",label:"Rett bukse"},{id:"denim",label:"Jeans"},{id:"wide",label:"Vid bukse"}].map(Object.freeze));
+export const SHOE_STYLES=Object.freeze([{id:"surface",label:"Standardsko"},{id:"trainer",label:"Joggesko"},{id:"formal",label:"Pensko"},{id:"boot",label:"Støvler"}].map(Object.freeze));
+export const trouserStyle=id=>TROUSER_STYLES.find(s=>s.id===id)||TROUSER_STYLES[0];
+export const shoeStyle=id=>SHOE_STYLES.find(s=>s.id===id)||SHOE_STYLES[0];
+export function lowerGarmentMesh(input,kind,id){
+ const {count,position,normal,joint,weight,bones,indices}=input,style=(kind==="trousers"?trouserStyle:shoeStyle)(id).id;
+ if(style==="surface")return null;
+ if(!["trousers","shoes"].includes(kind)||count!==21833||bones.length!==53||indices.length%3)throw Error("Invalid lower garment input");
+ let min=Infinity,max=-Infinity;for(let i=0;i<count;i++){const y=position(i,1);min=Math.min(min,y);max=Math.max(max,y);}
+ const height=max-min,allowed=new Uint8Array(count);
+ for(let i=0;i<=14516;i++){
+  const y=(position(i,1)-min)/height;let leg=0,foot=0;
+  for(let k=0;k<4;k++){const name=bones[joint(i,k)],w=weight(i,k);if(!Number.isFinite(w)||w<0)throw Error("Invalid skin weight");if(/^(thigh_|calf_|pelvis$)/.test(name))leg+=w;else if(/^(foot_|ball_)/.test(name))foot+=w;}
+  if(kind==="trousers"?y>=.055&&y<=.53&&leg>=.74:y<= (style==="boot"?.125:.075)&&foot+leg>=.94&&(foot>=.5||style==="boot"))allowed[i]=1;
+ }
+ const source=[];for(let i=0;i<indices.length;i+=3){const a=indices[i],b=indices[i+1],c=indices[i+2];if(allowed[a]&&allowed[b]&&allowed[c])source.push(a,b,c);}
+ const vertices=[...new Set(source)],map=new Map(vertices.map((v,i)=>[v,i])),positions=[],normals=[],colors=[];
+ if(source.length<90)throw Error("Incomplete lower garment");
+ for(const v of vertices){const x=position(v,0),y=(position(v,1)-min)/height,z=position(v,2);
+  const base={straight:.007,denim:.009,wide:.019,trainer:.012,formal:.007,boot:.013}[style];
+  const fold=kind==="trousers"?.0012*Math.sin(y*140+x*35):0;
+  const offset=base+fold+(style==="wide"?.01*Math.max(0,.5-y):0);
+  for(let k=0;k<3;k++){const n=normal(v,k);positions.push(position(v,k)+n*offset);normals.push(n);}
+  const sole=kind==="shoes"&&y<.018,shade=sole?.52:style==="denim"?.85+.12*Math.sin(y*700)**2:style==="formal"?.98:.9+.07*Math.sin(z*250)**2;colors.push(shade,shade,shade);
+ }
+ return {style,vertices,indices:source.map(v=>map.get(v)),positions,normals,colors,roughness:style==="formal"?.42:style==="denim"?.96:.83};
+}

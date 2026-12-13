@@ -131,6 +131,14 @@ with sync_playwright() as p:
                     page.screenshot(path=str(out/f"{id}-top-{style}.png"))
                 page.locator("#topStyle").select_option("surface")
                 assert pixels()==before_costume,"Garment reset must restore original costume"
+                for control,field,styles in [("trouserStyle","trousers",["straight","denim","wide"]),("shoeStyle","shoes",["trainer","formal","boot"])]:
+                    for style in styles:
+                        page.locator("#"+control).select_option(style)
+                        assert page.evaluate("FilmWorkActorReviewInfo()."+field+".style")==style
+                        assert pixels()!=before_costume,style
+                        page.screenshot(path=str(out/f"{id}-{field}-{style}.png"))
+                    page.locator("#"+control).select_option("surface")
+                    assert pixels()==before_costume,"Lower garment reset"
             page.screenshot(path=str(out/f"{id}-full.png"))
             page.locator("#costume").select_option("navy")
             assert pixels()!=before_costume,"Costume must change rendered pixels"
