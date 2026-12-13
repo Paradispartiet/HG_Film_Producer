@@ -15600,6 +15600,62 @@
       "outcome": "lead",
       "freeReview": "lead",
       "freeReviewBasis": "Targeted indexed catalogue and corroborating source review 2026-12-13; direct Norwegian loan address and playback not confirmed."
+    },
+    {
+      "id": "scenario_the_bothersome_man_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "Recovered historical exact address, current catalogue corroboration; direct detail not retrievable.",
+      "urls": [
+        "https://filmoteket.no/film/196397",
+        "https://filmoteket.no/",
+        "https://github.com/Paradispartiet/HG_Film_Producer/pull/1054/files"
+      ],
+      "note": "15.4 Recovered exact Filmoteket address and historical 2026-12-07 loan-form audit from unmerged PR #1054, commit be9845aeabf428a1bde7acae268757d3adf2ad4e. Current indexed Filmoteket catalogue confirms title but direct page retrieval failed. Register as catalogue-only candidate pending direct loan-page recheck; no subtitle or availability promotion."
+    },
+    {
+      "id": "scenario_evil_does_not_exist_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "Recovered historical exact address, current catalogue corroboration; direct detail not retrievable.",
+      "urls": [
+        "https://filmoteket.no/film/196240",
+        "https://filmoteket.no/news/506",
+        "https://github.com/Paradispartiet/HG_Film_Producer/pull/1054/files"
+      ],
+      "note": "15.4 Recovered exact Filmoteket address and historical 2026-12-07 loan-form audit from unmerged PR #1054, commit be9845aeabf428a1bde7acae268757d3adf2ad4e. Current indexed Filmoteket catalogue confirms title but direct page retrieval failed. Register as catalogue-only candidate pending direct loan-page recheck; no subtitle or availability promotion."
+    },
+    {
+      "id": "scenario_the_gleaners_and_i_2000",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Recovered historical exact address, current catalogue corroboration; direct detail not retrievable.",
+      "urls": [
+        "https://filmoteket.no/film/196443",
+        "https://filmoteket.no/Films/FilmList/2",
+        "https://github.com/Paradispartiet/HG_Film_Producer/pull/1054/files"
+      ],
+      "note": "15.4 Recovered exact Filmoteket address and historical 2026-12-07 loan-form audit from unmerged PR #1054, commit be9845aeabf428a1bde7acae268757d3adf2ad4e. Current indexed Filmoteket catalogue confirms title but direct page retrieval failed. Register as catalogue-only candidate pending direct loan-page recheck; no subtitle or availability promotion."
+    },
+    {
+      "id": "scenario_return_to_seoul_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "Recovered historical exact address, current catalogue corroboration; direct detail not retrievable.",
+      "urls": [
+        "https://filmoteket.no/film/196027",
+        "https://filmoteket.no/",
+        "https://github.com/Paradispartiet/HG_Film_Producer/pull/1054/files"
+      ],
+      "note": "15.4 Recovered exact Filmoteket address and historical 2026-12-07 loan-form audit from unmerged PR #1054, commit be9845aeabf428a1bde7acae268757d3adf2ad4e. Current indexed Filmoteket catalogue confirms title but direct page retrieval failed. Register as catalogue-only candidate pending direct loan-page recheck; no subtitle or availability promotion."
     }
   ]
 }
