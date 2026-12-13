@@ -5,7 +5,7 @@ import {detailGarment} from "../public/filmwork-actor-garment-detail.mjs";
 import {garmentAppearance,garmentTexture,GARMENT_COLORS,GARMENT_MATERIALS} from "../public/filmwork-actor-garment-appearance.mjs";
 import {garmentMesh,tailoredOffset,upperCoverage,TOP_STYLES,lowerGarmentMesh,TROUSER_STYLES,SHOE_STYLES} from "../public/filmwork-actor-garment-data.mjs";
 import {beardRegions,beardMesh,beardDetail,stubbleMask,stubbleDensity,stubbleCoverage,layeredStubbleCoverage,STUBBLE_LOOK,BEARD_STYLES} from "../public/filmwork-actor-beard-data.mjs";
-import {hairMesh,scalpFit,scalpContour,sourceScalp,sourceFittedHair,layeredHair,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
+import {hairMesh,scalpFit,scalpContour,sourceScalp,sourceFittedHair,layeredHair,featheredHair,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
 import {expressionDeltas,expressionWeights,EXPRESSIONS,directedExpression} from "../public/filmwork-actor-expression-data.mjs";
 import {lidDeltas,eyePerformance} from "../public/filmwork-actor-eye-performance.mjs";
 import {eyeGeometry} from "../public/filmwork-actor-eye-data.mjs";
@@ -88,6 +88,21 @@ for(const id of ["actor-02","actor-03"]){
    const [p,q,r]=h.indices.slice(i,i+3).map(point),u=q.map((v,k)=>v-p[k]),v=r.map((v,k)=>v-p[k]);
    assert(Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])>1e-12);
   }
+  const feather=featheredHair(fit,style.id,scalp);
+  assert.deepEqual(feather,featheredHair(fit,style.id,scalp));
+  assert.deepEqual(feather.indices,h.indices);
+  assert.equal(feather.opacity.length,h.positions.length/3);
+  assert.equal(feather.hairline.masked,256);
+  assert.equal(feather.hairline.moved+feather.hairline.fallback,256);
+  assert(feather.hairline.moved>=192);
+  for(let i=0;i<feather.opacity.length;i++){
+   const v=feather.opacity[i];
+   assert(v>=.0499&&v<=1&&Number.isFinite(v));
+   if(i<1025||i>=1281){assert.equal(v,1);assert.deepEqual(feather.positions.slice(i*3,i*3+3),h.positions.slice(i*3,i*3+3));}
+   else assert(Math.hypot(...feather.positions.slice(i*3,i*3+3).map((v,k)=>v-h.positions[i*3+k]))<=.01008+1e-9);
+  }
+  assert(Math.max(...feather.opacity.slice(1217,1281))<.34);
+  console.log("PASS",id,style.id,"feathered hairline",feather.hairline);
   console.log("PASS",id,style.id,"tapered strand layers",layer);
  }
  const expression=expressionDeltas({count:pos.count,position:(i,k)=>pos.get(i,k),centers:eyes.centers,retained:retainedVertices});
