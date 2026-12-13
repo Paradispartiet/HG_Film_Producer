@@ -74,6 +74,16 @@ with sync_playwright() as p:
         preview.click()
         expect(apply).to_be_disabled()
         assert page.evaluate("FilmWorkDirectorInfo().scene") == before_compound
+        review_before = page.evaluate("FilmWorkDirectorInfo().scene")
+        panel.get_by_label("Kreativt problem").select_option("Midten av filmen går for sakte")
+        panel.get_by_role("button", name="Få faglig råd", exact=True).click()
+        expect(panel).to_contain_text("Battleship Potemkin", timeout=15000)
+        expect(panel).to_contain_text("ikke et direkte sitat")
+        assert page.evaluate("FilmWorkDirectorInfo().scene") == review_before
+        panel.get_by_role("button", name="Analyser scenen", exact=True).click()
+        expect(panel).to_contain_text("3 av 3 tilgjengelige fagområder kontrollert")
+        expect(panel).to_contain_text("ikke analyse av bilde eller lyd")
+        assert page.evaluate("FilmWorkDirectorInfo().scene") == review_before
         page.locator("#save").click()
         saved = page.evaluate("FilmWorkDirectorInfo().scene")
         page.reload()
