@@ -13,5 +13,6 @@ const scenes=[
   {role:"B",text:"Da åpner vi.",duration:2.5,camera:"B",cameraSetup:{lens:50,look:"cool",mode:"push",amount:.5,fillPower:.8,bounce:.25,exposure:.3},gestureB:"calm"}
  ]}
 ];
-export function sampleScene(id){const i=Number(id)-1;return Number.isInteger(i)&&i>=0&&i<scenes.length?normalizeScene(scenes[i]):null;}
+const continuousCast={A:{cast:"actor-03",costume:"charcoal",eyeColor:"grey",hairStyle:"swept",hairColor:"brown",beardStyle:"stubble",beardColor:"brown",topStyle:"jacket",topColor:"grey",topMaterial:"wool",trouserStyle:"straight",trouserColor:"black",shoeStyle:"formal"},B:{cast:"actor-02",costume:"olive",eyeColor:"brown",hairStyle:"part",hairColor:"black",topStyle:"sweater",topColor:"green",topMaterial:"wool",trouserStyle:"denim",trouserMaterial:"denim",shoeStyle:"trainer"}};
+export function sampleScene(id,variant="original"){const i=Number(id)-1;if(!Number.isInteger(i)||i<0||i>=scenes.length)return null;const s=scenes[i];return normalizeScene(variant==="continuous"?{...s,A:{...s.A,...continuousCast.A},B:{...s.B,...continuousCast.B}}:s);}
 export function sampleManifest(){return {title:SAMPLE_TITLE,scenes:[1,2].map(id=>{const s=compileScene(sampleScene(id));return {id,title:s.scene.title,duration:s.duration,shots:s.slots.length,roles:[s.scene.A.cast,s.scene.B.cast],props:s.scene.props.length};})};}

@@ -21,3 +21,10 @@ assert.throws(()=>P.snapshot({...args,screened:false}));assert.throws(()=>P.snap
 const film=P.snapshot(args);P.deliver(db,film);assert.deepEqual(P.read(db)[0],film);assert.deepEqual(P.progress([film]),{completed:[],total:3,films:1});
 assert.equal(P.briefs.length,3);assert.equal(P.allBriefs.length,4);
 console.log("PASS two sample scenes, six camera cuts, three actors, 14s edit and independent free-film archive");
+
+const a=sampleScene(1,"continuous"),b=sampleScene(2,"continuous");
+const keys=["cast","costume","eyeColor","hairStyle","hairColor","beardStyle","beardColor","topStyle","topColor","topMaterial","trouserStyle","trouserColor","trouserMaterial","shoeStyle","shoeColor","shoeMaterial"];
+for(const r of ["A","B"])for(const k of keys)assert.equal(a[r][k],b[r][k],r+" "+k);
+assert.equal(a.A.cast,"actor-03");assert.equal(a.B.cast,"actor-02");assert.equal(a.A.topStyle,"jacket");assert.equal(b.B.topStyle,"sweater");
+for(const id of [1,2]){const original=sampleScene(id),continuous=sampleScene(id,"continuous");assert.deepEqual(original.lines,continuous.lines);assert.deepEqual(original.props,continuous.props);assert.equal(compileScene(continuous).duration,7);}
+assert.equal(sampleScene(1).A.cast,"actor-01");console.log("PASS continuous cast, 32 appearance fields and original sample preservation");

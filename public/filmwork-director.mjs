@@ -20,7 +20,7 @@ import {sampleScene} from "./filmwork-director-sample.mjs";
 import {mountWorkspace} from "./filmwork-director-workspace.mjs";
 const $=id=>document.getElementById(id);
 let scene;try{scene=loadScene(localStorage);}catch{scene=defaultScene();}
-const requestedSample=sampleScene(new URLSearchParams(location.search).get("sample"));if(requestedSample)scene=requestedSample;
+const sampleParams=new URLSearchParams(location.search),requestedSample=sampleScene(sampleParams.get("sample"),sampleParams.get("variant"));if(requestedSample)scene=requestedSample;
 let selectedProp=null,engine=null,voice=null,compiled=null,playing=false,raf=0,position=0,started=0,last=-Infinity;
 const fields=["title","environment","blocking","light"];const workspace=mountWorkspace();
 function options(select,items){select.replaceChildren(...items.map(i=>new Option(i.label,i.id)));}

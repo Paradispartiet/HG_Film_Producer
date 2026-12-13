@@ -62,20 +62,31 @@ with sync_playwright() as p:
                 assert a["expression"]==b["expression"],(scene,role)
                 assert a["blink"]==b["blink"] and a["eyes"]==b["eyes"],(scene,role)
         page.goto(base+"production-studio.html")
-        page.get_by_role("link",name="Scene 1 · Leiligheten").click()
+        page.get_by_role("link",name="Kontinuitetsfilm · scene 1" if spoken else "Scene 1 · Leiligheten").click()
         wait_for_capture(1)
         assert page.evaluate("FilmWorkDirectorInfo().duration")==7
         assert page.evaluate("localStorage.getItem('filmwork-director-v1')")==None
         verify_reactions(1,[1,3.2,6])
+        if spoken:
+            def appearance(render):
+                return {r:{k:a[k] for k in ("model","costume","hair","beard","top","trousers","shoes")} for r,a in (("A",render),("B",render["partner"]))}
+            first_appearance=appearance(page.evaluate("FilmWorkDirectorInfo().render"))
+            assert first_appearance["A"]["model"]=="actor-03" and first_appearance["B"]["model"]=="actor-02"
+            assert first_appearance["A"]["top"]["style"]=="jacket" and first_appearance["B"]["top"]["style"]=="sweater"
         page.locator("#seek").fill("3.2")
         assert page.evaluate("FilmWorkDirectorInfo().render.cinematicLook.look")=="warm"
         page.screenshot(path=str(out/"scene-1.png"))
         page.locator("#capture").click()
         expect(page.locator("#toEditor")).to_be_visible()
         first=page.evaluate("JSON.parse(localStorage.getItem('filmwork-takes-v1'))[0].id")
-        page.goto(base+"director-studio.html?sample=2")
+        page.goto(base+"director-studio.html?sample=2"+("&variant=continuous" if spoken else ""))
         wait_for_capture(2)
         verify_reactions(2,[1,3,5.5])
+        if spoken:
+            second_appearance=appearance(page.evaluate("FilmWorkDirectorInfo().render"))
+            assert first_appearance==second_appearance,(first_appearance,second_appearance)
+            (out/"cast-continuity.json").write_text(json.dumps(first_appearance,indent=2))
+            print("PASS identical actor appearance and costume across both scenes",flush=True)
         page.locator("#seek").fill("3")
         assert page.evaluate("FilmWorkDirectorInfo().render.model")=="actor-03"
         assert page.evaluate("FilmWorkDirectorInfo().render.mouthRig")=="transferred"
@@ -119,11 +130,25 @@ with sync_playwright() as p:
         page.locator("#seek").fill("9.5")
         assert page.evaluate("FilmWorkEditorInfo().directorLast.mouthSource")=="recorded-amplitude"
         if spoken:
+            lip_checks=[]
             for line in speech_report:
                 samples=page.evaluate("""line=>Array.from({length:12},(_,i)=>FilmWorkLipInfo(line.speechStart+(line.speechEnd-line.speechStart)*(i+.5)/12))""",line)
                 assert max(x[line["role"]] for x in samples)>.2,line
                 other="B" if line["role"]=="A" else "A"
                 assert max(x[other] for x in samples)<.04,line
+                peak=max(range(len(samples)),key=lambda i:samples[i][line["role"]])
+                at=round(line["speechStart"]+(line["speechEnd"]-line["speechStart"])*(peak+.5)/12,2)
+                page.locator("#seek").fill(str(at))
+                actual=page.evaluate("FilmWorkEditorInfo().directorLast")
+                for role,actor in [("A",actual),("B",actual["partner"])]:
+                    assert actor["viseme"]["source"]=="recorded-spectral-proxy",(at,role,actor["viseme"])
+                    assert all(0<=w<=1 for w in actor["viseme"]["weights"]),(at,role)
+                    if role!=line["role"]: assert max(actor["viseme"]["weights"])<.05,(at,role,actor["viseme"])
+                assert actual["mouthInput"][line["role"]]>0,(at,line,actual["mouthInput"])
+                lip_checks.append({"time":at,"role":line["role"],"mouthInput":actual["mouthInput"],"A":actual["viseme"],"B":actual["partner"]["viseme"]})
+                page.screenshot(path=str(out/f"spoken-lip-{len(lip_checks)}.png"))
+            (out/"spoken-lip-verification.json").write_text(json.dumps(lip_checks,indent=2))
+            print("PASS six rendered speech poses, independent lips and continuous cast",flush=True)
         else: assert page.evaluate("FilmWorkEditorInfo().directorLast.mouthInput.A")>0
         with page.expect_download() as subtitles:
             page.locator("#exportSrt").click()
