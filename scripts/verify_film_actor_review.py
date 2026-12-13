@@ -174,7 +174,14 @@ with sync_playwright() as p:
                     assert page.evaluate("FilmWorkActorReviewInfo().top.detail.detailTriangles")>0
                     assert pixels()!=before_costume,style
                     page.screenshot(path=str(out/f"{id}-top-{style}.png"))
-                    assert page.evaluate("FilmWorkActorReviewInfo().top.underlayTriangles")>100
+                    top=page.evaluate("FilmWorkActorReviewInfo().top")
+                    assert top["method"]=="independent-skinned-upper-shell-v3"
+                    assert top["underlayTriangles"]>100
+                    assert top["waistbandTriangles"]>=top["recoveredWaistTriangles"]>0,top
+                    page.screenshot(path=str(out/f"{id}-top-{style}-waist-front.png"))
+                    page.locator("#angle").fill("-35")
+                    page.screenshot(path=str(out/f"{id}-top-{style}-waist-left.png"))
+                    page.locator("#angle").fill("0")
                     page.locator("#angle").fill("35")
                     page.screenshot(path=str(out/f"{id}-top-{style}-waist-oblique.png"))
                     page.locator("#clip").select_option("wave")
