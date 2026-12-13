@@ -13791,6 +13791,107 @@
         "https://filmoteket.no/film/193035"
       ],
       "note": "Provider lists catalogue language code(s) es. Not an exhaustive audio or subtitle-track inventory. No availability or subtitle changes. Provider lists Spanish; this does not exclude other dialogue languages."
+    },
+    {
+      "id": "scenario_the_gospel_according_to_st_matthew_1964",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "urls": [
+        "https://filmrommet.no/matteusevangeliet"
+      ],
+      "note": "12.4 direct provider language metadata: Filmrommet lists English and 90 minutes; actual language and completeness unresolved; page reports unavailable in region. No status change. No changes to existing access or subtitle flags."
+    },
+    {
+      "id": "scenario_the_gospel_according_to_st_matthew_1964",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "urls": [
+        "https://filmoteket.no/film/181372"
+      ],
+      "note": "12.4 direct provider language metadata: Filmoteket lists English and 90 minutes; separate from Italian-language Apple listing; actual language and completeness unresolved. Catalogue-only retained. No changes to existing access or subtitle flags."
+    },
+    {
+      "id": "scenario_the_rules_of_the_game_1939",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/spelets-regler"
+      ],
+      "note": "12.4 direct provider language metadata: SF Anytime lists French original/audio, currently marked unavailable. No changes to existing access or subtitle flags."
+    },
+    {
+      "id": "scenario_the_straight_story_1999",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-straight-story"
+      ],
+      "note": "12.4 direct provider language metadata: SF Anytime lists English original/audio and price from NOK 49 in latest retrieved page; previous availability conflict retained for separate review. No loan or playback verified. No changes to existing access or subtitle flags."
+    },
+    {
+      "id": "scenario_wolfwalkers_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "subscription",
+      "urls": [
+        "https://tv.apple.com/no/movie/wolfwalkers/umc.cmc.amuoq00hqelfi98j0gvg641x"
+      ],
+      "note": "12.4 direct provider language metadata: Apple Norway lists English original and audio tracks in English, French, German, Italian, Japanese, Portuguese, Russian, Spanish and Turkish. Paid subscription retained; not free. No changes to existing access or subtitle flags."
+    },
+    {
+      "id": "scenario_la_haine_1995",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/la-haine"
+      ],
+      "note": "12.4 direct provider language metadata: SF Anytime lists French original/audio and Swedish subtitles, currently unavailable. No changes to existing access or subtitle flags."
+    },
+    {
+      "id": "scenario_moon_2009",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/moon"
+      ],
+      "note": "12.4 direct provider language metadata: SF Anytime historical listing gives English audio; unavailable. No changes to existing access or subtitle flags."
+    },
+    {
+      "id": "scenario_the_machinist_2004",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-machinist"
+      ],
+      "note": "12.4 direct provider language metadata: SF Anytime lists English original/audio; unavailable. No changes to existing access or subtitle flags."
+    },
+    {
+      "id": "scenario_earth_1930",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://online.dovzhenkocentre.org/en/product/earth/"
+      ],
+      "note": "12.4 direct provider language metadata: Official archive lists silent (intertitles), Ukrainian, and English subtitles. Ticketed edition; no Norwegian subtitle or playback claim. No changes to existing access or subtitle flags."
+    },
+    {
+      "id": "scenario_slumdog_millionaire_2008",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "urls": [
+        "https://filmoteket.no/film/137206"
+      ],
+      "note": "12.4 direct provider language metadata: Filmoteket lists English and nonspecific 'Indisk' (Indian). Only the unambiguous English code recorded; no inference of Hindi from that label. No changes to existing access or subtitle flags."
     }
   ]
 }

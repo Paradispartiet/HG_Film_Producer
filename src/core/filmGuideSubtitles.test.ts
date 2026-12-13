@@ -713,3 +713,17 @@ test("12.3 library languages distinguish catalogue fields from confirmed dialogu
     assert.deepEqual(getFilmGuideCatalogueLanguages([source]).freeCatalogueLanguages, registeredFree ? [...languages].sort() : [], title);
   }
 });
+
+
+test("12.4 non-library language evidence does not promote paid or unavailable editions", () => {
+  const cases = [["scenario_the_gospel_according_to_st_matthew_1964","The Gospel According to St. Matthew",1964,"https://filmrommet.no/matteusevangeliet",["en"],[],false,false],["scenario_the_gospel_according_to_st_matthew_1964","The Gospel According to St. Matthew",1964,"https://filmoteket.no/film/181372",["en"],[],false,false],["scenario_the_rules_of_the_game_1939","The Rules of the Game",1939,"https://www.sfanytime.com/no/movie/spelets-regler",["fr"],[],false,false],["scenario_the_straight_story_1999","The Straight Story",1999,"https://www.sfanytime.com/no/movie/the-straight-story",["en"],[],false,false],["scenario_wolfwalkers_2020","Wolfwalkers",2020,"https://tv.apple.com/no/movie/wolfwalkers/umc.cmc.amuoq00hqelfi98j0gvg641x",["en","fr","de","it","ja","pt","ru","es","tr"],[],false,false],["scenario_la_haine_1995","La Haine",1995,"https://www.sfanytime.com/no/movie/la-haine",["fr"],[],false,false],["scenario_moon_2009","Moon",2009,"https://www.sfanytime.com/no/movie/moon",["en"],[],false,false],["scenario_the_machinist_2004","The Machinist",2004,"https://www.sfanytime.com/no/movie/the-machinist",["en"],[],false,false],["scenario_earth_1930","Earth",1930,"https://online.dovzhenkocentre.org/en/product/earth/",[],["uk"],false,true],["scenario_slumdog_millionaire_2008","Slumdog Millionaire",2008,"https://filmoteket.no/film/137206",["en"],[],true,false]] as const;
+  for (const [id, title, year, url, languages, intertitles, registeredFree, dialogueFree] of cases) {
+    const edition = getViewingEntries(id, title, year, "no").find(s => s.url === url);
+    assert.ok(edition, url);
+    const evidence = getEditionLanguageEvidence(edition);
+    assert.deepEqual(evidence.catalogueLanguages, [...languages], title);
+    assert.deepEqual(evidence.intertitleLanguages, [...intertitles], title);
+    assert.equal(evidence.dialogueFree, dialogueFree, title);
+    assert.deepEqual(getFilmGuideCatalogueLanguages([edition]).freeCatalogueLanguages, registeredFree ? [...languages].sort() : [], title);
+  }
+});
