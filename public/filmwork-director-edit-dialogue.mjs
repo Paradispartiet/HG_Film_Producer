@@ -1,4 +1,5 @@
 // Dialogue time is edited-film time. Trimmed phrases are approximated by word positions.
+import {normalizeVoice} from "./filmwork-voice-profiles.mjs";
 export function editedDialogue(clips,sources){
  const slots=[];let offset=0;
  for(const clip of clips){
@@ -9,7 +10,7 @@ export function editedDialogue(clips,sources){
    if(b<=a||!line.text.trim())continue;
    const words=line.text.trim().split(/\s+/),from=Math.min(words.length-1,Math.floor((a-start)/line.duration*words.length)),to=Math.max(from+1,Math.ceil((b-start)/line.duration*words.length));
    const role=scene[line.role]||{};
-   slots.push({id:clip.id+"-"+slots.length,role:line.role,text:words.slice(from,to).join(" "),start:offset+a-clip.start,end:offset+b-clip.start,rate:role.rate,pitch:role.pitch,voiceURI:role.voiceURI});
+   slots.push({id:clip.id+"-"+slots.length,role:line.role,text:words.slice(from,to).join(" "),start:offset+a-clip.start,end:offset+b-clip.start,...normalizeVoice(role)});
   }
   offset+=clip.end-clip.start;
  }

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {normalizeVoice,resolveVoice,configureUtterance,saveVoiceProfile,loadVoiceProfiles,deleteVoiceProfile,applyVoiceProfile} from "../public/filmwork-voice-profiles.mjs";
 import {createDialogueVoice,dialogueSlots,speechMouth,listeningPose} from "../public/filmwork-actor-live-dialogue.mjs";
 const spoken=[];let cancels=0;const synth={speak:u=>spoken.push(u),cancel:()=>cancels++,getVoices:()=>[{voiceURI:"a"},{voiceURI:"b"}]};
 const voice=createDialogueVoice({synth,makeUtterance:text=>({text})});

@@ -1,4 +1,5 @@
 // Fixed six-second film take. Browser speech is optional and boundary cues are approximate.
+import {configureUtterance} from "./filmwork-voice-profiles.mjs";
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export function dialogueSlots(a,b,pair){return pair?[{...a,role:"A",start:0,end:2.7},{...b,role:"B",start:3,end:5.65}]:[{...a,role:"A",start:0,end:6}];}
 export function listeningPose(role,speaking,seconds){
@@ -30,11 +31,10 @@ export function createDialogueVoice({synth,makeUtterance,onStatus=()=>{}}){
   used.add(slot.id??slot);
   const token=++generation;
   try{
-   const u=makeUtterance(slot.text);u.lang="nb-NO";u.rate=slot.rate??1;u.pitch=slot.pitch??1;
-   const voices=synth.getVoices?.()||[],voice=voices.find(v=>v.voiceURI===slot.voiceURI)||voices.find(v=>/^(nb|no|nn)(-|$)/i.test(v.lang));if(voice)u.voice=voice;
+   const u=makeUtterance(slot.text),selection=configureUtterance(u,synth.getVoices?.()||[],slot);
    active={slot,u};state={enabled:true,role:slot.role,phase:"pending"};
    const valid=()=>token===generation&&active?.u===u;
-   u.onstart=()=>{if(valid()){state={enabled:true,role:slot.role,phase:"speaking",startedAt:now};onStatus("Tale · "+slot.role);}};
+   u.onstart=()=>{if(valid()){state={enabled:true,role:slot.role,phase:"speaking",startedAt:now};onStatus("Tale · "+slot.role+(selection.missing?" · valgt stemme utilgjengelig, bruker reserve":""));}};
    u.onboundary=()=>{if(valid()&&state.phase==="speaking")state={...state,boundaryAt:now};};
    u.onend=()=>{if(valid()){active=null;state={enabled:true,role:slot.role,phase:"ended"};}};
    u.onerror=()=>{if(valid()){active=null;state={enabled:true,role:slot.role,phase:"error"};onStatus("Stemme utilgjengelig · teksting fortsetter");}};
