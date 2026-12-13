@@ -25,7 +25,7 @@ export function ScriptChoicePanel({ run, onApply }: ScriptChoicePanelProps) {
     const note = proposal.status === "proposal" && proposal.kind === "script"
       ? SCRIPT_PRODUCER_NOTE_IDS.find(id => id === proposal.id) : undefined;
     setAiChoice(note ?? null);
-    setAiMessage(note ? notesCopy.options[note].lesson : "Prøv en konkret instruksjon, for eksempel: Øk konflikten.");
+    setAiMessage(note ? notesCopy.options[note].lesson : "Velg en instruksjon, for eksempel: Øk konflikten.");
   }
   const preview = createScriptDevelopmentResult(run, selectedNoteId);
   const scores = preview.scoreBreakdown;
@@ -54,8 +54,8 @@ export function ScriptChoicePanel({ run, onApply }: ScriptChoicePanelProps) {
       </div>
       {language === "nb" && <details className="script-note-preview">
         <summary>Manus AI</summary>
-        <p>Beskriv hva du vil styrke i manusutkastet. AI foreslår et eksisterende manusvalg; du godkjenner det selv.</p>
-        <label>Instruksjon <input value={aiText} maxLength={250} onChange={e => { setAiText(e.target.value); setAiChoice(null); setAiMessage(""); }} placeholder="Gi karakterene mer dybde" /></label>
+        <p>Velg hva du vil styrke i manusutkastet. AI foreslår et eksisterende manusvalg; du godkjenner det selv.</p>
+        <label>Instruksjon <select value={aiText} onChange={e => { setAiText(e.target.value); setAiChoice(null); setAiMessage(""); }}><option value="">Velg kreativ instruksjon</option>{["Gi karakterene mer dybde","Styrk karakterutviklingen","Øk konflikten","Gjør konflikten tydeligere","Øk tempoet","Manuset går for sakte"].map(instruction => <option key={instruction} value={instruction}>{instruction}</option>)}</select></label>
         <button type="button" className="secondary-button" onClick={suggestNote}>Foreslå manusvalg</button>
         <p role="status">{aiMessage}</p>
         {aiChoice && <><strong>{notesCopy.options[aiChoice].title}</strong><p>{notesCopy.options[aiChoice].tradeoff}</p><button type="button" className="secondary-button" onClick={() => { setSelectedNoteId(aiChoice); setAiChoice(null); setAiMessage("Valget er forhåndsvist. Bruk den ordinære manusknappen for å godkjenne utkastet."); }}>Forhåndsvis manusvalg</button></>}
