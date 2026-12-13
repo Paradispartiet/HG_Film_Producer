@@ -31,17 +31,34 @@ export function gesturePose(cue,motion="hold"){
  if(["walk","run","wave"].includes(motion)){for(const name of Object.keys(a))if(/arm|hand|clavicle/.test(name))delete a[name];}
  return a;
 }
+// Small absolute-time acting offsets. No accumulating transforms, root motion or facial weights.
+export function microPerformance({seconds=0,role="A",id="actor-02",attention=0,animate=true,motion="hold",direction="neutral"}={}){
+ if(!animate||!Number.isFinite(seconds)||seconds<0||["walk","run","wave"].includes(motion))return {};
+ const t=seconds,phase=(role==="B"?1.7:0)+(id==="actor-03"?.83:0),focus=clamp01(attention);
+ const anxious=direction==="uneasy"?.22:direction==="guarded"?.1:0;
+ const breath=Math.sin((t+phase)*(1.65+anxious)+.15*Math.sin(t*.41));
+ const drift=Math.sin(t*.72+phase)*.65+Math.sin(t*.29+phase*.7)*.35;
+ const response=focus*Math.sin(t*1.07+phase);
+ return {
+  spine_01:[.006*breath,0,.009*drift],
+  spine_02:[.012*breath+.008*focus,0,-.005*drift],
+  spine_03:[.009*breath,.008*response,0],
+  clavicle_l:[.007*breath,0,-.004*breath],
+  clavicle_r:[.007*breath,0,.004*breath]
+ };
+}
 const savedPose=new WeakMap();
 export function restoreGesture(rig){if(!rig)return;const saved=savedPose.get(rig);if(saved){for(const [bone,q] of saved)bone.quaternion.copy(q);savedPose.delete(rig);}}
-export function applyGesture(rig,cue,motion){
+export function applyGesture(rig,cue,motion,performance=null){
  if(!rig)return {id:"none",joints:0,offsets:{}};
  restoreGesture(rig);
- const offsets=gesturePose(cue,motion),bones=rig.skeleton.bones,previous=[];
- for(const [name,angles] of Object.entries(offsets)){
+ const offsets=gesturePose(cue,motion),subtle=performance?microPerformance({...performance,motion}):{},combined={...offsets},bones=rig.skeleton.bones,previous=[];
+ for(const [name,v] of Object.entries(subtle))combined[name]=(combined[name]||[0,0,0]).map((x,i)=>x+v[i]);
+ for(const [name,angles] of Object.entries(combined)){
   const bone=bones.find(b=>b.name===name);if(!bone)continue;
   previous.push([bone,bone.quaternion.clone()]);
   bone.quaternion.multiply(bone.quaternion.clone().setFromEuler(bone.rotation.clone().set(...angles,"XYZ"))).normalize();
  }
  if(previous.length)savedPose.set(rig,previous);
- return {id:cue?.id||"none",joints:previous.length,offsets};
+ return {id:cue?.id||"none",joints:previous.length,offsets,microPerformance:subtle};
 }
