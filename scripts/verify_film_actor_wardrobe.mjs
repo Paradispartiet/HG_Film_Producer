@@ -9,6 +9,7 @@ import {hairMesh,scalpFit,scalpContour,HAIR_STYLES,HAIR_COLORS,hairStyle,hairCol
 import {expressionDeltas,expressionWeights,EXPRESSIONS,directedExpression} from "../public/filmwork-actor-expression-data.mjs";
 import {lidDeltas,eyePerformance} from "../public/filmwork-actor-eye-performance.mjs";
 import {eyeGeometry} from "../public/filmwork-actor-eye-data.mjs";
+import {skinResponse,skinMaterialField} from "../public/filmwork-actor-skin-material-data.mjs";
 import {MOUTH_DELTAS} from "../public/filmwork-actor-mouth-transfer-data.mjs";
 import {candidateSurface} from "../public/filmwork-actor-candidate-layers.mjs";
 import {partitionSurface,FABRICS,fabricFor} from "../public/filmwork-actor-wardrobe-data.mjs";
@@ -41,6 +42,14 @@ for(const id of ["actor-02","actor-03"]){
  for(const e of eyes.centers){assert(Math.abs(e.center[0])>.028&&Math.abs(e.center[0])<.030);assert(e.radius.every(r=>r>.014&&r<.016));}
  const lid=lidDeltas({count:pos.count,position:(i,k)=>pos.get(i,k),centers:eyes.centers});assert.equal(lid.affected,id==="actor-02"?1060:1058);assert.equal(lid.lash,250);assert(lid.max<=.011);for(let i=17001;i<=17160;i++)assert.equal(lid.position[i*3+1],0);
  const retainedVertices=new Set(clean.kept);
+ const skinInput={count:pos.count,position:(i,k)=>pos.get(i,k),indices:eyes.body,mouthAnchors:MOUTH_DELTAS};
+ const skinField=skinMaterialField(skinInput);
+ assert(skinField.affected>30);assert.equal(skinField.values.length,pos.count*2);
+ assert.deepEqual(skinField,skinMaterialField(skinInput));
+ const skinRetained=new Set(eyes.body);
+ for(let i=0;i<pos.count;i++){const w=skinField.values[2*i],r=skinField.values[2*i+1];assert(Number.isFinite(w)&&w>=0&&w<=.07);assert(Number.isFinite(r)&&r>=.65-1e-6&&r<=.85+1e-6);if(w>0)assert(i<=14516&&skinRetained.has(i));}
+ console.log("PASS",id,"regional skin response",skinField.affected,"vertices");
+
  const skinNormal=accessor(p.attributes.NORMAL);
  const stubbleInput={count:pos.count,position:(i,k)=>pos.get(i,k),normal:(i,k)=>skinNormal.get(i,k),indices:clean.kept};
  const stubble=stubbleMask(stubbleInput);
@@ -123,3 +132,19 @@ assert(stubbleDensity(.02,-.035,-.01,.8)>.3);
 assert(stubbleDensity(.05,.006,-.02,.8)>.3);
 assert.equal(stubbleDensity(NaN,0,0,1),0);
 console.log("PASS "+stubbleSamples+" smooth stubble density samples, lip clearance and rear-face exclusion");
+
+let skinSamples=0;
+for(let i=0;i<=100;i++)for(let j=0;j<=100;j++){
+ const x=i/1000,y=(j-50)/500,z=-.01;
+ const r=skinResponse(x,y,z);
+ assert(r.warmth>=0&&r.warmth<=.07&&r.roughness>=.65&&r.roughness<=.85);
+ assert.deepEqual(r,skinResponse(-x,y,z));
+ assert.equal(skinResponse(x,y,-.1).warmth,0);
+ if(i){const prev=skinResponse(x-.001,y,z);assert(Math.abs(r.warmth-prev.warmth)<.004&&Math.abs(r.roughness-prev.roughness)<.012);}
+ if(j){const prev=skinResponse(x,y-.002,z);assert(Math.abs(r.warmth-prev.warmth)<.006&&Math.abs(r.roughness-prev.roughness)<.018);}
+ skinSamples++;
+}
+assert(skinResponse(.045,-.012,-.018).warmth>.04);
+assert(skinResponse(0,.023,.006).roughness<skinResponse(.045,-.012,-.018).roughness);
+assert.deepEqual(skinResponse(NaN,0,0),{warmth:0,roughness:.76});
+console.log("PASS "+skinSamples+" bounded regional skin material samples");
