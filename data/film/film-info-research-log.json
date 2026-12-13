@@ -14852,6 +14852,256 @@
         "https://www.sfanytime.com/no/movie/de-dodes-tjern"
       ],
       "note": "12.8 retrieved SF Anytime title page, historical snapshot about 5 months old. Explicit audio field codes: no. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification. Retrieved /no/ URL has Swedish or Finnish interface; metadata does not independently establish Norwegian entitlement."
+    },
+    {
+      "id": "scenario_the_motorcycle_diaries_2004",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-motorcycle-diaries"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 10 months old. Audio codes: es. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory."
+    },
+    {
+      "id": "scenario_taxi_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/taxi-teheran"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 6 months old. Audio codes: fa. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory."
+    },
+    {
+      "id": "scenario_in_the_mood_for_love_2000",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/in-the-mood-for-love"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 4 months old. Audio codes: zh. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory. Title, year, 98-minute duration and Wong Kar-wai/cast match; extraneous credits also appear in catalogue; no dialect inference.."
+    },
+    {
+      "id": "scenario_spirited_away_2001",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/spirited-away"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 7 months old. Audio codes: da, fi, ja, no, sv. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory. Finnish interface on Norwegian URL."
+    },
+    {
+      "id": "scenario_sentimental_value_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/affeksjonsverdi"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 4 months old. Audio codes: no. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory."
+    },
+    {
+      "id": "scenario_another_round_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/druk"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 5 months old. Audio codes: da. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory. Swedish interface on Norwegian URL."
+    },
+    {
+      "id": "scenario_titane_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/titane"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 8 months old. Audio codes: fr. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory. Swedish interface on Norwegian URL."
+    },
+    {
+      "id": "scenario_boy_from_heaven_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/boy-from-heaven"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 4 months old. Audio codes: ar. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory."
+    },
+    {
+      "id": "scenario_close_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/close"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 4 months old. Audio codes: fr. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory."
+    },
+    {
+      "id": "scenario_toni_erdmann_2016",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/toni-erdmann"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 4 months old. Audio codes: de. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory."
+    },
+    {
+      "id": "scenario_woman_at_war_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/woman-at-war"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 1.8 years old. Audio codes: is. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory."
+    },
+    {
+      "id": "scenario_cinema_paradiso_1988",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/cinema-paradiso"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 4 months old. Audio codes: it. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory."
+    },
+    {
+      "id": "scenario_monster_kore_eda_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/monster-"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 4 months old. Audio codes: ja. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory."
+    },
+    {
+      "id": "scenario_return_to_seoul_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/return-to-seoul"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 5 months old. Audio codes: fr. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory. Danish interface on Norwegian URL."
+    },
+    {
+      "id": "scenario_evil_does_not_exist_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/evil-does-not-exist"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 5 months old. Audio codes: ja. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory. Danish interface on Norwegian URL."
+    },
+    {
+      "id": "scenario_saint_omer_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/saint-omer"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 8 months old. Audio codes: fr. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory. Finnish interface on Norwegian URL."
+    },
+    {
+      "id": "scenario_insomnia_1997",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/insomnia-1997"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 4 months old. Audio codes: no. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory."
+    },
+    {
+      "id": "scenario_pelle_the_conqueror_1987",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/pelle-erovraren"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 6 months old. Audio codes: da. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory. Danish interface on Norwegian URL."
+    },
+    {
+      "id": "scenario_quo_vadis_aida_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/quo-vadis-aida"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 9 months old. Audio codes: bs. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory. Swedish interface on Norwegian URL."
+    },
+    {
+      "id": "scenario_brothers_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/brodre"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 7 months old. Audio codes: no. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory. Swedish interface on Norwegian URL."
+    },
+    {
+      "id": "scenario_homesick_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/de-narmeste"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 6 months old. Audio codes: no. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory. Swedish interface on Norwegian URL."
+    },
+    {
+      "id": "scenario_my_skinny_sister_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/min-lilla-syster"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 1.1 years old. Audio codes: sv. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory."
+    },
+    {
+      "id": "scenario_burning_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/burning-2018"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 9 months old. Audio codes: ko. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory."
+    },
+    {
+      "id": "scenario_phoenix_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/phoenix"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 6 months old. Audio codes: de. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory. Swedish interface on Norwegian URL."
+    },
+    {
+      "id": "scenario_the_assassin_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/the-assassin"
+      ],
+      "note": "12.9 SF Anytime explicit audio field retrieved from historical catalogue snapshot about 7 months old. Audio codes: zh. Existing registered offer retained; no new availability, price, subtitle or playback verification. Catalogue audio metadata is not exhaustive dialogue inventory. Danish interface on Norwegian URL."
     }
   ]
 }
