@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { resolveCraftInstruction } from "../filmCraftLanguage.mjs";
 import { SCRIPT_PRODUCER_NOTE_IDS, type ScriptProducerNoteId } from "../../core/applyScriptProducerNote.js";
 import { STUDIO_CAREER_DEVELOPMENT_COPY } from "../../core/studioCareerDevelopmentCopy";
 import { STUDIO_CAREER_SCRIPT_NOTE_COPY } from "../../core/studioCareerScriptNoteCopy.js";
@@ -16,6 +17,16 @@ export function ScriptChoicePanel({ run, onApply }: ScriptChoicePanelProps) {
   const copy = STUDIO_CAREER_DEVELOPMENT_COPY[language].script;
   const notesCopy = STUDIO_CAREER_SCRIPT_NOTE_COPY[language];
   const [selectedNoteId, setSelectedNoteId] = useState<ScriptProducerNoteId>("character_depth");
+  const [aiText, setAiText] = useState("");
+  const [aiMessage, setAiMessage] = useState("");
+  const [aiChoice, setAiChoice] = useState<ScriptProducerNoteId | null>(null);
+  function suggestNote() {
+    const proposal = resolveCraftInstruction({ mode: "script", text: aiText, scriptIds: SCRIPT_PRODUCER_NOTE_IDS });
+    const note = proposal.status === "proposal" && proposal.kind === "script"
+      ? SCRIPT_PRODUCER_NOTE_IDS.find(id => id === proposal.id) : undefined;
+    setAiChoice(note ?? null);
+    setAiMessage(note ? notesCopy.options[note].lesson : "Prøv en konkret instruksjon, for eksempel: Øk konflikten.");
+  }
   const preview = createScriptDevelopmentResult(run, selectedNoteId);
   const scores = preview.scoreBreakdown;
 
@@ -41,6 +52,14 @@ export function ScriptChoicePanel({ run, onApply }: ScriptChoicePanelProps) {
         <h3>{notesCopy.heading}</h3>
         <p>{notesCopy.intro}</p>
       </div>
+      {language === "nb" && <details className="script-note-preview">
+        <summary>Manus AI</summary>
+        <p>Beskriv hva du vil styrke i manusutkastet. AI foreslår et eksisterende manusvalg; du godkjenner det selv.</p>
+        <label>Instruksjon <input value={aiText} maxLength={250} onChange={e => { setAiText(e.target.value); setAiChoice(null); setAiMessage(""); }} placeholder="Gi karakterene mer dybde" /></label>
+        <button type="button" className="secondary-button" onClick={suggestNote}>Foreslå manusvalg</button>
+        <p role="status">{aiMessage}</p>
+        {aiChoice && <><strong>{notesCopy.options[aiChoice].title}</strong><p>{notesCopy.options[aiChoice].tradeoff}</p><button type="button" className="secondary-button" onClick={() => { setSelectedNoteId(aiChoice); setAiChoice(null); setAiMessage("Valget er forhåndsvist. Bruk den ordinære manusknappen for å godkjenne utkastet."); }}>Forhåndsvis manusvalg</button></>}
+      </details>}
       <div className="producer-priority-grid" role="radiogroup" aria-label={notesCopy.heading}>
         {SCRIPT_PRODUCER_NOTE_IDS.map((id) => (
           <label className={id === selectedNoteId ? "producer-priority-card producer-priority-card--selected" : "producer-priority-card"} key={id}>
