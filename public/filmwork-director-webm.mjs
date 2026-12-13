@@ -13,6 +13,14 @@ export function frameSchedule(seconds,fps=24){if(!Number.isFinite(seconds)||seco
 export function opusHead(channels=2){const a=new Uint8Array(19);a.set(Uint8Array.from([79,112,117,115,72,101,97,100,1,channels]));const d=new DataView(a.buffer);d.setUint16(10,312,true);d.setUint32(12,48000,true);return a;}
 export function muxWebm({width,height,fps,duration,video,audio,opusPrivate=opusHead()}){
  if(!video.length||!audio.length||!video[0].key||duration<=0||duration>60)throw Error("Incomplete WebM tracks");
+ // Validate in the actual millisecond units written into EBML, not just raw microseconds.
+ let previousAudioTime=-1;
+ for(const p of audio){
+  if(!Number.isSafeInteger(p.timestamp))throw Error("Invalid Opus packet timestamp");
+  const t=Math.max(0,Math.round(p.timestamp/1000));
+  if(t<=previousAudioTime)throw Error("Opus packet timestamps must be strictly increasing");
+  previousAudioTime=t;
+ }
  const ebml=group(0x1a45dfa3,[num(0x4286,1),num(0x42f7,1),num(0x42f2,4),num(0x42f3,8),str(0x4282,"webm"),num(0x4287,4),num(0x4285,2)]);
  const info=group(0x1549a966,[num(0x2ad7b1,1000000),float(0x4489,duration*1000),str(0x4d80,"FilmWork"),str(0x5741,"FilmWork")]);
  const v=group(0xae,[num(0xd7,1),num(0x73c5,1),num(0x83,1),num(0x9c,0),str(0x86,"V_VP8"),num(0x23e383,Math.round(1e9/fps)),group(0xe0,[num(0xb0,width),num(0xba,height)])]);
