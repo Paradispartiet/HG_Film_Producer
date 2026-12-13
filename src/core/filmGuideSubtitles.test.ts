@@ -301,3 +301,15 @@ test("11.8 documented multilingual library editions and paid Norwegian versions 
   assert.deepEqual(getFilmGuideCatalogueLanguages([netflix]).catalogueLanguages, ["no"]);
   assert.deepEqual(getFilmGuideCatalogueLanguages([netflix]).freeCatalogueLanguages, []);
 });
+
+test("11.9 Norwegian library catalogue languages preserve multilingual edition evidence", () => {
+  const river = getViewingEntries("scenario_let_the_river_flow_2023", "Ellos eatnu – La elva leve", 2023, "no");
+  assert.deepEqual(getFilmGuideCatalogueLanguages(river).freeCatalogueLanguages, ["no","se"]);
+  const what = getViewingEntries("scenario_what_will_people_say_2017", "Hva vil folk si", 2017, "no");
+  assert.deepEqual(getFilmGuideCatalogueLanguages(what).freeCatalogueLanguages, ["no","ur"]);
+  const fant = getViewingEntries("scenario_fant_1937", "Fant", 1937, "no").find(s => s.provider === "Filmoteket");
+  assert.ok(fant);
+  assert.deepEqual(getEditionLanguageEvidence(fant).catalogueLanguages, ["no"]);
+  assert.equal(fant.norwegianSubtitlesListed, undefined);
+  assert.equal(getFreeSubtitleEvidence(fant), "provider-policy");
+});

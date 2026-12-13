@@ -12448,6 +12448,234 @@
         "https://filmoteket.no/Films/FilmList/13"
       ],
       "note": "Recent search extract lists 103-minute title, older opened category lacks entry. Individual loan address unresolved."
+    },
+    {
+      "id": "scenario_fant_1937",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/166850"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_wives_1975",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/166830"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_out_of_nature_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/176511"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_hope_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/190422"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_gritt_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195161"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_beware_of_children_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/191464"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_an_magritt_1969",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/166836"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_the_ugly_stepsister_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195961"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_let_the_river_flow_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195486"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no, se. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_battle_for_heavy_water_1948",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/196137"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_ninjababy_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/193019"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_the_innocents_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195162"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_the_painter_and_the_thief_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/191394"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_what_will_people_say_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/185562"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no, ur. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_the_worst_person_in_the_world_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/194471"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_oslo_august_31st_2011",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195893"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_fjols_til_fjells_1957",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195887"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_de_dodes_tjern_1958",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/195006"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
+    },
+    {
+      "id": "scenario_gategutter_1949",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "free",
+      "freeReview": "registered",
+      "freeReviewBasis": "11.9 direct title-page language metadata retrieved from historical Filmoteket catalogue snapshot (4–6 months old); not authenticated borrowing or playback.",
+      "urls": [
+        "https://filmoteket.no/film/166838"
+      ],
+      "note": "Existing library route retained. Provider explicitly lists film language code(s) no. Catalogue language is not independently checked dialogue or subtitle tracks; no changes to availability or subtitle flags."
     }
   ]
 }
