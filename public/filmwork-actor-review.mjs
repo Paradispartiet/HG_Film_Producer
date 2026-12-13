@@ -3,6 +3,7 @@ import {GLTFLoader} from "./vendor/three-r180/loaders/GLTFLoader.js";
 import {ACTOR_IDS,loadActorBytes,applyNativeMouth} from "./filmwork-actor-assets.mjs";
 import {prepareTransferredMouth} from "./filmwork-actor-mouth-transfer.mjs";
 import {eyePerformance} from "./filmwork-actor-eye-performance.mjs";
+import {APPEARANCE_FIELDS,loadProfiles,saveProfile,deleteProfile} from "./filmwork-actor-profiles.mjs";
 import {prepareWardrobe} from "./filmwork-actor-wardrobe.mjs";
 const el=id=>document.getElementById(id);
 const ui={canvas:el("preview"),actor:el("actor"),clip:el("clip"),phase:el("phase"),mouth:el("mouth"),angle:el("angle"),framing:el("framing"),costume:el("costume"),topStyle:el("topStyle"),trouserStyle:el("trouserStyle"),shoeStyle:el("shoeStyle"),topColor:el("topColor"),topMaterial:el("topMaterial"),trouserColor:el("trouserColor"),trouserMaterial:el("trouserMaterial"),shoeColor:el("shoeColor"),shoeMaterial:el("shoeMaterial"),skin:el("skinMode"),diagnostic:el("diagnosticMode"),geometry:el("geometryMode"),eyes:el("eyeColor"),gaze:el("gaze"),pitch:el("gazePitch"),blink:el("blink"),autoEyes:el("autoEyes"),expression:el("expression"),expressionIntensity:el("expressionIntensity"),hairStyle:el("hairStyle"),hairColor:el("hairColor"),beardStyle:el("beardStyle"),beardColor:el("beardColor"),status:el("status"),play:el("play"),info:el("info")};
@@ -44,12 +45,13 @@ function draw(){
  }finally{scene.overrideMaterial=null;for(const [mesh,original] of swaps)mesh.material=original;}
 }
 function controls(enabled){
+ el("saveProfile").disabled=!enabled;
  for(const e of [ui.clip,ui.phase,ui.angle,ui.play])e.disabled=!enabled;
  ui.mouth.disabled=!enabled||!(current?.capabilities.nativeMouthMorph||current?.transferred);
  ui.framing.disabled=!enabled;
  ui.costume.disabled=!enabled;ui.topStyle.disabled=!enabled||!current?.wardrobe.tops;ui.trouserStyle.disabled=!enabled||!current?.wardrobe.trousers;ui.shoeStyle.disabled=!enabled||!current?.wardrobe.shoes;for(const e of [ui.topColor,ui.topMaterial])e.disabled=!enabled||!current?.wardrobe.tops;for(const e of [ui.trouserColor,ui.trouserMaterial])e.disabled=!enabled||!current?.wardrobe.tops;for(const e of [ui.shoeColor,ui.shoeMaterial])e.disabled=!enabled||!current?.wardrobe.tops;ui.skin.disabled=!enabled||!current?.wardrobe.skin;ui.diagnostic.disabled=!enabled;ui.geometry.disabled=!enabled||!current?.wardrobe.geometryMode;ui.eyes.disabled=!enabled||!current?.wardrobe.eyes;for(const e of [ui.gaze,ui.pitch,ui.blink,ui.autoEyes])e.disabled=!enabled||!current?.wardrobe.eyes;for(const e of [ui.expression,ui.expressionIntensity])e.disabled=!enabled||!current?.wardrobe.expression;for(const e of [ui.hairStyle,ui.hairColor])e.disabled=!enabled||!current?.wardrobe.hair;for(const e of [ui.beardStyle,ui.beardColor])e.disabled=!enabled||!current?.wardrobe.beard;
 }
-async function select(id){
+async function select(id,appearance=null){
  stop();const token=++generation;loading=true;controls(false);ui.status.textContent="Laster "+id+" …";ui.info.textContent="";
  removeCurrent();if(renderer)renderer.clear();
  let model;
@@ -70,9 +72,18 @@ async function select(id){
   ui.eyes.value=wardrobe.eyes?.info().palette||"brown";ui.gaze.value="0";ui.pitch.value="0";ui.blink.value="0";ui.autoEyes.checked=false;ui.expression.value="neutral";ui.expressionIntensity.value="1";ui.hairStyle.value="none";ui.hairColor.value="brown";ui.beardStyle.value="none";ui.beardColor.value="brown";ui.geometry.value="clean";ui.skin.value="depth";ui.diagnostic.value="standard";ui.clip.value="idle";ui.phase.value="0";ui.mouth.value="0";ui.angle.value="0";ui.framing.value="face";
   ui.topStyle.value="surface";ui.trouserStyle.value="surface";ui.shoeStyle.value="surface";ui.topColor.value="inherit";ui.topMaterial.value="inherit";ui.trouserColor.value="inherit";ui.trouserMaterial.value="inherit";ui.shoeColor.value="inherit";ui.shoeMaterial.value="inherit";ui.costume.options[0].disabled=id!=="actor-01";ui.costume.value=id==="actor-01"?"original":"charcoal";
   ui.info.textContent=manifest.joints+" ledd · "+meshes.length+" skinnede mesh · "+clips.size+" animasjoner · "+(capabilities.nativeMouthMorph?"Original munnform":transferred?"Overført munnform · prototype":"Ingen anatomisk munnform")+" · "+(capabilities.hasSeparateSuit?"Separat kostyme":"Overflatekostyme · prototype");
-  loading=false;controls(true);draw();ui.status.textContent="Klar for modellprøve";if(id!=="actor-01"){ui.info.textContent+=" · Hjelpelag skjult i standardvisning · Ikke visuelt godkjent";}
+  if(appearance)applyAppearance(appearance);loading=false;controls(true);draw();ui.status.textContent="Klar for modellprøve";if(id!=="actor-01"){ui.info.textContent+=" · Hjelpelag skjult i standardvisning · Ikke visuelt godkjent";}
  }catch(e){if(token!==generation){if(model)release(model);return;}if(current)removeCurrent();else if(model)release(model);loading=false;controls(false);ui.status.textContent="Modellen kunne ikke vises: "+e.message;}
 }
+function appearanceControl(k){return k==="cast"?ui.actor:k==="eyeColor"?ui.eyes:ui[k];}
+function readAppearance(){return Object.fromEntries(APPEARANCE_FIELDS.map(k=>[k,appearanceControl(k).value]));}
+function applyAppearance(a){for(const k of APPEARANCE_FIELDS){if(k==="cast")continue;const e=appearanceControl(k);let v=a[k];if(k==="costume"&&v==="default")v=ui.actor.value==="actor-01"?"original":"charcoal";if(k==="eyeColor"&&v==="default")v=current.wardrobe.eyes?.info().palette||"brown";if([...e.options].some(o=>o.value===v))e.value=v;}}
+function refreshProfiles(){const e=el("savedProfile"),previous=e.value,profiles=loadProfiles(localStorage);e.replaceChildren(new Option("Velg lagret utseende",""),...profiles.map(p=>new Option(p.name,p.name)));e.value=profiles.some(p=>p.name===previous)?previous:"";el("loadProfile").disabled=el("deleteProfile").disabled=!e.value;}
+el("savedProfile").addEventListener("change",refreshProfiles);
+el("saveProfile").addEventListener("click",()=>{if(!current||loading)return;try{const p=saveProfile(localStorage,el("profileName").value,readAppearance());refreshProfiles();el("savedProfile").value=p.name;refreshProfiles();el("profileStatus").textContent="Lagret: "+p.name;}catch(e){el("profileStatus").textContent=e.message;}});
+el("loadProfile").addEventListener("click",()=>{const p=loadProfiles(localStorage).find(p=>p.name===el("savedProfile").value);if(!p)return;ui.actor.value=p.appearance.cast;el("profileName").value=p.name;select(ui.actor.value,p.appearance);el("profileStatus").textContent="Henter: "+p.name;});
+el("deleteProfile").addEventListener("click",()=>{const name=el("savedProfile").value;if(!name)return;try{deleteProfile(localStorage,name);refreshProfiles();el("profileStatus").textContent="Slettet: "+name;}catch(e){el("profileStatus").textContent=e.message;}});
+try{refreshProfiles();}catch(e){el("profileStatus").textContent="Lokalt bibliotek utilgjengelig";}
 ui.actor.addEventListener("change",()=>select(ui.actor.value));
 for(const e of [ui.clip,ui.phase,ui.mouth,ui.angle,ui.framing,ui.costume,ui.topStyle,ui.trouserStyle,ui.shoeStyle,ui.topColor,ui.topMaterial,ui.trouserColor,ui.trouserMaterial,ui.shoeColor,ui.shoeMaterial,ui.skin,ui.diagnostic,ui.geometry,ui.eyes,ui.gaze,ui.pitch,ui.blink,ui.autoEyes,ui.expression,ui.expressionIntensity,ui.hairStyle,ui.hairColor,ui.beardStyle,ui.beardColor])e.addEventListener("input",()=>{stop();draw();});
 ui.play.addEventListener("click",()=>{if(playing){stop();return;}if(!current)return;playing=true;ui.play.textContent="Pause";ui.play.setAttribute("aria-pressed","true");lastTime=performance.now();const tick=t=>{if(!playing||!current)return;const clip=current.clips.get(ui.clip.value);ui.phase.value=(Number(ui.phase.value)+(t-lastTime)/1000/Math.max(.01,clip.duration))%1;lastTime=t;draw();raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);});

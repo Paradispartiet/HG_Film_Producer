@@ -181,6 +181,15 @@ with sync_playwright() as p:
             page.locator("#clip").select_option("glance" if index==1 else "wave")
             page.locator("#phase").fill("0.65")
             page.screenshot(path=str(out/f"{id}-animation.png"))
+        page.locator("#profileName").fill("Testskuespiller")
+        page.locator("#saveProfile").click()
+        assert page.locator("#savedProfile").input_value()=="Testskuespiller"
+        page.locator("#actor").select_option("actor-02")
+        ready("actor-02")
+        page.locator("#loadProfile").click()
+        ready("actor-03")
+        page.locator("#deleteProfile").click()
+        assert page.locator("#savedProfile").input_value()==""
         assert len(set(frames))==3,"Three different actor frames required"
         page.locator("#actor").select_option("actor-01")
         ready("actor-01")

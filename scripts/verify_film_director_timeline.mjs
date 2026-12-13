@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {saveProfile,loadProfiles,deleteProfile,applyProfile,APPEARANCE_FIELDS,MAX_PROFILES} from "../public/filmwork-actor-profiles.mjs";
 import {defaultScene,normalizeScene,compileScene,frameAt,loadScene,saveScene,MAX_LINES} from "../public/filmwork-director-timeline.mjs";
 const c=compileScene(defaultScene());assert.equal(c.duration,15);assert.equal(c.slots.length,4);assert.equal(frameAt(c,4.4).movement.B.motion,"walk");assert(frameAt(c,4.4).movement.B.z<-.08);
 assert.equal(frameAt(c,0).camera,"wide");assert.equal(frameAt(c,4).speaking,"B");assert.equal(frameAt(c,8).camera,"A");assert.equal(frameAt(c,15).speaking,null);
@@ -36,3 +37,9 @@ for(const style of ["surface","shirt","sweater","jacket"]){const scene=compileSc
 for(const trousers of ["surface","straight","denim","wide"])for(const shoes of ["surface","trainer","formal","boot"]){const scene=compileScene({A:{cast:"actor-02",trouserStyle:trousers,shoeStyle:shoes},B:{cast:"actor-03",trouserStyle:trousers,shoeStyle:shoes}});saveScene(storage,scene.scene);assert.equal(loadScene(storage).A.trouserStyle,trousers);assert.equal(loadScene(storage).B.shoeStyle,shoes);}console.log("PASS independent lower garment persistence");
 
 const wardrobeScene=compileScene({A:{topStyle:"shirt",topColor:"white",topMaterial:"cotton",trouserColor:"blue",trouserMaterial:"denim",shoeColor:"black",shoeMaterial:"leather"},B:{topStyle:"jacket",topColor:"red",topMaterial:"wool",trouserColor:"sand",shoeColor:"brown"}});saveScene(storage,wardrobeScene.scene);assert.deepEqual(loadScene(storage),wardrobeScene.scene);assert.equal(loadScene(storage).A.trouserMaterial,"denim");assert.equal(loadScene(storage).B.topColor,"red");assert.equal(normalizeScene({A:{topColor:"bad",shoeMaterial:"bad"}}).A.topColor,"inherit");console.log("PASS independent garment appearances");
+
+const profile=saveProfile(storage,"Testrolle",{cast:"actor-03",eyeColor:"blue",costume:"cream",hairStyle:"curly",topStyle:"jacket",shoeMaterial:"leather"});
+assert.equal(loadProfiles(storage).length,1);assert.throws(()=>saveProfile(storage,"Testrolle",{}));
+const role=applyProfile({direction:"guarded",voiceURI:"test",pitch:1.1},profile);
+assert.equal(role.eyeColor,"blue");assert.equal(role.costume,"cream");assert.equal(role.direction,"guarded");assert.equal(role.voiceURI,"test");assert.equal(role.pitch,1.1);
+assert.equal(APPEARANCE_FIELDS.length,16);deleteProfile(storage,profile.name);assert.equal(loadProfiles(storage).length,0);console.log("PASS named local actor profiles");

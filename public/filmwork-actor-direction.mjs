@@ -33,7 +33,7 @@ export function captionAt(id,seconds){
 }
 
 export const WARDROBE=Object.freeze([
- {id:"default",label:"Original kostyme",color:null},{id:"charcoal",label:"Koksgrå",color:0x777b85},{id:"navy",label:"Marineblå",color:0x7094d0},{id:"olive",label:"Olivengrønn",color:0x95ad74},{id:"warm",label:"Varm brun",color:0xcaa17d}
+ {id:"default",label:"Original kostyme",color:null},{id:"charcoal",label:"Koksgrå",color:0x777b85},{id:"navy",label:"Marineblå",color:0x7094d0},{id:"olive",label:"Olivengrønn",color:0x95ad74},{id:"warm",label:"Varm brun",color:0xcaa17d},{id:"cream",label:"Lys lin",color:0xd8c9ae}
 ].map(Object.freeze));
 export const BLOCKING=Object.freeze([
  {id:"dialogue",label:"Samtale",ax:-.62,az:0,ay:.24,bx:.62,bz:-.08,by:-.24},
