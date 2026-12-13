@@ -2,11 +2,19 @@ from pathlib import Path
 import io, wave, math, struct, json, subprocess, shutil, os, time
 from playwright.sync_api import sync_playwright, expect
 fixed=os.environ.get("FILMWORK_FIXED_SAMPLE")=="1"
-out=Path("lighting-game-browser-artifacts")/("fixed-sample-film" if fixed else "sample-film")
+spoken=os.environ.get("FILMWORK_SPOKEN_SAMPLE")=="1"
+if spoken:
+    from filmwork_sample_speech import make_speech, verify_speech_mix
+    speech_tracks,speech_report=make_speech()
+out=Path("lighting-game-browser-artifacts")/("spoken-sample-film" if spoken else "fixed-sample-film" if fixed else "sample-film")
 out.mkdir(parents=True,exist_ok=True)
+if spoken:
+    for role,data in speech_tracks.items(): (out/f"dialogue-{role}.wav").write_bytes(data)
+    (out/"speech-manifest.json").write_text(json.dumps(speech_report,ensure_ascii=False,indent=2))
 base="http://127.0.0.1:4173/HG_Film_Producer/"
 # Synthetic dialogue test signal, NOT spoken words.
 def role_audio(role):
+    if spoken: return speech_tracks[role]
     b=io.BytesIO()
     windows={"A":[(0,2.5),(5,7),(9,11.5)],"B":[(2.5,5),(7,9),(11.5,14)]}[role]
     rate=16000
@@ -110,7 +118,13 @@ with sync_playwright() as p:
         page.wait_for_function("FilmWorkEditorInfo().directorReady && FilmWorkRecordedInfo().A?.duration===14 && FilmWorkRecordedInfo().B?.duration===14",timeout=120000)
         page.locator("#seek").fill("9.5")
         assert page.evaluate("FilmWorkEditorInfo().directorLast.mouthSource")=="recorded-amplitude"
-        assert page.evaluate("FilmWorkEditorInfo().directorLast.mouthInput.A")>0
+        if spoken:
+            for line in speech_report:
+                samples=page.evaluate("""line=>Array.from({length:12},(_,i)=>FilmWorkLipInfo(line.speechStart+(line.speechEnd-line.speechStart)*(i+.5)/12))""",line)
+                assert max(x[line["role"]] for x in samples)>.2,line
+                other="B" if line["role"]=="A" else "A"
+                assert max(x[other] for x in samples)<.04,line
+        else: assert page.evaluate("FilmWorkEditorInfo().directorLast.mouthInput.A")>0
         with page.expect_download() as subtitles:
             page.locator("#exportSrt").click()
         subtitles.value.save_as(out/"den-siste-nokkelen.srt")
@@ -166,10 +180,15 @@ with sync_playwright() as p:
                 start=int(at*16000); block=samples[start:start+3200]
                 assert len(block)==3200
                 return math.hypot(sum(v*math.cos(2*math.pi*hz*i/16000) for i,v in enumerate(block)),sum(v*math.sin(2*math.pi*hz*i/16000) for i,v in enumerate(block)))
-            for at,role in [(1,"A"),(3.2,"B"),(5.5,"A"),(8,"B"),(10,"A"),(12.5,"B")]:
-                a,b=power_at(220,at),power_at(330,at)
-                assert (a>b*2 if role=="A" else b>a*2),(at,a,b)
-            print("PASS all six fixed export dialogue windows and 336 video timestamps",flush=True)
+            if spoken:
+                matches=verify_speech_mix(pcm,speech_tracks,speech_report)
+                (out/"speech-verification.json").write_text(json.dumps(matches,ensure_ascii=False,indent=2))
+                print("PASS six independently matched Norwegian synthesized speech windows and 336 video timestamps",flush=True)
+            else:
+                for at,role in [(1,"A"),(3.2,"B"),(5.5,"A"),(8,"B"),(10,"A"),(12.5,"B")]:
+                    a,b=power_at(220,at),power_at(330,at)
+                    assert (a>b*2 if role=="A" else b>a*2),(at,a,b)
+                print("PASS all six fixed export dialogue windows and 336 video timestamps",flush=True)
         hashes=subprocess.check_output(["ffmpeg","-v","error","-i",str(file),"-map","0:v:0","-an","-f","framemd5","-"]).decode().splitlines()
         assert len({line.rsplit(",",1)[-1].strip() for line in hashes if not line.startswith("#")})>=6
         (out/"media-probe.json").write_text(json.dumps(metadata,indent=2))

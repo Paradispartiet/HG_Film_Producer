@@ -42,6 +42,7 @@ on:
       - 'public/production-studio.html'
       - 'public/filmwork-director*.mjs'
       - 'scripts/verify_film_director*'
+      - 'scripts/filmwork_sample_speech.py'
       - 'public/actors/**'
       - 'public/vendor/three-r180/**'
       - 'scripts/verify_film_studio_hub.py'
@@ -206,5 +207,41 @@ jobs:
         if: always()
         with:
           name: filmwork-fixed-sample-production
+          path: lighting-game-browser-artifacts/
+          if-no-files-found: ignore
+
+  spoken-sample-production:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build:ui
+      - run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/filmwork-preview.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4173/HG_Film_Producer/ >/dev/null; then break; fi
+            sleep 1
+          done
+          FILMWORK_FIXED_SAMPLE=1 FILMWORK_SPOKEN_SAMPLE=1 python scripts/verify_film_director_sample.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: filmwork-spoken-sample-production
           path: lighting-game-browser-artifacts/
           if-no-files-found: ignore
