@@ -167,6 +167,15 @@ with sync_playwright() as p:
                     assert page.evaluate("FilmWorkActorReviewInfo().top.detail.detailTriangles")>0
                     assert pixels()!=before_costume,style
                     page.screenshot(path=str(out/f"{id}-top-{style}.png"))
+                    assert page.evaluate("FilmWorkActorReviewInfo().top.underlayTriangles")>100
+                    page.locator("#angle").fill("35")
+                    page.screenshot(path=str(out/f"{id}-top-{style}-waist-oblique.png"))
+                    page.locator("#clip").select_option("wave")
+                    page.locator("#phase").fill("0.5")
+                    page.screenshot(path=str(out/f"{id}-top-{style}-waist-motion.png"))
+                    page.locator("#clip").select_option("idle")
+                    page.locator("#phase").fill("0")
+                    page.locator("#angle").fill("0")
                     detail=page.evaluate("FilmWorkActorReviewInfo().top.detail")
                     assert detail["bands"]["collarReturn"]==detail["bands"]["collar"]>=20
                     page.locator("#framing").select_option("face")
