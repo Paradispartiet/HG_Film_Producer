@@ -162,6 +162,20 @@ with sync_playwright() as p:
                     assert page.evaluate("FilmWorkActorReviewInfo().top.detail.detailTriangles")>0
                     assert pixels()!=before_costume,style
                     page.screenshot(path=str(out/f"{id}-top-{style}.png"))
+                    detail=page.evaluate("FilmWorkActorReviewInfo().top.detail")
+                    assert detail["bands"]["collarReturn"]==detail["bands"]["collar"]>=20
+                    page.locator("#framing").select_option("face")
+                    for angle in ["0","-35","35"]:
+                        page.locator("#angle").fill(angle)
+                        page.screenshot(path=str(out/f"{id}-collar-{style}-{angle}.png"))
+                    page.locator("#angle").fill("0")
+                    page.locator("#clip").select_option("wave")
+                    page.locator("#phase").fill("0.5")
+                    page.screenshot(path=str(out/f"{id}-collar-{style}-motion.png"))
+                    page.locator("#clip").select_option("idle")
+                    page.locator("#phase").fill("0")
+                    page.locator("#framing").select_option("full")
+
                 page.locator("#topStyle").select_option("surface")
                 assert pixels()==before_costume,"Garment reset must restore original costume"
                 page.locator("#topStyle").select_option("shirt")
