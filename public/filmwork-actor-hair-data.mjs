@@ -192,3 +192,32 @@ export function layeredHair(fit,id,scalp){
  }
  return {...base,positions,colors,indices,layer:{rootVertices,rootTriangles,strands:strands.length,strandTriangles:strands.length*16,strandsPerLock},strands};
 }
+
+// RC20: taper the opaque cap into the scalp and use an object-space
+// stochastic edge mask. Existing directional strands remain intact.
+export function featheredHair(fit,id,scalp){
+ const base=layeredHair(fit,id,scalp);if(!base)return null;
+ const positions=base.positions.slice(),opacity=new Float32Array(positions.length/3).fill(1);
+ const center=[fit.cx,fit.top-.101,fit.cz],segments=64,rings=20;
+ const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+ let moved=0,masked=0,fallback=0;
+ for(let j=17;j<=rings;j++)for(let i=0;i<segments;i++){
+  const v=1+(j-1)*segments+i,a=2*Math.PI*i/segments;
+  const edge=smooth((j-16)/4);
+  // A low-frequency variation avoids a perfectly straight fringe.
+  const variation=.12*Math.sin(7*a+.8)+.08*Math.sin(13*a-1);
+  opacity[v]=Math.max(.05,Math.min(1,1-edge*(.88+variation)));
+  masked++;
+  const p=positions.slice(v*3,v*3+3);
+  const d=[(p[0]-center[0])/fit.rx,(p[1]-center[1])/.101,(p[2]-center[2])/fit.rz];
+  const len=Math.hypot(...d),theta=Math.acos(Math.max(-1,Math.min(1,d[1]/len)));
+  const hit=scalp.ray(Math.atan2(d[0],d[2]),theta);
+  if(!hit){fallback++;continue;}
+  const target=hit.point.map((x,k)=>x+hit.direction[k]*.0012);
+  const delta=target.map((x,k)=>x-p[k]),distance=Math.hypot(...delta);
+  const gain=edge*.84*Math.min(1,.012/Math.max(distance,1e-9));
+  for(let k=0;k<3;k++)positions[v*3+k]+=delta[k]*gain;
+  moved++;
+ }
+ return {...base,positions,opacity,hairline:{masked,moved,fallback,outerRings:4,method:"scalp-taper-dither-v1"}};
+}
