@@ -145,6 +145,39 @@
         "https://filmoteket.no/film/164114"
       ],
       "note": "Provider language field: en. Does not verify dialogue, audio tracks or subtitles. Access and subtitle flags unchanged."
+    },
+    {
+      "id": "candidate_past_lives_2023",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "13.4 indexed provider catalogue evidence only; editorial candidate remains outside runtime canon.",
+      "urls": [
+        "https://filmoteket.no/film/195615"
+      ],
+      "note": "Korean, 105 min, Norway-only catalogue listing, loan form present in indexed snapshot. No authenticated borrowing, playback or title-specific Norwegian subtitles verified."
+    },
+    {
+      "id": "candidate_the_harder_they_come_1972",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "13.4 indexed provider catalogue evidence only; editorial candidate remains outside runtime canon.",
+      "urls": [
+        "https://filmoteket.no/film/195955"
+      ],
+      "note": "English, 103 min, Norway-only indexed listing; direct open failed. No authenticated borrowing, playback or title-specific Norwegian subtitles verified."
+    },
+    {
+      "id": "candidate_the_wild_pear_tree_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReviewBasis": "13.4 indexed provider catalogue evidence only; editorial candidate remains outside runtime canon.",
+      "urls": [
+        "https://filmoteket.no/film/194760"
+      ],
+      "note": "Turkish, 188 min, Norway-only catalogue listing and loan form in indexed snapshot. No authenticated borrowing, playback or title-specific Norwegian subtitles verified."
     }
   ]
 }
