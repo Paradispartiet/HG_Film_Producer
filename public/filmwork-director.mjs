@@ -13,6 +13,7 @@ import {sampleScene} from "./filmwork-director-sample.mjs";
 import {mountWorkspace} from "./filmwork-director-workspace.mjs";
 import {createDirectorAiPilot,createDirectorAssistant,createCameraAssistant,createLightingAssistant,createFilmTeam,creativePlan} from "./filmwork-director-ai-core.mjs";
 import {mountDirectorAiPanel} from "./filmwork-director-ai-panel.mjs";
+import {mountStudioReview,createStudioReview,createFilmMentor,createFilmAnalysis} from "./filmwork-director-ai-review.mjs";
 const $=id=>document.getElementById(id);
 let scene;try{scene=loadScene(localStorage);}catch{scene=defaultScene();}
 const requestedSample=sampleScene(new URLSearchParams(location.search).get("sample"));if(requestedSample)scene=requestedSample;
@@ -137,6 +138,10 @@ if(workspace?.aiHost){
  const pilot=createDirectorAiPilot({getScene:()=>normalizeScene(scene),setScene:next=>{stop();scene=next;fill();},normalizeScene,teamFactory:createFilmTeam,creativePlan,adapters,copy});
  aiPilot=pilot;
  aiPanel=mountDirectorAiPanel({host:workspace.aiHost,pilot,getScene:()=>scene,getIndex:()=>compiled?lineIndex(compiled.slots,position):0});
+ mountStudioReview({host:workspace.aiHost,getScene:()=>normalizeScene(scene),copy,
+  loadCatalog:async()=>{const response=await fetch(new URL("./filmwork-ai-mentor-catalog.json",import.meta.url));if(!response.ok)throw Error("Fagkatalogen er utilgjengelig.");return (await response.json()).catalog;},
+  createReview:options=>createStudioReview({...options,mentorFactory:createFilmMentor,analysisFactory:createFilmAnalysis})
+ });
 }
 fill();
 try{engine=await create($("preview"),{expanded:true});$("play").disabled=false;$("capture").disabled=false;$("status").textContent=requestedSample?"Prøvescene · ikke lagret":"Klar · eksperimentell 3D";draw();}catch(e){$("status").textContent="3D-visning utilgjengelig: "+e.message;}
