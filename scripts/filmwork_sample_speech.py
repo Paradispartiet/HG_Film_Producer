@@ -1,5 +1,5 @@
 """Offline Norwegian synthetic speech fixture, no network or voice cloning."""
-import array, io, json, math, shutil, subprocess, wave
+import array, hashlib, io, json, math, os, shutil, subprocess, wave
 from pathlib import Path
 RATE=16000
 LINES=[('A',0,2.5,'Fant du nøkkelen?'),('B',2.5,5,'Den lå i skuffen.'),('A',5,7,'Da går vi.'),('B',7,9,'Er det her?'),('A',9,11.5,'Ja. Jeg har ventet.'),('B',11.5,14,'Da åpner vi.')]
@@ -10,22 +10,51 @@ def wav_bytes(samples):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(samples.tobytes())
     return b.getvalue()
 
+def speech_backend():
+    backend=os.environ.get('FILMWORK_SPEECH_ENGINE','espeak')
+    if backend=='espeak':
+        engine=shutil.which('espeak-ng') or shutil.which('espeak')
+        if not engine: raise RuntimeError('Install eSpeak NG with Norwegian voice support')
+        def speak(role,text):
+            speed,pitch=(155,38) if role=='A' else (170,62)
+            return subprocess.check_output([engine,'-v','no','-s',str(speed),'-p',str(pitch),'--stdout',text]), {'engine':'espeak','language':'no','speed':speed,'pitch':pitch}
+        return speak
+    if backend!='piper': raise ValueError('Unknown speech engine')
+    from piper_tts import PiperVoice, SynthesisConfig
+    voices={}
+    for role in ('A','B'):
+        path=os.environ.get('FILMWORK_PIPER_MODEL_'+role) or os.environ.get('FILMWORK_PIPER_MODEL')
+        if not path or not Path(path).is_file(): raise RuntimeError('Missing local Piper model for role '+role)
+        path=Path(path).resolve()
+        if path not in voices:
+            with path.open('rb') as model: digest=hashlib.file_digest(model,'sha256').hexdigest()
+            voices[path]=(PiperVoice.load(path),digest)
+        voices[role]=(path,*voices[path])
+    def speak(role,text):
+        path,voice,digest=voices[role]; scale=.92 if role=='A' else .84
+        b=io.BytesIO()
+        with wave.open(b,'wb') as w:
+            voice.synthesize_wav(text,w,syn_config=SynthesisConfig(length_scale=scale,noise_scale=.5,noise_w_scale=.333,sentence_silence=.08))
+        return b.getvalue(), {'engine':'piper','model':path.name,'modelSha256':digest,'lengthScale':scale,'distinctModel':voices['A'][2]!=voices['B'][2]}
+    return speak
+
 def make_speech():
-    engine=shutil.which('espeak-ng') or shutil.which('espeak')
-    if not engine: raise RuntimeError('Install eSpeak NG with Norwegian voice support')
+    speak=speech_backend()
     tracks={r:array.array('h',[0])*(RATE*14) for r in ('A','B')}; report=[]
     for role,start,end,text in LINES:
-        speed,pitch=(155,38) if role=='A' else (170,62)
-        raw=subprocess.check_output([engine,'-v','no','-s',str(speed),'-p',str(pitch),'--stdout',text])
+        raw,provenance=speak(role,text)
         def decode(data,tempo=1):
             return array.array('h',subprocess.check_output(['ffmpeg','-v','error','-i','pipe:0','-af',f'atempo={tempo}','-ac','1','-ar',str(RATE),'-f','s16le','pipe:1'],input=data))
-        pcm=decode(raw); limit=int((end-start-.24)*RATE)
-        if len(pcm)>limit: pcm=decode(raw,min(2,max(1,len(pcm)/limit*1.04)))
+        pcm=decode(raw); limit=int((end-start-.24)*RATE); tempo=1
+        if len(pcm)>limit:
+            tempo=min(2,max(1,len(pcm)/limit*1.04))
+            pcm=decode(raw,tempo)
+        provenance['fitTempo']=tempo
         peak=max(abs(v) for v in pcm)
         assert 0<len(pcm)<=limit and peak>100 and len(set(pcm))>100,(text,len(pcm),limit)
         pcm=array.array('h',(round(v*11000/peak) for v in pcm)); pos=round((start+.12)*RATE)
         tracks[role][pos:pos+len(pcm)]=pcm
-        report.append({'role':role,'text':text,'start':start,'end':end,'speechStart':pos/RATE,'speechEnd':(pos+len(pcm))/RATE,'peak':max(abs(v) for v in pcm)})
+        report.append({'role':role,'text':text,'start':start,'end':end,'speechStart':pos/RATE,'speechEnd':(pos+len(pcm))/RATE,'peak':max(abs(v) for v in pcm),'voice':provenance})
     return {r:wav_bytes(s) for r,s in tracks.items()},report
 
 def verify_speech_mix(pcm,tracks,report):

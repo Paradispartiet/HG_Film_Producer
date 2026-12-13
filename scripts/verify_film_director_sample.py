@@ -4,13 +4,15 @@ from playwright.sync_api import sync_playwright, expect
 fixed=os.environ.get("FILMWORK_FIXED_SAMPLE")=="1"
 spoken=os.environ.get("FILMWORK_SPOKEN_SAMPLE")=="1"
 hd=os.environ.get("FILMWORK_SAMPLE_HD")=="1"
+neural=os.environ.get("FILMWORK_SPEECH_ENGINE")=="piper"
+assert not neural or spoken, "Neural speech requires spoken sample"
 assert not hd or (fixed and spoken), "HD sample requires fixed spoken export"
 quality="hd" if hd else "preview"
 expected_size=(1280,720) if hd else (480,270)
 if spoken:
     from filmwork_sample_speech import make_speech, verify_speech_mix
     speech_tracks,speech_report=make_speech()
-out=Path("lighting-game-browser-artifacts")/("spoken-hd-sample-film" if hd else "spoken-sample-film" if spoken else "fixed-sample-film" if fixed else "sample-film")
+out=Path("lighting-game-browser-artifacts")/("neural-hd-sample-film" if neural and hd else "neural-sample-film" if neural else "spoken-hd-sample-film" if hd else "spoken-sample-film" if spoken else "fixed-sample-film" if fixed else "sample-film")
 out.mkdir(parents=True,exist_ok=True)
 if spoken:
     for role,data in speech_tracks.items(): (out/f"dialogue-{role}.wav").write_bytes(data)

@@ -281,3 +281,52 @@ jobs:
           name: filmwork-spoken-hd-production
           path: lighting-game-browser-artifacts/
           if-no-files-found: ignore
+
+  neural-sample-production:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build:ui
+      - run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Install pinned neural speech engine and Norwegian model
+        run: |
+          pip install piper-tts==1.9.0
+          mkdir -p /tmp/filmwork-piper
+          cd /tmp/filmwork-piper
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/6b9cfaa/no/no_NO/talesyntese/medium
+          curl --fail --location --retry 3 "$base/no_NO-talesyntese-medium.onnx" -o no_NO-talesyntese-medium.onnx
+          curl --fail --location --retry 3 "$base/no_NO-talesyntese-medium.onnx.json" -o no_NO-talesyntese-medium.onnx.json
+          curl --fail --location --retry 3 "$base/MODEL_CARD" -o MODEL_CARD
+          echo "b12ae76eb11287d6f8abb56b9c49adcf  no_NO-talesyntese-medium.onnx" | md5sum -c -
+          echo "9f94b03557e3f800f11c9ec9d4930908  no_NO-talesyntese-medium.onnx.json" | md5sum -c -
+          cat MODEL_CARD
+          echo "FILMWORK_PIPER_MODEL=/tmp/filmwork-piper/no_NO-talesyntese-medium.onnx" >> "$GITHUB_ENV"
+          echo "FILMWORK_SPEECH_ENGINE=piper" >> "$GITHUB_ENV"
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/filmwork-preview.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4173/HG_Film_Producer/ >/dev/null; then break; fi
+            sleep 1
+          done
+          FILMWORK_FIXED_SAMPLE=1 FILMWORK_SPOKEN_SAMPLE=1 python scripts/verify_film_director_sample.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: filmwork-neural-sample-production
+          path: lighting-game-browser-artifacts/
+          if-no-files-found: ignore
