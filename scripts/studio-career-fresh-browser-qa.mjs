@@ -269,7 +269,21 @@ async function run(browser, spec) {
     await development.locator(".script-starter-card").waitFor({ state: "visible" });
     assert.equal(await development.locator('input[name="script-producer-note"]').count(), 3, "Producer has three writing notes");
     const firstPreview = await development.locator(".script-note-preview").innerText();
+    if (spec.lang === "nb") {
+      const ai = development.locator('[data-ai-workspace="script"]');
+      const before = await readSaved(page);
+      await ai.locator("summary").click();
+      await ai.locator("select").selectOption("Øk tempoet");
+      await ai.getByRole("button", {name:"Foreslå manusvalg", exact:true}).click();
+      assert.deepEqual(await readSaved(page), before, "AI advice does not save a manuscript");
+      await ai.getByRole("button", {name:"Forhåndsvis manusvalg", exact:true}).click();
+      assert.ok(await development.locator('input[name="script-producer-note"][value="scene_momentum"]').isChecked());
+      assert.deepEqual(await readSaved(page), before, "AI manuscript preview does not approve development");
+      await ai.locator("summary").click();
+      console.log("PASS Manus AI preview preserves career save");
+    } else {
     await development.locator('input[name="script-producer-note"][value="scene_momentum"]').check();
+    }
     const newPreview = await development.locator(".script-note-preview").innerText();
     assert.notEqual(newPreview, firstPreview, "Writing note changes live evaluation");
     await development.locator(".development-choice-panel button.primary-button").click();
@@ -570,6 +584,22 @@ async function run(browser, spec) {
     assert.equal(await decisions.count(), 5, "Five editorial / sound / music / color / trailer choices");
     for (let i = 0; i < 5; i++) {
       await decisions.nth(i).locator('input[type="radio"]').first().check();
+    }
+    if (spec.lang === "nb") {
+      const ai = post.locator('[data-ai-workspace="post"]');
+      await ai.locator("summary").click();
+      const before = await readSaved(page);
+      await ai.locator("select").selectOption("Bruk naturlige farger");
+      await ai.getByRole("button", {name:"Foreslå produksjonsvalg", exact:true}).click();
+      assert.deepEqual(await readSaved(page), before, "AI post advice does not change the career");
+      await ai.getByRole("button", {name:"Velg foreslått alternativ", exact:true}).click();
+      const after = (await readSaved(page)).projects[0];
+      assert.equal(after.postProductionChoices.colorDecisionId, "color_naturalistic_grade");
+      assert.ok(!after.postProductionResult, "AI cannot lock postproduction");
+      assert.deepEqual(after.shootResult, savedShoot, "AI preserves footage evidence");
+      assert.deepEqual(after.postProductionChoices, {...before.projects[0].postProductionChoices, colorDecisionId:"color_naturalistic_grade"});
+      await ai.locator("summary").click();
+      console.log("PASS Postproduksjon AI only updates selected color decision");
     }
     const boldCut = post.locator('.editing-tradeoff-section input[value="bold_cut"]');
     await boldCut.check();
