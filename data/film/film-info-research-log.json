@@ -15419,6 +15419,75 @@
       "outcome": "lead",
       "freeReview": "lead",
       "freeReviewBasis": "Targeted source review on 2026-12-13; Norwegian free playback or loan not established."
+    },
+    {
+      "id": "scenario_traffic_in_souls_1913",
+      "urls": [
+        "https://catalog.afi.com/Film/2111-TRAFFIC-IN-SOULS",
+        "https://www.loc.gov/item/93504516/"
+      ],
+      "note": "15.0 AFI catalogue documents six to seven reels and silent original. LOC holdings include incomplete or reissue material. Does not establish completeness or Norway rights for existing 56:45 digital copy.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted catalogue and service review 2026-12-13; no verified Norwegian free playback."
+    },
+    {
+      "id": "scenario_the_phantom_carriage_1921",
+      "urls": [
+        "https://www.criterion.com/films/27630-the-phantom-carriage",
+        "https://www.criterionchannel.com/the-phantom-carriage/videos/the-phantom-carriage",
+        "https://openclassiccinema.com/en/films/the-phantom-carriage-1921"
+      ],
+      "note": "15.0 Criterion documents a 106-minute restoration with two modern scores and English subtitle translation. Channel requires trial or subscription; Norway entitlement not established. Separate Open Classic Cinema upload credits third-party translation/re-edit and US public domain only.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted catalogue and service review 2026-12-13; no verified Norwegian free playback."
+    },
+    {
+      "id": "scenario_the_fall_of_the_romanov_dynasty_1927",
+      "urls": [
+        "https://bampfa.org/node/194891",
+        "https://www.idfa.nl/en/film/25c94ae7-18e6-44be-b7a4-378ce680efd9/the-fall-of-the-romanov-dynasty/",
+        "https://www.justwatch.com/us/movie/the-fall-of-the-romanov-dynasty"
+      ],
+      "note": "15.0 BAMPFA explicitly lists non-circulating 83-minute silent print at 18 fps; language of intertitles unknown. IDFA 101-minute version differs. US availability history not Norway evidence.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted catalogue and service review 2026-12-13; no verified Norwegian free playback."
+    },
+    {
+      "id": "scenario_laila_1929",
+      "urls": [
+        "https://www.gartenbergmedia.com/dvd-distribution-and-sales/international-silent-classics/laila/",
+        "https://www.nb.no/filmografi/show?id=791576",
+        "https://www.tcm.com/articles/373952/laila"
+      ],
+      "note": "15.0 Distributor explicitly documents Norwegian intertitles plus English, French and Spanish subtitles on 145-minute disc and Robert Israel score. NB records 141-minute silent original; TCM describes Norwegian intertitle reconstruction. Physical disc only; no free home streaming established.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted catalogue and service review 2026-12-13; no verified Norwegian free playback."
+    },
+    {
+      "id": "scenario_atlantis_1913",
+      "urls": [
+        "https://hedenstedbib.dk/digitale-tilbud/film/stumfilmdk",
+        "https://www.stumfilm.dk/stumfilm/streaming/film/atlantis",
+        "https://digitalt.tv/premierekalender/atlantis/"
+      ],
+      "note": "15.0 Danish public library confirms general free no-login Stumfilm.dk service. Danish guide lists Nordisk Film+ from 1 October 2026. Exact free player and Norway entitlement remain unverified; no change to classification.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted catalogue and service review 2026-12-13; no verified Norwegian free playback."
     }
   ]
 }
