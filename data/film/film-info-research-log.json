@@ -14552,6 +14552,306 @@
         "https://tv.apple.com/no/movie/inside-out/umc.cmc.e8rnwzv7klnnt9d5gq9m45nv"
       ],
       "note": "12.7 Norwegian Apple TV catalogue snapshot (4–9 months old), explicit Audio field, distinct from Original Audio and Subtitles. Codes: en, no. No new availability or playback claim; existing offer and subtitle flags unchanged."
+    },
+    {
+      "id": "scenario_troll_hunter_2010",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/trolljegeren"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: no. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification. Provider labels Norwegian Bokmal; normalized to no."
+    },
+    {
+      "id": "scenario_inside_out_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/inside-out"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: da, no, en, sv, fi. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_walle_2008",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/wall-e___-2008"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 5 months old. Explicit audio field codes: da, en, fi, no, sv. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification. Retrieved /no/ URL has Swedish or Finnish interface; metadata does not independently establish Norwegian entitlement."
+    },
+    {
+      "id": "scenario_amelie_2001",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/amelie-fran-montmartre"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: fr. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_mommy_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/mommy"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: fr. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_loveless_2017",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/loveless"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: ru. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_amour_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/amour"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: fr. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_crouching_tiger_hidden_dragon_2000",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/crouching-tiger-hidden-dragon"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: zh. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_a_prophet_2009",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/a-prophet"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: fr. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_happy_as_lazzaro_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/happy-as-lazzaro"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 10 months old. Explicit audio field codes: it. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_eo_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/eo"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 1.4 years old. Explicit audio field codes: pl. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_a_hero_2021",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/a-hero"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: fa. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_cold_war_2018",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/cold-war"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 10 months old. Explicit audio field codes: pl. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_son_of_saul_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/son-of-saul"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: hu. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_pina_2011",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/pina"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 7 months old. Explicit audio field codes: en. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification. Provider explicitly lists English audio; not an assertion that all original dialogue is English."
+    },
+    {
+      "id": "scenario_the_eight_mountains_2022",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/le-otto-montagne"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 5 months old. Explicit audio field codes: it. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification. Retrieved /no/ URL has Swedish or Finnish interface; metadata does not independently establish Norwegian entitlement."
+    },
+    {
+      "id": "scenario_dogtooth_2009",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/dogtooth-"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 5 months old. Explicit audio field codes: el. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification. Retrieved /no/ URL has Swedish or Finnish interface; metadata does not independently establish Norwegian entitlement."
+    },
+    {
+      "id": "scenario_princess_mononoke_1997",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/princess-mononoke"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: da, fi, ja, no. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_adam_s_apples_2005",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/adams-abler"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: da. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_leviathan_2014",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/leviatan"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: ru. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_the_hunt_2012",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/jagten"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: da. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_the_celebration_1998",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/festen"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: da. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_rams_2015",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/rams"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 1.4 years old. Explicit audio field codes: is. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_a_somewhat_gentle_man_2010",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/en-ganske-snill-mann"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: no. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_the_bothersome_man_2006",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/den-brysomme-mannen"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: no. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_psychobitch_2019",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/psychobitch"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 10 months old. Explicit audio field codes: no. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_oslo_august_31st_2011",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/oslo-31-august"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: no. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_gategutter_1949",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/gategutter"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: no. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_fjols_til_fjells_1957",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/fjols-till-fjells-1957"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 4 months old. Explicit audio field codes: no. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification."
+    },
+    {
+      "id": "scenario_de_dodes_tjern_1958",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "urls": [
+        "https://www.sfanytime.com/no/movie/de-dodes-tjern"
+      ],
+      "note": "12.8 retrieved SF Anytime title page, historical snapshot about 5 months old. Explicit audio field codes: no. Existing access, subtitle and price metadata unchanged. No authenticated playback or current availability verification. Retrieved /no/ URL has Swedish or Finnish interface; metadata does not independently establish Norwegian entitlement."
     }
   ]
 }
