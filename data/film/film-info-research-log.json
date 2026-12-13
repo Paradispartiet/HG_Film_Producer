@@ -15488,6 +15488,46 @@
       "outcome": "lead",
       "freeReview": "lead",
       "freeReviewBasis": "Targeted catalogue and service review 2026-12-13; no verified Norwegian free playback."
+    },
+    {
+      "id": "scenario_the_phantom_carriage_1921",
+      "urls": [
+        "https://www.filminstitutet.se/sv/fa-kunskap-om-film/ta-del-av-filmsamlingarna/filmer/korkarlen/",
+        "https://www.filminstitutet.se/sv/se-och-samtala-om-film/biodistributionen/svenska-stumfilmer/"
+      ],
+      "note": "15.1 Official Swedish institute documents two distinct cinema booking editions and names rights holder AB Svensk Filmindustri. This does not establish free streaming or rights for unrelated online copies.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Official catalogue review 2026-12-13; Norwegian free playback not established."
+    },
+    {
+      "id": "scenario_fantomas_1913",
+      "urls": [
+        "https://www.cinematheque.fr/film/48519.html",
+        "https://www.gaumont.com/en/movie/fantomas-0"
+      ],
+      "note": "15.1 Cinémathèque catalogue lists 300-minute copy with music versus Gaumont's 320-minute serial. No verified complete free online serial; retain lead.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Official catalogue review 2026-12-13; Norwegian free playback not established."
+    },
+    {
+      "id": "scenario_orochi_1925",
+      "urls": [
+        "https://cinema.ucla.edu/events/orochi-short-films-04-20-24/",
+        "https://www.ktv.jp/en/catalog/samuraidrama/orochi.html",
+        "https://www.nfaj.go.jp/english/onlineservice/"
+      ],
+      "note": "15.1 UCLA confirms 101-minute Japanese-intertitle DCP, and distributor lists 100-minute 4K restoration credited to Matsuda Film Productions. NFAJ online service does not establish this film's free availability. Preserve unconfirmed online copy.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Official catalogue review 2026-12-13; Norwegian free playback not established."
     }
   ]
 }
