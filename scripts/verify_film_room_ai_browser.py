@@ -48,7 +48,13 @@ with sync_playwright() as p:
             preview.click()
             expect(apply).to_be_enabled()
             # Create a real saved dialog entry after preview: apply must reject it.
-            page.evaluate("""async()=>{const lib=await import('./filmwork-director-dialogue-library.mjs');const db=await lib.openDialogueLibrary();try{await db.save(lib.dialogueKey(FilmWorkEditorInfo().clips),{A:{blob:new Blob(['test'],{type:'audio/wav'}),name:'Test',offset:0,level:.8,mute:false}});}finally{db.close();}}""")
+            if engine.name == "chromium":
+                page.evaluate("""async()=>{const lib=await import('./filmwork-director-dialogue-library.mjs');const db=await lib.openDialogueLibrary();try{await db.save(lib.dialogueKey(FilmWorkEditorInfo().clips),{A:{blob:new Blob(['test'],{type:'audio/wav'}),name:'Test',offset:0,level:.8,mute:false}});}finally{db.close();}}""")
+            else:
+                # Ephemeral WebKit rejects Blob persistence. Seed a metadata-only
+                # legacy/corrupt record directly; the guard must still fail closed.
+                # Real Blob storage is independently tested in Chromium.
+                page.evaluate("""async()=>{const lib=await import('./filmwork-director-dialogue-library.mjs');const key=lib.dialogueKey(FilmWorkEditorInfo().clips);const db=await new Promise((ok,fail)=>{const r=indexedDB.open('filmwork-dialogue-library',1);r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error);});try{await new Promise((ok,fail)=>{const tx=db.transaction('projects','readwrite');tx.objectStore('projects').put({A:{name:'Unavailable legacy audio',level:.8,mute:false,offset:0}},key);tx.oncomplete=ok;tx.onabort=()=>fail(tx.error);});}finally{db.close();}}""")
             apply.click()
             expect(dialog.get_by_role("status")).to_contain_text("Dialogbiblioteket")
             expect(page.locator("#time")).to_have_text("0,0 / 8,0 s")
