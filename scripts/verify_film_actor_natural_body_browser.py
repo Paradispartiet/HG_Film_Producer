@@ -18,7 +18,10 @@ def frame_image(page):
     return page.locator("#preview").evaluate("c=>c.toDataURL()")
 def set_body(page,value):
     page.locator('[data-panel="setup"]').click()
-    page.get_by_label("Kroppsuttrykk",exact=True).select_option(value)
+    control=page.locator("#panel-setup #bodyPerformance")
+    expect(control).to_be_visible()
+    control.select_option(value)
+    expect(control).to_have_value(value)
 
 with sync_playwright() as p:
     with p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]) as browser:
@@ -85,7 +88,7 @@ with sync_playwright() as p:
             page.locator('[data-panel="script"]').click()
             page.locator("#timeline button").nth(index).click()
             row=page.locator(f'#lines .line[data-index="{index}"]')
-            row.get_by_label("Instruksjon",exact=True).select_option(direction)
+            row.locator("label").filter(has_text="Instruksjon").locator("select").select_option(direction)
             authored=current(page)["scene"]
             start=sum(l["duration"] for l in authored["lines"][:index])
             end=start+authored["lines"][index]["duration"]
