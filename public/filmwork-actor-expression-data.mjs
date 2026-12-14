@@ -34,3 +34,29 @@ export function expressionDeltas({count,position,centers,retained}){
  }
  return {values,affected,max};
 }
+
+// Relative normal correction from retained body triangles; preserve the authored
+// source normals rather than replacing them with a new absolute normal field.
+export function expressionNormalDeltas({count,position,indices,values}){
+ if(count!==21833||indices.length%3||values.length!==count*3)throw Error("Invalid expression normal topology");
+ const rest=new Float64Array(count*3),posed=new Float64Array(count*3),touched=new Uint8Array(count);
+ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],sub=(a,b)=>a.map((v,k)=>v-b[k]);
+ for(let i=0;i<indices.length;i+=3){
+  const ids=[indices[i],indices[i+1],indices[i+2]];if(ids.some(v=>v>14516||v<0))continue;
+  const p=ids.map(v=>[position(v,0),position(v,1),position(v,2)]),q=p.map((a,k)=>a.map((v,j)=>v+values[ids[k]*3+j]));
+  const n=cross(sub(p[1],p[0]),sub(p[2],p[0])),m=cross(sub(q[1],q[0]),sub(q[2],q[0]));
+  const changed=ids.some(v=>values[v*3]||values[v*3+1]||values[v*3+2]);
+  for(const v of ids){if(changed)touched[v]=1;for(let k=0;k<3;k++){rest[v*3+k]+=n[k];posed[v*3+k]+=m[k];}}
+ }
+ const result=new Float32Array(count*3);let affected=0,max=0;
+ for(let i=0;i<=14516;i++){
+  if(!touched[i])continue;
+  const r=rest.subarray(i*3,i*3+3),p=posed.subarray(i*3,i*3+3),rl=Math.hypot(...r),pl=Math.hypot(...p);
+  if(rl<1e-10||pl<1e-10)continue;
+  const d=[0,1,2].map(k=>p[k]/pl-r[k]/rl),n=Math.hypot(...d);
+  if(n<1e-7)continue;const scale=Math.min(1,.4/n);
+  for(let k=0;k<3;k++)result[i*3+k]=d[k]*scale;
+  affected++;max=Math.max(max,n*scale);
+ }
+ return {values:result,affected,max};
+}
