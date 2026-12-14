@@ -2,6 +2,7 @@ import * as THREE from "three";
 import {TOP_STYLES,topStyle,garmentMesh,TROUSER_STYLES,SHOE_STYLES,trouserStyle,shoeStyle,lowerGarmentMesh} from "./filmwork-actor-garment-data.mjs";
 import {garmentAppearance,garmentMaterial,garmentTexture,fabricLightResponse} from "./filmwork-actor-garment-appearance.mjs";
 import {detailGarment} from "./filmwork-actor-garment-detail.mjs";
+import {independentCollar} from "./filmwork-actor-collar.mjs";
 import {fabricFor} from "./filmwork-actor-wardrobe-data.mjs";
 function appearanceController(items,kind){
  let currentMaterial="inherit",texture=null;
@@ -28,8 +29,11 @@ export function prepareCandidateTops(mesh,indices){
   const d=detailGarment(garmentMesh({count:p.count,position:(i,k)=>p.getComponent(i,k),normal:(i,k)=>n.getComponent(i,k),joint:(i,k)=>j.getComponent(i,k),weight:(i,k)=>w.getComponent(i,k),bones,indices},style.id),"top");
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(d.positions,3));g.setAttribute("normal",new THREE.Float32BufferAttribute(d.normals,3));g.setAttribute("color",new THREE.Float32BufferAttribute(d.colors,3));
   for(const key of ["skinIndex","skinWeight"]){const a=source.getAttribute(key),arr=new a.array.constructor(d.vertices.length*a.itemSize);d.vertices.forEach((v,i)=>{for(let k=0;k<a.itemSize;k++)arr[i*a.itemSize+k]=a.array[v*a.itemSize+k];});g.setAttribute(key,new THREE.BufferAttribute(arr,a.itemSize,a.normalized));}
-  copyUV(source,g,d.vertices);g.setIndex(d.indices);g.userData.garmentDetail=d.detail;g.computeVertexNormals();const m=new THREE.MeshPhysicalMaterial({roughness:d.roughness,metalness:0,vertexColors:true,side:THREE.DoubleSide});m.userData.baseRoughness=d.roughness;
-  const top=new THREE.SkinnedMesh(g,m);top.name="FilmWork.top."+style.id;top.bind(mesh.skeleton,mesh.bindMatrix.clone());top.frustumCulled=false;top.visible=false;top.castShadow=true;top.receiveShadow=true;mesh.add(top);items.set(style.id,top);
+  const collar=independentCollar(d,{joint:(i,k)=>j.getComponent(i,k),weight:(i,k)=>w.getComponent(i,k)});
+  copyUV(source,g,d.vertices);g.setIndex(collar.baseIndices);g.userData.garmentDetail={...d.detail,independentCollar:collar.info};g.computeVertexNormals();const m=new THREE.MeshPhysicalMaterial({roughness:d.roughness,metalness:0,vertexColors:true,side:THREE.DoubleSide});m.userData.baseRoughness=d.roughness;
+  const top=new THREE.SkinnedMesh(g,m);top.name="FilmWork.top."+style.id;top.bind(mesh.skeleton,mesh.bindMatrix.clone());top.frustumCulled=false;top.visible=false;top.castShadow=true;top.receiveShadow=true;
+  if(collar.indices.length){const cg=new THREE.BufferGeometry();for(const [name,data,size] of [["position",collar.positions,3],["normal",collar.normals,3],["color",collar.colors,3],["skinWeight",collar.skinWeight,4],["uv",collar.uv,2]])cg.setAttribute(name,new THREE.Float32BufferAttribute(data,size));cg.setAttribute("skinIndex",new THREE.Uint16BufferAttribute(collar.skinIndex,4));cg.setIndex(collar.indices);cg.computeVertexNormals();const ring=new THREE.SkinnedMesh(cg,m);ring.name="FilmWork.collar."+style.id;ring.bind(mesh.skeleton,mesh.bindMatrix.clone());ring.frustumCulled=false;ring.castShadow=true;ring.receiveShadow=true;top.add(ring);}
+  mesh.add(top);items.set(style.id,top);
  }
  let selected="surface",palette="charcoal",appearance=null;const apply=appearanceController(items,"top");
  function sync(mode="clean"){for(const [id,top] of items)top.visible=mode==="clean"&&id===selected;for(const group of source.groups)if(group.fwTop)group.materialIndex=mode==="clean"&&selected!=="surface"?(group.fwTop==="exposed"?0:group.fwTop==="waistband"?2:1):1;}
