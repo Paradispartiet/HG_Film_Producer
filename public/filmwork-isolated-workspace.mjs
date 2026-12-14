@@ -34,7 +34,7 @@ export function openBrowserWorkspace(){
 }
 export function mountWorkspaceContext(context){
  if(!context.id)return;
- const host=document.querySelector("main")||document.body,p=document.createElement("p");p.setAttribute("role","status");p.textContent="Isolert filmprosjekt: "+context.title;p.style.cssText="padding:8px 12px;font-weight:600;overflow-wrap:anywhere";host.prepend(p);
+ const host=document.querySelector("main")||document.body,p=document.createElement("p");p.setAttribute("role","status");p.textContent="Isolert filmprosjekt: "+context.title;p.style.cssText="padding:8px 12px;font-weight:600;overflow-wrap:anywhere";p.className="isolated-project-context";const header=host.querySelector(":scope > header");if(header){header.append(p);p.style.flexBasis="100%";p.style.margin="0";}else host.prepend(p);
  for(const a of document.querySelectorAll("a[href]")){
   const href=a.getAttribute("href");
   if(/^(\.\/)?(production-studio|director-studio|editing-room)\.html(?:\?|$)/.test(href)||href.startsWith("?"))a.href=workspaceHref(href,context.id);
