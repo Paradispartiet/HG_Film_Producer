@@ -44,3 +44,11 @@ Use a disposable test workspace, never a real private film.
 - Download backup with dialogue; open from Files, restore into a new ID, verify original, playback, and fresh screening requirement.
 - Repeat in portrait and landscape; verify touch hit targets and no clipped controls.
 - Record device/iPadOS/Safari version, observations and pass/fail for each. Any lost data or wrong workspace blocks release.
+
+## Development integration evidence — 14 December 2026
+- [AI-only PR #1139](https://github.com/Paradispartiet/HG_Film_Producer/pull/1139) merged into filmwork-5-immersive-lighting, not main, at e7a3a3178a30be6e2b93acf424ccb218ab10b6e5. Compared to tested head e4ecf222a4800b8b7fcf2fecf53173091e79d030: no file differences.
+- [AI + host regression](https://github.com/Paradispartiet/HG_Film_Producer/actions/runs/49321379895): 127 AI model tests, 1,361 host tests, 30 browser checkpoints. All passed.
+- [AI merge-ref CI](https://github.com/Paradispartiet/HG_Film_Producer/actions/runs/49321429202): all four jobs passed.
+- [Subsequent release-candidate verification](https://github.com/Paradispartiet/HG_Film_Producer/actions/runs/49378376134): 1,405 + 9 + 1 Node tests passed and all 16 multilingual workshop browser shards passed; Pages deployment skipped. This is host PR verification, not a new dedicated AI run.
+- [Post-merge game browser preview](https://github.com/Paradispartiet/HG_Film_Producer/actions/runs/49378376262): all three jobs passed.
+- CI continuity patch makes dedicated AI tests run on development-branch pushes and the same-repository FilmWork release PR to main. It does not deploy or merge that release. Physical iPad and independent review remain release gates; no device result or independent approval has been inferred from automated tests.
