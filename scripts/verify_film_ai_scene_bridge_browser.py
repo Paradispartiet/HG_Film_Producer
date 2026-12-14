@@ -217,7 +217,7 @@ with sync_playwright() as p:
                 directory=page.get_by_role("region",name="Isolerte filmprosjekter")
                 directory.get_by_label("Nytt isolert prosjekt").fill(title)
                 directory.get_by_role("button",name="Opprett isolert filmprosjekt",exact=True).click()
-                page.wait_for_function("title=>document.body.textContent.includes('Isolert filmprosjekt: '+title)",title)
+                page.wait_for_function("title=>document.body.textContent.includes('Isolert filmprosjekt: '+title)",arg=title)
                 workspace=parse_qs(urlparse(page.url).query)["workspace"][0]
                 workspaces.append(workspace)
                 prefix="filmwork-workspace:"+workspace+":"
