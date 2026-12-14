@@ -19,13 +19,13 @@ const $=id=>document.getElementById(id);
 let scene;try{scene=loadScene(localStorage);}catch{scene=defaultScene();}
 const requestedSample=sampleScene(new URLSearchParams(location.search).get("sample"));if(requestedSample)scene=requestedSample;
 let selectedProp=null,engine=null,voice=null,compiled=null,playing=false,raf=0,position=0,started=0,last=-Infinity;
-const fields=["title","environment","blocking","light"];const workspace=mountWorkspace();
+const fields=["title","environment","blocking","light","bodyPerformance"];const workspace=mountWorkspace();
 let aiPanel=null,aiPilot=null;
 function options(select,items){select.replaceChildren(...items.map(i=>new Option(i.label,i.id)));}
 function fill(){
  options($("environment"),[{id:0,label:"Fabrikk"},{id:1,label:"Leilighet"},{id:2,label:"Korridor"}]);options($("blocking"),BLOCKING);options($("light"),[{id:0,label:"Sidelys"},{id:1,label:"Frontlys"},{id:2,label:"Baklys"}]);
  for(const r of ["A","B"]){options($(r+"cast"),EXPANDED_CAST);options($(r+"costume"),WARDROBE);options($(r+"direction"),DIRECTIONS);for(const k of ["cast","costume","direction","rate","pitch"])$(r+k).value=scene[r][k];}
- for(const k of fields)$(k).value=scene[k];
+ for(const k of fields)$(k).value=k==="bodyPerformance"?scene[k]||"classic":scene[k];
  refreshVoices();renderLines();renderScenery();update();
 }
 function refreshVoices(){const voices=window.speechSynthesis?.getVoices?.().filter(v=>/^(nb|no|nn)(-|$)/i.test(v.lang))||[];for(const r of ["A","B"]){const select=$(r+"voiceURI");options(select,[{id:"",label:"Automatisk norsk"},...voices.map(v=>({id:v.voiceURI,label:v.name}))]);select.value=scene[r].voiceURI;if(select.selectedIndex<0)select.value="";}}
