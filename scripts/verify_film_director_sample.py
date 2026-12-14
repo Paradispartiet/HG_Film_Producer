@@ -68,6 +68,13 @@ with sync_playwright() as p:
                     actual=actor["expression"]
                     assert actual["id"]==expected["activity"],(scene,second,role,actual,expected)
                     assert all(abs(a-b)<1e-6 for a,b in zip(actual["weights"],expected["weights"],strict=True)),(scene,second,role,actual,expected)
+                    shared=expected["embodiment"]
+                    assert set(shared)=={"openness","tension","concern","engagement"} and all(0<=v<=1 for v in shared.values()),shared
+                    body=actor["gesture"]["emotionBody"]
+                    assert all(len(v)==3 and all(math.isfinite(x) and abs(x)<=.024001 for x in v) for v in body.values()),body
+                    movement=frame["movement"][role]
+                    if movement.get("motion") not in ("walk","run","wave") and shared["engagement"]*(shared["openness"]+shared["tension"]+shared["concern"])>1e-8:
+                        assert "head" in body and "spine_02" in body,(scene,second,role,body)
                 page.screenshot(path=str(out/f"scene-{scene}-reaction-{second}.png"))
             page.locator("#seek").fill(str(samples[0]))
             first=page.evaluate("FilmWorkDirectorInfo().render")
@@ -79,6 +86,8 @@ with sync_playwright() as p:
                 b=repeat if role=="A" else repeat["partner"]
                 assert a["expression"]==b["expression"],(scene,role)
                 assert a["blink"]==b["blink"] and a["eyes"]==b["eyes"],(scene,role)
+                if a["model"] in ("actor-02","actor-03"):
+                    assert a["gesture"]["emotionBody"]==b["gesture"]["emotionBody"],(scene,role)
         page.goto(base+"production-studio.html")
         page.get_by_role("link",name="Kontinuitetsfilm · scene 1" if spoken else "Scene 1 · Leiligheten").click()
         wait_for_capture(1)
