@@ -83,6 +83,9 @@ with sync_playwright() as p:
                     assert cheek["method"]=="orbital-cheek-lift-v1" and all(n>0 for n in cheek["sides"]),cheek
                     assert cheek["normalAffected"]>0 and 0<cheek["max"]<=.0055,cheek
                     assert abs(cheek["weight"]-(1 if expression=="smile" else 0))<1e-6,cheek
+                    release=normal["speechCorrection"]
+                    assert release["method"]=="local-expression-release-v1" and release["weights"]==[0,0],release
+                    assert all(n>0 for n in release["affected"]+release["normalAffected"]),release
                     articulation=normal["articulation"]
                     assert articulation["method"]=="bilateral-corner-morph-v1" and len(articulation["landmarks"])==2,articulation
                     assert all(n>0 for n in articulation["affected"]+articulation["normalAffected"]),articulation
@@ -108,9 +111,12 @@ with sync_playwright() as p:
                 assert rounded["expression"]["articulation"]["weights"][0]<full*.5,rounded["expression"]
                 assert abs(rounded["viseme"]["weights"][0]-.85)<1e-6
                 assert abs(rounded["expression"]["smileCheek"]["weight"]-1)<1e-6
+                assert abs(rounded["expression"]["speechCorrection"]["weights"][0]-.78*.85)<1e-6
+                assert rounded["expression"]["weights"][0]==1
                 page.screenshot(path=str(out/f"{id}-smile-rounded-speech.png"))
                 page.locator("#viseme").select_option("rest")
                 assert abs(page.evaluate("FilmWorkActorReviewInfo().expression.articulation.weights[0]")-full)<1e-6
+                assert page.evaluate("FilmWorkActorReviewInfo().expression.speechCorrection.weights")==[0,0]
                 page.locator("#expressionIntensity").fill("0.5")
                 page.locator("#mouth").fill("0.8")
                 page.locator("#blink").fill("1")
@@ -182,7 +188,7 @@ with sync_playwright() as p:
                 for style in ["stubble","mustache","goatee","full"]:
                     page.locator("#beardStyle").select_option(style)
                     assert page.evaluate("FilmWorkActorReviewInfo().beard.style")==style
-                    assert page.evaluate("FilmWorkActorReviewInfo().beard.morphChannels")==14
+                    assert page.evaluate("FilmWorkActorReviewInfo().beard.morphChannels")==16
                     assert pixels()!=frames[-1],style
                     page.screenshot(path=str(out/f"{id}-beard-{style}.png"))
                     if style=="stubble":
