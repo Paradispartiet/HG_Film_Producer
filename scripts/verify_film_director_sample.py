@@ -87,7 +87,16 @@ with sync_playwright() as p:
         verify_reactions(1,[1,3.2,6])
         if spoken:
             def appearance(render):
-                return {r:{k:a[k] for k in ("model","costume","hair","beard","top","trousers","shoes")} for r,a in (("A",render),("B",render["partner"]))}
+                result={}
+                for r,a in (("A",render),("B",render["partner"])):
+                    entry={k:a[k] for k in ("model","costume","hair","beard","top","trousers","shoes")}
+                    entry["top"]=dict(entry["top"])
+                    # Pose-dependent seam diagnostics are not wardrobe identity.
+                    fit=entry["top"].pop("collarFit")
+                    assert fit["method"]=="pose-space-seam-alignment-v1" and fit["samples"]>=184,fit
+                    assert fit["singular"]==0 and fit["limited"]==0 and fit["maxAfter"]<0.00001,fit
+                    result[r]=entry
+                return result
             first_appearance=appearance(page.evaluate("FilmWorkDirectorInfo().render"))
             assert first_appearance["A"]["model"]=="actor-03" and first_appearance["B"]["model"]=="actor-02"
             assert first_appearance["A"]["top"]["style"]=="jacket" and first_appearance["B"]["top"]["style"]=="sweater"
