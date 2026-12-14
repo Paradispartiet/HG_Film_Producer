@@ -8,6 +8,8 @@ export const PROJECT_INDEX_KEY="filmwork-ai-production-index-v1";
 const clone=x=>JSON.parse(JSON.stringify(x));
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const validId=x=>typeof x==="string"&&x.length>0&&x.length<=128;
+// Exact normalized take content, not a lossy hash or a title-based identity.
+const takeStamp=t=>JSON.stringify(t);
 export function readProductionSnapshot({storage,takesModel,editingModel,soundModel}){
  const takeList=takesModel.read(storage);
  const raw=storage.getItem("filmwork-editing-pilot-v1"),mixRaw=storage.getItem("filmwork-sound-pilot-v1"),sceneRaw=storage.getItem("filmwork-director-v1");
@@ -17,7 +19,7 @@ export function readProductionSnapshot({storage,takesModel,editingModel,soundMod
  const ids=[...new Set(clips.map(c=>c.source))],takeIds=ids.filter(id=>takeList.some(t=>t.id===id));
  if(!takeIds.length)throw Error("Legg minst ett eget opptak inn i tidslinjen.");
  const stockIds=ids.filter(id=>!takeIds.includes(id));
- const sources=takeIds.map(id=>{const t=takeList.find(t=>t.id===id);return {takeId:id,label:t.label,duration:t.director?.duration??6,kind:t.director?"director":"legacy"};});
+ const sources=takeIds.map(id=>{const t=takeList.find(t=>t.id===id);return {takeId:id,label:t.label,duration:t.director?.duration??6,kind:t.director?"director":"legacy",contentStamp:takeStamp(t)};});
  const scene=sceneRaw===null?null:normalizeScene(JSON.parse(sceneRaw));
  const sceneTakeIds=scene?takeList.filter(t=>takeIds.includes(t.id)&&t.director&&same(normalizeScene(t.director.scene),scene)).map(t=>t.id):[];
  let mix=null;
@@ -54,11 +56,16 @@ export function createProductionIndex({storage,readSnapshot,makeId,now=()=>new D
   const p={id,title:title.trim(),revisions:[{number:1,at:now(),snapshot}]};
   commit(s,[...s.data.projects,p]);return clone(p);
  }
+ function verifySourceContinuity(previous,snapshot){
+  const known=new Map();for(const r of previous.revisions)for(const source of r.snapshot.sources)if(typeof source.contentStamp==="string")known.set(source.takeId,source.contentStamp);
+  for(const source of snapshot.sources)if(known.has(source.takeId)&&known.get(source.takeId)!==source.contentStamp)throw Error("Et registrert opptak er endret under samme ID. Opprett et nytt opptak før du fortsetter.");
+ }
  function checkpoint(id){
   const s=read(),p=s.data.projects.find(x=>x.id===id);if(!p)throw Error("Velg et prosjekt.");
   const snapshot=readSnapshot(),previous=p.revisions.at(-1).snapshot,old=new Set(sourceIds(previous));
   if(!sourceIds(snapshot).some(id=>old.has(id)))throw Error("Ingen opptak samsvarer med prosjektets siste kontrollpunkt.");
   checkOwnership(s.data.projects,snapshot,id);
+  verifySourceContinuity(p,snapshot);
   if(same(snapshot,previous))return {status:"no-change",project:clone(p)};
   if(p.revisions.length>=20)throw Error("Maksimalt 20 kontrollpunkter.");
   const next={...p,revisions:[...p.revisions,{number:p.revisions.length+1,at:now(),snapshot}]};
