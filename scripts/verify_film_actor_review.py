@@ -244,7 +244,17 @@ with sync_playwright() as p:
                     page.locator("#angle").fill("0")
                     page.locator("#clip").select_option("wave")
                     page.locator("#phase").fill("0.5")
+                    fit=page.evaluate("FilmWorkActorReviewInfo().top.collarFit")
+                    assert fit["method"]=="pose-space-seam-alignment-v1" and fit["samples"]>=184,fit
+                    assert fit["singular"]==0 and fit["limited"]==0,fit
+                    assert fit["maxAfter"]<0.00001 and fit["maxAfter"]<=fit["maxBefore"]+0.000001,fit
+                    print("COLLAR POSE FIT",id,style,fit,flush=True)
                     page.screenshot(path=str(out/f"{id}-collar-{style}-motion.png"))
+                    for phase in ["0.2","0.8","0.5"]:
+                        page.locator("#phase").fill(phase)
+                        sample=page.evaluate("FilmWorkActorReviewInfo().top.collarFit")
+                        assert sample["singular"]==0 and sample["limited"]==0 and sample["maxAfter"]<0.00001,sample
+                    assert page.evaluate("FilmWorkActorReviewInfo().top.collarFit")==fit,"Pose fit must reproduce when seeking backwards"
                     page.locator("#clip").select_option("idle")
                     page.locator("#phase").fill("0")
                     page.locator("#framing").select_option("full")
