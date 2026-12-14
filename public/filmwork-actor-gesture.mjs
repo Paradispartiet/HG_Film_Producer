@@ -83,6 +83,15 @@ export function dialogueBody({beats,animate=true,motion="hold",motionBlend}={}){
  if(a+r<1e-9)return {};
  return {spine_02:[.014*a+.006*r,0,0],spine_03:[.009*a+.009*r,0,0],head:[.035*r-.012*a,0,0]};
 }
+// Small posture accents driven by the same continuous signal as the eyes.
+export function emotionBody({embodiment,animate=true,motion="hold",motionBlend}={}){
+ if(!animate||!embodiment)return {};
+ const gain=["walk","run","wave"].includes(motion)?1-smooth(Number.isFinite(motionBlend)?motionBlend:1):1;
+ const o=clamp01(embodiment.openness),t=clamp01(embodiment.tension),c=clamp01(embodiment.concern),e=clamp01(embodiment.engagement);
+ if(gain*(o+t+c)*e<1e-9)return {};
+ const scale=gain*e;
+ return {spine_02:[scale*(.024*o-.018*t),0,0],spine_03:[scale*(.014*o-.012*c),0,0],head:[scale*(.022*c-.016*o),0,0],clavicle_l:[scale*.012*t,0,-scale*.014*t],clavicle_r:[scale*.012*t,0,scale*.014*t]};
+}
 const savedPose=new WeakMap();
 export function restoreGesture(rig){if(!rig)return;const saved=savedPose.get(rig);if(saved){for(const [bone,q] of saved)bone.quaternion.copy(q);savedPose.delete(rig);}}
 export function applyGesture(rig,cue,motion,performance=null){
@@ -92,12 +101,13 @@ export function applyGesture(rig,cue,motion,performance=null){
  const accent=performance?headAccent({...performance,motion}):{};
  const shoulders=shoulderFollow(offsets,motion,performance?.motionBlend);
  const dialogue=performance?dialogueBody({...performance,motion}):{};
- for(const layer of [subtle,accent,shoulders,dialogue])for(const [name,v] of Object.entries(layer))combined[name]=(combined[name]||[0,0,0]).map((x,i)=>x+v[i]);
+ const emotion=performance?emotionBody({...performance,motion}):{};
+ for(const layer of [subtle,accent,shoulders,dialogue,emotion])for(const [name,v] of Object.entries(layer))combined[name]=(combined[name]||[0,0,0]).map((x,i)=>x+v[i]);
  for(const [name,angles] of Object.entries(combined)){
   const bone=bones.find(b=>b.name===name);if(!bone)continue;
   previous.push([bone,bone.quaternion.clone()]);
   bone.quaternion.multiply(bone.quaternion.clone().setFromEuler(bone.rotation.clone().set(...angles,"XYZ"))).normalize();
  }
  if(previous.length)savedPose.set(rig,previous);
- return {id:cue?.id||"none",joints:previous.length,offsets,microPerformance:subtle,headAccent:accent,shoulderFollow:shoulders,dialogueBody:dialogue};
+ return {id:cue?.id||"none",joints:previous.length,offsets,microPerformance:subtle,headAccent:accent,shoulderFollow:shoulders,dialogueBody:dialogue,emotionBody:emotion};
 }
