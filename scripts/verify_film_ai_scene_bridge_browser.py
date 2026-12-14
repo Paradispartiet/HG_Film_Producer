@@ -85,7 +85,36 @@ with sync_playwright() as p:
             expect(panel.get_by_text("Start eller åpne en revisjonslogg først.",exact=True)).to_be_visible()
             assert errors==[],errors
             print("PASS: explicit local saved-scene checkpoints, reload resume and reset isolation")
+            page.goto(base+"director-studio.html?sample=1")
+            page.wait_for_function("()=>window.FilmWorkDirectorInfo?.().ready===true",timeout=120000)
+            page.locator("#capture").click()
+            expect(page.locator("#toEditor")).to_be_visible()
+            page.locator("#toEditor").click()
+            expect(page.locator("#addTake")).to_be_enabled()
+            page.locator("#addTake").click()
+            assert page.evaluate("FilmWorkEditorInfo().clips.some(c=>c.source.startsWith('take-regi-'))")
+            page.goto(base+"editing-room.html?room=sound")
+            page.locator("#master").fill("70")
+            assert page.evaluate("JSON.parse(localStorage.getItem('filmwork-sound-pilot-v1')).master")==.7
+            page.goto(base+"production-studio.html")
+            register=page.get_by_role("region",name="AI-produksjonsregister")
+            register.get_by_label("Prosjektnavn").fill("AI testfilm")
+            register.get_by_role("button",name="Registrer filmprosjekt",exact=True).click()
+            expect(register.get_by_text("AI testfilm · kontroll 1",exact=True)).to_be_visible()
+            originals=page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            expect(register.get_by_text("Revisjonsplan · AI testfilm · kontroll 1",exact=True)).to_be_visible()
+            expect(register.get_by_text("1 av 1 egne opptak med registrert innstillingsanalyse.",exact=True)).to_be_visible()
+            expect(register).to_contain_text("Kontroller dialogopptak og lydsynkronisering")
+            assert page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")==originals
+            page.screenshot(path=str(out/"production-review.png"))
+            page.reload()
+            register=page.get_by_role("region",name="AI-produksjonsregister")
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            expect(register.get_by_text("Revisjonsplan · AI testfilm · kontroll 1",exact=True)).to_be_visible()
+            assert errors==[],errors
+            print("PASS: real captured take, saved editing and sound, production registration, revision plan, reopen, originals preserved")
         except Exception:
             page.screenshot(path=str(out/"failure.png"))
-            (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text()},ensure_ascii=False))
+            (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text() if page.locator("#status").count() else ""},ensure_ascii=False))
             raise
