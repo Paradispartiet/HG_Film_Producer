@@ -27,10 +27,11 @@ export function startProductionFollowup(project,{revision,taskId,at}){
  if(rows.length>=100)throw Error("Maksimalt 100 oppfølginger.");
  return {status:"recorded",project:{...copy(project),followups:[...copy(rows),{key:k,originRevision:revision,originTaskId:taskId,events:[{status:"in-progress",revision,at}]}]}};
 }
-export function changeProductionFollowup(project,{revision,followupKey,status,at}){
+export function changeProductionFollowup(project,{revision,followupKey,status,at,expectedEventCount}){
  latest(project,revision);
  const rows=validateFollowups(project),r=rows.find(x=>x.key===followupKey);
  if(!r||!FOLLOWUP_STATES.includes(status))throw Error("Ugyldig oppfølging.");
+ if(!Number.isSafeInteger(expectedEventCount)||expectedEventCount!==r.events.length)throw Error("Oppfølgingen er endret eller ikke oppdatert. Åpne revisjonsplanen på nytt.");
  const previous=r.events.at(-1).status;
  if(previous===status)return {status:"no-change",project:copy(project)};
  if(!transitions[previous].includes(status))throw Error("Ugyldig statusovergang.");
