@@ -6,7 +6,7 @@ import {independentCollar,collarPaths} from "../public/filmwork-actor-collar.mjs
 import {garmentAppearance,garmentTexture,fabricLightResponse,GARMENT_COLORS,GARMENT_MATERIALS} from "../public/filmwork-actor-garment-appearance.mjs";
 import {garmentMesh,tailoredOffset,upperCoverage,TOP_STYLES,lowerGarmentMesh,TROUSER_STYLES,SHOE_STYLES} from "../public/filmwork-actor-garment-data.mjs";
 import {beardRegions,beardMesh,beardDetail,stubbleMask,stubbleDensity,stubbleCoverage,layeredStubbleCoverage,STUBBLE_LOOK,BEARD_STYLES} from "../public/filmwork-actor-beard-data.mjs";
-import {hairMesh,scalpFit,scalpContour,sourceScalp,sourceFittedHair,layeredHair,featheredHair,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
+import {hairMesh,scalpFit,scalpContour,sourceScalp,sourceFittedHair,layeredHair,featheredHair,sculptedHair,crownRelief,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
 import {expressionDeltas,expressionNormalDeltas,expressionWeights,EXPRESSIONS,directedExpression} from "../public/filmwork-actor-expression-data.mjs";
 import {lidDeltas,eyePerformance} from "../public/filmwork-actor-eye-performance.mjs";
 import {eyeGeometry} from "../public/filmwork-actor-eye-data.mjs";
@@ -103,6 +103,28 @@ for(const id of ["actor-02","actor-03"]){
    else assert(Math.hypot(...feather.positions.slice(i*3,i*3+3).map((v,k)=>v-h.positions[i*3+k]))<=.01008+1e-9);
   }
   assert(Math.max(...feather.opacity.slice(1217,1281))<.34);
+  const sculpt=sculptedHair(fit,style.id,scalp),s=sculpt.silhouette;
+  assert.deepEqual(sculpt,sculptedHair(fit,style.id,scalp));
+  assert.equal(s.rootVertices,feather.positions.length/3);assert.equal(s.rootTriangles,feather.indices.length/3);
+  assert.equal(s.bundles,style.id==="buzz"?0:style.id==="curly"?64:48);
+  assert.equal(s.bundleTriangles,s.bundles*96);
+  assert.equal(sculpt.positions.length/3,s.rootVertices+s.bundles*54);
+  assert.equal(sculpt.indices.length/3,s.rootTriangles+s.bundleTriangles);
+  assert.deepEqual(sculpt.indices.slice(0,feather.indices.length),feather.indices);
+  assert.deepEqual(sculpt.opacity.slice(0,feather.opacity.length),feather.opacity);
+  assert(s.maxRelief>0&&s.maxRelief<=.010001);
+  assert(sculpt.positions.every(Number.isFinite));assert.equal(sculpt.colors.length,sculpt.positions.length);
+  assert.equal(sculpt.opacity.length,sculpt.positions.length/3);
+  for(let i=0;i<s.rootVertices;i++){
+   const d=Math.hypot(...sculpt.positions.slice(i*3,i*3+3).map((v,k)=>v-feather.positions[i*3+k]));
+   assert(d<=.010001);
+   if(i>=1025&&i<1281)assert.equal(d,0);
+  }
+  for(let i=feather.indices.length;i<sculpt.indices.length;i+=3){
+   const [p,q,r]=sculpt.indices.slice(i,i+3).map(v=>sculpt.positions.slice(v*3,v*3+3)),u=q.map((v,k)=>v-p[k]),w=r.map((v,k)=>v-p[k]);
+   assert(Math.hypot(u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0])>1e-12);
+  }
+  console.log("PASS",id,style.id,"sculpted crown",s);
   console.log("PASS",id,style.id,"feathered hairline",feather.hairline);
   console.log("PASS",id,style.id,"tapered strand layers",layer);
  }
@@ -241,3 +263,7 @@ assert(fabricLightResponse("leather").specularIntensity>fabricLightResponse("woo
 assert(fabricLightResponse("satin").sheenRoughness<fabricLightResponse("cotton").sheenRoughness);
 assert.deepEqual(fabricLightResponse("invalid"),fabricLightResponse("inherit"));
 console.log("PASS six distinct textile light response profiles and dielectric reflection bounds");
+
+assert(crownRelief("swept",0,.5)>crownRelief("swept",Math.PI,.5));
+assert(crownRelief("part",.65,.5)>crownRelief("part",.65+Math.PI,.5));
+for(const style of HAIR_STYLES.slice(1))for(let i=0;i<=360;i++){const a=i*Math.PI/180;assert.equal(crownRelief(style.id,a,1.2),0);assert(Math.abs(crownRelief(style.id,a,.5)-crownRelief(style.id,a+2*Math.PI,.5))<1e-12);}
