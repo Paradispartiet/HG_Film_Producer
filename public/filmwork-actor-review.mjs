@@ -34,9 +34,9 @@ function draw(){
  const ep=ui.autoEyes.checked?eyePerformance({seconds:phase*clip.duration,id:manifest.id}):{yaw:Number(ui.gaze.value),pitch:Number(ui.pitch.value),blink:Number(ui.blink.value)};current.wardrobe.eyes?.pose(ep.yaw,ep.pitch);current.wardrobe.blink?.set(ep.blink);current.wardrobe.expression?.set(ui.expression.value,Number(ui.expressionIntensity.value));
  current.wardrobe.visemes?.preview(ui.viseme.value);current.wardrobe.hair?.set(ui.hairStyle.value,ui.hairColor.value);current.wardrobe.beard?.set(ui.beardStyle.value,ui.beardColor.value);
  current.wardrobe.tops?.fitPose();
- const full=ui.framing.value==="full";
- const target=full?bounds.getCenter(new THREE.Vector3()):head.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,height*.047,0));
- const distance=full?height*1.9:height*.36,angle=Number(ui.angle.value)*Math.PI/180;
+ const full=ui.framing.value==="full",bust=ui.framing.value==="bust";
+ const target=full?bounds.getCenter(new THREE.Vector3()):head.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,height*(bust?-.043:.047),0));
+ const distance=full?height*1.9:height*(bust?.68:.36),angle=Number(ui.angle.value)*Math.PI/180;
  camera.position.set(target.x+Math.sin(angle)*distance,target.y,target.z+Math.cos(angle)*distance);camera.lookAt(target);
  const mode=ui.diagnostic.value,swaps=[];
  try{
