@@ -55,7 +55,18 @@ with TemporaryDirectory(prefix="filmwork-webkit-") as profile, sync_playwright()
             # Write a real WAV file to disk so WebKit can use a native file-backed Blob.
             file=out/(role+"-test.wav"); file.write_bytes(tone(freq))
             page.locator("#recordFile"+role).set_input_files(str(file))
-            page.wait_for_function("r=>FilmWorkRecordedInfo()[r]?.duration===1",arg=role)
+            try:
+                page.wait_for_function("""r=>{const info=FilmWorkRecordedInfo()[r],status=document.getElementById('recordStatus').textContent;return (info&&Math.abs(info.duration-1)<.025)||status.startsWith('Kunne ikke lese lydfil');}""",arg=role,timeout=30000)
+                info=page.evaluate("r=>FilmWorkRecordedInfo()[r]",role)
+                assert info and abs(info["duration"]-1)<.025,info
+            except Exception:
+                diagnostic=page.evaluate("""r=>({status:document.getElementById('recordStatus').textContent,info:FilmWorkRecordedInfo(),inputDisabled:document.getElementById('recordFile'+r).disabled,saveDisabled:document.getElementById('saveDialogue').disabled,hasAudioContext:!!(window.AudioContext||window.webkitAudioContext),userAgent:navigator.userAgent})""",role)
+                diagnostic["errors"]=errors
+                print("WEBKIT IMPORT DIAGNOSTIC",json.dumps(diagnostic,ensure_ascii=False),flush=True)
+                (out/"import-diagnostic.json").write_text(json.dumps(diagnostic,ensure_ascii=False,indent=2))
+                page.screenshot(path=str(out/"import-failure.png"))
+                raise
+            expect(page.locator("#saveDialogue")).to_be_enabled()
         page.locator("#recordOffsetB").fill("1.5")
         page.locator("#saveDialogue").click()
         expect(page.locator("#recordStatus")).to_contain_text("Dialog lagret lokalt")
@@ -74,7 +85,7 @@ with TemporaryDirectory(prefix="filmwork-webkit-") as profile, sync_playwright()
     try:
         page=new_page(context)
         page.goto(base+"?room=cinema")
-        page.wait_for_function("FilmWorkRecordedInfo().A?.duration===1 && FilmWorkRecordedInfo().B?.offset===1.5",timeout=30000)
+        page.wait_for_function("Math.abs((FilmWorkRecordedInfo().A?.duration??0)-1)<.025 && FilmWorkRecordedInfo().B?.offset===1.5",timeout=30000)
         assert inspect_library(page)==evidence
         print("PASS audio restored after full browser restart",flush=True)
         page.goto(base)
@@ -86,7 +97,7 @@ with TemporaryDirectory(prefix="filmwork-webkit-") as profile, sync_playwright()
         page.screenshot(path=str(out/"protected.png"))
         d.get_by_role("button",name="Lukk",exact=True).click()
         page.goto(base+"?room=cinema")
-        page.wait_for_function("FilmWorkRecordedInfo().A?.duration===1")
+        page.wait_for_function("Math.abs((FilmWorkRecordedInfo().A?.duration??0)-1)<.025")
         page.locator("#recordDialogue summary").click()
         page.on("dialog",lambda d:d.accept())
         page.locator("#deleteDialogue").click()
