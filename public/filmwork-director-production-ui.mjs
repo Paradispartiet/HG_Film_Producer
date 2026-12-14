@@ -1,3 +1,4 @@
+import {mountWorkspaceBackup} from "./filmwork-workspace-backup-ui.mjs";
 import {openBrowserWorkspace,mountWorkspaceContext,mountWorkspaceDirectory,workspaceHref} from "./filmwork-isolated-workspace.mjs";
 import {createProductionWriteGate} from "./filmwork-ai-production-write-gate.mjs";
 import {createProductionIndex,readProductionSnapshot,mountProductionIndex} from "./filmwork-ai-production-index.mjs";
@@ -21,3 +22,5 @@ function refresh(){const s=productionStatus(projectStorage,deps);
 refresh();window.addEventListener("pageshow",refresh);window.addEventListener("storage",refresh);
 
 mountProductionIndex({host:document.querySelector("main"),link:href=>workspaceHref(href,projectContext.id),index:createProductionWriteGate(createProductionIndex({storage:projectStorage,makeId:()=>crypto.randomUUID(),readSnapshot:()=>readProductionSnapshot({storage:projectStorage,takesModel:deps.takes,editingModel:deps.editing,soundModel:deps.sound})}),navigator.locks)});
+
+mountWorkspaceBackup({host:document.querySelector("main"),context:projectContext,models:deps,storage:window.localStorage,locks:navigator.locks});
