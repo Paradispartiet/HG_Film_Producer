@@ -3,7 +3,7 @@ export function mountDirectorAiPanel({host,pilot,getScene,getIndex}){
  const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
  const label=(text,input)=>{const n=el('label',text);n.append(input);return n;};
  const button=(text,fn)=>{const b=el('button',text);b.type='button';b.addEventListener('click',fn);return b;};
- const heading=el('h2','FilmMaker AI'),help=el('p','Velg et klipp på tidslinjen. Beskriv en endring, se innstillingene før du gjennomfører, og spill scenen.');help.className='muted';
+ const heading=el('h2','FilmMaker AI'),help=el('p','Velg et klipp eller hele scenen. Analyser replikkene, foreslå endringer, godkjenn og spill scenen.');help.className='muted';
  const target=el('p');target.className='muted';
  const specialist=el('select');for(const [id,name] of [['team','Filmteamet'],['director','Regi'],['camera','Kamera'],['lighting','Lys']]){const o=el('option',name);o.value=id;specialist.append(o);}
  const input=el('textarea');input.rows=4;input.maxLength=1200;input.placeholder='Spill mer tilbakeholdent; kjør forsiktig inn; gjør lyset mykere';input.style.width='100%';
@@ -14,8 +14,23 @@ export function mountDirectorAiPanel({host,pilot,getScene,getIndex}){
  const preview=button('Foreslå endring',()=>{
   clear();try{const index=getIndex(),role=getScene().lines[index]?.role;
    const p=pilot.propose({specialist:specialist.value,text:input.value,index,role});
+   if(p.status==='review'){
+    for(const o of p.observations||[])changes.append(el('li',(o.evidence?.quote||'')+' — '+o.question));
+    for(const [role,data] of Object.entries(p.roles||{})){
+     changes.append(el('li','Rolle '+role+': '+(data.declarations.map(d=>d.evidence.quote).join(' / ')||'Ingen eksplisitte mål registrert.')));
+     for(const question of data.questions)changes.append(el('li',question));
+    }
+    for(const x of p.tensions||[])changes.append(el('li',x.evidence.map(e=>e.quote).join(' / ')+' — '+x.question));
+    for(const x of p.exchanges||[])changes.append(el('li',x.evidence.map(e=>e.quote).join(' / ')+' — '+x.question));
+    for(const l of p.limitations||[])interpretation.append(el('p',l));
+    status.textContent='Analyse ferdig. Originalen er ikke endret.';return;
+   }
    if(p.status!=='preview'){status.textContent=p.status==='no-change'?'Innstillingen er allerede valgt.':(p.message||'Prøv en mer konkret instruksjon.')+(p.unresolved?' Uavklart: '+p.unresolved:'');return;}
    pending=p.id;
+   for(const o of p.review?.observations||[])interpretation.append(el('p',(o.evidence?.quote||'')+' — '+o.question));
+   if(p.interpretation)interpretation.append(el('p',p.interpretation));
+   if(p.deferredDirections?.length)interpretation.append(el('p','Regi ikke foreslått i klipp '+p.deferredDirections.join(', ')+'.'));
+   if(p.preservedDirections?.length)interpretation.append(el('p','Manuell regi bevart i klipp '+p.preservedDirections.join(', ')+'.'));
    const departments={director:'Regi',camera:'Kamera',lighting:'Lys'};
    for(const item of p.interpretations||[])interpretation.append(el('p',(departments[item.specialist]||item.specialist)+': '+item.command+(item.status==='no-change'?' (allerede valgt)':'')+(item.note?' – '+item.note:'')));
    if(p.constraints?.length)interpretation.append(el('p','Bevaringsregler: '+p.constraints.map(k=>({dialogue:'dialog',camera:'kamera',lighting:'lys',director:'regi',sound:'lyd',editing:'klipp',script:'manus'})[k]||k).join(', ')));
@@ -29,7 +44,7 @@ export function mountDirectorAiPanel({host,pilot,getScene,getIndex}){
  const undo=button('Angre AI-endring',()=>{if(!receipt)return;try{pilot.undo(receipt);receipt=null;undo.disabled=true;clear();status.textContent='Originalen er gjenopprettet.';}catch(e){receipt=null;undo.disabled=true;report(e);}});
  apply.disabled=true;discard.disabled=true;undo.disabled=true;
  const examples=el('div');examples.className='toolbar';
- const recipes=[['team','Gjør scenen roligere'],['team','Spill mer tilbakeholdent; kjør forsiktig inn; gjør lyset mykere'],['team','Gjør scenen mer intens, men ikke overdriv'],['director','Spill mer tilbakeholdent'],['camera','Kjør forsiktig inn'],['lighting','Gjør bildet mørkere']];
+ const recipes=[['team','Analyser dramaturgien i scenen'],['team','Analyser karaktermål og undertekst'],['team','Foreslå regi ut fra replikkene'],['team','Bygg opp spenningen med regi, kamera og lys'],['team','Gjør scenen roligere'],['team','Spill mer tilbakeholdent; kjør forsiktig inn; gjør lyset mykere'],['team','Gjør scenen mer intens, men ikke overdriv'],['director','Spill mer tilbakeholdent'],['camera','Kjør forsiktig inn'],['lighting','Gjør bildet mørkere']];
  for(const [k,t] of recipes)examples.append(button(t,()=>{clear();specialist.value=k;input.maxLength=k==='team'?1200:250;input.value=t;status.textContent='Instruksjon valgt. Trykk Foreslå endring.';}));
  const controls=el('div');controls.className='toolbar';controls.append(preview,apply,discard,undo);
  input.addEventListener('input',clear);specialist.addEventListener('change',()=>{clear();input.maxLength=specialist.value==='team'?1200:250;});
