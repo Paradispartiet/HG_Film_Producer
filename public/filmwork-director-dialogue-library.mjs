@@ -1,5 +1,5 @@
 import {MAX_DIALOGUE_BYTES,normalizeRecording} from "./filmwork-director-recorded-dialogue.mjs";
-export function dialogueKey(clips,filmId=null){return JSON.stringify({film:filmId||null,clips:clips.map(c=>[c.id,c.source,c.start,c.end])});}
+export function dialogueKey(clips,filmId=null,workspaceId=null){return JSON.stringify({...(workspaceId?{workspace:workspaceId}:{}),film:filmId||null,clips:clips.map(c=>[c.id,c.source,c.start,c.end])});}
 export function libraryEntry(recordings){
  const out={};for(const role of ["A","B"]){const r=recordings[role];if(!r)continue;if(!(r.blob instanceof Blob)||!r.blob.size||r.blob.size>MAX_DIALOGUE_BYTES)throw Error("Ugyldig lydfil");out[role]={blob:r.blob,name:String(r.name||"Dialog").slice(0,180),...normalizeRecording(r)};}return out;
 }
