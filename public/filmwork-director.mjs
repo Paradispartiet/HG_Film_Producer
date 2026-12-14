@@ -14,6 +14,7 @@ import {mountWorkspace} from "./filmwork-director-workspace.mjs";
 import {createDirectorAiPilot,createDirectorAssistant,createCameraAssistant,createLightingAssistant,createFilmTeam,creativePlan} from "./filmwork-director-ai-core.mjs";
 import {mountDirectorAiPanel} from "./filmwork-director-ai-panel.mjs";
 import {mountStudioReview,createStudioReview,createFilmMentor,createFilmAnalysis} from "./filmwork-director-ai-review.mjs";
+import {reviewDirectorShotFacing} from "./filmwork-director-shot-review.mjs";
 const $=id=>document.getElementById(id);
 let scene;try{scene=loadScene(localStorage);}catch{scene=defaultScene();}
 const requestedSample=sampleScene(new URLSearchParams(location.search).get("sample"));if(requestedSample)scene=requestedSample;
@@ -140,7 +141,7 @@ if(workspace?.aiHost){
  aiPanel=mountDirectorAiPanel({host:workspace.aiHost,pilot,getScene:()=>scene,getIndex:()=>compiled?lineIndex(compiled.slots,position):0});
  mountStudioReview({host:workspace.aiHost,getScene:()=>normalizeScene(scene),copy,
   loadCatalog:async()=>{const response=await fetch(new URL("./filmwork-ai-mentor-catalog.json",import.meta.url));if(!response.ok)throw Error("Fagkatalogen er utilgjengelig.");return (await response.json()).catalog;},
-  createReview:options=>createStudioReview({...options,mentorFactory:createFilmMentor,analysisFactory:createFilmAnalysis})
+  createReview:options=>createStudioReview({...options,mentorFactory:createFilmMentor,analysisFactory:createFilmAnalysis,reviewShots:reviewDirectorShotFacing})
  });
 }
 fill();
