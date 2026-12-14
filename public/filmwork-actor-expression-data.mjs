@@ -130,8 +130,12 @@ export function cornerArticulation({count,position,retained}){
 export function cornerMix(weights,{jaw=0,round=0,spread=0,press=0}={}){
  const lift=cap(weights?.[0]),drop=cap(weights?.[1]);
  const gain=1-.72*Math.max(cap(round),cap(press))-.15*cap(jaw);
- const up=lift*(1-drop*.5)*Math.max(.13,gain)*(1-.15*cap(spread));
- const down=drop*(1-lift*.5)*Math.max(.13,gain);
+ // A pressed-lip phoneme has priority over the extra commissure field.
+ // Keep the existing rounded-vowel response; at full press release both
+ // additional corner channels completely, with no discrete phoneme switch.
+ const closure=1-cap(press);
+ const up=lift*(1-drop*.5)*Math.max(.13,gain)*(1-.15*cap(spread))*closure;
+ const down=drop*(1-lift*.5)*Math.max(.13,gain)*closure;
  return [cap(up),cap(down)];
 }
 
