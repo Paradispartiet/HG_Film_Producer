@@ -88,6 +88,7 @@ with sync_playwright() as p:
                     assert all(n>0 for n in release["affected"]+release["normalAffected"]),release
                     articulation=normal["articulation"]
                     assert articulation["method"]=="bilateral-corner-morph-v1" and len(articulation["landmarks"])==2,articulation
+                    assert articulation["profile"]=="active-anterior-anchors-v2" and len(articulation["lipLandmarks"])==2,articulation
                     assert all(n>0 for n in articulation["affected"]+articulation["normalAffected"]),articulation
                     assert all(0<=w<=1 for w in articulation["weights"]),articulation
                     lid=page.evaluate("FilmWorkActorReviewInfo().blink.emotion")
