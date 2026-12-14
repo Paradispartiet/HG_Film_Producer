@@ -17,7 +17,7 @@ function validateData(data,models){
  const storage={getItem:k=>own(data,k)?data[k]:null};
  const read=k=>storage.getItem(k)===null?null:JSON.parse(storage.getItem(k));
  const scene=read("filmwork-director-v1");
- if(scene!==null)requireValid(same(normalizeScene(scene),scene));
+ if(own(data,"filmwork-director-v1"))requireValid(scene!==null&&same(normalizeScene(scene),scene));
  const takes=models.takes.read(storage);
  if(own(data,"filmwork-takes-v1"))requireValid(same(takes,read("filmwork-takes-v1")));
  const clips=read("filmwork-editing-pilot-v1");
@@ -39,7 +39,7 @@ function validateData(data,models){
  return {takes:takes.length,clips:clips?.length||0,films:models.portfolio.read(storage).length};
 }
 export function parseWorkspaceBackup(raw,models){
- if(typeof raw!=="string"||raw.length>BACKUP_LIMIT)throw Error("Prosjektkopien er for stor.");
+ if(typeof raw!=="string"||raw.length>BACKUP_LIMIT||new TextEncoder().encode(raw).length>BACKUP_LIMIT)throw Error("Prosjektkopien er for stor.");
  const b=JSON.parse(raw);
  requireValid(b?.format==="filmwork-project-recipes"&&b.version===1&&typeof b.title==="string"&&!!b.title.trim()&&b.title.length<=100&&b.media==="excluded"&&b.screening==="requires-new-review");
  return {backup:b,summary:validateData(b.data,models)};
@@ -48,7 +48,9 @@ export function exportWorkspaceBackup({context,models}){
  if(!context.id)throw Error("Velg et isolert filmprosjekt.");
  const data={};for(const k of BACKUP_KEYS){const raw=context.storage.getItem(k);if(raw!==null)data[k]=raw;}
  const raw=JSON.stringify({format:"filmwork-project-recipes",version:1,title:context.title,media:"excluded",screening:"requires-new-review",data});
- parseWorkspaceBackup(raw,models);return raw;
+ parseWorkspaceBackup(raw,models);
+ if(BACKUP_KEYS.some(k=>context.storage.getItem(k)!==(own(data,k)?data[k]:null)))throw Error("Prosjektdata ble endret under kopiering. Prøv på nytt.");
+ return raw;
 }
 export async function restoreWorkspaceBackup({raw,storage,models,locks,makeId}){
  const {backup,summary}=parseWorkspaceBackup(raw,models);
