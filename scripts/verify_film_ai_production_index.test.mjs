@@ -1,3 +1,6 @@
+import "../public/filmwork-portfolio.js";
+import {readDeliveryState,deliverWorkspaceFilm} from "../public/filmwork-workspace-delivery.mjs";
+import {archiveDialogue} from "../public/filmwork-director-dialogue-library.mjs";
 import {createWorkspace,listWorkspaces,selectWorkspace,workspaceHref,WORKSPACE_DIRECTORY_KEY} from "../public/filmwork-isolated-workspace.mjs";
 import {dialogueKey} from "../public/filmwork-director-dialogue-library.mjs";
 import {createProductionWriteGate,PRODUCTION_WRITE_LOCK} from "../public/filmwork-ai-production-write-gate.mjs";
@@ -134,3 +137,23 @@ test("AI project registers and journals are isolated even with identical key nam
 test("workspace links retain room and task reference without changing legacy links",()=>{const href="./editing-room.html?room=sound&aiTask=review-1";assert.equal(workspaceHref(href,null),href);const q=new URLSearchParams(workspaceHref(href,"fw-film-a-1234").split("?")[1]);assert.equal(q.get("room"),"sound");assert.equal(q.get("aiTask"),"review-1");assert.equal(q.get("workspace"),"fw-film-a-1234");});
 test("dialogue storage identity includes workspace and preserves legacy format",()=>{const clips=[{id:"a",source:"wide",start:0,end:3}],legacy=dialogueKey(clips),a=dialogueKey(clips,null,"fw-film-a-1234"),b=dialogueKey(clips,null,"fw-film-b-1234");assert.equal(legacy,JSON.stringify({film:null,clips:[["a","wide",0,3]]}));assert.notEqual(a,b);assert.notEqual(a,legacy);assert.equal(JSON.parse(a).workspace,"fw-film-a-1234");});
 test("corrupt project directory cannot be overwritten by creation",()=>{const x=workspaceFixture();x.data.setItem(WORKSPACE_DIRECTORY_KEY,"{}");assert.throws(()=>createWorkspace(x.data,{id:"fw-film-c-1234",title:"Film C"}),/Ugyldig/);assert.equal(x.data.getItem(WORKSPACE_DIRECTORY_KEY),"{}");});
+
+function deliveryFixture(){
+ const x=workspaceFixture(),models={takes:takesModel,editing:editingModel,sound:soundModel,portfolio:globalThis.FilmWorkPortfolio};
+ const keys={takes:"filmwork-takes-v1",clips:"filmwork-editing-pilot-v1",mix:"filmwork-sound-pilot-v1",screen:"filmwork-screening-v1"};
+ for(const [p,sample,master] of [[x.a,1,.4],[x.b,2,.8]]){
+  const storage=x.open(p);takesModel.saveDirector(storage,"take-shared-id",captureScene(sampleScene(sample)));
+  const clips=[{id:"a",source:"take-shared-id",start:0,end:3}],mix={...soundModel.defaults(),master};
+  storage.setItem(keys.clips,JSON.stringify(clips));storage.setItem(keys.mix,JSON.stringify(mix));storage.setItem(keys.screen,models.portfolio.signature(clips,takesModel.read(storage),mix));
+ }
+ const records=new Map(),db={read:async k=>records.get(k),save:async(k,v)=>{records.set(k,v);},remove:async k=>{records.delete(k);},close:()=>{}};
+ const locks={request:async(name,options,fn)=>{assert.match(name,/^filmwork-portfolio:fw-/);assert.equal(options.mode,"exclusive");return fn();}};
+ const params=(p,extra={})=>({storage:x.open(p),workspaceId:p.id,models,expected:readDeliveryState(x.open(p),models),details:{id:"film-delivery",title:p.title},archiveAudio:false,locks,openLibrary:async()=>db,archiveDialogue,...extra});
+ return {...x,models,keys,records,db,params};
+}
+test("isolated portfolio delivery archives only selected workspace",async()=>{const x=deliveryFixture(),p=x.models.portfolio;await deliverWorkspaceFilm(x.params(x.a));assert.equal(p.read(x.open(x.a))[0].title,"Film A");assert.equal(p.read(x.open(x.a))[0].mix.master,.4);assert.deepEqual(p.read(x.open(x.b)),[]);assert.equal(x.data.getItem(p.KEY),null);await deliverWorkspaceFilm(x.params(x.b));assert.equal(p.read(x.open(x.b))[0].mix.master,.8);assert.equal(p.read(x.open(x.a))[0].mix.master,.4);});
+test("unreviewed or stale workspace cannot deliver",async()=>{const x=deliveryFixture(),a=x.open(x.a),req=x.params(x.a);a.removeItem(x.keys.screen);await assert.rejects(()=>deliverWorkspaceFilm(req),/Arbeidsdata er endret/);await assert.rejects(()=>deliverWorkspaceFilm(x.params(x.a)),/Gjennomgå filmen/);assert.deepEqual(x.models.portfolio.read(a),[]);});
+test("delivery rechecks exact saved data after dialog archive",async()=>{const x=deliveryFixture(),a=x.open(x.a),req=x.params(x.a,{archiveAudio:true});const target=dialogueKey(req.expected.clips,req.details.id,x.a.id);req.archiveDialogue=async(db)=>{await db.save(target,{A:"copied"});a.setItem(x.keys.mix,JSON.stringify({...soundModel.defaults(),master:.9}));return {key:target,count:1};};await assert.rejects(()=>deliverWorkspaceFilm(req),/Arbeidsdata er endret/);assert.equal(x.records.has(target),false);assert.deepEqual(x.models.portfolio.read(a),[]);});
+test("archiveDialogue never reads other workspace or legacy recording with same clip ids",async()=>{const x=deliveryFixture(),clips=x.params(x.a).expected.clips,make=name=>({A:{blob:new Blob(["test"],{type:"audio/wav"}),name,offset:0,level:.8,mute:false}});for(const [id,name] of [[null,"Legacy"],[x.a.id,"A"],[x.b.id,"B"]])x.records.set(dialogueKey(clips,null,id),make(name));await deliverWorkspaceFilm(x.params(x.a,{archiveAudio:true}));assert.equal(x.records.get(dialogueKey(clips,"film-delivery",x.a.id)).A.name,"A");assert.equal(x.records.has(dialogueKey(clips,"film-delivery",x.b.id)),false);assert.equal(x.records.get(dialogueKey(clips,null,x.b.id)).A.name,"B");assert.equal(x.records.get(dialogueKey(clips)).A.name,"Legacy");});
+test("isolated archived recipe stays independent from later working edits",async()=>{const x=deliveryFixture(),a=x.open(x.a),p=x.models.portfolio;await deliverWorkspaceFilm(x.params(x.a));const before=p.read(a);a.setItem(x.keys.mix,JSON.stringify({...soundModel.defaults(),master:.95}));assert.deepEqual(p.read(a),before);assert.equal(before[0].careerProjectId,null);});
+test("workspace delivery rejects duplicate and missing lock without overwriting archive",async()=>{const x=deliveryFixture(),a=x.open(x.a),p=x.models.portfolio;await assert.rejects(()=>deliverWorkspaceFilm(x.params(x.a,{locks:null})),/Sikker lokal levering/);await deliverWorkspaceFilm(x.params(x.a));const before=a.getItem(p.KEY);await assert.rejects(()=>deliverWorkspaceFilm(x.params(x.a)),/allerede levert/);assert.equal(a.getItem(p.KEY),before);});
