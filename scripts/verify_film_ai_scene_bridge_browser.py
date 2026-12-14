@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 import os
+from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright, expect
 
 out=Path("filmmaker-ai-scene-artifacts")
@@ -99,7 +100,9 @@ with sync_playwright() as p:
             expect(page.locator("#addTake")).to_be_enabled()
             page.locator("#addTake").click()
             assert page.evaluate("FilmWorkEditorInfo().clips.some(c=>c.source.startsWith('take-regi-'))")
+            page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
             page.goto(base+"editing-room.html?room=sound")
+            page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
             page.locator("#master").fill("70")
             assert page.evaluate("JSON.parse(localStorage.getItem('filmwork-sound-pilot-v1')).master")==.7
             page.goto(base+"production-studio.html")
@@ -126,6 +129,7 @@ with sync_playwright() as p:
             context=page.get_by_role("region",name="AI-revisjonsoppgave")
             expect(context).to_contain_text("AI testfilm · kontroll 1")
             expect(context).to_contain_text("Lydsynkronisering må kontrolleres før automatisk trimming")
+            page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
             assert page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")==originals
             context.get_by_role("link",name="Til produksjonsplanen").click()
             register=page.get_by_role("region",name="AI-produksjonsregister")
@@ -206,6 +210,44 @@ with sync_playwright() as p:
                 print("PASS: actual browser-wide lock waits across tabs and rejects altered source without register writes")
             finally:
                 other.close()
+            legacy_keys=["filmwork-director-v1","filmwork-takes-v1","filmwork-editing-pilot-v1","filmwork-sound-pilot-v1","filmwork-ai-production-index-v1"]
+            legacy=page.evaluate("ks=>Object.fromEntries(ks.map(k=>[k,localStorage.getItem(k)]))",legacy_keys)
+            workspaces=[]
+            for title,sample,level in [("Isolert A",1,40),("Isolert B",2,80)]:
+                directory=page.get_by_role("region",name="Isolerte filmprosjekter")
+                directory.get_by_label("Nytt isolert prosjekt").fill(title)
+                directory.get_by_role("button",name="Opprett isolert filmprosjekt",exact=True).click()
+                page.wait_for_function("title=>document.body.textContent.includes('Isolert filmprosjekt: '+title)",title)
+                workspace=parse_qs(urlparse(page.url).query)["workspace"][0]
+                workspaces.append(workspace)
+                prefix="filmwork-workspace:"+workspace+":"
+                assert page.evaluate("ks=>ks.every(k=>localStorage.getItem(k)===null)",[prefix+k for k in legacy_keys])
+                page.get_by_role("link",name="Scene "+str(sample)+" · "+("Leiligheten" if sample==1 else "Korridoren"),exact=True).click()
+                page.wait_for_function("()=>window.FilmWorkDirectorInfo?.().ready===true",timeout=120000)
+                assert parse_qs(urlparse(page.url).query)["workspace"]==[workspace]
+                page.locator("#capture").click()
+                page.locator("#toEditor").click()
+                expect(page.locator("#addTake")).to_be_enabled()
+                page.locator("#addTake").click()
+                page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+                assert parse_qs(urlparse(page.url).query)["workspace"]==[workspace]
+                assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).length",prefix+"filmwork-takes-v1")==1
+                page.get_by_role("link",name="Lydstudio",exact=True).first.click()
+                page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+                page.locator("#master").fill(str(level))
+                assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).master",prefix+"filmwork-sound-pilot-v1")==level/100
+                page.get_by_role("link",name="Til dette prosjektets produksjon",exact=True).click()
+                register=page.get_by_role("region",name="AI-produksjonsregister")
+                register.get_by_label("Prosjektnavn").fill(title)
+                register.get_by_role("button",name="Registrer filmprosjekt",exact=True).click()
+                expect(register.get_by_text(title+" · kontroll 1",exact=True)).to_be_visible()
+                assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).projects.length",prefix+"filmwork-ai-production-index-v1")==1
+            a,b=workspaces
+            assert a!=b
+            assert page.evaluate("ids=>ids.map(id=>JSON.parse(localStorage.getItem('filmwork-workspace:'+id+':filmwork-sound-pilot-v1')).master)",workspaces)==[.4,.8]
+            assert page.evaluate("ks=>Object.fromEntries(ks.map(k=>[k,localStorage.getItem(k)]))",legacy_keys)==legacy
+            assert errors==[],errors
+            print("PASS: two isolated real film workspaces with separate captured takes, timelines, sound and AI registers; legacy data unchanged")
         except Exception:
             page.screenshot(path=str(out/"failure.png"))
             (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text() if page.locator("#status").count() else ""},ensure_ascii=False))
