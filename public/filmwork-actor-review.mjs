@@ -32,7 +32,7 @@ function draw(){
  model.updateMatrixWorld(true);
  current.wardrobe.set(ui.costume.value);current.wardrobe.skin?.set(ui.skin.value);current.wardrobe.geometryMode?.(ui.geometry.value);current.wardrobe.eyes?.set(ui.eyes.value);current.wardrobe.tops?.set(ui.topStyle.value,ui.costume.value,ui.geometry.value,ui.topColor.value,ui.topMaterial.value);current.wardrobe.trousers?.set(ui.trouserStyle.value,ui.costume.value,ui.geometry.value,ui.trouserColor.value,ui.trouserMaterial.value);current.wardrobe.shoes?.set(ui.shoeStyle.value,ui.costume.value,ui.geometry.value,ui.shoeColor.value,ui.shoeMaterial.value);
  const ep=ui.autoEyes.checked?eyePerformance({seconds:phase*clip.duration,id:manifest.id}):{yaw:Number(ui.gaze.value),pitch:Number(ui.pitch.value),blink:Number(ui.blink.value)};current.wardrobe.eyes?.pose(ep.yaw,ep.pitch);current.wardrobe.blink?.set(ep.blink);current.wardrobe.expression?.set(ui.expression.value,Number(ui.expressionIntensity.value));
- current.wardrobe.visemes?.preview(ui.viseme.value);current.wardrobe.hair?.set(ui.hairStyle.value,ui.hairColor.value);current.wardrobe.beard?.set(ui.beardStyle.value,ui.beardColor.value);
+ current.wardrobe.visemes?.preview(ui.viseme.value);current.wardrobe.expression?.syncArticulation();current.wardrobe.hair?.set(ui.hairStyle.value,ui.hairColor.value);current.wardrobe.beard?.set(ui.beardStyle.value,ui.beardColor.value);
  current.wardrobe.tops?.fitPose();
  const full=ui.framing.value==="full",bust=ui.framing.value==="bust";
  const target=full?bounds.getCenter(new THREE.Vector3()):head.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,height*(bust?-.043:.047),0));
