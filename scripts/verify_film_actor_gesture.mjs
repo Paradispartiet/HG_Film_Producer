@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {GESTURES,gesturePose,microPerformance,headAccent,shoulderFollow,applyGesture,restoreGesture} from "../public/filmwork-actor-gesture.mjs";
+import {GESTURES,gesturePose,microPerformance,headAccent,shoulderFollow,dialogueBody,applyGesture,restoreGesture} from "../public/filmwork-actor-gesture.mjs";
 const cue=id=>({id,local:1.2,duration:4,intensity:.8});
 for(const g of GESTURES){
  const p=gesturePose(cue(g.id));
@@ -111,3 +111,23 @@ assert.notEqual(shoulderValue,.32);
 applyGesture(shoulderRig,cue("emphasis"),"hold");assert.equal(shoulderBone.quaternion.v,shoulderValue);
 restoreGesture(shoulderRig);assert.equal(shoulderBone.quaternion.v,.32);
 console.log("PASS "+shoulderSamples+" coordinated shoulder gesture samples and exact pose restoration");
+
+let dialogueSamples=0;
+for(let i=0;i<=20;i++)for(let j=0;j<=20;j++)for(const motion of ["hold","walk","run","wave"]){
+ const beats={anticipate:i/20,react:j/20},p=dialogueBody({beats,motion,motionBlend:.5});
+ assert.deepEqual(p,dialogueBody({beats,motion,motionBlend:.5}));
+ for(const [name,v] of Object.entries(p)){
+  assert(["spine_02","spine_03","head"].includes(name));
+  assert(v.every(x=>Number.isFinite(x)&&Math.abs(x)<=.035+1e-12));
+ }
+ assert.deepEqual(dialogueBody({beats,motion,animate:false}),{});
+ if(motion!=="hold")assert.deepEqual(dialogueBody({beats,motion,motionBlend:1}),{});
+ dialogueSamples++;
+}
+const dialogueOpts={seconds:1.2,attention:.8,beats:{anticipate:.8,react:.4}};
+const dialogueApplied=applyGesture(rig,cue("listen"),"hold",dialogueOpts);
+assert(dialogueApplied.dialogueBody.spine_02[0]>0);
+const dialogueValue=bone.quaternion.v;
+applyGesture(rig,cue("listen"),"hold",dialogueOpts);assert.equal(bone.quaternion.v,dialogueValue);
+restoreGesture(rig);assert.equal(bone.quaternion.v,.2);
+console.log("PASS "+dialogueSamples+" dialogue body states, locomotion isolation and pose restoration");
