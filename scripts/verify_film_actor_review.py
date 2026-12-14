@@ -100,8 +100,14 @@ with sync_playwright() as p:
                     layer=hair["layer"]
                     assert layer["strands"]==hair["locks"]*(4 if style=="buzz" else 6)
                     assert layer["strandTriangles"]==layer["strands"]*16
-                    assert hair["triangles"]==2496+hair["locks"]*16+layer["strandTriangles"]
-                    assert hair["method"]=="source-fitted-feathered-hairline-v5"
+                    silhouette=hair["silhouette"]
+                    assert silhouette["method"]=="sculpted-crown-bundles-v1"
+                    assert silhouette["bundles"]==(0 if style=="buzz" else 64 if style=="curly" else 48)
+                    assert silhouette["bundleTriangles"]==silhouette["bundles"]*96
+                    assert 0<silhouette["maxRelief"]<=0.010001
+                    assert hair["triangles"]==2496+hair["locks"]*16+layer["strandTriangles"]+silhouette["bundleTriangles"]
+                    assert hair["method"]=="source-fitted-sculpted-crown-v6"
+                    print("SCULPTED CROWN",id,style,silhouette,flush=True)
                     assert hair["lightResponse"]["capRoughnessDelta"]>hair["lightResponse"]["strandRoughnessDelta"]
                     assert 0<hair["lightResponse"]["specularIntensity"]<1
                     edge=hair["hairline"]
