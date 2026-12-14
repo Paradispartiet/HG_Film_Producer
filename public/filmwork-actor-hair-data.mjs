@@ -200,13 +200,16 @@ export function featheredHair(fit,id,scalp){
  const positions=base.positions.slice(),opacity=new Float32Array(positions.length/3).fill(1);
  const center=[fit.cx,fit.top-.101,fit.cz],segments=64,rings=20;
  const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
- let moved=0,masked=0,fallback=0;
+ let moved=0,masked=0,fallback=0,feathered=0;
  for(let j=17;j<=rings;j++)for(let i=0;i<segments;i++){
   const v=1+(j-1)*segments+i,a=2*Math.PI*i/segments;
   const edge=smooth((j-16)/4);
   // A low-frequency variation avoids a perfectly straight fringe.
   const variation=.12*Math.sin(7*a+.8)+.08*Math.sin(13*a-1);
-  opacity[v]=Math.max(.05,Math.min(1,1-edge*(.88+variation)));
+  // Keep the four-ring geometric taper but narrow the stochastic coverage band.
+  const coverageEdge=smooth((j-18)/2);
+  opacity[v]=Math.max(.12,Math.min(1,1-coverageEdge*(.82+variation*.5)));
+  if(opacity[v]<.999)feathered++;
   masked++;
   const p=positions.slice(v*3,v*3+3);
   const d=[(p[0]-center[0])/fit.rx,(p[1]-center[1])/.101,(p[2]-center[2])/fit.rz];
@@ -219,5 +222,5 @@ export function featheredHair(fit,id,scalp){
   for(let k=0;k<3;k++)positions[v*3+k]+=delta[k]*gain;
   moved++;
  }
- return {...base,positions,opacity,hairline:{masked,moved,fallback,outerRings:4,method:"scalp-taper-dither-v1"}};
+ return {...base,positions,opacity,hairline:{masked,moved,fallback,outerRings:4,feathered,coverageRings:2,method:"scalp-taper-dither-v2"}};
 }
