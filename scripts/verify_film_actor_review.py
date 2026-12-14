@@ -75,6 +75,9 @@ with sync_playwright() as p:
                 for expression in ["smile","anger","sadness","fear","surprise","focus"]:
                     page.locator("#expression").select_option(expression)
                     assert page.evaluate("FilmWorkActorReviewInfo().expression.id")==expression
+                    normal=page.evaluate("FilmWorkActorReviewInfo().expression")
+                    assert len(normal["normalAffected"])==4 and all(n>0 for n in normal["normalAffected"]),normal
+                    assert all(0<n<=0.400001 for n in normal["normalMax"]),normal
                     assert pixels()!=frames[-1],expression
                     page.screenshot(path=str(out/f"{id}-{expression}.png"))
                 page.locator("#expression").select_option("smile")
@@ -237,7 +240,7 @@ with sync_playwright() as p:
                     print("INDEPENDENT COLLAR",id,style,independent,flush=True)
                     assert 0<detail["roundedNodes"]<=detail["collarNodes"]
                     assert all(max(s["shiftA"],s["shiftB"])<=.0022+1e-9 for s in detail["collarSeams"])
-                    page.locator("#framing").select_option("face")
+                    page.locator("#framing").select_option("bust")
                     for angle in ["0","-35","35"]:
                         page.locator("#angle").fill(angle)
                         page.screenshot(path=str(out/f"{id}-collar-{style}-{angle}.png"))
