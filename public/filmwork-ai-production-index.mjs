@@ -60,8 +60,9 @@ export function createProductionIndex({storage,readSnapshot,makeId,now=()=>new D
   const known=new Map();for(const r of previous.revisions)for(const source of r.snapshot.sources)if(typeof source.contentStamp==="string")known.set(source.takeId,source.contentStamp);
   for(const source of snapshot.sources)if(known.has(source.takeId)&&known.get(source.takeId)!==source.contentStamp)throw Error("Et registrert opptak er endret under samme ID. Opprett et nytt opptak før du fortsetter.");
  }
- function checkpoint(id){
+ function checkpoint(id,expectedRevision){
   const s=read(),p=s.data.projects.find(x=>x.id===id);if(!p)throw Error("Velg et prosjekt.");
+  if(expectedRevision!==undefined&&p.revisions.at(-1).number!==expectedRevision)throw Error("Kontrollpunktet er ikke lenger gjeldende.");
   const snapshot=readSnapshot(),previous=p.revisions.at(-1).snapshot,old=new Set(sourceIds(previous));
   if(!sourceIds(snapshot).some(id=>old.has(id)))throw Error("Ingen opptak samsvarer med prosjektets siste kontrollpunkt.");
   checkOwnership(s.data.projects,snapshot,id);
@@ -91,6 +92,13 @@ export function mountProductionIndex({host,index}){
  const title=el("input");title.placeholder="Prosjektnavn";title.maxLength=100;title.setAttribute("aria-label","Prosjektnavn");
  const select=el("select");select.setAttribute("aria-label","Registrert filmprosjekt");
  const result=el("div"),status=el("p");status.setAttribute("aria-live","polite");
+ let busy=false;
+ async function writeAction(fn){
+  if(busy)return;
+  if(index.writeAvailable===false){status.textContent="Nettleseren støtter ikke sikker samtidig registerlagring. Historikken kan fortsatt leses.";return;}
+  busy=true;section.inert=true;section.setAttribute("aria-busy","true");
+  try{await fn();}catch(e){status.textContent=e.message;}finally{busy=false;section.inert=false;section.removeAttribute("aria-busy");}
+ }
  function refresh(id){select.replaceChildren();for(const p of index.list()){const o=el("option",p.title+" · "+p.revisions.length+" kontrollpunkter");o.value=p.id;select.append(o);}if(id)select.value=id;}
  function show(p){
   const r=p.revisions.at(-1),s=r.snapshot;result.replaceChildren(el("h3",p.title+" · kontroll "+r.number),el("p",s.sources.length+" egne opptak · "+s.clips.length+" klipp · "+s.duration+" sekunder"),el("p",s.sceneLink.status==="exact-match"?"Lagret regisscene samsvarer med et brukt opptak.":"Ingen sikker kobling til aktiv regisscene."),el("p",s.mix?"Lagret lydmiks registrert. Dialogopptak er ikke kontrollert.":"Ingen lagret lydmiks."),el("p","Ingen endringer i originalprosjektet."));
@@ -101,7 +109,7 @@ export function mountProductionIndex({host,index}){
   const r=buildProductionRevisionPlan(p);result.replaceChildren(el("h3","Revisjonsplan · "+p.title+" · kontroll "+r.revision),el("p",r.coverage.takeReviews.reviewed+" av "+r.coverage.takeReviews.total+" egne opptak med registrert innstillingsanalyse."));
   for(const phase of r.phases){result.append(el("h3",phaseLabels[phase.id]));for(const t of r.tasks.filter(t=>t.phase===phase.id)){result.append(el("p",t.title+" · "+({technical:"Teknisk avvik",missing:"Mangler kontrollgrunnlag",creative:"Kreativt spørsmål"}[t.kind]||t.kind)+(t.scope!=="production"&&t.scope!=="timeline"?" · "+t.scope:"")));if(t.question)result.append(el("p",t.question));
    const action=el("button","Åpne oppgave i verksted");action.type="button";action.className="action";action.onclick=()=>{try{const next=index.resolveTask({projectId:p.id,revision:r.revision,taskId:t.id});if(next.status!=="ready"){status.textContent=next.message;return;}location.assign(next.href);}catch(e){status.textContent=e.message;}};result.append(action);
-   const track=el("button","Følg opp oppgaven");track.type="button";track.onclick=()=>{try{const next=index.startFollowup({projectId:p.id,revision:r.revision,taskId:t.id});showPlan(next.project);status.textContent=next.status==="already-tracked"?"Funnkategorien følges allerede opp.":"Oppfølging registrert.";}catch(e){status.textContent=e.message;}};result.append(track);
+   const track=el("button","Følg opp oppgaven");track.type="button";track.onclick=()=>writeAction(async()=>{const next=await index.startFollowup({projectId:p.id,revision:r.revision,taskId:t.id});showPlan(next.project);status.textContent=next.status==="already-tracked"?"Funnkategorien følges allerede opp.":"Oppfølging registrert.";});result.append(track);
   }}
   const tracked=productionFollowupReport(p);
   const states={"in-progress":"Påbegynt","ready-for-review":"Klar for kontroll","reviewed-by-user":"Vurdert av bruker"};
@@ -110,7 +118,7 @@ export function mountProductionIndex({host,index}){
   for(const row of tracked){
    const box=el("section");box.append(el("h4",row.title),el("p",states[row.status]+" · "+assessments[row.assessment]),el("p","Kontroll "+row.originRevision+" → "+row.currentRevision+" · funnkategori "+row.before+" → "+row.after));
    for(const target of (row.status==="reviewed-by-user"?["in-progress"]:row.status==="in-progress"?["ready-for-review","reviewed-by-user"]:["in-progress","reviewed-by-user"])){
-    const b=el("button",states[target]);b.type="button";b.onclick=()=>{try{const next=index.changeFollowup({projectId:p.id,revision:r.revision,followupKey:row.key,status:target});showPlan(next.project);status.textContent="Oppfølgingsstatus lagret.";}catch(e){status.textContent=e.message;}};box.append(b);
+    const b=el("button",states[target]);b.type="button";b.onclick=()=>writeAction(async()=>{const next=await index.changeFollowup({projectId:p.id,revision:r.revision,followupKey:row.key,status:target});showPlan(next.project);status.textContent="Oppfølgingsstatus lagret.";});box.append(b);
    }
    result.append(box);
   }
@@ -134,8 +142,8 @@ export function mountProductionIndex({host,index}){
   for(const row of o.followups){result.append(el("h4",row.title));for(const e of row.events)result.append(el("p","Kontroll "+e.revision+" · "+stateLabels[e.status]+" · "+e.at));}
   for(const l of o.limitations)result.append(el("p",l));
  }
- const button=(label,fn)=>{const b=el("button",label);b.type="button";b.className="action";b.onclick=()=>{try{fn();status.textContent="Produksjonsregister oppdatert.";}catch(e){status.textContent=e.message;}};return b;};
- section.append(el("h2","FilmMaker AI · Produksjonsregister"),el("p","Registrer et eksplisitt øyeblikksbilde av lagrede opptak, klipp og lydinnstillinger. Ingen automatisk flytting eller endring av prosjektdata."),title,button("Registrer filmprosjekt",()=>{const p=index.create(title.value);refresh(p.id);show(p);}),select,button("Lagre produksjonskontroll",()=>{const r=index.checkpoint(select.value);refresh(r.project.id);show(r.project);}),button("Vis prosjektkontroll",()=>{const p=index.list().find(x=>x.id===select.value);if(!p)throw Error("Velg et prosjekt.");show(p);}),button("Lag revisjonsplan",()=>{const p=index.list().find(x=>x.id===select.value);if(!p)throw Error("Velg et prosjekt.");showPlan(p);}),button("Vis produksjonsoversikt",()=>showOverview(select.value)),status,result);
+ const button=(label,fn)=>{const b=el("button",label);b.type="button";b.className="action";b.onclick=async()=>{try{await fn();}catch(e){status.textContent=e.message;}};return b;};
+ section.append(el("h2","FilmMaker AI · Produksjonsregister"),el("p","Registrer et eksplisitt øyeblikksbilde av lagrede opptak, klipp og lydinnstillinger. Ingen automatisk flytting eller endring av prosjektdata."),title,button("Registrer filmprosjekt",()=>writeAction(async()=>{const p=await index.create(title.value);refresh(p.id);show(p);status.textContent="Filmprosjekt registrert.";})),select,button("Lagre produksjonskontroll",()=>writeAction(async()=>{const id=select.value,p=index.list().find(x=>x.id===id);if(!p)throw Error("Velg et prosjekt.");const r=await index.checkpoint(id,p.revisions.at(-1).number);refresh(r.project.id);show(r.project);status.textContent=r.status==="no-change"?"Ingen nye endringer.":"Produksjonskontroll lagret.";})),button("Vis prosjektkontroll",()=>{const p=index.list().find(x=>x.id===select.value);if(!p)throw Error("Velg et prosjekt.");show(p);}),button("Lag revisjonsplan",()=>{const p=index.list().find(x=>x.id===select.value);if(!p)throw Error("Velg et prosjekt.");showPlan(p);}),button("Vis produksjonsoversikt",()=>showOverview(select.value)),status,result);
  select.addEventListener("change",()=>{result.replaceChildren();status.textContent="Velg Vis prosjektkontroll eller Lag revisjonsplan."});
  host.append(section);try{refresh();}catch(e){status.textContent=e.message;}
 }
