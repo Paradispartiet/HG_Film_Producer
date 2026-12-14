@@ -125,6 +125,11 @@ with TemporaryDirectory(prefix="filmwork-webkit-") as profile, sync_playwright()
         expect(d.get_by_role("status")).to_contain_text("Endring lagret")
         assert page.evaluate("FilmWorkEditorInfo().duration")==2.5
         d.get_by_role("button",name="Angre AI-endring",exact=True).click()
+        # Undo performs an asynchronous IndexedDB guard; do not inspect clips
+        # until the application confirms the operation has committed.
+        expect(d.get_by_role("status")).to_contain_text("Originalen er gjenopprettet.")
+        assert page.evaluate("FilmWorkEditorInfo().clips")==before
+        page.reload()
         assert page.evaluate("FilmWorkEditorInfo().clips")==before
         assert not errors,errors
         print("PASS saved dialogue blocks trim; deletion unlocks trim and undo",flush=True)
