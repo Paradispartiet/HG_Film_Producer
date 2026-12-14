@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {GESTURES,gesturePose,microPerformance,headAccent,shoulderFollow,dialogueBody,applyGesture,restoreGesture} from "../public/filmwork-actor-gesture.mjs";
+import {GESTURES,gesturePose,microPerformance,headAccent,shoulderFollow,dialogueBody,emotionBody,applyGesture,restoreGesture} from "../public/filmwork-actor-gesture.mjs";
 const cue=id=>({id,local:1.2,duration:4,intensity:.8});
 for(const g of GESTURES){
  const p=gesturePose(cue(g.id));
@@ -131,3 +131,27 @@ const dialogueValue=bone.quaternion.v;
 applyGesture(rig,cue("listen"),"hold",dialogueOpts);assert.equal(bone.quaternion.v,dialogueValue);
 restoreGesture(rig);assert.equal(bone.quaternion.v,.2);
 console.log("PASS "+dialogueSamples+" dialogue body states, locomotion isolation and pose restoration");
+
+let embodimentSamples=0;
+for(let o=0;o<=10;o++)for(let t=0;t<=10;t++)for(let c=0;c<=10;c++)for(const motion of ["hold","walk","run","wave"]){
+ const embodiment={openness:o/10,tension:t/10,concern:c/10,engagement:.8};
+ const p=emotionBody({embodiment,motion,motionBlend:.5});
+ assert.deepEqual(p,emotionBody({embodiment,motion,motionBlend:.5}));
+ assert(Object.values(p).flat().every(v=>Number.isFinite(v)&&Math.abs(v)<=.024+1e-12));
+ assert.deepEqual(emotionBody({embodiment,motion,animate:false}),{});
+ if(motion!=="hold")assert.deepEqual(emotionBody({embodiment,motion,motionBlend:1}),{});
+ embodimentSamples++;
+}
+const openBody=emotionBody({embodiment:{openness:1,tension:0,concern:0,engagement:1}});
+const tenseBody=emotionBody({embodiment:{openness:0,tension:1,concern:1,engagement:1}});
+assert(openBody.spine_02[0]>0&&tenseBody.spine_02[0]<0);
+assert(openBody.head[0]<0&&tenseBody.head[0]>0);
+assert(tenseBody.clavicle_l[2]<0&&tenseBody.clavicle_r[2]>0);
+assert.deepEqual(emotionBody({embodiment:{openness:1,engagement:0}}),{});
+const emotionOpts={...dialogueOpts,embodiment:{openness:.7,tension:.2,concern:.3,engagement:.8}};
+const embodied=applyGesture(rig,cue("listen"),"hold",emotionOpts);
+assert.deepEqual(embodied.emotionBody,emotionBody(emotionOpts));
+const embodiedValue=bone.quaternion.v;
+applyGesture(rig,cue("listen"),"hold",emotionOpts);assert.equal(bone.quaternion.v,embodiedValue);
+restoreGesture(rig);assert.equal(bone.quaternion.v,.2);
+console.log("PASS "+embodimentSamples+" emotional posture configurations, locomotion isolation and exact pose restoration");
