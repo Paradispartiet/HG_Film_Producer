@@ -1,3 +1,4 @@
+import {validateFollowups,startProductionFollowup,changeProductionFollowup,productionFollowupReport} from "./filmwork-ai-production-followup.mjs";
 import {resolveProductionTask} from "./filmwork-ai-production-task.mjs";
 import {captureTakeReviews,buildProductionRevisionPlan} from "./filmwork-ai-production-review.mjs";
 // Explicit production snapshots; never rebind or mutate the legacy active workspaces.
@@ -30,6 +31,7 @@ export function createProductionIndex({storage,readSnapshot,makeId,now=()=>new D
  function read(){
   const raw=storage.getItem(PROJECT_INDEX_KEY),data=raw===null?{version:1,projects:[]}:JSON.parse(raw);
   if(data.version!==1||!Array.isArray(data.projects)||data.projects.length>10||new Set(data.projects.map(p=>p.id)).size!==data.projects.length||data.projects.some(p=>!validId(p.id)||typeof p.title!=="string"||!Array.isArray(p.revisions)||!p.revisions.length||p.revisions.length>20||p.revisions.some((r,i)=>r.number!==i+1||!Array.isArray(r.snapshot?.sources))))throw Error("Ugyldig produksjonsregister.");
+  for(const p of data.projects)validateFollowups(p);
   return {raw,data};
  }
  function commit(s,projects){
@@ -62,7 +64,13 @@ export function createProductionIndex({storage,readSnapshot,makeId,now=()=>new D
   commit(s,s.data.projects.map(x=>x.id===id?next:x));return {status:"recorded",project:clone(next)};
  }
  function resolveTask(request){return resolveProductionTask({...request,projects:read().data.projects,activeSnapshot:readSnapshot()});}
- return {create,checkpoint,resolveTask,list:()=>clone(read().data.projects)};
+ function followupAction(request,start){
+  const s=read(),p=s.data.projects.find(x=>x.id===request.projectId);if(!p)throw Error("Velg et prosjekt.");
+  const r=(start?startProductionFollowup:changeProductionFollowup)(p,{...request,at:now()});
+  if(r.status==="recorded")commit(s,s.data.projects.map(x=>x.id===p.id?r.project:x));
+  return r;
+ }
+ return {create,checkpoint,resolveTask,startFollowup:r=>followupAction(r,true),changeFollowup:r=>followupAction(r,false),list:()=>clone(read().data.projects)};
 }
 export function mountProductionIndex({host,index}){
  const el=(tag,t)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n;};
@@ -80,7 +88,19 @@ export function mountProductionIndex({host,index}){
   const r=buildProductionRevisionPlan(p);result.replaceChildren(el("h3","Revisjonsplan · "+p.title+" · kontroll "+r.revision),el("p",r.coverage.takeReviews.reviewed+" av "+r.coverage.takeReviews.total+" egne opptak med registrert innstillingsanalyse."));
   for(const phase of r.phases){result.append(el("h3",phaseLabels[phase.id]));for(const t of r.tasks.filter(t=>t.phase===phase.id)){result.append(el("p",t.title+" · "+({technical:"Teknisk avvik",missing:"Mangler kontrollgrunnlag",creative:"Kreativt spørsmål"}[t.kind]||t.kind)+(t.scope!=="production"&&t.scope!=="timeline"?" · "+t.scope:"")));if(t.question)result.append(el("p",t.question));
    const action=el("button","Åpne oppgave i verksted");action.type="button";action.className="action";action.onclick=()=>{try{const next=index.resolveTask({projectId:p.id,revision:r.revision,taskId:t.id});if(next.status!=="ready"){status.textContent=next.message;return;}location.assign(next.href);}catch(e){status.textContent=e.message;}};result.append(action);
+   const track=el("button","Følg opp oppgaven");track.type="button";track.onclick=()=>{try{const next=index.startFollowup({projectId:p.id,revision:r.revision,taskId:t.id});showPlan(next.project);status.textContent=next.status==="already-tracked"?"Funnkategorien følges allerede opp.":"Oppfølging registrert.";}catch(e){status.textContent=e.message;}};result.append(track);
   }}
+  const tracked=productionFollowupReport(p);
+  const states={"in-progress":"Påbegynt","ready-for-review":"Klar for kontroll","reviewed-by-user":"Vurdert av bruker"};
+  const assessments={"awaiting-checkpoint":"Avventer nytt kontrollpunkt","still-observed":"Fortsatt observert","not-observed-on-recheck":"Ikke observert ved ny kontroll","requires-review":"Krever videre vurdering"};
+  if(tracked.length)result.append(el("h3","Aktive og tidligere oppfølginger"));
+  for(const row of tracked){
+   const box=el("section");box.append(el("h4",row.title),el("p",states[row.status]+" · "+assessments[row.assessment]),el("p","Kontroll "+row.originRevision+" → "+row.currentRevision+" · funnkategori "+row.before+" → "+row.after));
+   for(const target of (row.status==="reviewed-by-user"?["in-progress"]:row.status==="in-progress"?["ready-for-review","reviewed-by-user"]:["in-progress","reviewed-by-user"])){
+    const b=el("button",states[target]);b.type="button";b.onclick=()=>{try{const next=index.changeFollowup({projectId:p.id,revision:r.revision,followupKey:row.key,status:target});showPlan(next.project);status.textContent="Oppfølgingsstatus lagret.";}catch(e){status.textContent=e.message;}};box.append(b);
+   }
+   result.append(box);
+  }
   for(const l of r.limitations)result.append(el("p",l));
  }
  const button=(label,fn)=>{const b=el("button",label);b.type="button";b.className="action";b.onclick=()=>{try{fn();status.textContent="Produksjonsregister oppdatert.";}catch(e){status.textContent=e.message;}};return b;};
