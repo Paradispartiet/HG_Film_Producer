@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {eyePerformance,partnerGazeYaw} from "../public/filmwork-actor-eye-performance.mjs";
+import {eyePerformance,partnerGazeYaw,emotionLidMix} from "../public/filmwork-actor-eye-performance.mjs";
 import {conversationExpression,conversationBeats,emotionResponse,embodiedEmotion} from "../public/filmwork-actor-conversation.mjs";
 const a=[0,0,0];
 assert.equal(partnerGazeYaw(a,0,[0,0,2]),0);
@@ -135,3 +135,21 @@ const openEyes=eyePerformance({seconds:1,attention:.8,targetYaw:.24,embodiment:{
 const worriedEyes=eyePerformance({seconds:1,attention:.8,targetYaw:.24,embodiment:{concern:1,engagement:1}});
 assert(openEyes.pitch>worriedEyes.pitch&&openEyes.yaw>worriedEyes.yaw);
 console.log("PASS "+coordinationSamples+" shared face and gaze states with continuous emotional coordination");
+
+assert.deepEqual(emotionLidMix([0,0,0,0]),[0,0]);
+assert(emotionLidMix([1,0,.18,0])[0]>.20);
+assert(emotionLidMix([0,0,1,0])[1]>.22);
+assert(emotionLidMix([0,.38,0,1])[0]>.18);
+let apertureSamples=0;
+for(let a=0;a<=10;a++)for(let b=0;b<=10;b++)for(let c=0;c<=10;c++)for(let d=0;d<=10;d++){
+ const w=[a/10,b/10,c/10,d/10],rest=emotionLidMix(w);
+ for(let j=0;j<=10;j++){
+  const blink=j/10,p=emotionLidMix(w,blink);
+  assert(p.every(Number.isFinite)&&p[0]>=0&&p[0]<=.30&&p[1]>=0&&p[1]<=.23);
+  assert(p.every((v,k)=>Math.abs(v-rest[k]*(1-blink))<1e-12));
+  assert(blink+p[0]<=1+1e-12);
+  if(j===10)assert.deepEqual(p,[0,0]);
+  apertureSamples++;
+ }
+}
+console.log("PASS "+apertureSamples+" emotion and blink aperture combinations with full blink priority");
