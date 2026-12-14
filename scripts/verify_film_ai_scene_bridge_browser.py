@@ -146,6 +146,22 @@ with sync_playwright() as p:
             expect(register).to_contain_text("Vurdert av bruker · Fortsatt observert")
             assert errors==[],errors
             print("PASS: persistent user followup state, checkpoint recheck and independent assessment")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+            expect(register.get_by_text("Produksjonsoversikt · AI testfilm · kontroll 2",exact=True)).to_be_visible()
+            expect(register.get_by_text("Aktive lagrede data samsvarer med kontrollpunktet.",exact=True)).to_be_visible()
+            expect(register.get_by_text("Anbefalt neste oppgave",exact=True)).to_be_visible()
+            expect(register.get_by_text("Produksjonshistorikk",exact=True)).to_be_visible()
+            expect(register.get_by_text("Oppfølgingshistorikk",exact=True)).to_be_visible()
+            expect(register.get_by_text("Kontroll 1 · Påbegynt ·",exact=False)).to_be_visible()
+            expect(register.get_by_text("Kontroll 2 · Vurdert av bruker ·",exact=False)).to_be_visible()
+            page.screenshot(path=str(out/"production-overview.png"))
+            page.evaluate("()=>{const k='filmwork-sound-pilot-v1',m=JSON.parse(localStorage.getItem(k));m.master=.9;localStorage.setItem(k,JSON.stringify(m));}")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+            expect(register.get_by_text("Kontroller aktivt prosjekt mot siste lagrede kontrollpunkt",exact=True)).to_be_visible()
+            expect(register.get_by_role("button",name="Åpne anbefalt oppgave",exact=True)).to_have_count(0)
+            expect(register.get_by_text("Produksjonshistorikk",exact=True)).to_be_visible()
+            assert errors==[],errors
+            print("PASS: saved production overview, next task, followup history and stale-data guard")
         except Exception:
             page.screenshot(path=str(out/"failure.png"))
             (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text() if page.locator("#status").count() else ""},ensure_ascii=False))
