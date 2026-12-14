@@ -1,3 +1,4 @@
+import {createProductionWriteGate,PRODUCTION_WRITE_LOCK} from "../public/filmwork-ai-production-write-gate.mjs";
 import {productionFollowupReport} from "../public/filmwork-ai-production-followup.mjs";
 import {resolveProductionTask,readTaskRequest} from "../public/filmwork-ai-production-task.mjs";
 import {buildProductionRevisionPlan} from "../public/filmwork-ai-production-review.mjs";
@@ -104,3 +105,15 @@ test("same take ID with changed camera not silently accepted",()=>{const x=taskF
 test("legacy source metadata is not exact evidence until explicit checkpoint",()=>{const x=taskFixture(),data=JSON.parse(x.f.storage.getItem(PROJECT_INDEX_KEY));for(const s of data.projects[0].revisions[0].snapshot.sources)delete s.contentStamp;x.f.put(PROJECT_INDEX_KEY,data);assert.equal(x.i.overview(x.p.id).activeMatches,false);assert.equal(x.resolve("timing-review").status,"blocked");assert.equal(x.i.checkpoint(x.p.id).status,"recorded");assert.equal(x.i.overview(x.p.id).activeMatches,true);assert.equal(x.i.list()[0].revisions[0].snapshot.sources[0].contentStamp,undefined);});
 test("legacy finding disappearance cannot establish comparable source evidence",()=>{const x=followFixture();x.start();const data=JSON.parse(x.f.storage.getItem(PROJECT_INDEX_KEY));delete data.projects[0].revisions[0].snapshot.sources[0].contentStamp;x.f.put(PROJECT_INDEX_KEY,data);x.f.put("filmwork-sound-pilot-v1",{...soundModel.defaults(),cue:2});x.i.checkpoint(x.p.id);assert.equal(x.report().assessment,"requires-review");});
 test("source stamps survive reopening and match exact normalized take",()=>{const x=taskFixture(),p=x.f.index().list()[0],stamp=p.revisions[0].snapshot.sources[0].contentStamp;assert.deepEqual(JSON.parse(stamp),takesModel.read(x.f.storage)[0]);assert.equal(x.i.overview(x.p.id).activeMatches,true);});
+
+function queuedLocks(){
+ let tail=Promise.resolve(),active=0,max=0,calls=0;
+ return {request(name,options,fn){assert.equal(name,PRODUCTION_WRITE_LOCK);assert.equal(options.mode,"exclusive");calls++;
+  const p=tail.then(async()=>{active++;max=Math.max(max,active);try{return await fn();}finally{active--;}});
+  tail=p.catch(()=>{});return p;
+ },info:()=>({max,calls})};
+}
+test("cooperating register writers serialize and duplicate source registration rejects",async()=>{const f=fixture(),locks=queuedLocks(),a=createProductionWriteGate(f.index(),locks),b=createProductionWriteGate(f.index(),locks);const r=await Promise.allSettled([a.create("Film A"),b.create("Film B")]);assert.deepEqual(r.map(x=>x.status),["fulfilled","rejected"]);assert.match(r[1].reason.message,/annet prosjekt/);assert.equal(a.list().length,1);assert.deepEqual(locks.info(),{max:1,calls:2});});
+test("concurrent checkpoints cannot apply from same stale revision",async()=>{const x=taskFixture(),locks=queuedLocks(),a=createProductionWriteGate(x.i,locks),b=createProductionWriteGate(x.f.index(),locks);x.f.timeline("take-test-a",4);const r=await Promise.allSettled([a.checkpoint(x.p.id,1),b.checkpoint(x.p.id,1)]);assert.deepEqual(r.map(x=>x.status),["fulfilled","rejected"]);assert.match(r[1].reason.message,/ikke lenger gjeldende/);assert.equal(a.list()[0].revisions.length,2);});
+test("write gate without Web Locks is read-only and leaves register intact",async()=>{const x=taskFixture(),g=createProductionWriteGate(x.i,undefined),before=x.f.storage.getItem(PROJECT_INDEX_KEY);assert.equal(g.writeAvailable,false);assert.equal(g.list().length,1);assert.equal(g.overview(x.p.id).activeMatches,true);for(const m of ["create","checkpoint","startFollowup","changeFollowup"])await assert.rejects(()=>g[m](),/sikker samtidig registerlagring/);assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),before);});
+test("lock releases after failure so next valid operation can run",async()=>{const x=taskFixture(),locks=queuedLocks(),g=createProductionWriteGate(x.i,locks);await assert.rejects(()=>g.checkpoint("bad-id"),/Velg et prosjekt/);x.f.timeline("take-test-a",4);const r=await g.checkpoint(x.p.id,1);assert.equal(r.status,"recorded");assert.equal(locks.info().max,1);});
