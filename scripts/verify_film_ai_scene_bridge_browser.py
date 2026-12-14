@@ -299,6 +299,36 @@ with sync_playwright() as p:
             assert page.evaluate("localStorage.getItem('filmwork-portfolio-v1')")==portfolio_legacy
             assert errors==[],errors
             print("PASS: actual cinema screening, private scoped portfolio delivery and archived playback for two film projects")
+            page.goto(base+"production-studio.html?workspace="+a)
+            backup_section=page.get_by_role("region",name="Sikkerhetskopi av filmprosjekt")
+            with page.expect_download() as download_info:
+                backup_section.get_by_role("button",name="Last ned prosjektkopi",exact=True).click()
+            download=download_info.value
+            backup_path=out/"test-project-backup.json"
+            download.save_as(backup_path)
+            document=json.loads(backup_path.read_text())
+            assert document["format"]=="filmwork-project-recipes"
+            assert document["media"]=="excluded"
+            assert "filmwork-screening-v1" not in document["data"]
+            backup_section.get_by_label("Åpne prosjektkopi").set_input_files(str(backup_path))
+            expect(backup_section.get_by_role("button",name="Gjenopprett som nytt prosjekt",exact=True)).to_be_enabled()
+            expect(backup_section).to_contain_text("Isolert A · 1 opptak")
+            backup_section.get_by_role("button",name="Gjenopprett som nytt prosjekt",exact=True).click()
+            page.wait_for_function("()=>document.body.textContent.includes('Isolert filmprosjekt: Isolert A (gjenopprettet)')")
+            restored=parse_qs(urlparse(page.url).query)["workspace"][0]
+            assert restored not in [a,b]
+            assert page.evaluate("id=>localStorage.getItem('filmwork-workspace:'+id+':filmwork-screening-v1')",restored)==None
+            assert page.evaluate("(args)=>Object.entries(args.data).every(([k,v])=>localStorage.getItem('filmwork-workspace:'+args.id+':'+k)===v)",{"id":restored,"data":document["data"]})
+            assert page.evaluate("(args)=>Object.entries(args.data).every(([k,v])=>localStorage.getItem('filmwork-workspace:'+args.id+':'+k)===v)",{"id":a,"data":document["data"]})
+            register=page.get_by_role("region",name="AI-produksjonsregister")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+            expect(register.get_by_text("Produksjonsoversikt · Isolert A · kontroll 1",exact=True)).to_be_visible()
+            expect(register.get_by_text("Aktive lagrede data samsvarer med kontrollpunktet.",exact=True)).to_be_visible()
+            page.goto(base+"editing-room.html?room=cinema&workspace="+restored)
+            page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+            expect(page.locator("#deliverFilm")).to_be_hidden()
+            assert errors==[],errors
+            print("PASS: browser file download, validated import as new project, original and AI history preserved, fresh screening required")
         except Exception:
             page.screenshot(path=str(out/"failure.png"))
             (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text() if page.locator("#status").count() else ""},ensure_ascii=False))
