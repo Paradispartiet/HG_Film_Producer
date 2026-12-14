@@ -7,7 +7,7 @@ import {garmentAppearance,garmentTexture,fabricLightResponse,GARMENT_COLORS,GARM
 import {garmentMesh,tailoredOffset,upperCoverage,TOP_STYLES,lowerGarmentMesh,TROUSER_STYLES,SHOE_STYLES} from "../public/filmwork-actor-garment-data.mjs";
 import {beardRegions,beardMesh,beardDetail,stubbleMask,stubbleDensity,stubbleCoverage,layeredStubbleCoverage,STUBBLE_LOOK,BEARD_STYLES} from "../public/filmwork-actor-beard-data.mjs";
 import {hairMesh,scalpFit,scalpContour,sourceScalp,sourceFittedHair,layeredHair,featheredHair,sculptedHair,crownRelief,hairEdgeCoverage,HAIR_EDGE,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
-import {expressionDeltas,expressionNormalDeltas,expressionWeights,EXPRESSIONS,directedExpression} from "../public/filmwork-actor-expression-data.mjs";
+import {expressionDeltas,expressionNormalDeltas,expressionWeights,EXPRESSIONS,directedExpression,cornerArticulation,cornerMix,CORNER_CHANNELS} from "../public/filmwork-actor-expression-data.mjs";
 import {lidDeltas,eyePerformance} from "../public/filmwork-actor-eye-performance.mjs";
 import {eyeGeometry} from "../public/filmwork-actor-eye-data.mjs";
 import {skinResponse,skinMaterialField} from "../public/filmwork-actor-skin-material-data.mjs";
@@ -145,6 +145,29 @@ for(const id of ["actor-02","actor-03"]){
  const normalCounts=[];
  for(const values of expression.values){const n=expressionNormalDeltas({...normalInput,values});assert(n.affected>0&&n.max<=.4+1e-9);assert.deepEqual(n,expressionNormalDeltas({...normalInput,values}));for(let i=0;i<pos.count;i++){const v=n.values.subarray(i*3,i*3+3);assert(v.every(Number.isFinite)&&Math.hypot(...v)<=.400001);if(v.some(x=>x!==0))assert(i<=14516&&retainedVertices.has(i));}normalCounts.push(n.affected);}
  assert(expression.values[0].some((v,i)=>i%3===2&&v>0.0001),"Cheek lift requires depth response");
+ const cornerInput={count:pos.count,position:(i,k)=>pos.get(i,k),retained:retainedVertices};
+ const corners=cornerArticulation(cornerInput);
+ assert.equal(corners.values.length,2);assert.deepEqual(corners,cornerArticulation(cornerInput));
+ assert.equal(corners.landmarks.length,2);
+ for(const l of corners.landmarks){
+  assert(l.center[0]*l.sign>0&&l.anchors.length>=4);
+  assert(l.anchors.every(i=>retainedVertices.has(i)));
+  for(const [k,direction] of [[0,1],[1,-1]]){
+   const mean=l.anchors.reduce((n,i)=>n+direction*corners.values[k][i*3+1],0)/l.anchors.length;
+   assert(mean>.0005,{id,k,l,mean});
+  }
+ }
+ for(let k=0;k<2;k++){
+  const v=corners.values[k];assert(corners.affected[k]>0&&corners.max[k]<=.0065+1e-9);
+  const normals=expressionNormalDeltas({...normalInput,values:v});assert(normals.affected>0&&normals.max<=.4+1e-9);
+  for(let i=0;i<pos.count;i++){
+   const d=v.subarray(i*3,i*3+3);assert(d.every(Number.isFinite)&&Math.hypot(...d)<=.006501);
+   if(d.some(x=>x!==0))assert(i<=14516&&retainedVertices.has(i));
+   const x=pos.get(i,0),l=corners.landmarks[x<0?0:1];
+   if(Math.abs(x)<=Math.abs(l.center[0])*.36)assert(d.every(x=>x===0),"Central lip must remain unmodified");
+  }
+ }
+ console.log("PASS",id,"independent mouth corner articulation",corners.affected,corners.landmarks);
  console.log("PASS",id,"expression normal vertices",normalCounts);
  console.log("PASS",id,"expression vertices",expression.affected);for(let i=0;i<pos.count;i++)if(lid.position[i*3+1])assert(retainedVertices.has(i));
  assert.equal(MOUTH_DELTAS.length,104);for(const [i] of MOUTH_DELTAS)assert(retainedVertices.has(i),id+" missing morph vertex "+i);
@@ -286,3 +309,18 @@ let previousCoverage=0,partialSamples=0;
 for(let i=0;i<=1000;i++){const c=hairEdgeCoverage(i/1000);assert(c>=previousCoverage&&c<=1);if(c>0&&c<1)partialSamples++;previousCoverage=c;}
 assert(partialSamples<=320);
 console.log("PASS restrained hair volume and "+partialSamples+" partial-coverage samples in narrow edge response");
+
+assert.deepEqual(CORNER_CHANNELS,["lipCornerUp","lipCornerDown"]);
+assert.deepEqual(cornerMix([0,0],{}),[0,0]);
+assert.deepEqual(cornerMix([1,0],{}),[1,0]);
+assert.deepEqual(cornerMix([0,1],{}),[0,1]);
+assert(cornerMix([1,0],{round:1,jaw:1})[0]<.14);
+assert(cornerMix([1,0],{press:1})[0]<.3);
+let cornerSamples=0;
+for(let a=0;a<=10;a++)for(let b=0;b<=10;b++)for(let j=0;j<=10;j++)for(const shape of ["round","press","spread"]){
+ const w=[a/10,b/10],speech={jaw:j/10,[shape]:j/10},out=cornerMix(w,speech);
+ assert(out.every((v,k)=>Number.isFinite(v)&&v>=0&&v<=w[k]+1e-12));
+ if(j){const prev=cornerMix(w,{jaw:(j-1)/10,[shape]:(j-1)/10});assert(out.every((v,k)=>v<=prev[k]+1e-12&&prev[k]-v<=.088));}
+ cornerSamples++;
+}
+console.log("PASS "+cornerSamples+" independent corner and speech mixing states");
