@@ -186,6 +186,25 @@ with sync_playwright() as p:
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),f"Horizontal overflow at {width}"
                 page.screenshot(path=str(out/f"overview-{width}.png"))
             print("PASS: production dashboard portrait tablet and narrow phone layouts")
+            page.set_viewport_size({"width":1194,"height":834})
+            assert page.evaluate("typeof navigator.locks?.request==='function'")
+            other=page.context.new_page()
+            try:
+                other.goto(base+"production-studio.html")
+                other_register=other.get_by_role("region",name="AI-produksjonsregister")
+                expect(other_register.get_by_role("button",name="Lagre produksjonskontroll",exact=True)).to_be_visible()
+                page.evaluate("""()=>{window.releaseRegisterLock=null;window.heldRegisterLock=false;navigator.locks.request('filmwork-ai-production-index-v1-write',()=>new Promise(resolve=>{window.releaseRegisterLock=resolve;window.heldRegisterLock=true;}));}""")
+                page.wait_for_function("window.heldRegisterLock===true")
+                other_register.get_by_role("button",name="Lagre produksjonskontroll",exact=True).click()
+                expect(other_register).to_have_attribute("aria-busy","true")
+                assert other.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==previous_index
+                page.evaluate("window.releaseRegisterLock()")
+                expect(other_register).not_to_have_attribute("aria-busy","true")
+                expect(other_register).to_contain_text("Et registrert opptak er endret under samme ID.")
+                assert other.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==previous_index
+                print("PASS: actual browser-wide lock waits across tabs and rejects altered source without register writes")
+            finally:
+                other.close()
         except Exception:
             page.screenshot(path=str(out/"failure.png"))
             (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text() if page.locator("#status").count() else ""},ensure_ascii=False))
