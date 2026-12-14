@@ -1,0 +1,418 @@
+from pathlib import Path
+import json
+import os
+import wave
+from urllib.parse import urlparse, parse_qs
+from playwright.sync_api import sync_playwright, expect
+
+out=Path("filmmaker-ai-scene-artifacts")
+out.mkdir(exist_ok=True)
+base="http://127.0.0.1:4173/HG_Film_Producer/"
+browser_name=os.environ.get("AHA_BROWSER","chromium")
+assert browser_name in ("chromium","webkit")
+with sync_playwright() as p:
+    engine=getattr(p,browser_name)
+    options={"args":["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]} if browser_name=="chromium" else {}
+    with engine.launch(**options) as browser:
+        browser_context=browser.new_context(viewport={"width":1194,"height":834},has_touch=True)
+        page=browser_context.new_page()
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        try:
+            page.goto(base+"director-studio.html?sample=1")
+            page.wait_for_function("()=>window.FilmWorkDirectorInfo?.().ready===true",timeout=120000)
+            page.locator("#seek").fill("3.2")
+            before=page.evaluate("FilmWorkDirectorInfo().scene")
+            assert page.evaluate("FilmWorkDirectorInfo().render.cameraPlan.lens")==50
+            page.locator('[data-panel="ai"]').click()
+            panel=page.locator("#panel-ai")
+            status=panel.locator('[role="status"]').first
+            def propose(text):
+                panel.get_by_role("button",name=text,exact=True).click()
+                panel.get_by_role("button",name="Foreslå endring",exact=True).click()
+            propose("Analyser dramaturgien i scenen")
+            expect(status).to_contain_text("Analyse ferdig")
+            expect(panel).to_contain_text("Fant du nøkkelen?")
+            expect(panel.get_by_role("button",name="Gjennomfør",exact=True)).to_be_disabled()
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            propose("Analyser karaktermål og undertekst")
+            expect(status).to_contain_text("Analyse ferdig")
+            expect(panel).to_contain_text("Rolle A")
+            propose("Bygg opp spenningen med regi, kamera og lys")
+            expect(status).to_contain_text("Forslag klart")
+            expect(panel).to_contain_text("Objektiv: 50 → 70")
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            page.screenshot(path=str(out/"preview.png"))
+            panel.get_by_role("button",name="Gjennomfør",exact=True).click()
+            expect(status).to_contain_text("Endring gjennomført")
+            after=page.evaluate("FilmWorkDirectorInfo().scene")
+            assert [x["text"] for x in after["lines"]]==[x["text"] for x in before["lines"]]
+            assert [x["duration"] for x in after["lines"]]==[x["duration"] for x in before["lines"]]
+            assert after["props"]==before["props"]
+            assert after["lines"][1]["cameraSetup"]["lens"]==70
+            page.locator("#seek").fill("3.2")
+            assert page.evaluate("FilmWorkDirectorInfo().render.cameraPlan.lens")==70
+            page.screenshot(path=str(out/"approved.png"))
+            panel.get_by_role("button",name="Angre AI-endring",exact=True).click()
+            expect(status).to_contain_text("Originalen er gjenopprettet")
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            assert page.evaluate("FilmWorkDirectorInfo().render.cameraPlan.lens")==50
+            propose("Bygg opp spenningen med regi, kamera og lys")
+            expect(status).to_contain_text("Forslag klart")
+            panel.get_by_role("button",name="Avvis",exact=True).click()
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            assert page.evaluate("localStorage.getItem('filmwork-director-v1')")==None
+            assert errors==[],errors
+            print("PASS: active FilmWork scene, read-only evidence, actual rendered lens, apply, undo, discard, no implicit save")
+            journal_key="filmwork-ai-scene-journal-v1"
+            panel.get_by_role("button",name="Start lokal revisjonslogg",exact=True).click()
+            expect(panel.get_by_text("Lagre den aktive scenen først.",exact=True)).to_be_visible()
+            assert page.evaluate("k=>localStorage.getItem(k)",journal_key)==None
+            page.locator("#save").click()
+            panel.get_by_role("button",name="Start lokal revisjonslogg",exact=True).click()
+            expect(panel.get_by_text("Revisjonslogg: Den siste nøkkelen · 1 · 1 kontrollpunkter.",exact=True)).to_be_visible()
+            propose("Bygg opp spenningen med regi, kamera og lys")
+            panel.get_by_role("button",name="Gjennomfør",exact=True).click()
+            panel.get_by_role("button",name="Kontroller sceneutkast",exact=True).click()
+            expect(panel.get_by_text("Ny innstillingskontroll. Ingen sceneendringer utført.",exact=True)).to_be_visible()
+            panel.get_by_role("button",name="Lagre scenekontroll",exact=True).click()
+            expect(panel.get_by_text("Lagre den aktive scenen først.",exact=True)).to_be_visible()
+            page.locator("#save").click()
+            panel.get_by_role("button",name="Lagre scenekontroll",exact=True).click()
+            expect(panel.get_by_text("Revisjonslogg: Den siste nøkkelen · 1 · 2 kontrollpunkter.",exact=True)).to_be_visible()
+            assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).logs[0].entries.length",journal_key)==2
+            page.goto(base+"director-studio.html")
+            page.wait_for_function("()=>window.FilmWorkDirectorInfo?.().ready===true",timeout=120000)
+            page.locator('[data-panel="ai"]').click()
+            panel=page.locator("#panel-ai")
+            panel.get_by_label("Lagret revisjonslogg").select_option(index=0)
+            panel.get_by_role("button",name="Åpne valgt logg",exact=True).click()
+            expect(panel.get_by_text("Revisjonslogg: Den siste nøkkelen · 1 · 2 kontrollpunkter.",exact=True)).to_be_visible()
+            page.locator("#reset").click()
+            panel.get_by_role("button",name="Vis lokal historikk",exact=True).click()
+            expect(panel.get_by_text("Start eller åpne en revisjonslogg først.",exact=True)).to_be_visible()
+            assert errors==[],errors
+            print("PASS: explicit local saved-scene checkpoints, reload resume and reset isolation")
+            page.goto(base+"director-studio.html?sample=1")
+            page.wait_for_function("()=>window.FilmWorkDirectorInfo?.().ready===true",timeout=120000)
+            page.locator("#capture").click()
+            expect(page.locator("#toEditor")).to_be_visible()
+            page.locator("#toEditor").click()
+            expect(page.locator("#addTake")).to_be_enabled()
+            page.locator("#addTake").click()
+            assert page.evaluate("FilmWorkEditorInfo().clips.some(c=>c.source.startsWith('take-regi-'))")
+            page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+            page.goto(base+"editing-room.html?room=sound")
+            page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+            page.locator("#master").fill("70")
+            assert page.evaluate("JSON.parse(localStorage.getItem('filmwork-sound-pilot-v1')).master")==.7
+            page.goto(base+"production-studio.html")
+            register=page.get_by_role("region",name="AI-produksjonsregister")
+            register.get_by_label("Prosjektnavn").fill("AI testfilm")
+            register.get_by_role("button",name="Registrer filmprosjekt",exact=True).click()
+            expect(register.get_by_text("AI testfilm · kontroll 1",exact=True)).to_be_visible()
+            originals=page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            expect(register.get_by_text("Revisjonsplan · AI testfilm · kontroll 1",exact=True)).to_be_visible()
+            expect(register.get_by_text("1 av 1 egne opptak med registrert innstillingsanalyse.",exact=True)).to_be_visible()
+            expect(register).to_contain_text("Kontroller dialogopptak og lydsynkronisering")
+            assert page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")==originals
+            page.screenshot(path=str(out/"production-review.png"))
+            page.reload()
+            register=page.get_by_role("region",name="AI-produksjonsregister")
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            expect(register.get_by_text("Revisjonsplan · AI testfilm · kontroll 1",exact=True)).to_be_visible()
+            assert errors==[],errors
+            print("PASS: real captured take, saved editing and sound, production registration, revision plan, reopen, originals preserved")
+            task=register.get_by_text("Lydsynkronisering må kontrolleres før automatisk trimming.",exact=False).first
+            task.locator("xpath=following-sibling::button[1]").click()
+            page.wait_for_url("**/editing-room.html?aiProject=**")
+            context=page.get_by_role("region",name="AI-revisjonsoppgave")
+            expect(context).to_contain_text("AI testfilm · kontroll 1")
+            expect(context).to_contain_text("Lydsynkronisering må kontrolleres før automatisk trimming")
+            page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+            assert page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")==originals
+            context.get_by_role("link",name="Til produksjonsplanen").click()
+            register=page.get_by_role("region",name="AI-produksjonsregister")
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            page.evaluate("()=>{const k='filmwork-sound-pilot-v1',m=JSON.parse(localStorage.getItem(k));m.master=.8;localStorage.setItem(k,JSON.stringify(m));}")
+            register.get_by_text("Lydsynkronisering må kontrolleres før automatisk trimming.",exact=False).first.locator("xpath=following-sibling::button[1]").click()
+            expect(register).to_contain_text("Lagrede produksjonsdata samsvarer ikke med kontrollpunktet")
+            assert page.url.endswith("production-studio.html")
+            assert errors==[],errors
+            print("PASS: revision-bound workshop navigation, visible task context, no implicit writes, stale data rejected")
+            register.get_by_text("Lydsynkronisering må kontrolleres før automatisk trimming.",exact=False).first.locator("xpath=following-sibling::button[2]").click()
+            expect(register).to_contain_text("Påbegynt · Avventer nytt kontrollpunkt")
+            register.get_by_role("button",name="Klar for kontroll",exact=True).click()
+            expect(register).to_contain_text("Klar for kontroll · Avventer nytt kontrollpunkt")
+            page.reload()
+            register=page.get_by_role("region",name="AI-produksjonsregister")
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            expect(register).to_contain_text("Klar for kontroll · Avventer nytt kontrollpunkt")
+            register.get_by_role("button",name="Lagre produksjonskontroll",exact=True).click()
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            expect(register).to_contain_text("Revisjonsplan · AI testfilm · kontroll 2")
+            expect(register).to_contain_text("Klar for kontroll · Fortsatt observert")
+            register.get_by_role("button",name="Vurdert av bruker",exact=True).click()
+            expect(register).to_contain_text("Vurdert av bruker · Fortsatt observert")
+            assert errors==[],errors
+            print("PASS: persistent user followup state, checkpoint recheck and independent assessment")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+            expect(register.get_by_text("Produksjonsoversikt · AI testfilm · kontroll 2",exact=True)).to_be_visible()
+            expect(register.get_by_text("Aktive lagrede data samsvarer med kontrollpunktet.",exact=True)).to_be_visible()
+            expect(register.get_by_text("Anbefalt neste oppgave",exact=True)).to_be_visible()
+            expect(register.get_by_text("Produksjonshistorikk",exact=True)).to_be_visible()
+            expect(register.get_by_text("Oppfølgingshistorikk",exact=True)).to_be_visible()
+            expect(register.get_by_text("Kontroll 1 · Påbegynt ·",exact=False)).to_be_visible()
+            expect(register.get_by_text("Kontroll 2 · Vurdert av bruker ·",exact=False)).to_be_visible()
+            page.screenshot(path=str(out/"production-overview.png"))
+            page.evaluate("()=>{const k='filmwork-sound-pilot-v1',m=JSON.parse(localStorage.getItem(k));m.master=.9;localStorage.setItem(k,JSON.stringify(m));}")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+            expect(register.get_by_text("Kontroller aktivt prosjekt mot siste lagrede kontrollpunkt",exact=True)).to_be_visible()
+            expect(register.get_by_role("button",name="Åpne anbefalt oppgave",exact=True)).to_have_count(0)
+            expect(register.get_by_text("Produksjonshistorikk",exact=True)).to_be_visible()
+            assert errors==[],errors
+            print("PASS: saved production overview, next task, followup history and stale-data guard")
+            page.evaluate("()=>{const k='filmwork-sound-pilot-v1',m=JSON.parse(localStorage.getItem(k));m.master=.8;localStorage.setItem(k,JSON.stringify(m));}")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+            expect(register.get_by_text("Aktive lagrede data samsvarer med kontrollpunktet.",exact=True)).to_be_visible()
+            previous_index=page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")
+            page.evaluate("()=>{const k='filmwork-takes-v1',t=JSON.parse(localStorage.getItem(k));t.find(x=>x.director).director.scene.lines[0].text+=' Endret.';localStorage.setItem(k,JSON.stringify(t));}")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+            expect(register.get_by_text("Aktive data avviker eller kan ikke leses.",exact=True)).to_be_visible()
+            register.get_by_role("button",name="Lagre produksjonskontroll",exact=True).click()
+            expect(register).to_contain_text("Et registrert opptak er endret under samme ID.")
+            assert page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==previous_index
+            assert errors==[],errors
+            print("PASS: same-ID source content mutation rejected without rewriting production history")
+            for width,height in [(834,1194),(390,844)]:
+                page.set_viewport_size({"width":width,"height":height})
+                register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+                expect(register.get_by_text("Anbefalt neste oppgave",exact=True)).to_be_visible()
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),f"Horizontal overflow at {width}"
+                page.screenshot(path=str(out/f"overview-{width}.png"))
+            print("PASS: production dashboard portrait tablet and narrow phone layouts")
+            page.set_viewport_size({"width":1194,"height":834})
+            assert page.evaluate("typeof navigator.locks?.request==='function'")
+            other=page.context.new_page()
+            try:
+                other.goto(base+"production-studio.html")
+                other_register=other.get_by_role("region",name="AI-produksjonsregister")
+                expect(other_register.get_by_role("button",name="Lagre produksjonskontroll",exact=True)).to_be_visible()
+                page.evaluate("""()=>{window.releaseRegisterLock=null;window.heldRegisterLock=false;navigator.locks.request('filmwork-ai-production-index-v1-write',()=>new Promise(resolve=>{window.releaseRegisterLock=resolve;window.heldRegisterLock=true;}));}""")
+                page.wait_for_function("window.heldRegisterLock===true")
+                other_register.get_by_role("button",name="Lagre produksjonskontroll",exact=True).click()
+                expect(other_register).to_have_attribute("aria-busy","true")
+                assert other.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==previous_index
+                page.evaluate("window.releaseRegisterLock()")
+                expect(other_register).not_to_have_attribute("aria-busy","true")
+                expect(other_register).to_contain_text("Et registrert opptak er endret under samme ID.")
+                assert other.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==previous_index
+                print("PASS: actual browser-wide lock waits across tabs and rejects altered source without register writes")
+            finally:
+                other.close()
+            legacy_keys=["filmwork-director-v1","filmwork-takes-v1","filmwork-editing-pilot-v1","filmwork-sound-pilot-v1","filmwork-ai-production-index-v1"]
+            legacy=page.evaluate("ks=>Object.fromEntries(ks.map(k=>[k,localStorage.getItem(k)]))",legacy_keys)
+            workspaces=[]
+            for title,sample,level in [("Isolert A",1,40),("Isolert B",2,80)]:
+                directory=page.get_by_role("region",name="Isolerte filmprosjekter")
+                directory.get_by_label("Nytt isolert prosjekt").fill(title)
+                directory.get_by_role("button",name="Opprett isolert filmprosjekt",exact=True).click()
+                page.wait_for_function("title=>document.body.textContent.includes('Isolert filmprosjekt: '+title)",arg=title)
+                workspace=parse_qs(urlparse(page.url).query)["workspace"][0]
+                workspaces.append(workspace)
+                prefix="filmwork-workspace:"+workspace+":"
+                assert page.evaluate("ks=>ks.every(k=>localStorage.getItem(k)===null)",[prefix+k for k in legacy_keys])
+                page.get_by_role("link",name="Scene "+str(sample)+" · "+("Leiligheten" if sample==1 else "Korridoren"),exact=True).click()
+                page.wait_for_function("()=>window.FilmWorkDirectorInfo?.().ready===true",timeout=120000)
+                assert parse_qs(urlparse(page.url).query)["workspace"]==[workspace]
+                assert page.locator("main > header .isolated-project-context").count()==1
+                assert page.locator("main > .isolated-project-context").count()==0
+                assert page.evaluate("""()=>{const b=document.querySelector('#capture'),r=b.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return b===t||b.contains(t);}"""),"Capture button overlapped"
+                page.locator("#capture").click()
+                page.locator("#toEditor").click()
+                expect(page.locator("#addTake")).to_be_enabled()
+                page.locator("#addTake").click()
+                page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+                assert parse_qs(urlparse(page.url).query)["workspace"]==[workspace]
+                assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).length",prefix+"filmwork-takes-v1")==1
+                page.get_by_role("link",name="Lydstudio",exact=True).first.click()
+                page.wait_for_url("**/editing-room.html?room=sound&workspace=*")
+                expect(page.locator("#roomTitle")).to_have_text("Lydstudioet")
+                page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+                page.locator("#master").fill(str(level))
+                assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).master",prefix+"filmwork-sound-pilot-v1")==level/100
+                page.get_by_role("link",name="Til dette prosjektets produksjon",exact=True).click()
+                register=page.get_by_role("region",name="AI-produksjonsregister")
+                register.get_by_label("Prosjektnavn").fill(title)
+                register.get_by_role("button",name="Registrer filmprosjekt",exact=True).click()
+                expect(register.get_by_text(title+" · kontroll 1",exact=True)).to_be_visible()
+                assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).projects.length",prefix+"filmwork-ai-production-index-v1")==1
+                register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+                register.get_by_text("Koble godkjent manus, karakter-ID-er og fortellingstråder",exact=False).first.locator("xpath=following-sibling::button[1]").click()
+                page.wait_for_url("**/director-studio.html?aiProject=**")
+                page.wait_for_function("()=>window.FilmWorkDirectorInfo?.().ready===true",timeout=120000)
+                assert parse_qs(urlparse(page.url).query)["workspace"]==[workspace]
+                task_context=page.get_by_role("region",name="AI-revisjonsoppgave")
+                expect(task_context).to_contain_text(title+" · kontroll 1")
+                assert page.locator("main > section[aria-label='AI-revisjonsoppgave']").count()==0
+                expect(page.locator("#capture")).to_be_enabled()
+                task_context.get_by_role("link",name="Til produksjonsplanen").click()
+                page.wait_for_url("**/production-studio.html?workspace=*")
+                assert parse_qs(urlparse(page.url).query)["workspace"]==[workspace]
+            a,b=workspaces
+            assert a!=b
+            assert page.evaluate("ids=>ids.map(id=>JSON.parse(localStorage.getItem('filmwork-workspace:'+id+':filmwork-sound-pilot-v1')).master)",workspaces)==[.4,.8]
+            page.goto(base+"production-studio.html?workspace="+a)
+            register=page.get_by_role("region",name="AI-produksjonsregister")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+            expect(register.get_by_text("Produksjonsoversikt · Isolert A · kontroll 1",exact=True)).to_be_visible()
+            expect(register.get_by_text("Aktive lagrede data samsvarer med kontrollpunktet.",exact=True)).to_be_visible()
+            assert page.evaluate("ks=>Object.fromEntries(ks.map(k=>[k,localStorage.getItem(k)]))",legacy_keys)==legacy
+            assert errors==[],errors
+            print("PASS: two isolated real film workspaces, task handoffs, reopening, legacy data unchanged")
+            portfolio_legacy=page.evaluate("localStorage.getItem('filmwork-portfolio-v1')")
+            for workspace,title in [(a,"Arkivert film A"),(b,"Arkivert film B")]:
+                prefix="filmwork-workspace:"+workspace+":"
+                page.goto(base+"editing-room.html?room=cinema&workspace="+workspace)
+                page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+                expect(page.locator("#deliverFilm")).to_be_hidden()
+                page.locator("#play").click()
+                expect(page.locator("#deliverFilm")).to_be_visible(timeout=60000)
+                page.locator("#deliverFilm").click()
+                page.wait_for_url("**/studio-portfolio.html?brief=free-film&workspace=*")
+                assert parse_qs(urlparse(page.url).query)["workspace"]==[workspace]
+                page.locator("#title").fill(title)
+                expect(page.locator("#deliver")).to_be_enabled()
+                page.locator("#deliver").click()
+                expect(page.locator("#filmTitle")).to_have_text(title,timeout=20000)
+                assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).length",prefix+"filmwork-portfolio-v1")==1
+                page.locator("#watch").click()
+                page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+                expect(page.locator("#roomTitle")).to_have_text(title)
+                assert parse_qs(urlparse(page.url).query)["workspace"]==[workspace]
+                expect(page.locator("#deliverFilm")).to_be_hidden()
+                page.get_by_role("link",name="Til porteføljen",exact=True).click()
+                page.wait_for_url("**/studio-portfolio.html?workspace=*")
+                page.locator("#filmsTab").click()
+                expect(page.locator("#filmTitle")).to_have_text(title)
+            assert page.evaluate("ids=>ids.map(id=>JSON.parse(localStorage.getItem('filmwork-workspace:'+id+':filmwork-portfolio-v1'))[0].mix.master)",workspaces)==[.4,.8]
+            assert page.evaluate("localStorage.getItem('filmwork-portfolio-v1')")==portfolio_legacy
+            assert errors==[],errors
+            print("PASS: actual cinema screening, private scoped portfolio delivery and archived playback for two film projects")
+            page.goto(base+"production-studio.html?workspace="+a)
+            backup_section=page.get_by_role("region",name="Sikkerhetskopi av filmprosjekt")
+            with page.expect_download() as download_info:
+                backup_section.get_by_role("button",name="Last ned prosjektkopi",exact=True).click()
+            download=download_info.value
+            backup_path=out/"test-project-backup.json"
+            download.save_as(backup_path)
+            document=json.loads(backup_path.read_text())
+            assert document["format"]=="filmwork-project-recipes"
+            assert document["media"]=="excluded"
+            assert "filmwork-screening-v1" not in document["data"]
+            backup_section.get_by_label("Åpne prosjektkopi").set_input_files(str(backup_path))
+            expect(backup_section.get_by_role("button",name="Gjenopprett som nytt prosjekt",exact=True)).to_be_enabled()
+            expect(backup_section).to_contain_text("Isolert A · 1 opptak")
+            backup_section.get_by_role("button",name="Gjenopprett som nytt prosjekt",exact=True).click()
+            page.wait_for_function("()=>document.body.textContent.includes('Isolert filmprosjekt: Isolert A (gjenopprettet)')")
+            restored=parse_qs(urlparse(page.url).query)["workspace"][0]
+            assert restored not in [a,b]
+            assert page.evaluate("id=>localStorage.getItem('filmwork-workspace:'+id+':filmwork-screening-v1')",restored)==None
+            assert page.evaluate("(args)=>Object.entries(args.data).every(([k,v])=>localStorage.getItem('filmwork-workspace:'+args.id+':'+k)===v)",{"id":restored,"data":document["data"]})
+            assert page.evaluate("(args)=>Object.entries(args.data).every(([k,v])=>localStorage.getItem('filmwork-workspace:'+args.id+':'+k)===v)",{"id":a,"data":document["data"]})
+            register=page.get_by_role("region",name="AI-produksjonsregister")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+            expect(register.get_by_text("Produksjonsoversikt · Isolert A · kontroll 1",exact=True)).to_be_visible()
+            expect(register.get_by_text("Aktive lagrede data samsvarer med kontrollpunktet.",exact=True)).to_be_visible()
+            page.goto(base+"editing-room.html?room=cinema&workspace="+restored)
+            page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+            expect(page.locator("#deliverFilm")).to_be_hidden()
+            assert errors==[],errors
+            print("PASS: browser file download, validated import as new project, original and AI history preserved, fresh screening required")
+            audio_path=out/"test-dialogue.wav"
+            with wave.open(str(audio_path),"wb") as wav:
+                wav.setnchannels(1)
+                wav.setsampwidth(2)
+                wav.setframerate(16000)
+                wav.writeframes(b"\x00\x00"*16000)
+            page.locator("#recordDialogue summary").click()
+            expect(page.locator("#recordFileA")).to_be_enabled()
+            page.locator("#recordFileA").set_input_files(str(audio_path))
+            expect(page.locator("#recordStatus")).to_contain_text("Lydfil klar.",timeout=30000)
+            page.locator("#recordOffsetA").fill("1")
+            page.locator("#recordLevelA").fill("60")
+            page.locator("#saveDialogue").click()
+            expect(page.locator("#recordStatus")).to_contain_text("Dialog lagret lokalt")
+            before_audio=page.evaluate("FilmWorkRecordedInfo().A")
+            page.get_by_role("link",name="Til dette prosjektets produksjon",exact=True).click()
+            backup_section=page.get_by_role("region",name="Sikkerhetskopi av filmprosjekt")
+            backup_section.get_by_role("checkbox",name="Ta med lagret dialog (opptil 20 MiB)").check()
+            backup_section.get_by_role("button",name="Last ned prosjektkopi",exact=True).click()
+            link=backup_section.get_by_role("link",name="Last ned kopi med dialog",exact=True)
+            expect(link).to_be_visible(timeout=30000)
+            with page.expect_download() as audio_download:
+                link.click()
+            audio_backup_path=out/"test-project-with-dialogue.json"
+            audio_download.value.save_as(audio_backup_path)
+            media_document=json.loads(audio_backup_path.read_text())
+            assert media_document["version"]==2
+            assert len(media_document["dialogue"])==1
+            assert media_document["dialogue"][0]["roles"]["A"]["name"]=="test-dialogue.wav"
+            backup_section.get_by_label("Åpne prosjektkopi").set_input_files(str(audio_backup_path))
+            expect(backup_section).to_contain_text("Dialogspor: 1.")
+            backup_section.get_by_role("button",name="Gjenopprett som nytt prosjekt",exact=True).click()
+            page.wait_for_function("()=>document.body.textContent.includes('Isolert filmprosjekt: Isolert A (gjenopprettet) (gjenopprettet)')")
+            media_restored=parse_qs(urlparse(page.url).query)["workspace"][0]
+            assert media_restored not in [a,b,restored]
+            page.goto(base+"editing-room.html?room=cinema&workspace="+media_restored)
+            page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+            page.wait_for_function("()=>window.FilmWorkRecordedInfo?.().A?.name==='test-dialogue.wav'",timeout=30000)
+            assert page.evaluate("FilmWorkRecordedInfo().A")==before_audio
+            expect(page.locator("#deliverFilm")).to_be_hidden()
+            assert errors==[],errors
+            print("PASS: imported WAV, actual local dialog save, portable backup with audio, restored playback metadata and fresh screening")
+            transaction_check=page.evaluate("""async()=>{
+                const {openDialogueLibrary}=await import('./filmwork-director-dialogue-library.mjs');
+                const db=await openDialogueLibrary(),prefix='integration-test-'+crypto.randomUUID();
+                const first=prefix+'-1',second=prefix+'-2',third=prefix+'-3';
+                const row=name=>({A:{blob:new Blob(['synthetic fixture'],{type:'audio/wav'}),name,offset:0,level:.8,mute:false}});
+                try{
+                    await db.addMany([[second,row('Existing')]]);
+                    let rejected=false;
+                    try{await db.addMany([[first,row('New')],[second,row('Collision')],[third,row('New')]]);}catch(e){rejected=e.name==='ConstraintError';}
+                    const result=await db.readMany([first,second,third]);
+                    const rolledBack=rejected&&result[0]===undefined&&result[1]?.A.name==='Existing'&&result[2]===undefined;
+                    if(!rolledBack)return {rolledBack,successful:false,diagnostic:result.map(r=>r?.A?.name||null)};
+                    let repeated=false;
+                    try{await db.addMany([[first,row('Repeated')],[first,row('Repeated again')]]);}catch(e){repeated=e.name==='ConstraintError';}
+                    if(!repeated||(await db.read(first))!==undefined)return {rolledBack,successful:false,diagnostic:'duplicate inside batch not rejected'};
+                    await db.addMany([[first,row('First')],[third,row('Third')]]);
+                    const after=await db.readMany([first,third]);
+                    return {rolledBack,successful:after.map(r=>r.A.name).join(',')==='First,Third'};
+                }finally{await db.removeMany([first,second,third]);db.close();}
+            }""")
+            assert transaction_check=={"rolledBack":True,"successful":True},transaction_check
+            assert errors==[],errors
+            print("PASS: IndexedDB batch insert is atomic on late duplicate and preserves existing recording")
+            concurrent_check=page.evaluate("""async()=>{
+                const {openDialogueLibrary}=await import('./filmwork-director-dialogue-library.mjs');
+                const a=await openDialogueLibrary(),b=await openDialogueLibrary(),prefix='concurrent-'+crypto.randomUUID();
+                const common=prefix+'-shared',left=prefix+'-left',right=prefix+'-right';
+                const row=name=>({A:{blob:new Blob(['synthetic fixture'],{type:'audio/wav'}),name,offset:0,level:.8,mute:false}});
+                try{
+                    const results=await Promise.allSettled([a.addMany([[left,row('A')],[common,row('A')]]),b.addMany([[right,row('B')],[common,row('B')]])]);
+                    const data=await a.readMany([common,left,right]);
+                    const winner=data[0]?.A.name;
+                    return {oneWinner:results.filter(x=>x.status==='fulfilled').length===1,
+                        rejected:results.filter(x=>x.status==='rejected'&&x.reason?.name==='ConstraintError').length===1,
+                        isolated:winner==='A'?data[1]?.A.name==='A'&&data[2]===undefined:winner==='B'&&data[2]?.A.name==='B'&&data[1]===undefined};
+                }finally{await a.removeMany([common,left,right]);a.close();b.close();}
+            }""")
+            assert concurrent_check=={"oneWinner":True,"rejected":True,"isolated":True},concurrent_check
+            assert errors==[],errors
+            print("PASS: simultaneous database connections cannot overwrite or partially insert competing dialogue batches")
+        except Exception:
+            page.screenshot(path=str(out/"failure.png"))
+            (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text() if page.locator("#status").count() else ""},ensure_ascii=False))
+            raise

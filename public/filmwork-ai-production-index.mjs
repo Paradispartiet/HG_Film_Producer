@@ -1,0 +1,149 @@
+import {buildProductionOverview} from "./filmwork-ai-production-overview.mjs";
+import {validateFollowups,startProductionFollowup,changeProductionFollowup,productionFollowupReport} from "./filmwork-ai-production-followup.mjs";
+import {resolveProductionTask} from "./filmwork-ai-production-task.mjs";
+import {captureTakeReviews,buildProductionRevisionPlan} from "./filmwork-ai-production-review.mjs";
+// Explicit production snapshots; never rebind or mutate the legacy active workspaces.
+import {normalizeScene} from "./filmwork-director-timeline.mjs";
+export const PROJECT_INDEX_KEY="filmwork-ai-production-index-v1";
+const clone=x=>JSON.parse(JSON.stringify(x));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const validId=x=>typeof x==="string"&&x.length>0&&x.length<=128;
+// Exact normalized take content, not a lossy hash or a title-based identity.
+const takeStamp=t=>JSON.stringify(t);
+export function readProductionSnapshot({storage,takesModel,editingModel,soundModel}){
+ const takeList=takesModel.read(storage);
+ const raw=storage.getItem("filmwork-editing-pilot-v1"),mixRaw=storage.getItem("filmwork-sound-pilot-v1"),sceneRaw=storage.getItem("filmwork-director-v1");
+ if(raw===null)throw Error("Lagre en klippetidslinje først.");
+ const clips=editingModel.validate(JSON.parse(raw),takeList);
+ if(!clips.length)throw Error("Tidslinjen er tom.");
+ const ids=[...new Set(clips.map(c=>c.source))],takeIds=ids.filter(id=>takeList.some(t=>t.id===id));
+ if(!takeIds.length)throw Error("Legg minst ett eget opptak inn i tidslinjen.");
+ const stockIds=ids.filter(id=>!takeIds.includes(id));
+ const sources=takeIds.map(id=>{const t=takeList.find(t=>t.id===id);return {takeId:id,label:t.label,duration:t.director?.duration??6,kind:t.director?"director":"legacy",contentStamp:takeStamp(t)};});
+ const scene=sceneRaw===null?null:normalizeScene(JSON.parse(sceneRaw));
+ const sceneTakeIds=scene?takeList.filter(t=>takeIds.includes(t.id)&&t.director&&same(normalizeScene(t.director.scene),scene)).map(t=>t.id):[];
+ let mix=null;
+ if(mixRaw!==null){
+  const rawMix=JSON.parse(mixRaw),normalized=soundModel.normalize(rawMix);
+  if(!rawMix||!Object.keys(normalized).every(k=>same(normalized[k],rawMix[k])))throw Error("Ugyldige lagrede lydinnstillinger.");
+  mix=normalized;
+ }
+ return {sources,stockIds,takeReviews:captureTakeReviews(takeList,sources),clips:clone(clips),duration:editingModel.duration(clips),sceneLink:{status:sceneTakeIds.length?"exact-match":"unlinked",takeIds:sceneTakeIds},mix,coverage:{editing:"saved",sound:mix?"saved-settings":"missing",recordedDialogue:"not-inspected",renderedMedia:"not-inspected"},limitations:["Øyeblikksbilde av lagrede opplysninger, ikke et isolert redigeringsprosjekt.","Lydinnstillinger er ikke lydfiler eller bekreftet synkronisering.","Sceneidentitet utledes ikke av navn eller skuespillermodell."]};
+}
+export function createProductionIndex({storage,readSnapshot,makeId,now=()=>new Date().toISOString()}){
+ function read(){
+  const raw=storage.getItem(PROJECT_INDEX_KEY),data=raw===null?{version:1,projects:[]}:JSON.parse(raw);
+  if(data.version!==1||!Array.isArray(data.projects)||data.projects.length>10||new Set(data.projects.map(p=>p.id)).size!==data.projects.length||data.projects.some(p=>!validId(p.id)||typeof p.title!=="string"||!Array.isArray(p.revisions)||!p.revisions.length||p.revisions.length>20||p.revisions.some((r,i)=>r.number!==i+1||!Array.isArray(r.snapshot?.sources))))throw Error("Ugyldig produksjonsregister.");
+  for(const p of data.projects)validateFollowups(p);
+  return {raw,data};
+ }
+ function commit(s,projects){
+  const next=JSON.stringify({version:1,projects});
+  if(next.length>500000)throw Error("Produksjonsregisteret er fullt.");
+  if(storage.getItem(PROJECT_INDEX_KEY)!==s.raw)throw Error("Registeret er endret i en annen fane.");
+  storage.setItem(PROJECT_INDEX_KEY,next);
+ }
+ const sourceIds=s=>s.sources.map(t=>t.takeId);
+ function checkOwnership(projects,snapshot,except){
+  const ids=new Set(sourceIds(snapshot));
+  if(projects.some(p=>p.id!==except&&p.revisions.some(r=>sourceIds(r.snapshot).some(id=>ids.has(id)))))throw Error("Minst ett opptak er allerede registrert i et annet prosjekt.");
+ }
+ function create(title){
+  if(typeof title!=="string"||!title.trim()||title.trim().length>100)throw Error("Velg et prosjektnavn.");
+  const s=read();if(s.data.projects.length>=10)throw Error("Maksimalt ti prosjekter i piloten.");
+  const snapshot=readSnapshot();checkOwnership(s.data.projects,snapshot);
+  const id=makeId();if(!validId(id)||s.data.projects.some(p=>p.id===id))throw Error("Ugyldig prosjekt-ID.");
+  const p={id,title:title.trim(),revisions:[{number:1,at:now(),snapshot}]};
+  commit(s,[...s.data.projects,p]);return clone(p);
+ }
+ function verifySourceContinuity(previous,snapshot){
+  const known=new Map();for(const r of previous.revisions)for(const source of r.snapshot.sources)if(typeof source.contentStamp==="string")known.set(source.takeId,source.contentStamp);
+  for(const source of snapshot.sources)if(known.has(source.takeId)&&known.get(source.takeId)!==source.contentStamp)throw Error("Et registrert opptak er endret under samme ID. Opprett et nytt opptak før du fortsetter.");
+ }
+ function checkpoint(id,expectedRevision){
+  const s=read(),p=s.data.projects.find(x=>x.id===id);if(!p)throw Error("Velg et prosjekt.");
+  if(expectedRevision!==undefined&&p.revisions.at(-1).number!==expectedRevision)throw Error("Kontrollpunktet er ikke lenger gjeldende.");
+  const snapshot=readSnapshot(),previous=p.revisions.at(-1).snapshot,old=new Set(sourceIds(previous));
+  if(!sourceIds(snapshot).some(id=>old.has(id)))throw Error("Ingen opptak samsvarer med prosjektets siste kontrollpunkt.");
+  checkOwnership(s.data.projects,snapshot,id);
+  verifySourceContinuity(p,snapshot);
+  if(same(snapshot,previous))return {status:"no-change",project:clone(p)};
+  if(p.revisions.length>=20)throw Error("Maksimalt 20 kontrollpunkter.");
+  const next={...p,revisions:[...p.revisions,{number:p.revisions.length+1,at:now(),snapshot}]};
+  commit(s,s.data.projects.map(x=>x.id===id?next:x));return {status:"recorded",project:clone(next)};
+ }
+ function resolveTask(request){return resolveProductionTask({...request,projects:read().data.projects,activeSnapshot:readSnapshot()});}
+ function followupAction(request,start){
+  const s=read(),p=s.data.projects.find(x=>x.id===request.projectId);if(!p)throw Error("Velg et prosjekt.");
+  const r=(start?startProductionFollowup:changeProductionFollowup)(p,{...request,at:now()});
+  if(r.status==="recorded")commit(s,s.data.projects.map(x=>x.id===p.id?r.project:x));
+  return r;
+ }
+ function overview(id){
+  const p=read().data.projects.find(x=>x.id===id);if(!p)throw Error("Velg et prosjekt.");
+  let activeSnapshot=null;try{activeSnapshot=readSnapshot();}catch{}
+  return buildProductionOverview(p,{activeSnapshot});
+ }
+ return {create,checkpoint,resolveTask,overview,startFollowup:r=>followupAction(r,true),changeFollowup:r=>followupAction(r,false),list:()=>clone(read().data.projects)};
+}
+export function mountProductionIndex({host,index,link=href=>href}){
+ const el=(tag,t)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n;};
+ const section=el("section");section.setAttribute("aria-label","AI-produksjonsregister");
+ const title=el("input");title.placeholder="Prosjektnavn";title.maxLength=100;title.setAttribute("aria-label","Prosjektnavn");
+ const select=el("select");select.setAttribute("aria-label","Registrert filmprosjekt");
+ const result=el("div"),status=el("p");status.setAttribute("aria-live","polite");
+ let busy=false;
+ async function writeAction(fn){
+  if(busy)return;
+  if(index.writeAvailable===false){status.textContent="Nettleseren støtter ikke sikker samtidig registerlagring. Historikken kan fortsatt leses.";return;}
+  busy=true;section.inert=true;section.setAttribute("aria-busy","true");
+  try{await fn();}catch(e){status.textContent=e.message;}finally{busy=false;section.inert=false;section.removeAttribute("aria-busy");}
+ }
+ function refresh(id){select.replaceChildren();for(const p of index.list()){const o=el("option",p.title+" · "+p.revisions.length+" kontrollpunkter");o.value=p.id;select.append(o);}if(id)select.value=id;}
+ function show(p){
+  const r=p.revisions.at(-1),s=r.snapshot;result.replaceChildren(el("h3",p.title+" · kontroll "+r.number),el("p",s.sources.length+" egne opptak · "+s.clips.length+" klipp · "+s.duration+" sekunder"),el("p",s.sceneLink.status==="exact-match"?"Lagret regisscene samsvarer med et brukt opptak.":"Ingen sikker kobling til aktiv regisscene."),el("p",s.mix?"Lagret lydmiks registrert. Dialogopptak er ikke kontrollert.":"Ingen lagret lydmiks."),el("p","Ingen endringer i originalprosjektet."));
+  for(const x of s.sources)result.append(el("p",x.label+" · "+x.takeId+" · "+x.duration+" s"));
+ }
+ const phaseLabels={foundation:"Tekniske problemer",story:"Manus og dramaturgi",shooting:"Regi, kamera og lys",editing:"Klipping",sound:"Lyd",delivery:"Visning og levering"};
+ function showPlan(p){
+  const r=buildProductionRevisionPlan(p);result.replaceChildren(el("h3","Revisjonsplan · "+p.title+" · kontroll "+r.revision),el("p",r.coverage.takeReviews.reviewed+" av "+r.coverage.takeReviews.total+" egne opptak med registrert innstillingsanalyse."));
+  for(const phase of r.phases){result.append(el("h3",phaseLabels[phase.id]));for(const t of r.tasks.filter(t=>t.phase===phase.id)){result.append(el("p",t.title+" · "+({technical:"Teknisk avvik",missing:"Mangler kontrollgrunnlag",creative:"Kreativt spørsmål"}[t.kind]||t.kind)+(t.scope!=="production"&&t.scope!=="timeline"?" · "+t.scope:"")));if(t.question)result.append(el("p",t.question));
+   const action=el("button","Åpne oppgave i verksted");action.type="button";action.className="action";action.onclick=()=>{try{const next=index.resolveTask({projectId:p.id,revision:r.revision,taskId:t.id});if(next.status!=="ready"){status.textContent=next.message;return;}location.assign(link(next.href));}catch(e){status.textContent=e.message;}};result.append(action);
+   const track=el("button","Følg opp oppgaven");track.type="button";track.onclick=()=>writeAction(async()=>{const next=await index.startFollowup({projectId:p.id,revision:r.revision,taskId:t.id});showPlan(next.project);status.textContent=next.status==="already-tracked"?"Funnkategorien følges allerede opp.":"Oppfølging registrert.";});result.append(track);
+  }}
+  const tracked=productionFollowupReport(p);
+  const states={"in-progress":"Påbegynt","ready-for-review":"Klar for kontroll","reviewed-by-user":"Vurdert av bruker"};
+  const assessments={"awaiting-checkpoint":"Avventer nytt kontrollpunkt","still-observed":"Fortsatt observert","not-observed-on-recheck":"Ikke observert ved ny kontroll","requires-review":"Krever videre vurdering"};
+  if(tracked.length)result.append(el("h3","Aktive og tidligere oppfølginger"));
+  for(const row of tracked){
+   const box=el("section");box.append(el("h4",row.title),el("p",states[row.status]+" · "+assessments[row.assessment]),el("p","Kontroll "+row.originRevision+" → "+row.currentRevision+" · funnkategori "+row.before+" → "+row.after));
+   for(const target of (row.status==="reviewed-by-user"?["in-progress"]:row.status==="in-progress"?["ready-for-review","reviewed-by-user"]:["in-progress","reviewed-by-user"])){
+    const b=el("button",states[target]);b.type="button";b.onclick=()=>writeAction(async()=>{const next=await index.changeFollowup({projectId:p.id,revision:r.revision,followupKey:row.key,status:target});showPlan(next.project);status.textContent="Oppfølgingsstatus lagret.";});box.append(b);
+   }
+   result.append(box);
+  }
+  for(const l of r.limitations)result.append(el("p",l));
+ }
+ function showOverview(id){
+  const o=index.overview(id),s=o.summary;
+  result.replaceChildren(el("h3","Produksjonsoversikt · "+o.title+" · kontroll "+o.revision),el("p",o.activeMatches?"Aktive lagrede data samsvarer med kontrollpunktet.":"Aktive data avviker eller kan ikke leses."));
+  const metrics=el("div");metrics.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;";
+  for(const [label,value] of [["Tekniske funnkategorier",s.technical],["Manglende kontrollgrunnlag",s.missing],["Kreative spørsmål",s.creative],["Påbegynt",s.inProgress],["Klar for kontroll",s.readyForReview],["Vurdert av bruker",s.reviewedByUser]]){
+   const m=el("div");m.style.cssText="padding:12px;background:#1b252f;border-radius:8px";m.append(el("strong",String(value)),el("p",label));metrics.append(m);
+  }
+  result.append(metrics,el("h3","Anbefalt neste oppgave"),el("p",o.next.title),el("p",o.next.reason));
+  if(o.next.type==="task"){
+   const b=el("button","Åpne anbefalt oppgave");b.type="button";b.className="action";b.onclick=()=>{try{const r=index.resolveTask({projectId:o.project,revision:o.revision,taskId:o.next.taskId});if(r.status!=="ready"){status.textContent=r.message;return;}location.assign(link(r.href));}catch(e){status.textContent=e.message;}};result.append(b);
+  }
+  const planButton=el("button","Vis alle revisjonsoppgaver");planButton.type="button";planButton.onclick=()=>{try{const p=index.list().find(x=>x.id===id);if(!p)throw Error("Velg et prosjekt.");showPlan(p);}catch(e){status.textContent=e.message;}};result.append(planButton,el("h3","Produksjonshistorikk"));
+  for(const h of o.history)result.append(el("p","Kontroll "+h.revision+" · "+h.takes+" opptak · "+h.clips+" klipp · "+h.duration+" s · "+h.technical+" tekniske · "+h.missing+" manglende · "+h.creative+" kreative"));
+  if(o.followups.length)result.append(el("h3","Oppfølgingshistorikk"));
+  const stateLabels={"in-progress":"Påbegynt","ready-for-review":"Klar for kontroll","reviewed-by-user":"Vurdert av bruker"};
+  for(const row of o.followups){result.append(el("h4",row.title));for(const e of row.events)result.append(el("p","Kontroll "+e.revision+" · "+stateLabels[e.status]+" · "+e.at));}
+  for(const l of o.limitations)result.append(el("p",l));
+ }
+ const button=(label,fn)=>{const b=el("button",label);b.type="button";b.className="action";b.onclick=async()=>{try{await fn();}catch(e){status.textContent=e.message;}};return b;};
+ section.append(el("h2","FilmMaker AI · Produksjonsregister"),el("p","Registrer et eksplisitt øyeblikksbilde av lagrede opptak, klipp og lydinnstillinger. Ingen automatisk flytting eller endring av prosjektdata."),title,button("Registrer filmprosjekt",()=>writeAction(async()=>{const p=await index.create(title.value);refresh(p.id);show(p);status.textContent="Filmprosjekt registrert.";})),select,button("Lagre produksjonskontroll",()=>writeAction(async()=>{const id=select.value,p=index.list().find(x=>x.id===id);if(!p)throw Error("Velg et prosjekt.");const r=await index.checkpoint(id,p.revisions.at(-1).number);refresh(r.project.id);show(r.project);status.textContent=r.status==="no-change"?"Ingen nye endringer.":"Produksjonskontroll lagret.";})),button("Vis prosjektkontroll",()=>{const p=index.list().find(x=>x.id===select.value);if(!p)throw Error("Velg et prosjekt.");show(p);}),button("Lag revisjonsplan",()=>{const p=index.list().find(x=>x.id===select.value);if(!p)throw Error("Velg et prosjekt.");showPlan(p);}),button("Vis produksjonsoversikt",()=>showOverview(select.value)),status,result);
+ select.addEventListener("change",()=>{result.replaceChildren();status.textContent="Velg Vis prosjektkontroll eller Lag revisjonsplan."});
+ host.append(section);try{refresh();}catch(e){status.textContent=e.message;}
+}
