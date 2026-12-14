@@ -22,3 +22,18 @@ function checks(emotionAt,blendEmotion){
  return results;
 }
 for(const r of checks(emotionAt,blendEmotion)){assert.ok(r.pass,r.name+": "+r.error);console.log("PASS "+r.name);}
+
+import {compileScene} from "../public/filmwork-director-timeline.mjs";
+import {directorRecipe,captureScene} from "../public/filmwork-director-capture.mjs";
+import {sampleScene} from "../public/filmwork-director-sample.mjs";
+import {facialPose} from "../public/filmwork-actor-face.mjs";
+function integrationChecks(compileScene,directorRecipe,captureScene,sampleScene,blendEmotion,facialPose){
+ const results=[],test=(name,fn)=>{try{fn();results.push({name,pass:true})}catch(e){results.push({name,pass:false,error:String(e)})}},eq=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error("mismatch "+JSON.stringify(a)+" != "+JSON.stringify(b))},ok=x=>{if(!x)throw Error("assertion")};
+ for(const [sample,index,role,direction] of [[1,0,"A","uneasy"],[1,1,"B","resolved"],[2,1,"A","curious"]]){
+  const scene=sampleScene(sample);scene.lines[index].direction=direction;const legacy=compileScene(scene),natural=compileScene({...scene,bodyPerformance:"natural"});const slot=natural.slots[index],at=slot.start+.3,key="emotion"+role;
+  test("actual sample "+sample+" "+role+" transition and retained direction",()=>{const a=directorRecipe(natural,at),b=directorRecipe(natural,slot.end+.25);eq(a[key].from,scene[role].direction);eq(a[key].to,direction);ok(a[key].weight>0&&a[key].weight<1);eq(b[key].to,direction);eq(b[key].weight,1);eq(directorRecipe(legacy,at)[key],null);eq(directorRecipe(natural,at,{animate:false})[key],null)});
+  test("actual sample "+sample+" "+role+" dialogue and camera preserved",()=>{for(let time=0;time<=natural.duration;time+=.05){const a=directorRecipe(legacy,time),b=directorRecipe(natural,time);eq(a.directorFrame,b.directorFrame);const fa=facialPose(scene[role].direction,"who",time,true),fb=blendEmotion(b[key],id=>facialPose(id,"who",time,true),scene[role].direction);eq(fb.slice(0,2),fa.slice(0,2));eq(fb[5],fa[5]);}eq(captureScene(natural.scene).scene.bodyPerformance,"natural");});
+ }
+ return results;
+}
+for(const r of integrationChecks(compileScene,directorRecipe,captureScene,sampleScene,blendEmotion,facialPose)){assert.ok(r.pass,r.name+": "+r.error);console.log("PASS "+r.name);}
