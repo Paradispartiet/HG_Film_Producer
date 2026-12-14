@@ -100,9 +100,9 @@ with sync_playwright() as p:
             expect(page.locator("#addTake")).to_be_enabled()
             page.locator("#addTake").click()
             assert page.evaluate("FilmWorkEditorInfo().clips.some(c=>c.source.startsWith('take-regi-'))")
-            page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+            page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
             page.goto(base+"editing-room.html?room=sound")
-            page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+            page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
             page.locator("#master").fill("70")
             assert page.evaluate("JSON.parse(localStorage.getItem('filmwork-sound-pilot-v1')).master")==.7
             page.goto(base+"production-studio.html")
@@ -129,7 +129,7 @@ with sync_playwright() as p:
             context=page.get_by_role("region",name="AI-revisjonsoppgave")
             expect(context).to_contain_text("AI testfilm · kontroll 1")
             expect(context).to_contain_text("Lydsynkronisering må kontrolleres før automatisk trimming")
-            page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+            page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
             assert page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")==originals
             context.get_by_role("link",name="Til produksjonsplanen").click()
             register=page.get_by_role("region",name="AI-produksjonsregister")
@@ -232,11 +232,13 @@ with sync_playwright() as p:
                 page.locator("#toEditor").click()
                 expect(page.locator("#addTake")).to_be_enabled()
                 page.locator("#addTake").click()
-                page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+                page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
                 assert parse_qs(urlparse(page.url).query)["workspace"]==[workspace]
                 assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).length",prefix+"filmwork-takes-v1")==1
                 page.get_by_role("link",name="Lydstudio",exact=True).first.click()
-                page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+                page.wait_for_url("**/editing-room.html?room=sound&workspace=*")
+                expect(page.locator("#roomTitle")).to_have_text("Lydstudio")
+                page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
                 page.locator("#master").fill(str(level))
                 assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).master",prefix+"filmwork-sound-pilot-v1")==level/100
                 page.get_by_role("link",name="Til dette prosjektets produksjon",exact=True).click()
