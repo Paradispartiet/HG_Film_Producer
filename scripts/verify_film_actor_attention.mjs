@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {eyePerformance,partnerGazeYaw} from "../public/filmwork-actor-eye-performance.mjs";
-import {conversationExpression} from "../public/filmwork-actor-conversation.mjs";
+import {conversationExpression,conversationBeats} from "../public/filmwork-actor-conversation.mjs";
 const a=[0,0,0];
 assert.equal(partnerGazeYaw(a,0,[0,0,2]),0);
 assert.equal(partnerGazeYaw(a,0,[2,0,2]),.24);
@@ -48,3 +48,32 @@ assert(eyePerformance({seconds:1.54,role:"A",id:"actor-02"}).blink>.99);
 assert(eyePerformance({seconds:1.54,role:"B",id:"actor-02"}).blink<.01);
 assert(eyePerformance({seconds:1,attention:1,targetYaw:.24}).yaw>eyePerformance({seconds:1,attention:0,targetYaw:.24}).yaw);
 console.log("PASS "+sampled+" deterministic eye samples, actor-specific blinks, partner geometry and bounded dialogue attention");
+
+const second={...slot,start:3,end:6,duration:3,role:"B",speechStart:3.25,speechEnd:5.6,text:"Jeg kommer."};
+const dialogue={scene,slots:[slot,second],duration:6};
+assert.equal(conversationBeats(dialogue.slots,0,"A").anticipate,0);
+assert(conversationBeats(dialogue.slots,.3,"A").anticipate>.5);
+assert.equal(conversationBeats(dialogue.slots,.3,"B").anticipate,0);
+assert.equal(conversationBeats(dialogue.slots,1,"B").react,0);
+assert(conversationBeats(dialogue.slots,2.6,"B").react>.9);
+assert(conversationBeats(dialogue.slots,3.2,"B").anticipate>.8);
+assert.equal(conversationBeats(dialogue.slots,5.8,"B").react,0);
+assert.deepEqual(conversationBeats([{...slot,text:" "}],2.6,"B"),{anticipate:0,react:0});
+assert.deepEqual(conversationBeats(dialogue.slots,NaN,"A"),{anticipate:0,react:0});
+let beatSamples=0;
+for(const role of ["A","B"]){
+ let previous=null;
+ for(let i=0;i<=720;i++){
+  const t=i/120,p=conversationExpression(dialogue,t,role);
+  assert.deepEqual(p,conversationExpression(dialogue,t,role));
+  for(const key of ["anticipate","react"]){
+   assert(p.beats[key]>=0&&p.beats[key]<=1);
+   if(previous)assert(Math.abs(p.beats[key]-previous.beats[key])<.075);
+  }
+  const s=dialogue.slots.find(s=>t>=s.speechStart&&t<s.speechEnd);
+  assert.equal(p.activity,s?(s.role===role?"speaking":"listening"):"rest");
+  assert(p.weights.every(v=>Number.isFinite(v)&&v>=0&&v<=1));
+  previous=p;beatSamples++;
+ }
+}
+console.log("PASS "+beatSamples+" dialogue anticipation and reaction timeline samples without altering speech windows");
