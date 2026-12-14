@@ -270,6 +270,35 @@ with sync_playwright() as p:
             assert page.evaluate("ks=>Object.fromEntries(ks.map(k=>[k,localStorage.getItem(k)]))",legacy_keys)==legacy
             assert errors==[],errors
             print("PASS: two isolated real film workspaces, task handoffs, reopening, legacy data unchanged")
+            portfolio_legacy=page.evaluate("localStorage.getItem('filmwork-portfolio-v1')")
+            for workspace,title in [(a,"Arkivert film A"),(b,"Arkivert film B")]:
+                prefix="filmwork-workspace:"+workspace+":"
+                page.goto(base+"editing-room.html?room=cinema&workspace="+workspace)
+                page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+                expect(page.locator("#deliverFilm")).to_be_hidden()
+                page.locator("#play").click()
+                expect(page.locator("#deliverFilm")).to_be_visible(timeout=60000)
+                page.locator("#deliverFilm").click()
+                page.wait_for_url("**/studio-portfolio.html?brief=free-film&workspace=*")
+                assert parse_qs(urlparse(page.url).query)["workspace"]==[workspace]
+                page.locator("#title").fill(title)
+                expect(page.locator("#deliver")).to_be_enabled()
+                page.locator("#deliver").click()
+                expect(page.locator("#filmTitle")).to_have_text(title,timeout=20000)
+                assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).length",prefix+"filmwork-portfolio-v1")==1
+                page.locator("#watch").click()
+                page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+                expect(page.locator("#roomTitle")).to_have_text(title)
+                assert parse_qs(urlparse(page.url).query)["workspace"]==[workspace]
+                expect(page.locator("#deliverFilm")).to_be_hidden()
+                page.get_by_role("link",name="Til porteføljen",exact=True).click()
+                page.wait_for_url("**/studio-portfolio.html?workspace=*")
+                page.locator("#filmsTab").click()
+                expect(page.locator("#filmTitle")).to_have_text(title)
+            assert page.evaluate("ids=>ids.map(id=>JSON.parse(localStorage.getItem('filmwork-workspace:'+id+':filmwork-portfolio-v1'))[0].mix.master)",workspaces)==[.4,.8]
+            assert page.evaluate("localStorage.getItem('filmwork-portfolio-v1')")==portfolio_legacy
+            assert errors==[],errors
+            print("PASS: actual cinema screening, private scoped portfolio delivery and archived playback for two film projects")
         except Exception:
             page.screenshot(path=str(out/"failure.png"))
             (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text() if page.locator("#status").count() else ""},ensure_ascii=False))
