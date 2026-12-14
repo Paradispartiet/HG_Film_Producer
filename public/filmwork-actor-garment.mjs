@@ -22,6 +22,36 @@ function copyUV(source,g,vertices){
  const uv=source.getAttribute("uv");if(!uv)throw Error("Missing garment UV");
  const arr=new Float32Array(vertices.length*2);vertices.forEach((v,i)=>{arr[i*2]=uv.getX(v);arr[i*2+1]=uv.getY(v);});g.setAttribute("uv",new THREE.BufferAttribute(arr,2));
 }
+// Correct the interpolation cross-term of linear blend skinning along the
+// independently resampled collar seam. Every frame starts from the bind shape.
+function collarFit(top,ring,collar){
+ const pos=ring.geometry.getAttribute("position"),base=new Float32Array(collar.positions),topPos=top.geometry.getAttribute("position");
+ const V=()=>new THREE.Vector3(),a=V(),b=V(),target=V(),actual=V(),delta=V(),origin=V(),x=V(),y=V(),z=V(),corrected=V(),matrix=new THREE.Matrix3();
+ const posed=new Map(),getAnchor=i=>{if(!posed.has(i))posed.set(i,top.applyBoneTransform(i,V().fromBufferAttribute(topPos,i)));return posed.get(i);};
+ return ()=>{
+  posed.clear();pos.array.set(base);let maxBefore=0,maxAfter=0,correctedRows=0,limited=0,singular=0;
+  for(const {start,a:ia,b:ib,t} of collar.attachments){
+   a.copy(getAnchor(ia));b.copy(getAnchor(ib));target.copy(a).lerp(b,t);
+   actual.fromArray(base,start*3);ring.applyBoneTransform(start,actual);delta.copy(target).sub(actual);maxBefore=Math.max(maxBefore,delta.length());
+   if(delta.length()>1e-8){
+    ring.applyBoneTransform(start,origin.set(0,0,0));
+    ring.applyBoneTransform(start,x.set(1,0,0)).sub(origin);
+    ring.applyBoneTransform(start,y.set(0,1,0)).sub(origin);
+    ring.applyBoneTransform(start,z.set(0,0,1)).sub(origin);
+    matrix.set(x.x,y.x,z.x,x.y,y.y,z.y,x.z,y.z,z.z);
+    if(Math.abs(matrix.determinant())>1e-7){
+     corrected.copy(delta).applyMatrix3(matrix.invert());
+     if(corrected.length()>.012){corrected.setLength(.012);limited++;}
+     for(let r=0;r<4;r++){const i=start+r,fade=[1,1,.65,.35][r];pos.setXYZ(i,base[i*3]+corrected.x*fade,base[i*3+1]+corrected.y*fade,base[i*3+2]+corrected.z*fade);}
+     correctedRows++;
+    }else singular++;
+   }
+   actual.fromBufferAttribute(pos,start);ring.applyBoneTransform(start,actual);maxAfter=Math.max(maxAfter,actual.distanceTo(target));
+  }
+  pos.needsUpdate=true;ring.geometry.computeVertexNormals();
+  return {method:"pose-space-seam-alignment-v1",samples:collar.attachments.length,correctedRows,limited,singular,maxBefore,maxAfter};
+ };
+}
 export function prepareCandidateTops(mesh,indices){
  const source=mesh.geometry,p=source.getAttribute("position"),n=source.getAttribute("normal"),j=source.getAttribute("skinIndex"),w=source.getAttribute("skinWeight");
  const items=new Map(),bones=mesh.skeleton.bones.map(b=>b.name);
@@ -32,12 +62,12 @@ export function prepareCandidateTops(mesh,indices){
   const collar=independentCollar(d,{joint:(i,k)=>j.getComponent(i,k),weight:(i,k)=>w.getComponent(i,k)});
   copyUV(source,g,d.vertices);g.setIndex(collar.baseIndices);g.userData.garmentDetail={...d.detail,independentCollar:collar.info};g.computeVertexNormals();const m=new THREE.MeshPhysicalMaterial({roughness:d.roughness,metalness:0,vertexColors:true,side:THREE.DoubleSide});m.userData.baseRoughness=d.roughness;
   const top=new THREE.SkinnedMesh(g,m);top.name="FilmWork.top."+style.id;top.bind(mesh.skeleton,mesh.bindMatrix.clone());top.frustumCulled=false;top.visible=false;top.castShadow=true;top.receiveShadow=true;
-  if(collar.indices.length){const cg=new THREE.BufferGeometry();for(const [name,data,size] of [["position",collar.positions,3],["normal",collar.normals,3],["color",collar.colors,3],["skinWeight",collar.skinWeight,4],["uv",collar.uv,2]])cg.setAttribute(name,new THREE.Float32BufferAttribute(data,size));cg.setAttribute("skinIndex",new THREE.Uint16BufferAttribute(collar.skinIndex,4));cg.setIndex(collar.indices);cg.computeVertexNormals();const ring=new THREE.SkinnedMesh(cg,m);ring.name="FilmWork.collar."+style.id;ring.bind(mesh.skeleton,mesh.bindMatrix.clone());ring.frustumCulled=false;ring.castShadow=true;ring.receiveShadow=true;top.add(ring);}
+  if(collar.indices.length){const cg=new THREE.BufferGeometry();for(const [name,data,size] of [["position",collar.positions,3],["normal",collar.normals,3],["color",collar.colors,3],["skinWeight",collar.skinWeight,4],["uv",collar.uv,2]])cg.setAttribute(name,new THREE.Float32BufferAttribute(data,size));cg.setAttribute("skinIndex",new THREE.Uint16BufferAttribute(collar.skinIndex,4));cg.setIndex(collar.indices);cg.computeVertexNormals();const ring=new THREE.SkinnedMesh(cg,m);ring.name="FilmWork.collar."+style.id;ring.bind(mesh.skeleton,mesh.bindMatrix.clone());ring.frustumCulled=false;ring.castShadow=true;ring.receiveShadow=true;top.add(ring);top.userData.fitCollar=collarFit(top,ring,collar);}
   mesh.add(top);items.set(style.id,top);
  }
  let selected="surface",palette="charcoal",appearance=null;const apply=appearanceController(items,"top");
  function sync(mode="clean"){for(const [id,top] of items)top.visible=mode==="clean"&&id===selected;for(const group of source.groups)if(group.fwTop)group.materialIndex=mode==="clean"&&selected!=="surface"?(group.fwTop==="exposed"?0:group.fwTop==="waistband"?2:1):1;}
- return {set(style,color,mode,override="inherit",material="inherit"){selected=topStyle(style).id;palette=fabricFor(color).id;apply(palette,override,material);appearance=garmentAppearance("top",palette,override,material,items.get(selected)?.material.userData.baseRoughness??.88);if(Array.isArray(mesh.material)&&mesh.material[1]?.color)mesh.material[1].color.setHex(mode==="clean"&&selected!=="surface"?appearance.hex:fabricFor(palette).top);sync(mode);},sync,info:()=>({style:selected,color:palette,appearance,lightResponse:appearance?fabricLightResponse(appearance.material):null,triangles:(items.get(selected)?.geometry.index.count||0)/3,detail:items.get(selected)?.geometry.userData.garmentDetail||null,underlayTriangles:(source.groups.find(g=>g.fwTop==="core")?.count||0)/3,waistbandTriangles:(source.groups.find(g=>g.fwTop==="waistband")?.count||0)/3,recoveredWaistTriangles:source.groups.find(g=>g.fwTop==="waistband")?.fwRecovered||0,recoveredShoulderTriangles:source.groups.find(g=>g.fwTop==="core")?.fwShoulder||0,method:"independent-skinned-upper-shell-v3"})};
+ return {fitPose(){const top=items.get(selected);if(top?.visible&&top.userData.fitCollar)top.userData.collarFit=top.userData.fitCollar();},set(style,color,mode,override="inherit",material="inherit"){selected=topStyle(style).id;palette=fabricFor(color).id;apply(palette,override,material);appearance=garmentAppearance("top",palette,override,material,items.get(selected)?.material.userData.baseRoughness??.88);if(Array.isArray(mesh.material)&&mesh.material[1]?.color)mesh.material[1].color.setHex(mode==="clean"&&selected!=="surface"?appearance.hex:fabricFor(palette).top);sync(mode);},sync,info:()=>({style:selected,color:palette,appearance,lightResponse:appearance?fabricLightResponse(appearance.material):null,triangles:(items.get(selected)?.geometry.index.count||0)/3,detail:items.get(selected)?.geometry.userData.garmentDetail||null,collarFit:items.get(selected)?.userData.collarFit||null,underlayTriangles:(source.groups.find(g=>g.fwTop==="core")?.count||0)/3,waistbandTriangles:(source.groups.find(g=>g.fwTop==="waistband")?.count||0)/3,recoveredWaistTriangles:source.groups.find(g=>g.fwTop==="waistband")?.fwRecovered||0,recoveredShoulderTriangles:source.groups.find(g=>g.fwTop==="core")?.fwShoulder||0,method:"independent-skinned-upper-shell-v3"})};
 }
 
 export function prepareCandidateLower(mesh,indices,kind){
