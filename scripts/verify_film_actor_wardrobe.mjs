@@ -7,7 +7,7 @@ import {garmentAppearance,garmentTexture,fabricLightResponse,GARMENT_COLORS,GARM
 import {garmentMesh,tailoredOffset,upperCoverage,TOP_STYLES,lowerGarmentMesh,TROUSER_STYLES,SHOE_STYLES} from "../public/filmwork-actor-garment-data.mjs";
 import {beardRegions,beardMesh,beardDetail,stubbleMask,stubbleDensity,stubbleCoverage,layeredStubbleCoverage,STUBBLE_LOOK,BEARD_STYLES} from "../public/filmwork-actor-beard-data.mjs";
 import {hairMesh,scalpFit,scalpContour,sourceScalp,sourceFittedHair,layeredHair,featheredHair,sculptedHair,crownRelief,hairEdgeCoverage,HAIR_EDGE,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
-import {expressionDeltas,expressionNormalDeltas,expressionWeights,EXPRESSIONS,directedExpression,cornerArticulation,cornerMix,CORNER_CHANNELS,smileCheekArticulation,smileCheekMix,SMILE_CHEEK_CHANNEL} from "../public/filmwork-actor-expression-data.mjs";
+import {expressionDeltas,expressionNormalDeltas,expressionWeights,EXPRESSIONS,directedExpression,cornerArticulation,cornerMix,CORNER_CHANNELS,smileCheekArticulation,smileCheekMix,SMILE_CHEEK_CHANNEL,speechExpressionCorrection,speechCorrectionMix,SPEECH_CORRECTION_CHANNELS} from "../public/filmwork-actor-expression-data.mjs";
 import {lidDeltas,eyePerformance} from "../public/filmwork-actor-eye-performance.mjs";
 import {eyeGeometry} from "../public/filmwork-actor-eye-data.mjs";
 import {skinResponse,skinMaterialField} from "../public/filmwork-actor-skin-material-data.mjs";
@@ -186,6 +186,28 @@ for(const id of ["actor-02","actor-03"]){
  }
  const cheekNormals=expressionNormalDeltas({...normalInput,values:smileCheek.values});
  assert(cheekNormals.affected>0&&cheekNormals.max<=.4+1e-9);
+ const releaseInput={...cornerInput,fields:expression.values,landmarks:corners.landmarks};
+ const release=speechExpressionCorrection(releaseInput);
+ assert.deepEqual(release,speechExpressionCorrection(releaseInput));
+ for(let k=0;k<2;k++){
+  assert(release.affected[k]>0&&release.max[k]<=expression.max[k]+1e-8);
+  const normal=expressionNormalDeltas({...normalInput,values:release.values[k]});
+  assert(normal.affected>0&&normal.max<=.4+1e-9);
+  let before=0,after=0,anchorReduction=0;
+  for(let i=0;i<pos.count;i++){
+   const d=release.values[k].subarray(i*3,i*3+3),base=expression.values[k].subarray(i*3,i*3+3);
+   assert(d.every(Number.isFinite));
+   if(d.some(x=>x!==0))assert(i<=14516&&retainedVertices.has(i));
+   for(let j=0;j<3;j++){
+    assert(d[j]*base[j]<=1e-12&&Math.abs(d[j])<=Math.abs(base[j])+1e-9);
+    const v=base[j]+.78*d[j];assert(Math.abs(v)<=Math.abs(base[j])+1e-9);
+    before+=base[j]**2;after+=v*v;
+    if(speechAnchors.has(i))anchorReduction+=base[j]**2-v*v;
+   }
+  }
+  assert(after<before&&anchorReduction>0,{id,k,before,after,anchorReduction});
+  console.log("PASS",id,"local speech release",k,"field energy ratio",after/before,"affected",release.affected[k]);
+ }
  console.log("PASS",id,"smile cheek",smileCheek.sides,smileCheek.sideLift,smileCheek.max);
  console.log("PASS",id,"independent mouth corner articulation",corners.affected,corners.landmarks);
  console.log("PASS",id,"expression normal vertices",normalCounts);
@@ -358,3 +380,16 @@ for(let a=0;a<=20;a++)for(let b=0;b<=20;b++)for(let j=0;j<=20;j++){
  cheekSamples++;
 }
 console.log("PASS "+cheekSamples+" independent cheek and jaw mixing states");
+
+assert.equal(SPEECH_CORRECTION_CHANNELS.length,2);
+assert.deepEqual(speechCorrectionMix([1,1]),[0,0]);
+assert.deepEqual(speechCorrectionMix([1,1],{round:1,press:1}),[.78,.78]);
+let releaseSamples=0;
+for(let a=0;a<=10;a++)for(let b=0;b<=10;b++)for(let r=0;r<=10;r++)for(let p=0;p<=10;p++){
+ const w=[a/10,b/10],round=r/10,press=p/10,v=speechCorrectionMix(w,{round,press});
+ assert(v.every((x,k)=>Number.isFinite(x)&&x>=0&&x<=w[k]*.78+1e-12));
+ assert.deepEqual(v,speechCorrectionMix(w,{round:press,press:round}));
+ if(r){const q=speechCorrectionMix(w,{round:(r-1)/10,press});assert(v.every((x,k)=>x>=q[k]-1e-12&&x-q[k]<=.078001));}
+ releaseSamples++;
+}
+console.log("PASS "+releaseSamples+" local speech and expression release combinations");
