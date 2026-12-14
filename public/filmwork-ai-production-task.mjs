@@ -31,12 +31,12 @@ export function readTaskRequest(search){
  if(!projectId||projectId.length>128||!/^review-[1-9][0-9]*$/.test(taskId||"")||!/^([1-9][0-9]*)$/.test(raw||"")||!Number.isSafeInteger(Number(raw)))return {invalid:true};
  return {projectId,taskId,revision:Number(raw)};
 }
-export function mountTaskContext({host,request,resolve}){
+export function mountTaskContext({host,request,resolve,backHref="./production-studio.html"}){
  if(!request)return null;
  const el=(tag,t)=>{const n=document.createElement(tag);n.textContent=t;return n;};
  const section=document.createElement("section");section.setAttribute("aria-label","AI-revisjonsoppgave");section.className="muted";
  const details=document.createElement("div");
- const back=el("a","Til produksjonsplanen");back.href="./production-studio.html";
+ const back=el("a","Til produksjonsplanen");back.href=backHref;
  function refresh(){
   let r;try{r=request.invalid?reject("Ugyldig oppgavereferanse."):resolve(request);}catch{r=reject("Produksjonsgrunnlaget kan ikke kontrolleres.");}
   details.replaceChildren(el("p",r.status==="ready"?r.project+" · kontroll "+r.revision:"Oppgaven er ikke aktiv"),el("h3",r.status==="ready"?r.task.title:r.message));
