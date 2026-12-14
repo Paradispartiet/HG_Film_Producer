@@ -39,9 +39,43 @@ export function openDialogueLibrary(factory=globalThis.indexedDB){
     tx.oncomplete=()=>ok(requests.map(r=>r.result));
     tx.onabort=()=>fail(tx.error||Error("Lagring avbrutt."));
    });
+   // Preflight every key inside the SAME exclusive readwrite transaction.
+   // Do not issue any writes until all keys are known to be absent.
+   function insertBatch(entries){
+    return new Promise((ok,fail)=>{
+     let tx,store,failure=null,remaining=entries.length,results=[];
+     const conflict=()=>Object.assign(Error("Key already exists in the object store"),{name:"ConstraintError"});
+     if(new Set(entries.map(([k])=>k)).size!==entries.length){fail(conflict());return;}
+     if(!entries.length){ok([]);return;}
+     try{tx=db.transaction("projects","readwrite");store=tx.objectStore("projects");}catch(e){fail(e);return;}
+     const abort=e=>{if(!failure)failure=e;try{tx.abort();}catch{}};
+     tx.onabort=()=>fail(failure||tx.error||Error("Lagring avbrutt."));
+     tx.onerror=e=>{e.preventDefault();abort(e.target?.error||Error("Lagring avbrutt."));};
+     tx.oncomplete=()=>{if(failure)fail(failure);else ok(results.map(r=>r.result));};
+     function watch(request,success){
+      request.onerror=e=>{e.preventDefault();e.stopPropagation();abort(request.error||Error("Lagring avbrutt."));};
+      request.onsuccess=()=>{if(failure)return;try{success(request.result);}catch(e){abort(e);}};
+     }
+     try{
+      for(const [key] of entries){
+       watch(store.count(key),count=>{
+        if(count!==0){abort(conflict());return;}
+        if(--remaining!==0)return;
+        // Sequential callbacks keep the transaction active in Safari/WebKit.
+        function write(i){
+         if(i===entries.length)return;
+         const [k,v]=entries[i],req=store.add(v,k);results.push(req);
+         watch(req,()=>write(i+1));
+        }
+        write(0);
+       });
+      }
+     }catch(e){abort(e);}
+    });
+   }
    resolve({read:async k=>decodeLibraryEntry(await run("readonly",s=>s.get(k))),save:async(k,v)=>{const encoded=await encodeLibraryEntry(v);return run("readwrite",s=>s.put(encoded,k));},remove:k=>run("readwrite",s=>s.delete(k)),
     readMany:async keys=>(await batch("readonly",s=>keys.map(k=>s.get(k)))).map(decodeLibraryEntry),
-    addMany:async entries=>{const clean=await Promise.all(entries.map(async([k,v])=>[k,await encodeLibraryEntry(v)]));return batch("readwrite",s=>clean.map(([k,v])=>s.add(v,k)));},
+    addMany:async entries=>{const clean=await Promise.all(entries.map(async([k,v])=>[k,await encodeLibraryEntry(v)]));return insertBatch(clean);},
     removeMany:keys=>batch("readwrite",s=>keys.map(k=>s.delete(k))),
     close:()=>db.close()});
   };
