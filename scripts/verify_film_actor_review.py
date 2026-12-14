@@ -115,6 +115,14 @@ with sync_playwright() as p:
                 assert abs(rounded["expression"]["speechCorrection"]["weights"][0]-.78*.85)<1e-6
                 assert rounded["expression"]["weights"][0]==1
                 page.screenshot(path=str(out/f"{id}-smile-rounded-speech.png"))
+                page.locator("#viseme").select_option("closed")
+                closed=page.evaluate("FilmWorkActorReviewInfo()")
+                assert abs(closed["viseme"]["weights"][2]-.8)<1e-6
+                assert abs(closed["expression"]["articulation"]["weights"][0]-.0848)<1e-6
+                assert closed["expression"]["weights"][0]==1
+                assert abs(closed["expression"]["smileCheek"]["weight"]-1)<1e-6
+                assert abs(closed["expression"]["speechCorrection"]["weights"][0]-.624)<1e-6
+                page.screenshot(path=str(out/f"{id}-smile-pressed-speech.png"))
                 page.locator("#viseme").select_option("rest")
                 assert abs(page.evaluate("FilmWorkActorReviewInfo().expression.articulation.weights[0]")-full)<1e-6
                 assert page.evaluate("FilmWorkActorReviewInfo().expression.speechCorrection.weights")==[0,0]
