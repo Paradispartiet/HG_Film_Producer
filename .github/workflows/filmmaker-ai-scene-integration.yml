@@ -1,16 +1,16 @@
 name: FilmMaker AI scene integration
 on:
   push:
-    branches: [filmmaker-ai-3-3-scene-integration]
+    branches: [filmmaker-ai-3-3-scene-integration, filmmaker-ai-4-ci-continuity, filmwork-5-immersive-lighting]
   pull_request:
-    branches: [filmwork-5-immersive-lighting]
+    branches: [filmwork-5-immersive-lighting, main]
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   model:
-    if: github.event_name != 'pull_request' || github.head_ref == 'filmmaker-ai-3-3-scene-integration'
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && (github.base_ref == 'filmwork-5-immersive-lighting' || github.head_ref == 'filmwork-5-immersive-lighting'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +19,7 @@ jobs:
           node-version: '22'
       - run: node --test scripts/verify_film_ai_scene_bridge.test.mjs scripts/verify_film_ai_scene_journal.test.mjs scripts/verify_film_ai_production_index.test.mjs
   host-regression:
-    if: github.event_name != 'pull_request' || github.head_ref == 'filmmaker-ai-3-3-scene-integration'
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && (github.base_ref == 'filmwork-5-immersive-lighting' || github.head_ref == 'filmwork-5-immersive-lighting'))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
