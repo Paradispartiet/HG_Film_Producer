@@ -15,17 +15,18 @@ export function partnerGazeYaw(position,rotation,target){
  // The eyes cannot look behind the head; full turns belong to the body rig.
  return Math.abs(local)>Math.PI/2?0:clamp(local,-.24,.24);
 }
-export function eyePerformance({seconds=0,role="A",id="actor-02",direction="neutral",speaking=false,animate=true,attention=0,targetYaw=0}={}){
+export function eyePerformance({seconds=0,role="A",id="actor-02",direction="neutral",speaking=false,animate=true,attention=0,targetYaw=0,embodiment=null}={}){
  const t=clamp(seconds,0,480),offset=(role==="B"?.83:0)+(id==="actor-03"?.42:0);
  if(!animate)return {yaw:0,pitch:0,blink:0};
  const directionBias={neutral:0,guarded:-.045,curious:.06,uneasy:-.085,resolved:0}[direction]??0;
  const focus=clamp(attention,0,1),target=clamp(targetYaw,-.24,.24);
  // A subtle drifting baseline and eased, intermittent focus toward the partner.
  const glance=smooth((Math.sin((t+offset)*1.37)+.55)/1.35);
- const contact=focus*(.60+.40*glance);
+ const openness=clamp(embodiment?.openness,0,1),tension=clamp(embodiment?.tension,0,1),concern=clamp(embodiment?.concern,0,1),engagement=clamp(embodiment?.engagement,0,1);
+ const contact=clamp(focus*(.60+.40*glance)+engagement*(.16*openness-.18*concern),0,1);
  const idleYaw=directionBias+Math.sin((t+offset)*1.21)*.045;
  const yaw=clamp(idleYaw*(1-contact)+target*contact,-.24,.24);
- const pitch=clamp(Math.sin((t+offset)*.85)*(.035-.015*contact)+(direction==="uneasy"?-.045:0),-.13,.13);
+ const pitch=clamp(Math.sin((t+offset)*.85)*(.035-.015*contact)+(direction==="uneasy"?-.045:0)+engagement*(.025*openness-.035*concern-.012*tension),-.13,.13);
  const intervals=cadence[id]??cadence["actor-02"];
  let center=1.54+offset,blink=0,index=0;
  // Actor- and role-specific intervals; deterministic when seeking backwards.
