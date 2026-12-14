@@ -372,6 +372,25 @@ with sync_playwright() as p:
             expect(page.locator("#deliverFilm")).to_be_hidden()
             assert errors==[],errors
             print("PASS: imported WAV, actual local dialog save, portable backup with audio, restored playback metadata and fresh screening")
+            transaction_check=page.evaluate("""async()=>{
+                const {openDialogueLibrary}=await import('./filmwork-director-dialogue-library.mjs');
+                const db=await openDialogueLibrary(),prefix='integration-test-'+crypto.randomUUID();
+                const first=prefix+'-1',second=prefix+'-2',third=prefix+'-3';
+                const row=name=>({A:{blob:new Blob(['synthetic fixture'],{type:'audio/wav'}),name,offset:0,level:.8,mute:false}});
+                try{
+                    await db.addMany([[second,row('Existing')]]);
+                    let rejected=false;
+                    try{await db.addMany([[first,row('New')],[second,row('Collision')],[third,row('New')]]);}catch(e){rejected=e.name==='ConstraintError';}
+                    const result=await db.readMany([first,second,third]);
+                    const rolledBack=rejected&&result[0]===undefined&&result[1]?.A.name==='Existing'&&result[2]===undefined;
+                    await db.addMany([[first,row('First')],[third,row('Third')]]);
+                    const after=await db.readMany([first,third]);
+                    return {rolledBack,successful:after.map(r=>r.A.name).join(',')==='First,Third'};
+                }finally{await db.removeMany([first,second,third]);db.close();}
+            }""")
+            assert transaction_check=={"rolledBack":True,"successful":True},transaction_check
+            assert errors==[],errors
+            print("PASS: IndexedDB batch insert is atomic on late duplicate and preserves existing recording")
         except Exception:
             page.screenshot(path=str(out/"failure.png"))
             (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text() if page.locator("#status").count() else ""},ensure_ascii=False))
