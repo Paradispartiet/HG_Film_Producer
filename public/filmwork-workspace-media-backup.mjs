@@ -42,8 +42,9 @@ export async function exportPortableBackup({context,models,includeDialogue=false
  const {backup}=parseWorkspaceBackup(recipes,models),entries=[];let bytes=0,db;
  try{
   db=await openLibrary();
-  for(const [filmId,clips] of targets(backup,models)){
-   const saved=await db.read(dialogueKey(clips,filmId,context.id));if(!saved||!Object.keys(saved).length)continue;
+  const selected=[...targets(backup,models)],snapshots=await db.readMany(selected.map(([filmId,clips])=>dialogueKey(clips,filmId,context.id)));
+  for(let i=0;i<selected.length;i++){
+   const [filmId]=selected[i],saved=snapshots[i];if(!saved||!Object.keys(saved).length)continue;
    const roles={};
    for(const [role,v] of Object.entries(libraryEntry(saved))){
     bytes+=v.blob.size;if(bytes>MEDIA_BYTES_LIMIT)throw Error("Dialogkopien overstiger 20 MiB. Lag en kopi uten dialog.");
@@ -58,17 +59,16 @@ export async function exportPortableBackup({context,models,includeDialogue=false
 export async function restorePortableBackup({raw,storage,models,locks,makeId,openLibrary}){
  const parsed=parsePortableBackup(raw,models);
  const stageMedia=parsed.dialogue.length?async id=>{
-  const written=[];let db;
-  const cleanup=async connection=>{for(const k of written)try{await connection.remove(k);}catch{}};
+  const entries=parsed.dialogue.map(e=>[dialogueKey(e.clips,e.filmId,id),e.roles]),keys=entries.map(([key])=>key);
+  let db;
   try{
    db=await openLibrary();
-   for(const e of parsed.dialogue){
-    const key=dialogueKey(e.clips,e.filmId,id),old=await db.read(key);
-    if(old!==undefined&&old!==null)throw Error("Dialog for den nye prosjekt-ID-en finnes allerede.");
-    await db.save(key,e.roles);written.push(key);
-   }
-  }catch(e){if(db)await cleanup(db);throw e;}finally{db?.close();}
-  return async()=>{const connection=await openLibrary();try{await cleanup(connection);}finally{connection.close();}};
+   await db.addMany(entries);
+  }catch(e){
+   if(e?.name==="ConstraintError")throw Error("Dialog for den nye prosjekt-ID-en finnes allerede.");
+   throw e;
+  }finally{db?.close();}
+  return async()=>{const connection=await openLibrary();try{await connection.removeMany(keys);}finally{connection.close();}};
  }:undefined;
  const r=await restoreWorkspaceBackup({raw:parsed.recipeRaw,storage,models,locks,makeId,stageMedia});
  return {...r,summary:parsed.summary};
