@@ -149,6 +149,19 @@ for(const id of ["actor-02","actor-03"]){
  const corners=cornerArticulation(cornerInput);
  assert.equal(corners.values.length,2);assert.deepEqual(corners,cornerArticulation(cornerInput));
  assert.equal(corners.landmarks.length,2);
+ assert.equal(corners.profile,"active-anterior-anchors-v2");
+ assert.equal(corners.lipLandmarks.length,2);
+ for(const [k,l] of corners.lipLandmarks.entries()){
+  assert(l.anchors.length===5&&l.center[0]*l.sign>0);
+  assert(l.center[2]>corners.landmarks[k].center[2]+.005);
+  for(const i of l.anchors){
+   const a=MOUTH_DELTAS.find(row=>row[0]===i);
+   assert(a&&Math.hypot(...a.slice(1,4))>=.0005&&retainedVertices.has(i));
+  }
+  assert(l.anchors.reduce((n,i)=>n+corners.values[0][i*3+1],0)/5>.002);
+  assert(l.anchors.reduce((n,i)=>n-corners.values[1][i*3+1],0)/5>.0015);
+ }
+ console.log("PASS",id,"active anterior lip landmarks",corners.lipLandmarks);
  for(const l of corners.landmarks){
   assert(l.center[0]*l.sign>0&&l.anchors.length>=4);
   assert(l.anchors.every(i=>retainedVertices.has(i)));
