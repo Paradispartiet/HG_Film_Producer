@@ -22,3 +22,10 @@ export function garmentTexture(id){
  }
  return {size,data};
 }
+
+// Separate fibre sheen from the broad dielectric reflection. No metallic fabric.
+export function fabricLightResponse(id){
+ const key=garmentMaterial(id).id;
+ const p={inherit:[.08,.85,.38],cotton:[.16,.83,.32],wool:[.30,.91,.23],denim:[.13,.82,.29],leather:[.015,.52,.65],satin:[.38,.36,.49]}[key];
+ return {sheen:p[0],sheenRoughness:p[1],specularIntensity:p[2]};
+}
