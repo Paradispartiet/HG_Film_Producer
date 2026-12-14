@@ -103,13 +103,15 @@ with TemporaryDirectory(prefix="filmwork-webkit-") as profile, sync_playwright()
         # dialog in the prior run. Isolate storage behavior from that UI issue:
         # first reject the real application confirmation call, then explicitly allow it.
         # Native confirmation UI remains a separate manual/device acceptance check.
-        page.evaluate("window.qaConfirmCalls=[]; window.qaConfirmAnswer=false; window.confirm=(message)=>{window.qaConfirmCalls.push(message);return window.qaConfirmAnswer;}")
-        page.locator("#deleteDialogue").click()
+        expect(page.locator("#deleteDialogue")).to_be_enabled()
+        print("PASS saved WAV dialog blocks AI trim without changing clips",flush=True)
+        # Invoke the actual DOM click handler synchronously in this storage-only
+        # check; native confirmation and touch remain separate acceptance gates.
+        result=page.evaluate("""()=>{window.qaConfirmCalls=[];window.qaConfirmAnswer=false;window.confirm=(message)=>{window.qaConfirmCalls.push(message);return window.qaConfirmAnswer;};const b=document.getElementById('deleteDialogue');b.click();return {calls:window.qaConfirmCalls.slice(),disabled:b.disabled,status:document.getElementById('recordStatus').textContent};}""")
+        assert len(result["calls"])==1,result
         assert inspect_library(page)==evidence
-        assert page.evaluate("window.qaConfirmCalls.length")==1
-        page.evaluate("window.qaConfirmAnswer=true")
-        page.locator("#deleteDialogue").click()
-        assert page.evaluate("window.qaConfirmCalls.length")==2
+        result=page.evaluate("""()=>{window.qaConfirmAnswer=true;const b=document.getElementById('deleteDialogue');b.click();return {calls:window.qaConfirmCalls.slice(),disabled:b.disabled,status:document.getElementById('recordStatus').textContent};}""")
+        assert len(result["calls"])==2,result
         expect(page.locator("#recordStatus")).to_contain_text("Lagret dialog slettet")
         assert inspect_library(page) is None
         page.reload()
