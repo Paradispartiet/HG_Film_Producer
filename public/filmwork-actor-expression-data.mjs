@@ -120,3 +120,31 @@ export function cornerMix(weights,{jaw=0,round=0,spread=0,press=0}={}){
  const down=drop*(1-lift*.5)*Math.max(.13,gain);
  return [cap(up),cap(down)];
 }
+
+// RC23.2: lift the cheek mass along the line between the mouth corner and
+// lower orbital region. Separate from the lips, jaw, and blink channels.
+export const SMILE_CHEEK_CHANNEL="smileCheekLift";
+export function smileCheekArticulation({count,position,retained,centers,landmarks}){
+ if(count!==21833||!retained||centers?.length!==2||landmarks?.length!==2)throw Error("Unverified smile cheek topology");
+ const anchors=new Set(MOUTH_DELTAS.map(([i])=>i)),values=new Float32Array(count*3),sides=[0,0],sideLift=[0,0];
+ let affected=0,max=0;
+ for(let i=0;i<=14516;i++){
+  if(!retained.has(i)||anchors.has(i))continue;
+  const x=position(i,0),y=position(i,1),z=position(i,2),sign=x<0?-1:1,k=sign<0?0:1;
+  const [cx,cy,cz]=landmarks[k].center,[ex,ey,ez]=centers[sign>0?0:1].center,gap=ey-cy;
+  if(!Number.isFinite(gap)||gap<.025||gap>.12)throw Error("Unexpected cheek landmark spacing");
+  const centerX=.45*cx+.55*ex+sign*.009,centerY=cy+gap*.52,centerZ=.65*cz+.35*ez;
+  const lower=smooth((y-cy-.006)/.014),upper=smooth((ey-.006-y)/.014);
+  const side=smooth((Math.abs(x)-Math.abs(cx)*.45)/.015);
+  const field=bell(x,centerX,.030)*bell(y,centerY,Math.min(.032,gap*.64))*bell(z,centerZ,.052)*lower*upper*side;
+  const d=[sign*.0012*field,.0048*field,.0024*field],n=Math.hypot(...d);
+  if(n<.00001)continue;
+  values.set(d,i*3);affected++;sides[k]++;sideLift[k]+=d[1];max=Math.max(max,n);
+ }
+ return {values,affected,max,sides,sideLift};
+}
+// Cheek lift remains present during rounded or pressed speech. It is not
+// a lip shape, so it follows the smile rather than the phoneme envelope.
+export function smileCheekMix(weights,{jaw=0}={}){
+ return cap(weights?.[0])*(1-.65*cap(weights?.[1]))*(1-.12*cap(jaw));
+}
