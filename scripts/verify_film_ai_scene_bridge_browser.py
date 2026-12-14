@@ -162,6 +162,18 @@ with sync_playwright() as p:
             expect(register.get_by_text("Produksjonshistorikk",exact=True)).to_be_visible()
             assert errors==[],errors
             print("PASS: saved production overview, next task, followup history and stale-data guard")
+            page.evaluate("()=>{const k='filmwork-sound-pilot-v1',m=JSON.parse(localStorage.getItem(k));m.master=.8;localStorage.setItem(k,JSON.stringify(m));}")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+            expect(register.get_by_text("Aktive lagrede data samsvarer med kontrollpunktet.",exact=True)).to_be_visible()
+            previous_index=page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")
+            page.evaluate("()=>{const k='filmwork-takes-v1',t=JSON.parse(localStorage.getItem(k));t.find(x=>x.director).director.scene.lines[0].text+=' Endret.';localStorage.setItem(k,JSON.stringify(t));}")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+            expect(register.get_by_text("Aktive data avviker eller kan ikke leses.",exact=True)).to_be_visible()
+            register.get_by_role("button",name="Lagre produksjonskontroll",exact=True).click()
+            expect(register).to_contain_text("Et registrert opptak er endret under samme ID.")
+            assert page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==previous_index
+            assert errors==[],errors
+            print("PASS: same-ID source content mutation rejected without rewriting production history")
         except Exception:
             page.screenshot(path=str(out/"failure.png"))
             (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text() if page.locator("#status").count() else ""},ensure_ascii=False))
