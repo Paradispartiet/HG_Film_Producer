@@ -129,7 +129,15 @@ for(const id of ["actor-02","actor-03"]){
   console.log("PASS",id,style.id,"tapered strand layers",layer);
  }
  const expression=expressionDeltas({count:pos.count,position:(i,k)=>pos.get(i,k),centers:eyes.centers,retained:retainedVertices});
- assert.equal(expression.values.length,4);for(let k=0;k<4;k++){assert(expression.affected[k]>0);assert(expression.max[k]<.006);for(let i=0;i<pos.count;i++){const a=expression.values[k].subarray(i*3,i*3+3);assert(a.every(Number.isFinite));if(a.some(v=>v!==0))assert(i<=14516&&retainedVertices.has(i));}}
+ assert.equal(expression.values.length,4);for(let k=0;k<4;k++){assert(expression.affected[k]>0);assert(expression.max[k]<=.0085+1e-9);for(let i=0;i<pos.count;i++){const a=expression.values[k].subarray(i*3,i*3+3);assert(a.every(Number.isFinite));if(a.some(v=>v!==0))assert(i<=14516&&retainedVertices.has(i));}}
+ const baselineExpression=expressionDeltas({count:pos.count,position:(i,k)=>pos.get(i,k),centers:eyes.centers,retained:retainedVertices,enhanced:false});
+ for(const [i] of MOUTH_DELTAS)for(let k=0;k<4;k++)assert.deepEqual(expression.values[k].slice(i*3,i*3+3),baselineExpression.values[k].slice(i*3,i*3+3),"Speech anchor delta must remain unchanged");
+ for(let k=0;k<4;k++){
+  const energy=a=>a.reduce((s,v)=>s+v*v,0);
+  assert(energy(expression.values[k])>energy(baselineExpression.values[k]),{id,k});
+  assert(expression.affected[k]>=baselineExpression.affected[k],{id,k});
+ }
+ console.log("PASS",id,"expanded expression fields with preserved speech anchors",expression.affected,baselineExpression.affected);
  const normalInput={count:pos.count,position:(i,k)=>pos.get(i,k),indices:clean.kept};
  const neutralNormals=expressionNormalDeltas({...normalInput,values:new Float32Array(pos.count*3)});
  assert.equal(neutralNormals.affected,0);assert(neutralNormals.values.every(v=>v===0));
