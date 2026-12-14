@@ -2,6 +2,9 @@ name: FilmMaker AI shot quality
 on:
   push:
     branches: [filmmaker-ai-2-1-shot-quality]
+concurrency:
+  group: filmmaker-ai-shot-quality-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -18,3 +21,41 @@ jobs:
       - run: node scripts/verify_film_director_facing.mjs
       - run: node scripts/verify_film_actor_natural_body.mjs
       - run: node scripts/verify_film_director_ai_review.mjs
+  body-rendering:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build:ui
+      - name: Use signed Ubuntu sources for browser dependencies
+        run: |
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          printf '%s\n' 'Dir::Etc::sourcelist "/etc/apt/sources.list.d/ubuntu.sources";' 'Dir::Etc::sourceparts "-";' | sudo tee /etc/apt/apt.conf.d/99filmwork-ci-ubuntu-only >/dev/null
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify natural body rendering
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/filmwork-preview.log 2>&1 &
+          ready=0
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4173/HG_Film_Producer/ >/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" -eq 1
+          python scripts/verify_film_actor_natural_body_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: filmwork-natural-body-evidence
+          path: |
+            lighting-game-browser-artifacts/natural-body/
+            /tmp/filmwork-preview.log
+          if-no-files-found: warn
