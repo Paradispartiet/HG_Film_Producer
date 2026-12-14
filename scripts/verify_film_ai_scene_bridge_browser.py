@@ -114,6 +114,22 @@ with sync_playwright() as p:
             expect(register.get_by_text("Revisjonsplan · AI testfilm · kontroll 1",exact=True)).to_be_visible()
             assert errors==[],errors
             print("PASS: real captured take, saved editing and sound, production registration, revision plan, reopen, originals preserved")
+            task=register.get_by_text("Lydsynkronisering må kontrolleres før automatisk trimming.",exact=False).first
+            task.locator("xpath=following-sibling::button[1]").click()
+            page.wait_for_url("**/editing-room.html?aiProject=**")
+            context=page.get_by_role("region",name="AI-revisjonsoppgave")
+            expect(context).to_contain_text("AI testfilm · kontroll 1")
+            expect(context).to_contain_text("Lydsynkronisering må kontrolleres før automatisk trimming")
+            assert page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")==originals
+            context.get_by_role("link",name="Til produksjonsplanen").click()
+            register=page.get_by_role("region",name="AI-produksjonsregister")
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            page.evaluate("()=>{const k='filmwork-sound-pilot-v1',m=JSON.parse(localStorage.getItem(k));m.master=.8;localStorage.setItem(k,JSON.stringify(m));}")
+            register.get_by_text("Lydsynkronisering må kontrolleres før automatisk trimming.",exact=False).first.locator("xpath=following-sibling::button[1]").click()
+            expect(register).to_contain_text("Lagrede produksjonsdata samsvarer ikke med kontrollpunktet")
+            assert page.url.endswith("production-studio.html")
+            assert errors==[],errors
+            print("PASS: revision-bound workshop navigation, visible task context, no implicit writes, stale data rejected")
         except Exception:
             page.screenshot(path=str(out/"failure.png"))
             (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text() if page.locator("#status").count() else ""},ensure_ascii=False))
