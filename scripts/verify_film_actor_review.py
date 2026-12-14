@@ -99,6 +99,8 @@ with sync_playwright() as p:
                     assert layer["strandTriangles"]==layer["strands"]*16
                     assert hair["triangles"]==2496+hair["locks"]*16+layer["strandTriangles"]
                     assert hair["method"]=="source-fitted-feathered-hairline-v5"
+                    assert hair["lightResponse"]["capRoughnessDelta"]>hair["lightResponse"]["strandRoughnessDelta"]
+                    assert 0<hair["lightResponse"]["specularIntensity"]<1
                     edge=hair["hairline"]
                     assert edge["masked"]==256 and edge["moved"]>=192,edge
                     assert edge["moved"]+edge["fallback"]==256,edge
@@ -248,6 +250,20 @@ with sync_playwright() as p:
                 page.locator("#topColor").select_option("red")
                 page.locator("#topMaterial").select_option("wool")
                 assert page.evaluate("FilmWorkActorReviewInfo().top.appearance.material")=="wool"
+                wool=page.evaluate("FilmWorkActorReviewInfo().top.lightResponse")
+                wool_pixels=pixels()
+                page.screenshot(path=str(out/f"{id}-material-wool.png"))
+                page.locator("#topMaterial").select_option("leather")
+                leather=page.evaluate("FilmWorkActorReviewInfo().top.lightResponse")
+                assert leather["specularIntensity"]>wool["specularIntensity"] and leather["sheen"]<wool["sheen"]
+                assert pixels()!=wool_pixels
+                page.screenshot(path=str(out/f"{id}-material-leather.png"))
+                page.locator("#topMaterial").select_option("satin")
+                assert page.evaluate("FilmWorkActorReviewInfo().top.lightResponse.sheenRoughness")<wool["sheenRoughness"]
+                assert pixels()!=wool_pixels
+                page.screenshot(path=str(out/f"{id}-material-satin.png"))
+                page.locator("#topMaterial").select_option("wool")
+                assert pixels()==wool_pixels
                 assert pixels()!=before_appearance
                 page.screenshot(path=str(out/f"{id}-red-wool-shirt.png"))
                 page.locator("#topColor").select_option("inherit")
