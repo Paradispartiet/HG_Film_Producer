@@ -78,3 +78,45 @@ export function expressionNormalDeltas({count,position,indices,values}){
  }
  return {values:result,affected,max};
 }
+
+// RC23.1: separate corner articulation from the existing four emotion fields.
+// Locate both commissures from the actual transferred mouth anchor positions.
+// These are approximate geometric landmarks, not anatomical annotations.
+export const CORNER_CHANNELS=Object.freeze(["lipCornerUp","lipCornerDown"]);
+export function cornerArticulation({count,position,retained}){
+ if(count!==21833||!retained)throw Error("Unverified corner topology");
+ const anchors=MOUTH_DELTAS.map(([i])=>({i,p:[position(i,0),position(i,1),position(i,2)]}));
+ if(anchors.some(a=>!a.p.every(Number.isFinite)))throw Error("Invalid mouth landmark");
+ const landmarks=[-1,1].map(sign=>{
+  const side=anchors.filter(a=>a.p[0]*sign>0).sort((a,b)=>Math.abs(b.p[0])-Math.abs(a.p[0])||a.i-b.i);
+  if(side.length<8)throw Error("Missing lateral mouth anchors");
+  const outer=side.slice(0,Math.max(4,Math.ceil(side.length*.20)));
+  const center=[0,1,2].map(k=>outer.reduce((n,a)=>n+a.p[k],0)/outer.length);
+  if(Math.abs(center[0])<.005||Math.abs(center[0])>.07)throw Error("Unexpected corner landmark");
+  return {sign,center,anchors:outer.map(a=>a.i)};
+ });
+ const values=CORNER_CHANNELS.map(()=>new Float32Array(count*3)),affected=[0,0],max=[0,0];
+ for(let i=0;i<=14516;i++){
+  if(!retained.has(i))continue;
+  const x=position(i,0),y=position(i,1),z=position(i,2),sign=x<0?-1:1;
+  const [cx,cy,cz]=landmarks[sign<0?0:1].center;
+  const lateral=smooth((Math.abs(x)-Math.abs(cx)*.36)/(Math.abs(cx)*.38));
+  const region=bell(x,cx,.023)*bell(y,cy,.018)*bell(z,cz,.025)*lateral;
+  const cheek=bell(x,cx+sign*.009,.026)*bell(y,cy+.012,.020)*bell(z,cz,.030)*lateral;
+  const offsets=[[sign*(.0022*region+.0008*cheek),.0052*region+.0018*cheek,.0010*cheek],[-sign*.0011*region,-.0042*region-.0010*cheek,-.0004*cheek]];
+  for(let k=0;k<2;k++){
+   const d=offsets[k],n=Math.hypot(...d);if(n<.00001)continue;
+   const s=Math.min(1,.0065/n);values[k].set(d.map(v=>v*s),i*3);affected[k]++;max[k]=Math.max(max[k],n*s);
+  }
+ }
+ return {values,affected,max,landmarks};
+}
+// Preserve the native jaw and viseme weights; only modulate extra corner motion.
+// Strong rounding/pressing suppresses the extra expression, without a hard cut.
+export function cornerMix(weights,{jaw=0,round=0,spread=0,press=0}={}){
+ const lift=cap(weights?.[0]),drop=cap(weights?.[1]);
+ const gain=1-.72*Math.max(cap(round),cap(press))-.15*cap(jaw);
+ const up=lift*(1-drop*.5)*Math.max(.13,gain)*(1-.15*cap(spread));
+ const down=drop*(1-lift*.5)*Math.max(.13,gain);
+ return [cap(up),cap(down)];
+}
