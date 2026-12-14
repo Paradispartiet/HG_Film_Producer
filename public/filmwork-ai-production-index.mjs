@@ -118,7 +118,7 @@ export function mountProductionIndex({host,index,link=href=>href}){
   for(const row of tracked){
    const box=el("section");box.append(el("h4",row.title),el("p",states[row.status]+" · "+assessments[row.assessment]),el("p","Kontroll "+row.originRevision+" → "+row.currentRevision+" · funnkategori "+row.before+" → "+row.after));
    for(const target of (row.status==="reviewed-by-user"?["in-progress"]:row.status==="in-progress"?["ready-for-review","reviewed-by-user"]:["in-progress","reviewed-by-user"])){
-    const b=el("button",states[target]);b.type="button";b.onclick=()=>writeAction(async()=>{const next=await index.changeFollowup({projectId:p.id,revision:r.revision,followupKey:row.key,status:target});showPlan(next.project);status.textContent="Oppfølgingsstatus lagret.";});box.append(b);
+    const b=el("button",states[target]);b.type="button";b.onclick=()=>writeAction(async()=>{const next=await index.changeFollowup({projectId:p.id,revision:r.revision,followupKey:row.key,status:target,expectedEventCount:row.events.length});showPlan(next.project);status.textContent="Oppfølgingsstatus lagret.";});box.append(b);
    }
    result.append(box);
   }
