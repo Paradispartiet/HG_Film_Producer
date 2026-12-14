@@ -20,6 +20,7 @@ jobs:
       - run: node scripts/verify_film_director_shot_review.mjs
       - run: node scripts/verify_film_director_facing.mjs
       - run: node scripts/verify_film_actor_natural_body.mjs
+      - run: node scripts/verify_film_actor_listening_interaction.mjs
       - run: node scripts/verify_film_director_ai_review.mjs
   body-rendering:
     runs-on: ubuntu-24.04
