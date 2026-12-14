@@ -1,3 +1,4 @@
+import {resolveProductionTask,readTaskRequest} from "../public/filmwork-ai-production-task.mjs";
 import {buildProductionRevisionPlan} from "../public/filmwork-ai-production-review.mjs";
 import assert from "node:assert/strict";
 import {test} from "node:test";
@@ -45,3 +46,22 @@ test("saved revision remains stable after active project edits",()=>{const f=fix
 test("read-only revision plan leaves all stores and project unchanged",()=>{const f=fixture(),p=f.index().create("Film A"),before=JSON.stringify(p),originals=f.originals(),index=f.storage.getItem(PROJECT_INDEX_KEY);assert.deepEqual(buildProductionRevisionPlan(p),buildProductionRevisionPlan(p));assert.equal(JSON.stringify(p),before);assert.deepEqual(f.originals(),originals);assert.equal(f.storage.getItem(PROJECT_INDEX_KEY),index);});
 test("missing sound and exact scene linkage produce specific review tasks",()=>{const f=fixture();f.storage.setItem("filmwork-sound-pilot-v1",null);f.put("filmwork-director-v1",sampleScene(2));const r=buildProductionRevisionPlan(f.index().create("Film A"));assert.equal(r.coverage.sound,"missing");assert.ok(r.tasks.some(t=>t.code==="scene-unlinked"));assert.ok(r.tasks.some(t=>t.code==="mix-missing"));});
 test("unknown saved revision rejected and each phase task listed once",()=>{const f=fixture(),p=f.index().create("Film A"),r=buildProductionRevisionPlan(p);assert.throws(()=>buildProductionRevisionPlan(p,99),/Ugyldig/);assert.deepEqual(r.phases.flatMap(x=>x.taskIds),r.tasks.map(t=>t.id));});
+
+function taskFixture(){
+ const f=fixture(),i=f.index(),p=i.create("Film A"),plan=buildProductionRevisionPlan(p);
+ const req=(code)=>({projectId:p.id,revision:1,taskId:plan.tasks.find(t=>t.code===code).id});
+ return {f,i,p,plan,req,resolve:(code,extra={})=>i.resolveTask({...req(code),...extra})};
+}
+test("editing handoff uses exact registered revision and encoded reference",()=>{const x=taskFixture(),r=x.resolve("timing-review");assert.equal(r.status,"ready");assert.equal(r.room,"editing");assert.equal(r.href.split("?")[0],"./editing-room.html");assert.deepEqual(readTaskRequest(r.href.split("?")[1]),x.req("timing-review"));});
+test("dialogue review routes to cinema and not background mixing",()=>{const x=taskFixture();assert.equal(x.resolve("dialogue-unverified").room,"cinema");assert.equal(x.resolve("media-unreviewed").room,"cinema");});
+test("missing manuscript routes to verified active scene, not a fabricated script editor",()=>{const x=taskFixture();assert.equal(x.resolve("script-unlinked").room,"director");});
+test("technical sound cue opens sound workshop",()=>{const f=fixture();f.put("filmwork-sound-pilot-v1",{...soundModel.defaults(),cue:9});const i=f.index(),p=i.create("Film A"),task=buildProductionRevisionPlan(p).tasks.find(t=>t.code==="cue-outside");const r=i.resolveTask({projectId:p.id,revision:1,taskId:task.id});assert.equal(r.room,"sound");assert.match(r.href,/room=sound&/);});
+test("stale saved revision blocks task even when project still selected",()=>{const x=taskFixture();x.f.timeline("take-test-a",4);x.i.checkpoint(x.p.id);assert.equal(x.resolve("timing-review").status,"blocked");});
+test("unregistered timeline edit blocks handoff",()=>{const x=taskFixture();x.f.timeline("take-test-a",4);assert.match(x.resolve("timing-review").message,/samsvarer ikke/);});
+test("unregistered sound change blocks handoff",()=>{const x=taskFixture();x.f.put("filmwork-sound-pilot-v1",{...soundModel.defaults(),master:.8});assert.equal(x.resolve("timing-review").status,"blocked");});
+test("wrong destination cannot activate task",()=>{const x=taskFixture();assert.equal(x.resolve("timing-review",{room:"sound"}).status,"blocked");assert.equal(x.resolve("timing-review",{room:"editing"}).status,"ready");});
+test("unknown task or project blocked",()=>{const x=taskFixture();assert.equal(x.resolve("timing-review",{taskId:"review-999"}).status,"blocked");assert.equal(x.resolve("timing-review",{projectId:"unknown"}).status,"blocked");});
+test("unlinked scene prevents director handoff",()=>{const f=fixture();f.put("filmwork-director-v1",sampleScene(2));const i=f.index(),p=i.create("Film A"),t=buildProductionRevisionPlan(p).tasks.find(t=>t.code==="scene-unlinked");assert.equal(i.resolveTask({projectId:p.id,revision:1,taskId:t.id}).status,"blocked");});
+test("different source take cannot open active scene",()=>{const f=fixture();f.put("filmwork-editing-pilot-v1",[{id:"a",source:"take-test-a",start:0,end:3},{id:"b",source:"take-test-b",start:0,end:3}]);const i=f.index(),p=i.create("Film A");p.revisions[0].snapshot.takeReviews[1].review.findings=[{area:"camera",kind:"creative",code:"test-source",message:"Question",count:1}];const task=buildProductionRevisionPlan(p).tasks.find(t=>t.code==="test-source");const r=resolveProductionTask({projects:[p],projectId:p.id,revision:1,taskId:task.id,activeSnapshot:p.revisions[0].snapshot});assert.match(r.message,/annet kildeopptak/);});
+test("handoff does not write any storage",()=>{const x=taskFixture(),before=x.f.originals(),raw=x.f.storage.getItem(PROJECT_INDEX_KEY);assert.equal(x.resolve("timing-review").status,"ready");assert.deepEqual(x.f.originals(),before);assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),raw);});
+test("task request parser rejects malformed links",()=>{assert.equal(readTaskRequest("?room=sound"),null);for(const q of ["?aiTask=review-0","?aiTask=review-1&aiProject=a&aiRevision=0","?aiTask=review-1&aiProject=a&aiRevision=1e2","?aiTask=constructor&aiProject=a&aiRevision=1"])assert.deepEqual(readTaskRequest(q),{invalid:true});});
