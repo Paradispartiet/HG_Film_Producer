@@ -79,6 +79,10 @@ with sync_playwright() as p:
                     normal=page.evaluate("FilmWorkActorReviewInfo().expression")
                     assert len(normal["normalAffected"])==4 and all(n>0 for n in normal["normalAffected"]),normal
                     assert all(0<n<=0.400001 for n in normal["normalMax"]),normal
+                    cheek=normal["smileCheek"]
+                    assert cheek["method"]=="orbital-cheek-lift-v1" and all(n>0 for n in cheek["sides"]),cheek
+                    assert cheek["normalAffected"]>0 and 0<cheek["max"]<=.0055,cheek
+                    assert abs(cheek["weight"]-(1 if expression=="smile" else 0))<1e-6,cheek
                     articulation=normal["articulation"]
                     assert articulation["method"]=="bilateral-corner-morph-v1" and len(articulation["landmarks"])==2,articulation
                     assert all(n>0 for n in articulation["affected"]+articulation["normalAffected"]),articulation
@@ -99,6 +103,8 @@ with sync_playwright() as p:
                 rounded=page.evaluate("FilmWorkActorReviewInfo()")
                 assert rounded["expression"]["articulation"]["weights"][0]<full*.5,rounded["expression"]
                 assert abs(rounded["viseme"]["weights"][0]-.85)<1e-6
+                assert abs(rounded["expression"]["smileCheek"]["weight"]-1)<1e-6
+                page.screenshot(path=str(out/f"{id}-smile-rounded-speech.png"))
                 page.locator("#viseme").select_option("rest")
                 assert abs(page.evaluate("FilmWorkActorReviewInfo().expression.articulation.weights[0]")-full)<1e-6
                 page.locator("#expressionIntensity").fill("0.5")
@@ -107,6 +113,8 @@ with sync_playwright() as p:
                 state=page.evaluate("FilmWorkActorReviewInfo()")
                 assert state["expression"]["weights"][0]==.5 and state["blink"]["weight"]==1
                 assert abs(state["mouth"][0]-.8)<.001
+                assert abs(state["expression"]["smileCheek"]["weight"]-.452)<1e-6
+                page.screenshot(path=str(out/f"{id}-smile-blink-jaw.png"))
                 page.locator("#mouth").fill("0")
                 page.locator("#blink").fill("0")
                 page.locator("#expression").select_option("neutral")
@@ -162,7 +170,7 @@ with sync_playwright() as p:
                 for style in ["stubble","mustache","goatee","full"]:
                     page.locator("#beardStyle").select_option(style)
                     assert page.evaluate("FilmWorkActorReviewInfo().beard.style")==style
-                    assert page.evaluate("FilmWorkActorReviewInfo().beard.morphChannels")==11
+                    assert page.evaluate("FilmWorkActorReviewInfo().beard.morphChannels")==12
                     assert pixels()!=frames[-1],style
                     page.screenshot(path=str(out/f"{id}-beard-{style}.png"))
                     if style=="stubble":
