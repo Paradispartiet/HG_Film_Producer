@@ -17,10 +17,12 @@ export function prepareSkinMaterial(mesh,indices){
    float fwPore=(fwPoreHash-0.5)*fwPoreFade*0.035;
    diffuseColor.rgb*=vec3(1.0+fwSkinField.x,1.0-fwSkinField.x*0.25,1.0-fwSkinField.x*0.45)*(1.0+fwPore);
   `).replace("#include <roughnessmap_fragment>",`#include <roughnessmap_fragment>
-   roughnessFactor=clamp(mix(roughnessFactor,fwSkinField.y,0.85),0.58,0.92);
+   // Screen-filtered micro-roughness, not added surface geometry.
+   float fwSkinMicro=(fwPoreHash-0.5)*fwPoreFade*0.09;
+   roughnessFactor=clamp(mix(roughnessFactor,fwSkinField.y,0.85)+fwSkinMicro,0.58,0.92);
   `);
  };
- m.customProgramCacheKey=()=>oldKey+"|filmwork-skin-response-v1";
+ m.customProgramCacheKey=()=>oldKey+"|filmwork-skin-response-v2";
  m.needsUpdate=true;
- return {affected:field.affected,method:"skin-response-v1"};
+ return {affected:field.affected,method:"skin-response-v2"};
 }
