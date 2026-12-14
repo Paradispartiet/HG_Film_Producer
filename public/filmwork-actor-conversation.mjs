@@ -4,6 +4,20 @@ const cap=x=>Math.max(0,Math.min(1,Number.isFinite(x)?x:0));
 const smooth=x=>{x=cap(x);return x*x*(3-2*x);};
 const blend=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
 const gestureMap=Object.freeze({anger:["anger",.7],nervous:["fear",.45],uncertain:["sadness",.28],listen:["focus",.22],guarded:["focus",.4],emphasis:["focus",.3],calm:["smile",.22]});
+// Director-authored temperament, not sentiment inference from the dialogue.
+// Each row specifies distinct anticipation, listening, speech and acknowledgment targets.
+const EMOTION_PROFILES=Object.freeze({
+ neutral:{anticipate:["focus",.28],listen:["focus",.36],speak:["focus",.20],react:["focus",.40],delay:.0,gain:.42},
+ guarded:{anticipate:["focus",.52],listen:["focus",.66],speak:["focus",.48],react:["focus",.62],delay:.10,gain:.30},
+ curious:{anticipate:["surprise",.46],listen:["surprise",.64],speak:["surprise",.35],react:["smile",.22],delay:-.07,gain:.54},
+ uneasy:{anticipate:["fear",.62],listen:["fear",.72],speak:["fear",.45],react:["sadness",.48],delay:.04,gain:.48},
+ resolved:{anticipate:["focus",.62],listen:["focus",.52],speak:["focus",.72],react:["smile",.19],delay:-.02,gain:.34}
+});
+export function emotionResponse(direction,phase){
+ const p=Object.hasOwn(EMOTION_PROFILES,direction)?EMOTION_PROFILES[direction]:EMOTION_PROFILES.neutral;
+ const spec=["anticipate","listen","speak","react"].includes(phase)?p[phase]:p.listen;
+ return {weights:expressionWeights(...spec),delay:p.delay,gain:p.gain};
+}
 function weightsForSlot(slot,scene,role,t){
  const direction=slot?.role===role&&slot.direction!=="inherit"?slot.direction:scene[role].direction;
  const base=expressionWeights(...directedExpression(direction));
@@ -18,11 +32,11 @@ function weightsForSlot(slot,scene,role,t){
  else if(listening){
   // Delayed, small response to the other role. No interpretation of text.
   const speechStart=slot.speechStart??slot.start,speechEnd=slot.speechEnd??slot.end;
-  const delay=role==="A"?.22:.34;
+  const response=emotionResponse(direction,"listen"),delay=Math.max(.08,(role==="A"?.22:.34)+response.delay);
   const pulse=smooth((t-speechStart-delay)/.35)*smooth((speechEnd+.14-t)/.48);
-  result=blend(result,expressionWeights("focus",.36),pulse*.42);
+  result=blend(result,response.weights,pulse*response.gain);
  }else if(talking){
-  result=blend(result,expressionWeights("focus",.2),envelope*.1);
+  result=blend(result,emotionResponse(direction,"speak").weights,envelope*.14);
  }
  return result.map(cap);
 }
@@ -77,7 +91,8 @@ export function conversationExpression(compiled,seconds,role){
  const beats=conversationBeats(slots,t,actor);
  // Keep the authored expression dominant. A response is not inferred from
  // text sentiment: these are timing-based performance cues only.
- weights=blend(weights,expressionWeights("focus",.28),beats.anticipate*.15);
- weights=blend(weights,expressionWeights("focus",.40),beats.react*.24);
+ const temperament=scene[actor].direction;
+ weights=blend(weights,emotionResponse(temperament,"anticipate").weights,beats.anticipate*.15);
+ weights=blend(weights,emotionResponse(temperament,"react").weights,beats.react*.24);
  return {weights:weights.map(cap),attention:cap(attention),beats,activity:speaking===actor?"speaking":speaking?"listening":"rest",method:"timeline-expression-v1"};
 }
