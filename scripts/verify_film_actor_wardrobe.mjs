@@ -7,7 +7,7 @@ import {garmentAppearance,garmentTexture,fabricLightResponse,GARMENT_COLORS,GARM
 import {garmentMesh,tailoredOffset,upperCoverage,TOP_STYLES,lowerGarmentMesh,TROUSER_STYLES,SHOE_STYLES} from "../public/filmwork-actor-garment-data.mjs";
 import {beardRegions,beardMesh,beardDetail,stubbleMask,stubbleDensity,stubbleCoverage,layeredStubbleCoverage,STUBBLE_LOOK,BEARD_STYLES} from "../public/filmwork-actor-beard-data.mjs";
 import {hairMesh,scalpFit,scalpContour,sourceScalp,sourceFittedHair,layeredHair,featheredHair,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
-import {expressionDeltas,expressionWeights,EXPRESSIONS,directedExpression} from "../public/filmwork-actor-expression-data.mjs";
+import {expressionDeltas,expressionNormalDeltas,expressionWeights,EXPRESSIONS,directedExpression} from "../public/filmwork-actor-expression-data.mjs";
 import {lidDeltas,eyePerformance} from "../public/filmwork-actor-eye-performance.mjs";
 import {eyeGeometry} from "../public/filmwork-actor-eye-data.mjs";
 import {skinResponse,skinMaterialField} from "../public/filmwork-actor-skin-material-data.mjs";
@@ -108,6 +108,13 @@ for(const id of ["actor-02","actor-03"]){
  }
  const expression=expressionDeltas({count:pos.count,position:(i,k)=>pos.get(i,k),centers:eyes.centers,retained:retainedVertices});
  assert.equal(expression.values.length,4);for(let k=0;k<4;k++){assert(expression.affected[k]>0);assert(expression.max[k]<.006);for(let i=0;i<pos.count;i++){const a=expression.values[k].subarray(i*3,i*3+3);assert(a.every(Number.isFinite));if(a.some(v=>v!==0))assert(i<=14516&&retainedVertices.has(i));}}
+ const normalInput={count:pos.count,position:(i,k)=>pos.get(i,k),indices:clean.kept};
+ const neutralNormals=expressionNormalDeltas({...normalInput,values:new Float32Array(pos.count*3)});
+ assert.equal(neutralNormals.affected,0);assert(neutralNormals.values.every(v=>v===0));
+ const normalCounts=[];
+ for(const values of expression.values){const n=expressionNormalDeltas({...normalInput,values});assert(n.affected>0&&n.max<=.4+1e-9);assert.deepEqual(n,expressionNormalDeltas({...normalInput,values}));for(let i=0;i<pos.count;i++){const v=n.values.subarray(i*3,i*3+3);assert(v.every(Number.isFinite)&&Math.hypot(...v)<=.400001);if(v.some(x=>x!==0))assert(i<=14516&&retainedVertices.has(i));}normalCounts.push(n.affected);}
+ assert(expression.values[0].some((v,i)=>i%3===2&&v>0.0001),"Cheek lift requires depth response");
+ console.log("PASS",id,"expression normal vertices",normalCounts);
  console.log("PASS",id,"expression vertices",expression.affected);for(let i=0;i<pos.count;i++)if(lid.position[i*3+1])assert(retainedVertices.has(i));
  assert.equal(MOUTH_DELTAS.length,104);for(const [i] of MOUTH_DELTAS)assert(retainedVertices.has(i),id+" missing morph vertex "+i);
  assert.equal(visible.counts.reduce((a,b)=>a+b),28044);assert.equal(clean.hidden.length,8928*3);
