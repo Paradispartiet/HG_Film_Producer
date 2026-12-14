@@ -50,3 +50,13 @@ export function lidDeltas({count,position,centers}){
  }
  return {position:out,affected,upper,lower,lash,max};
 }
+
+// RC23.3: expressive eye aperture is separate from the deterministic blink.
+// A full blink always wins, and the expression returns continuously on reopening.
+export function emotionLidMix(weights,blink=0){
+ const [smile,drop,lift,knit]=Array.from({length:4},(_,i)=>clamp(weights?.[i],0,1));
+ const free=1-clamp(blink,0,1);
+ const narrow=clamp(.24*smile+.17*knit+.05*drop,0,.30);
+ const wide=clamp(.23*lift*(1-.72*smile)*(1-.65*knit),0,.23);
+ return [free*Math.max(0,narrow-wide*.55),free*Math.max(0,wide-narrow*.55)];
+}
