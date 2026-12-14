@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {eyePerformance,partnerGazeYaw} from "../public/filmwork-actor-eye-performance.mjs";
-import {conversationExpression,conversationBeats} from "../public/filmwork-actor-conversation.mjs";
+import {conversationExpression,conversationBeats,emotionResponse} from "../public/filmwork-actor-conversation.mjs";
 const a=[0,0,0];
 assert.equal(partnerGazeYaw(a,0,[0,0,2]),0);
 assert.equal(partnerGazeYaw(a,0,[2,0,2]),.24);
@@ -77,3 +77,36 @@ for(const role of ["A","B"]){
  }
 }
 console.log("PASS "+beatSamples+" dialogue anticipation and reaction timeline samples without altering speech windows");
+
+const directions=["neutral","guarded","curious","uneasy","resolved"];
+const phases=["anticipate","listen","speak","react"];
+for(const direction of directions)for(const phase of phases){
+ const p=emotionResponse(direction,phase);
+ assert.equal(p.weights.length,4);assert(p.weights.every(v=>Number.isFinite(v)&&v>=0&&v<=1));
+ assert(p.gain>=0&&p.gain<=1&&Math.abs(p.delay)<=.1+1e-12);
+ assert.deepEqual(p,emotionResponse(direction,phase));
+}
+assert.deepEqual(emotionResponse("invalid","invalid"),emotionResponse("neutral","listen"));
+assert(emotionResponse("curious","listen").weights[2]>emotionResponse("guarded","listen").weights[2]);
+assert(emotionResponse("uneasy","listen").weights[1]>emotionResponse("curious","listen").weights[1]);
+assert(emotionResponse("resolved","speak").weights[3]>emotionResponse("curious","speak").weights[3]);
+assert(emotionResponse("guarded","listen").delay>emotionResponse("curious","listen").delay);
+let emotionSamples=0;
+for(const da of directions)for(const db of directions){
+ const project={...dialogue,scene:{A:{direction:da},B:{direction:db}}};
+ for(const role of ["A","B"]){
+  let last=null;
+  for(let i=0;i<=360;i++){
+   const t=i/60,p=conversationExpression(project,t,role);
+   const baseline=conversationExpression(dialogue,t,role);
+   assert.equal(p.activity,baseline.activity);assert.equal(p.attention,baseline.attention);assert.deepEqual(p.beats,baseline.beats);
+   assert(p.weights.every(v=>Number.isFinite(v)&&v>=0&&v<=1));
+   if(last)assert(p.weights.every((v,k)=>Math.abs(v-last[k])<.12),{da,db,role,t});
+   last=p.weights;emotionSamples++;
+  }
+ }
+}
+const make=(direction)=>({...compiled,scene:{A:{direction:"neutral"},B:{direction}}});
+assert(conversationExpression(make("curious"),1.5,"B").weights[2]>conversationExpression(make("guarded"),1.5,"B").weights[2]);
+assert(conversationExpression(make("uneasy"),1.5,"B").weights[1]>conversationExpression(make("resolved"),1.5,"B").weights[1]);
+console.log("PASS "+emotionSamples+" authored emotion states across all 25 direction pairs, preserved dialogue timing and continuous reactions");
