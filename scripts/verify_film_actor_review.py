@@ -225,6 +225,10 @@ with sync_playwright() as p:
                     page.locator("#angle").fill("0")
                     detail=page.evaluate("FilmWorkActorReviewInfo().top.detail")
                     assert detail["bands"]["collarReturn"]==detail["bands"]["collar"]>=20
+                    assert detail["method"]=="connected-rounded-collar-v3"
+                    assert detail["bands"]["collarBridge"]==detail["bands"]["collar"]
+                    assert 0<detail["roundedNodes"]<=detail["collarNodes"]
+                    assert all(max(s["shiftA"],s["shiftB"])<=.0022+1e-9 for s in detail["collarSeams"])
                     page.locator("#framing").select_option("face")
                     for angle in ["0","-35","35"]:
                         page.locator("#angle").fill(angle)
