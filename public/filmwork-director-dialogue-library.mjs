@@ -16,9 +16,9 @@ export function openDialogueLibrary(factory=globalThis.indexedDB){
  });
 }
 // Archive an independent copy, never fall back to mutable project audio.
-export async function archiveDialogue(db,clips,filmId){
+export async function archiveDialogue(db,clips,filmId,workspaceId=null){
  if(typeof filmId!=="string"||!/^film-[a-z0-9-]{1,70}$/.test(filmId))throw Error("Ugyldig film-ID");
- const source=dialogueKey(clips),target=dialogueKey(clips,filmId);
+ const source=dialogueKey(clips,null,workspaceId),target=dialogueKey(clips,filmId,workspaceId);
  const existing=await db.read(target);if(existing!==undefined&&existing!==null)throw Error("Filmens dialog finnes allerede.");
  const saved=await db.read(source);
  if(!saved||!Object.keys(saved).length)return {key:target,count:0};
