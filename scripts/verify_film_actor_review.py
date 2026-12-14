@@ -230,6 +230,11 @@ with sync_playwright() as p:
                     assert detail["bands"]["collarReturn"]==detail["bands"]["collar"]>=20
                     assert detail["method"]=="connected-rounded-collar-v3"
                     assert detail["bands"]["collarBridge"]==detail["bands"]["collar"]
+                    independent=detail["independentCollar"]
+                    assert independent["method"]=="independent-resampled-collar-v2"
+                    assert independent["replacedEdges"]>0 and independent["triangles"]>0,independent
+                    assert independent["replacedEdges"]+independent["fallbackEdges"]==detail["bands"]["collar"]
+                    print("INDEPENDENT COLLAR",id,style,independent,flush=True)
                     assert 0<detail["roundedNodes"]<=detail["collarNodes"]
                     assert all(max(s["shiftA"],s["shiftB"])<=.0022+1e-9 for s in detail["collarSeams"])
                     page.locator("#framing").select_option("face")
