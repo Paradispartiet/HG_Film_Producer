@@ -75,6 +75,14 @@ export function shoulderFollow(offsets,motion="hold",motionBlend=undefined){
  }
  return out;
 }
+// Small breath preparation and acknowledgment, driven by absolute speech beats.
+export function dialogueBody({beats,animate=true,motion="hold",motionBlend}={}){
+ if(!animate||!beats)return {};
+ const gain=["walk","run","wave"].includes(motion)?1-smooth(Number.isFinite(motionBlend)?motionBlend:1):1;
+ const a=clamp01(beats.anticipate)*gain,r=clamp01(beats.react)*gain;
+ if(a+r<1e-9)return {};
+ return {spine_02:[.014*a+.006*r,0,0],spine_03:[.009*a+.009*r,0,0],head:[.035*r-.012*a,0,0]};
+}
 const savedPose=new WeakMap();
 export function restoreGesture(rig){if(!rig)return;const saved=savedPose.get(rig);if(saved){for(const [bone,q] of saved)bone.quaternion.copy(q);savedPose.delete(rig);}}
 export function applyGesture(rig,cue,motion,performance=null){
@@ -83,12 +91,13 @@ export function applyGesture(rig,cue,motion,performance=null){
  const offsets=gesturePose(cue,motion),subtle=performance?microPerformance({...performance,motion}):{},combined={...offsets},bones=rig.skeleton.bones,previous=[];
  const accent=performance?headAccent({...performance,motion}):{};
  const shoulders=shoulderFollow(offsets,motion,performance?.motionBlend);
- for(const layer of [subtle,accent,shoulders])for(const [name,v] of Object.entries(layer))combined[name]=(combined[name]||[0,0,0]).map((x,i)=>x+v[i]);
+ const dialogue=performance?dialogueBody({...performance,motion}):{};
+ for(const layer of [subtle,accent,shoulders,dialogue])for(const [name,v] of Object.entries(layer))combined[name]=(combined[name]||[0,0,0]).map((x,i)=>x+v[i]);
  for(const [name,angles] of Object.entries(combined)){
   const bone=bones.find(b=>b.name===name);if(!bone)continue;
   previous.push([bone,bone.quaternion.clone()]);
   bone.quaternion.multiply(bone.quaternion.clone().setFromEuler(bone.rotation.clone().set(...angles,"XYZ"))).normalize();
  }
  if(previous.length)savedPose.set(rig,previous);
- return {id:cue?.id||"none",joints:previous.length,offsets,microPerformance:subtle,headAccent:accent,shoulderFollow:shoulders};
+ return {id:cue?.id||"none",joints:previous.length,offsets,microPerformance:subtle,headAccent:accent,shoulderFollow:shoulders,dialogueBody:dialogue};
 }
