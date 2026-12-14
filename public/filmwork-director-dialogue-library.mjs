@@ -17,7 +17,7 @@ export function openDialogueLibrary(factory=globalThis.indexedDB){
     try{tx=db.transaction("projects",mode);requests=fn(tx.objectStore("projects"));}
     catch(e){try{tx?.abort();}catch{}fail(e);return;}
     tx.oncomplete=()=>ok(requests.map(r=>r.result));
-    tx.onabort=()=>fail(tx.error||requests.find(r=>r.error)?.error||Error("Lagring avbrutt."));
+    tx.onabort=()=>fail(tx.error||Error("Lagring avbrutt."));
    });
    resolve({read:k=>run("readonly",s=>s.get(k)),save:(k,v)=>run("readwrite",s=>s.put(libraryEntry(v),k)),remove:k=>run("readwrite",s=>s.delete(k)),
     readMany:keys=>batch("readonly",s=>keys.map(k=>s.get(k))),
