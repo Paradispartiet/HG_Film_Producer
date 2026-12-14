@@ -11,7 +11,19 @@ export function openDialogueLibrary(factory=globalThis.indexedDB){
   request.onerror=()=>reject(request.error);request.onblocked=()=>reject(Error("Lydbiblioteket er låst."));
   request.onsuccess=()=>{const db=request.result;db.onversionchange=()=>db.close();
    const run=(mode,fn)=>new Promise((ok,fail)=>{let tx,req;try{tx=db.transaction("projects",mode);req=fn(tx.objectStore("projects"));}catch(e){fail(e);return;}tx.oncomplete=()=>ok(req.result);tx.onabort=()=>fail(tx.error||req.error||Error("Lagring avbrutt."));});
-   resolve({read:k=>run("readonly",s=>s.get(k)),save:(k,v)=>run("readwrite",s=>s.put(libraryEntry(v),k)),remove:k=>run("readwrite",s=>s.delete(k)),close:()=>db.close()});
+   // Each batch is a single IndexedDB transaction. add(), not put(), prevents overwrite.
+   const batch=(mode,fn)=>new Promise((ok,fail)=>{
+    let tx,requests;
+    try{tx=db.transaction("projects",mode);requests=fn(tx.objectStore("projects"));}
+    catch(e){try{tx?.abort();}catch{}fail(e);return;}
+    tx.oncomplete=()=>ok(requests.map(r=>r.result));
+    tx.onabort=()=>fail(tx.error||requests.find(r=>r.error)?.error||Error("Lagring avbrutt."));
+   });
+   resolve({read:k=>run("readonly",s=>s.get(k)),save:(k,v)=>run("readwrite",s=>s.put(libraryEntry(v),k)),remove:k=>run("readwrite",s=>s.delete(k)),
+    readMany:keys=>batch("readonly",s=>keys.map(k=>s.get(k))),
+    addMany:entries=>{const clean=entries.map(([k,v])=>[k,libraryEntry(v)]);return batch("readwrite",s=>clean.map(([k,v])=>s.add(v,k)));},
+    removeMany:keys=>batch("readwrite",s=>keys.map(k=>s.delete(k))),
+    close:()=>db.close()});
   };
  });
 }
