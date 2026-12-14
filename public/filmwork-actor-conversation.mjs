@@ -62,6 +62,13 @@ export function conversationBeats(slots,t,actor){
  }
  return {anticipate:cap(anticipate),react:cap(react)};
 }
+// Shared performance signal follows the already blended face, rather than
+// switching posture abruptly when a shot's direction changes.
+export function embodiedEmotion(weights,attention,beats){
+ const [smile,drop,lift,knit]=Array.from({length:4},(_,i)=>cap(weights?.[i]));
+ const focus=cap(attention),anticipate=cap(beats?.anticipate),react=cap(beats?.react);
+ return {openness:cap(smile*.65+lift*.60),tension:cap(knit*.68+drop*.58),concern:cap(drop*.72+lift*.28),engagement:cap(focus*.70+anticipate*.16+react*.20)};
+}
 export function conversationExpression(compiled,seconds,role){
  const scene=compiled.scene,slots=compiled.slots,actor=role==="B"?"B":"A";
  const t=Math.max(0,Math.min(compiled.duration,Number.isFinite(seconds)?seconds:0));
@@ -94,5 +101,5 @@ export function conversationExpression(compiled,seconds,role){
  const temperament=scene[actor].direction;
  weights=blend(weights,emotionResponse(temperament,"anticipate").weights,beats.anticipate*.15);
  weights=blend(weights,emotionResponse(temperament,"react").weights,beats.react*.24);
- return {weights:weights.map(cap),attention:cap(attention),beats,activity:speaking===actor?"speaking":speaking?"listening":"rest",method:"timeline-expression-v1"};
+ return {weights:weights.map(cap),attention:cap(attention),beats,embodiment:embodiedEmotion(weights,attention,beats),activity:speaking===actor?"speaking":speaking?"listening":"rest",method:"timeline-expression-v1"};
 }
