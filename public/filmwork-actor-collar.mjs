@@ -31,34 +31,35 @@ export function collarPaths(d){
 }
 export function independentCollar(d,{joint,weight}){
  const [width,height]=SPECS[d.style]??[];if(!width)throw Error("Invalid collar style");
- const {paths,ambiguous,total}=collarPaths(d),positions=[],normals=[],colors=[],skinIndex=[],skinWeight=[],uv=[],indices=[],replaced=[],details=[];
+ const {paths,ambiguous,total}=collarPaths(d),positions=[],normals=[],colors=[],skinIndex=[],skinWeight=[],uv=[],indices=[],replaced=[],details=[],attachments=[];
  let skipped=ambiguous;
  for(const path of paths){
   try{
-   const anchors=path.anchors.map((i,k)=>{const source=d.vertices[i];return {inward:path.inward[k],position:point(d.positions,i),normal:unit(point(d.normals,i)),joints:Array.from({length:4},(_,k)=>joint(source,k)),weights:Array.from({length:4},(_,k)=>weight(source,k))};});
+   const anchors=path.anchors.map((i,k)=>{const source=d.vertices[i];return {anchor:i,inward:path.inward[k],position:point(d.positions,i),normal:unit(point(d.normals,i)),joints:Array.from({length:4},(_,k)=>joint(source,k)),weights:Array.from({length:4},(_,k)=>weight(source,k))};});
    const n=anchors.length,closed=path.closed,segments=closed?n:n-1,at=i=>anchors[closed?(i+n)%n:Math.max(0,Math.min(n-1,i))],samples=[],center=[0,anchors.reduce((s,a)=>s+a.position[1],0)/n,anchors.reduce((s,a)=>s+a.position[2],0)/n];let largestShift=0;
    // Resample by cubic Hermite with a bounded tangential correction.
    for(let i=0;i<segments;i++){const a=at(i),b=at(i+1),prev=at(i-1),next=at(i+2);for(let k=0;k<4+(i===segments-1&&!closed?1:0);k++){
     const t=k/4,t2=t*t,t3=t2*t,linear=mix(a.position,b.position,t),normal=unit(mix(a.normal,b.normal,t));
     const curve=add(add(mul(a.position,2*t3-3*t2+1),mul(sub(b.position,prev.position),.5*(t3-2*t2+t))),add(mul(b.position,-2*t3+3*t2),mul(sub(next.position,a.position),.5*(t3-t2))));
     let delta=sub(curve,linear);delta=sub(delta,mul(normal,dot(delta,normal)));delta=mul(delta,Math.min(1,.0025/Math.max(len(delta),1e-12)));largestShift=Math.max(largestShift,len(delta));
-    samples.push({position:add(linear,delta),linear,inward:mix(a.inward,b.inward,t),normal,...weights(a,b,t)});
+    samples.push({position:add(linear,delta),linear,a:a.anchor,b:b.anchor,t,inward:mix(a.inward,b.inward,t),normal,...weights(a,b,t)});
    }}
-   const p=[],no=[],col=[],si=[],sw=[],tex=[],idx=[],count=samples.length;
+   const p=[],no=[],col=[],si=[],sw=[],tex=[],idx=[],bindings=[],count=samples.length;
    // Duplicate the first row for the closed UV seam. Do not bridge open paths.
    for(let i=0;i<count+(closed?1:0);i++){
     const k=i%count,a=samples[k],before=samples[closed?(k+count-1)%count:Math.max(0,k-1)],after=samples[closed?(k+1)%count:Math.min(count-1,k+1)],tangent=unit(sub(after.position,before.position));let out=unit(cross(tangent,a.normal));if(dot(out,len(a.inward)>1e-9?a.inward:sub(a.position,center))<0)out=mul(out,-1);
+    bindings.push({start:i*4,a:a.a,b:a.b,t:a.t});
     for(let j=0;j<4;j++){const u=Math.max(0,(j-1)/2),h=.00035+height*Math.sin(Math.PI*u);p.push(...(j===0?a.linear:add(add(a.position,mul(out,width*u)),mul(a.normal,h))));no.push(...a.normal);col.push(.87,.87,.87);si.push(...a.joints);sw.push(...a.weights);tex.push(i/(closed?count:count-1),j/3);}
    }
    for(let i=0;i<(closed?count:count-1);i++)for(let j=0;j<3;j++){const a=i*4+j,b=a+4;idx.push(a,b,a+1,a+1,b,b+1);}
    for(let i=0;i<idx.length;i+=3){const [a,b,c]=idx.slice(i,i+3),face=cross(sub(point(p,b),point(p,a)),sub(point(p,c),point(p,a)));if(len(face)<1e-10)throw Error("Degenerate strip");if(dot(face,point(no,a))<0)[idx[i+1],idx[i+2]]=[idx[i+2],idx[i+1]];}
    if(!p.every(Number.isFinite)||!sw.every(Number.isFinite))throw Error("Invalid strip");
-   const offset=positions.length/3;positions.push(...p);normals.push(...no);colors.push(...col);skinIndex.push(...si);skinWeight.push(...sw);uv.push(...tex);indices.push(...idx.map(i=>i+offset));replaced.push(...path.seams.map(s=>s.bridge));details.push({anchors:n,closed,samples:count,triangles:idx.length/3,rows:4,largestShift});
+   const offset=positions.length/3;positions.push(...p);normals.push(...no);colors.push(...col);skinIndex.push(...si);skinWeight.push(...sw);uv.push(...tex);indices.push(...idx.map(i=>i+offset));attachments.push(...bindings.map(b=>({...b,start:b.start+offset})));replaced.push(...path.seams.map(s=>s.bridge));details.push({anchors:n,closed,samples:count,triangles:idx.length/3,rows:4,largestShift});
   }catch{skipped+=path.seams.length;}
  }
  // Remove only the former raised top strips where independent replacements exist;
  // the original attachment bridges and inner return walls stay in place.
  const removed=new Set(replaced.flatMap(b=>[b-4,b-3,b-2,b-1])),baseIndices=[];
  for(let i=0;i<d.indices.length;i+=3){const tri=d.indices.slice(i,i+3);if(!tri.every(v=>removed.has(v)))baseIndices.push(...tri);}
- return {positions,normals,colors,skinIndex,skinWeight,uv,indices,baseIndices,info:{method:"independent-resampled-collar-v2",paths:details,replacedEdges:replaced.length,fallbackEdges:total-replaced.length,ambiguousEdges:skipped,triangles:indices.length/3}};
+ return {positions,normals,colors,skinIndex,skinWeight,uv,indices,baseIndices,attachments,info:{method:"independent-resampled-collar-v2",paths:details,replacedEdges:replaced.length,fallbackEdges:total-replaced.length,ambiguousEdges:skipped,triangles:indices.length/3}};
 }
