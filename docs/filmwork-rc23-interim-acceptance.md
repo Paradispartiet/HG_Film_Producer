@@ -30,3 +30,18 @@ Both have bilateral positive cheek lift and displacement below 5.5 mm. No new me
 Separately executed copied scalar formulas from RC23.2–23.4: 9,261 cheek/jaw, 161,051 blink/emotion and 14,641 speech release combinations; 184,953 total, zero failed assertions. These are independent numeric preflight checks, not an invocation of the repository modules or validation of browser rendering. Do not count them as additional unique test combinations beyond the existing regression suite.
 
 Full CI runs #135, #142, #147 still queued at preflight. Shader/morph integration, animation, beard synchronization, real browser output and HD production remain unverified for the combined RC23.4. No merge, publication, or further feature commits during this preflight.
+
+## RC23.3 acceptance and RC23.6 independent landmark preflight
+
+RC23.3 workflow #142 (49395921752) completed successfully: 161,051 eyelid/emotion combinations, 336 video frames, 701 monotonic audio packets, export 126.70 seconds. Rendered smile contrast at RGB max delta >=10 is 2547 (actor-02) and 3025 (actor-03), versus 476 and 884 in RC23.2. Visual review indicates substantially more eye response but mouth realism still inadequate.
+
+RC23.6 (999ed244b06ad3536c08e9ac272b894826a43a61) shifts the additional mouth-corner field toward five active anterior source anchors on each side. Retrieved original GLB POSITION data from this exact revision and independently recalculated both previous and revised corner formulas, for all 14,517 body vertices per model. Results at full isolated corner morph weight, in millimetres:
+
+| Model | Forward landmark shift | Mean upward motion before | Mean upward motion after | Mean downward motion before | Mean downward motion after |
+|---|---:|---:|---:|---:|---:|
+| actor-02 |17.512|0.495|4.298|0.399|3.478|
+| actor-03 |17.016|0.527|4.357|0.425|3.525|
+
+Both sides produced identical metrics within numeric precision. New upward/downward affected vertex counts [148,142] and [152,148]. Maximum new individual displacement 5.986 mm, under 6.5 mm limit. All ten selected anchors per model pass the independent landmark and average displacement criteria. Original lateral landmark mean upward/downward displacement remains above 0.5 mm. These calculations use copied formulas in a separate execution, not the actual browser morph integration; they are not evidence of anatomically correct commissures or a realistic rendered smile.
+
+RC23.4 #147 and RC23.6 #151 remain queued. Full combined film and visual acceptance outstanding. Production untouched.
