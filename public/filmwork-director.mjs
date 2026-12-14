@@ -11,7 +11,8 @@ import {captureScene,directorRecipe} from "./filmwork-director-capture.mjs";
 import {TOOLS,viewportPoint,cameraDrag,lineIndex} from "./filmwork-director-interaction.mjs";
 import {sampleScene} from "./filmwork-director-sample.mjs";
 import {mountWorkspace} from "./filmwork-director-workspace.mjs";
-import {createDirectorAiPilot,createDirectorAssistant,createCameraAssistant,createLightingAssistant,createFilmTeam,creativePlan} from "./filmwork-director-ai-core.mjs";
+import {createDirectorAssistant,createCameraAssistant,createLightingAssistant,createFilmTeam,creativePlan} from "./filmwork-director-ai-core.mjs";
+import {createFilmWorkSceneBridge} from "./filmwork-director-ai-scene-bridge.mjs";
 import {mountDirectorAiPanel} from "./filmwork-director-ai-panel.mjs";
 import {mountStudioReview,createStudioReview,createFilmMentor,createFilmAnalysis} from "./filmwork-director-ai-review.mjs";
 const $=id=>document.getElementById(id);
@@ -135,7 +136,7 @@ if(workspace?.aiHost){
   camera:createCameraAssistant({modes:CAMERA_MODES,lenses:LENSES,copy}),
   lighting:createLightingAssistant({looks:LOOKS,copy})
  };
- const pilot=createDirectorAiPilot({getScene:()=>normalizeScene(scene),setScene:next=>{stop();scene=next;fill();},normalizeScene,teamFactory:createFilmTeam,creativePlan,adapters,copy});
+ const pilot=createFilmWorkSceneBridge({getScene:()=>normalizeScene(scene),setScene:next=>{stop();scene=next;fill();},normalizeScene,teamFactory:createFilmTeam,creativePlan,adapters,copy});
  aiPilot=pilot;
  aiPanel=mountDirectorAiPanel({host:workspace.aiHost,pilot,getScene:()=>scene,getIndex:()=>compiled?lineIndex(compiled.slots,position):0});
  mountStudioReview({host:workspace.aiHost,getScene:()=>normalizeScene(scene),copy,
