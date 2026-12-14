@@ -232,7 +232,7 @@ export function crownRelief(style,a,theta){
  const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
  const fade=1-smooth((theta-.65)/.52),pole=smooth(theta/.32);
  const front=(1+Math.cos(a))/2,side=(1+Math.cos(a-.65))/2;
- const amplitude=style==="buzz"?.0006:style==="part"?.006:style==="swept"?.010:style==="curly"?.008:style==="nape"?.004:0;
+ const amplitude=style==="buzz"?.0006:style==="part"?.0045:style==="swept"?.006:style==="curly"?.0055:style==="nape"?.003:0;
  const shape=style==="swept"?.35+.65*front:style==="part"?.30+.70*side:style==="curly"?.55+.45*Math.sin(5*a+2*theta)**2:style==="nape"?.35+.65*(1-front):.6;
  return amplitude*fade*(.55*(1-pole)+shape*pole);
 }
@@ -253,7 +253,7 @@ export function sculptedHair(fit,id,scalp){
  const point=i=>positions.slice(i*3,i*3+3);
  for(let l=0;l<count;l++){
   const lock=Math.floor(l*base.locks/count),seed=((l*47)%101)/100,begin=.08+.16*seed,end=.68+.18*((l*19)%97)/96,source=1281+lock*18,start=positions.length/3;
-  const width=(id==="curly"?.0030:.0021)*(.7+.6*seed),height=(id==="curly"?.0065:id==="swept"?.0055:.004)*(.75+.5*seed);
+  const width=(id==="curly"?.0030:.0021)*(.7+.6*seed),height=(id==="curly"?.0042:id==="swept"?.0035:.0032)*(.75+.5*seed);
   for(let j=0;j<=segments;j++){
    const t=j/segments,u=(begin+(end-begin)*t)*8,k=Math.min(7,Math.floor(u)),q=u-k;
    const left=mix(point(source+k*2),point(source+k*2+2),q),right=mix(point(source+k*2+1),point(source+k*2+3),q),middle=mix(left,right,.5);
@@ -268,5 +268,13 @@ export function sculptedHair(fit,id,scalp){
   }
   locks.push({start,width,height});
  }
- return {...base,positions,colors,indices,opacity:new Float32Array(opacity),silhouette:{method:"sculpted-crown-bundles-v1",rootVertices,rootTriangles,maxRelief,bundles:count,bundleTriangles:count*segments*sides*2,segments,sides},bundles:locks};
+ return {...base,positions,colors,indices,opacity:new Float32Array(opacity),silhouette:{method:"sculpted-crown-bundles-v1",profile:"restrained-volume-v2",rootVertices,rootTriangles,maxRelief,bundles:count,bundleTriangles:count*segments*sides*2,segments,sides},bundles:locks};
+}
+
+// Remap interpolated coverage only at the final edge. The fitted cap geometry
+// stays unchanged, with opaque interior and a narrow residual grain band.
+export const HAIR_EDGE=Object.freeze({low:.16,high:.48});
+export function hairEdgeCoverage(value){
+ const x=Math.max(0,Math.min(1,((Number.isFinite(value)?value:0)-HAIR_EDGE.low)/(HAIR_EDGE.high-HAIR_EDGE.low)));
+ return x*x*(3-2*x);
 }
