@@ -1,3 +1,4 @@
+import {captureTakeReviews,buildProductionRevisionPlan} from "./filmwork-ai-production-review.mjs";
 // Explicit production snapshots; never rebind or mutate the legacy active workspaces.
 import {normalizeScene} from "./filmwork-director-timeline.mjs";
 export const PROJECT_INDEX_KEY="filmwork-ai-production-index-v1";
@@ -22,7 +23,7 @@ export function readProductionSnapshot({storage,takesModel,editingModel,soundMod
   if(!rawMix||!Object.keys(normalized).every(k=>same(normalized[k],rawMix[k])))throw Error("Ugyldige lagrede lydinnstillinger.");
   mix=normalized;
  }
- return {sources,stockIds,clips:clone(clips),duration:editingModel.duration(clips),sceneLink:{status:sceneTakeIds.length?"exact-match":"unlinked",takeIds:sceneTakeIds},mix,coverage:{editing:"saved",sound:mix?"saved-settings":"missing",recordedDialogue:"not-inspected",renderedMedia:"not-inspected"},limitations:["Øyeblikksbilde av lagrede opplysninger, ikke et isolert redigeringsprosjekt.","Lydinnstillinger er ikke lydfiler eller bekreftet synkronisering.","Sceneidentitet utledes ikke av navn eller skuespillermodell."]};
+ return {sources,stockIds,takeReviews:captureTakeReviews(takeList,sources),clips:clone(clips),duration:editingModel.duration(clips),sceneLink:{status:sceneTakeIds.length?"exact-match":"unlinked",takeIds:sceneTakeIds},mix,coverage:{editing:"saved",sound:mix?"saved-settings":"missing",recordedDialogue:"not-inspected",renderedMedia:"not-inspected"},limitations:["Øyeblikksbilde av lagrede opplysninger, ikke et isolert redigeringsprosjekt.","Lydinnstillinger er ikke lydfiler eller bekreftet synkronisering.","Sceneidentitet utledes ikke av navn eller skuespillermodell."]};
 }
 export function createProductionIndex({storage,readSnapshot,makeId,now=()=>new Date().toISOString()}){
  function read(){
@@ -72,7 +73,13 @@ export function mountProductionIndex({host,index}){
   const r=p.revisions.at(-1),s=r.snapshot;result.replaceChildren(el("h3",p.title+" · kontroll "+r.number),el("p",s.sources.length+" egne opptak · "+s.clips.length+" klipp · "+s.duration+" sekunder"),el("p",s.sceneLink.status==="exact-match"?"Lagret regisscene samsvarer med et brukt opptak.":"Ingen sikker kobling til aktiv regisscene."),el("p",s.mix?"Lagret lydmiks registrert. Dialogopptak er ikke kontrollert.":"Ingen lagret lydmiks."),el("p","Ingen endringer i originalprosjektet."));
   for(const x of s.sources)result.append(el("p",x.label+" · "+x.takeId+" · "+x.duration+" s"));
  }
+ const phaseLabels={foundation:"Tekniske problemer",story:"Manus og dramaturgi",shooting:"Regi, kamera og lys",editing:"Klipping",sound:"Lyd",delivery:"Visning og levering"};
+ function showPlan(p){
+  const r=buildProductionRevisionPlan(p);result.replaceChildren(el("h3","Revisjonsplan · "+p.title+" · kontroll "+r.revision),el("p",r.coverage.takeReviews.reviewed+" av "+r.coverage.takeReviews.total+" egne opptak med registrert innstillingsanalyse."));
+  for(const phase of r.phases){result.append(el("h3",phaseLabels[phase.id]));for(const t of r.tasks.filter(t=>t.phase===phase.id)){result.append(el("p",t.title+" · "+({technical:"Teknisk avvik",missing:"Mangler kontrollgrunnlag",creative:"Kreativt spørsmål"}[t.kind]||t.kind)+(t.scope!=="production"&&t.scope!=="timeline"?" · "+t.scope:"")));if(t.question)result.append(el("p",t.question));}}
+  for(const l of r.limitations)result.append(el("p",l));
+ }
  const button=(label,fn)=>{const b=el("button",label);b.type="button";b.className="action";b.onclick=()=>{try{fn();status.textContent="Produksjonsregister oppdatert.";}catch(e){status.textContent=e.message;}};return b;};
- section.append(el("h2","FilmMaker AI · Produksjonsregister"),el("p","Registrer et eksplisitt øyeblikksbilde av lagrede opptak, klipp og lydinnstillinger. Ingen automatisk flytting eller endring av prosjektdata."),title,button("Registrer filmprosjekt",()=>{const p=index.create(title.value);refresh(p.id);show(p);}),select,button("Lagre produksjonskontroll",()=>{const r=index.checkpoint(select.value);refresh(r.project.id);show(r.project);}),button("Vis prosjektkontroll",()=>{const p=index.list().find(x=>x.id===select.value);if(!p)throw Error("Velg et prosjekt.");show(p);}),status,result);
+ section.append(el("h2","FilmMaker AI · Produksjonsregister"),el("p","Registrer et eksplisitt øyeblikksbilde av lagrede opptak, klipp og lydinnstillinger. Ingen automatisk flytting eller endring av prosjektdata."),title,button("Registrer filmprosjekt",()=>{const p=index.create(title.value);refresh(p.id);show(p);}),select,button("Lagre produksjonskontroll",()=>{const r=index.checkpoint(select.value);refresh(r.project.id);show(r.project);}),button("Vis prosjektkontroll",()=>{const p=index.list().find(x=>x.id===select.value);if(!p)throw Error("Velg et prosjekt.");show(p);}),button("Lag revisjonsplan",()=>{const p=index.list().find(x=>x.id===select.value);if(!p)throw Error("Velg et prosjekt.");showPlan(p);}),status,result);
  host.append(section);try{refresh();}catch(e){status.textContent=e.message;}
 }
