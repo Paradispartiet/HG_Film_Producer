@@ -112,7 +112,9 @@ with sync_playwright() as p:
                     assert silhouette["method"]=="sculpted-crown-bundles-v1"
                     assert silhouette["bundles"]==(0 if style=="buzz" else 64 if style=="curly" else 48)
                     assert silhouette["bundleTriangles"]==silhouette["bundles"]*96
-                    assert 0<silhouette["maxRelief"]<=0.010001
+                    assert silhouette["profile"]=="restrained-volume-v2"
+                    assert 0<silhouette["maxRelief"]<=0.006001
+                    assert hair["edgeResponse"]=={"low":0.16,"high":0.48}
                     assert hair["triangles"]==2496+hair["locks"]*16+layer["strandTriangles"]+silhouette["bundleTriangles"]
                     assert hair["method"]=="source-fitted-sculpted-crown-v6"
                     print("SCULPTED CROWN",id,style,silhouette,flush=True)
