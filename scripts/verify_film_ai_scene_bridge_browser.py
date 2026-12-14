@@ -225,6 +225,9 @@ with sync_playwright() as p:
                 page.get_by_role("link",name="Scene "+str(sample)+" · "+("Leiligheten" if sample==1 else "Korridoren"),exact=True).click()
                 page.wait_for_function("()=>window.FilmWorkDirectorInfo?.().ready===true",timeout=120000)
                 assert parse_qs(urlparse(page.url).query)["workspace"]==[workspace]
+                assert page.locator("main > header .isolated-project-context").count()==1
+                assert page.locator("main > .isolated-project-context").count()==0
+                assert page.evaluate("""()=>{const b=document.querySelector('#capture'),r=b.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return b===t||b.contains(t);}"""),"Capture button overlapped"
                 page.locator("#capture").click()
                 page.locator("#toEditor").click()
                 expect(page.locator("#addTake")).to_be_enabled()
