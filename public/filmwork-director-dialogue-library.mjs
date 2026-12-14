@@ -3,6 +3,26 @@ export function dialogueKey(clips,filmId=null,workspaceId=null){return JSON.stri
 export function libraryEntry(recordings){
  const out={};for(const role of ["A","B"]){const r=recordings[role];if(!r)continue;if(!(r.blob instanceof Blob)||!r.blob.size||r.blob.size>MAX_DIALOGUE_BYTES)throw Error("Ugyldig lydfil");out[role]={blob:r.blob,name:String(r.name||"Dialog").slice(0,180),...normalizeRecording(r)};}return out;
 }
+// Store ordinary binary buffers instead of browser-backed File/Blob handles.
+// Existing version-one Blob entries stay readable.
+export async function encodeLibraryEntry(recordings){
+ const clean=libraryEntry(recordings),out={};
+ for(const [role,v] of Object.entries(clean)){
+  const {blob,...metadata}=v;out[role]={...metadata,bytes:await blob.arrayBuffer(),type:blob.type};
+ }
+ return out;
+}
+export function decodeLibraryEntry(entry){
+ if(entry===undefined||entry===null)return entry;
+ const out={};
+ for(const role of ["A","B"]){
+  const v=entry[role];if(!v)continue;
+  if(v.blob instanceof Blob)out[role]=v;
+  else if(v.bytes instanceof ArrayBuffer&&v.bytes.byteLength>0&&v.bytes.byteLength<=MAX_DIALOGUE_BYTES&&typeof v.type==="string")out[role]={...v,blob:new Blob([v.bytes],{type:v.type})};
+  else throw Error("Ugyldig lagret lydfil.");
+ }
+ return libraryEntry(out);
+}
 export function openDialogueLibrary(factory=globalThis.indexedDB){
  return new Promise((resolve,reject)=>{
   if(!factory){reject(Error("Lokal lydlagring støttes ikke."));return;}
@@ -19,9 +39,9 @@ export function openDialogueLibrary(factory=globalThis.indexedDB){
     tx.oncomplete=()=>ok(requests.map(r=>r.result));
     tx.onabort=()=>fail(tx.error||Error("Lagring avbrutt."));
    });
-   resolve({read:k=>run("readonly",s=>s.get(k)),save:(k,v)=>run("readwrite",s=>s.put(libraryEntry(v),k)),remove:k=>run("readwrite",s=>s.delete(k)),
-    readMany:keys=>batch("readonly",s=>keys.map(k=>s.get(k))),
-    addMany:entries=>{const clean=entries.map(([k,v])=>[k,libraryEntry(v)]);return batch("readwrite",s=>clean.map(([k,v])=>s.add(v,k)));},
+   resolve({read:async k=>decodeLibraryEntry(await run("readonly",s=>s.get(k))),save:async(k,v)=>{const encoded=await encodeLibraryEntry(v);return run("readwrite",s=>s.put(encoded,k));},remove:k=>run("readwrite",s=>s.delete(k)),
+    readMany:async keys=>(await batch("readonly",s=>keys.map(k=>s.get(k)))).map(decodeLibraryEntry),
+    addMany:async entries=>{const clean=await Promise.all(entries.map(async([k,v])=>[k,await encodeLibraryEntry(v)]));return batch("readwrite",s=>clean.map(([k,v])=>s.add(v,k)));},
     removeMany:keys=>batch("readwrite",s=>keys.map(k=>s.delete(k))),
     close:()=>db.close()});
   };
