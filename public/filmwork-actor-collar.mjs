@@ -25,7 +25,7 @@ export function collarPaths(d){
   const anchorKeys=[],used=new Set(),first=closed?component[0]:ends[0];let k=first;
   for(;;){anchorKeys.push(k);const e=nodes.get(k).edges.find(e=>!used.has(e));if(!e)break;used.add(e);k=e.a===k?e.b:e.a;if(k===first)break;}
   if(used.size!==set.size||anchorKeys.length<3){ambiguous+=set.size;continue;}
-  paths.push({closed,anchors:anchorKeys.map(k=>nodes.get(k).i),seams:[...used].map(e=>e.seam)});
+  paths.push({closed,anchors:anchorKeys.map(k=>nodes.get(k).i),inward:anchorKeys.map(k=>nodes.get(k).edges.reduce((sum,e)=>{const b=e.seam.bridge,from=e.a===k?b-4:b-3,to=e.a===k?b-1:b-2;return add(sum,sub(point(d.positions,to),point(d.positions,from)));},[0,0,0])),seams:[...used].map(e=>e.seam)});
  }
  return {paths,ambiguous,total:d.detail.collarSeams.length};
 }
@@ -35,25 +35,25 @@ export function independentCollar(d,{joint,weight}){
  let skipped=ambiguous;
  for(const path of paths){
   try{
-   const anchors=path.anchors.map(i=>{const source=d.vertices[i];return {position:point(d.positions,i),normal:unit(point(d.normals,i)),joints:Array.from({length:4},(_,k)=>joint(source,k)),weights:Array.from({length:4},(_,k)=>weight(source,k))};});
+   const anchors=path.anchors.map((i,k)=>{const source=d.vertices[i];return {inward:path.inward[k],position:point(d.positions,i),normal:unit(point(d.normals,i)),joints:Array.from({length:4},(_,k)=>joint(source,k)),weights:Array.from({length:4},(_,k)=>weight(source,k))};});
    const n=anchors.length,closed=path.closed,segments=closed?n:n-1,at=i=>anchors[closed?(i+n)%n:Math.max(0,Math.min(n-1,i))],samples=[],center=[0,anchors.reduce((s,a)=>s+a.position[1],0)/n,anchors.reduce((s,a)=>s+a.position[2],0)/n];let largestShift=0;
    // Resample by cubic Hermite with a bounded tangential correction.
    for(let i=0;i<segments;i++){const a=at(i),b=at(i+1),prev=at(i-1),next=at(i+2);for(let k=0;k<4+(i===segments-1&&!closed?1:0);k++){
     const t=k/4,t2=t*t,t3=t2*t,linear=mix(a.position,b.position,t),normal=unit(mix(a.normal,b.normal,t));
     const curve=add(add(mul(a.position,2*t3-3*t2+1),mul(sub(b.position,prev.position),.5*(t3-2*t2+t))),add(mul(b.position,-2*t3+3*t2),mul(sub(next.position,a.position),.5*(t3-t2))));
     let delta=sub(curve,linear);delta=sub(delta,mul(normal,dot(delta,normal)));delta=mul(delta,Math.min(1,.0025/Math.max(len(delta),1e-12)));largestShift=Math.max(largestShift,len(delta));
-    samples.push({position:add(linear,delta),normal,...weights(a,b,t)});
+    samples.push({position:add(linear,delta),linear,inward:mix(a.inward,b.inward,t),normal,...weights(a,b,t)});
    }}
    const p=[],no=[],col=[],si=[],sw=[],tex=[],idx=[],count=samples.length;
    // Duplicate the first row for the closed UV seam. Do not bridge open paths.
    for(let i=0;i<count+(closed?1:0);i++){
-    const k=i%count,a=samples[k],before=samples[closed?(k+count-1)%count:Math.max(0,k-1)],after=samples[closed?(k+1)%count:Math.min(count-1,k+1)],tangent=unit(sub(after.position,before.position));let out=unit(cross(tangent,a.normal));if(dot(out,sub(a.position,center))<0)out=mul(out,-1);
-    for(let j=0;j<3;j++){const u=j/2,h=.00035+height*Math.sin(Math.PI*u);p.push(...add(add(a.position,mul(out,width*u)),mul(a.normal,h)));no.push(...a.normal);col.push(.87,.87,.87);si.push(...a.joints);sw.push(...a.weights);tex.push(i/(closed?count:count-1),u);}
+    const k=i%count,a=samples[k],before=samples[closed?(k+count-1)%count:Math.max(0,k-1)],after=samples[closed?(k+1)%count:Math.min(count-1,k+1)],tangent=unit(sub(after.position,before.position));let out=unit(cross(tangent,a.normal));if(dot(out,len(a.inward)>1e-9?a.inward:sub(a.position,center))<0)out=mul(out,-1);
+    for(let j=0;j<4;j++){const u=Math.max(0,(j-1)/2),h=.00035+height*Math.sin(Math.PI*u);p.push(...(j===0?a.linear:add(add(a.position,mul(out,width*u)),mul(a.normal,h))));no.push(...a.normal);col.push(.87,.87,.87);si.push(...a.joints);sw.push(...a.weights);tex.push(i/(closed?count:count-1),j/3);}
    }
-   for(let i=0;i<(closed?count:count-1);i++)for(let j=0;j<2;j++){const a=i*3+j,b=a+3;idx.push(a,b,a+1,a+1,b,b+1);}
+   for(let i=0;i<(closed?count:count-1);i++)for(let j=0;j<3;j++){const a=i*4+j,b=a+4;idx.push(a,b,a+1,a+1,b,b+1);}
    for(let i=0;i<idx.length;i+=3){const [a,b,c]=idx.slice(i,i+3),face=cross(sub(point(p,b),point(p,a)),sub(point(p,c),point(p,a)));if(len(face)<1e-10)throw Error("Degenerate strip");if(dot(face,point(no,a))<0)[idx[i+1],idx[i+2]]=[idx[i+2],idx[i+1]];}
    if(!p.every(Number.isFinite)||!sw.every(Number.isFinite))throw Error("Invalid strip");
-   const offset=positions.length/3;positions.push(...p);normals.push(...no);colors.push(...col);skinIndex.push(...si);skinWeight.push(...sw);uv.push(...tex);indices.push(...idx.map(i=>i+offset));replaced.push(...path.seams.map(s=>s.bridge));details.push({anchors:n,closed,samples:count,triangles:idx.length/3,largestShift});
+   const offset=positions.length/3;positions.push(...p);normals.push(...no);colors.push(...col);skinIndex.push(...si);skinWeight.push(...sw);uv.push(...tex);indices.push(...idx.map(i=>i+offset));replaced.push(...path.seams.map(s=>s.bridge));details.push({anchors:n,closed,samples:count,triangles:idx.length/3,rows:4,largestShift});
   }catch{skipped+=path.seams.length;}
  }
  // Remove only the former raised top strips where independent replacements exist;
