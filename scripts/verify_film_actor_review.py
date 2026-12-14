@@ -103,6 +103,7 @@ with sync_playwright() as p:
                     assert 0<hair["lightResponse"]["specularIntensity"]<1
                     edge=hair["hairline"]
                     assert edge["masked"]==256 and edge["moved"]>=192,edge
+                    assert edge["feathered"]==128 and edge["coverageRings"]==2,edge
                     assert edge["moved"]+edge["fallback"]==256,edge
                     fit=hair["sourceFit"]
                     assert fit["fitted"]>0.75*(fit["fitted"]+fit["fallback"]),fit
