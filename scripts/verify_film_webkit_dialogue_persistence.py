@@ -99,8 +99,17 @@ with TemporaryDirectory(prefix="filmwork-webkit-") as profile, sync_playwright()
         page.goto(base+"?room=cinema")
         page.wait_for_function("Math.abs((FilmWorkRecordedInfo().A?.duration??0)-1)<.025")
         page.locator("#recordDialogue summary").click()
-        page.on("dialog",lambda d:d.accept())
+        # The headless persistent WebKit process closed on its native confirmation
+        # dialog in the prior run. Isolate storage behavior from that UI issue:
+        # first reject the real application confirmation call, then explicitly allow it.
+        # Native confirmation UI remains a separate manual/device acceptance check.
+        page.evaluate("window.qaConfirmCalls=[]; window.qaConfirmAnswer=false; window.confirm=(message)=>{window.qaConfirmCalls.push(message);return window.qaConfirmAnswer;}")
         page.locator("#deleteDialogue").click()
+        assert inspect_library(page)==evidence
+        assert page.evaluate("window.qaConfirmCalls.length")==1
+        page.evaluate("window.qaConfirmAnswer=true")
+        page.locator("#deleteDialogue").click()
+        assert page.evaluate("window.qaConfirmCalls.length")==2
         expect(page.locator("#recordStatus")).to_contain_text("Lagret dialog slettet")
         assert inspect_library(page) is None
         page.reload()
