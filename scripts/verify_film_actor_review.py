@@ -72,14 +72,22 @@ with sync_playwright() as p:
                     page.screenshot(path=str(out/f"{id}-viseme-{form}.png"))
                 page.locator("#viseme").select_option("rest")
                 assert pixels()==frames[-1],"Mouth shapes must reset independently"
+                expression_contrast={}
                 for expression in ["smile","anger","sadness","fear","surprise","focus"]:
                     page.locator("#expression").select_option(expression)
                     assert page.evaluate("FilmWorkActorReviewInfo().expression.id")==expression
                     normal=page.evaluate("FilmWorkActorReviewInfo().expression")
                     assert len(normal["normalAffected"])==4 and all(n>0 for n in normal["normalAffected"]),normal
                     assert all(0<n<=0.400001 for n in normal["normalMax"]),normal
-                    assert pixels()!=frames[-1],expression
+                    rendered=pixels()
+                    assert rendered!=frames[-1],expression
+                    contrast=pixel_contrast(frames[-1],rendered)
+                    # Guard against invisible regressions, not emotion recognition.
+                    assert contrast["at10"]>=20 and contrast["max"]>=10,(id,expression,contrast)
+                    expression_contrast[expression]=contrast
                     page.screenshot(path=str(out/f"{id}-{expression}.png"))
+                (out/f"{id}-expression-contrast.json").write_text(json.dumps(expression_contrast,indent=2))
+                print("EXPRESSION CONTRAST",id,expression_contrast,flush=True)
                 page.locator("#expression").select_option("smile")
                 page.locator("#expressionIntensity").fill("0.5")
                 page.locator("#mouth").fill("0.8")
