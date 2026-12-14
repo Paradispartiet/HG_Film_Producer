@@ -13,7 +13,7 @@ function reviewShotFacing(scene,compileScene,frameAt,cameraPlan){
    return {time:+time.toFixed(3),angle:Math.round(Math.acos(cosine)*180/Math.PI)};
   });
   const rear=observations.filter(o=>o.angle!==null&&o.angle>=105);
-  if(rear.length>=3)findings.push({area:"camera",code:"rear-speaking-closeup",kind:"creative",message:"Klipp "+(index+1)+": Nærbildet av rolle "+slot.role+" er beregnet bakfra i "+rear.length+" av fem prøvepunkter.",question:"Er bakhodebildet tilsiktet? Kontroller kameravinkel og gangretning før opptak.",evidence:{index,role:slot.role,samples:observations,rearSamples:rear.length,thresholdDegrees:105}});
+  if(rear.length>=3)findings.push({area:"camera",code:"rear-speaking-closeup",kind:"creative",message:"Klipp "+(index+1)+": Nærbildet av rolle "+slot.role+" er beregnet bakfra i "+rear.length+" av fem prøvepunkter.",question:"Er bakhodebildet tilsiktet? Kontroller kameravinkel og gangretning. Prøv Vending etter handling → Vend mot scenefronten i Manus-panelet. Hvis nærbildet fremdeles er bakfra, vurder totalbilde for handlingen.",evidence:{index,role:slot.role,samples:observations,rearSamples:rear.length,thresholdDegrees:105}});
  }
  return findings;
 }
