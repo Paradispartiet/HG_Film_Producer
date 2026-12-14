@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import "../public/filmwork-takes.js";
+import "../public/filmwork-editing.js";
+import "../public/filmwork-sound.js";
+import {sampleScene} from "../public/filmwork-director-sample.mjs";
+import {captureScene} from "../public/filmwork-director-capture.mjs";
+import {createProductionIndex,readProductionSnapshot,PROJECT_INDEX_KEY} from "../public/filmwork-ai-production-index.mjs";
+const takesModel=globalThis.FilmWorkTakes,editingModel=globalThis.FilmWorkEditing,soundModel=globalThis.FilmWorkSound;
+function fixture(){
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)},put=(k,v)=>storage.setItem(k,JSON.stringify(v));
+ const scene=sampleScene(1);
+ takesModel.saveDirector(storage,"take-test-a",captureScene(scene));takesModel.saveDirector(storage,"take-test-b",captureScene(sampleScene(2)));
+ put("filmwork-director-v1",scene);
+ const timeline=(id="take-test-a",end=3)=>put("filmwork-editing-pilot-v1",[{id:"clip-a",source:id,start:0,end}]);
+ timeline();put("filmwork-sound-pilot-v1",soundModel.defaults());
+ const readSnapshot=()=>readProductionSnapshot({storage,takesModel,editingModel,soundModel});
+ let n=0;const index=()=>createProductionIndex({storage,readSnapshot,makeId:()=>String(++n),now:()=>"test"});
+ const originals=()=>[...data].filter(([k])=>k!==PROJECT_INDEX_KEY);
+ return {storage,put,scene,timeline,readSnapshot,index,originals};
+}
+test("actual saved take timeline and sound models link exact scene",()=>{const f=fixture(),s=f.readSnapshot();assert.equal(s.duration,3);assert.deepEqual(s.sceneLink,{status:"exact-match",takeIds:["take-test-a"]});assert.equal(s.sources[0].duration,7);assert.equal(s.coverage.recordedDialogue,"not-inspected");assert.equal(s.mix.master,.65);});
+test("different scene never inferred from title",()=>{const f=fixture();f.put("filmwork-director-v1",{...f.scene,lines:f.scene.lines.map(l=>({...l,text:"different"}))});assert.equal(f.readSnapshot().sceneLink.status,"unlinked");});
+test("unrelated and unused takes excluded",()=>{const f=fixture();assert.deepEqual(f.readSnapshot().sources.map(s=>s.takeId),["take-test-a"]);});
+test("invalid clip source and source overrun rejected",()=>{const f=fixture();f.timeline("take-unknown");assert.throws(f.readSnapshot,/ugyldige/);f.timeline("take-test-a",8);assert.throws(f.readSnapshot,/ugyldige/);});
+test("stock-only timelines cannot create identity",()=>{const f=fixture();f.timeline("wide");assert.throws(f.readSnapshot,/eget opptak/);});
+test("actual legacy keys unchanged by registration and checkpoint",()=>{const f=fixture(),i=f.index(),before=f.originals(),p=i.create("Film A");assert.deepEqual(f.originals(),before);f.timeline("take-test-a",4);const changed=f.originals();assert.equal(i.checkpoint(p.id).status,"recorded");assert.deepEqual(f.originals(),changed);assert.equal(f.index().list()[0].revisions.length,2);});
+test("unchanged project not duplicated",()=>{const f=fixture(),i=f.index(),p=i.create("Film A");assert.equal(i.checkpoint(p.id).status,"no-change");assert.equal(i.list()[0].revisions.length,1);});
+test("reject checkpoint when no take overlaps",()=>{const f=fixture(),i=f.index(),p=i.create("Film A");f.timeline("take-test-b");assert.throws(()=>i.checkpoint(p.id),/Ingen opptak/);assert.equal(i.list()[0].revisions.length,1);});
+test("take ownership prevents other project registration",()=>{const f=fixture(),i=f.index();i.create("Film A");assert.throws(()=>i.create("Film B"),/annet prosjekt/);f.timeline("take-test-b");i.create("Film B");assert.equal(i.list().length,2);});
+test("mixed project takes rejected without modifying existing index",()=>{const f=fixture(),i=f.index(),a=i.create("Film A");f.timeline("take-test-b");i.create("Film B");const before=f.storage.getItem(PROJECT_INDEX_KEY);f.put("filmwork-editing-pilot-v1",[{id:"a",source:"take-test-a",start:0,end:3},{id:"b",source:"take-test-b",start:0,end:3}]);assert.throws(()=>i.checkpoint(a.id),/annet prosjekt/);assert.equal(f.storage.getItem(PROJECT_INDEX_KEY),before);});
+test("invalid saved audio settings rejected, not silently normalized",()=>{const f=fixture();f.put("filmwork-sound-pilot-v1",{...soundModel.defaults(),master:9});assert.throws(f.readSnapshot,/Ugyldige/);});
+test("missing mix explicit, no invented recording status",()=>{const f=fixture();f.storage.setItem("filmwork-sound-pilot-v1",null);const s=f.readSnapshot();assert.equal(s.mix,null);assert.equal(s.coverage.sound,"missing");assert.equal(s.coverage.recordedDialogue,"not-inspected");});
