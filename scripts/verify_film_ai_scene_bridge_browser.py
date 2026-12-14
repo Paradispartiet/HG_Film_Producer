@@ -12,7 +12,8 @@ with sync_playwright() as p:
     engine=getattr(p,browser_name)
     options={"args":["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]} if browser_name=="chromium" else {}
     with engine.launch(**options) as browser:
-        page=browser.new_page(viewport={"width":1194,"height":834},has_touch=True)
+        browser_context=browser.new_context(viewport={"width":1194,"height":834},has_touch=True)
+        page=browser_context.new_page()
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
         try:
