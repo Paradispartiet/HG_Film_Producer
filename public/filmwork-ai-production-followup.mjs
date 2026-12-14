@@ -37,14 +37,16 @@ export function changeProductionFollowup(project,{revision,followupKey,status,at
  if(r.events.length>=30)throw Error("Maksimalt 30 statusendringer.");
  return {status:"recorded",project:{...copy(project),followups:rows.map(x=>x.key===followupKey?{...copy(x),events:[...copy(x.events),{status,revision,at}]}:copy(x))}};
 }
-const sourceSet=s=>JSON.stringify([...new Set([...s.sources.map(t=>t.takeId),...s.stockIds])].sort());
+// Legacy snapshots without exact source stamps cannot establish comparable content.
+const sourceSet=s=>s.sources.every(t=>typeof t.contentStamp==="string")?JSON.stringify([s.sources.map(t=>[t.takeId,t.contentStamp]).sort((a,b)=>a[0].localeCompare(b[0])),[...s.stockIds].sort()]):null;
 function comparable(task,old,newer,plan){
  if(task.kind!=="technical"||plan.coverage[task.area]!=="reviewed")return false;
  if(plan.tasks.some(t=>t.area===task.area&&t.kind==="missing"&&t.scope===task.scope))return false;
- if(task.scope==="timeline")return sourceSet(old)===sourceSet(newer);
+ if(task.scope==="timeline")return sourceSet(old)!==null&&sourceSet(old)===sourceSet(newer);
  if(task.scope==="production")return false;
  const matches=newer.takeReviews?.filter(t=>t.takeId===task.scope)||[];
- return newer.sources.some(s=>s.takeId===task.scope)&&matches.length===1&&matches[0].status==="reviewed"&&matches[0].review?.coverage?.[task.area]==="reviewed"&&!matches[0].review.findings.some(f=>f.area===task.area&&f.kind==="missing");
+ const prior=old.sources.find(s=>s.takeId===task.scope),next=newer.sources.find(s=>s.takeId===task.scope);
+ return typeof prior?.contentStamp==="string"&&prior.contentStamp===next?.contentStamp&&matches.length===1&&matches[0].status==="reviewed"&&matches[0].review?.coverage?.[task.area]==="reviewed"&&!matches[0].review.findings.some(f=>f.area===task.area&&f.kind==="missing");
 }
 export function productionFollowupReport(project){
  const plan=buildProductionRevisionPlan(project),current=project.revisions.at(-1);
