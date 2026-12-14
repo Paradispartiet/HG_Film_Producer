@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 import os
+import wave
 from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright, expect
 
@@ -329,6 +330,48 @@ with sync_playwright() as p:
             expect(page.locator("#deliverFilm")).to_be_hidden()
             assert errors==[],errors
             print("PASS: browser file download, validated import as new project, original and AI history preserved, fresh screening required")
+            audio_path=out/"test-dialogue.wav"
+            with wave.open(str(audio_path),"wb") as wav:
+                wav.setnchannels(1)
+                wav.setsampwidth(2)
+                wav.setframerate(16000)
+                wav.writeframes(b"\x00\x00"*16000)
+            page.locator("#recordDialogue summary").click()
+            expect(page.locator("#recordFileA")).to_be_enabled()
+            page.locator("#recordFileA").set_input_files(str(audio_path))
+            expect(page.locator("#recordStatus")).to_contain_text("Lydfil klar.",timeout=30000)
+            page.locator("#recordOffsetA").fill("1")
+            page.locator("#recordLevelA").fill("60")
+            page.locator("#saveDialogue").click()
+            expect(page.locator("#recordStatus")).to_contain_text("Dialog lagret lokalt")
+            before_audio=page.evaluate("FilmWorkRecordedInfo().A")
+            page.get_by_role("link",name="Til dette prosjektets produksjon",exact=True).click()
+            backup_section=page.get_by_role("region",name="Sikkerhetskopi av filmprosjekt")
+            backup_section.get_by_role("checkbox",name="Ta med lagret dialog (opptil 20 MiB)").check()
+            backup_section.get_by_role("button",name="Last ned prosjektkopi",exact=True).click()
+            link=backup_section.get_by_role("link",name="Last ned kopi med dialog",exact=True)
+            expect(link).to_be_visible(timeout=30000)
+            with page.expect_download() as audio_download:
+                link.click()
+            audio_backup_path=out/"test-project-with-dialogue.json"
+            audio_download.value.save_as(audio_backup_path)
+            media_document=json.loads(audio_backup_path.read_text())
+            assert media_document["version"]==2
+            assert len(media_document["dialogue"])==1
+            assert media_document["dialogue"][0]["roles"]["A"]["name"]=="test-dialogue.wav"
+            backup_section.get_by_label("Åpne prosjektkopi").set_input_files(str(audio_backup_path))
+            expect(backup_section).to_contain_text("Dialogspor: 1.")
+            backup_section.get_by_role("button",name="Gjenopprett som nytt prosjekt",exact=True).click()
+            page.wait_for_function("()=>document.body.textContent.includes('Isolert filmprosjekt: Isolert A (gjenopprettet) (gjenopprettet)')")
+            media_restored=parse_qs(urlparse(page.url).query)["workspace"][0]
+            assert media_restored not in [a,b,restored]
+            page.goto(base+"editing-room.html?room=cinema&workspace="+media_restored)
+            page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+            page.wait_for_function("()=>window.FilmWorkRecordedInfo?.().A?.name==='test-dialogue.wav'",timeout=30000)
+            assert page.evaluate("FilmWorkRecordedInfo().A")==before_audio
+            expect(page.locator("#deliverFilm")).to_be_hidden()
+            assert errors==[],errors
+            print("PASS: imported WAV, actual local dialog save, portable backup with audio, restored playback metadata and fresh screening")
         except Exception:
             page.screenshot(path=str(out/"failure.png"))
             (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text() if page.locator("#status").count() else ""},ensure_ascii=False))
