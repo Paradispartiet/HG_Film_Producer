@@ -1,3 +1,4 @@
+import {openBrowserWorkspace,mountWorkspaceContext,workspaceHref} from "./filmwork-isolated-workspace.mjs";
 import {create} from "./filmwork-actor3d.mjs";
 import {EXPANDED_CAST,DIRECTIONS,WARDROBE,BLOCKING} from "./filmwork-actor-direction.mjs";
 import {createDialogueVoice} from "./filmwork-actor-live-dialogue.mjs";
@@ -16,8 +17,10 @@ import {createFilmWorkSceneBridge} from "./filmwork-director-ai-scene-bridge.mjs
 import {createSavedSceneJournal,mountSavedSceneJournal} from "./filmwork-director-ai-journal.mjs";
 import {mountDirectorAiPanel} from "./filmwork-director-ai-panel.mjs";
 import {mountStudioReview,createStudioReview,createFilmMentor,createFilmAnalysis} from "./filmwork-director-ai-review.mjs";
+const projectContext=openBrowserWorkspace(),projectStorage=projectContext.storage;
+mountWorkspaceContext(projectContext);
 const $=id=>document.getElementById(id);
-let scene;try{scene=loadScene(localStorage);}catch{scene=defaultScene();}
+let scene;try{scene=loadScene(projectStorage);}catch{scene=defaultScene();}
 const requestedSample=sampleScene(new URLSearchParams(location.search).get("sample"));if(requestedSample)scene=requestedSample;
 let selectedProp=null,engine=null,voice=null,compiled=null,playing=false,raf=0,position=0,started=0,last=-Infinity;
 const fields=["title","environment","blocking","light"];const workspace=mountWorkspace();
@@ -99,8 +102,8 @@ function stop(){playing=false;cancelAnimationFrame(raf);voice?.stop();$("play").
 function play(){if(playing){stop();draw();return;}if(!engine)return;stop();position=0;playing=true;started=performance.now();last=-Infinity;$("play").textContent="Stopp";if($("speech").checked&&voice)voice.begin(compiled.slots);function tick(now){if(!playing)return;position=Math.min(compiled.duration,(now-started)/1000);if(now-last>=1000/24||position===compiled.duration){voice?.advance(position);draw();last=now;}if(!playing)return;if(position<compiled.duration)raf=requestAnimationFrame(tick);else{stop();draw();}}raf=requestAnimationFrame(tick);}
 for(const k of [...fields,...["A","B"].flatMap(r=>["cast","costume","direction","voiceURI","rate","pitch"].map(k=>r+k))])$(k).addEventListener("change",()=>{stop();readFields();update();});
 $("add").onclick=()=>{if(scene.lines.length>=MAX_LINES)return;stop();scene.lines.push({role:scene.lines.at(-1).role==="A"?"B":"A",text:"",duration:4,camera:"wide",direction:"inherit"});renderLines();update();};
-$("save").onclick=()=>{try{readFields();saveScene(localStorage,scene);try{aiJournal?.refresh();}catch{}$("status").textContent="Scene lagret på denne enheten.";}catch{$("status").textContent="Kunne ikke lagre scenen.";}};
-$("capture").onclick=()=>{if(!engine)return;stop();try{readFields();const snapshot=captureScene(scene),id="take-regi-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);const take=window.FilmWorkTakes.saveDirector(localStorage,id,snapshot);try{saveScene(localStorage,snapshot.scene);aiJournal?.refresh();}catch{}$("status").textContent="Opptak lagret · "+take.director.duration+" s";$("toEditor").href="./editing-room.html?take="+encodeURIComponent(take.id);$("toEditor").hidden=false;}catch(e){$("status").textContent="Opptak ikke lagret: "+e.message;}};
+$("save").onclick=()=>{try{readFields();saveScene(projectStorage,scene);try{aiJournal?.refresh();}catch{}$("status").textContent="Scene lagret på denne enheten.";}catch{$("status").textContent="Kunne ikke lagre scenen.";}};
+$("capture").onclick=()=>{if(!engine)return;stop();try{readFields();const snapshot=captureScene(scene),id="take-regi-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);const take=window.FilmWorkTakes.saveDirector(projectStorage,id,snapshot);try{saveScene(projectStorage,snapshot.scene);aiJournal?.refresh();}catch{}$("status").textContent="Opptak lagret · "+take.director.duration+" s";$("toEditor").href=workspaceHref("./editing-room.html?take="+encodeURIComponent(take.id),projectContext.id);$("toEditor").hidden=false;}catch(e){$("status").textContent="Opptak ikke lagret: "+e.message;}};
 $("reset").onclick=()=>{stop();aiJournal?.detach();scene=defaultScene();position=0;fill();try{aiJournal?.refresh();}catch{}};
 $("play").onclick=play;$("seek").oninput=()=>{stop();position=Number($("seek").value);draw();};$("speech").onchange=()=>{if(!$("speech").checked)voice?.stop();};
 window.speechSynthesis?.addEventListener?.("voiceschanged",refreshVoices);
@@ -141,8 +144,8 @@ if(workspace?.aiHost){
  aiPilot=pilot;
  aiPanel=mountDirectorAiPanel({host:workspace.aiHost,pilot,getScene:()=>scene,getIndex:()=>compiled?lineIndex(compiled.slots,position):0});
  aiJournal=mountSavedSceneJournal({host:workspace.aiHost,journal:createSavedSceneJournal({
-  storage:localStorage,getScene:()=>normalizeScene(scene),normalizeScene,makeId:()=>crypto.randomUUID(),
-  getSavedScene:()=>{const raw=localStorage.getItem(STORAGE_KEY);return raw===null?null:JSON.parse(raw);}
+  storage:projectStorage,getScene:()=>normalizeScene(scene),normalizeScene,makeId:()=>crypto.randomUUID(),
+  getSavedScene:()=>{const raw=projectStorage.getItem(STORAGE_KEY);return raw===null?null:JSON.parse(raw);}
  })});
  mountStudioReview({host:workspace.aiHost,getScene:()=>normalizeScene(scene),copy,
   loadCatalog:async()=>{const response=await fetch(new URL("./filmwork-ai-mentor-catalog.json",import.meta.url));if(!response.ok)throw Error("Fagkatalogen er utilgjengelig.");return (await response.json()).catalog;},
