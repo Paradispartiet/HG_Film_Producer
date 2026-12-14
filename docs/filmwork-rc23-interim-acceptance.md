@@ -15,3 +15,18 @@ Rendered contrast counts (max RGB delta >=10, from neutral):
 Actual matched screenshots inspected: mouth corners change, but the neutral, smile and sadness expressions still look remarkably similar. Strong pixel changes do not prove recognizable emotions. The independent cheek and eyelid work should be evaluated before further increases in amplitude. Full motion and audio listening approval outstanding.
 
 RC23.2 (#135), RC23.3 (#142), RC23.4 (#147) queued at initial review. Do not describe RC23.1 media as a complete RC23.5 export. No production deployment authorized.
+
+## Independent preflight while CI is queued
+
+The latest RC23.4 code is at ec8cd607b8d9da1da026643570a5550ecb4af81d. Retrieved binary GLB parts directly from that Git revision and decoded POSITION and triangle index accessors. Recalculated the corner landmarks and RC23.2 cheek displacement formula in a separate JavaScript execution, restricted to retained body vertices and excluding all 104 mouth transfer anchors.
+
+| Model | Retained body vertices | Cheek vertices left/right | Maximum displacement | Eye-to-corner vertical gap |
+|---|---:|---:|---:|---:|
+| actor-02 | 14517 | 214 / 214 | 3.911 mm | 82.816 mm |
+| actor-03 | 14517 | 216 / 216 | 3.868 mm | 81.781 mm |
+
+Both have bilateral positive cheek lift and displacement below 5.5 mm. No new mesh or topology changes.
+
+Separately executed copied scalar formulas from RC23.2–23.4: 9,261 cheek/jaw, 161,051 blink/emotion and 14,641 speech release combinations; 184,953 total, zero failed assertions. These are independent numeric preflight checks, not an invocation of the repository modules or validation of browser rendering. Do not count them as additional unique test combinations beyond the existing regression suite.
+
+Full CI runs #135, #142, #147 still queued at preflight. Shader/morph integration, animation, beard synchronization, real browser output and HD production remain unverified for the combined RC23.4. No merge, publication, or further feature commits during this preflight.
