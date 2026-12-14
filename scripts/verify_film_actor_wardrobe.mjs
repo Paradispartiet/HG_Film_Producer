@@ -92,12 +92,12 @@ for(const id of ["actor-02","actor-03"]){
   assert.deepEqual(feather,featheredHair(fit,style.id,scalp));
   assert.deepEqual(feather.indices,h.indices);
   assert.equal(feather.opacity.length,h.positions.length/3);
-  assert.equal(feather.hairline.masked,256);
+  assert.equal(feather.hairline.masked,256);assert.equal(feather.hairline.feathered,128);assert.equal(feather.hairline.coverageRings,2);assert(feather.opacity.slice(0,1153).every(v=>v===1));assert(feather.opacity.slice(1153,1281).every(v=>v<1));
   assert.equal(feather.hairline.moved+feather.hairline.fallback,256);
   assert(feather.hairline.moved>=192);
   for(let i=0;i<feather.opacity.length;i++){
    const v=feather.opacity[i];
-   assert(v>=.0499&&v<=1&&Number.isFinite(v));
+   assert(v>=.1199&&v<=1&&Number.isFinite(v));
    if(i<1025||i>=1281){assert.equal(v,1);assert.deepEqual(feather.positions.slice(i*3,i*3+3),h.positions.slice(i*3,i*3+3));}
    else assert(Math.hypot(...feather.positions.slice(i*3,i*3+3).map((v,k)=>v-h.positions[i*3+k]))<=.01008+1e-9);
   }
