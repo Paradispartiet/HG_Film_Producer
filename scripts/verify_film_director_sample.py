@@ -73,6 +73,10 @@ with sync_playwright() as p:
                     rounding,spreading,pressing=actor["viseme"]["weights"]
                     cap=1-.72*max(rounding,pressing)
                     assert all(0<=w<=expected["weights"][k]*cap+1e-6 for k,w in enumerate(art["weights"])),(scene,second,role,art)
+                    release=actual["speechCorrection"]
+                    assert release["method"]=="local-expression-release-v1"
+                    for k,w in enumerate(release["weights"]):
+                        assert abs(w-expected["weights"][k]*.78*max(rounding,pressing))<1e-6,(scene,second,role,release)
                     cheek=actual["smileCheek"]
                     smile,drop=expected["weights"][:2]
                     target=smile*(1-.65*drop)
