@@ -1,12 +1,17 @@
 from pathlib import Path
 import json
+import os
 from playwright.sync_api import sync_playwright, expect
 
 out=Path("filmmaker-ai-scene-artifacts")
 out.mkdir(exist_ok=True)
 base="http://127.0.0.1:4173/HG_Film_Producer/"
+browser_name=os.environ.get("AHA_BROWSER","chromium")
+assert browser_name in ("chromium","webkit")
 with sync_playwright() as p:
-    with p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]) as browser:
+    engine=getattr(p,browser_name)
+    options={"args":["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]} if browser_name=="chromium" else {}
+    with engine.launch(**options) as browser:
         page=browser.new_page(viewport={"width":1194,"height":834},has_touch=True)
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
@@ -174,6 +179,13 @@ with sync_playwright() as p:
             assert page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==previous_index
             assert errors==[],errors
             print("PASS: same-ID source content mutation rejected without rewriting production history")
+            for width,height in [(834,1194),(390,844)]:
+                page.set_viewport_size({"width":width,"height":height})
+                register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+                expect(register.get_by_text("Anbefalt neste oppgave",exact=True)).to_be_visible()
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),f"Horizontal overflow at {width}"
+                page.screenshot(path=str(out/f"overview-{width}.png"))
+            print("PASS: production dashboard portrait tablet and narrow phone layouts")
         except Exception:
             page.screenshot(path=str(out/"failure.png"))
             (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text() if page.locator("#status").count() else ""},ensure_ascii=False))
