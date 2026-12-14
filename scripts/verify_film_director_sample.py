@@ -68,6 +68,11 @@ with sync_playwright() as p:
                     actual=actor["expression"]
                     assert actual["id"]==expected["activity"],(scene,second,role,actual,expected)
                     assert all(abs(a-b)<1e-6 for a,b in zip(actual["weights"],expected["weights"],strict=True)),(scene,second,role,actual,expected)
+                    art=actual["articulation"]
+                    assert art["method"]=="bilateral-corner-morph-v1" and len(art["weights"])==2,art
+                    rounding,spreading,pressing=actor["viseme"]["weights"]
+                    cap=1-.72*max(rounding,pressing)
+                    assert all(0<=w<=expected["weights"][k]*cap+1e-6 for k,w in enumerate(art["weights"])),(scene,second,role,art)
                     shared=expected["embodiment"]
                     assert set(shared)=={"openness","tension","concern","engagement"} and all(0<=v<=1 for v in shared.values()),shared
                     body=actor["gesture"]["emotionBody"]
