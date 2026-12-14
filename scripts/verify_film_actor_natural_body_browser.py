@@ -76,5 +76,46 @@ with sync_playwright() as p:
             evidence.append({"sample":sample,"models":[changed["render"]["model"],changed["render"]["partner"]["model"]],"A":changed["render"]["naturalBodyA"],"B":changed["render"]["partner"]["naturalBody"],"listener":listener,"reaction":response})
             print("PASS actual actor body rendering, reduced motion, save and capture sample",sample,flush=True)
         assert set(model for e in evidence for model in e["models"])=={"actor-01","actor-02","actor-03"}
+        # Use actual editor cues, not an injected renderer state. A role's
+        # authored expression must persist while its partner speaks.
+        transitions=[]
+        for sample,index,role,direction in [(1,0,"A","uneasy"),(1,1,"B","resolved"),(2,1,"A","curious")]:
+            page.goto(base+"?sample="+str(sample))
+            expect(page.locator("#play")).to_be_enabled(timeout=120000)
+            page.locator('[data-panel="script"]').click()
+            page.locator("#timeline button").nth(index).click()
+            row=page.locator(f'#lines .line[data-index="{index}"]')
+            row.get_by_label("Instruksjon",exact=True).select_option(direction)
+            authored=current(page)["scene"]
+            start=sum(l["duration"] for l in authored["lines"][:index])
+            end=start+authored["lines"][index]["duration"]
+            baseline=authored[role]["direction"]
+            original=seek(page,start+.3)
+            set_body(page,"natural")
+            mixed=seek(page,start+.3)
+            cue=mixed["render"]["emotion"+role]
+            assert cue["from"]==baseline and cue["to"]==direction and 0<cue["weight"]<1,cue
+            assert mixed["render"]["mouthInput"]==original["render"]["mouthInput"]
+            assert mixed["scene"]["lines"]==authored["lines"]
+            full=seek(page,start+1)
+            assert full["render"]["emotion"+role]["weight"]==1
+            def expression(r):
+                render=r["render"]
+                return render if role=="A" else render["partner"]
+            m=expression(mixed); q=expression(full)
+            if m["model"]=="actor-01":
+                assert m["face"][2:5]!=q["face"][2:5]
+            else:
+                assert m["expression"]["id"]=="transition",m["expression"]
+                assert m["expression"]["weights"]!=q["expression"]["weights"]
+            later=seek(page,end+.25)
+            assert later["frame"]["speaking"]!=role
+            assert later["render"]["emotion"+role]==full["render"]["emotion"+role]
+            assert seek(page,start+.3)["render"]["emotion"+role]==cue
+            page.locator("#preview").screenshot(path=str(out/f"emotion-{sample}-{index}.png"))
+            transitions.append({"model":m["model"],"role":role,"cue":cue,"retained":later["render"]["emotion"+role]})
+            print("PASS authored emotion continuity",m["model"],role,flush=True)
+        assert {t["model"] for t in transitions}=={"actor-01","actor-02","actor-03"}
         assert not errors,errors
         (out/"render-evidence.json").write_text(json.dumps(evidence,indent=2))
+        (out/"emotion-evidence.json").write_text(json.dumps(transitions,indent=2))
