@@ -26,3 +26,16 @@ for(const [key,name] of Object.entries({lessons:'mentor_lessons',mentors:'mentor
  assert.deepEqual(catalog[key],JSON.parse(readFileSync(new URL('../data/film/'+name+'.json',import.meta.url),'utf8')), 'Stale mentor catalog: '+name);
  console.log('PASS catalog matches source '+name);
 }
+
+import {reviewDirectorShotFacing} from '../public/filmwork-director-shot-review.mjs';
+import {sampleScene} from '../public/filmwork-director-sample.mjs';
+for (const id of [1,2]) {
+ const scene=sampleScene(id),before=JSON.stringify(scene);
+ const opts={getScene:()=>scene,copy:structuredClone,catalog,mentorFactory:createFilmMentor,analysisFactory:createFilmAnalysis};
+ const baseline=createStudioReview(opts).analyze(),r=createStudioReview({...opts,reviewShots:reviewDirectorShotFacing}).analyze();
+ assert.equal(r.summary.creative,baseline.summary.creative+1);
+ assert.equal(r.summary.technical,baseline.summary.technical);
+ assert.equal(r.findings.filter(x=>x.code==='rear-speaking-closeup').length,1);
+ assert.equal(JSON.stringify(scene),before);
+ console.log('PASS integrated geometry review for sample '+id);
+}
