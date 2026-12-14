@@ -26,6 +26,28 @@ function weightsForSlot(slot,scene,role,t){
  }
  return result.map(cap);
 }
+// Anticipation belongs to the upcoming speaker, while a listener's delayed
+// response may carry over a cut. Neither changes speech or mouth timing.
+export function conversationBeats(slots,t,actor){
+ let anticipate=0,react=0;
+ if(!Number.isFinite(t))return {anticipate,react};
+ for(const slot of slots){
+  if(!slot.text?.trim())continue;
+  const start=slot.speechStart??slot.start,end=slot.speechEnd??slot.end;
+  if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)continue;
+  if(slot.role===actor){
+   const lead=actor==="A"?.32:.42;
+   const pulse=smooth((t-start+lead)/lead)*smooth((start+.20-t)/.20);
+   anticipate=Math.max(anticipate,pulse);
+  }else{
+   const delay=actor==="A"?.12:.20;
+   const at=end+delay;
+   const pulse=smooth((t-at+.30)/.30)*smooth((at+.52-t)/.52);
+   react=Math.max(react,pulse);
+  }
+ }
+ return {anticipate:cap(anticipate),react:cap(react)};
+}
 export function conversationExpression(compiled,seconds,role){
  const scene=compiled.scene,slots=compiled.slots,actor=role==="B"?"B":"A";
  const t=Math.max(0,Math.min(compiled.duration,Number.isFinite(seconds)?seconds:0));
@@ -52,5 +74,10 @@ export function conversationExpression(compiled,seconds,role){
   const pulse=smooth((t-start-delay)/.32)*smooth((end+.20-t)/.38);
   return Math.max(value,pulse*(listener?.92:.62));
  },0);
- return {weights:weights.map(cap),attention:cap(attention),activity:speaking===actor?"speaking":speaking?"listening":"rest",method:"timeline-expression-v1"};
+ const beats=conversationBeats(slots,t,actor);
+ // Keep the authored expression dominant. A response is not inferred from
+ // text sentiment: these are timing-based performance cues only.
+ weights=blend(weights,expressionWeights("focus",.28),beats.anticipate*.15);
+ weights=blend(weights,expressionWeights("focus",.40),beats.react*.24);
+ return {weights:weights.map(cap),attention:cap(attention),beats,activity:speaking===actor?"speaking":speaking?"listening":"rest",method:"timeline-expression-v1"};
 }
