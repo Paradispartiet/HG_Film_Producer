@@ -86,7 +86,7 @@ export function createProductionIndex({storage,readSnapshot,makeId,now=()=>new D
  }
  return {create,checkpoint,resolveTask,overview,startFollowup:r=>followupAction(r,true),changeFollowup:r=>followupAction(r,false),list:()=>clone(read().data.projects)};
 }
-export function mountProductionIndex({host,index}){
+export function mountProductionIndex({host,index,link=href=>href}){
  const el=(tag,t)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n;};
  const section=el("section");section.setAttribute("aria-label","AI-produksjonsregister");
  const title=el("input");title.placeholder="Prosjektnavn";title.maxLength=100;title.setAttribute("aria-label","Prosjektnavn");
@@ -108,7 +108,7 @@ export function mountProductionIndex({host,index}){
  function showPlan(p){
   const r=buildProductionRevisionPlan(p);result.replaceChildren(el("h3","Revisjonsplan · "+p.title+" · kontroll "+r.revision),el("p",r.coverage.takeReviews.reviewed+" av "+r.coverage.takeReviews.total+" egne opptak med registrert innstillingsanalyse."));
   for(const phase of r.phases){result.append(el("h3",phaseLabels[phase.id]));for(const t of r.tasks.filter(t=>t.phase===phase.id)){result.append(el("p",t.title+" · "+({technical:"Teknisk avvik",missing:"Mangler kontrollgrunnlag",creative:"Kreativt spørsmål"}[t.kind]||t.kind)+(t.scope!=="production"&&t.scope!=="timeline"?" · "+t.scope:"")));if(t.question)result.append(el("p",t.question));
-   const action=el("button","Åpne oppgave i verksted");action.type="button";action.className="action";action.onclick=()=>{try{const next=index.resolveTask({projectId:p.id,revision:r.revision,taskId:t.id});if(next.status!=="ready"){status.textContent=next.message;return;}location.assign(next.href);}catch(e){status.textContent=e.message;}};result.append(action);
+   const action=el("button","Åpne oppgave i verksted");action.type="button";action.className="action";action.onclick=()=>{try{const next=index.resolveTask({projectId:p.id,revision:r.revision,taskId:t.id});if(next.status!=="ready"){status.textContent=next.message;return;}location.assign(link(next.href));}catch(e){status.textContent=e.message;}};result.append(action);
    const track=el("button","Følg opp oppgaven");track.type="button";track.onclick=()=>writeAction(async()=>{const next=await index.startFollowup({projectId:p.id,revision:r.revision,taskId:t.id});showPlan(next.project);status.textContent=next.status==="already-tracked"?"Funnkategorien følges allerede opp.":"Oppfølging registrert.";});result.append(track);
   }}
   const tracked=productionFollowupReport(p);
@@ -133,7 +133,7 @@ export function mountProductionIndex({host,index}){
   }
   result.append(metrics,el("h3","Anbefalt neste oppgave"),el("p",o.next.title),el("p",o.next.reason));
   if(o.next.type==="task"){
-   const b=el("button","Åpne anbefalt oppgave");b.type="button";b.className="action";b.onclick=()=>{try{const r=index.resolveTask({projectId:o.project,revision:o.revision,taskId:o.next.taskId});if(r.status!=="ready"){status.textContent=r.message;return;}location.assign(r.href);}catch(e){status.textContent=e.message;}};result.append(b);
+   const b=el("button","Åpne anbefalt oppgave");b.type="button";b.className="action";b.onclick=()=>{try{const r=index.resolveTask({projectId:o.project,revision:o.revision,taskId:o.next.taskId});if(r.status!=="ready"){status.textContent=r.message;return;}location.assign(link(r.href));}catch(e){status.textContent=e.message;}};result.append(b);
   }
   const planButton=el("button","Vis alle revisjonsoppgaver");planButton.type="button";planButton.onclick=()=>{try{const p=index.list().find(x=>x.id===id);if(!p)throw Error("Velg et prosjekt.");showPlan(p);}catch(e){status.textContent=e.message;}};result.append(planButton,el("h3","Produksjonshistorikk"));
   for(const h of o.history)result.append(el("p","Kontroll "+h.revision+" · "+h.takes+" opptak · "+h.clips+" klipp · "+h.duration+" s · "+h.technical+" tekniske · "+h.missing+" manglende · "+h.creative+" kreative"));
