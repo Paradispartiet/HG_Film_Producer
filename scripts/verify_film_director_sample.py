@@ -73,6 +73,11 @@ with sync_playwright() as p:
                     rounding,spreading,pressing=actor["viseme"]["weights"]
                     cap=1-.72*max(rounding,pressing)
                     assert all(0<=w<=expected["weights"][k]*cap+1e-6 for k,w in enumerate(art["weights"])),(scene,second,role,art)
+                    cheek=actual["smileCheek"]
+                    smile,drop=expected["weights"][:2]
+                    target=smile*(1-.65*drop)
+                    assert cheek["method"]=="orbital-cheek-lift-v1"
+                    assert target*.88-1e-6<=cheek["weight"]<=target+1e-6,(scene,second,role,cheek)
                     shared=expected["embodiment"]
                     assert set(shared)=={"openness","tension","concern","engagement"} and all(0<=v<=1 for v in shared.values()),shared
                     body=actor["gesture"]["emotionBody"]
