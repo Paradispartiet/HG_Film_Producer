@@ -2,11 +2,15 @@ name: FilmMaker AI scene integration
 on:
   push:
     branches: [filmmaker-ai-3-3-scene-integration]
+  pull_request:
+    branches: [filmwork-5-immersive-lighting]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   model:
+    if: github.event_name != 'pull_request' || github.head_ref == 'filmmaker-ai-3-3-scene-integration'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,6 +18,18 @@ jobs:
         with:
           node-version: '22'
       - run: node --test scripts/verify_film_ai_scene_bridge.test.mjs scripts/verify_film_ai_scene_journal.test.mjs scripts/verify_film_ai_production_index.test.mjs
+  host-regression:
+    if: github.event_name != 'pull_request' || github.head_ref == 'filmmaker-ai-3-3-scene-integration'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Verify existing FilmWork product
+        run: npm run verify:v0.1
   browser:
     needs: model
     runs-on: ubuntu-24.04
