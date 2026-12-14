@@ -7,7 +7,7 @@ import {garmentAppearance,garmentTexture,fabricLightResponse,GARMENT_COLORS,GARM
 import {garmentMesh,tailoredOffset,upperCoverage,TOP_STYLES,lowerGarmentMesh,TROUSER_STYLES,SHOE_STYLES} from "../public/filmwork-actor-garment-data.mjs";
 import {beardRegions,beardMesh,beardDetail,stubbleMask,stubbleDensity,stubbleCoverage,layeredStubbleCoverage,STUBBLE_LOOK,BEARD_STYLES} from "../public/filmwork-actor-beard-data.mjs";
 import {hairMesh,scalpFit,scalpContour,sourceScalp,sourceFittedHair,layeredHair,featheredHair,sculptedHair,crownRelief,hairEdgeCoverage,HAIR_EDGE,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
-import {expressionDeltas,expressionNormalDeltas,expressionWeights,EXPRESSIONS,directedExpression,cornerArticulation,cornerMix,CORNER_CHANNELS} from "../public/filmwork-actor-expression-data.mjs";
+import {expressionDeltas,expressionNormalDeltas,expressionWeights,EXPRESSIONS,directedExpression,cornerArticulation,cornerMix,CORNER_CHANNELS,smileCheekArticulation,smileCheekMix,SMILE_CHEEK_CHANNEL} from "../public/filmwork-actor-expression-data.mjs";
 import {lidDeltas,eyePerformance} from "../public/filmwork-actor-eye-performance.mjs";
 import {eyeGeometry} from "../public/filmwork-actor-eye-data.mjs";
 import {skinResponse,skinMaterialField} from "../public/filmwork-actor-skin-material-data.mjs";
@@ -167,6 +167,26 @@ for(const id of ["actor-02","actor-03"]){
    if(Math.abs(x)<=Math.abs(l.center[0])*.36)assert(d.every(x=>x===0),"Central lip must remain unmodified");
   }
  }
+ const cheekInput={...cornerInput,centers:eyes.centers,landmarks:corners.landmarks};
+ const smileCheek=smileCheekArticulation(cheekInput);
+ assert.deepEqual(smileCheek,smileCheekArticulation(cheekInput));
+ assert(smileCheek.sides.every(n=>n>0)&&smileCheek.sideLift.every(n=>n>0));
+ assert.equal(smileCheek.affected,smileCheek.sides.reduce((a,b)=>a+b,0));
+ assert(smileCheek.max>0&&smileCheek.max<=.0055);
+ const speechAnchors=new Set(MOUTH_DELTAS.map(([i])=>i));
+ for(let i=0;i<pos.count;i++){
+  const d=smileCheek.values.subarray(i*3,i*3+3);
+  assert(d.every(Number.isFinite)&&Math.hypot(...d)<=.005501);
+  if(d.some(x=>x!==0)){
+   assert(i<=14516&&retainedVertices.has(i)&&!speechAnchors.has(i));
+   const sign=pos.get(i,0)<0?-1:1,cy=corners.landmarks[sign<0?0:1].center[1],ey=eyes.centers[sign>0?0:1].center[1];
+   assert(pos.get(i,1)>cy+.006&&pos.get(i,1)<ey-.006);
+   assert(d[1]>0&&d[2]>0);
+  }
+ }
+ const cheekNormals=expressionNormalDeltas({...normalInput,values:smileCheek.values});
+ assert(cheekNormals.affected>0&&cheekNormals.max<=.4+1e-9);
+ console.log("PASS",id,"smile cheek",smileCheek.sides,smileCheek.sideLift,smileCheek.max);
  console.log("PASS",id,"independent mouth corner articulation",corners.affected,corners.landmarks);
  console.log("PASS",id,"expression normal vertices",normalCounts);
  console.log("PASS",id,"expression vertices",expression.affected);for(let i=0;i<pos.count;i++)if(lid.position[i*3+1])assert(retainedVertices.has(i));
@@ -324,3 +344,17 @@ for(let a=0;a<=10;a++)for(let b=0;b<=10;b++)for(let j=0;j<=10;j++)for(const shap
  cornerSamples++;
 }
 console.log("PASS "+cornerSamples+" independent corner and speech mixing states");
+
+assert.equal(SMILE_CHEEK_CHANNEL,"smileCheekLift");
+assert.equal(smileCheekMix([1,0]),1);
+assert.equal(smileCheekMix([0,1]),0);
+assert.equal(smileCheekMix([1,0],{jaw:1,round:1}),.88);
+let cheekSamples=0;
+for(let a=0;a<=20;a++)for(let b=0;b<=20;b++)for(let j=0;j<=20;j++){
+ const w=[a/20,b/20],jaw=j/20,v=smileCheekMix(w,{jaw});
+ assert(Number.isFinite(v)&&v>=0&&v<=w[0]+1e-12);
+ assert.equal(v,smileCheekMix(w,{jaw,round:1,press:1}));
+ if(j){const p=smileCheekMix(w,{jaw:(j-1)/20});assert(p>=v-1e-12&&p-v<=.006001);}
+ cheekSamples++;
+}
+console.log("PASS "+cheekSamples+" independent cheek and jaw mixing states");
