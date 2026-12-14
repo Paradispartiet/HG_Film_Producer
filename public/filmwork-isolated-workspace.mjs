@@ -37,8 +37,8 @@ export function mountWorkspaceContext(context){
  const host=document.querySelector("main")||document.body,p=document.createElement("p");p.setAttribute("role","status");p.textContent="Isolert filmprosjekt: "+context.title;p.style.cssText="padding:8px 12px;font-weight:600;overflow-wrap:anywhere";p.className="isolated-project-context";const header=host.querySelector(":scope > header");if(header){header.append(p);p.style.flexBasis="100%";p.style.margin="0";}else host.prepend(p);
  for(const a of document.querySelectorAll("a[href]")){
   const href=a.getAttribute("href");
-  if(/^(\.\/)?(production-studio|director-studio|editing-room)\.html(?:\?|$)/.test(href)||href.startsWith("?"))a.href=workspaceHref(href,context.id);
-  else if(/studio-portfolio\.html|lighting-game\.html|\.\/\?studio=/.test(href)){a.hidden=true;a.removeAttribute("href");}
+  if(/^(\.\/)?(production-studio|director-studio|editing-room|studio-portfolio)\.html(?:\?|$)/.test(href)||href.startsWith("?"))a.href=workspaceHref(href,context.id);
+  else if(/lighting-game\.html|\.\/\?studio=/.test(href)){a.hidden=true;a.removeAttribute("href");}
  }
  const back=document.createElement("a");back.href=workspaceHref("./production-studio.html",context.id);back.textContent="Til dette prosjektets produksjon";p.append(" · ",back);
 }
