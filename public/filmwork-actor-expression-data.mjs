@@ -85,7 +85,7 @@ export function expressionNormalDeltas({count,position,indices,values}){
 export const CORNER_CHANNELS=Object.freeze(["lipCornerUp","lipCornerDown"]);
 export function cornerArticulation({count,position,retained}){
  if(count!==21833||!retained)throw Error("Unverified corner topology");
- const anchors=MOUTH_DELTAS.map(([i])=>({i,p:[position(i,0),position(i,1),position(i,2)]}));
+ const anchors=MOUTH_DELTAS.map(([i,dx,dy,dz])=>({i,p:[position(i,0),position(i,1),position(i,2)],motion:Math.hypot(dx,dy,dz)}));
  if(anchors.some(a=>!a.p.every(Number.isFinite)))throw Error("Invalid mouth landmark");
  const landmarks=[-1,1].map(sign=>{
   const side=anchors.filter(a=>a.p[0]*sign>0).sort((a,b)=>Math.abs(b.p[0])-Math.abs(a.p[0])||a.i-b.i);
@@ -95,6 +95,17 @@ export function cornerArticulation({count,position,retained}){
   if(Math.abs(center[0])<.005||Math.abs(center[0])>.07)throw Error("Unexpected corner landmark");
   return {sign,center,anchors:outer.map(a=>a.i)};
  });
+ // Retain the original lateral landmarks for cheek and speech-release fields.
+ // For the actual commissure motion, prefer anterior anchors with nonzero
+ // source jaw displacement rather than the outermost normal-only vertices.
+ const front=Math.max(...anchors.map(a=>a.p[2]));
+ const lipLandmarks=[-1,1].map(sign=>{
+  const side=anchors.filter(a=>a.p[0]*sign>0&&a.motion>=.0005&&a.p[2]>=front-.026)
+   .sort((a,b)=>Math.abs(b.p[0])-Math.abs(a.p[0])||a.i-b.i);
+  if(side.length<5)throw Error("Missing active anterior mouth anchors");
+  const outer=side.slice(0,5);
+  return {sign,center:[0,1,2].map(k=>outer.reduce((n,a)=>n+a.p[k],0)/outer.length),anchors:outer.map(a=>a.i)};
+ });
  const values=CORNER_CHANNELS.map(()=>new Float32Array(count*3)),affected=[0,0],max=[0,0];
  for(let i=0;i<=14516;i++){
   if(!retained.has(i))continue;
@@ -103,13 +114,16 @@ export function cornerArticulation({count,position,retained}){
   const lateral=smooth((Math.abs(x)-Math.abs(cx)*.36)/(Math.abs(cx)*.38));
   const region=bell(x,cx,.023)*bell(y,cy,.018)*bell(z,cz,.025)*lateral;
   const cheek=bell(x,cx+sign*.009,.026)*bell(y,cy+.012,.020)*bell(z,cz,.030)*lateral;
-  const offsets=[[sign*(.0022*region+.0008*cheek),.0052*region+.0018*cheek,.0010*cheek],[-sign*.0011*region,-.0042*region-.0010*cheek,-.0004*cheek]];
+  const [lx,ly,lz]=lipLandmarks[sign<0?0:1].center;
+  const core=bell(x,lx,.017)*bell(y,ly,.017)*bell(z,lz,.020)*lateral;
+  const offsets=[[sign*(.0013*region+.0008*cheek+.0030*core),.0030*region+.0018*cheek+.0052*core,.0010*cheek+.0008*core],[-sign*(.0007*region+.0011*core),-.0025*region-.0010*cheek-.0042*core,-.0004*cheek]];
+
   for(let k=0;k<2;k++){
    const d=offsets[k],n=Math.hypot(...d);if(n<.00001)continue;
    const s=Math.min(1,.0065/n);values[k].set(d.map(v=>v*s),i*3);affected[k]++;max[k]=Math.max(max[k],n*s);
   }
  }
- return {values,affected,max,landmarks};
+ return {values,affected,max,landmarks,lipLandmarks,profile:"active-anterior-anchors-v2"};
 }
 // Preserve the native jaw and viseme weights; only modulate extra corner motion.
 // Strong rounding/pressing suppresses the extra expression, without a hard cut.
