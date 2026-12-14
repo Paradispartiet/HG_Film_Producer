@@ -78,6 +78,13 @@ with sync_playwright() as p:
                     target=smile*(1-.65*drop)
                     assert cheek["method"]=="orbital-cheek-lift-v1"
                     assert target*.88-1e-6<=cheek["weight"]<=target+1e-6,(scene,second,role,cheek)
+                    eyelid=actor["blink"]
+                    aperture=eyelid["emotion"]
+                    assert aperture["method"]=="expression-aperture-v1"
+                    assert 0<=aperture["narrow"]<=.30 and 0<=aperture["wide"]<=.23
+                    assert eyelid["weight"]+aperture["narrow"]<=1+1e-6
+                    if eyelid["weight"]>=1-1e-6:
+                        assert aperture["narrow"]<=1e-6 and aperture["wide"]<=1e-6
                     shared=expected["embodiment"]
                     assert set(shared)=={"openness","tension","concern","engagement"} and all(0<=v<=1 for v in shared.values()),shared
                     body=actor["gesture"]["emotionBody"]
