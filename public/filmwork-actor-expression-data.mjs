@@ -148,3 +148,29 @@ export function smileCheekArticulation({count,position,retained,centers,landmark
 export function smileCheekMix(weights,{jaw=0}={}){
  return cap(weights?.[0])*(1-.65*cap(weights?.[1]))*(1-.12*cap(jaw));
 }
+
+// RC23.4: cancel only the conflicting lower-face portion of the original
+// expression fields during rounded/pressed speech. Keep the authored expression
+// weights, jaw, visemes, cheek lift and upper-face motion unchanged.
+export const SPEECH_CORRECTION_CHANNELS=Object.freeze(["speechCornerLiftRelease","speechCornerDropRelease"]);
+export function speechExpressionCorrection({count,position,retained,fields,landmarks}){
+ if(count!==21833||!retained||fields?.length!==4||landmarks?.length!==2||fields.some(v=>v.length!==count*3))throw Error("Unverified speech correction topology");
+ const values=SPEECH_CORRECTION_CHANNELS.map(()=>new Float32Array(count*3)),affected=[0,0],max=[0,0];
+ for(let i=0;i<=14516;i++){
+  if(!retained.has(i))continue;
+  const x=position(i,0),y=position(i,1),z=position(i,2),[cx,cy,cz]=landmarks[x<0?0:1].center;
+  const vertical=bell(y,cy,.018),depth=bell(z,cz,.028);
+  const lateral=1-smooth((Math.abs(x)-Math.abs(cx)*.9)/.026);
+  const mask=vertical*depth*lateral;
+  for(let k=0;k<2;k++){
+   const d=Array.from(fields[k].subarray(i*3,i*3+3),v=>-v*mask);
+   const n=Math.hypot(...d);if(n<.000001)continue;
+   values[k].set(d,i*3);affected[k]++;max[k]=Math.max(max[k],n);
+  }
+ }
+ return {values,affected,max};
+}
+export function speechCorrectionMix(weights,{round=0,press=0}={}){
+ const conflict=.78*Math.max(cap(round),cap(press));
+ return [cap(weights?.[0])*conflict,cap(weights?.[1])*conflict];
+}
