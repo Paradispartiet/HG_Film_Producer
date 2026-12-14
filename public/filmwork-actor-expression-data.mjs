@@ -29,7 +29,13 @@ export function expressionDeltas({count,position,centers,retained}){
   const c=centers[x>=0?0:1].center;
   const mouth=bell(Math.abs(x),mx*.83,.024)*bell(y,my,.023)*smooth((z-mz+.025)/.018);
   const brow=bell(Math.abs(x),Math.abs(c[0]),.03)*bell(y,c[1]+.027,.014)*smooth((z-c[2]+.003)/.014);
-  // Cheek and forehead movement accompanies the existing four controls.\n  // Feather out at the lips and eyelid margin; speech and blink remain independent.\n  const cheek=bell(Math.abs(x),mx*1.40,.028)*bell(y,my+.026,.021)*smooth((z-mz+.044)/.026)*(1-mouth);\n  const forehead=bell(Math.abs(x),Math.abs(c[0]),.034)*bell(y,c[1]+.044,.021)*smooth((z-c[2]+.015)/.022)*(1-brow);\n  const inner=bell(Math.abs(x),Math.abs(c[0])*.58,.026)*bell(y,c[1]+.032,.018)*smooth((z-c[2]+.008)/.018);\n  const offsets=[[sign*(.003*mouth+.0006*cheek),.005*mouth+.0026*cheek,.0011*cheek],[-sign*.0015*mouth,-.004*mouth-.0010*cheek,-.0005*cheek],[0,.005*brow+.0015*forehead,0],[-sign*(.003*brow+.0011*inner),-.0035*brow-.0011*inner,.00065*inner]];\n  for(const d of offsets){const n=Math.hypot(...d);if(n>.00595)for(let k=0;k<3;k++)d[k]*=.00595/n;}
+  // Cheek and forehead movement accompanies the existing four controls.
+  // Feather out at the lips and eyelid margin; speech and blink remain independent.
+  const cheek=bell(Math.abs(x),mx*1.40,.028)*bell(y,my+.026,.021)*smooth((z-mz+.044)/.026)*(1-mouth);
+  const forehead=bell(Math.abs(x),Math.abs(c[0]),.034)*bell(y,c[1]+.044,.021)*smooth((z-c[2]+.015)/.022)*(1-brow);
+  const inner=bell(Math.abs(x),Math.abs(c[0])*.58,.026)*bell(y,c[1]+.032,.018)*smooth((z-c[2]+.008)/.018);
+  const offsets=[[sign*(.003*mouth+.0006*cheek),.005*mouth+.0026*cheek,.0011*cheek],[-sign*.0015*mouth,-.004*mouth-.0010*cheek,-.0005*cheek],[0,.005*brow+.0015*forehead,0],[-sign*(.003*brow+.0011*inner),-.0035*brow-.0011*inner,.00065*inner]];
+  for(const d of offsets){const n=Math.hypot(...d);if(n>.00595)for(let k=0;k<3;k++)d[k]*=.00595/n;}
   offsets.forEach((d,k)=>{const v=Math.hypot(...d);if(v<.00001)return;values[k].set(d,i*3);affected[k]++;max[k]=Math.max(max[k],v);});
  }
  return {values,affected,max};
