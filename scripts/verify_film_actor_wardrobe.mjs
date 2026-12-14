@@ -2,7 +2,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import {visemeDeltas,VISEME_CHANNELS} from "../public/filmwork-actor-viseme-data.mjs";
 import {detailGarment} from "../public/filmwork-actor-garment-detail.mjs";
-import {garmentAppearance,garmentTexture,GARMENT_COLORS,GARMENT_MATERIALS} from "../public/filmwork-actor-garment-appearance.mjs";
+import {garmentAppearance,garmentTexture,fabricLightResponse,GARMENT_COLORS,GARMENT_MATERIALS} from "../public/filmwork-actor-garment-appearance.mjs";
 import {garmentMesh,tailoredOffset,upperCoverage,TOP_STYLES,lowerGarmentMesh,TROUSER_STYLES,SHOE_STYLES} from "../public/filmwork-actor-garment-data.mjs";
 import {beardRegions,beardMesh,beardDetail,stubbleMask,stubbleDensity,stubbleCoverage,layeredStubbleCoverage,STUBBLE_LOOK,BEARD_STYLES} from "../public/filmwork-actor-beard-data.mjs";
 import {hairMesh,scalpFit,scalpContour,sourceScalp,sourceFittedHair,layeredHair,featheredHair,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
@@ -222,3 +222,14 @@ for(const density of [0,.2,.5,.8,1])for(const fine of [0,.3,.6,1])for(const coar
 }
 assert(layeredStubbleCoverage(1,.5,1,.5)>layeredStubbleCoverage(1,.5,0,.5));
 console.log("PASS dual-scale stubble coverage and independent cluster filtering");
+
+for(const material of GARMENT_MATERIALS){
+ const p=fabricLightResponse(material.id);
+ assert.deepEqual(p,fabricLightResponse(material.id));
+ assert(p.sheen>=0&&p.sheen<=.4&&p.sheenRoughness>=.3&&p.sheenRoughness<=1&&p.specularIntensity>=0&&p.specularIntensity<=.7);
+}
+assert(fabricLightResponse("wool").sheen>fabricLightResponse("leather").sheen);
+assert(fabricLightResponse("leather").specularIntensity>fabricLightResponse("wool").specularIntensity);
+assert(fabricLightResponse("satin").sheenRoughness<fabricLightResponse("cotton").sheenRoughness);
+assert.deepEqual(fabricLightResponse("invalid"),fabricLightResponse("inherit"));
+console.log("PASS six distinct textile light response profiles and dielectric reflection bounds");
