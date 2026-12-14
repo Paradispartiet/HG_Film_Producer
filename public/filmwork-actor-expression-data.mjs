@@ -16,12 +16,13 @@ export function directedExpression(direction){
  return Object.hasOwn(DIRECTION_MAP,direction)?DIRECTION_MAP[direction].slice():["neutral",0];
 }
 const DIRECTION_MAP=Object.freeze({neutral:["neutral",0],guarded:["focus",.35],curious:["surprise",.35],uneasy:["fear",.55],resolved:["focus",.6]});
-export function expressionDeltas({count,position,centers,retained}){
+export function expressionDeltas({count,position,centers,retained,enhanced=true}){
  if(count!==21833||centers.length!==2||!retained)throw Error("Unverified expression topology");
  const anchors=MOUTH_DELTAS.map(([i])=>[position(i,0),position(i,1),position(i,2)]);
  const my=anchors.reduce((n,p)=>n+p[1],0)/anchors.length,mz=Math.max(...anchors.map(p=>p[2]));
  const mx=Math.max(...anchors.map(p=>Math.abs(p[0])));
  if(![my,mz,mx].every(Number.isFinite)||mx<.005||mx>.07)throw Error("Unexpected mouth anchors");
+ const speechAnchors=new Set(MOUTH_DELTAS.map(([i])=>i));
  const values=EXPRESSION_NAMES.map(()=>new Float32Array(count*3)),affected=[0,0,0,0],max=[0,0,0,0];
  for(let i=0;i<=14516;i++){
   if(!retained.has(i))continue;
@@ -36,6 +37,17 @@ export function expressionDeltas({count,position,centers,retained}){
   const inner=bell(Math.abs(x),Math.abs(c[0])*.58,.026)*bell(y,c[1]+.032,.018)*smooth((z-c[2]+.008)/.018);
   const offsets=[[sign*(.003*mouth+.0006*cheek),.005*mouth+.0026*cheek,.0011*cheek],[-sign*.0015*mouth,-.004*mouth-.0010*cheek,-.0005*cheek],[0,.005*brow+.0015*forehead,0],[-sign*(.003*brow+.0011*inner),-.0035*brow-.0011*inner,.00065*inner]];
   for(const d of offsets){const n=Math.hypot(...d);if(n>.00595)for(let k=0;k<3;k++)d[k]*=.00595/n;}
+  // RC22.6: broaden the cheek/outer mouth response and strengthen the
+  // upper-face reaction. The old field is unchanged at all transferred
+  // mouth anchors; added motion fades out near the eyelid margin.
+  if(enhanced&&!speechAnchors.has(i)){
+   const lidGuard=1-bell(Math.abs(x),Math.abs(c[0]),.026)*bell(y,c[1],.019);
+   const lipGuard=smooth((Math.abs(y-my)-.005)/.012);
+   const cheekWide=bell(Math.abs(x),mx*1.32,.032)*bell(y,my+.022,.027)*smooth((z-mz+.045)/.030)*lipGuard*lidGuard;
+   const upper=bell(Math.abs(x),Math.abs(c[0]),.036)*bell(y,c[1]+.035,.023)*smooth((z-c[2]+.018)/.024)*lidGuard;
+   const additions=[[sign*.0018*cheekWide,.0040*cheekWide,.0017*cheekWide],[-sign*.0012*cheekWide,-.0032*cheekWide,-.0008*cheekWide],[0,.0032*upper,.0005*upper],[-sign*.0013*upper,-.0015*upper,.0004*upper]];
+   for(let k=0;k<4;k++){for(let j=0;j<3;j++)offsets[k][j]+=additions[k][j];const n=Math.hypot(...offsets[k]);if(n>.0085)for(let j=0;j<3;j++)offsets[k][j]*=.0085/n;}
+  }
   offsets.forEach((d,k)=>{const v=Math.hypot(...d);if(v<.00001)return;values[k].set(d,i*3);affected[k]++;max[k]=Math.max(max[k],v);});
  }
  return {values,affected,max};
