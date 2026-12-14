@@ -224,3 +224,49 @@ export function featheredHair(fit,id,scalp){
  }
  return {...base,positions,opacity,hairline:{masked,moved,fallback,outerRings:4,feathered,coverageRings:2,method:"scalp-taper-dither-v2"}};
 }
+
+// RC22.3: low-frequency, style-specific crown volume and raised three-dimensional
+// locks. Keep the fitted scalp and the feathered edge underneath.
+export function crownRelief(style,a,theta){
+ if(!Number.isFinite(a)||!Number.isFinite(theta)||theta<0)return 0;
+ const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
+ const fade=1-smooth((theta-.65)/.52),pole=smooth(theta/.32);
+ const front=(1+Math.cos(a))/2,side=(1+Math.cos(a-.65))/2;
+ const amplitude=style==="buzz"?.0006:style==="part"?.006:style==="swept"?.010:style==="curly"?.008:style==="nape"?.004:0;
+ const shape=style==="swept"?.35+.65*front:style==="part"?.30+.70*side:style==="curly"?.55+.45*Math.sin(5*a+2*theta)**2:style==="nape"?.35+.65*(1-front):.6;
+ return amplitude*fade*(.55*(1-pole)+shape*pole);
+}
+export function sculptedHair(fit,id,scalp){
+ const base=featheredHair(fit,id,scalp);if(!base)return null;
+ const positions=base.positions.slice(),colors=base.colors.slice(),indices=base.indices.slice(),opacity=Array.from(base.opacity);
+ const center=[fit.cx,fit.top-.101,fit.cz],rootVertices=positions.length/3,rootTriangles=indices.length/3;
+ const sub=(a,b)=>a.map((v,k)=>v-b[k]),add=(a,b)=>a.map((v,k)=>v+b[k]),mul=(a,s)=>a.map(v=>v*s),mix=(a,b,t)=>add(mul(a,1-t),mul(b,t)),unit=a=>{const n=Math.hypot(...a);if(n<1e-10)throw Error("Degenerate hair lock");return mul(a,1/n);};
+ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ let maxRelief=0;
+ for(let i=0;i<rootVertices;i++){
+  const p=positions.slice(i*3,i*3+3),d=sub(p,center),q=[d[0]/fit.rx,d[1]/.101,d[2]/fit.rz],theta=Math.acos(Math.max(-1,Math.min(1,q[1]/Math.hypot(...q)))),a=Math.atan2(q[0],q[2]);
+  // Fully preserve the four tapered cap-edge rings.
+  if(i>=1025&&i<1281)continue;
+  const relief=crownRelief(id,a,theta),v=add(p,mul(unit(d),relief));positions.splice(i*3,3,...v);maxRelief=Math.max(maxRelief,relief);
+ }
+ const count=id==="buzz"?0:id==="curly"?64:48,segments=8,sides=6,locks=[];
+ const point=i=>positions.slice(i*3,i*3+3);
+ for(let l=0;l<count;l++){
+  const lock=Math.floor(l*base.locks/count),seed=((l*47)%101)/100,begin=.08+.16*seed,end=.68+.18*((l*19)%97)/96,source=1281+lock*18,start=positions.length/3;
+  const width=(id==="curly"?.0030:.0021)*(.7+.6*seed),height=(id==="curly"?.0065:id==="swept"?.0055:.004)*(.75+.5*seed);
+  for(let j=0;j<=segments;j++){
+   const t=j/segments,u=(begin+(end-begin)*t)*8,k=Math.min(7,Math.floor(u)),q=u-k;
+   const left=mix(point(source+k*2),point(source+k*2+2),q),right=mix(point(source+k*2+1),point(source+k*2+3),q),middle=mix(left,right,.5);
+   const radial=unit(sub(middle,center)),lateral=unit(sub(right,left)),forward=unit(cross(lateral,radial)),side=unit(cross(radial,forward));
+   const arch=Math.sin(Math.PI*t),taper=.09+.91*arch,crest=height*arch,shade=.82+.11*seed;
+   // Rounded elliptical bundle, partly embedded at its root. Not individual fibers.
+   for(let s=0;s<sides;s++){
+    const a=2*Math.PI*s/sides,p=add(add(middle,mul(side,width*taper*Math.cos(a))),mul(radial,crest*.55+height*taper*.45*Math.sin(a)));
+    positions.push(...p);const c=shade*(.92+.08*Math.sin(a));colors.push(c,c,c);opacity.push(1);
+   }
+   if(j)for(let s=0;s<sides;s++){const a=start+(j-1)*sides+s,b=start+(j-1)*sides+(s+1)%sides,c=a+sides,d=b+sides;indices.push(a,c,b,b,c,d);}
+  }
+  locks.push({start,width,height});
+ }
+ return {...base,positions,colors,indices,opacity:new Float32Array(opacity),silhouette:{method:"sculpted-crown-bundles-v1",rootVertices,rootTriangles,maxRelief,bundles:count,bundleTriangles:count*segments*sides*2,segments,sides},bundles:locks};
+}
