@@ -130,6 +130,22 @@ with sync_playwright() as p:
             assert page.url.endswith("production-studio.html")
             assert errors==[],errors
             print("PASS: revision-bound workshop navigation, visible task context, no implicit writes, stale data rejected")
+            register.get_by_text("Lydsynkronisering må kontrolleres før automatisk trimming.",exact=False).first.locator("xpath=following-sibling::button[2]").click()
+            expect(register).to_contain_text("Påbegynt · Avventer nytt kontrollpunkt")
+            register.get_by_role("button",name="Klar for kontroll",exact=True).click()
+            expect(register).to_contain_text("Klar for kontroll · Avventer nytt kontrollpunkt")
+            page.reload()
+            register=page.get_by_role("region",name="AI-produksjonsregister")
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            expect(register).to_contain_text("Klar for kontroll · Avventer nytt kontrollpunkt")
+            register.get_by_role("button",name="Lagre produksjonskontroll",exact=True).click()
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            expect(register).to_contain_text("Revisjonsplan · AI testfilm · kontroll 2")
+            expect(register).to_contain_text("Klar for kontroll · Fortsatt observert")
+            register.get_by_role("button",name="Vurdert av bruker",exact=True).click()
+            expect(register).to_contain_text("Vurdert av bruker · Fortsatt observert")
+            assert errors==[],errors
+            print("PASS: persistent user followup state, checkpoint recheck and independent assessment")
         except Exception:
             page.screenshot(path=str(out/"failure.png"))
             (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text() if page.locator("#status").count() else ""},ensure_ascii=False))
