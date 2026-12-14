@@ -1,0 +1,47 @@
+name: FilmMaker AI scene integration
+on:
+  push:
+    branches: [filmmaker-ai-3-3-scene-integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/verify_film_ai_scene_bridge.test.mjs
+  browser:
+    needs: model
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build:ui
+      - run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Verify FilmMaker AI with actual FilmWork renderer
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/film-preview.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:4173/HG_Film_Producer/director-studio.html > /dev/null; then break; fi
+            sleep 1
+          done
+          python scripts/verify_film_ai_scene_bridge_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: filmmaker-ai-scene-integration
+          path: filmmaker-ai-scene-artifacts/
+          if-no-files-found: warn
