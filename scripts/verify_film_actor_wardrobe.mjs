@@ -370,12 +370,15 @@ assert.deepEqual(cornerMix([0,0],{}),[0,0]);
 assert.deepEqual(cornerMix([1,0],{}),[1,0]);
 assert.deepEqual(cornerMix([0,1],{}),[0,1]);
 assert(cornerMix([1,0],{round:1,jaw:1})[0]<.14);
-assert(cornerMix([1,0],{press:1})[0]<.3);
+assert.deepEqual(cornerMix([1,1],{press:1}),[0,0]);
+assert(Math.abs(cornerMix([1,0],{press:.8})[0]-.0848)<1e-12);
+assert(Math.abs(cornerMix([1,0],{round:.85})[0]-.388)<1e-12);
 let cornerSamples=0;
 for(let a=0;a<=10;a++)for(let b=0;b<=10;b++)for(let j=0;j<=10;j++)for(const shape of ["round","press","spread"]){
  const w=[a/10,b/10],speech={jaw:j/10,[shape]:j/10},out=cornerMix(w,speech);
  assert(out.every((v,k)=>Number.isFinite(v)&&v>=0&&v<=w[k]+1e-12));
- if(j){const prev=cornerMix(w,{jaw:(j-1)/10,[shape]:(j-1)/10});assert(out.every((v,k)=>v<=prev[k]+1e-12&&prev[k]-v<=.088));}
+ if(j){const prev=cornerMix(w,{jaw:(j-1)/10,[shape]:(j-1)/10});assert(out.every((v,k)=>v<=prev[k]+1e-12&&prev[k]-v<=(shape==="press"?.19:.088)));}
+ if(shape==="press"){assert(out.every((v,k)=>v<=w[k]*(1-j/10)+1e-12));if(j===10)assert.deepEqual(out,[0,0]);}
  cornerSamples++;
 }
 console.log("PASS "+cornerSamples+" independent corner and speech mixing states");
