@@ -4,6 +4,7 @@ import {GLTFLoader} from "./vendor/three-r180/loaders/GLTFLoader.js";
 import {resolveDirection,wardrobeColor,blockingFor} from "./filmwork-actor-direction.mjs";
 import {FACE_NAMES,faceOffsets,facialPose} from "./filmwork-actor-face.mjs";
 import {speechMouth,listeningPose} from "./filmwork-actor-live-dialogue.mjs";
+import {listeningInteraction} from "./filmwork-actor-listening-interaction.mjs";
 import {duetFrame} from "./filmwork-actor-duet.mjs";
 
 import {createExtraCast,EXTRA_IDS} from "./filmwork-actor-extra-cast.mjs";
@@ -137,8 +138,8 @@ export async function create(canvas,{expanded=false}={}){
   head.quaternion.multiply(delta).normalize();
   const pair=s.duet===true,seconds=Number.isFinite(s.directorTime)?clamp(s.directorTime,0,80):time*6,turn=s.directorFrame?{speaking:s.directorFrame.speaking,lineA:"none",lineB:"none",timeB:seconds}:duetFrame(seconds,s.lineId,s.partnerLine);
   const voiceA=s.dialogAnimate?(s.recordedMouth?.A??speechMouth(s.speechState,"A",seconds)??s.directorFrame?.mouthA??null):null,voiceB=s.dialogAnimate?(s.recordedMouth?.B??speechMouth(s.speechState,"B",seconds)??s.directorFrame?.mouthB??null):null;
-  const listenA=s.liveDialogue&&pair&&s.dialogAnimate?listeningPose("A",turn.speaking,seconds):{nod:0,turn:0,tilt:0};
-  const listenB=s.liveDialogue&&pair&&s.dialogAnimate?listeningPose("B",turn.speaking,seconds):{nod:0,turn:0,tilt:0};
+  const listenA=s.liveDialogue&&pair&&s.dialogAnimate?(s.naturalBody&&s.directorFrame?listeningInteraction({enabled:true,animate:true,frame:s.directorFrame,role:"A"}):listeningPose("A",turn.speaking,seconds)):{nod:0,turn:0,tilt:0};
+  const listenB=s.liveDialogue&&pair&&s.dialogAnimate?(s.naturalBody&&s.directorFrame?listeningInteraction({enabled:true,animate:true,frame:s.directorFrame,role:"B"}):listeningPose("B",turn.speaking,seconds)):{nod:0,turn:0,tilt:0};
   head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(listenA.nod,listenA.turn,listenA.tilt,"XYZ"))).normalize();
   const face=facialPose(instruction.id,pair?turn.lineA:s.lineId,seconds,s.dialogAnimate===true);if(voiceA!==null){face[0]=voiceA;face[1]=0;}if(faceReady)face.forEach((v,i)=>body.morphTargetInfluences[i]=v);
   const blocking=blockingFor(s.blocking),motionA=s.directorFrame?.movement?.A,motionB=s.directorFrame?.movement?.B;actor.position.x=pair?(motionA?.x??blocking.ax):0;actor.position.z=pair?(motionA?.z??blocking.az):0;actor.rotation.y=pair?(motionA?.yaw??blocking.ay):0;legacyMovement(skinned[0],motionA);const naturalA=applyNaturalBody(skinned[0],{enabled:s.naturalBody,animate:s.dialogAnimate,seconds,role:"A",motion:motionA});const cueA=s.directorFrame?.gestures?.A,cueB=s.directorFrame?.gestures?.B,gestureA=applyGesture(skinned[0],cueA,motionA?.motion);
