@@ -383,6 +383,10 @@ with sync_playwright() as p:
                     try{await db.addMany([[first,row('New')],[second,row('Collision')],[third,row('New')]]);}catch(e){rejected=e.name==='ConstraintError';}
                     const result=await db.readMany([first,second,third]);
                     const rolledBack=rejected&&result[0]===undefined&&result[1]?.A.name==='Existing'&&result[2]===undefined;
+                    if(!rolledBack)return {rolledBack,successful:false,diagnostic:result.map(r=>r?.A?.name||null)};
+                    let repeated=false;
+                    try{await db.addMany([[first,row('Repeated')],[first,row('Repeated again')]]);}catch(e){repeated=e.name==='ConstraintError';}
+                    if(!repeated||(await db.read(first))!==undefined)return {rolledBack,successful:false,diagnostic:'duplicate inside batch not rejected'};
                     await db.addMany([[first,row('First')],[third,row('Third')]]);
                     const after=await db.readMany([first,third]);
                     return {rolledBack,successful:after.map(r=>r.A.name).join(',')==='First,Third'};
