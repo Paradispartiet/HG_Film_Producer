@@ -1,3 +1,4 @@
+import {openBrowserWorkspace,workspaceHref} from "./filmwork-isolated-workspace.mjs";
 import {readTaskRequest,mountTaskContext} from "./filmwork-ai-production-task.mjs";
 const request=readTaskRequest(location.search);
 if(request){
@@ -8,9 +9,10 @@ if(request){
   if(!window.FilmWorkTakes)await import("./filmwork-takes.js");
   if(!window.FilmWorkEditing)await import("./filmwork-editing.js");
   if(!window.FilmWorkSound)await import("./filmwork-sound.js");
+  const projectContext=openBrowserWorkspace(),projectStorage=projectContext.storage;
   const {createProductionIndex,readProductionSnapshot}=await import("./filmwork-ai-production-index.mjs");
-  const index=createProductionIndex({storage:localStorage,makeId:()=>crypto.randomUUID(),readSnapshot:()=>readProductionSnapshot({storage:localStorage,takesModel:window.FilmWorkTakes,editingModel:window.FilmWorkEditing,soundModel:window.FilmWorkSound})});
-  const context=mountTaskContext({host,request,resolve:r=>{
+  const index=createProductionIndex({storage:projectStorage,makeId:()=>crypto.randomUUID(),readSnapshot:()=>readProductionSnapshot({storage:projectStorage,takesModel:window.FilmWorkTakes,editingModel:window.FilmWorkEditing,soundModel:window.FilmWorkSound})});
+  const context=mountTaskContext({host,request,backHref:workspaceHref("./production-studio.html",projectContext.id),resolve:r=>{
    if(query.has("sample")||query.has("film")||query.has("take"))return {status:"blocked",message:"En annen scene eller film er valgt i verkstedet."};
    return index.resolveTask({...r,room});
   }});
