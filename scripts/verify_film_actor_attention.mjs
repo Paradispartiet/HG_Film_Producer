@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {eyePerformance,partnerGazeYaw} from "../public/filmwork-actor-eye-performance.mjs";
-import {conversationExpression,conversationBeats,emotionResponse} from "../public/filmwork-actor-conversation.mjs";
+import {conversationExpression,conversationBeats,emotionResponse,embodiedEmotion} from "../public/filmwork-actor-conversation.mjs";
 const a=[0,0,0];
 assert.equal(partnerGazeYaw(a,0,[0,0,2]),0);
 assert.equal(partnerGazeYaw(a,0,[2,0,2]),.24);
@@ -110,3 +110,28 @@ const make=(direction)=>({...compiled,scene:{A:{direction:"neutral"},B:{directio
 assert(conversationExpression(make("curious"),1.5,"B").weights[2]>conversationExpression(make("guarded"),1.5,"B").weights[2]);
 assert(conversationExpression(make("uneasy"),1.5,"B").weights[1]>conversationExpression(make("resolved"),1.5,"B").weights[1]);
 console.log("PASS "+emotionSamples+" authored emotion states across all 25 direction pairs, preserved dialogue timing and continuous reactions");
+
+assert.deepEqual(embodiedEmotion([],0,null),{openness:0,tension:0,concern:0,engagement:0});
+assert(embodiedEmotion([1,0,0,0],1,{}).openness>0);
+assert(embodiedEmotion([0,1,0,1],1,{}).tension>.9);
+assert(embodiedEmotion([0,1,0,0],1,{}).concern>.6);
+let coordinationSamples=0;
+for(const da of directions)for(const db of directions){
+ const project={...dialogue,scene:{A:{direction:da},B:{direction:db}}};
+ for(const role of ["A","B"]){
+  let last=null;
+  for(let i=0;i<=360;i++){
+   const t=i/60,p=conversationExpression(project,t,role);
+   assert.deepEqual(p.embodiment,embodiedEmotion(p.weights,p.attention,p.beats));
+   const eye=eyePerformance({seconds:t,role,attention:p.attention,targetYaw:.2,embodiment:p.embodiment});
+   assert(Object.values(p.embodiment).every(v=>Number.isFinite(v)&&v>=0&&v<=1));
+   assert(Math.abs(eye.yaw)<=.24&&Math.abs(eye.pitch)<=.13&&eye.blink>=0&&eye.blink<=1);
+   if(last){for(const k of Object.keys(p.embodiment))assert(Math.abs(p.embodiment[k]-last.embodiment[k])<.13);assert(Math.abs(eye.yaw-last.eye.yaw)<.055);assert(Math.abs(eye.pitch-last.eye.pitch)<.03);}
+   last={embodiment:p.embodiment,eye};coordinationSamples++;
+  }
+ }
+}
+const openEyes=eyePerformance({seconds:1,attention:.8,targetYaw:.24,embodiment:{openness:1,engagement:1}});
+const worriedEyes=eyePerformance({seconds:1,attention:.8,targetYaw:.24,embodiment:{concern:1,engagement:1}});
+assert(openEyes.pitch>worriedEyes.pitch&&openEyes.yaw>worriedEyes.yaw);
+console.log("PASS "+coordinationSamples+" shared face and gaze states with continuous emotional coordination");
