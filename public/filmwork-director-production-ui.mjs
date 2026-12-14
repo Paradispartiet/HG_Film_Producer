@@ -1,3 +1,4 @@
+import {createProductionWriteGate} from "./filmwork-ai-production-write-gate.mjs";
 import {createProductionIndex,readProductionSnapshot,mountProductionIndex} from "./filmwork-ai-production-index.mjs";
 import {productionStatus} from "./filmwork-director-production.mjs";
 const el=id=>document.getElementById(id),deps={takes:window.FilmWorkTakes,editing:window.FilmWorkEditing,sound:window.FilmWorkSound,portfolio:window.FilmWorkPortfolio};
@@ -15,4 +16,4 @@ function refresh(){const s=productionStatus(localStorage,deps);
 }
 refresh();window.addEventListener("pageshow",refresh);window.addEventListener("storage",refresh);
 
-mountProductionIndex({host:document.querySelector("main"),index:createProductionIndex({storage:localStorage,makeId:()=>crypto.randomUUID(),readSnapshot:()=>readProductionSnapshot({storage:localStorage,takesModel:deps.takes,editingModel:deps.editing,soundModel:deps.sound})})});
+mountProductionIndex({host:document.querySelector("main"),index:createProductionWriteGate(createProductionIndex({storage:localStorage,makeId:()=>crypto.randomUUID(),readSnapshot:()=>readProductionSnapshot({storage:localStorage,takesModel:deps.takes,editingModel:deps.editing,soundModel:deps.sound})}),navigator.locks)});
