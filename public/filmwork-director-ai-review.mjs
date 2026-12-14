@@ -126,7 +126,7 @@ export function createFilmAnalysis({read,authorize,copy,scriptReview}){
  return {analyze};
 }
 
-export function createStudioReview({getScene,copy,catalog,mentorFactory,analysisFactory}){
+export function createStudioReview({getScene,copy,catalog,mentorFactory,analysisFactory,reviewShots=()=>[]}){
  const actor='local-director',project='current-scene',context={actor,project};
  const allow=(a,k,c)=>a===actor&&c.world==='film'&&c.project===project&&['film:mentor:read','film:workspace','film:analysis:read','film:analysis:director','film:analysis:camera','film:analysis:lighting'].includes(k);
  const mentor=mentorFactory({catalog,authorize:allow,copy});
@@ -134,7 +134,9 @@ export function createStudioReview({getScene,copy,catalog,mentorFactory,analysis
  function analyze(){
   const state={scene:copy(getScene())},revision=++rev;
   const analysis=analysisFactory({read:()=>({state,revision}),authorize:allow,copy,scriptReview:()=>{throw Error('script unavailable');}});
-  return {...analysis.analyze({...context,revision}),scope:'current-scene',sceneTitle:state.scene.title};
+  const report=analysis.analyze({...context,revision});
+  const shotFindings=reviewShots(state.scene);
+  return {...report,findings:[...report.findings,...shotFindings],summary:{...report.summary,creative:report.summary.creative+shotFindings.filter(f=>f.kind==='creative').length},scope:'current-scene',sceneTitle:state.scene.title};
  }
  function advise(text){return mentor.advise({...context,text});}
  return {analyze,advise};
