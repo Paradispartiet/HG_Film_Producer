@@ -395,3 +395,19 @@ test("malformed persisted character links are rejected on register read",()=>{
  const x=arcsFixture();x.save();const data=JSON.parse(x.f.storage.getItem(PROJECT_INDEX_KEY));data.projects[0].revisions[1].characterLinks[0].characterId="invalid value";x.f.put(PROJECT_INDEX_KEY,data);
  assert.throws(()=>x.i.list(),/karakter-ID/);
 });
+
+test("invalid saved timeline cannot accept character identity writes",()=>{
+ const x=arcsFixture(),data=JSON.parse(x.f.storage.getItem(PROJECT_INDEX_KEY));
+ data.projects[0].revisions[0].snapshot.duration=99;x.f.put(PROJECT_INDEX_KEY,data);
+ const raw=x.f.storage.getItem(PROJECT_INDEX_KEY);
+ assert.throws(()=>x.save(),/Ugyldig tidslinje/);assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),raw);
+});
+test("character links survive portable backup restore without changing the original",async()=>{
+ const x=backupFixture(),i=createProductionIndex({storage:x.a,readSnapshot:()=>readProductionSnapshot({storage:x.a,takesModel,editingModel,soundModel}),makeId:()=>"unused",now:()=>"test"});
+ const p=i.list()[0],role=arcs(p).eligible[0];assert.ok(role);
+ const links=[{takeId:role.takeId,role:role.role,characterId:"Ada"}];
+ const linked=i.setCharacterLinks({projectId:p.id,revision:1,links}).project;
+ const raw=x.a.getItem(PROJECT_INDEX_KEY),restored=await x.restore(x.raw()),dest=x.open(restored.row);
+ const other=createProductionIndex({storage:dest,readSnapshot:()=>{throw Error("read only");},makeId:()=>"unused"});
+ assert.deepEqual(other.list()[0],linked);assert.equal(x.a.getItem(PROJECT_INDEX_KEY),raw);
+});
