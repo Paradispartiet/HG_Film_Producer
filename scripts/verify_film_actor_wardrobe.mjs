@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import {conversationExpression} from "../public/filmwork-actor-conversation.mjs";
+import {normalizePhoneTrack,phonePoseAt} from "../public/filmwork-director-phonemes.mjs";
 import assert from "node:assert/strict";
 import {lipRimMap,LIP_RIMS,guardedLipContact,measureLipContact,refinedLipContact,lipContactMix,createLipPoseGuard,relaxedLipContact,lipContactTransition} from "../public/filmwork-actor-lip-rims.mjs";
 import {SPEECH_SUPPORT_CHANNELS,speechSupportFields,speechSupportMix,createSpeechSupportGuard} from "../public/filmwork-actor-speech-support-data.mjs";
@@ -347,14 +349,14 @@ for(const id of ["actor-02","actor-03"]){
  assert.deepEqual(speechSupportMix({round:.85}),[0,.85,0]);
  assert.deepEqual(speechSupportMix({spread:.85}),[0,0,.85]);
  let supportPoses=0,supportMixed=0,supportActive=0,supportLimited=0,closedSupport=0;
- function checkSupport(pose,ew,blinking=0){
+ function checkSupport(pose,ew,blinking=0,record=true){
   const [jaw,round,spread,press]=pose,s={jaw,round,spread,press};
   const weights=[jaw,blinking,...emotionLidMix(ew,blinking),...ew,...cornerMix(ew,s),smileCheekMix(ew,s),...speechCorrectionMix(ew,s),round,spread,press];
   const q=supportGuard.evaluate({fields:poseFields,weights,...s});
   assert(q.weights.every((w,k)=>Number.isFinite(w)&&w>=0&&w<=q.requested[k]+1e-8),q);
-  if(q.requested.some(w=>w>1e-8)){assert(q.scale>.99&&!q.limited,q);supportActive++;}
+  if(q.requested.some(w=>w>1e-8)){assert(q.scale>.99&&!q.limited,q);if(record)supportActive++;}
   else assert.deepEqual(q.weights,[0,0,0]);
-  if(q.limited)supportLimited++;
+  if(record&&q.limited)supportLimited++;
   const c=relaxedGuard.evaluate({fields:[...poseFields,...support.values],weights:[...weights,...q.weights],jaw,round,press,smile:ew[0]});
   if(c.after)assert(c.after.maxDistance<=c.before.maxDistance&&c.after.meanDistance<=c.before.meanDistance,c);
   return {q,c};
@@ -368,6 +370,41 @@ for(const id of ["actor-02","actor-03"]){
  }
  assert.equal(supportPoses,49);assert.equal(supportMixed,306);assert.equal(closedSupport,7);assert.equal(supportLimited,0);assert.equal(supportActive,260);
  console.log("PASS",id,"guarded jaw and cheek speech support",JSON.stringify({supportPoses,supportMixed,supportActive,supportLimited,closedSupport,affected:support.affected,max:support.max,triangles:supportGuard.checkedTriangles}));
+ // RC25.3: combined, deterministic scene with authored emotion changes and
+ // controlled phoneme cues. This fixture is synthetic, not a Piper recording.
+ const sceneRole=id==="actor-02"?"B":"A";
+ const actSlot=(i,role,direction,gestureA,gestureB)=>({start:i*2,end:i*2+2,duration:2,role,text:"Test",speechStart:i*2+.2,speechEnd:i*2+1.6,direction,gestureA,gestureB,gestureIntensity:.9});
+ const project={scene:{A:{direction:"uneasy"},B:{direction:"curious"}},slots:[actSlot(0,"A","guarded","anger","listen"),actSlot(1,"B","curious","uncertain","calm"),actSlot(2,"A","uneasy","nervous","emphasis"),actSlot(3,"B","resolved","calm","guarded")],duration:8};
+ const phones=["a","p","o","m","i","b","f","s"];
+ const track=normalizePhoneTrack({version:1,unit:"seconds",method:"script-estimate-v1",cues:project.slots.filter(x=>x.role===sceneRole).flatMap(slot=>phones.map((phoneme,i)=>({start:slot.speechStart+i*.175,end:slot.speechStart+(i+1)*.175,phoneme})))},8);
+ function evaluateScene(t){
+  const p=conversationExpression(project,t,sceneRole),v=phonePoseAt(track,t);
+  const b=eyePerformance({seconds:t,role:sceneRole,id,attention:p.attention,embodiment:p.embodiment,speaking:p.activity==="speaking"}).blink;
+  const {q,c}=checkSupport([v.jaw,...v.weights],p.weights,b,false);
+  assert(c.weights.every(x=>Number.isFinite(x)&&x>=0));
+  if(p.activity!=="speaking"){assert.deepEqual(q.weights,[0,0,0]);assert.deepEqual(c.weights,[0,0]);}
+  assert(!q.limited&&!c.limited,{id,t,q,c});
+  return {p,v,q,c};
+ }
+ let frames=0,activeSupport=0,activeContact=0,inactive=0,midpoints=0,peakGap=0,maxStep=0,previous=null;
+ const snapshots=[];
+ for(let j=0;j<=192;j++){
+  const t=j/24,x=evaluateScene(t);frames++;
+  if(x.q.weights.some(v=>v>0))activeSupport++;
+  if(x.c.weights.some(v=>v>0))activeContact++;
+  if(x.p.activity!=="speaking")inactive++;
+  if(previous)maxStep=Math.max(maxStep,...x.p.weights.map((v,k)=>Math.abs(v-previous[k])));
+  previous=x.p.weights;
+  if(j%24===0)snapshots.push([t,x]);
+ }
+ for(const cue of track.cues.filter(c=>["p","m","b"].includes(c.phoneme))){
+  const x=evaluateScene((cue.start+cue.end)/2);
+  assert.equal(x.v.id,"closed");assert(x.c.weights.some(v=>v>0));assert.deepEqual(x.q.weights,[0,0,0]);
+  assert(x.c.after.maxDistance<.0004,x.c);peakGap=Math.max(peakGap,x.c.after.maxDistance);midpoints++;
+ }
+ for(const [t,x] of snapshots.reverse())assert.deepEqual(x,evaluateScene(t));
+ assert.equal(frames,193);assert.equal(activeSupport,52);assert.equal(activeContact,26);assert.equal(inactive,125);assert.equal(midpoints,6);assert.equal(snapshots.length,9);assert(maxStep<.08);
+ console.log("PASS",id,"combined retimed dialogue geometry",JSON.stringify({frames,activeSupport,activeContact,inactive,midpoints,peakGap,maxStep,reverseSeeks:snapshots.length}));
 
  console.log("PASS",id,"smile cheek",smileCheek.sides,smileCheek.sideLift,smileCheek.max);
  console.log("PASS",id,"independent mouth corner articulation",corners.affected,corners.landmarks);
