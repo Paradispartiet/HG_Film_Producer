@@ -123,7 +123,7 @@ function queuedLocks(){
 }
 test("cooperating register writers serialize and duplicate source registration rejects",async()=>{const f=fixture(),locks=queuedLocks(),a=createProductionWriteGate(f.index(),locks),b=createProductionWriteGate(f.index(),locks);const r=await Promise.allSettled([a.create("Film A"),b.create("Film B")]);assert.deepEqual(r.map(x=>x.status),["fulfilled","rejected"]);assert.match(r[1].reason.message,/annet prosjekt/);assert.equal(a.list().length,1);assert.deepEqual(locks.info(),{max:1,calls:2});});
 test("concurrent checkpoints cannot apply from same stale revision",async()=>{const x=taskFixture(),locks=queuedLocks(),a=createProductionWriteGate(x.i,locks),b=createProductionWriteGate(x.f.index(),locks);x.f.timeline("take-test-a",4);const r=await Promise.allSettled([a.checkpoint(x.p.id,1),b.checkpoint(x.p.id,1)]);assert.deepEqual(r.map(x=>x.status),["fulfilled","rejected"]);assert.match(r[1].reason.message,/ikke lenger gjeldende/);assert.equal(a.list()[0].revisions.length,2);});
-test("write gate without Web Locks is read-only and leaves register intact",async()=>{const x=taskFixture(),g=createProductionWriteGate(x.i,undefined),before=x.f.storage.getItem(PROJECT_INDEX_KEY);assert.equal(g.writeAvailable,false);assert.equal(g.list().length,1);assert.equal(g.overview(x.p.id).activeMatches,true);for(const m of ["create","checkpoint","startFollowup","changeFollowup"])await assert.rejects(()=>g[m](),/sikker samtidig registerlagring/);assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),before);});
+test("write gate without Web Locks is read-only and leaves register intact",async()=>{const x=taskFixture(),g=createProductionWriteGate(x.i,undefined),before=x.f.storage.getItem(PROJECT_INDEX_KEY);assert.equal(g.writeAvailable,false);assert.equal(g.list().length,1);assert.equal(g.overview(x.p.id).activeMatches,true);for(const m of ["create","checkpoint","startFollowup","changeFollowup","setCharacterLinks"])await assert.rejects(()=>g[m](),/sikker samtidig registerlagring/);assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),before);});
 test("lock releases after failure so next valid operation can run",async()=>{const x=taskFixture(),locks=queuedLocks(),g=createProductionWriteGate(x.i,locks);await assert.rejects(()=>g.checkpoint("bad-id"),/Velg et prosjekt/);x.f.timeline("take-test-a",4);const r=await g.checkpoint(x.p.id,1);assert.equal(r.status,"recorded");assert.equal(locks.info().max,1);});
 
 function workspaceFixture(){
@@ -319,4 +319,79 @@ test("missing evidence and invalid timeline cannot claim character observations"
 test("character analysis does not change stored revision or task IDs",()=>{
  const {f,p}=characterFixture(),before=JSON.stringify(p),raw=f.storage.getItem(PROJECT_INDEX_KEY),originals=f.originals(),plan=buildProductionRevisionPlan(p);
  assert.deepEqual(characterReport(p),characterReport(p));assert.equal(JSON.stringify(p),before);assert.equal(f.storage.getItem(PROJECT_INDEX_KEY),raw);assert.deepEqual(f.originals(),originals);assert.deepEqual(buildProductionRevisionPlan(p),plan);
+});
+
+function arcsFixture(){
+ const f=fixture(),scene=(role,text)=>captureScene({...f.scene,lines:[{...f.scene.lines[0],role,text,duration:2}]});
+ takesModel.saveDirector(f.storage,"take-arc-first",scene("A","Jeg vil dra."));
+ takesModel.saveDirector(f.storage,"take-arc-second",scene("B","Jeg vil ikke dra."));
+ f.put("filmwork-editing-pilot-v1",[{id:"a",source:"take-arc-first",start:0,end:2},{id:"b",source:"take-arc-second",start:0,end:2}]);
+ const i=f.index(),p=i.create("Karakterforløp");
+ const links=[{takeId:"take-arc-first",role:"A",characterId:"Ada"},{takeId:"take-arc-second",role:"B",characterId:"Ada"}];
+ return {f,i,p,links,save:(rows=links,revision=1)=>i.setCharacterLinks({projectId:p.id,revision,links:rows})};
+}
+const arcs=p=>buildProductionConnections(p).arcs;
+test("unlinked roles cannot create cross-take character history",()=>{
+ const x=arcsFixture(),r=arcs(x.p);assert.equal(r.coverage.eligibleRoles,2);assert.equal(r.coverage.linkedRoles,0);assert.equal(r.events.length,0);
+});
+test("explicit same character ID connects different roles across takes in film order",()=>{
+ const x=arcsFixture(),p=x.save().project,r=arcs(p);
+ assert.equal(p.revisions.length,2);assert.equal(r.coverage.linkedDeclarations,2);assert.equal(r.characters.length,1);assert.equal(r.characters[0].sourceCount,2);
+ assert.equal(r.events.length,1);assert.equal(r.events[0].kind,"cross-take-changed-statement");assert.equal(r.events[0].characterId,"Ada");
+ assert.deepEqual(r.events[0].evidence.map(e=>[e.role,e.filmStart,e.polarity]),[["A",0,"for"],["B",2,"against"]]);
+ assert.equal(r.events[0].requiresHumanReview,true);
+});
+test("different IDs never create a shared character arc",()=>{
+ const x=arcsFixture(),p=x.save([x.links[0],{...x.links[1],characterId:"Bo"}]).project;
+ assert.equal(arcs(p).characters.length,2);assert.equal(arcs(p).events.length,0);
+});
+test("saving links preserves historical revision and all original media metadata",()=>{
+ const x=arcsFixture(),old=buildProductionConnections(x.p,1),originals=x.f.originals(),p=x.save().project;
+ assert.deepEqual(buildProductionConnections(p,1),old);assert.deepEqual(p.revisions[0],x.p.revisions[0]);assert.deepEqual(p.revisions[1].snapshot,x.p.revisions[0].snapshot);
+ assert.deepEqual(x.f.originals(),originals);assert.deepEqual(x.i.list()[0],p);assert.equal(x.i.overview(p.id).activeMatches,true);
+ assert.deepEqual(buildProductionRevisionPlan(p,1).tasks,buildProductionRevisionPlan(p,2).tasks);
+});
+test("canonical no-op link order creates no additional revision",()=>{
+ const x=arcsFixture();x.save();const raw=x.f.storage.getItem(PROJECT_INDEX_KEY);
+ assert.equal(x.save([...x.links].reverse(),2).status,"no-change");assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),raw);
+});
+test("stale character link write is rejected without altering saved checkpoint",()=>{
+ const x=arcsFixture();x.save();const raw=x.f.storage.getItem(PROJECT_INDEX_KEY);
+ assert.throws(()=>x.save([],1),{code:"STALE_CHARACTER_LINKS"});assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),raw);
+});
+test("malformed, unknown, duplicate and unused role links fail without writes",()=>{
+ const x=arcsFixture(),raw=x.f.storage.getItem(PROJECT_INDEX_KEY);
+ for(const links of [[{...x.links[0],characterId:""}],[{...x.links[0],characterId:"Ada med mellomrom"}],[{...x.links[0],takeId:"take-unknown"}],[x.links[0],x.links[0]],[{...x.links[0],role:"B"}],[{...x.links[0],extra:true}]]){
+  assert.throws(()=>x.save(links));assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),raw);
+ }
+});
+test("same ID in both roles of one take is rejected as ambiguous",()=>{
+ const {f,p}=characterFixture(),i=f.index(),raw=f.storage.getItem(PROJECT_INDEX_KEY);
+ assert.throws(()=>i.setCharacterLinks({projectId:p.id,revision:1,links:[{takeId:"take-characters",role:"A",characterId:"Ada"},{takeId:"take-characters",role:"B",characterId:"Ada"}]}),/tvetydig/);assert.equal(f.storage.getItem(PROJECT_INDEX_KEY),raw);
+});
+test("explicit removal creates a new revision without erasing prior identity history",()=>{
+ const x=arcsFixture();x.save();const p=x.save([],2).project;
+ assert.equal(p.revisions.length,3);assert.equal(buildProductionConnections(p,2).arcs.events.length,1);assert.equal(arcs(p).events.length,0);
+});
+test("ordinary checkpoint carries unchanged source links and drops removed source links",()=>{
+ const x=arcsFixture();x.save();x.f.put("filmwork-sound-pilot-v1",{...soundModel.defaults(),master:.5});
+ const p=x.i.checkpoint(x.p.id,2).project;assert.deepEqual(p.revisions[2].characterLinks,x.links);
+ x.f.timeline("take-arc-first",2);const q=x.i.checkpoint(x.p.id,3).project;assert.deepEqual(q.revisions[3].characterLinks,[x.links[0]]);assert.equal(arcs(q).events.length,0);
+});
+test("reordered source clips reverse evidence order without asserting story chronology",()=>{
+ const x=arcsFixture();x.save();x.f.put("filmwork-editing-pilot-v1",[{id:"b",source:"take-arc-second",start:0,end:2},{id:"a",source:"take-arc-first",start:0,end:2}]);
+ const p=x.i.checkpoint(x.p.id,2).project,r=arcs(p);assert.equal(r.events.length,1);assert.deepEqual(r.events[0].evidence.map(e=>e.polarity),["against","for"]);
+});
+test("partial linked dialogue never becomes evidence of a character change",()=>{
+ const x=arcsFixture();x.save();x.f.put("filmwork-editing-pilot-v1",[{id:"a",source:"take-arc-first",start:0,end:1},{id:"b",source:"take-arc-second",start:0,end:2}]);
+ const p=x.i.checkpoint(x.p.id,2).project;assert.equal(arcs(p).coverage.linkedDeclarations,1);assert.equal(arcs(p).events.length,0);
+});
+test("two queued character writes accept only the first revision",async()=>{
+ const x=arcsFixture(),locks=queuedLocks(),a=createProductionWriteGate(x.i,locks),b=createProductionWriteGate(x.f.index(),locks);
+ const result=await Promise.allSettled([a.setCharacterLinks({projectId:x.p.id,revision:1,links:x.links}),b.setCharacterLinks({projectId:x.p.id,revision:1,links:[x.links[0]]})]);
+ assert.deepEqual(result.map(r=>r.status),["fulfilled","rejected"]);assert.equal(result[1].reason.code,"STALE_CHARACTER_LINKS");assert.deepEqual(x.i.list()[0].revisions[1].characterLinks,x.links);
+});
+test("malformed persisted character links are rejected on register read",()=>{
+ const x=arcsFixture();x.save();const data=JSON.parse(x.f.storage.getItem(PROJECT_INDEX_KEY));data.projects[0].revisions[1].characterLinks[0].characterId="invalid value";x.f.put(PROJECT_INDEX_KEY,data);
+ assert.throws(()=>x.i.list(),/karakter-ID/);
 });
