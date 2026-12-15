@@ -1,31 +1,22 @@
 // Cross-disciplinary questions tied to immutable saved source recipes and the edited timeline.
 // This is metadata analysis, never an assessment of rendered pictures or recorded dialogue.
 import {buildCharacterTimeline} from "./filmwork-ai-character-timeline.mjs";
-import {reviewDialogueDramaturgy} from "./aha-film-ai/film-dialogue-dramaturgy.mjs";
+import {readDirectorEvidence,buildCharacterArcs} from "./filmwork-ai-character-links.mjs";
 const validId=v=>typeof v==="string"&&v.length>0&&v.length<=128;
 const between=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b;
 const near=(a,b)=>Math.abs(a-b)<1e-8;
 const directions=["neutral","guarded","curious","uneasy","resolved"];
 const kinds={"explicit-refusal":"Avvisning","explicit-uncertainty":"Usikkerhet","explicit-decision":"Beslutning","explicit-disclosure":"Avsløring","question":"Spørsmål"};
-function sourceScene(s){
- if(s?.kind!=="director"||typeof s.contentStamp!=="string"||s.contentStamp.length>50000)return null;
- try{
-  const take=JSON.parse(s.contentStamp),d=take?.director,scene=d?.scene;
-  if(take?.id!==s.takeId||d?.version!==1||scene?.version!==1||d.duration!==s.duration||!between(s.duration,2,80))return null;
-  const review=reviewDialogueDramaturgy(scene);
-  return review.status==="review"&&near(review.duration,d.duration)?{scene,review}:null;
- }catch{return null;}
-}
 export function buildProductionConnections(project,revision=project?.revisions?.at(-1)?.number){
- const snapshot=project?.revisions?.find(r=>r.number===revision)?.snapshot;
+ const saved=project?.revisions?.find(r=>r.number===revision),snapshot=saved?.snapshot;
  if(!validId(project?.id)||!Number.isSafeInteger(revision)||revision<1||!Array.isArray(snapshot?.sources)||!Array.isArray(snapshot?.stockIds)||!Array.isArray(snapshot?.clips)||snapshot.clips.length>6||snapshot.sources.length>24)throw Error("Ugyldig produksjonskontroll.");
  const catalog=new Map(),duplicates=new Set();
- for(const s of snapshot.sources){if(!validId(s?.takeId))continue;if(catalog.has(s.takeId))duplicates.add(s.takeId);catalog.set(s.takeId,{duration:s.duration,source:sourceScene(s)});}
+ for(const s of snapshot.sources){if(!validId(s?.takeId))continue;if(catalog.has(s.takeId))duplicates.add(s.takeId);catalog.set(s.takeId,{duration:s.duration,source:readDirectorEvidence(s)});}
  for(const id of snapshot.stockIds){if(!validId(id))continue;if(catalog.has(id))duplicates.add(id);catalog.set(id,{duration:6,source:null});}
  const base={project:project.id,revision,readOnly:true,method:"saved-recipe-dialogue-timeline",script:"not-linked",renderedMedia:"not-inspected",recordedDialogue:"not-inspected",releaseReadiness:"not-assessed"};
  const limitations=["Norske eksplisitte replikkmarkører, ikke en språkmodell eller bekreftet undertekst.","Hele innstillingssegmenter beskriver planlagte replikker, ikke bekreftet talt lyd.","Lyd- og lysinnstillinger er ikke målinger av den ferdige filmen."];
  const clips=snapshot.clips,seen=new Set();
- if(clips.some(c=>{if(!validId(c?.id)||seen.has(c.id)||!validId(c.source)||duplicates.has(c.source))return true;seen.add(c.id);const s=catalog.get(c.source);return !s||!between(s.duration,.5,480)||!between(c.start,0,s.duration)||!between(c.end,0,s.duration)||c.end-c.start<.5;})||!near(clips.reduce((n,c)=>n+c.end-c.start,0),snapshot.duration))return {...base,status:"invalid-timeline",coverage:{totalClips:clips.length,reviewedClips:0},rows:[],character:buildCharacterTimeline([]),limitations};
+ if(clips.some(c=>{if(!validId(c?.id)||seen.has(c.id)||!validId(c.source)||duplicates.has(c.source))return true;seen.add(c.id);const s=catalog.get(c.source);return !s||!between(s.duration,.5,480)||!between(c.start,0,s.duration)||!between(c.end,0,s.duration)||c.end-c.start<.5;})||!near(clips.reduce((n,c)=>n+c.end-c.start,0),snapshot.duration))return {...base,status:"invalid-timeline",coverage:{totalClips:clips.length,reviewedClips:0},rows:[],character:buildCharacterTimeline([]),arcs:buildCharacterArcs(snapshot,saved.characterLinks,[]),limitations};
  let offset=0,reviewedClips=0,partialCues=0;
  const rows=[],segments=[];
  for(const c of clips){
@@ -56,5 +47,6 @@ export function buildProductionConnections(project,revision=project?.revisions?.
   }
   offset+=c.end-c.start;
  }
- return {...base,status:!reviewedClips?"missing":reviewedClips===clips.length?"reviewed":"partial",coverage:{totalClips:clips.length,reviewedClips},partialCues,rows,character:buildCharacterTimeline(segments),limitations};
+ const character=buildCharacterTimeline(segments),arcs=buildCharacterArcs(snapshot,saved.characterLinks,character.declarations);
+ return {...base,status:!reviewedClips?"missing":reviewedClips===clips.length?"reviewed":"partial",coverage:{totalClips:clips.length,reviewedClips},partialCues,rows,character,arcs,limitations};
 }
