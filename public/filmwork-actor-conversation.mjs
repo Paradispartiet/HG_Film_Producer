@@ -69,9 +69,8 @@ export function embodiedEmotion(weights,attention,beats){
  const focus=cap(attention),anticipate=cap(beats?.anticipate),react=cap(beats?.react);
  return {openness:cap(smile*.65+lift*.60),tension:cap(knit*.68+drop*.58),concern:cap(drop*.72+lift*.28),engagement:cap(focus*.70+anticipate*.16+react*.20)};
 }
-export function conversationExpression(compiled,seconds,role){
- const scene=compiled.scene,slots=compiled.slots,actor=role==="B"?"B":"A";
- const t=Math.max(0,Math.min(compiled.duration,Number.isFinite(seconds)?seconds:0));
+function authoredWeights(compiled,t,actor){
+ const scene=compiled.scene,slots=compiled.slots;
  const index=slots.findIndex(s=>t>=s.start&&t<s.end);
  const current=index<0?null:slots[index];
  let weights=weightsForSlot(current,scene,actor,t);
@@ -87,6 +86,37 @@ export function conversationExpression(compiled,seconds,role){
   weights=blend(weights,weightsForSlot(current,scene,actor,t),edge);
   break;
  }
+ const beats=conversationBeats(slots,t,actor);
+ // Keep the authored expression dominant. A response is not inferred from
+ // text sentiment: these are timing-based performance cues only.
+ const temperament=scene[actor].direction;
+ weights=blend(weights,emotionResponse(temperament,"anticipate").weights,beats.anticipate*.15);
+ weights=blend(weights,emotionResponse(temperament,"react").weights,beats.react*.24);
+ return weights.map(cap);
+}
+
+// RC25.3: separate response times for the mouth corners and brows.
+// Seven nonnegative taps, normalized per channel, preserve authored bounds.
+// Earlier samples give follow-through, later samples permit subtle authored
+// anticipation. No accumulated playback state, text inference or audio retiming.
+const MUSCLE_OFFSETS=Object.freeze([-.24,-.16,-.08,0,.08,.16,.24]);
+const MUSCLE_KERNELS=Object.freeze([
+ [.06,.18,.34,.28,.11,.03,0],
+ [.03,.13,.29,.34,.16,.05,0],
+ [0,.04,.14,.30,.32,.16,.04],
+ [.02,.10,.24,.37,.20,.06,.01]
+].map(a=>Object.freeze(a)));
+const MUSCLE_DELAYS=Object.freeze(MUSCLE_KERNELS.map(k=>-k.reduce((sum,w,i)=>sum+w*MUSCLE_OFFSETS[i],0)));
+export function timedExpressionWeights(compiled,seconds,role){
+ const actor=role==="B"?"B":"A",at=x=>Math.max(0,Math.min(compiled.duration,x)),t=at(Number.isFinite(seconds)?seconds:0);
+ const samples=MUSCLE_OFFSETS.map(offset=>authoredWeights(compiled,at(t+offset),actor));
+ const weights=MUSCLE_KERNELS.map((kernel,k)=>cap(kernel.reduce((sum,w,i)=>sum+w*samples[i][k],0)));
+ return {weights,rawWeights:samples[3],delays:MUSCLE_DELAYS.slice(),method:"channel-timing-v1"};
+}
+export function conversationExpression(compiled,seconds,role){
+ const slots=compiled.slots,actor=role==="B"?"B":"A";
+ const t=Math.max(0,Math.min(compiled.duration,Number.isFinite(seconds)?seconds:0));
+ const current=slots.find(s=>t>=s.start&&t<s.end);
  const speaking=current?.text?.trim()&&t>=(current.speechStart??current.start)&&t<(current.speechEnd??current.end)?current.role:null;
  const attention=slots.reduce((value,slot)=>{
   if(!slot.text?.trim())return value;
@@ -95,11 +125,6 @@ export function conversationExpression(compiled,seconds,role){
   const pulse=smooth((t-start-delay)/.32)*smooth((end+.20-t)/.38);
   return Math.max(value,pulse*(listener?.92:.62));
  },0);
- const beats=conversationBeats(slots,t,actor);
- // Keep the authored expression dominant. A response is not inferred from
- // text sentiment: these are timing-based performance cues only.
- const temperament=scene[actor].direction;
- weights=blend(weights,emotionResponse(temperament,"anticipate").weights,beats.anticipate*.15);
- weights=blend(weights,emotionResponse(temperament,"react").weights,beats.react*.24);
- return {weights:weights.map(cap),attention:cap(attention),beats,embodiment:embodiedEmotion(weights,attention,beats),activity:speaking===actor?"speaking":speaking?"listening":"rest",method:"timeline-expression-v1"};
+ const beats=conversationBeats(slots,t,actor),timing=timedExpressionWeights(compiled,t,actor),weights=timing.weights;
+ return {weights,attention:cap(attention),beats,embodiment:embodiedEmotion(weights,attention,beats),activity:speaking===actor?"speaking":speaking?"listening":"rest",method:"timeline-expression-v1",muscleTiming:{method:timing.method,rawWeights:timing.rawWeights,delays:timing.delays}};
 }

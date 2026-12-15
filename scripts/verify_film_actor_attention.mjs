@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {eyePerformance,partnerGazeYaw,emotionLidMix} from "../public/filmwork-actor-eye-performance.mjs";
-import {conversationExpression,conversationBeats,emotionResponse,embodiedEmotion} from "../public/filmwork-actor-conversation.mjs";
+import {conversationExpression,conversationBeats,emotionResponse,embodiedEmotion,timedExpressionWeights} from "../public/filmwork-actor-conversation.mjs";
 const a=[0,0,0];
 assert.equal(partnerGazeYaw(a,0,[0,0,2]),0);
 assert.equal(partnerGazeYaw(a,0,[2,0,2]),.24);
@@ -153,3 +153,48 @@ for(let a=0;a<=10;a++)for(let b=0;b<=10;b++)for(let c=0;c<=10;c++)for(let d=0;d<
  }
 }
 console.log("PASS "+apertureSamples+" emotion and blink aperture combinations with full blink priority");
+
+
+// RC25.3: compare each retimed channel with the original authored trajectory.
+// The activity and speech windows remain exact; expression timing may differ.
+const actSlot=(i,role,direction,gestureA,gestureB)=>({start:i*2,end:i*2+2,duration:2,role,text:"Test",speechStart:i*2+.2,speechEnd:i*2+1.6,direction,gestureA,gestureB,gestureIntensity:.9});
+let muscleSamples=0,muscleSeeks=0,oldPeak=0,newPeak=0,oldEnergy=0,newEnergy=0,oldAccel=0,newAccel=0;
+for(const da of directions)for(const db of directions){
+ const project={scene:{A:{direction:da},B:{direction:db}},slots:[actSlot(0,"A","guarded","anger","listen"),actSlot(1,"B","curious","uncertain","calm"),actSlot(2,"A","uneasy","nervous","emphasis"),actSlot(3,"B","resolved","calm","guarded")],duration:8};
+ for(const role of ["A","B"]){
+  let prev=null,prevOld=null,pd=null,pod=null;
+  const checkpoints=[];
+  for(let i=0;i<=480;i++){
+   const t=i/60,p=conversationExpression(project,t,role),o=p.muscleTiming.rawWeights;
+   assert.equal(p.muscleTiming.method,"channel-timing-v1");
+   assert.deepEqual(p.muscleTiming.delays.map(x=>Math.round(x*10000)),[568,304,-432,120]);
+   assert(p.weights.every(x=>Number.isFinite(x)&&x>=0&&x<=1));
+   assert(o.every(x=>Number.isFinite(x)&&x>=0&&x<=1));
+   const s=project.slots.find(s=>t>=s.speechStart&&t<s.speechEnd);
+   assert.equal(p.activity,s?(s.role===role?"speaking":"listening"):"rest");
+   const d=p.weights.map((v,k)=>prev?v-prev[k]:0),od=o.map((v,k)=>prevOld?v-prevOld[k]:0);
+   for(let k=0;k<4;k++){
+    newPeak=Math.max(newPeak,Math.abs(d[k]));oldPeak=Math.max(oldPeak,Math.abs(od[k]));
+    newEnergy+=d[k]**2;oldEnergy+=od[k]**2;
+    if(pd){newAccel+=(d[k]-pd[k])**2;oldAccel+=(od[k]-pod[k])**2;}
+    assert(Math.abs(p.weights[k]-o[k])<.12,"Retiming must preserve authored intent");
+   }
+   if(i%60===0)checkpoints.push([t,p]);
+   prev=p.weights;prevOld=o;pd=d;pod=od;muscleSamples++;
+  }
+  for(const [t,p] of checkpoints.reverse()){
+   assert.deepEqual(p,conversationExpression(project,t,role));muscleSeeks++;
+  }
+  const renamed={...project,slots:project.slots.map(s=>({...s,text:"Different words, same director timing."}))};
+  assert.deepEqual(conversationExpression(project,3.3,role),conversationExpression(renamed,3.3,role));
+ }
+}
+assert.equal(muscleSamples,24050);assert.equal(muscleSeeks,450);
+assert(newPeak<oldPeak*.8&&newEnergy<oldEnergy*.7&&newAccel<oldAccel*.4);
+for(const direction of directions){
+ const empty={scene:{A:{direction},B:{direction}},slots:[],duration:2};
+ const q=timedExpressionWeights(empty,.5,"A");
+ assert(q.weights.every((w,k)=>Math.abs(w-q.rawWeights[k])<1e-12));
+ assert.deepEqual(timedExpressionWeights(empty,NaN,"B"),timedExpressionWeights(empty,0,"B"));
+}
+console.log("PASS "+muscleSamples+" independent muscle timing samples and "+muscleSeeks+" reverse-order seeks",JSON.stringify({oldPeak,newPeak,oldEnergy,newEnergy,oldAccel,newAccel}));

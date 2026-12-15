@@ -65,6 +65,10 @@ with sync_playwright() as p:
                     if actor["model"] not in ("actor-02","actor-03"):
                         continue
                     expected=frame["expressions"][role]
+                    timing=expected["muscleTiming"]
+                    assert timing["method"]=="channel-timing-v1" and len(timing["rawWeights"])==4,timing
+                    assert all(0<=v<=1 for v in timing["rawWeights"]),timing
+                    assert all(abs(a-b)<1e-9 for a,b in zip(timing["delays"],[.0568,.0304,-.0432,.012],strict=True)),timing
                     actual=actor["expression"]
                     assert actual["id"]==expected["activity"],(scene,second,role,actual,expected)
                     assert all(abs(a-b)<1e-6 for a,b in zip(actual["weights"],expected["weights"],strict=True)),(scene,second,role,actual,expected)
