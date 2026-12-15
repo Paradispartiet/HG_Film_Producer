@@ -98,3 +98,39 @@ export function measureLipContact(map,position,values,weight=1){
  const distances=map.pairs.map(p=>Math.hypot(...[0,1,2].map(k=>posed(p.upper,k)-posed(p.lower,k))));
  return {samples:distances.length,maxDistance:Math.max(...distances),meanDistance:distances.reduce((a,b)=>a+b,0)/distances.length,centerDistance:distances[map.pairs.indexOf(map.center)]};
 }
+
+// Reject near-degenerate or inverted affected triangles. Sample the entire
+// path from rest to the candidate (not just the final state).
+export function guardedLipContact({count,position,retained,map,indices}){
+ const candidate=lipContactGeometry({count,position,retained,map}),v=candidate.values;
+ const cross=(a,b,c)=>{const u=b.map((x,k)=>x-a[k]),w=c.map((x,k)=>x-a[k]);return [u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];};
+ const triangles=[];
+ for(let j=0;j<indices.length;j+=3){
+  const ids=[indices[j],indices[j+1],indices[j+2]];
+  if(ids.some(i=>i<0||i>14516)||!ids.some(i=>v[i*3]||v[i*3+1]||v[i*3+2]))continue;
+  const p=ids.map(i=>[0,1,2].map(k=>position(i,k))),d=ids.map(i=>Array.from(v.subarray(i*3,i*3+3)));
+  const normal=cross(...p),area=Math.hypot(...normal);if(area<1e-10)continue;
+  triangles.push({p,d,normal,area});
+ }
+ if(!triangles.length)throw Error("Missing contact triangle neighborhood");
+ const check=weight=>{
+  let rejected=0,minCos=1,minAreaRatio=1;
+  for(const t of triangles){
+   const q=t.p.map((p,i)=>p.map((x,k)=>x+t.d[i][k]*weight)),n=cross(...q),a=Math.hypot(...n),ratio=a/t.area;
+   const cos=a>1e-15?n.reduce((s,x,k)=>s+x*t.normal[k],0)/(a*t.area):-1;
+   minCos=Math.min(minCos,cos);minAreaRatio=Math.min(minAreaRatio,ratio);
+   if(!Number.isFinite(cos)||cos<.05||ratio<.10)rejected++;
+  }
+  return {rejected,minCos,minAreaRatio};
+ };
+ const unguarded=check(1);
+ let weight=1,previous=0;
+ for(let j=1;j<=64;j++){
+  const at=j/64;if(!check(at).rejected){previous=at;continue;}
+  let lo=previous,hi=at;for(let k=0;k<14;k++){const mid=(lo+hi)/2;if(check(mid).rejected)hi=mid;else lo=mid;}
+  weight=lo;break;
+ }
+ const values=Float32Array.from(v,x=>x*weight);
+ return {method:"orientation-guarded-contact-v1",values,weight,affected:candidate.affected,max:candidate.max*weight,aliases:candidate.aliases,
+  checkedTriangles:triangles.length,unguarded,guarded:check(weight),before:measureLipContact(map,position,v,0),candidate:measureLipContact(map,position,v,1),after:measureLipContact(map,position,values,1)};
+}
