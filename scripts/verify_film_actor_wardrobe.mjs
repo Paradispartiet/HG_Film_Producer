@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import {lipRimMap,LIP_RIMS,guardedLipContact,measureLipContact,refinedLipContact,lipContactMix,createLipPoseGuard} from "../public/filmwork-actor-lip-rims.mjs";
+import {lipRimMap,LIP_RIMS,guardedLipContact,measureLipContact,refinedLipContact,lipContactMix,createLipPoseGuard,relaxedLipContact} from "../public/filmwork-actor-lip-rims.mjs";
 import {visemeDeltas,VISEME_CHANNELS,VISEMES} from "../public/filmwork-actor-viseme-data.mjs";
 import {detailGarment} from "../public/filmwork-actor-garment-detail.mjs";
 import {independentCollar,collarPaths} from "../public/filmwork-actor-collar.mjs";
@@ -188,6 +188,24 @@ for(const id of ["actor-02","actor-03"]){
   assert.deepEqual(measureLipContact(lipMap,(i,k)=>pos.get(i,k),shape.values),shape.after);
  }
  console.log("PASS",id,"local lip contact and smile transition",JSON.stringify({neutral:refined.neutral.after,smile:refined.smile.after,neutralProfile:refined.neutral.profile,smileProfile:refined.smile.profile,smileLift:refined.smileLift,transition:refined.transition}));
+ const relaxed=relaxedLipContact({count:pos.count,position:(i,k)=>pos.get(i,k),retained:retainedVertices,map:lipMap,indices:clean.kept});
+ assert.equal(relaxed.method,"projected-lip-surface-v1");
+ assert(relaxed.smileLift>=.0008&&relaxed.smileLift<=.0016&&relaxed.transition.samples===65&&relaxed.transition.rejected===0);
+ const weldGroups=new Map();
+ for(let i=0;i<=14516;i++)if(retainedVertices.has(i)){
+  const key=[0,1,2].map(k=>Math.round(pos.get(i,k)*1e5)).join(",");
+  if(!weldGroups.has(key))weldGroups.set(key,[]);weldGroups.get(key).push(i);
+ }
+ for(const [shape,previous] of [[relaxed.neutral,refined.neutral],[relaxed.smile,refined.smile]]){
+  assert(shape.weight===1&&shape.unguarded.rejected===0&&shape.restPath.rejected===0&&shape.restPath.samples===65);
+  assert(shape.after.maxDistance<.0004&&shape.after.centerDistance<=1e-6&&shape.after.meanDistance<previous.after.meanDistance);
+  assert(shape.surface>100&&shape.max<=.004001&&shape.values.every(Number.isFinite));
+  assert(shape.guarded.minCos>=.08&&shape.guarded.minAreaRatio>=.12);
+  for(let i=0;i<pos.count;i++){assert.equal(shape.values[i*3],0);if(shape.values[i*3+1]||shape.values[i*3+2])assert(i<=14516&&retainedVertices.has(i));}
+  for(const group of weldGroups.values())for(const i of group)assert.deepEqual(shape.values.slice(i*3,i*3+3),shape.values.slice(group[0]*3,group[0]*3+3));
+  const normals=expressionNormalDeltas({...normalInput,values:shape.values});assert(normals.affected>0&&normals.max<=.400001&&normals.values.every(Number.isFinite));
+ }
+ console.log("PASS",id,"projected lip surface",JSON.stringify({neutral:relaxed.neutral.after,smile:relaxed.smile.after,neutralSurface:relaxed.neutral.surface,smileSurface:relaxed.smile.surface,smileLift:relaxed.smileLift,transition:relaxed.transition}));
  const cornerInput={count:pos.count,position:(i,k)=>pos.get(i,k),retained:retainedVertices};
  const corners=cornerArticulation(cornerInput);
  assert.equal(corners.values.length,2);assert.deepEqual(corners,cornerArticulation(cornerInput));
@@ -269,10 +287,11 @@ for(const id of ["actor-02","actor-03"]){
  const jawField=nativeJaw?Float32Array.from({length:pos.count*3},(_,i)=>nativeJaw.get(Math.floor(i/3),i%3)):transferredMouth(pos.count).position;
  const poseGuard=createLipPoseGuard({...cornerInput,indices:clean.kept,map:lipMap,neutral:refined.neutral.values,smile:refined.smile.values});
  const poseFields=[jawField,lid.position,lid.position,Float32Array.from(lid.position,x=>-.55*x),...expression.values,...corners.values,smileCheek.values,...release.values,...speech.values];
- function checkContact(pose,smile,blinking=0){
+ const relaxedGuard=createLipPoseGuard({...cornerInput,indices:clean.kept,map:lipMap,neutral:relaxed.neutral.values,smile:relaxed.smile.values});
+ function checkContact(pose,smile,blinking=0,guard=poseGuard){
   const [jaw,round,spread,press]=pose,ew=[smile,0,.18*smile,0],s={jaw,round,spread,press};
   const weights=[jaw,blinking,...emotionLidMix(ew,blinking),...ew,...cornerMix(ew,s),smileCheekMix(ew,s),...speechCorrectionMix(ew,s),round,spread,press];
-  const q=poseGuard.evaluate({fields:poseFields,weights,jaw,round,press,smile});
+  const q=guard.evaluate({fields:poseFields,weights,jaw,round,press,smile});
   assert(q.weights.every(w=>Number.isFinite(w)&&w>=0)&&q.weights[0]+q.weights[1]<=q.requested+1e-8);
   if(q.after){assert(q.after.maxDistance<=q.before.maxDistance&&q.after.meanDistance<=q.before.meanDistance);}
   if(!q.requested)assert.deepEqual(q.weights,[0,0]);
@@ -291,6 +310,22 @@ for(const id of ["actor-02","actor-03"]){
  assert.equal(lipContactMix({press:.8}).requested,1);
  assert.equal(lipContactMix({press:.35}).requested,0);
  console.log("PASS",id,"pose-guarded phoneme contact",JSON.stringify({poseChecks,closures,transitionChecks,triangles:poseGuard.checkedTriangles}));
+ let relaxedPoses=0,relaxedClosures=0,relaxedTransitions=0;
+ const closedMetrics=[];
+ for(const smile of [0,.25,.5,.75,1])for(const [name,pose] of Object.entries(VISEMES)){
+  const q=checkContact(pose,smile,0,relaxedGuard);relaxedPoses++;
+  if(name==="closed"){
+   const old=checkContact(pose,smile);
+   assert(q.weights[0]+q.weights[1]>.001&&q.after.maxDistance<old.after.maxDistance&&q.after.meanDistance<old.after.meanDistance,{id,smile,q,old});
+   closedMetrics.push({smile,before:old.after,after:q.after,weight:q.weights.reduce((s,v)=>s+v,0)});relaxedClosures++;
+  }else assert.deepEqual(q.weights,[0,0]);
+ }
+ for(const smile of [0,.5,1])for(const name of ["open","round","spread","contact","rest","other"])for(let step=0;step<=16;step++){
+  const t=step/16,pose=VISEMES[name].map((v,i)=>v+(VISEMES.closed[i]-v)*t);checkContact(pose,smile,.5,relaxedGuard);relaxedTransitions++;
+ }
+ assert.equal(relaxedPoses,35);assert.equal(relaxedClosures,5);assert.equal(relaxedTransitions,306);
+ console.log("PASS",id,"projected surface phoneme comparison",JSON.stringify({relaxedPoses,relaxedClosures,relaxedTransitions,closedMetrics}));
+
  console.log("PASS",id,"smile cheek",smileCheek.sides,smileCheek.sideLift,smileCheek.max);
  console.log("PASS",id,"independent mouth corner articulation",corners.affected,corners.landmarks);
  console.log("PASS",id,"expression normal vertices",normalCounts);

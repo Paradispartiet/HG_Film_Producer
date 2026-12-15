@@ -252,3 +252,91 @@ export function createLipPoseGuard({count,position,indices,map,neutral,smile}){
  }
  return {evaluate,checkedTriangles:tris.length};
 }
+
+
+// RC25.1: topology-aware local relaxation of the lip surface. Work in
+// millimeters, keep x fixed, and move welded UV counterparts together.
+// Project signed triangle area towards a positive floor, rather than
+// weakening the entire mouth pose because a few triangles compress.
+// The small anterior roll is a geometric approximation, not an anatomical
+// volume simulation or continuous collision solver.
+function surfaceRelax(input,{radius,smile,projection=.16,roll=.3,anchorMobility=.15}){
+ const {count,position,retained,map,indices}=input,base=lipContactGeometry({...input,radius,power:1,smile});
+ const anchors=new Set(Object.values(map.rims).flat().flatMap(p=>p.aliases)),seeds=Object.values(map.rims).flat().map(p=>p.p);
+ const groups=[],ids=new Map(),index=new Int32Array(count).fill(-1);
+ for(let i=0;i<=14516;i++){
+  if(!retained.has(i))continue;
+  const p=[0,1,2].map(k=>position(i,k)),key=posKey(p);
+  if(!ids.has(key)){
+   ids.set(key,groups.length);
+   groups.push({p:p.map(v=>v*1000),members:[],anchor:false,near:Math.min(...seeds.map(s=>Math.hypot(...p.map((v,k)=>v-s[k]))))*1000});
+  }
+  const j=ids.get(key);groups[j].members.push(i);groups[j].anchor||=anchors.has(i);index[i]=j;
+ }
+ const size=groups.length,rest=new Float64Array(size*3),target=new Float64Array(size*3),mob=new Float64Array(size);
+ for(let i=0;i<size;i++){
+  const g=groups[i],a=g.members[0],o=i*3;rest.set(g.p,o);
+  if(g.near>radius*1000+.8&&!g.anchor)continue;
+  mob[i]=g.anchor?anchorMobility:Math.max(.05,smooth(1-g.near/(radius*1000+.8)));
+  for(let k=1;k<3;k++)target[o+k]=base.values[a*3+k]*1000;
+  if(!g.anchor&&roll>0){
+   const x=g.p[0]/(map.width*500),t=g.near/(radius*1000),front=g.p[2]/1000-map.center.upper.p[2];
+   target[o+2]+=roll*Math.sin(Math.PI*Math.min(1,t))*Math.max(0,1-x*x)*smooth((front+.009)/.006);
+  }
+ }
+ const normal=(a,b,c,p)=>{const x=p[b]-p[a],y=p[b+1]-p[a+1],z=p[b+2]-p[a+2],u=p[c]-p[a],v=p[c+1]-p[a+1],w=p[c+2]-p[a+2];return [y*w-z*v,z*u-x*w,x*v-y*u];};
+ const tris=[];
+ for(let j=0;j<indices.length;j+=3){
+  const t=indices.slice(j,j+3).map(v=>index[v]);
+  if(t.some(v=>v<0)||new Set(t).size!==3||!t.some(v=>mob[v]))continue;
+  const [a,b,c]=t.map(v=>v*3),n=normal(a,b,c,rest),area=Math.hypot(...n);
+  if(area<.0001)continue;
+  tris.push({a,b,c,n:n.map(v=>v/area),area});
+ }
+ const reverse=tris.slice().reverse(),p=rest.slice();
+ for(let i=0;i<p.length;i++)p[i]+=target[i];
+ for(let iter=0;iter<100;iter++){
+  // Pull towards the intended surface, then finish with 25 projection-only sweeps.
+  if(iter<75)for(let i=0;i<size;i++)if(mob[i])for(let k=1;k<3;k++){
+   const o=i*3+k;p[o]+=(rest[o]+target[o]-p[o])*(groups[i].anchor ? .12 : .06);
+  }
+  for(const t of (iter%2?reverse:tris)){
+   const {a,b,c,n,area}=t,nn=normal(a,b,c,p),signed=nn.reduce((s,x,k)=>s+x*n[k],0),err=projection*area-signed;
+   if(err<=0)continue;
+   // Gradient of the projected signed triangle area in the allowed y/z plane.
+   const g=(u,v)=>[(p[u+2]-p[v+2])*n[0]-(p[u]-p[v])*n[2],(p[u]-p[v])*n[1]-(p[u+1]-p[v+1])*n[0]];
+   const grad=[g(b,c),g(c,a),g(a,b)],vs=[a,b,c];
+   let denom=0;
+   for(let k=0;k<3;k++)denom+=mob[vs[k]/3]*(grad[k][0]**2+grad[k][1]**2);
+   if(denom<1e-10)continue;
+   for(let k=0;k<3;k++){const o=vs[k],w=mob[o/3]*err/denom;for(let j=0;j<2;j++)p[o+j+1]+=w*grad[k][j];}
+  }
+  for(let i=0;i<size;i++){
+   const o=i*3;if(!mob[i])continue;
+   const y=p[o+1]-rest[o+1],z=p[o+2]-rest[o+2],m=Math.hypot(y,z);
+   if(m>4){p[o+1]=rest[o+1]+4*y/m;p[o+2]=rest[o+2]+4*z/m;}
+  }
+ }
+ const values=new Float32Array(count*3);let affected=0,max=0,surface=0;
+ for(let i=0;i<size;i++){
+  const o=i*3,dy=(p[o+1]-rest[o+1])/1000,dz=(p[o+2]-rest[o+2])/1000,m=Math.hypot(dy,dz);
+  if(m<1e-9)continue;
+  for(const a of groups[i].members){values[a*3+1]=dy;values[a*3+2]=dz;affected++;if(!groups[i].anchor)surface++;}
+  max=Math.max(max,m);
+ }
+ // Recheck original ungrouped Float32 geometry, not just projected groups.
+ const guarded=guardContactCandidate(input,{values,affected,max,aliases:anchors.size},{minCosLimit:.08,minAreaLimit:.12});
+ return {...guarded,surface,profile:{radius,smile,projection,roll,anchorMobility,iterations:100}};
+}
+export function relaxedLipContact(input){
+ const {count,position,map}=input,zero=new Float32Array(count*3),baseline=refinedLipContact(input);
+ const neutral=surfaceRelax(input,{radius:.004,smile:0}),smile=surfaceRelax(input,{radius:.008,smile:1});
+ const smileLift=curveLift(map,position,smile.values)-curveLift(map,position,neutral.values);
+ for(const [shape,old] of [[neutral,baseline.neutral],[smile,baseline.smile]]){
+  shape.restPath=lipContactTransition(input,zero,shape.values);
+  if(shape.weight!==1||shape.restPath.rejected||!shape.restPath.checkedTriangles||shape.after.maxDistance>=old.after.maxDistance||shape.after.meanDistance>=old.after.meanDistance||shape.after.centerDistance>1e-6)throw Error("Unsafe or ineffective relaxed lip surface");
+ }
+ const transition=lipContactTransition(input,neutral.values,smile.values);
+ if(transition.rejected||!transition.checkedTriangles||smileLift<.0008||smileLift>.0016)throw Error("Unsafe relaxed smile transition");
+ return {method:"projected-lip-surface-v1",baseline:{neutral:baseline.neutral.after,smile:baseline.smile.after},neutral,smile,smileLift,transition};
+}
