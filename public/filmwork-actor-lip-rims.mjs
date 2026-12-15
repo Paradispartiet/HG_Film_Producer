@@ -50,3 +50,51 @@ export function lipRimMap({count,position,uv,indices}){
  return {method:"verified-source-uv-rims-v1",rims,pairs,center,width:xs.at(-1)-xs[0],uniqueVertices:points.size,
   maxDistance:Math.max(...pairs.map(p=>p.distance)),maxVerticalGap:Math.max(...pairs.map(p=>p.verticalGap)),minVerticalGap:Math.min(...pairs.map(p=>p.verticalGap))};
 }
+
+// RC24.2: move both mapped rims toward their shared midpoint curve.
+// Preserve x ordering, weld aliases and a bounded surrounding falloff.
+// This is bind-space contact geometry, not a collision solver.
+const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
+export function lipContactGeometry({count,position,retained,map}){
+ if(count!==21833||!retained||map?.method!=="verified-source-uv-rims-v1")throw Error("Unverified lip contact input");
+ const values=new Float32Array(count*3),anchors=new Map(),seeds=[];
+ for(const rim of Object.values(map.rims))for(const point of rim){
+  const x=point.p[0],u=sample(map.rims.upper,x).p,l=sample(map.rims.lower,x).p;
+  const delta=[0,(u[1]+l[1])/2-point.p[1],(u[2]+l[2])/2-point.p[2]];
+  if(Math.hypot(...delta)>.005)throw Error("Unexpected lip contact displacement");
+  if(!anchors.has(point.i))seeds.push({p:point.p,delta});
+  for(const i of point.aliases){
+   if(!retained.has(i))throw Error("Missing retained lip alias");
+   const old=anchors.get(i);
+   if(old&&Math.hypot(...old.map((v,k)=>v-delta[k]))>1e-7)throw Error("Conflicting lip alias");
+   anchors.set(i,delta);
+  }
+ }
+ let affected=0,max=0;
+ for(let i=0;i<=14516;i++){
+  if(!retained.has(i))continue;
+  let delta=anchors.get(i);
+  if(!delta){
+   const p=[0,1,2].map(k=>position(i,k));
+   if(Math.abs(p[0])>map.width/2+.008||Math.abs(p[1]-map.center.upper.p[1])>.02||Math.abs(p[2]-map.center.upper.p[2])>.035)continue;
+   const d=[0,0,0];let total=0,nearest=Infinity;
+   for(const seed of seeds){
+    const r=Math.hypot(...p.map((v,k)=>v-seed.p[k]));if(r>=.006)continue;
+    nearest=Math.min(nearest,r);const w=smooth(1-r/.006)/Math.max(r*r,1e-10);
+    total+=w;for(let k=1;k<3;k++)d[k]+=seed.delta[k]*w;
+   }
+   if(!total)continue;
+   delta=d.map(v=>v/total*smooth(1-nearest/.006));
+  }
+  const n=Math.hypot(...delta);if(n<1e-9)continue;
+  values.set(delta,i*3);affected++;max=Math.max(max,n);
+ }
+ return {method:"mapped-midpoint-contact-v1",values,affected,max,aliases:anchors.size};
+}
+export function measureLipContact(map,position,values,weight=1){
+ if(!Number.isFinite(weight)||weight<0||weight>1)throw Error("Invalid contact weight");
+ const posed=(s,k)=>position(s.a,k)*(1-s.t)+position(s.b,k)*s.t+
+  weight*(values[s.a*3+k]*(1-s.t)+values[s.b*3+k]*s.t);
+ const distances=map.pairs.map(p=>Math.hypot(...[0,1,2].map(k=>posed(p.upper,k)-posed(p.lower,k))));
+ return {samples:distances.length,maxDistance:Math.max(...distances),meanDistance:distances.reduce((a,b)=>a+b,0)/distances.length,centerDistance:distances[map.pairs.indexOf(map.center)]};
+}
