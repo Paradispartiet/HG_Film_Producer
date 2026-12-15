@@ -233,6 +233,39 @@ with sync_playwright() as p:
                 page.screenshot(path=str(out/f"native-phone-{len(native_checks)}.png"))
             (out/"native-phone-verification.json").write_text(json.dumps(native_checks,indent=2))
             print("PASS six native synthesis phoneme poses and persisted alignment tracks",flush=True)
+            # The peak-jaw checks above deliberately select open phonemes.
+            # Also inspect actual Piper bilabial cue midpoints, even when
+            # shorter than the interactive seek slider's 50 ms step.
+            contact_checks=[]
+            closed_cues=[(line["role"],cue) for line in speech_report for cue in line["phoneCues"]
+                         if cue["phoneme"].translate(str.maketrans("","","ːˑˈˌ")) in ("m","b","p")]
+            assert closed_cues,"The native sample must exercise at least one bilabial phone"
+            seek=page.locator("#seek")
+            previous_step=seek.get_attribute("step")
+            try:
+                seek.evaluate("(el)=>el.step='any'")
+                for role,cue in closed_cues:
+                    at=(cue["start"]+cue["end"])/2
+                    seek.fill(format(at,".9f"))
+                    assert abs(float(seek.input_value())-at)<1e-7,(role,cue)
+                    expected=page.evaluate("t=>FilmWorkLipInfo(t)",at)
+                    actual=page.evaluate("FilmWorkEditorInfo().directorLast")
+                    actor=actual if role=="A" else actual["partner"]
+                    other=actual["partner"] if role=="A" else actual
+                    v=actor["viseme"]
+                    q=v["contact"]
+                    assert expected["visemes"][role]["id"]==v["id"]=="closed",(role,cue,expected,v)
+                    assert v["source"]=="piper-synthesis-alignment" and q["method"]=="pose-guarded-contact-v1",v
+                    assert abs(v["weights"][2]-.8)<1e-6 and q["requested"]>.999, v
+                    assert sum(q["weights"])>0 and q["after"]["maxDistance"]<q["before"]["maxDistance"],q
+                    assert q["after"]["meanDistance"]<q["before"]["meanDistance"],q
+                    assert other["viseme"]["contact"]["weights"]==[0,0],other["viseme"]
+                    contact_checks.append({"role":role,"cue":cue,"time":at,"actor":actor["model"],"contact":q})
+                    page.screenshot(path=str(out/f"native-contact-{len(contact_checks)}.png"))
+            finally:
+                seek.evaluate("(el,step)=>el.step=step",previous_step)
+            (out/"native-contact-verification.json").write_text(json.dumps(contact_checks,ensure_ascii=False,indent=2))
+            print("PASS actual Piper bilabial contact poses",len(contact_checks),"independent listener",flush=True)
         with page.expect_download() as subtitles:
             page.locator("#exportSrt").click()
         subtitles.value.save_as(out/"den-siste-nokkelen.srt")

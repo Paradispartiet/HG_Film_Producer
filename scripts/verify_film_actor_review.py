@@ -111,6 +111,7 @@ with sync_playwright() as p:
                 rounded=page.evaluate("FilmWorkActorReviewInfo()")
                 assert rounded["expression"]["articulation"]["weights"][0]<full*.5,rounded["expression"]
                 assert abs(rounded["viseme"]["weights"][0]-.85)<1e-6
+                assert rounded["viseme"]["contact"]["weights"]==[0,0],rounded["viseme"]
                 assert abs(rounded["expression"]["smileCheek"]["weight"]-1)<1e-6
                 assert abs(rounded["expression"]["speechCorrection"]["weights"][0]-.78*.85)<1e-6
                 assert rounded["expression"]["weights"][0]==1
@@ -201,9 +202,29 @@ with sync_playwright() as p:
                 for style in ["stubble","mustache","goatee","full"]:
                     page.locator("#beardStyle").select_option(style)
                     assert page.evaluate("FilmWorkActorReviewInfo().beard.style")==style
-                    assert page.evaluate("FilmWorkActorReviewInfo().beard.morphChannels")==16
+                    beard=page.evaluate("FilmWorkActorReviewInfo().beard")
+                    expected_channels={"mouthOpen","lidClose","emotionLidNarrow","emotionLidWide",
+                        "cornerLift","cornerDrop","browLift","browKnit","lipCornerUp","lipCornerDown",
+                        "smileCheekLift","speechCornerLiftRelease","speechCornerDropRelease",
+                        "lipRound","lipSpread","lipPress","geometricLipContact","geometricSmileContact"}
+                    assert beard["morphChannels"]==len(expected_channels)==18,beard
+                    assert len(beard["morphNames"])==18 and set(beard["morphNames"])==expected_channels,beard
+                    if style=="stubble": assert beard["contactWeights"] is None,beard
+                    else: assert beard["contactWeights"]==[0,0],beard
                     assert pixels()!=frames[-1],style
                     page.screenshot(path=str(out/f"{id}-beard-{style}.png"))
+                    if style in ("mustache","goatee","full"):
+                        neutral_beard=pixels()
+                        page.locator("#viseme").select_option("closed")
+                        closed_beard=page.evaluate("FilmWorkActorReviewInfo()")
+                        weights=closed_beard["viseme"]["contact"]["weights"]
+                        assert sum(weights)>0 and closed_beard["beard"]["contactWeights"]==weights,closed_beard
+                        assert pixels()!=neutral_beard,"Closed phoneme must change the rendered bearded actor"
+                        page.screenshot(path=str(out/f"{id}-beard-{style}-closed.png"))
+                        page.locator("#viseme").select_option("rest")
+                        reset=page.evaluate("FilmWorkActorReviewInfo()")
+                        assert reset["beard"]["contactWeights"]==reset["viseme"]["contact"]["weights"]==[0,0],reset
+                        assert pixels()==neutral_beard,"Beard and contact fields must reset together"
                     if style=="stubble":
                         state=page.evaluate("FilmWorkActorReviewInfo().beard")
                         assert state["method"]=="skin-attached-stubble-v3" and state["triangles"]==0 and state["surfaceVertices"]>=30,state
