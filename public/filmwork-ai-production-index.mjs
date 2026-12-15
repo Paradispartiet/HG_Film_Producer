@@ -1,3 +1,4 @@
+import {buildProductionConnections} from "./filmwork-ai-production-connections.mjs";
 import {buildProductionOverview} from "./filmwork-ai-production-overview.mjs";
 import {validateFollowups,startProductionFollowup,changeProductionFollowup,productionFollowupReport} from "./filmwork-ai-production-followup.mjs";
 import {resolveProductionTask} from "./filmwork-ai-production-task.mjs";
@@ -99,6 +100,15 @@ export function mountProductionIndex({host,index,link=href=>href}){
   busy=true;section.inert=true;section.setAttribute("aria-busy","true");
   try{await fn();}catch(e){status.textContent=e.message;}finally{busy=false;section.inert=false;section.removeAttribute("aria-busy");}
  }
+ async function writeFollowup(p,action,successMessage){
+  try{const next=await action();showPlan(next.project);status.textContent=successMessage(next.status);}
+  catch(e){
+   if(e?.code!=="STALE_REVIEW")throw e;
+   const current=index.list().find(x=>x.id===p.id);if(!current)throw e;
+   refresh(p.id);showPlan(current);
+   status.textContent="Oppfølgingen ble ikke endret. Revisjonsplanen er oppdatert. Vurder handlingen på nytt.";
+  }
+ }
  function refresh(id){select.replaceChildren();for(const p of index.list()){const o=el("option",p.title+" · "+p.revisions.length+" kontrollpunkter");o.value=p.id;select.append(o);}if(id)select.value=id;}
  function show(p){
   const r=p.revisions.at(-1),s=r.snapshot;result.replaceChildren(el("h3",p.title+" · kontroll "+r.number),el("p",s.sources.length+" egne opptak · "+s.clips.length+" klipp · "+s.duration+" sekunder"),el("p",s.sceneLink.status==="exact-match"?"Lagret regisscene samsvarer med et brukt opptak.":"Ingen sikker kobling til aktiv regisscene."),el("p",s.mix?"Lagret lydmiks registrert. Dialogopptak er ikke kontrollert.":"Ingen lagret lydmiks."),el("p","Ingen endringer i originalprosjektet."));
@@ -109,7 +119,7 @@ export function mountProductionIndex({host,index,link=href=>href}){
   const r=buildProductionRevisionPlan(p);result.replaceChildren(el("h3","Revisjonsplan · "+p.title+" · kontroll "+r.revision),el("p",r.coverage.takeReviews.reviewed+" av "+r.coverage.takeReviews.total+" egne opptak med registrert innstillingsanalyse."));
   for(const phase of r.phases){result.append(el("h3",phaseLabels[phase.id]));for(const t of r.tasks.filter(t=>t.phase===phase.id)){result.append(el("p",t.title+" · "+({technical:"Teknisk avvik",missing:"Mangler kontrollgrunnlag",creative:"Kreativt spørsmål"}[t.kind]||t.kind)+(t.scope!=="production"&&t.scope!=="timeline"?" · "+t.scope:"")));if(t.question)result.append(el("p",t.question));
    const action=el("button","Åpne oppgave i verksted");action.type="button";action.className="action";action.onclick=()=>{try{const next=index.resolveTask({projectId:p.id,revision:r.revision,taskId:t.id});if(next.status!=="ready"){status.textContent=next.message;return;}location.assign(link(next.href));}catch(e){status.textContent=e.message;}};result.append(action);
-   const track=el("button","Følg opp oppgaven");track.type="button";track.onclick=()=>writeAction(async()=>{const next=await index.startFollowup({projectId:p.id,revision:r.revision,taskId:t.id});showPlan(next.project);status.textContent=next.status==="already-tracked"?"Funnkategorien følges allerede opp.":"Oppfølging registrert.";});result.append(track);
+   const track=el("button","Følg opp oppgaven");track.type="button";track.onclick=()=>writeAction(()=>writeFollowup(p,()=>index.startFollowup({projectId:p.id,revision:r.revision,taskId:t.id}),state=>state==="already-tracked"?"Funnkategorien følges allerede opp.":"Oppfølging registrert."));result.append(track);
   }}
   const tracked=productionFollowupReport(p);
   const states={"in-progress":"Påbegynt","ready-for-review":"Klar for kontroll","reviewed-by-user":"Vurdert av bruker"};
@@ -118,10 +128,32 @@ export function mountProductionIndex({host,index,link=href=>href}){
   for(const row of tracked){
    const box=el("section");box.append(el("h4",row.title),el("p",states[row.status]+" · "+assessments[row.assessment]),el("p","Kontroll "+row.originRevision+" → "+row.currentRevision+" · funnkategori "+row.before+" → "+row.after));
    for(const target of (row.status==="reviewed-by-user"?["in-progress"]:row.status==="in-progress"?["ready-for-review","reviewed-by-user"]:["in-progress","reviewed-by-user"])){
-    const b=el("button",states[target]);b.type="button";b.onclick=()=>writeAction(async()=>{const next=await index.changeFollowup({projectId:p.id,revision:r.revision,followupKey:row.key,status:target,expectedEventCount:row.events.length});showPlan(next.project);status.textContent="Oppfølgingsstatus lagret.";});box.append(b);
+    const b=el("button",states[target]);b.type="button";b.onclick=()=>writeAction(()=>writeFollowup(p,()=>index.changeFollowup({projectId:p.id,revision:r.revision,followupKey:row.key,status:target,expectedEventCount:row.events.length}),state=>state==="no-change"?"Ingen ny statusendring.":"Oppfølgingsstatus lagret."));box.append(b);
    }
    result.append(box);
   }
+  const cross=buildProductionConnections(p,r.revision);
+  result.append(el("h3","Dramaturgi og filmatiske virkemidler"),el("p",cross.coverage.reviewedClips+" av "+cross.coverage.totalClips+" klipp med analyserbare lagrede regiscener."));
+  if(!cross.rows.length)result.append(el("p","Ingen hele, eksplisitte replikkmarkører funnet i den klippede tidslinjen."));
+  for(const row of cross.rows){
+   const box=el("section");box.append(el("h4",row.filmStart+"–"+row.filmEnd+" s · "+row.label+" · Rolle "+row.role),el("p",row.quote),el("p","Regi: "+(row.settings.direction??"ukjent")+" · Kamera: "+(row.settings.camera??"ukjent")+" · Objektiv: "+(row.settings.lens??"ukjent")+" · Eksponering: "+(row.settings.exposure??"ukjent")));
+   for(const q of row.questions)box.append(el("p",({dramaturgy:"Dramaturgi",director:"Regi",camera:"Kamera",lighting:"Lys",editing:"Klipp",sound:"Lyd"}[q.area]||q.area)+": "+q.text));
+   result.append(box);
+  }
+  if(cross.partialCues)result.append(el("p",cross.partialCues+" delvis klippede replikkmarkører utelatt."));
+  const character=cross.character;
+  result.append(el("h3","Karakterenes uttalte mål og mulige konflikter"),el("p",character.completeLines+" hele replikksegmenter · "+character.declarations.length+" uttalte mål · "+character.events.length+" mulige sammenhenger."));
+  if(!character.events.length)result.append(el("p","Ingen sikre slutninger om karakterenes motivasjon kan trekkes fra registrerte replikkmarkører."));
+  const evidenceText=e=>e.filmStart+"–"+e.filmEnd+" s · "+e.takeId+" · Rolle "+e.role+": "+e.quote;
+  for(const d of character.declarations)result.append(el("p",evidenceText(d)+" · "+(d.polarity==="for"?"For: ":"Mot: ")+d.target));
+  for(const event of character.events){
+   const box=el("section"),labels={"opposing-statements":"Mulig målkonflikt","changed-statement":"Endret uttalt standpunkt","question-followed-by-refusal":"Spørsmål etterfulgt av avvisning"};
+   box.append(el("h4",labels[event.kind]),...event.evidence.map(e=>el("p",evidenceText(e))),el("p",event.question));
+   for(const a of event.alternatives||[])box.append(el("p","Mulig tolkning: "+a.interpretation));
+   result.append(box);
+  }
+  for(const l of character.limitations)result.append(el("p",l));
+  for(const l of cross.limitations)result.append(el("p",l));
   for(const l of r.limitations)result.append(el("p",l));
  }
  function showOverview(id){
