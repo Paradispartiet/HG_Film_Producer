@@ -153,11 +153,10 @@ with sync_playwright() as p:
                 expect(register).to_contain_text("Klar for kontroll · Avventer nytt kontrollpunkt")
                 current=page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")
                 stale_register.get_by_role("button",name="Vurdert av bruker",exact=True).click()
-                expect(stale_register).to_contain_text("Åpne revisjonsplanen på nytt.")
-                assert stale.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==current
-                stale_register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+                expect(stale_register).to_contain_text("Oppfølgingen ble ikke endret. Revisjonsplanen er oppdatert. Vurder handlingen på nytt.")
                 expect(stale_register).to_contain_text("Klar for kontroll · Avventer nytt kontrollpunkt")
-                print("PASS: same-revision stale review action rejected in second actual browser tab without register writes")
+                assert stale.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==current
+                print("PASS: same-revision stale review action rejected in second actual browser tab without register writes; latest plan refreshed without retry")
             finally:
                 stale.close()
             page.reload()
