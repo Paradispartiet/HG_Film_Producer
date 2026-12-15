@@ -4,6 +4,27 @@ from pathlib import Path
 RATE=16000
 LINES=[('A',0,2.5,'Fant du nøkkelen?'),('B',2.5,5,'Den lå i skuffen.'),('A',5,7,'Da går vi.'),('B',7,9,'Er det her?'),('A',9,11.5,'Ja. Jeg har ventet.'),('B',11.5,14,'Da åpner vi.')]
 
+# Separate native speech stress fixture. Same shot windows and roles as the
+# authored film, but never used as its soundtrack or captions.
+CONTACT_LINES=[
+    ('A',0,2.5,'Mamma ba pappa.'),
+    ('B',2.5,5,'Pappa ba mamma.'),
+    ('A',5,7,'Min blå pose.'),
+    ('B',7,9,'Min brune pakke.'),
+    ('A',9,11.5,'Bli med på tur.'),
+    ('B',11.5,14,'Pakk med mat.'),
+]
+
+def speech_fixture_lines(lines=LINES):
+    """Validate a 14-second two-role fixture with the authored shot windows."""
+    lines=list(lines)
+    if len(lines)!=len(LINES):
+        raise ValueError('Unexpected fixture line count')
+    for original,line in zip(LINES,lines,strict=True):
+        if len(line)!=4 or tuple(line[:3])!=tuple(original[:3]) or not isinstance(line[3],str) or not line[3].strip():
+            raise ValueError('Unexpected fixture role, timing or empty text')
+    return lines
+
 def wav_bytes(samples):
     b=io.BytesIO()
     with wave.open(b,'wb') as w:
@@ -97,10 +118,11 @@ def fit_speech(speak, decode, role, text, limit, require_alignment=False):
                       fitMethod='native-synthesis' if tempo == 1 else 'atempo-approximate')
     return raw, pcm, provenance
 
-def make_speech():
+def make_speech(lines=LINES):
+    lines=speech_fixture_lines(lines)
     speak=speech_backend()
     tracks={r:array.array('h',[0])*(RATE*14) for r in ('A','B')}; report=[]
-    for role,start,end,text in LINES:
+    for role,start,end,text in lines:
         def decode(data,tempo=1):
             filters=['-af',f'atempo={tempo}'] if tempo != 1 else []
             return array.array('h',subprocess.check_output(['ffmpeg','-v','error','-i','pipe:0',*filters,'-ac','1','-ar',str(RATE),'-f','s16le','pipe:1'],input=data))

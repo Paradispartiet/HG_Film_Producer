@@ -280,6 +280,98 @@ with sync_playwright() as p:
                 seek.evaluate("(el,step)=>el.step=step",previous_step)
             (out/"native-contact-verification.json").write_text(json.dumps(contact_checks,ensure_ascii=False,indent=2))
             print("PASS actual Piper bilabial contact poses",len(contact_checks),"independent listener",flush=True)
+
+            # RC25.4: exercise both actors with native M/B/P-rich speech without
+            # changing the original film. Restore the saved original soundtrack
+            # by reloading before the HD export. Never save the alternate tracks.
+            from filmwork_sample_speech import CONTACT_LINES
+            stress_tracks,stress_report=make_speech(CONTACT_LINES)
+            stress_out=out/"native-contact-stress"
+            stress_out.mkdir(exist_ok=True)
+            (stress_out/"speech-manifest.json").write_text(json.dumps(stress_report,ensure_ascii=False,indent=2))
+            for line in stress_report:
+                assert line["voice"]["fitTempo"]==1 and line["voice"]["alignment"]["speechCoverage"]>=.95,line
+            stress_cues=[(line["role"],cue) for line in stress_report for cue in line["phoneCues"]
+                         if cue["phoneme"].translate(str.maketrans("","","ːˑˈˌ")) in ("m","b","p")]
+            coverage={role:{phone:sum(r==role and c["phoneme"].translate(str.maketrans("","","ːˑˈˌ"))==phone
+                           for r,c in stress_cues) for phone in ("m","b","p")} for role in ("A","B")}
+            assert all(n>=1 for counts in coverage.values() for n in counts.values()),coverage
+            original=page.evaluate("FilmWorkRecordedInfo()")
+            if not page.locator("#recordDialogue").evaluate("(el)=>el.open"):
+                page.locator("#recordDialogue summary").click()
+            try:
+                for role in ("A","B"):
+                    audio_name=f"stress-{role}.wav"
+                    cues=[cue for line in stress_report if line["role"]==role for cue in line["phoneCues"]]
+                    track={"version":1,"unit":"seconds","method":"piper-synthesis-alignment-v1","cues":cues}
+                    (stress_out/audio_name).write_bytes(stress_tracks[role])
+                    phone_path=stress_out/f"phonemes-{role}.json"
+                    phone_path.write_text(json.dumps(track,ensure_ascii=False))
+                    expect(page.locator("#recordFile"+role)).to_be_enabled()
+                    page.locator("#recordFile"+role).set_input_files(str(stress_out/audio_name))
+                    page.wait_for_function("a=>{const r=FilmWorkRecordedInfo()[a.role];return r?.name===a.name && r.duration===14 && !r.phoneMethod}",arg={"role":role,"name":audio_name},timeout=30000)
+                    expect(page.locator("#phoneFile"+role)).to_be_enabled()
+                    page.locator("#phoneFile"+role).set_input_files(str(phone_path))
+                    page.wait_for_function("r=>FilmWorkRecordedInfo()[r]?.phoneMethod==='piper-synthesis-alignment-v1'",arg=role,timeout=30000)
+                    expect(page.locator("#recordFile"+role)).to_be_enabled()
+                page.locator("#recordDialogue summary").click()
+                seek=page.locator("#seek")
+                seek.evaluate("(el)=>el.step='any'")
+                # Render actual native cue midpoints and audit the real fixed
+                # exporter grid, separately from arbitrary exact-time seeks.
+                grid=page.evaluate("()=>Array.from({length:336},(_,i)=>FilmWorkLipInfo(i/24))")
+                rows=[]
+                for role,cue in stress_cues:
+                    phone=cue["phoneme"].translate(str.maketrans("","","ːˑˈˌ"))
+                    at=(cue["start"]+cue["end"])/2
+                    seek.fill(format(at,".9f"))
+                    assert abs(float(seek.input_value())-at)<1e-7
+                    actual=page.evaluate("FilmWorkEditorInfo().directorLast")
+                    active=actual if role=="A" else actual["partner"]
+                    listener=actual["partner"] if role=="A" else actual
+                    v=active["viseme"];q=v["contact"]
+                    assert active["model"]==("actor-03" if role=="A" else "actor-02"),active["model"]
+                    assert v["id"]=="closed" and v["source"]=="piper-synthesis-alignment",v
+                    assert q["surfaceMethod"]=="projected-lip-surface-v1" and q["requested"]>.999,q
+                    assert sum(q["weights"])>0 and q["after"]["maxDistance"]<q["before"]["maxDistance"],q
+                    assert q["after"]["meanDistance"]<q["before"]["meanDistance"],q
+                    assert v["support"]["weights"]==[0,0,0],v
+                    assert listener["viseme"]["contact"]["weights"]==[0,0] and listener["viseme"]["support"]["weights"]==[0,0,0],listener["viseme"]
+                    frames=[i for i in range(336) if cue["start"]<=i/24<cue["end"]]
+                    strong=[i for i in frames if grid[i]["visemes"][role]["id"]=="closed" and grid[i]["visemes"][role]["weights"][2]>=.72]
+                    frame_check=None
+                    if strong:
+                        i=max(strong,key=lambda i:grid[i]["visemes"][role]["weights"][2])
+                        seek.fill(format(i/24,".9f"))
+                        rendered=page.evaluate("FilmWorkEditorInfo().directorLast")
+                        fv=(rendered if role=="A" else rendered["partner"])["viseme"]
+                        assert fv["id"]=="closed" and sum(fv["contact"]["weights"])>0,fv
+                        assert fv["contact"]["after"]["maxDistance"]<fv["contact"]["before"]["maxDistance"],fv
+                        frame_check={"frame":i,"time":i/24,"contact":fv["contact"]}
+                        page.screenshot(path=str(stress_out/f"{role}-{phone}-{len(rows)+1:03d}-frame.png"))
+                    seek.fill(format(at,".9f"))
+                    repeat=page.evaluate("FilmWorkEditorInfo().directorLast")
+                    rv=(repeat if role=="A" else repeat["partner"])["viseme"]
+                    assert rv==v,(role,cue,"non-deterministic contact after seek")
+                    page.screenshot(path=str(stress_out/f"{role}-{phone}-{len(rows)+1:03d}-midpoint.png"))
+                    rows.append({"role":role,"phone":phone,"cue":cue,"durationMs":(cue["end"]-cue["start"])*1000,
+                                 "actor":active["model"],"midpoint":at,"contact":q,"framesInCue":frames,
+                                 "strongFrameIndices":strong,"verifiedFrame":frame_check})
+                per_role={role:{"cues":sum(x["role"]==role for x in rows),
+                                "cuesWithFrame":sum(x["role"]==role and bool(x["framesInCue"]) for x in rows),
+                                "cuesWithStrongFrame":sum(x["role"]==role and bool(x["strongFrameIndices"]) for x in rows)}
+                          for role in ("A","B")}
+                assert all(x["cuesWithStrongFrame"]>0 for x in per_role.values()),per_role
+                (stress_out/"contact-frame-audit.json").write_text(json.dumps({"fps":24,"frames":336,
+                    "coverage":coverage,"perRole":per_role,"cues":rows},ensure_ascii=False,indent=2))
+                print("PASS native M/B/P stress fixture",json.dumps({"coverage":coverage,"perRole":per_role}),flush=True)
+            finally:
+                # The original aligned film tracks were saved before this
+                # test. Do not persist the alternative speech/captions mismatch.
+                page.reload()
+                page.wait_for_function("original=>FilmWorkEditorInfo().directorReady && ['A','B'].every(r=>{const a=FilmWorkRecordedInfo()[r],b=original[r];return a?.name===b.name&&a.phoneMethod===b.phoneMethod&&a.phoneCues===b.phoneCues&&a.duration===b.duration})",arg=original,timeout=120000)
+                assert page.evaluate("FilmWorkRecordedInfo()")==original,"Authored soundtrack restoration failed"
+            print("PASS original authored soundtrack restored before HD export",flush=True)
         with page.expect_download() as subtitles:
             page.locator("#exportSrt").click()
         subtitles.value.save_as(out/"den-siste-nokkelen.srt")

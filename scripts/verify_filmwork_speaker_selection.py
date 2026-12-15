@@ -1,7 +1,7 @@
 """Deterministic speaker selection tests; no model download required."""
 import unittest
 from types import SimpleNamespace
-from filmwork_sample_speech import select_speaker
+from filmwork_sample_speech import select_speaker, speech_fixture_lines, LINES, CONTACT_LINES
 
 class SpeakerSelectionTests(unittest.TestCase):
     def setUp(self):
@@ -30,6 +30,19 @@ class SpeakerSelectionTests(unittest.TestCase):
     def test_invalid_default(self):
         self.multi.default_speaker_id = 10
         with self.assertRaises(ValueError): select_speaker(self.multi, None, 'A')
+
+class SpeechFixtureTests(unittest.TestCase):
+    def test_preserve_film_windows(self):
+        self.assertEqual(speech_fixture_lines(),LINES)
+        self.assertEqual(speech_fixture_lines(CONTACT_LINES),CONTACT_LINES)
+        self.assertEqual([x[:3] for x in CONTACT_LINES],[x[:3] for x in LINES])
+        self.assertTrue(all(x[3]!=y[3] for x,y in zip(CONTACT_LINES,LINES)))
+    def test_reject_wrong_window_role_and_text(self):
+        for first in [('B',0,2.5,'Hei'),('A',0,2.4,'Hei'),('A',0,2.5,' ')]:
+            with self.subTest(first=first),self.assertRaises(ValueError):
+                speech_fixture_lines([first,*CONTACT_LINES[1:]])
+        with self.assertRaises(ValueError):
+            speech_fixture_lines(CONTACT_LINES[:-1])
 
 if __name__ == '__main__':
     unittest.main()
