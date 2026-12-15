@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import {lipRimMap,LIP_RIMS,guardedLipContact,measureLipContact,refinedLipContact} from "../public/filmwork-actor-lip-rims.mjs";
-import {visemeDeltas,VISEME_CHANNELS} from "../public/filmwork-actor-viseme-data.mjs";
+import {lipRimMap,LIP_RIMS,guardedLipContact,measureLipContact,refinedLipContact,lipContactMix,createLipPoseGuard} from "../public/filmwork-actor-lip-rims.mjs";
+import {visemeDeltas,VISEME_CHANNELS,VISEMES} from "../public/filmwork-actor-viseme-data.mjs";
 import {detailGarment} from "../public/filmwork-actor-garment-detail.mjs";
 import {independentCollar,collarPaths} from "../public/filmwork-actor-collar.mjs";
 import {garmentAppearance,garmentTexture,fabricLightResponse,GARMENT_COLORS,GARMENT_MATERIALS} from "../public/filmwork-actor-garment-appearance.mjs";
@@ -9,10 +9,10 @@ import {garmentMesh,tailoredOffset,upperCoverage,TOP_STYLES,lowerGarmentMesh,TRO
 import {beardRegions,beardMesh,beardDetail,stubbleMask,stubbleDensity,stubbleCoverage,layeredStubbleCoverage,STUBBLE_LOOK,BEARD_STYLES} from "../public/filmwork-actor-beard-data.mjs";
 import {hairMesh,scalpFit,scalpContour,sourceScalp,sourceFittedHair,layeredHair,featheredHair,sculptedHair,crownRelief,hairEdgeCoverage,HAIR_EDGE,HAIR_STYLES,HAIR_COLORS,hairStyle,hairColor} from "../public/filmwork-actor-hair-data.mjs";
 import {expressionDeltas,expressionNormalDeltas,expressionWeights,EXPRESSIONS,directedExpression,cornerArticulation,cornerMix,CORNER_CHANNELS,smileCheekArticulation,smileCheekMix,SMILE_CHEEK_CHANNEL,speechExpressionCorrection,speechCorrectionMix,SPEECH_CORRECTION_CHANNELS} from "../public/filmwork-actor-expression-data.mjs";
-import {lidDeltas,eyePerformance} from "../public/filmwork-actor-eye-performance.mjs";
+import {lidDeltas,eyePerformance,emotionLidMix} from "../public/filmwork-actor-eye-performance.mjs";
 import {eyeGeometry} from "../public/filmwork-actor-eye-data.mjs";
 import {skinResponse,skinMaterialField} from "../public/filmwork-actor-skin-material-data.mjs";
-import {MOUTH_DELTAS} from "../public/filmwork-actor-mouth-transfer-data.mjs";
+import {MOUTH_DELTAS,transferredMouth} from "../public/filmwork-actor-mouth-transfer-data.mjs";
 import {candidateSurface} from "../public/filmwork-actor-candidate-layers.mjs";
 import {partitionSurface,splitTopUnderlay,FABRICS,fabricFor} from "../public/filmwork-actor-wardrobe-data.mjs";
 import {readGlbJson} from "../public/filmwork-actor-assets.mjs";
@@ -264,6 +264,33 @@ for(const id of ["actor-02","actor-03"]){
   assert(after<before&&anchorReduction>0,{id,k,before,after,anchorReduction});
   console.log("PASS",id,"local speech release",k,"field energy ratio",after/before,"affected",release.affected[k]);
  }
+ // Use the real native mouth accessor for actor-02 and the transferred field for actor-03.
+ const nativeJaw=id==="actor-02"?accessor(p.targets[0].POSITION):null;
+ const jawField=nativeJaw?Float32Array.from({length:pos.count*3},(_,i)=>nativeJaw.get(Math.floor(i/3),i%3)):transferredMouth(pos.count).position;
+ const poseGuard=createLipPoseGuard({...cornerInput,indices:clean.kept,map:lipMap,neutral:refined.neutral.values,smile:refined.smile.values});
+ const poseFields=[jawField,lid.position,lid.position,Float32Array.from(lid.position,x=>-.55*x),...expression.values,...corners.values,smileCheek.values,...release.values,...speech.values];
+ function checkContact(pose,smile,blinking=0){
+  const [jaw,round,spread,press]=pose,ew=[smile,0,.18*smile,0],s={jaw,round,spread,press};
+  const weights=[jaw,blinking,...emotionLidMix(ew,blinking),...ew,...cornerMix(ew,s),smileCheekMix(ew,s),...speechCorrectionMix(ew,s),round,spread,press];
+  const q=poseGuard.evaluate({fields:poseFields,weights,jaw,round,press,smile});
+  assert(q.weights.every(w=>Number.isFinite(w)&&w>=0)&&q.weights[0]+q.weights[1]<=q.requested+1e-8);
+  if(q.after){assert(q.after.maxDistance<=q.before.maxDistance&&q.after.meanDistance<=q.before.meanDistance);}
+  if(!q.requested)assert.deepEqual(q.weights,[0,0]);
+  return q;
+ }
+ let poseChecks=0,closures=0,transitionChecks=0;
+ for(const smile of [0,.25,.5,.75,1])for(const [name,pose] of Object.entries(VISEMES)){
+  const q=checkContact(pose,smile);poseChecks++;
+  if(name==="closed"){assert(q.weights[0]+q.weights[1]>.001&&q.after.maxDistance<q.before.maxDistance);closures++;}
+  else assert.deepEqual(q.weights,[0,0]);
+ }
+ for(const smile of [0,.5,1])for(const name of ["open","round","spread","contact","rest","other"])for(let step=0;step<=16;step++){
+  const t=step/16,pose=VISEMES[name].map((v,i)=>v+(VISEMES.closed[i]-v)*t);checkContact(pose,smile,.5);transitionChecks++;
+ }
+ assert.equal(poseChecks,35);assert.equal(closures,5);assert.equal(transitionChecks,306);
+ assert.equal(lipContactMix({press:.8}).requested,1);
+ assert.equal(lipContactMix({press:.35}).requested,0);
+ console.log("PASS",id,"pose-guarded phoneme contact",JSON.stringify({poseChecks,closures,transitionChecks,triangles:poseGuard.checkedTriangles}));
  console.log("PASS",id,"smile cheek",smileCheek.sides,smileCheek.sideLift,smileCheek.max);
  console.log("PASS",id,"independent mouth corner articulation",corners.affected,corners.landmarks);
  console.log("PASS",id,"expression normal vertices",normalCounts);

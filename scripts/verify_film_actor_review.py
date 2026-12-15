@@ -118,6 +118,9 @@ with sync_playwright() as p:
                 page.locator("#viseme").select_option("closed")
                 closed=page.evaluate("FilmWorkActorReviewInfo()")
                 assert abs(closed["viseme"]["weights"][2]-.8)<1e-6
+                contact=closed["viseme"]["contact"]
+                assert contact["method"]=="pose-guarded-contact-v1" and sum(contact["weights"])>0,contact
+                assert contact["after"]["maxDistance"]<contact["before"]["maxDistance"],contact
                 assert abs(closed["expression"]["articulation"]["weights"][0]-.0848)<1e-6
                 assert closed["expression"]["weights"][0]==1
                 assert abs(closed["expression"]["smileCheek"]["weight"]-1)<1e-6
@@ -125,6 +128,7 @@ with sync_playwright() as p:
                 page.screenshot(path=str(out/f"{id}-smile-pressed-speech.png"))
                 page.locator("#viseme").select_option("rest")
                 assert abs(page.evaluate("FilmWorkActorReviewInfo().expression.articulation.weights[0]")-full)<1e-6
+                assert page.evaluate("FilmWorkActorReviewInfo().viseme.contact.weights")==[0,0]
                 assert page.evaluate("FilmWorkActorReviewInfo().expression.speechCorrection.weights")==[0,0]
                 page.locator("#expressionIntensity").fill("0.5")
                 page.locator("#mouth").fill("0.8")

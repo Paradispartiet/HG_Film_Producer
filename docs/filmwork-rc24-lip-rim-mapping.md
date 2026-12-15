@@ -42,3 +42,10 @@ Independent execution used the repository module adapted to the isolated JS envi
 | actor-03 | 1.007 | 0.591 | 0.991 | 1.173 | 412 | 0 |
 
 Both poses preserve all mapped rim aliases, have zero lateral displacement, and only affect retained body vertices. Regressions added to the existing audition test. Residual UV seam distance remains; the actual visible mouth, expression/viseme combinations and HD render still require validation. No production merge.
+
+
+## RC24.4 — phoneme-driven contact integration
+
+Append two named relative position/normal morphs without changing the existing jaw, lipPress, expression or eyelid channel mappings. The actor review and film extra-cast paths synchronize contact only after all other facial weights. The continuous envelope uses the existing press/round/jaw inputs (including Piper when supplied by the film pipeline); F/V, round/spread/open vowels and rest do not activate full contact. Source-geometry review disables the correction. The local guard compares the actual combined bind-space pose to the proposed correction along sampled increments and rejects a correction if either measured max or mean rim gap worsens. Previously unsafe geometry is not certified and must not worsen. This is not continuous collision detection or a post-skinning guarantee.
+
+Independent preflight used the original positions, UVs and retained indices of both actors and the transferred jaw field, existing viseme and expression fields. Across 70 canonical pose/smile combinations, all 10 closed cases activated and reduced the gap; 60 other canonical poses stayed inactive. Maximum gap for neutral closure: 1.026 / 0.591 mm; full smile closure: 1.143 / 0.991 mm. No physical closure or visual approval is claimed. The checked-in regression additionally uses the original actor-02 native jaw accessor, eyelid fields, and 306 mixed phoneme states per actor. Browser regression checks activation and reset. CI and new HD output pending.

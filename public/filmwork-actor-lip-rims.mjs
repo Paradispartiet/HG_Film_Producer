@@ -191,3 +191,64 @@ export function refinedLipContact(input){
  }
  throw Error("No safe local contact/smile pairing");
 }
+
+// RC24.4: smoothly gate closure to strong lip press; do not close F/V.
+export function lipContactMix({jaw=0,round=0,press=0,smile=0}={}){
+ const cap=x=>Math.max(0,Math.min(1,Number.isFinite(x)?x:0));
+ return {requested:smooth((cap(press)-.38)/.42)*(1-smooth(cap(jaw)/.25))*(1-smooth(cap(round)/.6)),smile:cap(smile)};
+}
+// Check additive closure on the already posed local triangle neighborhood.
+export function createLipPoseGuard({count,position,indices,map,neutral,smile}){
+ if(count!==21833||neutral.length!==count*3||smile.length!==count*3||indices.length%3)throw Error("Invalid contact guard");
+ const used=new Set(),raw=[];
+ for(let j=0;j<indices.length;j+=3){
+  const t=[indices[j],indices[j+1],indices[j+2]];
+  if(t.some(i=>i<0||i>14516)||!t.some(i=>[0,1,2].some(k=>neutral[i*3+k]||smile[i*3+k])))continue;
+  raw.push(t);t.forEach(i=>used.add(i));
+ }
+ for(const p of map.pairs)for(const s of [p.upper,p.lower]){used.add(s.a);used.add(s.b);}
+ const lookup=new Map([...used].map((v,i)=>[v,i*3])),rest=new Float64Array(used.size*3);
+ for(const [i,o] of lookup)for(let k=0;k<3;k++)rest[o+k]=position(i,k);
+ const normal=(p,a,b,c)=>{const x=p[b]-p[a],y=p[b+1]-p[a+1],z=p[b+2]-p[a+2],u=p[c]-p[a],v=p[c+1]-p[a+1],w=p[c+2]-p[a+2];return [y*w-z*v,z*u-x*w,x*v-y*u];};
+ const tris=raw.map(t=>{const [a,b,c]=t.map(i=>lookup.get(i)),n=normal(rest,a,b,c),area=Math.hypot(...n);return {a,b,c,n,area};}).filter(t=>t.area>=1e-10);
+ if(!tris.length)throw Error("Empty contact triangle neighborhood");
+ const samples=map.pairs.map(p=>[p.upper,p.lower].map(s=>({a:lookup.get(s.a),b:lookup.get(s.b),t:s.t}))),center=map.pairs.indexOf(map.center);
+ const measure=(base,d,w)=>{
+  let maxDistance=0,meanDistance=0,centerDistance=0;
+  for(let i=0;i<samples.length;i++){
+   const [u,l]=samples[i],at=(s,k)=>base[s.a+k]*(1-s.t)+base[s.b+k]*s.t+w*(d[s.a+k]*(1-s.t)+d[s.b+k]*s.t);
+   const q=Math.hypot(at(u,0)-at(l,0),at(u,1)-at(l,1),at(u,2)-at(l,2));maxDistance=Math.max(maxDistance,q);meanDistance+=q;if(i===center)centerDistance=q;
+  }
+  return {maxDistance,meanDistance:meanDistance/samples.length,centerDistance};
+ };
+ const cos=(a,b,aa,bb)=>(a[0]*b[0]+a[1]*b[1]+a[2]*b[2])/(aa*bb);
+ function evaluate({fields=[],weights=[],jaw=0,round=0,press=0,smile:smileWeight=0}={}){
+  const mix=lipContactMix({jaw,round,press,smile:smileWeight}),info={method:"pose-guarded-contact-v1",requested:mix.requested,smile:mix.smile,weights:[0,0],checkedTriangles:tris.length,samples:0,limited:false,before:null,after:null,baselineUnsafe:0};
+  if(mix.requested<=1e-8)return info;
+  if(fields.length!==weights.length||fields.some(v=>v.length!==count*3)||weights.some(v=>!Number.isFinite(v)))throw Error("Invalid active morph fields");
+  const base=rest.slice(),d=new Float64Array(rest.length);
+  for(const [i,o] of lookup)for(let k=0;k<3;k++){const a=i*3+k;for(let j=0;j<fields.length;j++)if(weights[j])base[o+k]+=fields[j][a]*weights[j];d[o+k]=(neutral[a]*(1-mix.smile)+smile[a]*mix.smile)*mix.requested;}
+  info.before=measure(base,d,0);info.after=info.before;
+  const ts=[];
+  for(const t of tris){
+   const n=normal(base,t.a,t.b,t.c),area=Math.hypot(...n);
+   if(area<1e-12||!Number.isFinite(area)){info.limited=true;return info;}
+   const rc=cos(n,t.n,area,t.area),ra=area/t.area;
+   if(rc<.05||ra<.10)info.baselineUnsafe++;
+   // Existing unsafe geometry is not certified; do not make it worse.
+   ts.push({...t,bn:n,ba:area,rc:Math.min(.05,rc),ra:Math.min(.10,ra)});
+  }
+  const posed=new Float64Array(base.length);
+  const check=w=>{
+   info.samples++;for(let i=0;i<base.length;i++)posed[i]=base[i]+w*d[i];
+   for(const t of ts){const n=normal(posed,t.a,t.b,t.c),a=Math.hypot(...n);if(!Number.isFinite(a)||a<t.ba*.10||cos(n,t.bn,a,t.ba)<.05||a/t.area<t.ra-1e-8||cos(n,t.n,a,t.area)<t.rc-1e-8)return false;}
+   return true;
+  };
+  let safe=0;
+  for(let j=1;j<=16;j++){const w=j/16;if(check(w)){safe=w;continue;}let hi=w;for(let k=0;k<8;k++){const mid=(safe+hi)/2;if(check(mid))safe=mid;else hi=mid;}break;}
+  safe=safe<1?safe*.98:safe;if(safe>0&&!check(safe))safe=0;
+  const after=measure(base,d,safe);if(after.maxDistance>=info.before.maxDistance-1e-8||after.meanDistance>=info.before.meanDistance-1e-8)safe=0;
+  info.weights=[safe*mix.requested*(1-mix.smile),safe*mix.requested*mix.smile];info.limited=safe<.999;info.after=measure(base,d,safe);return info;
+ }
+ return {evaluate,checkedTriangles:tris.length};
+}
