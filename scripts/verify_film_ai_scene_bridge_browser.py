@@ -116,6 +116,13 @@ with sync_playwright() as p:
             expect(register.get_by_text("Revisjonsplan · AI testfilm · kontroll 1",exact=True)).to_be_visible()
             expect(register.get_by_text("1 av 1 egne opptak med registrert innstillingsanalyse.",exact=True)).to_be_visible()
             expect(register).to_contain_text("Kontroller dialogopptak og lydsynkronisering")
+            expect(register.get_by_role("heading",name="Dramaturgi og filmatiske virkemidler",exact=True)).to_be_visible()
+            expect(register.get_by_role("heading",name="Karakterenes uttalte mål og mulige konflikter",exact=True)).to_be_visible()
+            expect(register).to_contain_text("A og B er lokale roller i ett kildeopptak")
+            stored_review=page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            assert page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==stored_review
+            print("PASS: dramaturgy and character evidence visible in read-only production review")
             assert page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")==originals
             page.screenshot(path=str(out/"production-review.png"))
             page.reload()
