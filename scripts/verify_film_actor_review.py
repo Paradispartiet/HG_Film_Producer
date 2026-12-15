@@ -122,7 +122,7 @@ with sync_playwright() as p:
                 closed=page.evaluate("FilmWorkActorReviewInfo()")
                 assert abs(closed["viseme"]["weights"][2]-.8)<1e-6
                 contact=closed["viseme"]["contact"]
-                assert contact["method"]=="pose-guarded-contact-v1" and sum(contact["weights"])>0,contact
+                assert contact["method"]=="pose-guarded-contact-v1" and contact["surfaceMethod"]=="projected-lip-surface-v1" and sum(contact["weights"])>0,contact
                 assert contact["after"]["maxDistance"]<contact["before"]["maxDistance"],contact
                 assert abs(closed["expression"]["articulation"]["weights"][0]-.0848)<1e-6
                 assert closed["expression"]["weights"][0]==1
@@ -170,6 +170,8 @@ with sync_playwright() as p:
                         enabled=page.evaluate("FilmWorkActorReviewInfo()")
                         on=pixels()
                         assert enabled["contactPreview"]["effective"] and sum(enabled["viseme"]["contact"]["weights"])>0,enabled
+                        assert enabled["viseme"]["contact"]["surfaceMethod"]=="projected-lip-surface-v1",enabled
+                        assert enabled["viseme"]["contact"]["after"]["maxDistance"]<.0004,enabled
                         toggle.uncheck()
                         disabled=page.evaluate("FilmWorkActorReviewInfo()")
                         off=pixels()

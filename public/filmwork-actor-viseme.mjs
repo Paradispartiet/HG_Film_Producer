@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import {VISEMES,VISEME_CHANNELS,visemeDeltas} from "./filmwork-actor-viseme-data.mjs";
-import {lipRimMap,refinedLipContact,createLipPoseGuard} from "./filmwork-actor-lip-rims.mjs";
+import {lipRimMap,relaxedLipContact,createLipPoseGuard} from "./filmwork-actor-lip-rims.mjs";
 import {expressionNormalDeltas} from "./filmwork-actor-expression-data.mjs";
 export function prepareCandidateVisemes(mesh,retained){
  const g=mesh.geometry,p=g.getAttribute("position"),before={...mesh.morphTargetDictionary},weights=mesh.morphTargetInfluences.slice();
@@ -10,7 +10,7 @@ export function prepareCandidateVisemes(mesh,retained){
  // Preserve all existing channels, then append two independent relative morphs.
  const input={count:p.count,position:(i,k)=>p.getComponent(i,k),indices:retained,retained:new Set(retained)};
  const uv=g.getAttribute("uv");if(!uv)throw Error("Missing contact UV");
- const map=lipRimMap({...input,uv:(i,k)=>uv.getComponent(i,k)}),refined=refinedLipContact({...input,map});
+ const map=lipRimMap({...input,uv:(i,k)=>uv.getComponent(i,k)}),refined=relaxedLipContact({...input,map});
  const neutral=refined.neutral.values,smile=refined.smile.values,guard=createLipPoseGuard({...input,map,neutral,smile});
  const fields=g.morphAttributes.position.map(a=>a.isInterleavedBufferAttribute?Float32Array.from({length:p.count*3},(_,i)=>a.getComponent(Math.floor(i/3),i%3)):a.array);
  const contactNames=["geometricLipContact","geometricSmileContact"];
@@ -34,5 +34,5 @@ export function prepareCandidateVisemes(mesh,retained){
   contactIndices.forEach((i,k)=>mesh.morphTargetInfluences[i]=contact.weights[k]);
  }
  function set(pose){id=Object.hasOwn(VISEMES,pose?.id)?pose.id:"rest";source=pose?.source||"manual";indices.forEach((i,k)=>{const v=pose?.weights?.[k];mesh.morphTargetInfluences[i]=Number.isFinite(v)?Math.max(0,Math.min(1,v)):0;});}
- return {set,syncContact,preview(next){set({id:next,weights:(VISEMES[next]||VISEMES.rest).slice(1),source:"manual"});},info:()=>({id,source,weights:indices.map(i=>mesh.morphTargetInfluences[i]),affected:d.affected,max:d.max,contact})};
+ return {set,syncContact,preview(next){set({id:next,weights:(VISEMES[next]||VISEMES.rest).slice(1),source:"manual"});},info:()=>({id,source,weights:indices.map(i=>mesh.morphTargetInfluences[i]),affected:d.affected,max:d.max,contact:{...contact,surfaceMethod:refined.method}})};
 }

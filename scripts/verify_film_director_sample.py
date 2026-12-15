@@ -256,6 +256,7 @@ with sync_playwright() as p:
                     q=v["contact"]
                     assert expected["visemes"][role]["id"]==v["id"]=="closed",(role,cue,expected,v)
                     assert v["source"]=="piper-synthesis-alignment" and q["method"]=="pose-guarded-contact-v1",v
+                    assert q["surfaceMethod"]=="projected-lip-surface-v1",q
                     assert abs(v["weights"][2]-.8)<1e-6 and q["requested"]>.999, v
                     assert sum(q["weights"])>0 and q["after"]["maxDistance"]<q["before"]["maxDistance"],q
                     assert q["after"]["meanDistance"]<q["before"]["meanDistance"],q
