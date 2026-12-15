@@ -28,3 +28,17 @@ Executed the actual repository module (verified blob d8171e7c595e72a4743e00ed121
 | actor-03 |3.496|0.338|1.007|0.242|0.492|0.778236|686|0|
 
 331 candidate vertices per model, 77 coincident lip aliases per model, maximum guarded displacement 1.295 / 1.360 mm. Minimum normal cosine .452 / .302; minimum relative triangle area approximately .100001 on both. These are bind-space sampled results, not physical lip contact or a real-time animation test. The guard limits the deformation before full closure. Further local deformation refinement is required; no runtime morph integration or new film export claimed. Regression added in ce5e7c7b4d8da9a05a4f407fbbcb3ba58ef05528; run #160 queued at review. Production unchanged.
+
+
+## RC24.3 — local contact and shared smile arc
+
+The RC24.2 NVCC audition run [#160](https://github.com/Paradispartiet/HG_Film_Producer/actions/runs/49523615930) succeeded and verified the previous guarded contact metrics. It did not render that contact morph. RC24.3 selects from six local radii per shape (12 profiles per actor), retaining the previous RC24.2 default unchanged. The smile target raises the shared contact line toward the corners by at most 1.5 mm. Extra orientation/area margins are used during profile selection. A separate check validates the actual Float32 fields at 65 weights along rest-to-neutral, rest-to-smile and neutral-to-smile paths. No continuous collision detection, runtime integration or visual approval is claimed.
+
+Independent execution used the repository module adapted to the isolated JS environment, with the original POSITION/UV/index accessors at revision ff407f79166aef55f149b08d52fab08e1aed4264. Results:
+
+| Actor | RC24.2 max gap mm | Refined neutral gap mm | Refined smile gap mm | Relative corner lift mm | Transition triangles | Rejected sampled triangle states |
+|---|---:|---:|---:|---:|---:|---:|
+| actor-02 | 1.160 | 1.026 | 1.143 | 1.105 | 576 | 0 |
+| actor-03 | 1.007 | 0.591 | 0.991 | 1.173 | 412 | 0 |
+
+Both poses preserve all mapped rim aliases, have zero lateral displacement, and only affect retained body vertices. Regressions added to the existing audition test. Residual UV seam distance remains; the actual visible mouth, expression/viseme combinations and HD render still require validation. No production merge.

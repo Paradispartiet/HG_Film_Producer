@@ -55,12 +55,15 @@ export function lipRimMap({count,position,uv,indices}){
 // Preserve x ordering, weld aliases and a bounded surrounding falloff.
 // This is bind-space contact geometry, not a collision solver.
 const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
-export function lipContactGeometry({count,position,retained,map}){
+export function lipContactGeometry({count,position,retained,map,radius=.006,power=2,smile=0}){
  if(count!==21833||!retained||map?.method!=="verified-source-uv-rims-v1")throw Error("Unverified lip contact input");
+ if(!Number.isFinite(radius)||radius<.002||radius>.02||![1,2].includes(power)||!Number.isFinite(smile)||smile<0||smile>1)throw Error("Invalid lip contact profile");
  const values=new Float32Array(count*3),anchors=new Map(),seeds=[];
  for(const rim of Object.values(map.rims))for(const point of rim){
   const x=point.p[0],u=sample(map.rims.upper,x).p,l=sample(map.rims.lower,x).p;
-  const delta=[0,(u[1]+l[1])/2-point.p[1],(u[2]+l[2])/2-point.p[2]];
+  const t=(x-map.rims.upper[0].p[0])/map.width;
+  // Optional shared smile arc: up to 1.5 mm at the commissures, zero at the center.
+  const delta=[0,(u[1]+l[1])/2-point.p[1]+.0015*smile*(2*t-1)**2,(u[2]+l[2])/2-point.p[2]];
   if(Math.hypot(...delta)>.005)throw Error("Unexpected lip contact displacement");
   if(!anchors.has(point.i))seeds.push({p:point.p,delta});
   for(const i of point.aliases){
@@ -79,12 +82,12 @@ export function lipContactGeometry({count,position,retained,map}){
    if(Math.abs(p[0])>map.width/2+.008||Math.abs(p[1]-map.center.upper.p[1])>.02||Math.abs(p[2]-map.center.upper.p[2])>.035)continue;
    const d=[0,0,0];let total=0,nearest=Infinity;
    for(const seed of seeds){
-    const r=Math.hypot(...p.map((v,k)=>v-seed.p[k]));if(r>=.006)continue;
-    nearest=Math.min(nearest,r);const w=smooth(1-r/.006)/Math.max(r*r,1e-10);
+    const r=Math.hypot(...p.map((v,k)=>v-seed.p[k]));if(r>=radius)continue;
+    nearest=Math.min(nearest,r);const w=smooth(1-r/radius)/Math.max(power===2?r*r:r,power===2?1e-10:1e-12);
     total+=w;for(let k=1;k<3;k++)d[k]+=seed.delta[k]*w;
    }
    if(!total)continue;
-   delta=d.map(v=>v/total*smooth(1-nearest/.006));
+   delta=d.map(v=>v/total*smooth(1-nearest/radius));
   }
   const n=Math.hypot(...delta);if(n<1e-9)continue;
   values.set(delta,i*3);affected++;max=Math.max(max,n);
@@ -102,7 +105,10 @@ export function measureLipContact(map,position,values,weight=1){
 // Reject near-degenerate or inverted affected triangles. Sample the entire
 // path from rest to the candidate (not just the final state).
 export function guardedLipContact({count,position,retained,map,indices}){
- const candidate=lipContactGeometry({count,position,retained,map}),v=candidate.values;
+ const input={count,position,retained,map,indices};return guardContactCandidate(input,lipContactGeometry(input));
+}
+function guardContactCandidate({count,position,map,indices},candidate,{minCosLimit=.05,minAreaLimit=.10}={}){
+ const v=candidate.values;
  const cross=(a,b,c)=>{const u=b.map((x,k)=>x-a[k]),w=c.map((x,k)=>x-a[k]);return [u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];};
  const triangles=[];
  for(let j=0;j<indices.length;j+=3){
@@ -119,7 +125,7 @@ export function guardedLipContact({count,position,retained,map,indices}){
    const q=t.p.map((p,i)=>p.map((x,k)=>x+t.d[i][k]*weight)),n=cross(...q),a=Math.hypot(...n),ratio=a/t.area;
    const cos=a>1e-15?n.reduce((s,x,k)=>s+x*t.normal[k],0)/(a*t.area):-1;
    minCos=Math.min(minCos,cos);minAreaRatio=Math.min(minAreaRatio,ratio);
-   if(!Number.isFinite(cos)||cos<.05||ratio<.10)rejected++;
+   if(!Number.isFinite(cos)||cos<minCosLimit||ratio<minAreaLimit)rejected++;
   }
   return {rejected,minCos,minAreaRatio};
  };
@@ -133,4 +139,55 @@ export function guardedLipContact({count,position,retained,map,indices}){
  const values=Float32Array.from(v,x=>x*weight);
  return {method:"orientation-guarded-contact-v1",values,weight,affected:candidate.affected,max:candidate.max*weight,aliases:candidate.aliases,
   checkedTriangles:triangles.length,unguarded,guarded:check(weight),before:measureLipContact(map,position,v,0),candidate:measureLipContact(map,position,v,1),after:measureLipContact(map,position,values,1)};
+}
+
+// RC24.3: verify the actual Float32 displacement fields, including the entire
+// sampled transition between two guarded shapes. No continuous collision claim.
+export function lipContactTransition({count,position,indices},from,to){
+ if(count!==21833||indices.length%3||from.length!==count*3||to.length!==count*3||!from.every(Number.isFinite)||!to.every(Number.isFinite))throw Error("Invalid lip transition fields");
+ const cross=(a,b,c)=>{const u=b.map((x,k)=>x-a[k]),v=c.map((x,k)=>x-a[k]);return [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];};
+ const triangles=[];
+ for(let j=0;j<indices.length;j+=3){
+  const ids=[indices[j],indices[j+1],indices[j+2]];
+  if(ids.some(i=>i<0||i>14516)||!ids.some(i=>[0,1,2].some(k=>from[i*3+k]||to[i*3+k])))continue;
+  const p=ids.map(i=>[0,1,2].map(k=>position(i,k))),normal=cross(...p),area=Math.hypot(...normal);
+  if(area<1e-10)continue;
+  triangles.push({p,normal,area,a:ids.map(i=>Array.from(from.subarray(i*3,i*3+3))),b:ids.map(i=>Array.from(to.subarray(i*3,i*3+3)))});
+ }
+ let rejected=0,minCos=1,minAreaRatio=1;
+ for(let j=0;j<=64;j++){
+  const t=j/64;
+  for(const q of triangles){
+   const p=q.p.map((v,i)=>v.map((x,k)=>x+q.a[i][k]*(1-t)+q.b[i][k]*t)),n=cross(...p),a=Math.hypot(...n),ratio=a/q.area;
+   const cos=a>1e-15?n.reduce((s,x,k)=>s+x*q.normal[k],0)/(a*q.area):-1;
+   minCos=Math.min(minCos,cos);minAreaRatio=Math.min(minAreaRatio,ratio);
+   if(!Number.isFinite(cos)||!Number.isFinite(ratio)||cos<.05||ratio<.10)rejected++;
+  }
+ }
+ return {samples:65,checkedTriangles:triangles.length,rejected,minCos,minAreaRatio};
+}
+function curveLift(map,position,values){
+ const at=(s,k)=>position(s.a,k)*(1-s.t)+position(s.b,k)*s.t+values[s.a*3+k]*(1-s.t)+values[s.b*3+k]*s.t;
+ const cy=p=>(at(p.upper,1)+at(p.lower,1))/2;
+ return (cy(map.pairs[0])+cy(map.pairs.at(-1)))/2-cy(map.center);
+}
+// Select a local profile on the original model, preserving all mapped UV
+// aliases. The neutral and smile fields may only be paired if their actual
+// sampled interpolation passes the same orientation/area guard.
+export function refinedLipContact(input){
+ const {count,position,map}=input,zero=new Float32Array(count*3);
+ const baseline=guardedLipContact(input);
+ const build=smile=>[.0025,.003,.0035,.004,.005,.006].map(radius=>{
+  const profile={radius,power:1,smile},candidate=lipContactGeometry({...input,...profile});
+  const guarded=guardContactCandidate(input,candidate,{minCosLimit:.06,minAreaLimit:.105});
+  return {...guarded,profile,restPath:lipContactTransition(input,zero,guarded.values)};
+ }).filter(g=>g.restPath.checkedTriangles>0&&g.restPath.rejected===0&&g.after.maxDistance<baseline.after.maxDistance&&g.after.meanDistance<baseline.after.meanDistance).sort((a,b)=>a.after.maxDistance-b.after.maxDistance||a.after.meanDistance-b.after.meanDistance);
+ const neutralCandidates=build(0),smileCandidates=build(1);
+ for(const neutral of neutralCandidates)for(const smile of smileCandidates){
+  const smileLift=curveLift(map,position,smile.values)-curveLift(map,position,neutral.values);
+  if(smileLift<.0008)continue;
+  const transition=lipContactTransition(input,neutral.values,smile.values);
+  if(transition.checkedTriangles&&transition.rejected===0)return {method:"local-contact-smile-v1",baseline:baseline.after,neutral,smile,smileLift,transition,profilesTested:12};
+ }
+ throw Error("No safe local contact/smile pairing");
 }
