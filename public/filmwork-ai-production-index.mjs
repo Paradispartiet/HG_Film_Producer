@@ -141,6 +141,18 @@ export function mountProductionIndex({host,index,link=href=>href}){
    result.append(box);
   }
   if(cross.partialCues)result.append(el("p",cross.partialCues+" delvis klippede replikkmarkører utelatt."));
+  const character=cross.character;
+  result.append(el("h3","Karakterenes uttalte mål og mulige konflikter"),el("p",character.completeLines+" hele replikksegmenter · "+character.declarations.length+" uttalte mål · "+character.events.length+" mulige sammenhenger."));
+  if(!character.events.length)result.append(el("p","Ingen sikre slutninger om karakterenes motivasjon kan trekkes fra registrerte replikkmarkører."));
+  const evidenceText=e=>e.filmStart+"–"+e.filmEnd+" s · "+e.takeId+" · Rolle "+e.role+": "+e.quote;
+  for(const d of character.declarations)result.append(el("p",evidenceText(d)+" · "+(d.polarity==="for"?"For: ":"Mot: ")+d.target));
+  for(const event of character.events){
+   const box=el("section"),labels={"opposing-statements":"Mulig målkonflikt","changed-statement":"Endret uttalt standpunkt","question-followed-by-refusal":"Spørsmål etterfulgt av avvisning"};
+   box.append(el("h4",labels[event.kind]),...event.evidence.map(e=>el("p",evidenceText(e))),el("p",event.question));
+   for(const a of event.alternatives||[])box.append(el("p","Mulig tolkning: "+a.interpretation));
+   result.append(box);
+  }
+  for(const l of character.limitations)result.append(el("p",l));
   for(const l of cross.limitations)result.append(el("p",l));
   for(const l of r.limitations)result.append(el("p",l));
  }
