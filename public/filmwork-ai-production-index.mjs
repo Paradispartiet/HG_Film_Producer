@@ -99,6 +99,15 @@ export function mountProductionIndex({host,index,link=href=>href}){
   busy=true;section.inert=true;section.setAttribute("aria-busy","true");
   try{await fn();}catch(e){status.textContent=e.message;}finally{busy=false;section.inert=false;section.removeAttribute("aria-busy");}
  }
+ async function writeFollowup(p,action,successMessage){
+  try{const next=await action();showPlan(next.project);status.textContent=successMessage(next.status);}
+  catch(e){
+   if(e?.code!=="STALE_REVIEW")throw e;
+   const current=index.list().find(x=>x.id===p.id);if(!current)throw e;
+   refresh(p.id);showPlan(current);
+   status.textContent="Oppfølgingen ble ikke endret. Revisjonsplanen er oppdatert. Vurder handlingen på nytt.";
+  }
+ }
  function refresh(id){select.replaceChildren();for(const p of index.list()){const o=el("option",p.title+" · "+p.revisions.length+" kontrollpunkter");o.value=p.id;select.append(o);}if(id)select.value=id;}
  function show(p){
   const r=p.revisions.at(-1),s=r.snapshot;result.replaceChildren(el("h3",p.title+" · kontroll "+r.number),el("p",s.sources.length+" egne opptak · "+s.clips.length+" klipp · "+s.duration+" sekunder"),el("p",s.sceneLink.status==="exact-match"?"Lagret regisscene samsvarer med et brukt opptak.":"Ingen sikker kobling til aktiv regisscene."),el("p",s.mix?"Lagret lydmiks registrert. Dialogopptak er ikke kontrollert.":"Ingen lagret lydmiks."),el("p","Ingen endringer i originalprosjektet."));
@@ -109,7 +118,7 @@ export function mountProductionIndex({host,index,link=href=>href}){
   const r=buildProductionRevisionPlan(p);result.replaceChildren(el("h3","Revisjonsplan · "+p.title+" · kontroll "+r.revision),el("p",r.coverage.takeReviews.reviewed+" av "+r.coverage.takeReviews.total+" egne opptak med registrert innstillingsanalyse."));
   for(const phase of r.phases){result.append(el("h3",phaseLabels[phase.id]));for(const t of r.tasks.filter(t=>t.phase===phase.id)){result.append(el("p",t.title+" · "+({technical:"Teknisk avvik",missing:"Mangler kontrollgrunnlag",creative:"Kreativt spørsmål"}[t.kind]||t.kind)+(t.scope!=="production"&&t.scope!=="timeline"?" · "+t.scope:"")));if(t.question)result.append(el("p",t.question));
    const action=el("button","Åpne oppgave i verksted");action.type="button";action.className="action";action.onclick=()=>{try{const next=index.resolveTask({projectId:p.id,revision:r.revision,taskId:t.id});if(next.status!=="ready"){status.textContent=next.message;return;}location.assign(link(next.href));}catch(e){status.textContent=e.message;}};result.append(action);
-   const track=el("button","Følg opp oppgaven");track.type="button";track.onclick=()=>writeAction(async()=>{const next=await index.startFollowup({projectId:p.id,revision:r.revision,taskId:t.id});showPlan(next.project);status.textContent=next.status==="already-tracked"?"Funnkategorien følges allerede opp.":"Oppfølging registrert.";});result.append(track);
+   const track=el("button","Følg opp oppgaven");track.type="button";track.onclick=()=>writeAction(()=>writeFollowup(p,()=>index.startFollowup({projectId:p.id,revision:r.revision,taskId:t.id}),state=>state==="already-tracked"?"Funnkategorien følges allerede opp.":"Oppfølging registrert."));result.append(track);
   }}
   const tracked=productionFollowupReport(p);
   const states={"in-progress":"Påbegynt","ready-for-review":"Klar for kontroll","reviewed-by-user":"Vurdert av bruker"};
@@ -118,7 +127,7 @@ export function mountProductionIndex({host,index,link=href=>href}){
   for(const row of tracked){
    const box=el("section");box.append(el("h4",row.title),el("p",states[row.status]+" · "+assessments[row.assessment]),el("p","Kontroll "+row.originRevision+" → "+row.currentRevision+" · funnkategori "+row.before+" → "+row.after));
    for(const target of (row.status==="reviewed-by-user"?["in-progress"]:row.status==="in-progress"?["ready-for-review","reviewed-by-user"]:["in-progress","reviewed-by-user"])){
-    const b=el("button",states[target]);b.type="button";b.onclick=()=>writeAction(async()=>{const next=await index.changeFollowup({projectId:p.id,revision:r.revision,followupKey:row.key,status:target,expectedEventCount:row.events.length});showPlan(next.project);status.textContent="Oppfølgingsstatus lagret.";});box.append(b);
+    const b=el("button",states[target]);b.type="button";b.onclick=()=>writeAction(()=>writeFollowup(p,()=>index.changeFollowup({projectId:p.id,revision:r.revision,followupKey:row.key,status:target,expectedEventCount:row.events.length}),state=>state==="no-change"?"Ingen ny statusendring.":"Oppfølgingsstatus lagret."));box.append(b);
    }
    result.append(box);
   }
