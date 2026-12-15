@@ -197,6 +197,39 @@ with sync_playwright() as p:
             page.evaluate("()=>{const k='filmwork-sound-pilot-v1',m=JSON.parse(localStorage.getItem(k));m.master=.8;localStorage.setItem(k,JSON.stringify(m));}")
             register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
             expect(register.get_by_text("Aktive lagrede data samsvarer med kontrollpunktet.",exact=True)).to_be_visible()
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            expect(register.get_by_role("heading",name="Karakterforløp på tvers av opptak",exact=True)).to_be_visible()
+            field=register.locator("input[aria-label^='Karakter-ID ']").first
+            expect(field).to_be_visible()
+            originals_before_links=page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")
+            stale_links=page.context.new_page()
+            try:
+                stale_links.goto(base+"production-studio.html")
+                stale_link_register=stale_links.get_by_role("region",name="AI-produksjonsregister")
+                stale_link_register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+                stale_link_register.locator("input[aria-label^='Karakter-ID ']").first.fill("Bo")
+                field.fill("Ada")
+                register.get_by_role("button",name="Lagre karakterkoblinger",exact=True).click()
+                expect(register).to_contain_text("Revisjonsplan · AI testfilm · kontroll 3")
+                expect(register.locator("input[aria-label^='Karakter-ID ']").first).to_have_value("Ada")
+                linked_raw=page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")
+                stale_link_register.get_by_role("button",name="Lagre karakterkoblinger",exact=True).click()
+                expect(stale_link_register).to_contain_text("Karakterkoblingene ble ikke endret. Planen er oppdatert")
+                expect(stale_link_register.locator("input[aria-label^='Karakter-ID ']").first).to_have_value("Ada")
+                assert stale_links.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==linked_raw
+            finally:
+                stale_links.close()
+            page.reload()
+            register=page.get_by_role("region",name="AI-produksjonsregister")
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            expect(register.locator("input[aria-label^='Karakter-ID ']").first).to_have_value("Ada")
+            register.get_by_role("button",name="Lagre karakterkoblinger",exact=True).click()
+            expect(register).to_contain_text("Ingen endring i karakterkoblingene.")
+            assert page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==linked_raw
+            assert page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")==originals_before_links
+            assert errors==[],errors
+            print("PASS: persistent character identity links, stale-tab rejection, no-op and original data preservation")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
             previous_index=page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")
             page.evaluate("()=>{const k='filmwork-takes-v1',t=JSON.parse(localStorage.getItem(k));t.find(x=>x.director).director.scene.lines[0].text+=' Endret.';localStorage.setItem(k,JSON.stringify(t));}")
             register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
