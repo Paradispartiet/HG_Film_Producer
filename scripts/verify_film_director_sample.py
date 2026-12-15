@@ -218,6 +218,7 @@ with sync_playwright() as p:
             page.reload()
             page.wait_for_function("FilmWorkEditorInfo().directorReady && FilmWorkRecordedInfo().A?.phoneMethod==='piper-synthesis-alignment-v1' && FilmWorkRecordedInfo().B?.phoneMethod==='piper-synthesis-alignment-v1'",timeout=120000)
             native_checks=[]
+            support_peaks=0
             for line in speech_report:
                 role=line["role"];other="B" if role=="A" else "A"
                 candidates=[i/20 for i in range(math.ceil(line["speechStart"]*20),math.floor(line["speechEnd"]*20)+1)]
@@ -229,10 +230,17 @@ with sync_playwright() as p:
                 assert abs(float(page.locator("#seek").input_value())-at)<1e-7, at
                 actual=page.evaluate("FilmWorkEditorInfo().directorLast")
                 for actor in [actual,actual["partner"]]: assert actor["viseme"]["source"]=="piper-synthesis-alignment",actor["viseme"]
-                native_checks.append({"time":at,"role":role,"mouthInput":actual["mouthInput"]})
+                active=actual if role=="A" else actual["partner"]
+                listener=actual["partner"] if role=="A" else actual
+                support=active["viseme"]["support"]
+                assert support["method"]=="continuous-signed-area-support-v1" and sum(support["weights"])>0 and support["scale"]>.99,support
+                assert listener["viseme"]["support"]["weights"]==[0,0,0],listener["viseme"]
+                support_peaks+=1
+                native_checks.append({"time":at,"role":role,"mouthInput":actual["mouthInput"],"support":support})
                 page.screenshot(path=str(out/f"native-phone-{len(native_checks)}.png"))
             (out/"native-phone-verification.json").write_text(json.dumps(native_checks,indent=2))
-            print("PASS six native synthesis phoneme poses and persisted alignment tracks",flush=True)
+            assert support_peaks==6
+            print("PASS six native synthesis phoneme poses and independent jaw/cheek support",flush=True)
             # The peak-jaw checks above deliberately select open phonemes.
             # Also inspect actual Piper bilabial cue midpoints, even when
             # shorter than the interactive seek slider's 50 ms step.
@@ -257,6 +265,7 @@ with sync_playwright() as p:
                     assert expected["visemes"][role]["id"]==v["id"]=="closed",(role,cue,expected,v)
                     assert v["source"]=="piper-synthesis-alignment" and q["method"]=="pose-guarded-contact-v1",v
                     assert q["surfaceMethod"]=="projected-lip-surface-v1",q
+                    assert v["support"]["weights"]==[0,0,0],v
                     assert abs(v["weights"][2]-.8)<1e-6 and q["requested"]>.999, v
                     assert sum(q["weights"])>0 and q["after"]["maxDistance"]<q["before"]["maxDistance"],q
                     assert q["after"]["meanDistance"]<q["before"]["meanDistance"],q

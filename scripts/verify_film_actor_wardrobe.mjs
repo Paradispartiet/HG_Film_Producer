@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import {lipRimMap,LIP_RIMS,guardedLipContact,measureLipContact,refinedLipContact,lipContactMix,createLipPoseGuard,relaxedLipContact} from "../public/filmwork-actor-lip-rims.mjs";
+import {lipRimMap,LIP_RIMS,guardedLipContact,measureLipContact,refinedLipContact,lipContactMix,createLipPoseGuard,relaxedLipContact,lipContactTransition} from "../public/filmwork-actor-lip-rims.mjs";
+import {SPEECH_SUPPORT_CHANNELS,speechSupportFields,speechSupportMix,createSpeechSupportGuard} from "../public/filmwork-actor-speech-support-data.mjs";
 import {visemeDeltas,VISEME_CHANNELS,VISEMES} from "../public/filmwork-actor-viseme-data.mjs";
 import {detailGarment} from "../public/filmwork-actor-garment-detail.mjs";
 import {independentCollar,collarPaths} from "../public/filmwork-actor-collar.mjs";
@@ -325,6 +326,48 @@ for(const id of ["actor-02","actor-03"]){
  }
  assert.equal(relaxedPoses,35);assert.equal(relaxedClosures,5);assert.equal(relaxedTransitions,306);
  console.log("PASS",id,"projected surface phoneme comparison",JSON.stringify({relaxedPoses,relaxedClosures,relaxedTransitions,closedMetrics}));
+ const support=speechSupportFields({...cornerInput,map:lipMap});
+ assert.equal(support.method,"rim-protected-speech-support-v1");
+ assert.deepEqual(SPEECH_SUPPORT_CHANNELS,["jawSkinFollow","cheekRoundFollow","cheekSpreadFollow"]);
+ assert.deepEqual(support,speechSupportFields({...cornerInput,map:lipMap}));
+ const supportGuard=createSpeechSupportGuard({...cornerInput,indices:clean.kept,support:support.values});
+ const zeroSupport=new Float32Array(pos.count*3);
+ for(const [k,values] of support.values.entries()){
+  assert(support.affected[k]>200&&support.sides[k].every(v=>v>90)&&support.max[k]>.001&&support.max[k]<=.003);
+  assert(values.every(Number.isFinite));
+  for(let i=0;i<pos.count;i++)if(values[i*3]||values[i*3+1]||values[i*3+2])assert(i<=14516&&retainedVertices.has(i));
+  for(const group of weldGroups.values())for(const i of group)assert.deepEqual(values.slice(i*3,i*3+3),values.slice(group[0]*3,group[0]*3+3));
+  for(const rim of Object.values(lipMap.rims))for(const point of rim)for(const i of point.aliases)assert.deepEqual(Array.from(values.slice(i*3,i*3+3)),[0,0,0]);
+  const path=lipContactTransition({...cornerInput,indices:clean.kept},zeroSupport,values);
+  assert(path.samples===65&&path.rejected===0&&path.minAreaRatio>.65&&path.minCos>.9,path);
+  const normals=expressionNormalDeltas({...normalInput,values});assert(normals.affected>0&&normals.max<=.400001&&normals.values.every(Number.isFinite));
+ }
+ assert.deepEqual(speechSupportMix({jaw:1,round:1,spread:1,press:.8}),[0,0,0]);
+ assert.deepEqual(speechSupportMix({jaw:.8}),[.8,0,0]);
+ assert.deepEqual(speechSupportMix({round:.85}),[0,.85,0]);
+ assert.deepEqual(speechSupportMix({spread:.85}),[0,0,.85]);
+ let supportPoses=0,supportMixed=0,supportActive=0,supportLimited=0,closedSupport=0;
+ function checkSupport(pose,ew,blinking=0){
+  const [jaw,round,spread,press]=pose,s={jaw,round,spread,press};
+  const weights=[jaw,blinking,...emotionLidMix(ew,blinking),...ew,...cornerMix(ew,s),smileCheekMix(ew,s),...speechCorrectionMix(ew,s),round,spread,press];
+  const q=supportGuard.evaluate({fields:poseFields,weights,...s});
+  assert(q.weights.every((w,k)=>Number.isFinite(w)&&w>=0&&w<=q.requested[k]+1e-8),q);
+  if(q.requested.some(w=>w>1e-8)){assert(q.scale>.99&&!q.limited,q);supportActive++;}
+  else assert.deepEqual(q.weights,[0,0,0]);
+  if(q.limited)supportLimited++;
+  const c=relaxedGuard.evaluate({fields:[...poseFields,...support.values],weights:[...weights,...q.weights],jaw,round,press,smile:ew[0]});
+  if(c.after)assert(c.after.maxDistance<=c.before.maxDistance&&c.after.meanDistance<=c.before.meanDistance,c);
+  return {q,c};
+ }
+ for(const ew of Object.values(EXPRESSIONS))for(const [name,pose] of Object.entries(VISEMES)){
+  const {q,c}=checkSupport(pose,ew);supportPoses++;
+  if(name==="closed"){assert.deepEqual(q.weights,[0,0,0]);assert(c.weights.some(w=>w>0)&&c.after.maxDistance<.0004,c);closedSupport++;}
+ }
+ for(const en of ["neutral","smile","fear"])for(const name of ["open","round","spread","contact","rest","other"])for(let step=0;step<=16;step++){
+  const t=step/16,pose=VISEMES[name].map((v,i)=>v+(VISEMES.closed[i]-v)*t);checkSupport(pose,EXPRESSIONS[en],.5);supportMixed++;
+ }
+ assert.equal(supportPoses,49);assert.equal(supportMixed,306);assert.equal(closedSupport,7);assert.equal(supportLimited,0);assert.equal(supportActive,260);
+ console.log("PASS",id,"guarded jaw and cheek speech support",JSON.stringify({supportPoses,supportMixed,supportActive,supportLimited,closedSupport,affected:support.affected,max:support.max,triangles:supportGuard.checkedTriangles}));
 
  console.log("PASS",id,"smile cheek",smileCheek.sides,smileCheek.sideLift,smileCheek.max);
  console.log("PASS",id,"independent mouth corner articulation",corners.affected,corners.landmarks);

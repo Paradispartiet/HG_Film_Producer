@@ -48,6 +48,7 @@ with sync_playwright() as p:
             page.screenshot(path=str(out/f"{id}-face.png"))
             if index==1:
                 expect(page.locator("#contactPreview")).to_be_disabled()
+                expect(page.locator("#supportPreview")).to_be_disabled()
             if index!=1:
                 assert info["eyes"]["triangles"]==280
                 assert info["blink"]["affected"]>1000 and info["blink"]["lash"]==250,info
@@ -208,6 +209,42 @@ with sync_playwright() as p:
                 assert pixels()==frames[-1],"Contact A/B review must reset the original actor"
                 (out/f"{id}-contact-ab.json").write_text(json.dumps(comparisons,indent=2))
                 print("PASS isolated contact A/B rendered poses",id,len(comparisons),"5 unchanged control poses",flush=True)
+                follow=page.locator("#supportPreview")
+                expect(follow).to_be_checked()
+                support_comparisons=[]
+                for form,jaw,channel in [("rest","0.8",0),("round","0",1),("spread","0",2)]:
+                    page.locator("#viseme").select_option(form)
+                    page.locator("#mouth").fill(jaw)
+                    enabled=page.evaluate("FilmWorkActorReviewInfo()")
+                    on=pixels()
+                    q=enabled["viseme"]["support"]
+                    assert enabled["supportPreview"]["effective"] and q["method"]=="continuous-signed-area-support-v1" and q["weights"][channel]>0 and q["scale"]>.99,q
+                    follow.uncheck()
+                    disabled=page.evaluate("FilmWorkActorReviewInfo()")
+                    off=pixels()
+                    assert not disabled["supportPreview"]["effective"] and disabled["viseme"]["support"]["weights"]==[0,0,0],disabled
+                    assert enabled["mouth"]==disabled["mouth"] and enabled["expression"]==disabled["expression"]
+                    assert enabled["viseme"]["weights"]==disabled["viseme"]["weights"] and enabled["viseme"]["contact"]==disabled["viseme"]["contact"]
+                    contrast=pixel_contrast(off,on)
+                    assert contrast["changed"]>0 and contrast["max"]>=10,(id,form,contrast)
+                    follow.check()
+                    assert pixels()==on,"Speech support must restore the same pixels"
+                    save_canvas(off,f"{id}-speech-support-{channel}-off.png")
+                    save_canvas(on,f"{id}-speech-support-{channel}-on.png")
+                    support_comparisons.append({"form":form,"jaw":float(jaw),"contrast":contrast,"support":q})
+                page.locator("#mouth").fill("0")
+                page.locator("#viseme").select_option("closed")
+                on=pixels()
+                state=page.evaluate("FilmWorkActorReviewInfo().viseme")
+                assert state["support"]["weights"]==[0,0,0] and sum(state["contact"]["weights"])>0,state
+                follow.uncheck()
+                assert pixels()==on,"Speech support must not modify closed phonemes"
+                follow.check()
+                assert pixels()==on
+                page.locator("#viseme").select_option("rest")
+                assert pixels()==frames[-1]
+                (out/f"{id}-speech-support-ab.json").write_text(json.dumps(support_comparisons,indent=2))
+                print("PASS isolated jaw/cheek support A/B",id,len(support_comparisons),"closed control unchanged",flush=True)
                 for style in ["buzz","part","swept","curly","nape"]:
                     page.locator("#hairStyle").select_option(style)
                     assert page.evaluate("FilmWorkActorReviewInfo().hair.style")==style
@@ -262,9 +299,9 @@ with sync_playwright() as p:
                     expected_channels={"mouthOpen","lidClose","emotionLidNarrow","emotionLidWide",
                         "cornerLift","cornerDrop","browLift","browKnit","lipCornerUp","lipCornerDown",
                         "smileCheekLift","speechCornerLiftRelease","speechCornerDropRelease",
-                        "lipRound","lipSpread","lipPress","geometricLipContact","geometricSmileContact"}
-                    assert beard["morphChannels"]==len(expected_channels)==18,beard
-                    assert len(beard["morphNames"])==18 and set(beard["morphNames"])==expected_channels,beard
+                        "lipRound","lipSpread","lipPress","geometricLipContact","geometricSmileContact","jawSkinFollow","cheekRoundFollow","cheekSpreadFollow"}
+                    assert beard["morphChannels"]==len(expected_channels)==21,beard
+                    assert len(beard["morphNames"])==21 and set(beard["morphNames"])==expected_channels,beard
                     if style=="stubble": assert beard["contactWeights"] is None,beard
                     else: assert beard["contactWeights"]==[0,0],beard
                     assert pixels()!=frames[-1],style
