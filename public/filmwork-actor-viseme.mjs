@@ -32,7 +32,7 @@ export function prepareCandidateVisemes(mesh,retained){
  if(contactIndices.some((i,k)=>i!==fields.length+k))throw Error("Contact morph remapped");
  const supportIndices=SPEECH_SUPPORT_CHANNELS.map(name=>mesh.morphTargetDictionary[name]);
  if(supportIndices.some((i,k)=>i!==fields.length+contactNames.length+k))throw Error("Support morph remapped");
- let id="rest",source="manual",lastKey=null,lastSupportKey=null,contact=guard.evaluate(),supportState=supportGuard.evaluate();
+ let id="rest",source="manual",frameContact=null,lastKey=null,lastSupportKey=null,contact=guard.evaluate(),supportState=supportGuard.evaluate();
  function syncContact(enabled=true,supportEnabled=true){
   // Native jaw, expression, viseme and eyelid weights have been set first.
   const base=mesh.morphTargetInfluences.slice(0,fields.length),read=name=>base[mesh.morphTargetDictionary[name]]??0;
@@ -51,6 +51,6 @@ export function prepareCandidateVisemes(mesh,retained){
   }
   contactIndices.forEach((i,k)=>mesh.morphTargetInfluences[i]=contact.weights[k]);
  }
- function set(pose){id=Object.hasOwn(VISEMES,pose?.id)?pose.id:"rest";source=pose?.source||"manual";indices.forEach((i,k)=>{const v=pose?.weights?.[k];mesh.morphTargetInfluences[i]=Number.isFinite(v)?Math.max(0,Math.min(1,v)):0;});}
- return {set,syncContact,preview(next){set({id:next,weights:(VISEMES[next]||VISEMES.rest).slice(1),source:"manual"});},info:()=>({id,source,weights:indices.map(i=>mesh.morphTargetInfluences[i]),affected:d.affected,max:d.max,contact:{...contact,surfaceMethod:refined.method},support:{...supportState,fieldMethod:support.method,affected:support.affected,max:support.max}})};
+ function set(pose){id=Object.hasOwn(VISEMES,pose?.id)?pose.id:"rest";source=pose?.source||"manual";frameContact=pose?.frameContact||null;indices.forEach((i,k)=>{const v=pose?.weights?.[k];mesh.morphTargetInfluences[i]=Number.isFinite(v)?Math.max(0,Math.min(1,v)):0;});}
+ return {set,syncContact,preview(next){set({id:next,weights:(VISEMES[next]||VISEMES.rest).slice(1),source:"manual"});},info:()=>({id,source,...(frameContact?{frameContact}:{}),weights:indices.map(i=>mesh.morphTargetInfluences[i]),affected:d.affected,max:d.max,contact:{...contact,surfaceMethod:refined.method},support:{...supportState,fieldMethod:support.method,affected:support.affected,max:support.max}})};
 }

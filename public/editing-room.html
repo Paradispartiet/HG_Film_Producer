@@ -76,12 +76,12 @@ function ensureDirector(){
  }
  return directorLoading;
 }
-function showDirector(source,pos,still,exportHD=false){
+function showDirector(source,pos,still,exportHD=false,frameRate=null){
  el("scene").hidden=true;el("fallback").hidden=true;el("directorScene").hidden=false;el("directorCaption").hidden=true;
  if(!directorEngine||directorFailed){el("modeLabel").textContent=directorFailed?"Regiscene utilgjengelig":"Laster regiscene";el("play").disabled=true;return;}
  try{
   let compiled=directorCache.get(source.id);if(!compiled){compiled=directorModule.timeline.compileScene(source.director.scene);if(compiled.duration!==source.director.duration)throw Error("Opptakslengde stemmer ikke");directorCache.set(source.id,compiled);}
-  const recordedMouth=cinemaMode?lipModule?.recordedFace(recordings,time,el("recordLipSync").checked):null;const recipe=directorModule.capture.directorRecipe(compiled,pos.sourceTime,{recordedMouth,animate:!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches});
+  const recordedMouth=cinemaMode?lipModule?.recordedFace(recordings,time,el("recordLipSync").checked,frameRate):null;const recipe=directorModule.capture.directorRecipe(compiled,pos.sourceTime,{recordedMouth,animate:!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches});
   directorEngine.draw(recipe,{playback:playing&&!still,exportHD});directorLast=directorEngine.info().last;
   const f=recipe.directorFrame;el("directorCaption").textContent=f.text?f.speaking+": "+f.text:"";el("directorCaption").hidden=!f.text;el("modeLabel").textContent="Regi · 3D";
  }catch{directorFailed=true;stop();el("directorScene").hidden=true;el("modeLabel").textContent="Regiscene utilgjengelig";el("play").disabled=true;}
@@ -94,13 +94,13 @@ function sketch(source,t){
  g.fillStyle="#12171f";g.beginPath();g.ellipse(240+shift,214,48,66,0,0,7);g.fill();g.fillStyle="#ad8869";g.beginPath();g.ellipse(240+shift,105,25,34,0,0,7);g.fill();g.fillStyle="#24252a";g.beginPath();g.ellipse(240+shift,81,25,13,0,0,7);g.fill();g.fillStyle="#232326";g.fillRect(231+shift,100,5,3);g.fillRect(246+shift,100,5,3);g.restore();
 }
 const fmt=n=>n.toFixed(1).replace(".",",");
-function preview(still=false,exportHD=false){
+function preview(still=false,exportHD=false,frameRate=null){
  const total=m.duration(clips),pos=m.locate(clips,time);el("seek").max=String(total);el("seek").value=String(time);el("time").textContent=fmt(time)+" / "+fmt(total)+" s";
  const marker=el("playhead");if(marker)marker.style.left=(total?100*time/total:0)+"%";
  el("directorScene").hidden=true;el("directorCaption").hidden=true;directorLast=null;
  if(!pos){el("shotLabel").textContent="Ingen klipp";const c=el("fallback");c.getContext("2d").clearRect(0,0,c.width,c.height);if(engine){el("scene").hidden=true;el("fallback").hidden=false;}return;}
  const source=m.sources.find(s=>s.id===pos.clip.source);el("shotLabel").textContent=source.label+" · "+fmt(pos.sourceTime)+" s";
- if(source.director){showDirector(source,pos,still,exportHD);return;}
+ if(source.director){showDirector(source,pos,still,exportHD,frameRate);return;}
  el("modeLabel").textContent=engine?"3D":"2D-skisse";
  if(engine){el("scene").hidden=false;el("fallback").hidden=true;try{engine.draw({environment:0,direction:0,softness:1,fillLight:.6,power:.75,...source,time:pos.sourceTime/6},{playback:playing&&!still,exportHD});}catch{useFallback();sketch(source,pos.sourceTime);}}
  else sketch(source,pos.sourceTime);
@@ -176,7 +176,9 @@ for(const role of ["A","B"]){
 el("saveDialogue").onclick=async()=>{if(archivedFilm||activeMic||micPending||exportAbort||libraryBusy)return;stop();libraryBusy=true;dialogueControls();try{const db=await openDialogueDB();await db.save(currentDialogueKey(),recordings);dialogueDirty=false;el("recordStatus").textContent="Dialog lagret lokalt for denne klipprekkefølgen.";}catch(e){el("recordStatus").textContent="Kunne ikke lagre dialog: "+e.message;}finally{libraryBusy=false;dialogueControls();}};
 el("deleteDialogue").onclick=async()=>{if(activeMic||micPending||exportAbort||libraryBusy)return;if(!window.confirm(archivedFilm?"Slette bare denne arkiverte filmens dialog? Selve filmen og arbeidsprosjektets lyd beholdes.":"Slette den lokalt lagrede dialogen for denne klipprekkefølgen?"))return;stop();libraryBusy=true;dialogueControls();try{const db=await openDialogueDB();await db.remove(currentDialogueKey());dialogueDirty=false;invalidateDialogueReview();for(const role of ["A","B"]){recordTokens[role]++;recordings[role]=null;refreshRecording(role);}el("recordStatus").textContent=archivedFilm?"Arkivert dialog slettet. Arbeidsprosjektets lyd er bevart.":"Lagret dialog slettet.";}catch(e){el("recordStatus").textContent="Kunne ikke slette dialog: "+e.message;}finally{libraryBusy=false;dialogueControls();}};
 el("recordLipSync").onchange=()=>{stop();invalidateDialogueReview();preview(true);};
-window.FilmWorkLipInfo=(t=time)=>lipModule?.recordedFace(recordings,t,el("recordLipSync").checked)||null;
+window.FilmWorkLipInfo=(t=time,frameRate=null)=>lipModule?.recordedFace(recordings,t,el("recordLipSync").checked,frameRate)||null;
+// Diagnostic preview uses the same fixed-frame facial sampling as export.
+window.FilmWorkPreviewFrame=(t,fps=24)=>{if(!cinemaMode||exportAbort||!directorEngine||!Number.isFinite(t)||t<0||t>=m.duration(clips)||fps!==24)throw Error("Invalid frame preview");stop();time=t;preview(true,false,fps);return directorLast;};
 window.FilmWorkRecordedInfo=()=>Object.fromEntries(["A","B"].map(r=>[r,recordings[r]?{name:recordings[r].name,duration:recordings[r].buffer.duration,offset:recordings[r].offset,level:recordings[r].level,mute:recordings[r].mute,phoneCues:recordings[r].phoneTrack?.cues.length||0,phoneMethod:recordings[r].phoneTrack?.method||null}:null]));
 for(const id of ["dialogueSpeech","cinemaDialogue"])el(id).addEventListener("change",()=>{if(!el(id).checked)dialogueVoice?.stop();});
 el("deliverFilm").addEventListener("click",e=>{if(dialogueDirty){e.preventDefault();el("recordDialogue").open=true;el("recordStatus").textContent="Lagre endret dialog lokalt før du leverer filmen.";} });
@@ -198,7 +200,7 @@ el("exportFilm").onclick=async()=>{
   const imported=Object.values(recordings).filter(Boolean);if(imported.length)recordLib=recordLib||await import("./filmwork-director-recorded-dialogue.mjs");
   const total=m.duration(clips);el("exportStatus").textContent=fixed?"Gjengir hvert bilde …":"Tar opp i sanntid …";
   const options={canvas,duration:total,preset,signal:controller.signal,
-   draw(t){time=t;preview(true,preset==="hd");if(directorFailed&&needsDirector())throw Error("Regiscene utilgjengelig");const source=!el("directorScene").hidden?el("directorScene"):!el("scene").hidden?el("scene"):el("fallback");if(preset==="hd"&&(source.width!==1280||source.height!==720))throw Error("HD krever 3D-gjengivelse. Velg prøveoppløsning.");ex.compositeFrame(canvas,source,el("directorCaption").hidden?"":el("directorCaption").textContent);},
+   draw(t){time=t;preview(true,preset==="hd",fixed?quality.fps:null);if(directorFailed&&needsDirector())throw Error("Regiscene utilgjengelig");const source=!el("directorScene").hidden?el("directorScene"):!el("scene").hidden?el("scene"):el("fallback");if(preset==="hd"&&(source.width!==1280||source.height!==720))throw Error("HD krever 3D-gjengivelse. Velg prøveoppløsning.");ex.compositeFrame(canvas,source,el("directorCaption").hidden?"":el("directorCaption").textContent);},
    onProgress:p=>{el("exportStatus").textContent="Eksporterer "+Math.round(p*100)+" % · teksting og lydmiks"+(imported.length?" med importert dialog":"");}};
   let result;
   if(fixed){const encoder=await import("./filmwork-director-frame-export.mjs");result=await encoder.renderFrameMovie({...options,makeAudio:async duration=>{const ctx=new OfflineAudioContext(2,Math.ceil(duration*48000),48000);const fx=sound.createAudio(ctx),voice=imported.length?recordLib.createRecordedDialogue(ctx):null;fx.start(0,duration,mix,null);voice?.start(imported,0,duration,mix.master);try{return await ctx.startRendering();}finally{voice?.dispose();fx.dispose();}}});}

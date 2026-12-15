@@ -33,3 +33,24 @@ export function phonePoseAt(track,t){
  let w=current;if(t-c.start<width)w=mix(left,current,smooth((t-c.start)/width));else if(c.end-t<width)w=mix(current,right,smooth(1-(c.end-t)/width));
  return {id,jaw:w[0],weights:w.slice(1),source:sourceFor(track)};
 }
+
+
+// RC25.5: bounded visual sampling for fixed-frame exports. Exact-time
+// playback, the original alignment and the audio remain unchanged.
+export function framePhonePoseAt(track,t,fps){
+ const base=phonePoseAt(track,t);
+ if(!Number.isInteger(fps)||fps<12||fps>60||!Number.isFinite(t)||t<0||!track?.cues?.length||track.method==="script-estimate-v1")return base;
+ if(base.id==="closed"&&base.weights[2]>=.72)return base;
+ const half=.5/fps,a=track.cues;let lo=0,hi=a.length;
+ while(lo<hi){const m=(lo+hi)>>1;if(a[m].end<t-half)lo=m+1;else hi=m;}
+ let best=null;
+ for(let i=lo;i<a.length&&a[i].start<=t+half;i++){
+  const c=a[i];if(phoneViseme(c.phoneme)!=="closed")continue;
+  const midpoint=(c.start+c.end)/2,distance=Math.abs(midpoint-t);
+  if(distance>half+1e-10)continue;
+  if(!best||distance<best.distance-1e-10)best={c,midpoint,distance};
+ }
+ if(!best)return base;
+ const pose=phonePoseAt(track,best.midpoint);
+ return {...pose,frameContact:{method:"bounded-bilabial-frame-v1",sampleTime:best.midpoint,offset:best.midpoint-t,phoneme:best.c.phoneme,start:best.c.start,end:best.c.end}};
+}

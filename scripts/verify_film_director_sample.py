@@ -254,11 +254,15 @@ with sync_playwright() as p:
             assert closed_cues,"The native sample must exercise at least one bilabial phone"
             seek=page.locator("#seek")
             previous_step=seek.get_attribute("step")
+            def exact_seek(at):
+                # Use the browser's numeric range setter, not Playwright fill.
+                seek.evaluate("(el,t)=>{el.step='any';el.valueAsNumber=t;el.dispatchEvent(new Event('input',{bubbles:true}));}",at)
+                assert abs(float(seek.input_value())-at)<1e-7,at
             try:
                 seek.evaluate("(el)=>el.step='any'")
                 for role,cue in closed_cues:
                     at=(cue["start"]+cue["end"])/2
-                    seek.fill(format(at,".9f"))
+                    exact_seek(at)
                     assert abs(float(seek.input_value())-at)<1e-7,(role,cue)
                     expected=page.evaluate("t=>FilmWorkLipInfo(t)",at)
                     actual=page.evaluate("FilmWorkEditorInfo().directorLast")
@@ -320,11 +324,22 @@ with sync_playwright() as p:
                 # Render actual native cue midpoints and audit the real fixed
                 # exporter grid, separately from arbitrary exact-time seeks.
                 grid=page.evaluate("()=>Array.from({length:336},(_,i)=>FilmWorkLipInfo(i/24))")
-                rows=[]
+                fixed_grid=page.evaluate("()=>Array.from({length:336},(_,i)=>FilmWorkLipInfo(i/24,24))")
+                rows=[];adjustments=[]
+                for i,(before,after) in enumerate(zip(grid,fixed_grid,strict=True)):
+                    for r in ("A","B"):
+                        a=before["visemes"][r];b=after["visemes"][r]
+                        if "frameContact" not in b:
+                            assert a==b,(i,r,a,b)
+                        else:
+                            q=b["frameContact"]
+                            assert b["id"]=="closed" and b["weights"][2]==.8 and abs(q["offset"])<=1/48+1e-9,q
+                            assert a["id"]!="closed" or a["weights"][2]<.72,a
+                            adjustments.append({"frame":i,"role":r,**q})
                 for role,cue in stress_cues:
                     phone=cue["phoneme"].translate(str.maketrans("","","ːˑˈˌ"))
                     at=(cue["start"]+cue["end"])/2
-                    seek.fill(format(at,".9f"))
+                    exact_seek(at)
                     assert abs(float(seek.input_value())-at)<1e-7
                     actual=page.evaluate("FilmWorkEditorInfo().directorLast")
                     active=actual if role=="A" else actual["partner"]
@@ -339,31 +354,43 @@ with sync_playwright() as p:
                     assert listener["viseme"]["contact"]["weights"]==[0,0] and listener["viseme"]["support"]["weights"]==[0,0,0],listener["viseme"]
                     frames=[i for i in range(336) if cue["start"]<=i/24<cue["end"]]
                     strong=[i for i in frames if grid[i]["visemes"][role]["id"]=="closed" and grid[i]["visemes"][role]["weights"][2]>=.72]
+                    def matches_cue(i):
+                        fv=fixed_grid[i]["visemes"][role]
+                        if fv["id"]!="closed" or fv["weights"][2]<.72: return False
+                        detail=fv.get("frameContact")
+                        if detail:
+                            return abs(detail["start"]-cue["start"])<1e-9 and abs(detail["end"]-cue["end"])<1e-9
+                        return cue["start"]<=i/24<cue["end"]
+                    corrected=[i for i in range(336) if matches_cue(i)]
+                    assert not strong or corrected,(role,cue,strong,corrected)
                     frame_check=None
-                    if strong:
-                        i=max(strong,key=lambda i:grid[i]["visemes"][role]["weights"][2])
-                        seek.fill(format(i/24,".9f"))
-                        rendered=page.evaluate("FilmWorkEditorInfo().directorLast")
+                    if corrected:
+                        i=max(corrected,key=lambda i:fixed_grid[i]["visemes"][role]["weights"][2])
+                        rendered=page.evaluate("t=>FilmWorkPreviewFrame(t,24)",i/24)
                         fv=(rendered if role=="A" else rendered["partner"])["viseme"]
                         assert fv["id"]=="closed" and sum(fv["contact"]["weights"])>0,fv
                         assert fv["contact"]["after"]["maxDistance"]<fv["contact"]["before"]["maxDistance"],fv
-                        frame_check={"frame":i,"time":i/24,"contact":fv["contact"]}
+                        assert fv.get("frameContact")==fixed_grid[i]["visemes"][role].get("frameContact"),fv
+                        other=(rendered["partner"] if role=="A" else rendered)["viseme"]
+                        assert other["contact"]["weights"]==[0,0],other
+                        frame_check={"frame":i,"time":i/24,"contact":fv["contact"],"frameContact":fv.get("frameContact")}
                         page.screenshot(path=str(stress_out/f"{role}-{phone}-{len(rows)+1:03d}-frame.png"))
-                    seek.fill(format(at,".9f"))
+                    exact_seek(at)
                     repeat=page.evaluate("FilmWorkEditorInfo().directorLast")
                     rv=(repeat if role=="A" else repeat["partner"])["viseme"]
                     assert rv==v,(role,cue,"non-deterministic contact after seek")
                     page.screenshot(path=str(stress_out/f"{role}-{phone}-{len(rows)+1:03d}-midpoint.png"))
                     rows.append({"role":role,"phone":phone,"cue":cue,"durationMs":(cue["end"]-cue["start"])*1000,
                                  "actor":active["model"],"midpoint":at,"contact":q,"framesInCue":frames,
-                                 "strongFrameIndices":strong,"verifiedFrame":frame_check})
+                                 "strongFrameIndices":strong,"correctedFrameIndices":corrected,"verifiedFrame":frame_check})
                 per_role={role:{"cues":sum(x["role"]==role for x in rows),
                                 "cuesWithFrame":sum(x["role"]==role and bool(x["framesInCue"]) for x in rows),
-                                "cuesWithStrongFrame":sum(x["role"]==role and bool(x["strongFrameIndices"]) for x in rows)}
+                                "cuesWithStrongFrame":sum(x["role"]==role and bool(x["strongFrameIndices"]) for x in rows),
+                                "cuesWithCorrectedFrame":sum(x["role"]==role and bool(x["correctedFrameIndices"]) for x in rows)}
                           for role in ("A","B")}
-                assert all(x["cuesWithStrongFrame"]>0 for x in per_role.values()),per_role
+                assert all(x["cuesWithCorrectedFrame"]>=x["cuesWithStrongFrame"]>0 for x in per_role.values()),per_role
                 (stress_out/"contact-frame-audit.json").write_text(json.dumps({"fps":24,"frames":336,
-                    "coverage":coverage,"perRole":per_role,"cues":rows},ensure_ascii=False,indent=2))
+                    "coverage":coverage,"perRole":per_role,"adjustments":adjustments,"cues":rows},ensure_ascii=False,indent=2))
                 print("PASS native M/B/P stress fixture",json.dumps({"coverage":coverage,"perRole":per_role}),flush=True)
             finally:
                 # The original aligned film tracks were saved before this
