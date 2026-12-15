@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import {lipRimMap,LIP_RIMS} from "../public/filmwork-actor-lip-rims.mjs";
 import {visemeDeltas,VISEME_CHANNELS} from "../public/filmwork-actor-viseme-data.mjs";
 import {detailGarment} from "../public/filmwork-actor-garment-detail.mjs";
 import {independentCollar,collarPaths} from "../public/filmwork-actor-collar.mjs";
@@ -145,6 +146,17 @@ for(const id of ["actor-02","actor-03"]){
  const normalCounts=[];
  for(const values of expression.values){const n=expressionNormalDeltas({...normalInput,values});assert(n.affected>0&&n.max<=.4+1e-9);assert.deepEqual(n,expressionNormalDeltas({...normalInput,values}));for(let i=0;i<pos.count;i++){const v=n.values.subarray(i*3,i*3+3);assert(v.every(Number.isFinite)&&Math.hypot(...v)<=.400001);if(v.some(x=>x!==0))assert(i<=14516&&retainedVertices.has(i));}normalCounts.push(n.affected);}
  assert(expression.values[0].some((v,i)=>i%3===2&&v>0.0001),"Cheek lift requires depth response");
+ const lipUV=accessor(p.attributes.TEXCOORD_0);
+ const lipMap=lipRimMap({count:pos.count,position:(i,k)=>pos.get(i,k),uv:(i,k)=>lipUV.get(i,k),indices:clean.kept});
+ assert.equal(lipMap.method,"verified-source-uv-rims-v1");
+ assert.equal(lipMap.rims.upper.length,25);assert.equal(lipMap.rims.lower.length,15);
+ assert.equal(lipMap.uniqueVertices,38);
+ assert(lipMap.width>.040&&lipMap.width<.05);
+ assert(lipMap.center.distance>0&&lipMap.center.distance<.003);
+ assert(lipMap.maxDistance<.01);
+ assert(lipMap.pairs.every(p=>p.upper.t>=0&&p.upper.t<=1&&p.lower.t>=0&&p.lower.t<=1&&Math.abs(p.upper.p[0]-p.lower.p[0])<1e-7));
+ for(const rim of Object.values(lipMap.rims))for(const point of rim)assert(point.aliases.every(i=>retainedVertices.has(i)));
+ console.log("PASS",id,"verified lip UV rims",JSON.stringify({upper:lipMap.rims.upper.length,lower:lipMap.rims.lower.length,unique:lipMap.uniqueVertices,samples:lipMap.pairs.length,width:lipMap.width,center:lipMap.center.distance,max:lipMap.maxDistance}));
  const cornerInput={count:pos.count,position:(i,k)=>pos.get(i,k),retained:retainedVertices};
  const corners=cornerArticulation(cornerInput);
  assert.equal(corners.values.length,2);assert.deepEqual(corners,cornerArticulation(cornerInput));
