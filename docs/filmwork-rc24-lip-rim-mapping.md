@@ -13,3 +13,18 @@ Independent preflight directly decoded GLB POSITION, TEXCOORD_0 and triangle ind
 Zero path-edge, ordering, UV-range or alias failures in independent preflight. 38 raw boundary edges per actor. Gap measures the source exterior-to-interior UV seam, not necessarily visible opening from every camera angle. No physical lip closure, new morph, changed animation, or rendered visual improvement is claimed in RC24.1.
 
 Next: constrained contact deformation using common lateral sample geometry, preserving coincident aliases and smooth surrounding displacement; verify residual gap, triangle orientation, pose interaction and actual rendered closed speech. The actual regression module has been added to the existing wardrobe CI and the lip module is included in workflow triggers. Full CI pending. No merge or deployment.
+
+## RC24.2 — orientation-guarded contact prototype
+
+CI #156 stopped in the test accessor: missing VEC2 dimension produced a NaN UV byte offset. Corrected in 8032e29118906fdf20114f54a720eb14ac31114a; no source model changes.
+
+Implemented a shared midpoint curve between the two traced UV rims, with identical displacement for all coincident aliases and smooth local falloff. The first unrestricted candidate reduced the maximum measured gap by about 90%, but inverted eight affected triangles on each model. It is rejected. Added a sampled orientation/area guard (64 deformation increments, local bisection at first rejected increment, minimum normal cosine .05, minimum relative doubled triangle area .10). No claim of continuous collision detection.
+
+Executed the actual repository module (verified blob d8171e7c595e72a4743e00ed12173a5c381671a8, export declarations adapted to the isolated JS execution environment) on original GLB positions, UV and indices from revision ce5e7c7b4d8da9a05a4f407fbbcb3ba58ef05528.
+
+| Model | Baseline max gap mm | Unguarded max gap mm | Guarded max gap mm | Guarded center gap mm | Guarded mean gap mm | Guarded weight | Checked triangles | Rejected at guarded weight |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| actor-02 |3.533|0.348|1.160|0.306|0.580|0.732813|684|0|
+| actor-03 |3.496|0.338|1.007|0.242|0.492|0.778236|686|0|
+
+331 candidate vertices per model, 77 coincident lip aliases per model, maximum guarded displacement 1.295 / 1.360 mm. Minimum normal cosine .452 / .302; minimum relative triangle area approximately .100001 on both. These are bind-space sampled results, not physical lip contact or a real-time animation test. The guard limits the deformation before full closure. Further local deformation refinement is required; no runtime morph integration or new film export claimed. Regression added in ce5e7c7b4d8da9a05a4f407fbbcb3ba58ef05528; run #160 queued at review. Production unchanged.
