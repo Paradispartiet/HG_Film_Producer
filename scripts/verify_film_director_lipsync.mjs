@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {analyseDialogue,mouthAt,recordedFace,ENVELOPE_HZ} from "../public/filmwork-director-lipsync.mjs";
+const rate=16000,signal=new Float32Array(rate*2);
+for(let i=rate/2;i<rate;i++)signal[i]=.35*Math.sin(i*2*Math.PI*180/rate);
+const buffer={sampleRate:rate,duration:2,numberOfChannels:1,getChannelData:()=>signal};
+const e=analyseDialogue(buffer);assert.equal(e.values.length,100);assert.equal(e.hz,ENVELOPE_HZ);
+const a={envelope:e,offset:2,level:.8},b={envelope:e,offset:4,level:.8};
+assert.equal(mouthAt(a,1),0);assert.equal(mouthAt(a,2.2),0);assert(mouthAt(a,2.75)>.5);assert.equal(mouthAt(a,3.6),0);assert.equal(mouthAt(a,4),0);
+assert.equal(mouthAt({...a,mute:true},2.75),0);assert.equal(mouthAt({...a,level:0},2.75),0);assert.equal(mouthAt(null,2.75),null);
+assert(recordedFace({A:a,B:b},2.75).A>.5);assert.equal(recordedFace({A:a,B:b},2.75).B,0);
+assert(recordedFace({A:a,B:b},4.75).B>.5);assert.equal(recordedFace({A:a},4.75).A,0);assert.equal(recordedFace({A:a},4.75).B,null);assert.equal(recordedFace({A:a},2.75,false),null);
+assert.deepEqual(analyseDialogue(buffer).values,e.values);
+const silent=analyseDialogue({...buffer,getChannelData:()=>new Float32Array(rate*2)});assert(silent.values.every(x=>x===0));
+const stereo=analyseDialogue({...buffer,numberOfChannels:2,getChannelData:i=>i===0?signal:Float32Array.from(signal,x=>-x)});assert(stereo.values[40]>.5);
+assert.throws(()=>analyseDialogue({...buffer,duration:999}));
+console.log("PASS 50 Hz recorded amplitude curves, silence, role offsets, mute, stereo and deterministic seeking");

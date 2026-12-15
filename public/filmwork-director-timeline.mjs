@@ -1,0 +1,36 @@
+// Pure, deterministic director scene model. Each line is one editable shot.
+import {MOTIONS,targetFor,compileMovement,movementAt} from "./filmwork-director-movement.mjs";
+import {normalizeProps} from "./filmwork-director-scenery.mjs";
+import {normalizeCamera} from "./filmwork-director-camera.mjs";
+import {GESTURES} from "./filmwork-actor-gesture.mjs";
+import {blockingFor} from "./filmwork-actor-direction.mjs";
+export const STORAGE_KEY="filmwork-director-v1";
+export const MAX_LINES=8;
+export const CAMERAS=Object.freeze(["wide","A","B"]);
+const choices=(v,a,f)=>a.includes(v)?v:f;
+const num=(v,lo,hi,f)=>Number.isFinite(Number(v))?Math.min(hi,Math.max(lo,Number(v))):f;
+const str=(v,n)=>typeof v==="string"?v.slice(0,n):"";
+export function normalizeScene(input={}){
+ const src=input&&typeof input==="object"?input:{};
+ const role=(r,f)=>({cast:choices(r?.cast,["actor-01","actor-01-b","actor-01-c","actor-02","actor-03"],f),costume:choices(r?.costume,["default","charcoal","navy","olive","warm"],"default"),direction:choices(r?.direction,["neutral","guarded","curious","uneasy","resolved"],"neutral"),voiceURI:str(r?.voiceURI,300),rate:num(r?.rate,.7,1.4,1),pitch:num(r?.pitch,.7,1.4,1)});
+ const lines=(Array.isArray(src.lines)?src.lines:[]).slice(0,MAX_LINES).map(l=>({role:choices(l?.role,["A","B"],"A"),text:str(l?.text,240),duration:num(l?.duration,2,10,4),camera:choices(l?.camera,CAMERAS,"wide"),cameraSetup:normalizeCamera(l?.cameraSetup,choices(l?.camera,CAMERAS,"wide")),direction:choices(l?.direction,["inherit","neutral","guarded","curious","uneasy","resolved"],"inherit"),gestureA:choices(l?.gestureA,GESTURES.map(g=>g.id),"none"),gestureB:choices(l?.gestureB,GESTURES.map(g=>g.id),"none"),gestureIntensity:num(l?.gestureIntensity,0,1,.7),motion:choices(l?.motion,MOTIONS.map(m=>m.id),"hold"),targetX:targetFor(l?.role==="B"?"B":"A",l?.targetX,l?.targetZ).x,targetZ:targetFor(l?.role==="B"?"B":"A",l?.targetX,l?.targetZ).z}));
+ if(!lines.length)lines.push({role:"A",text:"",duration:4,camera:"wide",cameraSetup:normalizeCamera({},"wide"),direction:"inherit",gestureA:"none",gestureB:"none",gestureIntensity:.7,motion:"hold",targetX:-.65,targetZ:0});
+ return {version:1,title:str(src.title,100)||"Min scene",A:role(src.A,"actor-01"),B:role(src.B,"actor-02"),environment:Math.round(num(src.environment,0,2,0)),blocking:choices(src.blocking,["dialogue","confrontation","distance"],"dialogue"),light:Math.round(num(src.light,0,2,0)),props:normalizeProps(src.props),lines};
+}
+export function defaultScene(){return normalizeScene({title:"Møtet",A:{cast:"actor-01",costume:"navy"},B:{cast:"actor-02",costume:"olive",direction:"curious"},lines:[{role:"A",text:"Jeg trodde ikke du kom.",duration:4,camera:"wide",gestureA:"guarded",gestureB:"listen"},{role:"B",text:"Jeg måtte snakke med deg.",duration:4,camera:"B",cameraSetup:{mode:"follow",lens:50,distance:1.4},motion:"walk",targetX:.65,targetZ:-.65},{role:"A",text:"Hva har skjedd?",duration:3,camera:"A",cameraSetup:{mode:"push",lens:50,distance:1.6,amount:.6},motion:"wave"},{role:"B",text:"Vi har ikke mye tid.",duration:4,camera:"B",gestureA:"listen",gestureB:"emphasis"}]});}
+export function compileScene(input){
+ const scene=normalizeScene(input);let t=0;
+ const slots=scene.lines.map((l,i)=>{const start=t;t+=l.duration;return {...l,id:"line-"+i,start,end:t,...{voiceURI:scene[l.role].voiceURI,rate:scene[l.role].rate,pitch:scene[l.role].pitch}};});
+ return {scene,slots:compileMovement(slots,blockingFor(scene.blocking)),duration:t};
+}
+export function frameAt(compiled,seconds){
+ const t=num(seconds,0,compiled.duration,0),slot=compiled.slots.find(s=>t>=s.start&&t<s.end),last=compiled.slots.at(-1),camera=(slot||last).camera;
+ const speaking=slot?.text.trim()?slot.role:null;
+ const local=slot?t-slot.start:0;
+ const mouth=speaking?Math.min(1,local*6,(slot.end-t)*6)*(.22+.34*Math.abs(Math.sin(local*13))):0;
+ const cue=r=>({id:slot?.["gesture"+r]||"none",local,duration:slot?.duration||0,intensity:slot?.gestureIntensity||0});
+ const cameraSlot=slot||last;
+ return {cameraSetup:cameraSlot.cameraSetup,cameraProgress:slot?local/slot.duration:1,cameraAnchor:movementAt(compiled.slots,cameraSlot.start),gestures:{A:cue("A"),B:cue("B")},movement:movementAt(compiled.slots,t),time:t,slotId:slot?.id||null,camera,speaking,text:speaking?slot.text:"",directionA:slot?.role==="A"&&slot.direction!=="inherit"?slot.direction:compiled.scene.A.direction,directionB:slot?.role==="B"&&slot.direction!=="inherit"?slot.direction:compiled.scene.B.direction,mouthA:speaking==="A"?mouth:0,mouthB:speaking==="B"?mouth:0};
+}
+export function loadScene(storage){try{const raw=storage.getItem(STORAGE_KEY);return raw?normalizeScene(JSON.parse(raw)):defaultScene();}catch{return defaultScene();}}
+export function saveScene(storage,scene){storage.setItem(STORAGE_KEY,JSON.stringify(normalizeScene(scene)));}

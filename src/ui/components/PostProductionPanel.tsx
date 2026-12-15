@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { resolveCraftInstruction } from "../filmCraftLanguage.mjs";
 import { STUDIO_CAREER_POST_PRODUCTION_COPY } from "../../core/studioCareerPostProductionCopy.js";
 import { STUDIO_CAREER_EDITING_APPROACH_IDS } from "../../core/studioCareerEditingApproach.js";
 import { STUDIO_CAREER_DRAMATURGY_IDS, getStudioCareerDramaturgyEffect, type StudioCareerDramaturgyId } from "../../core/studioCareerDramaturgy.js";
@@ -56,6 +57,9 @@ export function PostProductionPanel({
   id
 }: PostProductionPanelProps) {
   const [message, setMessage] = useState("");
+  const [aiText, setAiText] = useState("");
+  const [aiMessage, setAiMessage] = useState("");
+  const [aiProposal, setAiProposal] = useState<{kind:"edit"|"sound"|"music"|"color";id:string;title:string;description:string;cost:number;signature:string}|null>(null);
   // A preview never commits a film; it is valid only for this exact cut and its source evidence.
   const [screeningPreview, setScreeningPreview] = useState<{
     readonly signature: string;
@@ -163,6 +167,22 @@ export function PostProductionPanel({
     return <PostProductionResultPanel projectLabel={projectLabel} result={result} scriptDraftScore={scoreUsed ? scriptDraftScore : undefined} />;
   }
 
+  function suggestPostChoice() {
+    const proposal = resolveCraftInstruction({ mode: "post", text: aiText, postOptions: options });
+    if (proposal.status !== "proposal" || proposal.kind === "script") {
+      setAiProposal(null); setAiMessage("Velg en instruksjon, for eksempel: Bruk naturlige farger."); return;
+    }
+    setAiProposal({...proposal, signature:screeningSignature}); setAiMessage("Forslag klart. Dette er et produksjonsvalg, ikke en redigering av videofilen.");
+  }
+  function applyPostChoice() {
+    if (!aiProposal || aiProposal.signature !== screeningSignature) {
+      setAiProposal(null); setAiMessage("Produksjonsvalgene er endret. Lag et nytt forslag."); return;
+    }
+    const key = {edit:"editDecisionId",sound:"soundDecisionId",music:"musicDecisionId",color:"colorDecisionId"} as const;
+    select(key[aiProposal.kind], aiProposal.id);
+    setAiProposal(null); setAiMessage("Valget er oppdatert. Bruk den ordinære prøvevisningen før du låser filmen.");
+  }
+
   function select(key: keyof PostProductionChoices, value: string) {
     onChange({ ...choices, [key]: value });
     setScreeningPreview(null);
@@ -250,6 +270,14 @@ export function PostProductionPanel({
         )}
         <small>{handoffCopy.limits}</small>
       </section>
+      {language === "nb" && <details className="film-ai-choice" data-ai-workspace="post" style={{minWidth:0, maxWidth:"100%", padding:"0.75rem 0"}}>
+        <summary>Postproduksjon AI</summary>
+        <p>Få forslag til eksisterende klippe-, lyd-, musikk- og fargevalg. AI låser ikke filmen.</p>
+        <label>Instruksjon <select style={{display:"block", width:"100%", maxWidth:"100%", minHeight:44}} value={aiText} onChange={e => { setAiText(e.target.value); setAiProposal(null); setAiMessage(""); }}><option value="">Velg kreativ instruksjon</option>{["Behold lange tagninger","Stram opp andre akt","Bruk montasje","Gjør dialogen tydeligere","Bruk stillhet for spenning","Bruk mindre filmmusikk","Bruk tilbakevendende musikalsk motiv","Bruk naturlige farger","Gi filmen et kaldere urbant uttrykk","Bruk noir-kontrast"].map(instruction => <option key={instruction} value={instruction}>{instruction}</option>)}</select></label>
+        <button type="button" className="secondary-button" onClick={suggestPostChoice}>Foreslå produksjonsvalg</button>
+        <p role="status">{aiMessage}</p>
+        {aiProposal && <><strong>{aiProposal.title}</strong><p>{aiProposal.description}</p><p>Kostnad i spillet: {aiProposal.cost.toLocaleString("nb-NO")} USD (ikke kostnadsforskjell).</p><button type="button" className="secondary-button" onClick={applyPostChoice}>Velg foreslått alternativ</button></>}
+      </details>}
       <EditDecisionPanel onSelect={(id) => select("editDecisionId", id)} options={options.editDecisions} selectedId={choices.editDecisionId} />
       <section className="editing-tradeoff-section">
         <div className="post-section-heading">

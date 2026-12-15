@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {frameSchedule,opusHead,muxWebm} from "../public/filmwork-director-webm.mjs";
+const f=frameSchedule(14);assert.equal(f.length,336);assert.equal(f[0].timestamp,0);assert.equal(f.at(-1).timestamp+f.at(-1).duration,14000000);
+for(let i=1;i<f.length;i++)assert.equal(f[i].timestamp,f[i-1].timestamp+f[i-1].duration);
+assert.equal(frameSchedule(.1).length,3);assert.throws(()=>frameSchedule(61));assert.throws(()=>frameSchedule(0));
+const head=opusHead();assert.equal(head.length,19);assert.equal(head[9],2);assert.equal(new DataView(head.buffer).getUint32(12,true),48000);
+const p={timestamp:0,key:true,data:new Uint8Array([1,2,3])};
+const m=muxWebm({width:480,height:270,fps:24,duration:1,video:[p],audio:[p]});
+assert.deepEqual([...m.slice(0,4)],[26,69,223,163]);assert(m.length>100);
+assert.throws(()=>muxWebm({width:480,height:270,fps:24,duration:1,video:[],audio:[p]}));
+console.log("PASS 336 fixed video timestamps, WebM structure and Opus header");

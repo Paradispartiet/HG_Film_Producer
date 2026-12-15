@@ -1,0 +1,44 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+import {expressionDeltas,expressionWeights,EXPRESSIONS,directedExpression} from "../public/filmwork-actor-expression-data.mjs";
+import {lidDeltas,eyePerformance} from "../public/filmwork-actor-eye-performance.mjs";
+import {eyeGeometry} from "../public/filmwork-actor-eye-data.mjs";
+import {MOUTH_DELTAS} from "../public/filmwork-actor-mouth-transfer-data.mjs";
+import {candidateSurface} from "../public/filmwork-actor-candidate-layers.mjs";
+import {partitionSurface,FABRICS,fabricFor} from "../public/filmwork-actor-wardrobe-data.mjs";
+import {readGlbJson} from "../public/filmwork-actor-assets.mjs";
+assert.equal(FABRICS.length,5);assert.equal(fabricFor("invalid").id,"charcoal");
+for(const id of ["actor-02","actor-03"]){
+ const root=new URL("../public/actors/"+id+"/",import.meta.url),m=JSON.parse(fs.readFileSync(new URL("manifest.json",root)));
+ const bytes=Buffer.concat(m.parts.map(p=>fs.readFileSync(new URL(p.file,root)))),g=readGlbJson(bytes),bin=28+bytes.readUInt32LE(12);
+ const p=g.meshes[0].primitives[0],head=g.skins[0].joints.findIndex(i=>g.nodes[i].name==="head");
+ function accessor(i){const a=g.accessors[i],v=g.bufferViews[a.bufferView],o=bin+(v.byteOffset||0)+(a.byteOffset||0),n={SCALAR:1,VEC3:3,VEC4:4}[a.type],size={5121:1,5123:2,5126:4}[a.componentType];return {count:a.count,get:(i,k=0)=>{const at=o+i*(v.byteStride||n*size)+k*size;return a.componentType===5121?bytes.readUInt8(at):a.componentType===5123?bytes.readUInt16LE(at):bytes.readFloatLE(at);}};}
+ const pos=accessor(p.attributes.POSITION),j=accessor(p.attributes.JOINTS_0),w=accessor(p.attributes.WEIGHTS_0),idx=accessor(p.indices);
+ const result=partitionSurface({vertexCount:pos.count,indexCount:idx.count,positionY:i=>pos.get(i,1),indexAt:i=>idx.get(i),headWeight:i=>{let n=0;for(let k=0;k<4;k++)if(j.get(i,k)===head)n+=w.get(i,k);return n;}});
+ assert.equal(result.counts.reduce((a,b)=>a+b),m.triangles);
+ const before=[],after=[];for(let i=0;i<idx.count;i+=3)before.push([idx.get(i),idx.get(i+1),idx.get(i+2)].join(","));
+ for(const group of result.groups)for(let i=0;i<group.length;i+=3)after.push(group.slice(i,i+3).join(","));
+ assert.deepEqual(after.sort(),before.sort());assert(result.counts[0]<m.triangles*.5);
+ const clean=candidateSurface({id,vertexCount:pos.count,indexCount:idx.count,indexAt:i=>idx.get(i)});
+ assert.deepEqual(clean.info,{sourceTriangles:36972,visibleTriangles:28044,hiddenTriangles:8928,visibleVertices:15316});
+ const visible=partitionSurface({vertexCount:pos.count,indexCount:clean.kept.length,positionY:i=>pos.get(i,1),indexAt:i=>clean.kept[i],headWeight:i=>{let n=0;for(let k=0;k<4;k++)if(j.get(i,k)===head)n+=w.get(i,k);return n;}});
+ const eyes=eyeGeometry(clean.kept,(i,k)=>pos.get(i,k));assert.deepEqual(eyes.counts,[140,140]);assert.equal(eyes.eyes.length,840);assert.equal(eyes.body.length/3,27764);
+ for(const e of eyes.centers){assert(Math.abs(e.center[0])>.028&&Math.abs(e.center[0])<.030);assert(e.radius.every(r=>r>.014&&r<.016));}
+ const lid=lidDeltas({count:pos.count,position:(i,k)=>pos.get(i,k),centers:eyes.centers});assert.equal(lid.affected,id==="actor-02"?1060:1058);assert.equal(lid.lash,250);assert(lid.max<=.011);for(let i=17001;i<=17160;i++)assert.equal(lid.position[i*3+1],0);
+ const retainedVertices=new Set(clean.kept);
+ const expression=expressionDeltas({count:pos.count,position:(i,k)=>pos.get(i,k),centers:eyes.centers,retained:retainedVertices});
+ assert.equal(expression.values.length,4);for(let k=0;k<4;k++){assert(expression.affected[k]>0);assert(expression.max[k]<.006);for(let i=0;i<pos.count;i++){const a=expression.values[k].subarray(i*3,i*3+3);assert(a.every(Number.isFinite));if(a.some(v=>v!==0))assert(i<=14516&&retainedVertices.has(i));}}
+ console.log("PASS",id,"expression vertices",expression.affected);for(let i=0;i<pos.count;i++)if(lid.position[i*3+1])assert(retainedVertices.has(i));
+ assert.equal(MOUTH_DELTAS.length,104);for(const [i] of MOUTH_DELTAS)assert(retainedVertices.has(i),id+" missing morph vertex "+i);
+ assert.equal(visible.counts.reduce((a,b)=>a+b),28044);assert.equal(clean.hidden.length,8928*3);
+ // Every retained triangle preserves original indices, winding and morph correspondence.
+ const keys=[];for(let i=0;i<clean.kept.length;i+=3)keys.push(clean.kept.slice(i,i+3).join(","));for(let i=0;i<clean.hidden.length;i+=3)keys.push(clean.hidden.slice(i,i+3).join(","));assert.deepEqual(keys.sort(),before.sort());
+ console.log("PASS",id,"skin/top/trousers/shoes",visible.counts,"hidden helper triangles",clean.info.hiddenTriangles);
+}
+
+for(let i=0;i<1200;i++){const a=eyePerformance({seconds:i/24,role:"A"}),b=eyePerformance({seconds:i/24,role:"B"});assert(a.blink>=0&&a.blink<=1&&Math.abs(a.yaw)<=.19&&Math.abs(a.pitch)<=.13);assert.deepEqual(a,eyePerformance({seconds:i/24,role:"A"}));assert(Number.isFinite(b.blink));}
+assert.deepEqual(eyePerformance({seconds:1.5,animate:false}),{yaw:0,pitch:0,blink:0});assert(eyePerformance({seconds:1.5}).blink>.99);assert.notDeepEqual(eyePerformance({seconds:1.5,role:"B"}),eyePerformance({seconds:1.5}));console.log("PASS deterministic independent gaze and blink scheduling");
+
+assert.equal(Object.keys(EXPRESSIONS).length,7);
+for(const name of Object.keys(EXPRESSIONS)){assert.deepEqual(expressionWeights(name,0),[0,0,0,0]);assert.deepEqual(expressionWeights(name,.5),expressionWeights(name,1).map(v=>v*.5));}
+assert.deepEqual(expressionWeights("unknown",1),[0,0,0,0]);assert.deepEqual(expressionWeights("smile",2),expressionWeights("smile",1));assert.deepEqual(expressionWeights("fear",NaN),[0,0,0,0]);assert.deepEqual(directedExpression("uneasy"),["fear",.55]);console.log("PASS independent bounded expression presets");

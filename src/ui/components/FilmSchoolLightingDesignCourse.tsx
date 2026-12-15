@@ -53,6 +53,12 @@ export function FilmSchoolLightingDesignCourse({
   scenarios,
 }: FilmSchoolLightingDesignCourseProps) {
   const [language] = useFilmWorkLanguage();
+  const pilotCopy = {
+    nb: { play: "Spill lysoppdraget", note: "Spillbar pilot · norsk · endrer ikke kursprogresjonen" },
+    en: { play: "Play the lighting mission", note: "Playable pilot · Norwegian · does not change course progress" },
+    fr: { play: "Jouer la mission lumière", note: "Prototype jouable · norvégien · sans effet sur la progression" },
+    pt: { play: "Jogar a missão de iluminação", note: "Protótipo jogável · norueguês · não altera o progresso do curso" },
+  }[language];
   const chrome = FILM_SCHOOL_COURSE_CHROME[language];
   const surface = FILM_SCHOOL_COURSE_SURFACE_COPY[language].lightingDesign;
   const stageLabels = chrome.stage;
@@ -180,6 +186,8 @@ export function FilmSchoolLightingDesignCourse({
           <div>
             <span className="filmverket-kicker">Film School · {chrome.foundation} · 4/5</span>
             <h1>{surface.titleLead} <em>{surface.titleEmphasis}</em></h1>
+            <a className="school-lighting-pilot-launch" href={`${import.meta.env.BASE_URL}lighting-game.html`}>{pilotCopy.play} <span aria-hidden="true">›</span></a>
+            <p className="school-lighting-pilot-note">{pilotCopy.note}</p>
             <p>{surface.heroIntro}</p>
           </div>
           <aside>

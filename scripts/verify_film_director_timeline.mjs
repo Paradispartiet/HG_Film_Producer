@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {defaultScene,normalizeScene,compileScene,frameAt,loadScene,saveScene,MAX_LINES} from "../public/filmwork-director-timeline.mjs";
+const c=compileScene(defaultScene());assert.equal(c.duration,15);assert.equal(c.slots.length,4);assert.equal(frameAt(c,4.4).movement.B.motion,"walk");assert(frameAt(c,4.4).movement.B.z<-.08);
+assert.equal(frameAt(c,0).camera,"wide");assert.equal(frameAt(c,4).speaking,"B");assert.equal(frameAt(c,8).camera,"A");assert.equal(frameAt(c,15).speaking,null);
+assert(frameAt(c,4.4).mouthB>0);assert.equal(frameAt(c,4.4).mouthA,0);assert.equal(frameAt(c,-1).time,0);assert.equal(frameAt(c,999).time,15);
+const bad=normalizeScene({A:{cast:"bad"},lines:Array.from({length:20},()=>({role:"bad",text:"x".repeat(400),duration:99,camera:"bad"}))});assert.equal(bad.lines.length,MAX_LINES);assert.equal(bad.lines[0].text.length,240);assert.equal(bad.lines[0].duration,10);assert.equal(bad.A.cast,"actor-01");
+const x=compileScene({lines:[{role:"A",text:"En",duration:2},{role:"A",text:"To",duration:2,direction:"guarded"}]});assert.equal(frameAt(x,2).slotId,"line-1");assert.equal(frameAt(x,2).directionA,"guarded");
+const store=new Map(),storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};saveScene(storage,c.scene);assert.equal(JSON.stringify(loadScene(storage)),JSON.stringify(c.scene));
+const moving=compileScene({lines:[{role:"A",duration:4,motion:"walk",targetX:-1,targetZ:-.8},{role:"B",duration:4,motion:"run",targetX:1,targetZ:.3},{role:"A",duration:3,motion:"wave"}]});
+assert.equal(frameAt(moving,0).movement.A.motion,"walk");assert(frameAt(moving,.5).movement.A.z<0);assert.equal(frameAt(moving,4).movement.A.z,-.8);assert.equal(frameAt(moving,4).movement.B.motion,"run");assert.equal(frameAt(moving,8).movement.B.z,.3);assert.equal(frameAt(moving,8).movement.A.motion,"wave");assert.equal(frameAt(moving,11).movement.A.motion,"hold");assert.deepEqual(frameAt(moving,.5),frameAt(moving,.5));
+const bounded=compileScene({lines:[{role:"A",motion:"walk",targetX:999,targetZ:999,duration:4}]});assert.equal(frameAt(bounded,4).movement.A.x,-.35);assert.equal(frameAt(bounded,4).movement.A.z,.4);
+const g=compileScene({lines:[{role:"A",duration:4,gestureA:"nervous",gestureB:"listen",gestureIntensity:.8},{role:"B",duration:4,gestureA:"bogus",gestureB:"anger",gestureIntensity:99}]});assert.equal(frameAt(g,1).gestures.A.id,"nervous");assert.equal(frameAt(g,1).gestures.B.id,"listen");assert.equal(frameAt(g,4).gestures.A.id,"none");assert.equal(frameAt(g,5).gestures.B.intensity,1);assert.equal(frameAt(g,8).gestures.B.id,"none");
+assert.equal(frameAt(c,8).cameraSetup.mode,"push");assert.equal(frameAt(c,9.5).cameraProgress,.5);assert.equal(frameAt(c,15).cameraProgress,1);assert.equal(frameAt(c,4.4).cameraAnchor.B.z,-.08);
+const dressed=normalizeScene({props:[{type:"lamp",lit:true,x:.8}],lines:[]});assert.equal(dressed.props.length,1);assert.equal(dressed.props[0].lit,true);saveScene(storage,dressed);assert.deepEqual(loadScene(storage).props,dressed.props);
+assert.equal(frameAt(moving,0).movement.A.blend,0);assert(frameAt(moving,.3).movement.A.blend>.9);assert.equal(frameAt(moving,4).movement.A.speed,0);assert.equal(frameAt(moving,11).movement.A.blend,0);
+console.log("PASS director timeline, camera cuts, limits, repeat roles and saved scene");
