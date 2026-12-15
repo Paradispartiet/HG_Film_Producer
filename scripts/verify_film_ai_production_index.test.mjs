@@ -211,3 +211,56 @@ test("simultaneous status changes in same revision accept only first displayed v
 test("status change without displayed event count fails closed, refreshed no-op remains no-op",()=>{const x=followFixture();x.start();const row=x.report(),req={projectId:x.p.id,revision:1,followupKey:row.key,status:"in-progress"};const before=x.f.storage.getItem(PROJECT_INDEX_KEY);assert.throws(()=>x.i.changeFollowup(req),/Åpne revisjonsplanen på nytt/);assert.equal(x.i.changeFollowup({...req,expectedEventCount:row.events.length}).status,"no-change");assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),before);});
 
 test("outdated checkpoint for either followup action reports typed conflict without writes",()=>{const x=followFixture();x.start();const row=x.report();x.f.timeline("take-test-a",4);assert.equal(x.i.checkpoint(x.p.id,1).status,"recorded");const before=x.f.storage.getItem(PROJECT_INDEX_KEY);assert.throws(()=>x.i.changeFollowup({projectId:x.p.id,revision:1,followupKey:row.key,status:"ready-for-review",expectedEventCount:row.events.length}),{code:"STALE_REVIEW",message:/Kontrollpunktet er ikke lenger gjeldende/});assert.throws(()=>x.i.startFollowup({projectId:x.p.id,revision:1,taskId:row.currentTaskIds[0]}),{code:"STALE_REVIEW",message:/Kontrollpunktet er ikke lenger gjeldende/});assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),before);});
+
+import {buildProductionConnections} from "../public/filmwork-ai-production-connections.mjs";
+function connectionFixture(){
+ const f=fixture(),scene=captureScene({...f.scene,lines:[
+ {...f.scene.lines[0],role:"A",text:"Jeg har bestemt meg.",duration:3,direction:"resolved",camera:"A"},
+ {...f.scene.lines[0],role:"B",text:"Hva skal vi gjøre?",duration:4,direction:"uneasy",camera:"wide"}
+ ]});
+ takesModel.saveDirector(f.storage,"take-cross",scene);
+ f.timeline("take-cross",7);
+ return {f,p:f.index().create("Dramaturgi")};
+}
+test("cross-disciplinary review links immutable dialogue to actual full timeline",()=>{
+ const {p}=connectionFixture(),r=buildProductionConnections(p);
+ assert.equal(r.status,"reviewed");assert.equal(r.rows.length,2);
+ assert.deepEqual(r.rows.map(x=>[x.filmStart,x.filmEnd,x.kind]),[[0,3,"explicit-decision"],[3,7,"question"]]);
+ assert.equal(r.rows[0].settings.direction,"resolved");assert.equal(r.rows[0].settings.camera,"A");
+ assert.deepEqual(r.rows[0].questions.map(q=>q.area),["dramaturgy","director","camera","lighting","editing","sound"]);
+ assert.equal(r.script,"not-linked");assert.equal(r.recordedDialogue,"not-inspected");assert.equal(r.releaseReadiness,"not-assessed");
+});
+test("trimmed dialogue cue is excluded, subsequent complete cue uses film time",()=>{
+ const {p}=connectionFixture(),s=p.revisions[0].snapshot;s.clips[0].start=1;s.duration=6;
+ const r=buildProductionConnections(p);assert.equal(r.partialCues,1);assert.equal(r.rows.length,1);assert.equal(r.rows[0].filmStart,2);assert.equal(r.rows[0].filmEnd,6);
+});
+test("reordered clips and repeat occurrences use edited timeline offsets",()=>{
+ const {p}=connectionFixture(),s=p.revisions[0].snapshot;
+ s.clips=[{id:"b",source:"take-cross",start:3,end:7},{id:"a",source:"take-cross",start:0,end:3},{id:"c",source:"take-cross",start:0,end:3}];s.duration=10;
+ assert.deepEqual(buildProductionConnections(p).rows.map(x=>[x.clipId,x.filmStart,x.filmEnd]),[["b",0,4],["a",4,7],["c",7,10]]);
+});
+test("legacy missing source stamp is not dialogue evidence",()=>{
+ const {p}=connectionFixture();delete p.revisions[0].snapshot.sources[0].contentStamp;
+ const r=buildProductionConnections(p);assert.equal(r.status,"missing");assert.equal(r.rows.length,0);
+});
+test("mismatched source identity cannot supply dialogue",()=>{
+ const {p}=connectionFixture(),s=p.revisions[0].snapshot.sources[0],stamp=JSON.parse(s.contentStamp);stamp.id="take-other";s.contentStamp=JSON.stringify(stamp);
+ assert.equal(buildProductionConnections(p).status,"missing");
+});
+test("invalid or duplicate timeline fails closed",()=>{
+ const {p}=connectionFixture(),s=p.revisions[0].snapshot;s.clips.push({...s.clips[0]});s.duration=14;
+ assert.equal(buildProductionConnections(p).status,"invalid-timeline");assert.equal(buildProductionConnections(p).rows.length,0);
+});
+test("stock segment is not counted as reviewed dialogue",()=>{
+ const {p}=connectionFixture(),s=p.revisions[0].snapshot;s.stockIds.push("wide");s.clips.unshift({id:"stock",source:"wide",start:0,end:2});s.duration=9;
+ const r=buildProductionConnections(p);assert.equal(r.status,"partial");assert.deepEqual(r.coverage,{totalClips:2,reviewedClips:1});assert.equal(r.rows[0].filmStart,2);
+});
+test("cross review reads saved revision and leaves project and storage unchanged",()=>{
+ const {f,p}=connectionFixture(),before=JSON.stringify(p),stored=f.storage.getItem(PROJECT_INDEX_KEY),originals=f.originals();
+ const r=buildProductionConnections(p);assert.deepEqual(buildProductionConnections(p),r);assert.equal(JSON.stringify(p),before);assert.equal(f.storage.getItem(PROJECT_INDEX_KEY),stored);assert.deepEqual(f.originals(),originals);
+});
+test("empty source coverage is missing rather than reviewed",()=>{
+ const {p}=connectionFixture(),s=p.revisions[0].snapshot;s.sources=[];s.takeReviews=[];s.clips=[];s.duration=0;
+ const r=buildProductionRevisionPlan(p);for(const a of ["director","camera","lighting"])assert.equal(r.coverage[a],"missing");
+ assert.equal(buildProductionConnections(p).status,"missing");
+});
