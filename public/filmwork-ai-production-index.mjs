@@ -1,3 +1,4 @@
+import {buildProductionConnections} from "./filmwork-ai-production-connections.mjs";
 import {buildProductionOverview} from "./filmwork-ai-production-overview.mjs";
 import {validateFollowups,startProductionFollowup,changeProductionFollowup,productionFollowupReport} from "./filmwork-ai-production-followup.mjs";
 import {resolveProductionTask} from "./filmwork-ai-production-task.mjs";
@@ -131,6 +132,16 @@ export function mountProductionIndex({host,index,link=href=>href}){
    }
    result.append(box);
   }
+  const cross=buildProductionConnections(p,r.revision);
+  result.append(el("h3","Dramaturgi og filmatiske virkemidler"),el("p",cross.coverage.reviewedClips+" av "+cross.coverage.totalClips+" klipp med analyserbare lagrede regiscener."));
+  if(!cross.rows.length)result.append(el("p","Ingen hele, eksplisitte replikkmarkører funnet i den klippede tidslinjen."));
+  for(const row of cross.rows){
+   const box=el("section");box.append(el("h4",row.filmStart+"–"+row.filmEnd+" s · "+row.label+" · Rolle "+row.role),el("p",row.quote),el("p","Regi: "+(row.settings.direction??"ukjent")+" · Kamera: "+(row.settings.camera??"ukjent")+" · Objektiv: "+(row.settings.lens??"ukjent")+" · Eksponering: "+(row.settings.exposure??"ukjent")));
+   for(const q of row.questions)box.append(el("p",({dramaturgy:"Dramaturgi",director:"Regi",camera:"Kamera",lighting:"Lys",editing:"Klipp",sound:"Lyd"}[q.area]||q.area)+": "+q.text));
+   result.append(box);
+  }
+  if(cross.partialCues)result.append(el("p",cross.partialCues+" delvis klippede replikkmarkører utelatt."));
+  for(const l of cross.limitations)result.append(el("p",l));
   for(const l of r.limitations)result.append(el("p",l));
  }
  function showOverview(id){
