@@ -1,5 +1,6 @@
 // Cross-disciplinary questions tied to immutable saved source recipes and the edited timeline.
 // This is metadata analysis, never an assessment of rendered pictures or recorded dialogue.
+import {buildCharacterTimeline} from "./filmwork-ai-character-timeline.mjs";
 import {reviewDialogueDramaturgy} from "./aha-film-ai/film-dialogue-dramaturgy.mjs";
 const validId=v=>typeof v==="string"&&v.length>0&&v.length<=128;
 const between=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b;
@@ -24,11 +25,12 @@ export function buildProductionConnections(project,revision=project?.revisions?.
  const base={project:project.id,revision,readOnly:true,method:"saved-recipe-dialogue-timeline",script:"not-linked",renderedMedia:"not-inspected",recordedDialogue:"not-inspected",releaseReadiness:"not-assessed"};
  const limitations=["Norske eksplisitte replikkmarkører, ikke en språkmodell eller bekreftet undertekst.","Hele innstillingssegmenter beskriver planlagte replikker, ikke bekreftet talt lyd.","Lyd- og lysinnstillinger er ikke målinger av den ferdige filmen."];
  const clips=snapshot.clips,seen=new Set();
- if(clips.some(c=>{if(!validId(c?.id)||seen.has(c.id)||!validId(c.source)||duplicates.has(c.source))return true;seen.add(c.id);const s=catalog.get(c.source);return !s||!between(s.duration,.5,480)||!between(c.start,0,s.duration)||!between(c.end,0,s.duration)||c.end-c.start<.5;})||!near(clips.reduce((n,c)=>n+c.end-c.start,0),snapshot.duration))return {...base,status:"invalid-timeline",coverage:{totalClips:clips.length,reviewedClips:0},rows:[],limitations};
+ if(clips.some(c=>{if(!validId(c?.id)||seen.has(c.id)||!validId(c.source)||duplicates.has(c.source))return true;seen.add(c.id);const s=catalog.get(c.source);return !s||!between(s.duration,.5,480)||!between(c.start,0,s.duration)||!between(c.end,0,s.duration)||c.end-c.start<.5;})||!near(clips.reduce((n,c)=>n+c.end-c.start,0),snapshot.duration))return {...base,status:"invalid-timeline",coverage:{totalClips:clips.length,reviewedClips:0},rows:[],character:buildCharacterTimeline([]),limitations};
  let offset=0,reviewedClips=0,partialCues=0;
- const rows=[];
+ const rows=[],segments=[];
  for(const c of clips){
   const {source}=catalog.get(c.source);
+  segments.push({source,takeId:c.source,clipId:c.id,start:c.start,end:c.end,offset});
   if(source){
    reviewedClips++;
    for(const beat of source.review.beats){
@@ -54,5 +56,5 @@ export function buildProductionConnections(project,revision=project?.revisions?.
   }
   offset+=c.end-c.start;
  }
- return {...base,status:!reviewedClips?"missing":reviewedClips===clips.length?"reviewed":"partial",coverage:{totalClips:clips.length,reviewedClips},partialCues,rows,limitations};
+ return {...base,status:!reviewedClips?"missing":reviewedClips===clips.length?"reviewed":"partial",coverage:{totalClips:clips.length,reviewedClips},partialCues,rows,character:buildCharacterTimeline(segments),limitations};
 }
