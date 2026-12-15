@@ -30,7 +30,7 @@ for(const id of ["actor-02","actor-03"]){
   assert.deepEqual(headChannels,["rotation","scale","translation"],id+" "+clip.name+" head tracks");
  }
 
- function accessor(i){const a=g.accessors[i],v=g.bufferViews[a.bufferView],o=bin+(v.byteOffset||0)+(a.byteOffset||0),n={SCALAR:1,VEC3:3,VEC4:4}[a.type],size={5121:1,5123:2,5126:4}[a.componentType];return {count:a.count,get:(i,k=0)=>{const at=o+i*(v.byteStride||n*size)+k*size;return a.componentType===5121?bytes.readUInt8(at):a.componentType===5123?bytes.readUInt16LE(at):bytes.readFloatLE(at);}};}
+ function accessor(i){const a=g.accessors[i],v=g.bufferViews[a.bufferView],o=bin+(v.byteOffset||0)+(a.byteOffset||0),n={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type],size={5121:1,5123:2,5126:4}[a.componentType];return {count:a.count,get:(i,k=0)=>{const at=o+i*(v.byteStride||n*size)+k*size;return a.componentType===5121?bytes.readUInt8(at):a.componentType===5123?bytes.readUInt16LE(at):bytes.readFloatLE(at);}};}
  const pos=accessor(p.attributes.POSITION),j=accessor(p.attributes.JOINTS_0),w=accessor(p.attributes.WEIGHTS_0),idx=accessor(p.indices);
  const result=partitionSurface({vertexCount:pos.count,indexCount:idx.count,positionY:i=>pos.get(i,1),indexAt:i=>idx.get(i),headWeight:i=>{let n=0;for(let k=0;k<4;k++)if(j.get(i,k)===head)n+=w.get(i,k);return n;}});
  assert.equal(result.counts.reduce((a,b)=>a+b),m.triangles);
