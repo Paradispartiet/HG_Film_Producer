@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import {lipRimMap,LIP_RIMS} from "../public/filmwork-actor-lip-rims.mjs";
+import {lipRimMap,LIP_RIMS,guardedLipContact,measureLipContact} from "../public/filmwork-actor-lip-rims.mjs";
 import {visemeDeltas,VISEME_CHANNELS} from "../public/filmwork-actor-viseme-data.mjs";
 import {detailGarment} from "../public/filmwork-actor-garment-detail.mjs";
 import {independentCollar,collarPaths} from "../public/filmwork-actor-collar.mjs";
@@ -157,6 +157,22 @@ for(const id of ["actor-02","actor-03"]){
  assert(lipMap.pairs.every(p=>p.upper.t>=0&&p.upper.t<=1&&p.lower.t>=0&&p.lower.t<=1&&Math.abs(p.upper.p[0]-p.lower.p[0])<1e-7));
  for(const rim of Object.values(lipMap.rims))for(const point of rim)assert(point.aliases.every(i=>retainedVertices.has(i)));
  console.log("PASS",id,"verified lip UV rims",JSON.stringify({upper:lipMap.rims.upper.length,lower:lipMap.rims.lower.length,unique:lipMap.uniqueVertices,samples:lipMap.pairs.length,width:lipMap.width,center:lipMap.center.distance,max:lipMap.maxDistance}));
+ const contact=guardedLipContact({count:pos.count,position:(i,k)=>pos.get(i,k),retained:retainedVertices,map:lipMap,indices:clean.kept});
+ assert.equal(contact.method,"orientation-guarded-contact-v1");
+ assert.equal(contact.aliases,77);
+ assert(contact.weight>0&&contact.weight<=1&&contact.checkedTriangles>500);
+ assert(contact.guarded.rejected===0&&contact.guarded.minCos>=.05&&contact.guarded.minAreaRatio>=.10);
+ assert(contact.candidate.maxDistance<contact.before.maxDistance*.15);
+ assert(contact.after.maxDistance<contact.before.maxDistance);
+ assert(contact.max<=.005&&contact.values.every(Number.isFinite));
+ for(let i=0;i<pos.count;i++){
+  assert(contact.values[i*3]===0);
+  if(contact.values[i*3+1]||contact.values[i*3+2])assert(i<=14516&&retainedVertices.has(i));
+ }
+ for(const rim of Object.values(lipMap.rims))for(const p of rim)for(const alias of p.aliases)
+  assert.deepEqual(contact.values.slice(alias*3,alias*3+3),contact.values.slice(p.i*3,p.i*3+3));
+ assert.deepEqual(measureLipContact(lipMap,(i,k)=>pos.get(i,k),contact.values,0),contact.before);
+ console.log("PASS",id,"guarded lip contact",JSON.stringify({weight:contact.weight,affected:contact.affected,checkedTriangles:contact.checkedTriangles,unguarded:contact.unguarded,guarded:contact.guarded,before:contact.before,candidate:contact.candidate,after:contact.after}));
  const cornerInput={count:pos.count,position:(i,k)=>pos.get(i,k),retained:retainedVertices};
  const corners=cornerArticulation(cornerInput);
  assert.equal(corners.values.length,2);assert.deepEqual(corners,cornerArticulation(cornerInput));
