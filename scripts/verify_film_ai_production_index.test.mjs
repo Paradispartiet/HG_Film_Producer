@@ -264,3 +264,59 @@ test("empty source coverage is missing rather than reviewed",()=>{
  const r=buildProductionRevisionPlan(p);for(const a of ["director","camera","lighting"])assert.equal(r.coverage[a],"missing");
  assert.equal(buildProductionConnections(p).status,"missing");
 });
+
+function characterFixture(){
+ const f=fixture(),scene=captureScene({...f.scene,lines:[
+ ["A","Jeg vil dra."],["B","Jeg vil ikke dra."],["A","Jeg vil ikke dra."],["B","Hvorfor?"],["A","Jeg vil ikke svare."]
+ ].map(([role,text])=>({...f.scene.lines[0],role,text,duration:2}))});
+ takesModel.saveDirector(f.storage,"take-characters",scene);
+ takesModel.saveDirector(f.storage,"take-other-characters",scene);
+ f.timeline("take-characters",10);
+ return {f,p:f.index().create("Karakterer")};
+}
+const characterReport=p=>buildProductionConnections(p).character;
+test("character timeline reports literal goals, opposing statements, changed statement and alternative subtext",()=>{
+ const {p}=characterFixture(),r=characterReport(p);
+ assert.equal(r.completeLines,5);assert.equal(r.declarations.length,4);
+ assert.deepEqual(r.events.map(e=>e.kind),["opposing-statements","changed-statement","question-followed-by-refusal"]);
+ assert.deepEqual(r.events.map(e=>e.evidence.map(x=>x.filmStart)),[[0,2],[0,4],[6,8]]);
+ assert.equal(r.events[2].alternatives.length,2);assert.ok(r.events.every(e=>e.certainty==="possible"&&e.requiresHumanReview));assert.equal(r.readOnly,true);
+});
+test("seamless cut between complete dialogue turns preserves same-take character evidence",()=>{
+ const {p}=characterFixture(),s=p.revisions[0].snapshot;
+ s.clips=[{id:"a",source:"take-characters",start:0,end:2},{id:"b",source:"take-characters",start:2,end:4}];s.duration=4;
+ const r=characterReport(p);assert.equal(r.events.length,1);assert.equal(r.events[0].kind,"opposing-statements");assert.deepEqual(r.events[0].evidence.map(x=>x.clipId),["a","b"]);
+});
+test("partial intervening line breaks character evidence and does not invent complete statement",()=>{
+ const {p}=characterFixture(),s=p.revisions[0].snapshot;
+ s.clips=[{id:"a",source:"take-characters",start:0,end:3},{id:"b",source:"take-characters",start:4,end:6}];s.duration=5;
+ const r=characterReport(p);assert.equal(r.partialLines,1);assert.equal(r.declarations.length,2);assert.equal(r.events.length,0);
+});
+test("character identity cannot be inferred from same role or identical text in another take",()=>{
+ const {f}=characterFixture();f.put("filmwork-editing-pilot-v1",[{id:"a",source:"take-characters",start:0,end:2},{id:"b",source:"take-other-characters",start:2,end:4}]);
+ const p=f.index().create("Separate roller"),r=characterReport(p);
+ assert.equal(r.declarations.length,2);assert.equal(r.events.length,0);assert.equal(r.identityScope,"same-source-take-only");
+});
+test("stock cut breaks character continuity even when returning to same source",()=>{
+ const {p}=characterFixture(),s=p.revisions[0].snapshot;s.stockIds.push("wide");
+ s.clips=[{id:"a",source:"take-characters",start:0,end:2},{id:"stock",source:"wide",start:0,end:2},{id:"b",source:"take-characters",start:4,end:6}];s.duration=6;
+ assert.equal(characterReport(p).events.length,0);
+});
+test("character change uses edited order instead of original take order",()=>{
+ const {p}=characterFixture(),s=p.revisions[0].snapshot;
+ s.clips=[{id:"reverse-first",source:"take-characters",start:4,end:6},{id:"reverse-second",source:"take-characters",start:0,end:2}];s.duration=4;
+ const r=characterReport(p);assert.equal(r.events.length,1);assert.equal(r.events[0].kind,"changed-statement");assert.deepEqual(r.events[0].evidence.map(e=>e.shot),[3,1]);assert.deepEqual(r.declarations.map(e=>e.polarity),["against","for"]);
+});
+test("repeated identical declaration does not create a fictional character change",()=>{
+ const {p}=characterFixture(),s=p.revisions[0].snapshot;s.clips=[{id:"a",source:"take-characters",start:0,end:2},{id:"repeat",source:"take-characters",start:0,end:2}];s.duration=4;
+ const r=characterReport(p);assert.equal(r.declarations.length,2);assert.equal(r.events.length,0);
+});
+test("missing evidence and invalid timeline cannot claim character observations",()=>{
+ const {p}=characterFixture(),s=p.revisions[0].snapshot;delete s.sources[0].contentStamp;
+ assert.equal(characterReport(p).completeLines,0);assert.equal(characterReport(p).events.length,0);
+ s.duration=123;assert.equal(buildProductionConnections(p).status,"invalid-timeline");assert.equal(characterReport(p).declarations.length,0);
+});
+test("character analysis does not change stored revision or task IDs",()=>{
+ const {f,p}=characterFixture(),before=JSON.stringify(p),raw=f.storage.getItem(PROJECT_INDEX_KEY),originals=f.originals(),plan=buildProductionRevisionPlan(p);
+ assert.deepEqual(characterReport(p),characterReport(p));assert.equal(JSON.stringify(p),before);assert.equal(f.storage.getItem(PROJECT_INDEX_KEY),raw);assert.deepEqual(f.originals(),originals);assert.deepEqual(buildProductionRevisionPlan(p),plan);
+});
