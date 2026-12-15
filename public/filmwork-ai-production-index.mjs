@@ -80,6 +80,7 @@ export function createProductionIndex({storage,readSnapshot,makeId,now=()=>new D
   const s=read(),p=s.data.projects.find(x=>x.id===projectId),prior=p?.revisions.at(-1);
   if(!prior||!Number.isSafeInteger(revision)||prior.number!==revision){const e=Error("Kontrollpunktet er ikke lenger gjeldende.");e.code="STALE_CHARACTER_LINKS";throw e;}
   if(!Array.isArray(links))throw Error("Velg eksplisitte karakterkoblinger.");
+  if(buildProductionConnections(p,revision).status==="invalid-timeline")throw Error("Ugyldig tidslinje. Karakterkoblingene ble ikke endret.");
   const characterLinks=validateCharacterLinks(prior.snapshot,links),old=validateCharacterLinks(prior.snapshot,prior.characterLinks);
   if(same(characterLinks,old))return {status:"no-change",project:clone(p)};
   if(p.revisions.length>=20)throw Error("Maksimalt 20 kontrollpunkter.");
@@ -168,7 +169,8 @@ export function mountProductionIndex({host,index,link=href=>href}){
   for(const l of character.limitations)result.append(el("p",l));
   const arcs=cross.arcs;
   result.append(el("h3","Karakterforløp på tvers av opptak"),el("p",arcs.coverage.linkedRoles+" av "+arcs.coverage.eligibleRoles+" roller har brukergodkjent karakter-ID. Bruk samme ID for samme karakter i ulike opptak. Tomt felt betyr ukjent."));
-  if(arcs.eligible.length){
+  if(cross.status==="invalid-timeline")result.append(el("p","Ugyldig tidslinje. Karakterkoblingene kan ikke endres."));
+  if(cross.status!=="invalid-timeline"&&arcs.eligible.length){
    const fields=arcs.eligible.map(role=>{
     const input=el("input");input.maxLength=40;input.placeholder="F.eks. Ada";input.setAttribute("aria-label","Karakter-ID "+role.takeId+" "+role.role);
     input.value=arcs.links.find(l=>l.takeId===role.takeId&&l.role===role.role)?.characterId??"";
