@@ -1,6 +1,6 @@
 """Experimental actor review: load all real GLBs and inspect Chromium output."""
 from pathlib import Path
-import json
+import base64, json
 from playwright.sync_api import sync_playwright, expect
 out=Path("lighting-game-browser-artifacts")/"actor-review"
 out.mkdir(parents=True,exist_ok=True)
@@ -46,6 +46,8 @@ with sync_playwright() as p:
             assert info["clips"]==(["idle","glance","recoil"] if index==1 else ["idle","run","walk","wave"]),info
             frames.append(pixels())
             page.screenshot(path=str(out/f"{id}-face.png"))
+            if index==1:
+                expect(page.locator("#contactPreview")).to_be_disabled()
             if index!=1:
                 assert info["eyes"]["triangles"]==280
                 assert info["blink"]["affected"]>1000 and info["blink"]["lash"]==250,info
@@ -152,6 +154,58 @@ with sync_playwright() as p:
                 page.locator("#expression").select_option("neutral")
                 page.locator("#expressionIntensity").fill("1")
                 assert pixels()==frames[-1],"Expressions must reset independently"
+                # RC25: same actor, camera, lighting and existing morphs; only
+                # geometric contact is toggled. Capture original canvas pixels
+                # instead of the UI so the checkbox itself cannot affect results.
+                toggle=page.locator("#contactPreview")
+                expect(toggle).to_be_checked()
+                comparisons=[]
+                def save_canvas(data,name):
+                    (out/name).write_bytes(base64.b64decode(data.split(",",1)[1]))
+                for expression in ["neutral","smile"]:
+                    page.locator("#expression").select_option(expression)
+                    for angle in ["-35","0","35"]:
+                        page.locator("#angle").fill(angle)
+                        page.locator("#viseme").select_option("closed")
+                        enabled=page.evaluate("FilmWorkActorReviewInfo()")
+                        on=pixels()
+                        assert enabled["contactPreview"]["effective"] and sum(enabled["viseme"]["contact"]["weights"])>0,enabled
+                        toggle.uncheck()
+                        disabled=page.evaluate("FilmWorkActorReviewInfo()")
+                        off=pixels()
+                        assert not disabled["contactPreview"]["effective"] and disabled["viseme"]["contact"]["weights"]==[0,0],disabled
+                        for key in ("weights","id","source"):
+                            assert enabled["viseme"][key]==disabled["viseme"][key],(key,enabled,disabled)
+                        assert enabled["mouth"]==disabled["mouth"] and enabled["expression"]==disabled["expression"]
+                        contrast=pixel_contrast(off,on)
+                        assert contrast["changed"]>0 and contrast["max"]>=10,(id,expression,angle,contrast)
+                        toggle.check()
+                        assert pixels()==on,"Contact toggle must restore the identical rendered pose"
+                        save_canvas(off,f"{id}-contact-ab-{expression}-{angle}-off.png")
+                        save_canvas(on,f"{id}-contact-ab-{expression}-{angle}-on.png")
+                        comparisons.append({"expression":expression,"angle":int(angle),"contrast":contrast,"contact":enabled["viseme"]["contact"]})
+                page.locator("#expression").select_option("neutral")
+                page.locator("#angle").fill("0")
+                for form in ["rest","round","spread","contact"]:
+                    page.locator("#viseme").select_option(form)
+                    original=pixels()
+                    toggle.uncheck()
+                    assert pixels()==original,(id,form,"non-contact pose changed")
+                    toggle.check()
+                    assert pixels()==original,(id,form,"non-contact pose reset")
+                page.locator("#viseme").select_option("closed")
+                page.locator("#mouth").fill("0.8")
+                original=pixels()
+                assert page.evaluate("FilmWorkActorReviewInfo().viseme.contact.weights")==[0,0]
+                toggle.uncheck()
+                assert pixels()==original,"Open jaw must suppress geometric contact"
+                toggle.check()
+                assert pixels()==original
+                page.locator("#mouth").fill("0")
+                page.locator("#viseme").select_option("rest")
+                assert pixels()==frames[-1],"Contact A/B review must reset the original actor"
+                (out/f"{id}-contact-ab.json").write_text(json.dumps(comparisons,indent=2))
+                print("PASS isolated contact A/B rendered poses",id,len(comparisons),"5 unchanged control poses",flush=True)
                 for style in ["buzz","part","swept","curly","nape"]:
                     page.locator("#hairStyle").select_option(style)
                     assert page.evaluate("FilmWorkActorReviewInfo().hair.style")==style
