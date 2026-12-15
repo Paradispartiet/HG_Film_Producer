@@ -293,8 +293,8 @@ test("partial intervening line breaks character evidence and does not invent com
  const r=characterReport(p);assert.equal(r.partialLines,1);assert.equal(r.declarations.length,2);assert.equal(r.events.length,0);
 });
 test("character identity cannot be inferred from same role or identical text in another take",()=>{
- const {f}=characterFixture();f.put("filmwork-editing-pilot-v1",[{id:"a",source:"take-characters",start:0,end:2},{id:"b",source:"take-other-characters",start:2,end:4}]);
- const p=f.index().create("Separate roller"),r=characterReport(p);
+ const {f,p}=characterFixture();f.put("filmwork-editing-pilot-v1",[{id:"a",source:"take-characters",start:0,end:2},{id:"b",source:"take-other-characters",start:2,end:4}]);
+ p.revisions[0].snapshot=f.readSnapshot();const r=characterReport(p);
  assert.equal(r.declarations.length,2);assert.equal(r.events.length,0);assert.equal(r.identityScope,"same-source-take-only");
 });
 test("stock cut breaks character continuity even when returning to same source",()=>{
