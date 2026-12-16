@@ -411,3 +411,65 @@ test("character links survive portable backup restore without changing the origi
  const other=createProductionIndex({storage:dest,readSnapshot:()=>{throw Error("read only");},makeId:()=>"unused"});
  assert.deepEqual(other.list()[0],linked);assert.equal(x.a.getItem(PROJECT_INDEX_KEY),raw);
 });
+
+import {buildDirectorBrief} from "../public/filmwork-ai-director-brief.mjs";
+function briefFixture(){
+ const f=fixture(),first=captureScene({...f.scene,lines:[["A","Jeg vil dra."],["B","Hvorfor?"],["A","Jeg vil ikke svare."]].map(([role,text])=>({...f.scene.lines[0],role,text,duration:2,direction:"inherit"}))}),second=captureScene({...f.scene,lines:[{...f.scene.lines[0],role:"B",text:"Jeg vil ikke dra.",duration:2,direction:"inherit"}]});
+ takesModel.saveDirector(f.storage,"take-brief-first",first);takesModel.saveDirector(f.storage,"take-brief-second",second);
+ f.put("filmwork-editing-pilot-v1",[{id:"a",source:"take-brief-first",start:0,end:6},{id:"b",source:"take-brief-second",start:0,end:2}]);
+ const i=f.index(),p=i.create("Regissørbrief"),links=[{takeId:"take-brief-first",role:"A",characterId:"Ada"},{takeId:"take-brief-second",role:"B",characterId:"Ada"}];
+ return {f,i,p:i.setCharacterLinks({projectId:p.id,revision:1,links}).project};
+}
+test("director brief joins complete goal declarations, dialogue markers, identity and edited time",()=>{
+ const {p}=briefFixture(),r=buildDirectorBrief(p);
+ assert.deepEqual(r.moments.map(m=>m.filmStart),[0,2,4,6]);assert.equal(r.moments[0].characterId,"Ada");assert.equal(r.moments[3].characterId,"Ada");
+ assert.ok(r.moments[0].settings.camera);assert.ok(r.moments[0].questions.some(q=>q.area==="lighting"));
+ assert.ok(r.moments[3].connections.some(c=>c.kind==="cross-take-changed-statement"));assert.equal(r.readOnly,true);
+ assert.equal(r.coverage.script,"missing");assert.equal(r.sound.recordedDialogue,"not-inspected");assert.equal(r.releaseReadiness,"not-assessed");
+});
+test("registered effect cue at dialogue boundary appears only in the following segment",()=>{
+ const {p}=briefFixture(),r=buildDirectorBrief(p);assert.deepEqual(r.moments.filter(m=>m.soundCue).map(m=>m.filmStart),[2]);
+ assert.deepEqual(r.moments.filter(m=>m.endsAtEditBoundary).map(m=>m.filmEnd),[6,8]);
+ assert.equal(r.sound.effectCue.time,2);assert.equal(r.sound.status,"settings-only");
+});
+test("muted effect or zero master cannot be reported as enabled",()=>{
+ const {p}=briefFixture(),s=p.revisions.at(-1).snapshot;
+ s.mix.effect.mute=true;assert.equal(buildDirectorBrief(p).sound.effectCue,null);
+ s.mix.effect.mute=false;s.mix.master=0;const r=buildDirectorBrief(p);assert.equal(r.sound.effectCue,null);assert.ok(r.moments.every(m=>!m.soundCue));
+});
+test("out of timeline effect remains a technical task rather than a dialogue cue",()=>{
+ const {p}=briefFixture(),s=p.revisions.at(-1).snapshot;s.mix.cue=8;
+ const r=buildDirectorBrief(p);assert.equal(r.sound.effectCue.inTimeline,false);assert.ok(r.technicalTasks.some(t=>t.code==="cue-outside"));assert.ok(r.moments.every(m=>!m.soundCue));
+});
+test("actual scene adapters validate three alternative approaches without executable tokens",()=>{
+ const {p}=briefFixture(),r=buildDirectorBrief(p);assert.equal(r.takes.length,2);
+ for(const t of r.takes){assert.deepEqual(t.alternatives.map(a=>a.id),["tension","calm","dialogue"]);assert.ok(t.alternatives.some(a=>a.status==="available"));assert.equal(t.scope,"entire-source-take");assert.ok(t.alternatives.every(a=>!a.token&&!a.steps));}
+});
+test("brief department locks preserve corresponding fields and fully locked alternatives have no change",()=>{
+ const {p}=briefFixture(),r=buildDirectorBrief(p,undefined,{preserve:["camera"]});
+ assert.ok(r.takes.every(t=>t.alternatives.every(a=>a.changes.every(c=>c.specialist!=="film:camera-shots"))));
+ const locked=buildDirectorBrief(p,undefined,{preserve:["director","camera","lighting"]});assert.ok(locked.takes.every(t=>t.alternatives.length===3&&t.alternatives.every(a=>a.status==="no-change")));
+});
+test("trimmed and unused source segments are distinguished from used timeline segments",()=>{
+ const {p}=briefFixture(),s=p.revisions.at(-1).snapshot;s.clips[0].end=2;s.duration=4;
+ const r=buildDirectorBrief(p);assert.deepEqual(r.moments.map(m=>m.filmStart),[0,2]);
+ const a=r.takes[0].alternatives.find(a=>a.status==="available"&&a.unusedShots.length);assert.ok(a);assert.ok(a.unusedShots.every(n=>n>1));assert.ok(a.usedShots.every(n=>n===1));
+});
+test("repeated clip occurrences retain separate time evidence",()=>{
+ const {p}=briefFixture(),s=p.revisions.at(-1).snapshot;
+ s.clips=[{id:"a",source:"take-brief-first",start:0,end:2},{id:"b",source:"take-brief-first",start:0,end:2}];s.duration=4;
+ p.revisions.at(-1).characterLinks=p.revisions.at(-1).characterLinks.slice(0,1);
+ const r=buildDirectorBrief(p);assert.deepEqual(r.moments.map(m=>[m.clipId,m.filmStart]),[["a",0],["b",2]]);
+});
+test("invalid timeline cannot expose creative alternatives",()=>{
+ const {p}=briefFixture();p.revisions.at(-1).snapshot.duration=100;
+ const r=buildDirectorBrief(p);assert.equal(r.timelineStatus,"invalid-timeline");assert.deepEqual(r.moments,[]);assert.deepEqual(r.takes,[]);
+});
+test("old checkpoint brief remains independent of later identity links and current data",()=>{
+ const {f,p}=briefFixture(),old=buildDirectorBrief(p,1),stored=f.storage.getItem(PROJECT_INDEX_KEY),before=JSON.stringify(p),originals=f.originals();
+ assert.ok(old.moments.every(m=>m.characterId===null));assert.deepEqual(buildDirectorBrief(p,1),old);assert.equal(JSON.stringify(p),before);assert.equal(f.storage.getItem(PROJECT_INDEX_KEY),stored);assert.deepEqual(f.originals(),originals);
+});
+test("director brief only references existing revision task IDs",()=>{
+ const {p}=briefFixture(),r=buildDirectorBrief(p),plan=buildProductionRevisionPlan(p);
+ const ids=new Set(plan.tasks.map(t=>t.id));assert.ok([...r.technicalTasks,...r.missingTasks].every(t=>ids.has(t.id)));assert.ok(r.takes.every(t=>t.taskIds.every(id=>ids.has(id))));
+});
