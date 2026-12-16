@@ -659,3 +659,22 @@ test("duplicate source IDs and duplicate timeline clips cannot be used as reliab
  assert.throws(()=>buildShootingPlan(rev,{takes:[t,t]}),/Ugyldig opptaksregister/);
  const clip={id:"a",source:t.id,start:0,end:3},r=buildShootingPlan(rev,{takes:x.takes,clips:[clip,clip]});assert.equal(r.timelineStatus,"unknown");assert.equal(r.scenes[0].coverage,null);
 });
+
+test("shooting plan exposes three non-executable camera storyboards for every planned scene",()=>{
+ const x=shootingFixture(),rev=x.save(),before=JSON.stringify(rev),stored=x.storage.getItem(PREPRODUCTION_KEY);
+ const report=buildShootingPlan(rev);
+ for(const s of report.scenes){
+  assert.equal(s.cameraSequences.duration,s.duration);
+  assert.deepEqual(s.cameraSequences.options.map(o=>o.id),["dialogue","reaction","tension"]);
+  assert.ok(s.cameraSequences.options.every(o=>!Object.hasOwn(o,"steps")&&o.shots.length===s.segments.length&&o.geometrySamples===3*s.segments.length));
+ }
+ assert.equal(JSON.stringify(rev),before);assert.equal(x.storage.getItem(PREPRODUCTION_KEY),stored);
+ assert.equal(x.storage.getItem("filmwork-director-v1"),null);
+});
+test("camera storyboard uses the manuscript rather than rewriting confirmed captured camera settings",()=>{
+ const x=shootingFixture();x.save();const t=x.addTake();t.director.scene.lines[1].cameraSetup.lens=85;
+ const rev=x.bind(t.id),before=JSON.stringify(t),r=buildShootingPlan(rev,{takes:x.takes});
+ assert.equal(r.scenes[0].action,"captured");
+ assert.equal(r.scenes[0].cameraSequences.options[0].shots[1].after.lens,50);
+ assert.equal(JSON.stringify(t),before);
+});
