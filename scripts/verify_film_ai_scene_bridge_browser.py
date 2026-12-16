@@ -447,6 +447,33 @@ with sync_playwright() as p:
                     page.get_by_role("link",name="Til dette prosjektets produksjon",exact=True).click()
                     page.wait_for_url("**/production-studio.html?workspace=*")
                     print("PASS: coordinated montage rendered in read-only editing room, stale preview blocked, all localStorage unchanged")
+                    variant=page.get_by_role("region",name="Opprett selvstendig arbeidsvariant")
+                    workflow=page.get_by_role("region",name="Samlet AI-filmproduksjon")
+                    expect(workflow).to_contain_text("Opptak · Registrert")
+                    expect(workflow).to_contain_text("Prøvemontasjer · Tilgjengelig")
+                    original_before_variant=page.evaluate("p=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith(p)).sort().map(k=>[k,localStorage.getItem(k)]))",prefix)
+                    variant.get_by_label("Velg klipp- og lydprofil for arbeidsvariant").select_option("dialogue")
+                    expect(variant.get_by_role("button",name="Opprett ny arbeidsvariant",exact=True)).to_be_disabled()
+                    variant.get_by_role("button",name="Forbered arbeidsvariant",exact=True).click()
+                    expect(variant).to_contain_text("Godkjenn separat arbeidsprosjekt")
+                    variant.get_by_label("Navn på arbeidsvariant").fill("Nøkkelscenen alternativ")
+                    variant.get_by_role("button",name="Opprett ny arbeidsvariant",exact=True).click()
+                    expect(variant).to_contain_text("Arbeidsvariant opprettet. Originalprosjektet er uendret.")
+                    variant.get_by_role("link",name="Åpne ny arbeidsvariant i klipperommet").click()
+                    variant_id=parse_qs(urlparse(page.url).query)["workspace"][0]
+                    assert variant_id!=workspace
+                    variant_prefix="filmwork-workspace:"+variant_id+":"
+                    page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+                    assert page.evaluate("FilmWorkEditorInfo().duration")==7
+                    assert page.evaluate("p=>localStorage.getItem(p+'filmwork-screening-v1')",variant_prefix)==None
+                    assert page.evaluate("p=>localStorage.getItem(p+'filmwork-portfolio-v1')",variant_prefix)==None
+                    expect(page.locator("#roomTitle")).to_have_text("Klipperommet")
+                    expect(page.locator("#outMinus")).to_be_enabled()
+                    page.locator("#outMinus").click()
+                    assert page.evaluate("FilmWorkEditorInfo().duration")==6.5
+                    assert page.evaluate("p=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith(p)).sort().map(k=>[k,localStorage.getItem(k)]))",prefix)==original_before_variant
+                    page.goto(base+"production-studio.html?workspace="+workspace)
+                    print("PASS: approved independent editable film variant, original project byte-for-byte unchanged")
                     assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).revisions.length",plan_key)==2
                     assert page.evaluate("localStorage.getItem('filmwork-ai-preproduction-v1')")==None
                     print("PASS: preproduction before capture, explicit read-only scene transfer, exact take association and local project isolation")
