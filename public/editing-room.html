@@ -198,9 +198,10 @@ el("cancelExport").onclick=()=>exportAbort?.abort();
 el("exportFilm").onclick=async()=>{
  if(exportAbort||activeMic||micPending||libraryBusy||!clips.length||storageBlocked&& !archivedFilm)return;
  stop();const controller=new AbortController();exportAbort=controller;const initialTime=time;
- el("exportFilm").disabled=true;el("exportQuality").disabled=true;el("exportMethod").disabled=true;el("exportSrt").disabled=true;el("cancelExport").hidden=false;el("play").disabled=true;el("seek").disabled=true;el("videoDownload").hidden=true;
+ el("exportFilm").disabled=true;el("exportQuality").disabled=true;el("exportMethod").disabled=true;el("exportSrt").disabled=true;el("cancelExport").hidden=false;el("play").disabled=true;el("seek").disabled=true;el("videoDownload").hidden=true;el("videoDownload").removeAttribute("href");el("exportStatus").textContent="Klargjør eksport …";
  if(exportURL){URL.revokeObjectURL(exportURL);exportURL=null;}
  let exportCtx=null,exportAudio=null,exportRecorded=null,exportCanvas=null;
+ let completed=null;
  el("recordControls").inert=true;el("recordLipSync").disabled=true;dialogueControls();
  try{
   const fixed=el("exportMethod").value==="frames";const Audio=window.AudioContext||window.webkitAudioContext;if(!fixed){if(!Audio)throw Error("Lydopptak støttes ikke.");exportCtx=new Audio();await exportCtx.resume();}
@@ -216,9 +217,13 @@ el("exportFilm").onclick=async()=>{
   let result;
   if(fixed){const encoder=await import("./filmwork-director-frame-export.mjs");result=await encoder.renderFrameMovie({...options,makeAudio:async duration=>{const ctx=new OfflineAudioContext(2,Math.ceil(duration*48000),48000);const fx=sound.createAudio(ctx),voice=imported.length?recordLib.createRecordedDialogue(ctx):null;fx.start(0,duration,mix,null);voice?.start(imported,0,duration,mix.master);try{return await ctx.startRendering();}finally{voice?.dispose();fx.dispose();}}});}
   else{const dest=exportCtx.createMediaStreamDestination();exportAudio=sound.createAudio(exportCtx,{destination:dest});if(imported.length)exportRecorded=recordLib.createRecordedDialogue(exportCtx,dest);result=await ex.recordMovie({...options,audioStream:dest.stream,startAudio:()=>{exportAudio.start(0,total,mix,null);exportRecorded?.start(imported,0,total,mix.master);},stopAudio:()=>{exportAudio.stop();exportRecorded?.stop();}});}
-  await ex.verifyVideoBlob(result.blob,quality.width,quality.height);if(controller.signal.aborted)throw Error("Eksport avbrutt.");exportURL=URL.createObjectURL(result.blob);el("videoDownload").href=exportURL;el("videoDownload").download="filmwork."+result.extension;el("videoDownload").hidden=false;el("exportStatus").textContent="Film klar · "+(result.blob.size/1024).toFixed(0)+" KB · "+(result.frames?result.frames+" bilder · 24 fps · ":"")+(imported.length?"importert dialog inkludert":"uten dialoglyd");
+  await ex.verifyVideoBlob(result.blob,quality.width,quality.height);if(controller.signal.aborted)throw Error("Eksport avbrutt.");completed={result,imported:imported.length};
  }catch(e){el("exportStatus").textContent=e.message||"Eksporten mislyktes.";}
- finally{exportCanvas?.remove();exportRecorded?.dispose();exportAudio?.dispose();el("recordControls").inert=false;el("recordLipSync").disabled=false;if(exportCtx)try{await exportCtx.close();}catch{}exportAbort=null;time=initialTime;el("cancelExport").hidden=true;el("exportFilm").disabled=false;el("exportQuality").disabled=false;el("exportMethod").disabled=false;el("exportSrt").disabled=false;dialogueControls();render();}
+ finally{exportCanvas?.remove();exportRecorded?.dispose();exportAudio?.dispose();el("recordControls").inert=false;el("recordLipSync").disabled=false;if(exportCtx)try{await exportCtx.close();}catch{}exportAbort=null;time=initialTime;el("cancelExport").hidden=true;el("exportFilm").disabled=false;el("exportQuality").disabled=false;el("exportMethod").disabled=false;el("exportSrt").disabled=false;dialogueControls();render();
+ if(completed&&!controller.signal.aborted&&!libraryClosed){
+  const {result,imported}=completed;exportURL=URL.createObjectURL(result.blob);el("videoDownload").href=exportURL;el("videoDownload").download="filmwork."+result.extension;el("videoDownload").hidden=false;el("exportStatus").textContent="Film klar · "+(result.blob.size/1024).toFixed(0)+" KB · "+(result.frames?result.frames+" bilder · 24 fps · ":"")+(imported?"importert dialog inkludert":"uten dialoglyd");
+ }else if(completed)el("exportStatus").textContent="Eksport avbrutt.";
+}
 };
 
 if(soundMode)setupMix();
