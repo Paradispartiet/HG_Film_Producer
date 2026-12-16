@@ -1,3 +1,4 @@
+import {buildPostproductionPlan,readPostproductionInputs} from "./filmwork-ai-postproduction-plan.mjs";
 import {buildShootingPlan} from "./filmwork-ai-shooting-plan.mjs";
 // A local authoring surface; opening a scene never changes the director's current scene.
 import {createPreproduction,newPlannedScene,inspectPreproduction,MAX_PLANNED_SCENES,PREPRODUCTION_LOCK,readPlannedSceneRequest,resolvePlannedScene,reviewPreproductionPlan} from "./filmwork-ai-preproduction.mjs";
@@ -94,6 +95,10 @@ export function mountPreproduction({host,context,models,locks,link,makeId=()=>cr
   for(const line of review.limitations)analysis.append(el("p",line));
   report.append(analysis);
   report.append(renderShootingPlan({plan:shooting,link,canOpen:()=>{if(!dirty)return true;status.textContent="Lagre eller forkast manusendringene før du åpner en scene.";return false;}}));
+  try{
+   const post=buildPostproductionPlan(revision,readPostproductionInputs(context.storage,models),models);
+   report.append(renderPostproductionPlan({plan:post,link,canOpen:()=>{if(!dirty)return true;status.textContent="Lagre eller forkast manusendringene før prøvevisning.";return false;}}));
+  }catch(e){report.append(el("p","Etterarbeidsplanen kan ikke beregnes: "+e.message));}
   for(const line of result.limitations)report.append(el("p",line));
  }
  function reload(){
@@ -178,6 +183,27 @@ export function renderShootingPlan({plan,link,canOpen}){
   d.append(camera);
   for(const q of s.questions)d.append(el("p",q));
   root.append(d);
+ }
+ for(const l of plan.limitations)root.append(el("p",l));return root;
+}
+
+export function renderPostproductionPlan({plan,link,canOpen}){
+ const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+ const root=el("section");root.setAttribute("aria-label","Samordnet klipp og lyd");
+ root.append(el("h3","Samordnet klipp og lyd · manusrevisjon "+plan.revision),el("p",plan.confirmedScenes+"/"+plan.sceneCount+" scener har bekreftet, uendret opptak i planlagt miljø."));
+ if(plan.status==="blocked"){
+  for(const b of plan.blockers)root.append(el("p",b.text));
+  root.append(el("p","Ingen prøvemontasje er opprettet. Rett kontrollgrunnlaget først."));
+ }else{
+  root.append(el("p","Tre alternative prøvemontasjer. De lagres ikke over eksisterende film. Prøvevisningen beregnes på nytt fra gjeldende data når du åpner den."));
+  for(const o of plan.options){
+   const card=el("section");card.append(el("h4",o.title),el("p",o.description),el("p",o.clips.length+" klipp · "+o.duration+" s · "+o.trimmedSeconds+" s trimmet i planlagte stille yttersegmenter."));
+   const a=el("a","Prøvevis: "+o.title);a.className="action";a.href=link("./editing-room.html?"+new URLSearchParams({postPlan:o.id,postRevision:String(plan.revision)}).toString());a.onclick=e=>{if(!canOpen())e.preventDefault();};card.append(a);
+   const details=el("details");details.append(el("summary","Klippetidslinje og lydforslag"),el("p","Romlyd "+Math.round(o.mix.room.level*100)+" %"+(o.mix.room.mute?" (dempet)":"")+" · Pulstone "+Math.round(o.mix.pulse.level*100)+" %"+(o.mix.pulse.mute?" (dempet)":"")+" · Effekt "+Math.round(o.mix.effect.level*100)+" %"+(o.mix.effect.mute?" (dempet)":"")),el("p",o.cue.reason+(o.cue.proposed!==null?" "+o.cue.proposed+" s.":"")));
+   for(const m of o.moments)details.append(el("p",m.filmStart+"–"+m.filmEnd+" s · "+m.sceneTitle+" · "+m.characterId+": "+(m.text||"(planlagt stille segment)")));
+   for(const t of o.transitions)details.append(el("p","Sceneskift "+t.time+" s"+(t.environmentChange?" · nytt miljø":"")+" · "+t.question));
+   card.append(details);root.append(card);
+  }
  }
  for(const l of plan.limitations)root.append(el("p",l));return root;
 }
