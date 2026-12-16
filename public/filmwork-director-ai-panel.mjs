@@ -74,7 +74,29 @@ export function mountDirectorAiPanel({host,pilot,getScene,getIndex}){
    status.textContent='Sammenligning klar. Originalen er ikke endret.';
   }catch(e){report(e);}
  });
- const comparisonControls=el('div');comparisonControls.className='toolbar';comparisonControls.append(...lockFields.map(f=>f.label),compare);
+ const keepSelected=el('input');keepSelected.type='checkbox';keepSelected.addEventListener('change',clear);
+ const cameraCompare=button('Sammenlign kamerasekvenser',()=>{
+  clear();try{
+   const scene=getScene(),locked=lockFields.find(f=>f.key==='camera').input.checked;
+   const protectedShots=locked?scene.lines.map((_,i)=>i+1):keepSelected.checked?[getIndex()+1]:[];
+   const result=pilot.compareCameraSequences({protectedShots});
+   comparisonArea.append(el('h3','Kamerasekvenser for hele scenen'),el('p','Tre alternativer for eksisterende segmenter. Originalen er uendret.'));
+   comparisonArea.append(button('Behold originalen',()=>{clear();status.textContent='Originalen er beholdt.';}));
+   const frameLabel=s=>(s.camera==='wide'?'Begge':'Rolle '+s.camera)+' · '+s.lens+' mm · '+s.distance+' m';
+   for(const option of result.options){
+    const article=el('section');article.append(el('h4',option.title),el('p',option.aim),el('p',option.tradeoff),el('p',option.framingChanges+' endringer i utsnitt mellom segmenter · '+option.geometrySamples+' kontrollerte kameraposisjoner'));
+    const list=el('ol');
+    for(const shot of option.shots)list.append(el('li',shot.start+'–'+shot.end+' s · '+frameLabel(shot.before)+' → '+frameLabel(shot.after)+' · '+shot.reason));
+    article.append(list);
+    if(option.status==='available')article.append(button('Velg: '+option.title,()=>{clear();try{renderPreview(pilot.chooseAlternative({token:result.token,id:option.id}));}catch(e){report(e);}}));
+    else article.append(el('p',option.status==='no-change'?'Ingen endringer i dette alternativet.':option.message||'Ingen validert løsning tilgjengelig.'));
+    comparisonArea.append(article);
+   }
+   for(const line of result.limitations)comparisonArea.append(el('p',line));
+   status.textContent='Kamerasammenligning klar. Originalen er ikke endret.';
+  }catch(e){report(e);}
+ });
+ const comparisonControls=el('div');comparisonControls.className='toolbar';comparisonControls.append(...lockFields.map(f=>f.label),compare,label('Beskytt valgt klipp i kamerasammenligningen ',keepSelected),cameraCompare);
  const controls=el('div');controls.className='toolbar';controls.append(preview,apply,discard,undo);
  input.addEventListener('input',clear);specialist.addEventListener('change',()=>{clear();input.maxLength=specialist.value==='team'?1200:250;});
  host.append(heading,help,target,label('Fagassistent',specialist),label('Instruksjon',input),examples,comparisonControls,controls,status,comparisonArea,interpretation,changes);
