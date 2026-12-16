@@ -1,6 +1,7 @@
 // Compare explicitly selected local projects. Evidence is stored recipes, not media analysis.
 import {listWorkspaces,WORKSPACE_DIRECTORY_KEY} from "./filmwork-isolated-workspace.mjs";
 import {PREPRODUCTION_KEY,readPreproduction,inspectPreproduction,reviewPreproductionPlan} from "./filmwork-ai-preproduction.mjs";
+import {normalizeScene} from "./filmwork-director-timeline.mjs";
 import {readPostproductionInputs} from "./filmwork-ai-postproduction-plan.mjs";
 const KEYS=[PREPRODUCTION_KEY,"filmwork-takes-v1","filmwork-editing-pilot-v1","filmwork-sound-pilot-v1","filmwork-screening-v1"];
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),copy=x=>JSON.parse(JSON.stringify(x));
@@ -24,7 +25,8 @@ function snapshot(storage,row,models){
  const analysis=reviewPreproductionPlan(revision.plan);
  let time=0;const timeline=inputs.clips.map(c=>{const filmStart=time;time+=c.end-c.start;return {...c,filmStart,filmEnd:time};});
  const scenes=revision.plan.scenes.map((s,i)=>{
-  const record=inspection.scenes[i],b=record.binding,t=b?.status==="exact-match"?inputs.takes.find(t=>t.id===b.takeId):null;
+  const record=inspection.scenes[i],b=record.binding,candidate=b?.status==="exact-match"?inputs.takes.find(t=>t.id===b.takeId):null;
+  const t=candidate&&same(normalizeScene(candidate.director.scene),candidate.director.scene)?candidate:null;
   const segments=[];let offset=0;
   for(const [j,l] of s.lines.entries()){
    const start=offset;offset+=l.duration;
@@ -44,7 +46,7 @@ function snapshot(storage,row,models){
    if(settings&&settings.direction==="inherit")settings.direction=t.director.scene[line.role]?.direction??"inherit";
    segments.push({number:j+1,role:l.role,characterId:s.roles[l.role],text:l.text,duration:l.duration,sourceStart:start,sourceEnd:offset,marker,coverage,uniqueSeconds:unique,playedSeconds:played,fullOccurrences:full,occurrences,settings});
   }
-  return {sceneId:s.id,order:i+1,title:s.title,script:s,source:t?{id:t.id,stamp:JSON.stringify(t),environment:t.director.scene.environment}:null,bindingStatus:b?.status??"unbound",segments};
+  return {sceneId:s.id,order:i+1,title:s.title,script:s,source:t?{id:t.id,stamp:JSON.stringify(t),environment:t.director.scene.environment}:null,bindingStatus:candidate&&!t?"invalid-scene-model":b?.status??"unbound",segments};
  });
  const mix=inputs.mixStatus==="available"?inputs.mix:null;
  const gains=mix?models.sound.gains(mix):null;
@@ -58,7 +60,9 @@ function snapshot(storage,row,models){
   cue={time:mix.cue,status:mix.cue>=time?"outside-timeline":!clip?"cut-boundary":!scene?"unverified-source":segments.some(s=>s.text.trim())?"planned-dialogue":"planned-silence",sceneId:scene?.sceneId??null,segments:segments.map(s=>s.number),sourceTime:start};
  }
  const signature=mix?models.portfolio.signature(inputs.clips,inputs.takes,mix):null;
- return {raw,history,revision:revision.number,plan:revision.plan,timeline,scenes,summary:{id:row.id,title:row.title,revision:revision.number,revisionCount:history.length,duration:time,clipCount:timeline.length,confirmedScenes:scenes.filter(s=>s.source).length,unverifiedClips:timeline.filter(c=>!scenes.some(s=>s.source?.id===c.source)).map(c=>c.id),mixStatus:inputs.mixStatus,mix,gains,cue,screened:!!signature&&data.get("filmwork-screening-v1")===signature}};
+ const sceneOrder=timeline.map(c=>scenes.find(s=>s.source?.id===c.source)?.sceneId??null).filter((v,i,a)=>i===0||v!==a[i-1]);
+ const characterEvents=analysis.events.map(e=>({kind:e.kind,characterId:e.characterId,question:e.question,evidence:e.evidence.map(v=>{const s=scenes.find(s=>s.sceneId===v.sceneId)?.segments[v.segment-1];return {...v,coverage:s?.coverage??"unknown",occurrences:s?.occurrences??null};})}));
+ return {raw,history,revision:revision.number,plan:revision.plan,timeline,scenes,sceneOrder,characterEvents,summary:{id:row.id,title:row.title,revision:revision.number,revisionCount:history.length,duration:time,clipCount:timeline.length,confirmedScenes:scenes.filter(s=>s.source).length,unverifiedClips:timeline.filter(c=>!scenes.some(s=>s.source?.id===c.source)).map(c=>c.id),mixStatus:inputs.mixStatus,mix,gains,cue,screened:!!signature&&data.get("filmwork-screening-v1")===signature}};
 }
 function compareSettings(a,b){
  if(!a||!b)return [];
@@ -100,6 +104,7 @@ export function compareFilmVersions({storage,baselineId,variantId,models}){
   }
   scenes.push(row);
  }
+ if(left.sceneOrder.every(Boolean)&&right.sceneOrder.every(Boolean)&&!same(left.sceneOrder,right.sceneOrder))add("edited-scene-order","review","Rekkefølgen av bekreftede scener i tidslinjen er endret. Kontroller dramaturgiske overganger og karakterkontinuitet.");
  const soundChanges=left.summary.mix&&right.summary.mix?["master","cue",...["room","pulse","effect"].flatMap(k=>[k+".level",k+".mute"])].map(field=>{
   const read=m=>field.split(".").reduce((o,k)=>o[k],m);return {field,before:read(left.summary.mix),after:read(right.summary.mix)};
  }).filter(r=>r.before!==r.after):null;
@@ -110,5 +115,5 @@ export function compareFilmVersions({storage,baselineId,variantId,models}){
  const stale=storage.getItem(WORKSPACE_DIRECTORY_KEY)!==directory||[left,right].some(s=>KEYS.some((k,i)=>storage.getItem("filmwork-workspace:"+s.summary.id+":"+k)!==s.raw[i]));
  if(stale)throw Error("Filmgrunnlaget ble endret under sammenligning. Prøv på nytt.");
  const rank={check:0,missing:1,review:2,observation:3};findings.sort((a,b)=>rank[a.priority]-rank[b.priority]);
- return {readOnly:true,method:"explicit-workspace-recipe-comparison",baseline:left.summary,variant:right.summary,sharedRevisions,sharedHistoryMeaning:"identical-prefix-only",sameScript:same(left.plan,right.plan),durationDelta:right.summary.duration-left.summary.duration,clipDelta:right.summary.clipCount-left.summary.clipCount,scenes,findings,soundChanges,baselineTimeline:left.timeline,variantTimeline:right.timeline,limitations:["Sammenligner lagrede filmoppskrifter, ikke ferdige bilde- eller lydfiler. Ingen poengsum eller automatisk valg av beste film.","Identiske revisjoner viser likt lagret grunnlag, ikke bekreftet opphav eller kronologi mellom prosjekter.","Dekning gjelder planlagte replikksegmenter. Unik kildetid teller ikke gjentatte klipp flere ganger; full forekomst krever ett sammenhengende klipp.","Kamera, regi og lys er innstillinger i opptaksoppskriften. Lydnivå er syntetiske miksinnstillinger, ikke målt taletydelighet.","Ingen prosjekter, opptak, dialogfiler eller revisjoner endres."]};
+ return {readOnly:true,method:"explicit-workspace-recipe-comparison",baseline:left.summary,variant:right.summary,sharedRevisions,sharedHistoryMeaning:"identical-prefix-only",samePlan:same(left.plan,right.plan),baselineSceneOrder:left.sceneOrder,variantSceneOrder:right.sceneOrder,baselineCharacterEvents:left.characterEvents,variantCharacterEvents:right.characterEvents,durationDelta:right.summary.duration-left.summary.duration,clipDelta:right.summary.clipCount-left.summary.clipCount,scenes,findings,soundChanges,baselineTimeline:left.timeline,variantTimeline:right.timeline,limitations:["Sammenligner lagrede filmoppskrifter, ikke ferdige bilde- eller lydfiler. Ingen poengsum eller automatisk valg av beste film.","Identiske revisjoner viser likt lagret grunnlag, ikke bekreftet opphav eller kronologi mellom prosjekter.","Dekning gjelder planlagte replikksegmenter. Unik kildetid teller ikke gjentatte klipp flere ganger; full forekomst krever ett sammenhengende klipp.","Kamera, regi og lys er innstillinger i opptaksoppskriften. Lydnivå er syntetiske miksinnstillinger, ikke målt taletydelighet.","Ingen prosjekter, opptak, dialogfiler eller revisjoner endres."]};
 }
