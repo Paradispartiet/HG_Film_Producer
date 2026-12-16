@@ -1,3 +1,4 @@
+import {mountPlannedSceneHandoff} from "./filmwork-ai-preproduction-ui.mjs";
 import {openBrowserWorkspace,mountWorkspaceContext,workspaceHref} from "./filmwork-isolated-workspace.mjs";
 import {create} from "./filmwork-actor3d.mjs";
 import {EXPANDED_CAST,DIRECTIONS,WARDROBE,BLOCKING} from "./filmwork-actor-direction.mjs";
@@ -153,4 +154,5 @@ if(workspace?.aiHost){
  });
 }
 fill();
+mountPlannedSceneHandoff({host:document.querySelector("main"),context:projectContext,search:location.search,adopt:next=>{stop();aiJournal?.detach();scene=normalizeScene(next);position=0;selectedProp=null;$("toEditor").hidden=true;fill();try{aiJournal?.refresh();}catch{}}});
 try{engine=await create($("preview"),{expanded:true});$("play").disabled=false;$("capture").disabled=false;$("status").textContent=requestedSample?"Prøvescene · ikke lagret":"Klar · eksperimentell 3D";draw();}catch(e){$("status").textContent="3D-visning utilgjengelig: "+e.message;}
