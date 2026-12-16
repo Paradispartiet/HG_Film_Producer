@@ -1,4 +1,6 @@
 // Versioned, explicit screenplay/scene planning before the first take, scoped to one workspace.
+import {reviewDialogueDramaturgy} from "./aha-film-ai/film-dialogue-dramaturgy.mjs";
+import {reviewCharacterDynamics} from "./aha-film-ai/film-character-dynamics.mjs";
 import {normalizeScene} from "./filmwork-director-timeline.mjs";
 export const PREPRODUCTION_KEY="filmwork-ai-preproduction-v1";
 export const PREPRODUCTION_LOCK="filmwork-ai-preproduction-write";
@@ -21,10 +23,10 @@ export function validatePreproductionPlan(p){
   if(!["A","B"].every(r=>s.roles[r]===""||character(s.roles[r]))||(s.roles.A&&s.roles.A===s.roles.B))throw Error("Bruk ulike, gyldige karakter-ID-er for rollene i scenen.");
   if(s.lines.some(l=>!shape(l,["role","text","duration"])||!["A","B"].includes(l.role)||!character(s.roles[l.role])||!str(l.text,240)||!validDuration(l.duration)))throw Error("Velg karakter-ID, replikk og varighet på 2–10 sekunder for hvert segment.");
  }
- return copy(p);
+ return {title:p.title,logline:p.logline,scenes:p.scenes.map(s=>({id:s.id,title:s.title,purpose:s.purpose,roles:{A:s.roles.A,B:s.roles.B},environment:s.environment,lines:s.lines.map(l=>({role:l.role,text:l.text,duration:l.duration})),notes:Object.fromEntries(fields.map(k=>[k,s.notes[k]]))}))};
 }
 const scriptLines=lines=>lines.map(l=>({role:l.role,text:l.text,duration:l.duration}));
-const scriptMatches=(s,t)=>t?.director?.version===1&&t.director.scene?.version===1&&Array.isArray(t.director.scene.lines)&&same(scriptLines(s.lines),scriptLines(t.director.scene.lines))&&t.director.duration===s.lines.reduce((n,l)=>n+l.duration,0);
+const scriptMatches=(s,t)=>t?.director?.version===1&&t.director.scene?.version===1&&Array.isArray(t.director.scene.lines)&&t.director.scene.lines.every(l=>l&&typeof l==="object")&&same(scriptLines(s.lines),scriptLines(t.director.scene.lines))&&t.director.duration===s.lines.reduce((n,l)=>n+l.duration,0);
 const sameIdentity=(a,b)=>a&&b&&same(a.roles,b.roles)&&same(a.lines,b.lines);
 export function compilePlannedScene(plan,sceneId){
  const p=validatePreproductionPlan(plan),s=p.scenes.find(s=>s.id===sceneId);if(!s)throw Error("Scenen finnes ikke i manusplanen.");
@@ -114,4 +116,29 @@ export function resolvePlannedScene({context,request}){
  const r=readPreproduction(context.storage).revisions.at(-1);
  if(!r||r.number!==request.revision)throw Error("Manusreferansen er utdatert. Åpne scenen fra siste manusplan.");
  return {...compilePlannedScene(r.plan,request.sceneId),revision:r.number,sceneId:request.sceneId};
+}
+
+ // Before filming: literal screenplay evidence in the authored scene order.
+export function reviewPreproductionPlan(plan){
+ const p=validatePreproductionPlan(plan),scenes=[],events=[],last=new Map();
+ let offset=0;
+ for(const [sceneIndex,s] of p.scenes.entries()){
+  const {scene}=compilePlannedScene(p,s.id),dialogue=reviewDialogueDramaturgy(scene),characters=reviewCharacterDynamics(scene);
+  const evidence=e=>{const b=dialogue.beats[e.index];return {sceneId:s.id,sceneIndex:sceneIndex+1,role:e.role,characterId:s.roles[e.role],segment:e.index+1,quote:e.quote,plannedStart:offset+b.start,plannedEnd:offset+b.end};};
+  const declarations=Object.values(characters.roles).flatMap(r=>r.declarations).sort((a,b)=>a.index-b.index);
+  const goals=declarations.map(d=>({...evidence(d.evidence),target:d.target,polarity:d.polarity}));
+  const markers=dialogue.observations.map(o=>({kind:o.kind,evidence:evidence(o.evidence),question:o.question}));
+  const connections=[...characters.tensions,...characters.changes,...characters.exchanges].map(x=>({kind:x.kind,evidence:x.evidence.map(evidence),question:x.question,certainty:"possible",requiresHumanReview:true}));
+  for(const g of goals){
+   const k=JSON.stringify([g.characterId,g.target]),prior=last.get(k);
+   if(prior&&prior.sceneId!==g.sceneId&&prior.polarity!==g.polarity)events.push({kind:"cross-scene-changed-statement",characterId:g.characterId,evidence:[prior,g],question:"Hva kan forklare endringen i det uttalte standpunktet mellom de planlagte scenene?",certainty:"possible",requiresHumanReview:true});
+   last.set(k,g);
+  }
+  const questions=[];
+  if(!s.purpose.trim())questions.push("Hva skal være annerledes etter denne scenen?");
+  if(!goals.length)questions.push("Hva forsøker karakterene å oppnå i scenen, også dersom det ikke sies direkte?");
+  scenes.push({sceneId:s.id,title:s.title,plannedStart:offset,plannedEnd:offset+dialogue.duration,goals,markers,connections,questions});
+  offset+=dialogue.duration;
+ }
+ return {readOnly:true,method:"planned-literal-dialogue-evidence",plannedDuration:offset,scenes,events,limitations:["Analysen bruker uttrykkelige norske replikkmarkører i manusplanens rekkefølge, ikke semantisk forståelse av hele fortellingen.","Karakter-ID-er er valgt av brukeren. Scenerekkefølge er planlagt, ikke bekreftet fortellingskronologi.","Ingen automatisk regi, opptak, lydanalyse eller kvalitetsgodkjenning."]};
 }
