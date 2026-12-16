@@ -474,7 +474,7 @@ test("director brief only references existing revision task IDs",()=>{
  const ids=new Set(plan.tasks.map(t=>t.id));assert.ok([...r.technicalTasks,...r.missingTasks].every(t=>ids.has(t.id)));assert.ok(r.takes.every(t=>t.taskIds.every(id=>ids.has(id))));
 });
 
-import {PREPRODUCTION_KEY,newPlannedScene,validatePreproductionPlan,createPreproduction,compilePlannedScene,readPreproduction,inspectPreproduction,readPlannedSceneRequest,resolvePlannedScene} from "../public/filmwork-ai-preproduction.mjs";
+import {PREPRODUCTION_KEY,newPlannedScene,validatePreproductionPlan,createPreproduction,compilePlannedScene,readPreproduction,inspectPreproduction,readPlannedSceneRequest,resolvePlannedScene,reviewPreproductionPlan} from "../public/filmwork-ai-preproduction.mjs";
 function manuscriptFixture(){
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)},takes=[];
  const scene=newPlannedScene("scene-a");Object.assign(scene,{title:"Avreisen",purpose:"Et valg",roles:{A:"Ada",B:"Bo"},environment:1,lines:[{role:"A",text:"Jeg vil dra.",duration:3},{role:"B",text:"Hvorfor?",duration:2}]});
@@ -557,4 +557,26 @@ test("portable backup retains manuscript revisions without changing original wor
  const raw=x.a.getItem(PREPRODUCTION_KEY),restored=await x.restore(x.raw()),dest=x.open(restored.row);
  assert.equal(dest.getItem(PREPRODUCTION_KEY),raw);assert.equal(x.a.getItem(PREPRODUCTION_KEY),raw);
  assert.deepEqual(readPreproduction(dest).revisions,readPreproduction(x.a).revisions);
+});
+
+test("preproduction analysis links authored character IDs across planned scenes before a take exists",()=>{
+ const x=manuscriptFixture(),s=newPlannedScene("scene-b");
+ Object.assign(s,{title:"Tilbake",purpose:"Et nytt valg",roles:{A:"Bo",B:"Ada"},lines:[{role:"B",text:"Jeg vil ikke dra.",duration:3}]});
+ x.plan.scenes.push(s);const before=JSON.stringify(x.plan),r=reviewPreproductionPlan(x.plan);
+ assert.equal(r.readOnly,true);assert.equal(r.plannedDuration,8);assert.equal(r.events.length,1);assert.equal(r.events[0].characterId,"Ada");
+ assert.deepEqual(r.events[0].evidence.map(e=>[e.sceneId,e.role,e.plannedStart,e.polarity]),[["scene-a","A",0,"for"],["scene-b","B",5,"against"]]);
+ assert.equal(JSON.stringify(x.plan),before);assert.equal(x.store.current(),null);
+});
+test("preproduction review never equates local role letters or ambiguous declarations",()=>{
+ const x=manuscriptFixture(),s=newPlannedScene("scene-b");
+ Object.assign(s,{title:"Tilbake",roles:{A:"Kari",B:"Ada"},lines:[{role:"A",text:"Jeg vil ikke dra.",duration:2},{role:"B",text:"Kanskje jeg vil ikke dra.",duration:2}]});
+ x.plan.scenes.push(s);const r=reviewPreproductionPlan(x.plan);
+ assert.equal(r.events.length,0);assert.equal(r.scenes[1].goals.length,1);assert.equal(r.scenes[1].goals[0].characterId,"Kari");
+ assert.ok(r.scenes[1].questions.some(q=>q.includes("annerledes")));
+});
+test("canonical screenplay field order does not change dialogue identity or create extra revision",()=>{
+ const x=manuscriptFixture();x.store.save({expectedRevision:0,plan:x.plan});
+ const l=x.plan.scenes[0].lines[0];x.plan.scenes[0].lines[0]={duration:l.duration,text:l.text,role:l.role};
+ assert.equal(x.store.save({expectedRevision:1,plan:x.plan}).status,"no-change");
+ assert.equal(compilePlannedScene(x.plan,"scene-a").scene.lines[0].text,l.text);
 });
