@@ -1,5 +1,5 @@
 // A local authoring surface; opening a scene never changes the director's current scene.
-import {createPreproduction,newPlannedScene,inspectPreproduction,MAX_PLANNED_SCENES,PREPRODUCTION_LOCK,readPlannedSceneRequest,resolvePlannedScene} from "./filmwork-ai-preproduction.mjs";
+import {createPreproduction,newPlannedScene,inspectPreproduction,MAX_PLANNED_SCENES,PREPRODUCTION_LOCK,readPlannedSceneRequest,resolvePlannedScene,reviewPreproductionPlan} from "./filmwork-ai-preproduction.mjs";
 export function mountPreproduction({host,context,models,locks,link,makeId=()=>crypto.randomUUID()}){
  if(!context.id)return null;
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
@@ -69,6 +69,23 @@ export function mountPreproduction({host,context,models,locks,link,makeId=()=>cr
    box.append(chooser,button("Bekreft opptakskobling: "+s.title,()=>{if(dirty){status.textContent="Lagre manusendringene før du kobler opptak.";return;}return write(()=>store.bindTake({expectedRevision:revision.number,sceneId:s.sceneId,takeId:chooser.value||null}));},true));
    report.append(box);
   }
+  const review=reviewPreproductionPlan(revision.plan);
+  const analysis=el("section");analysis.append(el("h3","Dramaturgi før opptak"),el("p",review.plannedDuration+" planlagte sekunder · "+review.scenes.length+" scener analysert ut fra lagret manus"));
+  for(const s of review.scenes){
+   const details=el("details");details.append(el("summary",s.title+" · "+s.goals.length+" uttalte mål · "+s.markers.length+" replikkmarkører"));
+   for(const g of s.goals)details.append(el("p",g.characterId+" · "+g.plannedStart+" s: "+g.quote+" · "+(g.polarity==="for"?"For: ":"Mot: ")+g.target));
+   for(const m of s.markers)details.append(el("p",m.evidence.quote+" – "+m.question));
+   for(const event of s.connections){details.append(el("p",event.question));for(const e of event.evidence)details.append(el("p",e.characterId+": "+e.quote));}
+   for(const q of s.questions)details.append(el("p",q));
+   analysis.append(details);
+  }
+  for(const event of review.events){
+   const box=el("div");box.append(el("h4","Mulig karakterutvikling · "+event.characterId),el("p",event.question));
+   for(const e of event.evidence)box.append(el("p","Scene "+e.sceneIndex+" · "+e.plannedStart+" s · "+e.quote));
+   analysis.append(box);
+  }
+  for(const line of review.limitations)analysis.append(el("p",line));
+  report.append(analysis);
   for(const line of result.limitations)report.append(el("p",line));
  }
  function reload(){
