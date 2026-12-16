@@ -168,6 +168,14 @@ export function renderShootingPlan({plan,link,canOpen}){
   else d.append(el("p","Kildedekning ikke bekreftet."));
   for(const x of s.segments)d.append(el("p","Segment "+x.segment+" · "+x.sourceStart+"–"+x.sourceEnd+" s · "+x.characterId+": "+(x.text||"(stille segment)")+(x.coverage?" · "+coverage[x.coverage]:"")));
   for(const x of s.checks)d.append(el("p",areas[x.area]+": "+(x.note.trim()?x.note:"Må vurderes.")));
+  const camera=el("details");camera.append(el("summary","Kamerasekvenser fra manus"),el("p","Forslagene tar utgangspunkt i manusutkastet, ikke i et ferdig eller eksisterende opptak."));
+  for(const option of s.cameraSequences.options){
+   const o=el("details");o.append(el("summary",option.title),el("p",option.aim),el("p",option.tradeoff));
+   for(const shot of option.shots)o.append(el("p","Segment "+shot.shot+" · "+shot.start+"–"+shot.end+" s · "+(shot.after.camera==="wide"?"Begge":"Rolle "+shot.after.camera)+" · "+shot.after.lens+" mm. "+shot.reason));
+   camera.append(o);
+  }
+  for(const l of s.cameraSequences.limitations)camera.append(el("p",l));
+  d.append(camera);
   for(const q of s.questions)d.append(el("p",q));
   root.append(d);
  }
