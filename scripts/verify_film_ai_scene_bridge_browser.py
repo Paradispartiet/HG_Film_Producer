@@ -317,6 +317,39 @@ with sync_playwright() as p:
                 workspaces.append(workspace)
                 prefix="filmwork-workspace:"+workspace+":"
                 assert page.evaluate("ks=>ks.every(k=>localStorage.getItem(k)===null)",[prefix+k for k in legacy_keys])
+                if sample==1:
+                    manuscript=page.get_by_role("region",name="AI-manusplan")
+                    manuscript.get_by_label("Scene 1 – tittel",exact=True).fill("Nøkkelscenen")
+                    manuscript.get_by_label("Scene 1 – karakter-ID A",exact=True).fill("Ada")
+                    manuscript.get_by_label("Scene 1 – karakter-ID B",exact=True).fill("Bo")
+                    manuscript.get_by_label("Scene 1 – miljø",exact=True).select_option("1")
+                    manuscript.get_by_label("Scene 1 · segment 1 – sekunder",exact=True).fill("2.5")
+                    manuscript.get_by_label("Scene 1 · segment 1 – replikk",exact=True).fill("Fant du nøkkelen?")
+                    manuscript.get_by_role("button",name="Legg til segment i Scene 1",exact=True).click()
+                    manuscript.get_by_label("Scene 1 · segment 2 – rolle",exact=True).select_option("B")
+                    manuscript.get_by_label("Scene 1 · segment 2 – sekunder",exact=True).fill("2.5")
+                    manuscript.get_by_label("Scene 1 · segment 2 – replikk",exact=True).fill("Den lå i skuffen.")
+                    manuscript.get_by_role("button",name="Legg til segment i Scene 1",exact=True).click()
+                    manuscript.get_by_label("Scene 1 · segment 3 – rolle",exact=True).select_option("A")
+                    manuscript.get_by_label("Scene 1 · segment 3 – sekunder",exact=True).fill("2")
+                    manuscript.get_by_label("Scene 1 · segment 3 – replikk",exact=True).fill("Da går vi.")
+                    manuscript.get_by_role("button",name="Lagre manusrevisjon",exact=True).click()
+                    expect(manuscript).to_contain_text("Manusrevisjon 1 lagret.")
+                    plan_key=prefix+"filmwork-ai-preproduction-v1"
+                    plan_raw=page.evaluate("k=>localStorage.getItem(k)",plan_key)
+                    assert page.evaluate("ks=>ks.every(k=>localStorage.getItem(k)===null)",[prefix+k for k in legacy_keys])
+                    manuscript.get_by_role("link",name="Åpne lagret sceneutkast i regi: Nøkkelscenen",exact=True).click()
+                    page.wait_for_function("()=>window.FilmWorkDirectorInfo?.().ready===true",timeout=120000)
+                    handoff=page.get_by_role("region",name="Manusoverføring")
+                    expect(handoff).to_contain_text("Karakter-ID-er: A = Ada · B = Bo")
+                    assert page.evaluate("FilmWorkDirectorInfo().scene.title")!="Nøkkelscenen"
+                    handoff.get_by_role("button",name="Bruk manusutkast i regiverkstedet",exact=True).click()
+                    expect(handoff).to_contain_text("Manusutkast åpnet.")
+                    assert page.evaluate("FilmWorkDirectorInfo().scene.lines.map(l=>[l.role,l.text,l.duration])")==[["A","Fant du nøkkelen?",2.5],["B","Den lå i skuffen.",2.5],["A","Da går vi.",2]]
+                    assert page.evaluate("ks=>ks.every(k=>localStorage.getItem(k)===null)",[prefix+k for k in legacy_keys])
+                    assert page.evaluate("k=>localStorage.getItem(k)",plan_key)==plan_raw
+                    page.get_by_role("link",name="Til dette prosjektets produksjon",exact=True).click()
+                    page.wait_for_url("**/production-studio.html?workspace=*")
                 page.get_by_role("link",name="Scene "+str(sample)+" · "+("Leiligheten" if sample==1 else "Korridoren"),exact=True).click()
                 page.wait_for_function("()=>window.FilmWorkDirectorInfo?.().ready===true",timeout=120000)
                 assert parse_qs(urlparse(page.url).query)["workspace"]==[workspace]
@@ -337,6 +370,17 @@ with sync_playwright() as p:
                 page.locator("#master").fill(str(level))
                 assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).master",prefix+"filmwork-sound-pilot-v1")==level/100
                 page.get_by_role("link",name="Til dette prosjektets produksjon",exact=True).click()
+                if sample==1:
+                    manuscript=page.get_by_role("region",name="AI-manusplan")
+                    chooser=manuscript.get_by_label("Velg opptak for Nøkkelscenen",exact=True)
+                    expect(chooser.locator("option")).to_have_count(2)
+                    chooser.select_option(index=1)
+                    manuscript.get_by_role("button",name="Bekreft opptakskobling: Nøkkelscenen",exact=True).click()
+                    expect(manuscript).to_contain_text("Manusrevisjon 2 lagret.")
+                    expect(manuscript).to_contain_text("Koblet opptak: take-regi-")
+                    assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).revisions.length",plan_key)==2
+                    assert page.evaluate("localStorage.getItem('filmwork-ai-preproduction-v1')")==None
+                    print("PASS: preproduction before capture, explicit read-only scene transfer, exact take association and local project isolation")
                 register=page.get_by_role("region",name="AI-produksjonsregister")
                 register.get_by_label("Prosjektnavn").fill(title)
                 register.get_by_role("button",name="Registrer filmprosjekt",exact=True).click()
@@ -405,6 +449,7 @@ with sync_playwright() as p:
             assert document["format"]=="filmwork-project-recipes"
             assert document["media"]=="excluded"
             assert "filmwork-screening-v1" not in document["data"]
+            assert len(json.loads(document["data"]["filmwork-ai-preproduction-v1"])["revisions"])==2
             backup_section.get_by_label("Åpne prosjektkopi").set_input_files(str(backup_path))
             expect(backup_section.get_by_role("button",name="Gjenopprett som nytt prosjekt",exact=True)).to_be_enabled()
             expect(backup_section).to_contain_text("Isolert A · 1 opptak")
