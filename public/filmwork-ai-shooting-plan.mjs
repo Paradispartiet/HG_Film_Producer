@@ -1,5 +1,6 @@
 // Read-only shooting plan. Distinguish planned story order, proposed shoot order, and edited time.
-import {validatePreproductionPlan,inspectPreproduction,reviewPreproductionPlan} from "./filmwork-ai-preproduction.mjs";
+import {planCameraSequences} from "./filmwork-ai-camera-sequence.mjs";
+import {compilePlannedScene,validatePreproductionPlan,inspectPreproduction,reviewPreproductionPlan} from "./filmwork-ai-preproduction.mjs";
 const sets=["Fabrikk","Leilighet","Korridor"];
 const departments=["director","camera","lighting","scenery","editing","sound"];
 const half=n=>Number.isFinite(n)&&n*2===Math.round(n*2);
@@ -56,7 +57,9 @@ export function buildShootingPlan(revision,{takes=[],clips=[],takeStatus="availa
    return {segment:j+1,role:l.role,characterId:s.roles[l.role],text:l.text,sourceStart:start,sourceEnd:offset,plannedStart:analysis.plannedStart+start,plannedEnd:analysis.plannedStart+offset,coverage,markers:analysis.markers.filter(m=>m.evidence.segment===j+1).map(m=>m.kind)};
   });
   const questions=[...analysis.questions,...analysis.markers.map(m=>m.question),...review.events.filter(e=>e.evidence.some(v=>v.sceneId===s.id)).map(e=>e.question)];
-  return {sceneId:s.id,scriptOrder:i+1,title:s.title,purpose:s.purpose,environment:s.environment,set:sets[s.environment],duration:record.duration,characters,continuity,plannedStart:analysis.plannedStart,plannedEnd:analysis.plannedEnd,action,binding:record.binding,candidates,environmentMismatch,actualEnvironment:take?.director.scene.environment??null,segments,coverage:ranges===null?null:{uniqueSourceSeconds:ranges.reduce((n,r)=>n+r.end-r.start,0),editedSeconds:record.editedSeconds,completeSegments:segments.filter(x=>x.coverage==="complete").length,totalSegments:segments.length},checks:departments.map(area=>({area,note:s.notes[area],status:s.notes[area].trim()?"authored-note":"needs-consideration"})),questions:[...new Set(questions)],requiresHumanReview:true};
+  const cameraPlan=planCameraSequences(compilePlannedScene(plan,s.id).scene);
+  const cameraSequences={method:cameraPlan.method,duration:cameraPlan.duration,options:cameraPlan.options.map(({steps,...o})=>o),limitations:cameraPlan.limitations};
+  return {sceneId:s.id,scriptOrder:i+1,title:s.title,purpose:s.purpose,environment:s.environment,set:sets[s.environment],duration:record.duration,characters,continuity,plannedStart:analysis.plannedStart,plannedEnd:analysis.plannedEnd,action,cameraSequences,binding:record.binding,candidates,environmentMismatch,actualEnvironment:take?.director.scene.environment??null,segments,coverage:ranges===null?null:{uniqueSourceSeconds:ranges.reduce((n,r)=>n+r.end-r.start,0),editedSeconds:record.editedSeconds,completeSegments:segments.filter(x=>x.coverage==="complete").length,totalSegments:segments.length},checks:departments.map(area=>({area,note:s.notes[area],status:s.notes[area].trim()?"authored-note":"needs-consideration"})),questions:[...new Set(questions)],requiresHumanReview:true};
  });
  const capture=scenes.filter(s=>s.action==="capture"),groups=[...new Set(capture.map(s=>s.environment))],grouped=groups.flatMap(g=>capture.filter(s=>s.environment===g));
  const story=schedule("script-order","Manusrekkefølge",capture),bySet=schedule("grouped-sets","Gruppert etter filmsett",grouped);
