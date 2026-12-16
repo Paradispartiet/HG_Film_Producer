@@ -4,8 +4,9 @@ export const FOLLOWUP_STATES=Object.freeze(["in-progress","ready-for-review","re
 const copy=x=>JSON.parse(JSON.stringify(x));
 const key=t=>JSON.stringify([t.area,t.kind,t.code,t.scope]);
 const transitions={"in-progress":["ready-for-review","reviewed-by-user"],"ready-for-review":["in-progress","reviewed-by-user"],"reviewed-by-user":["in-progress"]};
+function staleReview(message){const error=new Error(message);error.code="STALE_REVIEW";return error;}
 function latest(project,revision){
- if(project?.revisions?.at(-1)?.number!==revision)throw Error("Kontrollpunktet er ikke lenger gjeldende.");
+ if(project?.revisions?.at(-1)?.number!==revision)throw staleReview("Kontrollpunktet er ikke lenger gjeldende.");
  return buildProductionRevisionPlan(project,revision);
 }
 export function validateFollowups(project){
@@ -31,7 +32,7 @@ export function changeProductionFollowup(project,{revision,followupKey,status,at
  latest(project,revision);
  const rows=validateFollowups(project),r=rows.find(x=>x.key===followupKey);
  if(!r||!FOLLOWUP_STATES.includes(status))throw Error("Ugyldig oppfølging.");
- if(!Number.isSafeInteger(expectedEventCount)||expectedEventCount!==r.events.length)throw Error("Oppfølgingen er endret eller ikke oppdatert. Åpne revisjonsplanen på nytt.");
+ if(!Number.isSafeInteger(expectedEventCount)||expectedEventCount!==r.events.length)throw staleReview("Oppfølgingen er endret eller ikke oppdatert. Åpne revisjonsplanen på nytt.");
  const previous=r.events.at(-1).status;
  if(previous===status)return {status:"no-change",project:copy(project)};
  if(!transitions[previous].includes(status))throw Error("Ugyldig statusovergang.");

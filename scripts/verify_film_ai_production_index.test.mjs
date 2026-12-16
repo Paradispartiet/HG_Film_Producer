@@ -123,7 +123,7 @@ function queuedLocks(){
 }
 test("cooperating register writers serialize and duplicate source registration rejects",async()=>{const f=fixture(),locks=queuedLocks(),a=createProductionWriteGate(f.index(),locks),b=createProductionWriteGate(f.index(),locks);const r=await Promise.allSettled([a.create("Film A"),b.create("Film B")]);assert.deepEqual(r.map(x=>x.status),["fulfilled","rejected"]);assert.match(r[1].reason.message,/annet prosjekt/);assert.equal(a.list().length,1);assert.deepEqual(locks.info(),{max:1,calls:2});});
 test("concurrent checkpoints cannot apply from same stale revision",async()=>{const x=taskFixture(),locks=queuedLocks(),a=createProductionWriteGate(x.i,locks),b=createProductionWriteGate(x.f.index(),locks);x.f.timeline("take-test-a",4);const r=await Promise.allSettled([a.checkpoint(x.p.id,1),b.checkpoint(x.p.id,1)]);assert.deepEqual(r.map(x=>x.status),["fulfilled","rejected"]);assert.match(r[1].reason.message,/ikke lenger gjeldende/);assert.equal(a.list()[0].revisions.length,2);});
-test("write gate without Web Locks is read-only and leaves register intact",async()=>{const x=taskFixture(),g=createProductionWriteGate(x.i,undefined),before=x.f.storage.getItem(PROJECT_INDEX_KEY);assert.equal(g.writeAvailable,false);assert.equal(g.list().length,1);assert.equal(g.overview(x.p.id).activeMatches,true);for(const m of ["create","checkpoint","startFollowup","changeFollowup"])await assert.rejects(()=>g[m](),/sikker samtidig registerlagring/);assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),before);});
+test("write gate without Web Locks is read-only and leaves register intact",async()=>{const x=taskFixture(),g=createProductionWriteGate(x.i,undefined),before=x.f.storage.getItem(PROJECT_INDEX_KEY);assert.equal(g.writeAvailable,false);assert.equal(g.list().length,1);assert.equal(g.overview(x.p.id).activeMatches,true);for(const m of ["create","checkpoint","startFollowup","changeFollowup","setCharacterLinks"])await assert.rejects(()=>g[m](),/sikker samtidig registerlagring/);assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),before);});
 test("lock releases after failure so next valid operation can run",async()=>{const x=taskFixture(),locks=queuedLocks(),g=createProductionWriteGate(x.i,locks);await assert.rejects(()=>g.checkpoint("bad-id"),/Velg et prosjekt/);x.f.timeline("take-test-a",4);const r=await g.checkpoint(x.p.id,1);assert.equal(r.status,"recorded");assert.equal(locks.info().max,1);});
 
 function workspaceFixture(){
@@ -206,6 +206,377 @@ test("dialogue storage encodes portable bytes without Blob or File handles",asyn
 test("previous Blob entries remain readable and absent entries stay absent",async()=>{const old={B:{blob:new Blob(["legacy"],{type:"audio/mp4"}),name:"Old",offset:0,level:.8,mute:false}};const restored=decodeLibraryEntry(old);assert.equal(await restored.B.blob.text(),"legacy");assert.equal(restored.B.blob.type,"audio/mp4");assert.equal(decodeLibraryEntry(undefined),undefined);assert.equal(decodeLibraryEntry(null),null);});
 test("invalid stored binary audio is rejected instead of silently discarded",()=>{assert.throws(()=>decodeLibraryEntry({A:{bytes:new ArrayBuffer(0),type:"audio/wav"}}),/Ugyldig lagret lydfil/);assert.throws(()=>decodeLibraryEntry({A:{bytes:"not bytes",type:"audio/wav"}}),/Ugyldig lagret lydfil/);});
 
-test("outdated followup in same revision cannot approve or reopen newer history",()=>{const x=followFixture();x.start();const row=x.report(),req={projectId:x.p.id,revision:1,followupKey:row.key,expectedEventCount:row.events.length};x.update("ready-for-review");const before=x.f.storage.getItem(PROJECT_INDEX_KEY);assert.throws(()=>x.i.changeFollowup({...req,status:"reviewed-by-user"}),/Åpne revisjonsplanen på nytt/);assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),before);assert.equal(x.report().status,"ready-for-review");});
-test("simultaneous status changes in same revision accept only first displayed version",async()=>{const x=followFixture();x.start();const row=x.report(),locks=queuedLocks(),a=createProductionWriteGate(x.i,locks),b=createProductionWriteGate(x.f.index(),locks),req={projectId:x.p.id,revision:1,followupKey:row.key,expectedEventCount:row.events.length};const r=await Promise.allSettled([a.changeFollowup({...req,status:"ready-for-review"}),b.changeFollowup({...req,status:"reviewed-by-user"})]);assert.deepEqual(r.map(x=>x.status),["fulfilled","rejected"]);assert.match(r[1].reason.message,/Åpne revisjonsplanen på nytt/);assert.equal(x.report().events.length,2);assert.equal(x.report().status,"ready-for-review");});
+test("outdated followup in same revision cannot approve or reopen newer history",()=>{const x=followFixture();x.start();const row=x.report(),req={projectId:x.p.id,revision:1,followupKey:row.key,expectedEventCount:row.events.length};x.update("ready-for-review");const before=x.f.storage.getItem(PROJECT_INDEX_KEY);assert.throws(()=>x.i.changeFollowup({...req,status:"reviewed-by-user"}),{code:"STALE_REVIEW",message:/Åpne revisjonsplanen på nytt/});assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),before);assert.equal(x.report().status,"ready-for-review");});
+test("simultaneous status changes in same revision accept only first displayed version",async()=>{const x=followFixture();x.start();const row=x.report(),locks=queuedLocks(),a=createProductionWriteGate(x.i,locks),b=createProductionWriteGate(x.f.index(),locks),req={projectId:x.p.id,revision:1,followupKey:row.key,expectedEventCount:row.events.length};const r=await Promise.allSettled([a.changeFollowup({...req,status:"ready-for-review"}),b.changeFollowup({...req,status:"reviewed-by-user"})]);assert.deepEqual(r.map(x=>x.status),["fulfilled","rejected"]);assert.match(r[1].reason.message,/Åpne revisjonsplanen på nytt/);assert.equal(r[1].reason.code,"STALE_REVIEW");assert.equal(x.report().events.length,2);assert.equal(x.report().status,"ready-for-review");});
 test("status change without displayed event count fails closed, refreshed no-op remains no-op",()=>{const x=followFixture();x.start();const row=x.report(),req={projectId:x.p.id,revision:1,followupKey:row.key,status:"in-progress"};const before=x.f.storage.getItem(PROJECT_INDEX_KEY);assert.throws(()=>x.i.changeFollowup(req),/Åpne revisjonsplanen på nytt/);assert.equal(x.i.changeFollowup({...req,expectedEventCount:row.events.length}).status,"no-change");assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),before);});
+
+test("outdated checkpoint for either followup action reports typed conflict without writes",()=>{const x=followFixture();x.start();const row=x.report();x.f.timeline("take-test-a",4);assert.equal(x.i.checkpoint(x.p.id,1).status,"recorded");const before=x.f.storage.getItem(PROJECT_INDEX_KEY);assert.throws(()=>x.i.changeFollowup({projectId:x.p.id,revision:1,followupKey:row.key,status:"ready-for-review",expectedEventCount:row.events.length}),{code:"STALE_REVIEW",message:/Kontrollpunktet er ikke lenger gjeldende/});assert.throws(()=>x.i.startFollowup({projectId:x.p.id,revision:1,taskId:row.currentTaskIds[0]}),{code:"STALE_REVIEW",message:/Kontrollpunktet er ikke lenger gjeldende/});assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),before);});
+
+import {buildProductionConnections} from "../public/filmwork-ai-production-connections.mjs";
+function connectionFixture(){
+ const f=fixture(),scene=captureScene({...f.scene,lines:[
+ {...f.scene.lines[0],role:"A",text:"Jeg har bestemt meg.",duration:3,direction:"resolved",camera:"A"},
+ {...f.scene.lines[0],role:"B",text:"Hva skal vi gjøre?",duration:4,direction:"uneasy",camera:"wide"}
+ ]});
+ takesModel.saveDirector(f.storage,"take-cross",scene);
+ f.timeline("take-cross",7);
+ return {f,p:f.index().create("Dramaturgi")};
+}
+test("cross-disciplinary review links immutable dialogue to actual full timeline",()=>{
+ const {p}=connectionFixture(),r=buildProductionConnections(p);
+ assert.equal(r.status,"reviewed");assert.equal(r.rows.length,2);
+ assert.deepEqual(r.rows.map(x=>[x.filmStart,x.filmEnd,x.kind]),[[0,3,"explicit-decision"],[3,7,"question"]]);
+ assert.equal(r.rows[0].settings.direction,"resolved");assert.equal(r.rows[0].settings.camera,"A");
+ assert.deepEqual(r.rows[0].questions.map(q=>q.area),["dramaturgy","director","camera","lighting","editing","sound"]);
+ assert.equal(r.script,"not-linked");assert.equal(r.recordedDialogue,"not-inspected");assert.equal(r.releaseReadiness,"not-assessed");
+});
+test("trimmed dialogue cue is excluded, subsequent complete cue uses film time",()=>{
+ const {p}=connectionFixture(),s=p.revisions[0].snapshot;s.clips[0].start=1;s.duration=6;
+ const r=buildProductionConnections(p);assert.equal(r.partialCues,1);assert.equal(r.rows.length,1);assert.equal(r.rows[0].filmStart,2);assert.equal(r.rows[0].filmEnd,6);
+});
+test("reordered clips and repeat occurrences use edited timeline offsets",()=>{
+ const {p}=connectionFixture(),s=p.revisions[0].snapshot;
+ s.clips=[{id:"b",source:"take-cross",start:3,end:7},{id:"a",source:"take-cross",start:0,end:3},{id:"c",source:"take-cross",start:0,end:3}];s.duration=10;
+ assert.deepEqual(buildProductionConnections(p).rows.map(x=>[x.clipId,x.filmStart,x.filmEnd]),[["b",0,4],["a",4,7],["c",7,10]]);
+});
+test("legacy missing source stamp is not dialogue evidence",()=>{
+ const {p}=connectionFixture();delete p.revisions[0].snapshot.sources[0].contentStamp;
+ const r=buildProductionConnections(p);assert.equal(r.status,"missing");assert.equal(r.rows.length,0);
+});
+test("mismatched source identity cannot supply dialogue",()=>{
+ const {p}=connectionFixture(),s=p.revisions[0].snapshot.sources[0],stamp=JSON.parse(s.contentStamp);stamp.id="take-other";s.contentStamp=JSON.stringify(stamp);
+ assert.equal(buildProductionConnections(p).status,"missing");
+});
+test("invalid or duplicate timeline fails closed",()=>{
+ const {p}=connectionFixture(),s=p.revisions[0].snapshot;s.clips.push({...s.clips[0]});s.duration=14;
+ assert.equal(buildProductionConnections(p).status,"invalid-timeline");assert.equal(buildProductionConnections(p).rows.length,0);
+});
+test("stock segment is not counted as reviewed dialogue",()=>{
+ const {p}=connectionFixture(),s=p.revisions[0].snapshot;s.stockIds.push("wide");s.clips.unshift({id:"stock",source:"wide",start:0,end:2});s.duration=9;
+ const r=buildProductionConnections(p);assert.equal(r.status,"partial");assert.deepEqual(r.coverage,{totalClips:2,reviewedClips:1});assert.equal(r.rows[0].filmStart,2);
+});
+test("cross review reads saved revision and leaves project and storage unchanged",()=>{
+ const {f,p}=connectionFixture(),before=JSON.stringify(p),stored=f.storage.getItem(PROJECT_INDEX_KEY),originals=f.originals();
+ const r=buildProductionConnections(p);assert.deepEqual(buildProductionConnections(p),r);assert.equal(JSON.stringify(p),before);assert.equal(f.storage.getItem(PROJECT_INDEX_KEY),stored);assert.deepEqual(f.originals(),originals);
+});
+test("empty source coverage is missing rather than reviewed",()=>{
+ const {p}=connectionFixture(),s=p.revisions[0].snapshot;s.sources=[];s.takeReviews=[];s.clips=[];s.duration=0;
+ const r=buildProductionRevisionPlan(p);for(const a of ["director","camera","lighting"])assert.equal(r.coverage[a],"missing");
+ assert.equal(buildProductionConnections(p).status,"missing");
+});
+
+function characterFixture(){
+ const f=fixture(),scene=captureScene({...f.scene,lines:[
+ ["A","Jeg vil dra."],["B","Jeg vil ikke dra."],["A","Jeg vil ikke dra."],["B","Hvorfor?"],["A","Jeg vil ikke svare."]
+ ].map(([role,text])=>({...f.scene.lines[0],role,text,duration:2}))});
+ takesModel.saveDirector(f.storage,"take-characters",scene);
+ takesModel.saveDirector(f.storage,"take-other-characters",scene);
+ f.timeline("take-characters",10);
+ return {f,p:f.index().create("Karakterer")};
+}
+const characterReport=p=>buildProductionConnections(p).character;
+test("character timeline reports literal goals, opposing statements, changed statement and alternative subtext",()=>{
+ const {p}=characterFixture(),r=characterReport(p);
+ assert.equal(r.completeLines,5);assert.equal(r.declarations.length,4);
+ assert.deepEqual(r.events.map(e=>e.kind),["opposing-statements","changed-statement","question-followed-by-refusal"]);
+ assert.deepEqual(r.events.map(e=>e.evidence.map(x=>x.filmStart)),[[0,2],[0,4],[6,8]]);
+ assert.equal(r.events[2].alternatives.length,2);assert.ok(r.events.every(e=>e.certainty==="possible"&&e.requiresHumanReview));assert.equal(r.readOnly,true);
+});
+test("seamless cut between complete dialogue turns preserves same-take character evidence",()=>{
+ const {p}=characterFixture(),s=p.revisions[0].snapshot;
+ s.clips=[{id:"a",source:"take-characters",start:0,end:2},{id:"b",source:"take-characters",start:2,end:4}];s.duration=4;
+ const r=characterReport(p);assert.equal(r.events.length,1);assert.equal(r.events[0].kind,"opposing-statements");assert.deepEqual(r.events[0].evidence.map(x=>x.clipId),["a","b"]);
+});
+test("partial intervening line breaks character evidence and does not invent complete statement",()=>{
+ const {p}=characterFixture(),s=p.revisions[0].snapshot;
+ s.clips=[{id:"a",source:"take-characters",start:0,end:3},{id:"b",source:"take-characters",start:4,end:6}];s.duration=5;
+ const r=characterReport(p);assert.equal(r.partialLines,1);assert.equal(r.declarations.length,2);assert.equal(r.events.length,0);
+});
+test("character identity cannot be inferred from same role or identical text in another take",()=>{
+ const {f,p}=characterFixture();f.put("filmwork-editing-pilot-v1",[{id:"a",source:"take-characters",start:0,end:2},{id:"b",source:"take-other-characters",start:2,end:4}]);
+ p.revisions[0].snapshot=f.readSnapshot();const r=characterReport(p);
+ assert.equal(r.declarations.length,2);assert.equal(r.events.length,0);assert.equal(r.identityScope,"same-source-take-only");
+});
+test("stock cut breaks character continuity even when returning to same source",()=>{
+ const {p}=characterFixture(),s=p.revisions[0].snapshot;s.stockIds.push("wide");
+ s.clips=[{id:"a",source:"take-characters",start:0,end:2},{id:"stock",source:"wide",start:0,end:2},{id:"b",source:"take-characters",start:4,end:6}];s.duration=6;
+ assert.equal(characterReport(p).events.length,0);
+});
+test("character change uses edited order instead of original take order",()=>{
+ const {p}=characterFixture(),s=p.revisions[0].snapshot;
+ s.clips=[{id:"reverse-first",source:"take-characters",start:4,end:6},{id:"reverse-second",source:"take-characters",start:0,end:2}];s.duration=4;
+ const r=characterReport(p);assert.equal(r.events.length,1);assert.equal(r.events[0].kind,"changed-statement");assert.deepEqual(r.events[0].evidence.map(e=>e.shot),[3,1]);assert.deepEqual(r.declarations.map(e=>e.polarity),["against","for"]);
+});
+test("repeated identical declaration does not create a fictional character change",()=>{
+ const {p}=characterFixture(),s=p.revisions[0].snapshot;s.clips=[{id:"a",source:"take-characters",start:0,end:2},{id:"repeat",source:"take-characters",start:0,end:2}];s.duration=4;
+ const r=characterReport(p);assert.equal(r.declarations.length,2);assert.equal(r.events.length,0);
+});
+test("missing evidence and invalid timeline cannot claim character observations",()=>{
+ const {p}=characterFixture(),s=p.revisions[0].snapshot;delete s.sources[0].contentStamp;
+ assert.equal(characterReport(p).completeLines,0);assert.equal(characterReport(p).events.length,0);
+ s.duration=123;assert.equal(buildProductionConnections(p).status,"invalid-timeline");assert.equal(characterReport(p).declarations.length,0);
+});
+test("character analysis does not change stored revision or task IDs",()=>{
+ const {f,p}=characterFixture(),before=JSON.stringify(p),raw=f.storage.getItem(PROJECT_INDEX_KEY),originals=f.originals(),plan=buildProductionRevisionPlan(p);
+ assert.deepEqual(characterReport(p),characterReport(p));assert.equal(JSON.stringify(p),before);assert.equal(f.storage.getItem(PROJECT_INDEX_KEY),raw);assert.deepEqual(f.originals(),originals);assert.deepEqual(buildProductionRevisionPlan(p),plan);
+});
+
+function arcsFixture(){
+ const f=fixture(),scene=(role,text)=>captureScene({...f.scene,lines:[{...f.scene.lines[0],role,text,duration:2}]});
+ takesModel.saveDirector(f.storage,"take-arc-first",scene("A","Jeg vil dra."));
+ takesModel.saveDirector(f.storage,"take-arc-second",scene("B","Jeg vil ikke dra."));
+ f.put("filmwork-editing-pilot-v1",[{id:"a",source:"take-arc-first",start:0,end:2},{id:"b",source:"take-arc-second",start:0,end:2}]);
+ const i=f.index(),p=i.create("Karakterforløp");
+ const links=[{takeId:"take-arc-first",role:"A",characterId:"Ada"},{takeId:"take-arc-second",role:"B",characterId:"Ada"}];
+ return {f,i,p,links,save:(rows=links,revision=1)=>i.setCharacterLinks({projectId:p.id,revision,links:rows})};
+}
+const arcs=p=>buildProductionConnections(p).arcs;
+test("unlinked roles cannot create cross-take character history",()=>{
+ const x=arcsFixture(),r=arcs(x.p);assert.equal(r.coverage.eligibleRoles,2);assert.equal(r.coverage.linkedRoles,0);assert.equal(r.events.length,0);
+});
+test("explicit same character ID connects different roles across takes in film order",()=>{
+ const x=arcsFixture(),p=x.save().project,r=arcs(p);
+ assert.equal(p.revisions.length,2);assert.equal(r.coverage.linkedDeclarations,2);assert.equal(r.characters.length,1);assert.equal(r.characters[0].sourceCount,2);
+ assert.equal(r.events.length,1);assert.equal(r.events[0].kind,"cross-take-changed-statement");assert.equal(r.events[0].characterId,"Ada");
+ assert.deepEqual(r.events[0].evidence.map(e=>[e.role,e.filmStart,e.polarity]),[["A",0,"for"],["B",2,"against"]]);
+ assert.equal(r.events[0].requiresHumanReview,true);
+});
+test("different IDs never create a shared character arc",()=>{
+ const x=arcsFixture(),p=x.save([x.links[0],{...x.links[1],characterId:"Bo"}]).project;
+ assert.equal(arcs(p).characters.length,2);assert.equal(arcs(p).events.length,0);
+});
+test("saving links preserves historical revision and all original media metadata",()=>{
+ const x=arcsFixture(),old=buildProductionConnections(x.p,1),originals=x.f.originals(),p=x.save().project;
+ assert.deepEqual(buildProductionConnections(p,1),old);assert.deepEqual(p.revisions[0],x.p.revisions[0]);assert.deepEqual(p.revisions[1].snapshot,x.p.revisions[0].snapshot);
+ assert.deepEqual(x.f.originals(),originals);assert.deepEqual(x.i.list()[0],p);assert.equal(x.i.overview(p.id).activeMatches,true);
+ assert.deepEqual(buildProductionRevisionPlan(p,1).tasks,buildProductionRevisionPlan(p,2).tasks);
+});
+test("canonical no-op link order creates no additional revision",()=>{
+ const x=arcsFixture();x.save();const raw=x.f.storage.getItem(PROJECT_INDEX_KEY);
+ assert.equal(x.save([...x.links].reverse(),2).status,"no-change");assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),raw);
+});
+test("stale character link write is rejected without altering saved checkpoint",()=>{
+ const x=arcsFixture();x.save();const raw=x.f.storage.getItem(PROJECT_INDEX_KEY);
+ assert.throws(()=>x.save([],1),{code:"STALE_CHARACTER_LINKS"});assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),raw);
+});
+test("malformed, unknown, duplicate and unused role links fail without writes",()=>{
+ const x=arcsFixture(),raw=x.f.storage.getItem(PROJECT_INDEX_KEY);
+ for(const links of [[{...x.links[0],characterId:""}],[{...x.links[0],characterId:"Ada med mellomrom"}],[{...x.links[0],takeId:"take-unknown"}],[x.links[0],x.links[0]],[{...x.links[0],role:"B"}],[{...x.links[0],extra:true}]]){
+  assert.throws(()=>x.save(links));assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),raw);
+ }
+});
+test("same ID in both roles of one take is rejected as ambiguous",()=>{
+ const {f,p}=characterFixture(),i=f.index(),raw=f.storage.getItem(PROJECT_INDEX_KEY);
+ assert.throws(()=>i.setCharacterLinks({projectId:p.id,revision:1,links:[{takeId:"take-characters",role:"A",characterId:"Ada"},{takeId:"take-characters",role:"B",characterId:"Ada"}]}),/tvetydig/);assert.equal(f.storage.getItem(PROJECT_INDEX_KEY),raw);
+});
+test("explicit removal creates a new revision without erasing prior identity history",()=>{
+ const x=arcsFixture();x.save();const p=x.save([],2).project;
+ assert.equal(p.revisions.length,3);assert.equal(buildProductionConnections(p,2).arcs.events.length,1);assert.equal(arcs(p).events.length,0);
+});
+test("ordinary checkpoint carries unchanged source links and drops removed source links",()=>{
+ const x=arcsFixture();x.save();x.f.put("filmwork-sound-pilot-v1",{...soundModel.defaults(),master:.5});
+ const p=x.i.checkpoint(x.p.id,2).project;assert.deepEqual(p.revisions[2].characterLinks,x.links);
+ x.f.timeline("take-arc-first",2);const q=x.i.checkpoint(x.p.id,3).project;assert.deepEqual(q.revisions[3].characterLinks,[x.links[0]]);assert.equal(arcs(q).events.length,0);
+});
+test("reordered source clips reverse evidence order without asserting story chronology",()=>{
+ const x=arcsFixture();x.save();x.f.put("filmwork-editing-pilot-v1",[{id:"b",source:"take-arc-second",start:0,end:2},{id:"a",source:"take-arc-first",start:0,end:2}]);
+ const p=x.i.checkpoint(x.p.id,2).project,r=arcs(p);assert.equal(r.events.length,1);assert.deepEqual(r.events[0].evidence.map(e=>e.polarity),["against","for"]);
+});
+test("partial linked dialogue never becomes evidence of a character change",()=>{
+ const x=arcsFixture();x.save();x.f.put("filmwork-editing-pilot-v1",[{id:"a",source:"take-arc-first",start:0,end:1},{id:"b",source:"take-arc-second",start:0,end:2}]);
+ const p=x.i.checkpoint(x.p.id,2).project;assert.equal(arcs(p).coverage.linkedDeclarations,1);assert.equal(arcs(p).events.length,0);
+});
+test("two queued character writes accept only the first revision",async()=>{
+ const x=arcsFixture(),locks=queuedLocks(),a=createProductionWriteGate(x.i,locks),b=createProductionWriteGate(x.f.index(),locks);
+ const result=await Promise.allSettled([a.setCharacterLinks({projectId:x.p.id,revision:1,links:x.links}),b.setCharacterLinks({projectId:x.p.id,revision:1,links:[x.links[0]]})]);
+ assert.deepEqual(result.map(r=>r.status),["fulfilled","rejected"]);assert.equal(result[1].reason.code,"STALE_CHARACTER_LINKS");assert.deepEqual(x.i.list()[0].revisions[1].characterLinks,x.links);
+});
+test("malformed persisted character links are rejected on register read",()=>{
+ const x=arcsFixture();x.save();const data=JSON.parse(x.f.storage.getItem(PROJECT_INDEX_KEY));data.projects[0].revisions[1].characterLinks[0].characterId="invalid value";x.f.put(PROJECT_INDEX_KEY,data);
+ assert.throws(()=>x.i.list(),/karakter-ID/);
+});
+
+test("invalid saved timeline cannot accept character identity writes",()=>{
+ const x=arcsFixture(),data=JSON.parse(x.f.storage.getItem(PROJECT_INDEX_KEY));
+ data.projects[0].revisions[0].snapshot.duration=99;x.f.put(PROJECT_INDEX_KEY,data);
+ const raw=x.f.storage.getItem(PROJECT_INDEX_KEY);
+ assert.throws(()=>x.save(),/Ugyldig tidslinje/);assert.equal(x.f.storage.getItem(PROJECT_INDEX_KEY),raw);
+});
+test("character links survive portable backup restore without changing the original",async()=>{
+ const x=backupFixture(),i=createProductionIndex({storage:x.a,readSnapshot:()=>readProductionSnapshot({storage:x.a,takesModel,editingModel,soundModel}),makeId:()=>"unused",now:()=>"test"});
+ const p=i.list()[0],role=arcs(p).eligible[0];assert.ok(role);
+ const links=[{takeId:role.takeId,role:role.role,characterId:"Ada"}];
+ const linked=i.setCharacterLinks({projectId:p.id,revision:1,links}).project;
+ const raw=x.a.getItem(PROJECT_INDEX_KEY),restored=await x.restore(x.raw()),dest=x.open(restored.row);
+ const other=createProductionIndex({storage:dest,readSnapshot:()=>{throw Error("read only");},makeId:()=>"unused"});
+ assert.deepEqual(other.list()[0],linked);assert.equal(x.a.getItem(PROJECT_INDEX_KEY),raw);
+});
+
+import {buildDirectorBrief} from "../public/filmwork-ai-director-brief.mjs";
+function briefFixture(){
+ const f=fixture(),first=captureScene({...f.scene,lines:[["A","Jeg vil dra."],["B","Hvorfor?"],["A","Jeg vil ikke svare."]].map(([role,text])=>({...f.scene.lines[0],role,text,duration:2,direction:"inherit"}))}),second=captureScene({...f.scene,lines:[{...f.scene.lines[0],role:"B",text:"Jeg vil ikke dra.",duration:2,direction:"inherit"}]});
+ takesModel.saveDirector(f.storage,"take-brief-first",first);takesModel.saveDirector(f.storage,"take-brief-second",second);
+ f.put("filmwork-editing-pilot-v1",[{id:"a",source:"take-brief-first",start:0,end:6},{id:"b",source:"take-brief-second",start:0,end:2}]);
+ const i=f.index(),p=i.create("Regissørbrief"),links=[{takeId:"take-brief-first",role:"A",characterId:"Ada"},{takeId:"take-brief-second",role:"B",characterId:"Ada"}];
+ return {f,i,p:i.setCharacterLinks({projectId:p.id,revision:1,links}).project};
+}
+test("director brief joins complete goal declarations, dialogue markers, identity and edited time",()=>{
+ const {p}=briefFixture(),r=buildDirectorBrief(p);
+ assert.deepEqual(r.moments.map(m=>m.filmStart),[0,2,4,6]);assert.equal(r.moments[0].characterId,"Ada");assert.equal(r.moments[3].characterId,"Ada");
+ assert.ok(r.moments[0].settings.camera);assert.ok(r.moments[0].questions.some(q=>q.area==="lighting"));
+ assert.ok(r.moments[3].connections.some(c=>c.kind==="cross-take-changed-statement"));assert.equal(r.readOnly,true);
+ assert.equal(r.coverage.script,"missing");assert.equal(r.sound.recordedDialogue,"not-inspected");assert.equal(r.releaseReadiness,"not-assessed");
+});
+test("registered effect cue at dialogue boundary appears only in the following segment",()=>{
+ const {p}=briefFixture(),r=buildDirectorBrief(p);assert.deepEqual(r.moments.filter(m=>m.soundCue).map(m=>m.filmStart),[2]);
+ assert.deepEqual(r.moments.filter(m=>m.endsAtEditBoundary).map(m=>m.filmEnd),[6,8]);
+ assert.equal(r.sound.effectCue.time,2);assert.equal(r.sound.status,"settings-only");
+});
+test("muted effect or zero master cannot be reported as enabled",()=>{
+ const {p}=briefFixture(),s=p.revisions.at(-1).snapshot;
+ s.mix.effect.mute=true;assert.equal(buildDirectorBrief(p).sound.effectCue,null);
+ s.mix.effect.mute=false;s.mix.master=0;const r=buildDirectorBrief(p);assert.equal(r.sound.effectCue,null);assert.ok(r.moments.every(m=>!m.soundCue));
+});
+test("out of timeline effect remains a technical task rather than a dialogue cue",()=>{
+ const {p}=briefFixture(),s=p.revisions.at(-1).snapshot;s.mix.cue=8;
+ const r=buildDirectorBrief(p);assert.equal(r.sound.effectCue.inTimeline,false);assert.ok(r.technicalTasks.some(t=>t.code==="cue-outside"));assert.ok(r.moments.every(m=>!m.soundCue));
+});
+test("actual scene adapters validate three alternative approaches without executable tokens",()=>{
+ const {p}=briefFixture(),r=buildDirectorBrief(p);assert.equal(r.takes.length,2);
+ for(const t of r.takes){assert.deepEqual(t.alternatives.map(a=>a.id),["tension","calm","dialogue"]);assert.ok(t.alternatives.some(a=>a.status==="available"));assert.equal(t.scope,"entire-source-take");assert.ok(t.alternatives.every(a=>!a.token&&!a.steps));}
+});
+test("brief department locks preserve corresponding fields and fully locked alternatives have no change",()=>{
+ const {p}=briefFixture(),r=buildDirectorBrief(p,undefined,{preserve:["camera"]});
+ assert.ok(r.takes.every(t=>t.alternatives.every(a=>a.changes.every(c=>c.specialist!=="film:camera-shots"))));
+ const locked=buildDirectorBrief(p,undefined,{preserve:["director","camera","lighting"]});assert.ok(locked.takes.every(t=>t.alternatives.length===3&&t.alternatives.every(a=>a.status==="no-change")));
+});
+test("trimmed and unused source segments are distinguished from used timeline segments",()=>{
+ const {p}=briefFixture(),s=p.revisions.at(-1).snapshot;s.clips[0].end=2;s.duration=4;
+ const r=buildDirectorBrief(p);assert.deepEqual(r.moments.map(m=>m.filmStart),[0,2]);
+ const a=r.takes[0].alternatives.find(a=>a.status==="available"&&a.unusedShots.length);assert.ok(a);assert.ok(a.unusedShots.every(n=>n>1));assert.ok(a.usedShots.every(n=>n===1));
+});
+test("repeated clip occurrences retain separate time evidence",()=>{
+ const {p}=briefFixture(),s=p.revisions.at(-1).snapshot;
+ s.clips=[{id:"a",source:"take-brief-first",start:0,end:2},{id:"b",source:"take-brief-first",start:0,end:2}];s.duration=4;
+ p.revisions.at(-1).characterLinks=p.revisions.at(-1).characterLinks.slice(0,1);
+ const r=buildDirectorBrief(p);assert.deepEqual(r.moments.map(m=>[m.clipId,m.filmStart]),[["a",0],["b",2]]);
+});
+test("invalid timeline cannot expose creative alternatives",()=>{
+ const {p}=briefFixture();p.revisions.at(-1).snapshot.duration=100;
+ const r=buildDirectorBrief(p);assert.equal(r.timelineStatus,"invalid-timeline");assert.deepEqual(r.moments,[]);assert.deepEqual(r.takes,[]);
+});
+test("old checkpoint brief remains independent of later identity links and current data",()=>{
+ const {f,p}=briefFixture(),old=buildDirectorBrief(p,1),stored=f.storage.getItem(PROJECT_INDEX_KEY),before=JSON.stringify(p),originals=f.originals();
+ assert.ok(old.moments.every(m=>m.characterId===null));assert.deepEqual(buildDirectorBrief(p,1),old);assert.equal(JSON.stringify(p),before);assert.equal(f.storage.getItem(PROJECT_INDEX_KEY),stored);assert.deepEqual(f.originals(),originals);
+});
+test("director brief only references existing revision task IDs",()=>{
+ const {p}=briefFixture(),r=buildDirectorBrief(p),plan=buildProductionRevisionPlan(p);
+ const ids=new Set(plan.tasks.map(t=>t.id));assert.ok([...r.technicalTasks,...r.missingTasks].every(t=>ids.has(t.id)));assert.ok(r.takes.every(t=>t.taskIds.every(id=>ids.has(id))));
+});
+
+import {PREPRODUCTION_KEY,newPlannedScene,validatePreproductionPlan,createPreproduction,compilePlannedScene,readPreproduction,inspectPreproduction,readPlannedSceneRequest,resolvePlannedScene,reviewPreproductionPlan} from "../public/filmwork-ai-preproduction.mjs";
+function manuscriptFixture(){
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)},takes=[];
+ const scene=newPlannedScene("scene-a");Object.assign(scene,{title:"Avreisen",purpose:"Et valg",roles:{A:"Ada",B:"Bo"},environment:1,lines:[{role:"A",text:"Jeg vil dra.",duration:3},{role:"B",text:"Hvorfor?",duration:2}]});
+ const plan={title:"Avreisen",logline:"En beslutning får følger.",scenes:[scene]},context={id:"fw-test-1234",storage};
+ const store=createPreproduction({storage,readTakes:()=>takes,now:()=>"test"});
+ const addTake=(id="take-test-a",which=plan.scenes[0])=>{const compiled=compilePlannedScene({...plan,scenes:[which]},which.id),take={id,label:id,director:captureScene(compiled.scene)};takes.push(take);return take;};
+ return {data,storage,takes,plan,context,store,addTake};
+}
+test("screenplay planning starts before first take or editing timeline",()=>{
+ const x=manuscriptFixture();assert.equal(x.store.current(),null);
+ const r=x.store.save({expectedRevision:0,plan:x.plan});assert.equal(r.status,"recorded");assert.equal(r.revision.number,1);
+ assert.equal(x.storage.getItem("filmwork-director-v1"),null);assert.equal(x.storage.getItem("filmwork-takes-v1"),null);assert.equal(x.storage.getItem("filmwork-editing-pilot-v1"),null);
+ assert.equal(inspectPreproduction(r.revision,[]).scenes[0].binding,null);
+});
+test("planned scene handoff preserves exact dialogue, roles and durations",()=>{
+ const x=manuscriptFixture();x.plan.scenes[0].notes.camera="Vurder nærbilde.";
+ x.store.save({expectedRevision:0,plan:x.plan});
+ const before=x.storage.getItem(PREPRODUCTION_KEY),request=readPlannedSceneRequest("?planScene=scene-a&planRevision=1");
+ const r=resolvePlannedScene({context:x.context,request});
+ assert.deepEqual(r.scene.lines.map(({role,text,duration})=>({role,text,duration})),x.plan.scenes[0].lines);
+ assert.equal(r.scene.environment,1);assert.equal(r.notes.camera,"Vurder nærbilde.");assert.equal(r.roles.A,"Ada");
+ assert.equal(x.storage.getItem(PREPRODUCTION_KEY),before);assert.equal(x.storage.getItem("filmwork-director-v1"),null);
+});
+test("invalid duplicate, legacy and stale screenplay handoffs fail closed",()=>{
+ const x=manuscriptFixture();x.store.save({expectedRevision:0,plan:x.plan});
+ assert.equal(readPlannedSceneRequest("?sample=1"),null);
+ assert.equal(readPlannedSceneRequest("?planScene=scene-a&planScene=other&planRevision=1").invalid,true);
+ assert.throws(()=>resolvePlannedScene({context:{storage:x.storage},request:{sceneId:"scene-a",revision:1}}),/uisolert/);
+ x.plan.logline="Ny premiss";x.store.save({expectedRevision:1,plan:x.plan});
+ assert.throws(()=>resolvePlannedScene({context:x.context,request:{sceneId:"scene-a",revision:1}}),/utdatert/);
+});
+test("invalid character identities, lengths and scene structure cannot save",()=>{
+ const x=manuscriptFixture(),bad=structuredClone(x.plan);
+ bad.scenes[0].roles.B="Ada";assert.throws(()=>validatePreproductionPlan(bad),/karakter-ID/);
+ bad.scenes[0].roles.B="Bo";bad.scenes[0].lines[0].duration=2.25;assert.throws(()=>validatePreproductionPlan(bad),/varighet/);
+ bad.scenes[0].lines[0].duration=3;bad.scenes.push(structuredClone(bad.scenes[0]));assert.throws(()=>validatePreproductionPlan(bad),/unike scener/);
+ assert.equal(x.store.current(),null);
+});
+test("unchanged manuscript is no-op and stale writes preserve stored revision",()=>{
+ const x=manuscriptFixture();x.store.save({expectedRevision:0,plan:x.plan});const before=x.storage.getItem(PREPRODUCTION_KEY);
+ assert.equal(x.store.save({expectedRevision:1,plan:x.plan}).status,"no-change");
+ assert.throws(()=>x.store.save({expectedRevision:0,plan:x.plan}),{code:"STALE_PREPRODUCTION"});assert.equal(x.storage.getItem(PREPRODUCTION_KEY),before);
+});
+test("exact script matches remain candidates until explicit take binding",()=>{
+ const x=manuscriptFixture(),r=x.store.save({expectedRevision:0,plan:x.plan}).revision,t=x.addTake();
+ const b=inspectPreproduction(r,x.takes,[{id:"c",source:t.id,start:0,end:2}]);
+ assert.equal(b.scenes[0].candidates.length,1);assert.equal(b.scenes[0].binding,null);assert.equal(b.scenes[0].editedSeconds,0);
+ const linked=x.store.bindTake({expectedRevision:1,sceneId:"scene-a",takeId:t.id}).revision;
+ const d=inspectPreproduction(linked,x.takes,[{id:"c",source:t.id,start:0,end:2}]);
+ assert.equal(d.scenes[0].binding.status,"exact-match");assert.equal(d.scenes[0].editedSeconds,2);assert.deepEqual(d.scenes[0].usedClips,["c"]);
+ assert.equal(x.store.history()[0].bindings.length,0);
+});
+test("a take with different dialogue cannot bind",()=>{
+ const x=manuscriptFixture();x.store.save({expectedRevision:0,plan:x.plan});const t=x.addTake();t.director.scene.lines[0].text="Jeg blir.";
+ const before=x.storage.getItem(PREPRODUCTION_KEY);assert.throws(()=>x.store.bindTake({expectedRevision:1,sceneId:"scene-a",takeId:t.id}),/samsvarer ikke/);assert.equal(x.storage.getItem(PREPRODUCTION_KEY),before);
+});
+test("changed immutable source recipe is not reported as the bound take",()=>{
+ const x=manuscriptFixture();x.store.save({expectedRevision:0,plan:x.plan});const t=x.addTake(),r=x.store.bindTake({expectedRevision:1,sceneId:"scene-a",takeId:t.id}).revision;
+ t.director.scene.lines[0].camera="A";const report=inspectPreproduction(r,x.takes,[{id:"c",source:t.id,start:0,end:2}]);
+ assert.equal(report.scenes[0].binding.status,"missing-or-changed");assert.equal(report.scenes[0].editedSeconds,0);
+});
+test("one take cannot be confirmed for two distinct planned scenes",()=>{
+ const x=manuscriptFixture(),second=structuredClone(x.plan.scenes[0]);second.id="scene-b";second.title="Samme replikk";x.plan.scenes.push(second);
+ x.store.save({expectedRevision:0,plan:x.plan});const t=x.addTake();x.store.bindTake({expectedRevision:1,sceneId:"scene-a",takeId:t.id});
+ assert.throws(()=>x.store.bindTake({expectedRevision:2,sceneId:"scene-b",takeId:t.id}),/annen scene/);
+});
+test("notes-only revisions preserve binding while identity or dialogue changes invalidate it",()=>{
+ const x=manuscriptFixture();x.store.save({expectedRevision:0,plan:x.plan});const t=x.addTake();x.store.bindTake({expectedRevision:1,sceneId:"scene-a",takeId:t.id});
+ x.plan.scenes[0].notes.sound="Stillhet";let r=x.store.save({expectedRevision:2,plan:x.plan}).revision;assert.equal(r.bindings.length,1);
+ x.plan.scenes[0].roles.A="Kari";r=x.store.save({expectedRevision:3,plan:x.plan}).revision;assert.equal(r.bindings.length,0);assert.equal(x.store.history()[1].bindings.length,1);
+});
+test("explicit removal and no-op take binding preserve prior revisions",()=>{
+ const x=manuscriptFixture();x.store.save({expectedRevision:0,plan:x.plan});const t=x.addTake();x.store.bindTake({expectedRevision:1,sceneId:"scene-a",takeId:t.id});
+ assert.equal(x.store.bindTake({expectedRevision:2,sceneId:"scene-a",takeId:t.id}).status,"no-change");
+ assert.equal(x.store.bindTake({expectedRevision:2,sceneId:"scene-a",takeId:null}).revision.bindings.length,0);
+ assert.equal(x.store.history()[1].bindings[0].takeId,t.id);
+});
+test("portable backup retains manuscript revisions without changing original workspace",async()=>{
+ const x=backupFixture(),f=manuscriptFixture(),store=createPreproduction({storage:x.a,now:()=>"test"});store.save({expectedRevision:0,plan:f.plan});
+ const raw=x.a.getItem(PREPRODUCTION_KEY),restored=await x.restore(x.raw()),dest=x.open(restored.row);
+ assert.equal(dest.getItem(PREPRODUCTION_KEY),raw);assert.equal(x.a.getItem(PREPRODUCTION_KEY),raw);
+ assert.deepEqual(readPreproduction(dest).revisions,readPreproduction(x.a).revisions);
+});
+
+test("preproduction analysis links authored character IDs across planned scenes before a take exists",()=>{
+ const x=manuscriptFixture(),s=newPlannedScene("scene-b");
+ Object.assign(s,{title:"Tilbake",purpose:"Et nytt valg",roles:{A:"Bo",B:"Ada"},lines:[{role:"B",text:"Jeg vil ikke dra.",duration:3}]});
+ x.plan.scenes.push(s);const before=JSON.stringify(x.plan),r=reviewPreproductionPlan(x.plan);
+ assert.equal(r.readOnly,true);assert.equal(r.plannedDuration,8);assert.equal(r.events.length,1);assert.equal(r.events[0].characterId,"Ada");
+ assert.deepEqual(r.events[0].evidence.map(e=>[e.sceneId,e.role,e.plannedStart,e.polarity]),[["scene-a","A",0,"for"],["scene-b","B",5,"against"]]);
+ assert.equal(JSON.stringify(x.plan),before);assert.equal(x.store.current(),null);
+});
+test("preproduction review never equates local role letters or ambiguous declarations",()=>{
+ const x=manuscriptFixture(),s=newPlannedScene("scene-b");
+ Object.assign(s,{title:"Tilbake",roles:{A:"Kari",B:"Ada"},lines:[{role:"A",text:"Jeg vil ikke dra.",duration:2},{role:"B",text:"Kanskje jeg vil ikke dra.",duration:2}]});
+ x.plan.scenes.push(s);const r=reviewPreproductionPlan(x.plan);
+ assert.equal(r.events.length,0);assert.equal(r.scenes[1].goals.length,1);assert.equal(r.scenes[1].goals[0].characterId,"Kari");
+ assert.ok(r.scenes[1].questions.some(q=>q.includes("annerledes")));
+});
+test("canonical screenplay field order does not change dialogue identity or create extra revision",()=>{
+ const x=manuscriptFixture();x.store.save({expectedRevision:0,plan:x.plan});
+ const l=x.plan.scenes[0].lines[0];x.plan.scenes[0].lines[0]={duration:l.duration,text:l.text,role:l.role};
+ assert.equal(x.store.save({expectedRevision:1,plan:x.plan}).status,"no-change");
+ assert.equal(compilePlannedScene(x.plan,"scene-a").scene.lines[0].text,l.text);
+});

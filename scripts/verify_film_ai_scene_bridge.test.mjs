@@ -29,3 +29,67 @@ test("legacy single shot preview/apply/undo preserved",()=>{const f=fixture(),be
 test("discard keeps original scene",()=>{const f=fixture(),before=f.scene(),p=f.propose(cmd);assert.equal(f.pilot.discard(p.id).discarded,true);assert.deepEqual(f.scene(),before);assert.throws(()=>f.pilot.apply(p.id),/invalid proposal/);});
 test("invalid or negated instructions don't modify scene",()=>{const f=fixture();assert.equal(f.propose("Ikke "+cmd).status,"clarify");assert.equal(f.propose(cmd+"; endre alt").status,"clarify");assert.equal(f.propose(cmd,0,"camera").status,"clarify");assert.equal(f.writes(),0);});
 for(const i of [1,2])test("actual FilmWork sample "+i+" preserves dialogue, timing, set and blocking",()=>{const f=fixture(sampleScene(i)),before=f.scene(),p=f.propose(cmd);assert.equal(p.status,"preview");f.pilot.apply(p.id);const after=f.scene();assert.deepEqual(after.lines.map(l=>[l.text,l.duration,l.motion,l.targetX,l.targetZ]),before.lines.map(l=>[l.text,l.duration,l.motion,l.targetX,l.targetZ]));assert.deepEqual(after.props,before.props);assert.equal(after.blocking,before.blocking);assert.equal(compileScene(after).duration,compileScene(before).duration);f.pilot.undo(p.id);assert.deepEqual(f.scene(),before);});
+
+test("alternative direction comparison validates three approaches without scene writes",()=>{
+ const f=fixture(),before=f.scene(),r=f.pilot.compareAlternatives();
+ assert.equal(r.status,"comparison");assert.equal(r.readOnly,true);assert.equal(r.original.id,"original");assert.deepEqual(r.original.changes,[]);
+ assert.deepEqual(r.options.map(x=>x.id),["tension","calm","dialogue"]);assert.ok(r.options.every(x=>x.status==="available"&&x.changes.length>0&&x.aim&&x.tradeoff));
+ assert.deepEqual(f.scene(),before);assert.equal(f.writes(),0);
+});
+test("selected alternative exactly matches its compared field changes and supports undo",()=>{
+ const f=fixture(),before=f.scene(),r=f.pilot.compareAlternatives(),option=r.options.find(x=>x.id==="calm"),p=f.pilot.chooseAlternative({token:r.token,id:"calm"});
+ assert.deepEqual(p.changes,option.changes);assert.deepEqual(f.scene(),before);
+ f.pilot.apply(p.id);const expected=copy(before);for(const c of option.changes){const path=c.path.slice(1),parent=path.slice(0,-1).reduce((o,k)=>o[k],expected);parent[path.at(-1)]=c.after;}
+ assert.deepEqual(f.scene(),expected);assert.equal(f.writes(),1);f.pilot.undo(p.id);assert.deepEqual(f.scene(),before);
+});
+test("comparison respects preservation rules for each department",()=>{
+ const f=fixture();
+ for(const [key,specialist] of [["camera","film:camera-shots"],["director","film:director-cue"],["lighting","film:lighting-shots"]]){
+  const r=f.pilot.compareAlternatives({preserve:[key]});assert.ok(r.options.every(o=>o.changes.every(c=>c.specialist!==specialist)));
+ }
+ assert.equal(f.writes(),0);
+});
+test("all departments locked means no executable alternative",()=>{
+ const f=fixture(),r=f.pilot.compareAlternatives({preserve:["camera","lighting","director"]});
+ assert.ok(r.options.every(o=>o.status==="no-change"&&o.changes.length===0));
+ assert.throws(()=>f.pilot.chooseAlternative({token:r.token,id:"tension"}),/tilgjengelig/);assert.equal(f.writes(),0);
+});
+test("dialogue option changes only inherited director assignments",()=>{
+ const f=fixture(),r=f.pilot.compareAlternatives(),option=r.options.find(x=>x.id==="dialogue");
+ assert.ok(option.changes.every(c=>c.specialist==="film:director-cue"&&Number(c.path[2])!==2));
+ const p=f.pilot.chooseAlternative({token:r.token,id:"dialogue"});f.pilot.apply(p.id);
+ assert.equal(f.scene().lines[2].direction,"neutral");assert.equal(f.scene().lines[1].direction,"guarded");
+});
+test("editing scene invalidates alternative selection before any change",()=>{
+ const f=fixture(),r=f.pilot.compareAlternatives();f.edit(s=>s.lines[0].text+="!");const before=f.scene();
+ assert.throws(()=>f.pilot.chooseAlternative({token:r.token,id:"calm"}),/utdatert/);assert.equal(f.writes(),0);assert.deepEqual(f.scene(),before);
+});
+test("manual edits after selecting an alternative invalidate its ordinary preview",()=>{
+ const f=fixture(),r=f.pilot.compareAlternatives(),p=f.pilot.chooseAlternative({token:r.token,id:"tension"});f.edit(s=>s.lines[0].text+="!");
+ const before=f.scene();assert.throws(()=>f.pilot.apply(p.id),/stale proposal/);assert.deepEqual(f.scene(),before);assert.equal(f.writes(),0);
+});
+test("comparison tokens cannot be reused or swapped between comparisons",()=>{
+ const f=fixture(),r=f.pilot.compareAlternatives(),q=f.pilot.compareAlternatives();
+ assert.throws(()=>f.pilot.chooseAlternative({token:r.token,id:"tension"}),/utdatert/);
+ const next=f.pilot.compareAlternatives(),p=f.pilot.chooseAlternative({token:next.token,id:"calm"});
+ assert.throws(()=>f.pilot.chooseAlternative({token:next.token,id:"tension"}),/utdatert/);
+ f.pilot.discard(p.id);assert.equal(f.writes(),0);
+});
+test("changing returned comparison metadata cannot modify executable proposal",()=>{
+ const f=fixture(),r=f.pilot.compareAlternatives(),option=r.options.find(x=>x.id==="tension"),expected=copy(option.changes);
+ option.changes[0].after="tampered";option.preserve.push("camera");
+ const p=f.pilot.chooseAlternative({token:r.token,id:"tension"});assert.deepEqual(p.changes,expected);assert.equal(f.writes(),0);
+});
+test("ordinary instruction invalidates alternative comparison",()=>{
+ const f=fixture(),r=f.pilot.compareAlternatives(),p=f.propose("Bruk 85 mm objektiv",0,"camera");
+ assert.throws(()=>f.pilot.chooseAlternative({token:r.token,id:"calm"}),/utdatert/);f.pilot.discard(p.id);assert.equal(f.writes(),0);
+});
+test("invalid preservation rules never produce a proposal",()=>{
+ const f=fixture();for(const preserve of [["sound"],["camera","camera"],"camera"])assert.throws(()=>f.pilot.compareAlternatives({preserve}),/bevaringsregel/);assert.equal(f.writes(),0);
+});
+test("alternative previews use real compiled camera model and preserve dialogue timing",()=>{
+ const f=fixture(sampleScene(1)),before=f.scene(),r=f.pilot.compareAlternatives(),p=f.pilot.chooseAlternative({token:r.token,id:"tension"});
+ f.pilot.apply(p.id);const after=f.scene();assert.deepEqual(after.lines.map(l=>[l.text,l.duration,l.motion,l.targetX,l.targetZ]),before.lines.map(l=>[l.text,l.duration,l.motion,l.targetX,l.targetZ]));
+ assert.deepEqual(after.props,before.props);assert.equal(after.blocking,before.blocking);assert.equal(compileScene(after).duration,compileScene(before).duration);
+ assert.equal(frameAt(compileScene(after),3.2).cameraSetup.lens,70);f.pilot.undo(p.id);assert.deepEqual(f.scene(),before);
+});
