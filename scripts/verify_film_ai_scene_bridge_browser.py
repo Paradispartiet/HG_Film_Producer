@@ -335,6 +335,13 @@ with sync_playwright() as p:
                     manuscript.get_by_label("Scene 1 · segment 3 – replikk",exact=True).fill("Da går vi.")
                     manuscript.get_by_role("button",name="Lagre manusrevisjon",exact=True).click()
                     expect(manuscript).to_contain_text("Manusrevisjon 1 lagret.")
+                    shooting=manuscript.get_by_role("region",name="Intelligent opptaksplan")
+                    expect(shooting).to_contain_text("1 scener trenger nye opptak")
+                    expect(shooting.get_by_role("link",name="Opptaksutkast: Nøkkelscenen",exact=True)).to_be_visible()
+                    shooting.get_by_label("Opptaksrekkefølge").select_option("script-order")
+                    expect(shooting.get_by_role("heading",name="Manusrekkefølge",exact=True)).to_be_visible()
+                    shooting.get_by_label("Opptaksrekkefølge").select_option("grouped-sets")
+                    expect(shooting.get_by_role("heading",name="Gruppert etter filmsett",exact=True)).to_be_visible()
                     plan_key=prefix+"filmwork-ai-preproduction-v1"
                     plan_raw=page.evaluate("k=>localStorage.getItem(k)",plan_key)
                     assert page.evaluate("ks=>ks.every(k=>localStorage.getItem(k)===null)",[prefix+k for k in legacy_keys])
@@ -378,6 +385,12 @@ with sync_playwright() as p:
                     manuscript.get_by_role("button",name="Bekreft opptakskobling: Nøkkelscenen",exact=True).click()
                     expect(manuscript).to_contain_text("Manusrevisjon 2 lagret.")
                     expect(manuscript).to_contain_text("Koblet opptak: take-regi-")
+                    shooting=manuscript.get_by_role("region",name="Intelligent opptaksplan")
+                    expect(shooting).to_contain_text("0 scener trenger nye opptak")
+                    expect(shooting.get_by_role("link",name="Opptaksutkast: Nøkkelscenen",exact=True)).to_have_count(0)
+                    shooting.locator("summary").filter(has_text="Nøkkelscenen").click()
+                    expect(shooting).to_contain_text("7 s unik kildedekning · 7 s i tidslinjen · 3/3 hele kildesegmenter dekket.")
+                    print("PASS: shooting schedule switches, explicit capture confirmation, unique timeline coverage")
                     assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).revisions.length",plan_key)==2
                     assert page.evaluate("localStorage.getItem('filmwork-ai-preproduction-v1')")==None
                     print("PASS: preproduction before capture, explicit read-only scene transfer, exact take association and local project isolation")
