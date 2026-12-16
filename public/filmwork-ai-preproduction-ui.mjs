@@ -1,5 +1,5 @@
 // A local authoring surface; opening a scene never changes the director's current scene.
-import {createPreproduction,newPlannedScene,inspectPreproduction,MAX_PLANNED_SCENES,PREPRODUCTION_LOCK} from "./filmwork-ai-preproduction.mjs";
+import {createPreproduction,newPlannedScene,inspectPreproduction,MAX_PLANNED_SCENES,PREPRODUCTION_LOCK,readPlannedSceneRequest,resolvePlannedScene} from "./filmwork-ai-preproduction.mjs";
 export function mountPreproduction({host,context,models,locks,link,makeId=()=>crypto.randomUUID()}){
  if(!context.id)return null;
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
@@ -60,7 +60,7 @@ export function mountPreproduction({host,context,models,locks,link,makeId=()=>cr
   report.append(el("p","Revisjon "+revision.number+" · "+result.scenes.length+" scener · "+result.scenes.reduce((n,s)=>n+s.duration,0)+" planlagte sekunder"));
   for(const s of result.scenes){
    const box=el("section");box.append(el("h4",s.title),el("p",s.duration+" s planlagt · "+(s.binding?s.binding.status==="exact-match"?"Koblet opptak: "+s.binding.takeId:"Koblet opptak mangler eller er endret":"Ingen bekreftet opptakskobling")+" · "+s.editedSeconds+" s fra koblet opptak i tidslinjen"));
-   const a=el("a","Åpne lagret sceneutkast i regi: "+s.title);a.className="action";a.href=link("./director-studio.html?"+new URLSearchParams({planScene:s.sceneId,planRevision:String(revision.number)}).toString());box.append(a);
+   const a=el("a","Åpne lagret sceneutkast i regi: "+s.title);a.className="action";a.href=link("./director-studio.html?"+new URLSearchParams({planScene:s.sceneId,planRevision:String(revision.number)}).toString());a.onclick=e=>{if(dirty){e.preventDefault();status.textContent="Lagre eller forkast manusendringene før du åpner en scene.";}};box.append(a);
    const chooser=el("select");chooser.setAttribute("aria-label","Velg opptak for "+s.title);
    const none=el("option","Ingen kobling");none.value="";chooser.append(none);
    for(const t of s.candidates){const o=el("option",t.label+" · "+t.takeId+(t.alreadyBound?" (koblet til annen scene)":""));o.value=t.takeId;o.disabled=t.alreadyBound;chooser.append(o);}
@@ -84,4 +84,23 @@ export function mountPreproduction({host,context,models,locks,link,makeId=()=>cr
  }
  section.append(el("h2","FilmMaker AI · Fra manus til opptak"),el("p","Planlegg filmen før første opptak. Overføring til regiverkstedet krever eget valg; manusplanen endrer ikke tidligere opptak eller tidslinjer."),status,editor,report);
  host.append(section);try{reload();}catch(e){status.textContent=e.message;}return {refresh:reload};
+}
+
+export function mountPlannedSceneHandoff({host,context,search,adopt}){
+ const request=readPlannedSceneRequest(search);if(!request)return null;
+ const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+ const panel=el("section");panel.setAttribute("aria-label","Manusoverføring");panel.style.cssText="padding:12px;max-width:100%;overflow-wrap:anywhere";
+ const status=el("p");status.setAttribute("aria-live","polite");panel.append(el("h2","Planlagt scene"),status);host.prepend(panel);
+ let preview;try{preview=resolvePlannedScene({context,request});}catch(e){status.textContent=e.message;return panel;}
+ panel.append(el("h3",preview.scene.title+" · manusrevisjon "+preview.revision),el("p","Karakter-ID-er: A = "+(preview.roles.A||"ukjent")+" · B = "+(preview.roles.B||"ukjent")),el("p",preview.purpose));
+ for(const line of preview.scene.lines)panel.append(el("p",line.role+" · "+line.duration+" s: "+(line.text||"(stille segment)")));
+ for(const [key,label] of [["director","Regi"],["camera","Kamera"],["lighting","Lys"],["scenery","Kulisser"],["editing","Klipp"],["sound","Lyd"]])if(preview.notes[key])panel.append(el("p",label+": "+preview.notes[key]));
+ panel.append(el("p","Valget erstatter bare scenen som er åpen i regiverkstedet. Det lagrer ikke scenen, lager ikke et opptak og endrer ikke manusplanen. Fagnotater er veiledning, ikke automatisk utførte instrukser."));
+ const apply=el("button","Bruk manusutkast i regiverkstedet");apply.type="button";
+ apply.onclick=()=>{try{
+  const current=resolvePlannedScene({context,request});
+  if(JSON.stringify(current)!==JSON.stringify(preview))throw Error("Manusgrunnlaget er endret. Åpne scenen på nytt.");
+  adopt(current.scene);apply.disabled=true;status.textContent="Manusutkast åpnet. Lagre eller ta opp scenen selv når den er klar.";
+ }catch(e){status.textContent=e.message;}};
+ panel.append(apply);return panel;
 }
