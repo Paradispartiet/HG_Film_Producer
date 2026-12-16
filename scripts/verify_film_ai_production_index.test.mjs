@@ -473,3 +473,88 @@ test("director brief only references existing revision task IDs",()=>{
  const {p}=briefFixture(),r=buildDirectorBrief(p),plan=buildProductionRevisionPlan(p);
  const ids=new Set(plan.tasks.map(t=>t.id));assert.ok([...r.technicalTasks,...r.missingTasks].every(t=>ids.has(t.id)));assert.ok(r.takes.every(t=>t.taskIds.every(id=>ids.has(id))));
 });
+
+import {PREPRODUCTION_KEY,newPlannedScene,validatePreproductionPlan,createPreproduction,compilePlannedScene,readPreproduction,inspectPreproduction,readPlannedSceneRequest,resolvePlannedScene} from "../public/filmwork-ai-preproduction.mjs";
+function manuscriptFixture(){
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)},takes=[];
+ const scene=newPlannedScene("scene-a");Object.assign(scene,{title:"Avreisen",purpose:"Et valg",roles:{A:"Ada",B:"Bo"},environment:1,lines:[{role:"A",text:"Jeg vil dra.",duration:3},{role:"B",text:"Hvorfor?",duration:2}]});
+ const plan={title:"Avreisen",logline:"En beslutning får følger.",scenes:[scene]},context={id:"fw-test-1234",storage};
+ const store=createPreproduction({storage,readTakes:()=>takes,now:()=>"test"});
+ const addTake=(id="take-test-a",which=plan.scenes[0])=>{const compiled=compilePlannedScene({...plan,scenes:[which]},which.id),take={id,label:id,director:captureScene(compiled.scene)};takes.push(take);return take;};
+ return {data,storage,takes,plan,context,store,addTake};
+}
+test("screenplay planning starts before first take or editing timeline",()=>{
+ const x=manuscriptFixture();assert.equal(x.store.current(),null);
+ const r=x.store.save({expectedRevision:0,plan:x.plan});assert.equal(r.status,"recorded");assert.equal(r.revision.number,1);
+ assert.equal(x.storage.getItem("filmwork-director-v1"),null);assert.equal(x.storage.getItem("filmwork-takes-v1"),null);assert.equal(x.storage.getItem("filmwork-editing-pilot-v1"),null);
+ assert.equal(inspectPreproduction(r.revision,[]).scenes[0].binding,null);
+});
+test("planned scene handoff preserves exact dialogue, roles and durations",()=>{
+ const x=manuscriptFixture();x.plan.scenes[0].notes.camera="Vurder nærbilde.";
+ x.store.save({expectedRevision:0,plan:x.plan});
+ const before=x.storage.getItem(PREPRODUCTION_KEY),request=readPlannedSceneRequest("?planScene=scene-a&planRevision=1");
+ const r=resolvePlannedScene({context:x.context,request});
+ assert.deepEqual(r.scene.lines.map(({role,text,duration})=>({role,text,duration})),x.plan.scenes[0].lines);
+ assert.equal(r.scene.environment,1);assert.equal(r.notes.camera,"Vurder nærbilde.");assert.equal(r.roles.A,"Ada");
+ assert.equal(x.storage.getItem(PREPRODUCTION_KEY),before);assert.equal(x.storage.getItem("filmwork-director-v1"),null);
+});
+test("invalid duplicate, legacy and stale screenplay handoffs fail closed",()=>{
+ const x=manuscriptFixture();x.store.save({expectedRevision:0,plan:x.plan});
+ assert.equal(readPlannedSceneRequest("?sample=1"),null);
+ assert.equal(readPlannedSceneRequest("?planScene=scene-a&planScene=other&planRevision=1").invalid,true);
+ assert.throws(()=>resolvePlannedScene({context:{storage:x.storage},request:{sceneId:"scene-a",revision:1}}),/uisolert/);
+ x.plan.logline="Ny premiss";x.store.save({expectedRevision:1,plan:x.plan});
+ assert.throws(()=>resolvePlannedScene({context:x.context,request:{sceneId:"scene-a",revision:1}}),/utdatert/);
+});
+test("invalid character identities, lengths and scene structure cannot save",()=>{
+ const x=manuscriptFixture(),bad=structuredClone(x.plan);
+ bad.scenes[0].roles.B="Ada";assert.throws(()=>validatePreproductionPlan(bad),/karakter-ID/);
+ bad.scenes[0].roles.B="Bo";bad.scenes[0].lines[0].duration=2.25;assert.throws(()=>validatePreproductionPlan(bad),/varighet/);
+ bad.scenes[0].lines[0].duration=3;bad.scenes.push(structuredClone(bad.scenes[0]));assert.throws(()=>validatePreproductionPlan(bad),/unike scener/);
+ assert.equal(x.store.current(),null);
+});
+test("unchanged manuscript is no-op and stale writes preserve stored revision",()=>{
+ const x=manuscriptFixture();x.store.save({expectedRevision:0,plan:x.plan});const before=x.storage.getItem(PREPRODUCTION_KEY);
+ assert.equal(x.store.save({expectedRevision:1,plan:x.plan}).status,"no-change");
+ assert.throws(()=>x.store.save({expectedRevision:0,plan:x.plan}),{code:"STALE_PREPRODUCTION"});assert.equal(x.storage.getItem(PREPRODUCTION_KEY),before);
+});
+test("exact script matches remain candidates until explicit take binding",()=>{
+ const x=manuscriptFixture(),r=x.store.save({expectedRevision:0,plan:x.plan}).revision,t=x.addTake();
+ const b=inspectPreproduction(r,x.takes,[{id:"c",source:t.id,start:0,end:2}]);
+ assert.equal(b.scenes[0].candidates.length,1);assert.equal(b.scenes[0].binding,null);assert.equal(b.scenes[0].editedSeconds,0);
+ const linked=x.store.bindTake({expectedRevision:1,sceneId:"scene-a",takeId:t.id}).revision;
+ const d=inspectPreproduction(linked,x.takes,[{id:"c",source:t.id,start:0,end:2}]);
+ assert.equal(d.scenes[0].binding.status,"exact-match");assert.equal(d.scenes[0].editedSeconds,2);assert.deepEqual(d.scenes[0].usedClips,["c"]);
+ assert.equal(x.store.history()[0].bindings.length,0);
+});
+test("a take with different dialogue cannot bind",()=>{
+ const x=manuscriptFixture();x.store.save({expectedRevision:0,plan:x.plan});const t=x.addTake();t.director.scene.lines[0].text="Jeg blir.";
+ const before=x.storage.getItem(PREPRODUCTION_KEY);assert.throws(()=>x.store.bindTake({expectedRevision:1,sceneId:"scene-a",takeId:t.id}),/samsvarer ikke/);assert.equal(x.storage.getItem(PREPRODUCTION_KEY),before);
+});
+test("changed immutable source recipe is not reported as the bound take",()=>{
+ const x=manuscriptFixture();x.store.save({expectedRevision:0,plan:x.plan});const t=x.addTake(),r=x.store.bindTake({expectedRevision:1,sceneId:"scene-a",takeId:t.id}).revision;
+ t.director.scene.lines[0].camera="A";const report=inspectPreproduction(r,x.takes,[{id:"c",source:t.id,start:0,end:2}]);
+ assert.equal(report.scenes[0].binding.status,"missing-or-changed");assert.equal(report.scenes[0].editedSeconds,0);
+});
+test("one take cannot be confirmed for two distinct planned scenes",()=>{
+ const x=manuscriptFixture(),second=structuredClone(x.plan.scenes[0]);second.id="scene-b";second.title="Samme replikk";x.plan.scenes.push(second);
+ x.store.save({expectedRevision:0,plan:x.plan});const t=x.addTake();x.store.bindTake({expectedRevision:1,sceneId:"scene-a",takeId:t.id});
+ assert.throws(()=>x.store.bindTake({expectedRevision:2,sceneId:"scene-b",takeId:t.id}),/annen scene/);
+});
+test("notes-only revisions preserve binding while identity or dialogue changes invalidate it",()=>{
+ const x=manuscriptFixture();x.store.save({expectedRevision:0,plan:x.plan});const t=x.addTake();x.store.bindTake({expectedRevision:1,sceneId:"scene-a",takeId:t.id});
+ x.plan.scenes[0].notes.sound="Stillhet";let r=x.store.save({expectedRevision:2,plan:x.plan}).revision;assert.equal(r.bindings.length,1);
+ x.plan.scenes[0].roles.A="Kari";r=x.store.save({expectedRevision:3,plan:x.plan}).revision;assert.equal(r.bindings.length,0);assert.equal(x.store.history()[1].bindings.length,1);
+});
+test("explicit removal and no-op take binding preserve prior revisions",()=>{
+ const x=manuscriptFixture();x.store.save({expectedRevision:0,plan:x.plan});const t=x.addTake();x.store.bindTake({expectedRevision:1,sceneId:"scene-a",takeId:t.id});
+ assert.equal(x.store.bindTake({expectedRevision:2,sceneId:"scene-a",takeId:t.id}).status,"no-change");
+ assert.equal(x.store.bindTake({expectedRevision:2,sceneId:"scene-a",takeId:null}).revision.bindings.length,0);
+ assert.equal(x.store.history()[1].bindings[0].takeId,t.id);
+});
+test("portable backup retains manuscript revisions without changing original workspace",async()=>{
+ const x=backupFixture(),f=manuscriptFixture(),store=createPreproduction({storage:x.a,now:()=>"test"});store.save({expectedRevision:0,plan:f.plan});
+ const raw=x.a.getItem(PREPRODUCTION_KEY),restored=await x.restore(x.raw()),dest=x.open(restored.row);
+ assert.equal(dest.getItem(PREPRODUCTION_KEY),raw);assert.equal(x.a.getItem(PREPRODUCTION_KEY),raw);
+ assert.deepEqual(readPreproduction(dest).revisions,readPreproduction(x.a).revisions);
+});
