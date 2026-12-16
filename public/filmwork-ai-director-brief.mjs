@@ -41,6 +41,7 @@ export function buildDirectorBrief(project,revision=project?.revisions?.at(-1)?.
  const sound=mixEvidence(snapshot.mix,snapshot.duration),tasks=plan.tasks.map(t=>({id:t.id,area:t.area,kind:t.kind,code:t.code,title:t.title,scope:t.scope}));
  const base={project:project.id,revision,readOnly:true,method:"registered-production-director-brief",releaseReadiness:"not-assessed",coverage:copy(plan.coverage),timelineStatus:cross.status,sound,preserve:[...preserve],technicalTasks:tasks.filter(t=>t.kind==="technical"),missingTasks:tasks.filter(t=>t.kind==="missing"),limitations:["Kun lagrede produksjonsdata. Ingen bekreftet manushelhet, skuespillerprestasjon, bildekvalitet eller lydanalyse.","Alternativene gjelder hele kildeopptaket. De endrer verken opptak, klipp, dialog eller lyd, og kan ikke utføres fra denne briefen.","Kunstneriske konsekvenser er muligheter som må vurderes i avspilling; ingen poengsum eller automatisk godkjenning."]};
  if(cross.status==="invalid-timeline")return {...base,moments:[],takes:[]};
+ const sourceEvidence=new Map(snapshot.sources.map(s=>[s.takeId,readDirectorEvidence(s)]));
  const moments=new Map(),characterByRole=new Map(cross.arcs.links.map(l=>[JSON.stringify([l.takeId,l.role]),l.characterId]));
  function get(e){
   const k=key(e);if(!moments.has(k))moments.set(k,{takeId:e.takeId,clipId:e.clipId,shot:e.shot,role:e.role,quote:e.quote,filmStart:e.filmStart,filmEnd:e.filmEnd,characterId:characterByRole.get(JSON.stringify([e.takeId,e.role]))??null,markers:[],goals:[],connections:[],settings:null,questions:[],soundCue:null});
@@ -55,14 +56,16 @@ export function buildDirectorBrief(project,revision=project?.revisions?.at(-1)?.
  let offset=0;const ranges=snapshot.clips.map(c=>{const start=offset;offset+=c.end-c.start;return {...c,filmStart:start,filmEnd:offset};});
  const ordered=[...moments.values()].sort((a,b)=>a.filmStart-b.filmStart||a.filmEnd-b.filmEnd);
  for(const m of ordered){
-  const clip=ranges.find(c=>c.id===m.clipId);
+  const clip=ranges.find(c=>c.id===m.clipId),scene=sourceEvidence.get(m.takeId)?.scene,line=scene?.lines[m.shot-1];
+  if(!m.settings&&line){const camera=line.cameraSetup||{},direction=line.direction==="inherit"?scene[m.role]?.direction:line.direction;m.settings={direction:direction??null,camera:line.camera??null,lens:camera.lens??null,exposure:camera.exposure??null};}
+  if(m.goals.length&&!m.markers.length){m.questions.push({area:"dramaturgy",text:"Er det uttalte målet også karakterens egentlige hensikt?"},{area:"director",text:"Skal spillestilen støtte eller motsi det uttalte målet?"},{area:"camera",text:"Vurder om talerens eller medspillerens reaksjon bør vektlegges."},{area:"lighting",text:"Vurder om lysinnstillingene støtter den tilsiktede situasjonen."},{area:"sound",text:"Kontroller replikkens tydelighet ved lytting."});}
   m.endsAtEditBoundary=!!clip&&near(m.filmEnd,clip.filmEnd);
   if(sound.effectCue?.inTimeline&&sound.effectCue.time>=m.filmStart&&sound.effectCue.time<m.filmEnd)m.soundCue={time:sound.effectCue.time,question:"Er den registrerte lydeffekten tilsiktet i dette replikkøyeblikket? Kontroller ved lytting."};
   if(m.endsAtEditBoundary)m.questions.push({area:"editing",text:"Replikksegmentet slutter ved en klippgrense. Kontroller om reaksjonen får nok plass."});
  }
  const takes=[];
  for(const s of snapshot.sources){
-  const source=readDirectorEvidence(s),clips=ranges.filter(c=>c.source===s.takeId);
+  const source=sourceEvidence.get(s.takeId),clips=ranges.filter(c=>c.source===s.takeId);
   if(!source||!clips.length)continue;
   let alternatives=[],status="reviewed";
   try{
