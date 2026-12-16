@@ -786,3 +786,82 @@ test("invalid, legacy, duplicate and conflicting preview requests fail closed",(
  assert.deepEqual(readPostproductionRequest("?postPlan=dialogue&postRevision=3"),{profile:"dialogue",revision:3});
  assert.throws(()=>resolvePostproductionPreview({context:{storage:x.storage},request:{profile:"dialogue",revision:3},models:postModels}),/uisolert/);
 });
+
+import {buildProductionWorkflow,prepareProductionVariant,createProductionVariant,VARIANT_SOURCE_KEYS} from "../public/filmwork-ai-production-workflow.mjs";
+function workflowFixture(){
+ const x=postFixture(),models={...postModels,portfolio:globalThis.FilmWorkPortfolio};
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
+ const row=createWorkspace(storage,{id:"fw-original-film-1234",title:"Originalfilm"}),prefix=id=>"filmwork-workspace:"+id+":";
+ const open=id=>({getItem:k=>storage.getItem(prefix(id)+k),setItem:(k,v)=>storage.setItem(prefix(id)+k,v),removeItem:k=>storage.removeItem(prefix(id)+k)});
+ const context={...row,storage:open(row.id)};
+ for(const [k,v] of x.data)context.storage.setItem(k,v);
+ const locks={request:async(name,options,fn)=>{assert.equal(name,"filmwork-isolated-workspaces-directory");assert.equal(options.mode,"exclusive");return fn();}};
+ const prepare=(profile="compact")=>prepareProductionVariant({context,profile,models});
+ const create=(approved,extra={})=>createProductionVariant({context,approved,storage,models,locks,makeId:()=>"fw-working-variant-1234",...extra});
+ const report=()=>buildProductionWorkflow(context.storage,models);
+ return {...x,data,storage,context,models,open,prefix,locks,prepare,create,report};
+}
+test("unified workflow starts with manuscript before any captured film",()=>{
+ const x=manuscriptFixture(),r=buildProductionWorkflow(x.storage,{...postModels,portfolio:globalThis.FilmWorkPortfolio});
+ assert.equal(r.status,"no-manuscript");assert.equal(r.next,"script");assert.equal(r.readOnly,true);
+});
+test("unified workflow distinguishes confirmed sources from existing custom edit",()=>{
+ const x=workflowFixture(),before=JSON.stringify([...x.data]),r=x.report();
+ assert.equal(r.revision,3);assert.equal(r.stages.find(s=>s.id==="capture").status,"recorded");
+ assert.equal(r.stages.find(s=>s.id==="preview").status,"available");assert.equal(r.stages.find(s=>s.id==="edit").status,"recorded");
+ assert.equal(r.next,"preview");assert.deepEqual(r.matchingProfiles,[]);assert.deepEqual(r.matchingArrangements,[]);
+ assert.equal(JSON.stringify([...x.data]),before);
+});
+test("prepare variant is read-only and copies only screenplay, takes, selected timeline and mix",()=>{
+ const x=workflowFixture(),before=JSON.stringify([...x.data]),p=x.prepare(),b=JSON.parse(p.raw);
+ assert.equal(p.duration,10);assert.equal(p.dialogue,"not-copied");assert.deepEqual(Object.keys(b.data),VARIANT_SOURCE_KEYS);
+ assert.equal(b.data[PREPRODUCTION_KEY],x.context.storage.getItem(PREPRODUCTION_KEY));
+ assert.deepEqual(JSON.parse(b.data["filmwork-takes-v1"]),x.models.takes.read(x.context.storage));
+ assert.equal(JSON.stringify([...x.data]),before);
+});
+test("approved working variant is independently editable and preserves original project and history",async()=>{
+ const x=workflowFixture(),before=VARIANT_SOURCE_KEYS.map(k=>x.context.storage.getItem(k)),p=x.prepare(),r=await x.create(p,{title:"Min alternative film"});
+ assert.equal(r.row.title,"Min alternative film");assert.equal(r.dialogue,"not-copied");assert.equal(listWorkspaces(x.storage).length,2);
+ const dest=x.open(r.row.id);assert.equal(x.models.editing.duration(JSON.parse(dest.getItem("filmwork-editing-pilot-v1"))),10);
+ assert.equal(dest.getItem(PREPRODUCTION_KEY),before[0]);assert.equal(dest.getItem("filmwork-screening-v1"),null);assert.equal(dest.getItem("filmwork-portfolio-v1"),null);assert.equal(dest.getItem(PROJECT_INDEX_KEY),null);
+ assert.equal(buildProductionWorkflow(dest,x.models).next,"review");
+ dest.setItem("filmwork-sound-pilot-v1",JSON.stringify({...soundModel.defaults(),master:.2}));
+ assert.deepEqual(VARIANT_SOURCE_KEYS.map(k=>x.context.storage.getItem(k)),before);
+});
+test("unrelated and stale screening or archive cannot mark active film reviewed",async()=>{
+ const x=workflowFixture(),r=await x.create(x.prepare()),dest=x.open(r.row.id),m=x.models,clips=JSON.parse(dest.getItem("filmwork-editing-pilot-v1")),takes=m.takes.read(dest),mix=JSON.parse(dest.getItem("filmwork-sound-pilot-v1"));
+ dest.setItem("filmwork-screening-v1","stale");assert.equal(buildProductionWorkflow(dest,m).active.screened,false);
+ dest.setItem("filmwork-screening-v1",m.portfolio.signature(clips,takes,mix));assert.equal(buildProductionWorkflow(dest,m).next,"archive");
+ const film=m.portfolio.snapshot({id:"film-variant",title:"Variant",briefId:"free-film",clips,takes,mix,screened:true,createdAt:"test"});
+ m.portfolio.deliver(dest,film);assert.equal(buildProductionWorkflow(dest,m).next,"archived");assert.deepEqual(buildProductionWorkflow(dest,m).archiveIds,["film-variant"]);
+ dest.setItem("filmwork-sound-pilot-v1",JSON.stringify({...mix,master:.1}));const changed=buildProductionWorkflow(dest,m);assert.equal(changed.active.screened,false);assert.deepEqual(changed.archiveIds,[]);assert.equal(changed.next,"review");
+});
+test("variant creation rejects source edits after approval without staging any data",async()=>{
+ const x=workflowFixture(),p=x.prepare();x.context.storage.setItem("filmwork-sound-pilot-v1",JSON.stringify({...x.mix,master:.1}));
+ const before=JSON.stringify([...x.data]);await assert.rejects(()=>x.create(p),/endret/);assert.equal(JSON.stringify([...x.data]),before);
+});
+test("variant creation rechecks source after waiting for directory lock and rolls back staged keys",async()=>{
+ const x=workflowFixture(),p=x.prepare(),locks={request:async(_n,_o,fn)=>{x.context.storage.setItem("filmwork-sound-pilot-v1",JSON.stringify({...x.mix,master:.1}));return fn();}};
+ await assert.rejects(()=>x.create(p,{locks}),/endret/);assert.equal(listWorkspaces(x.storage).length,1);for(const k of BACKUP_KEYS)assert.equal(x.open("fw-working-variant-1234").getItem(k),null);
+});
+test("variant creation never overwrites directory or residual project data on failure",async()=>{
+ const x=workflowFixture(),p=x.prepare();
+ await assert.rejects(()=>x.create(p,{makeId:()=>x.context.id}),/allerede i bruk/);
+ const storage={...x.storage,setItem:(k,v)=>{if(k===WORKSPACE_DIRECTORY_KEY)throw Error("directory quota");x.storage.setItem(k,v);}};
+ await assert.rejects(()=>x.create(p,{storage}),/directory quota/);assert.equal(listWorkspaces(x.storage).length,1);for(const k of BACKUP_KEYS)assert.equal(x.open("fw-working-variant-1234").getItem(k),null);
+});
+test("variant cannot create without approval, secure browser lock or valid destination title",async()=>{
+ const x=workflowFixture(),p=x.prepare(),before=JSON.stringify([...x.data]);
+ await assert.rejects(()=>x.create(null),/Godkjenn/);await assert.rejects(()=>x.create(p,{locks:null}),/Sikker/);
+ await assert.rejects(()=>x.create(p,{title:" "}),/Ugyldig navn/);assert.equal(JSON.stringify([...x.data]),before);
+});
+test("variant approval cannot be reused for another workspace or modified by caller",async()=>{
+ const x=workflowFixture(),p=x.prepare(),before=JSON.stringify([...x.data]);
+ await assert.rejects(()=>x.create({...p,workspaceId:"fw-other-film-1234"}),/Godkjenn/);
+ await assert.rejects(()=>x.create({...p,raw:p.raw.replace("filmwork-project-recipes","other")}),/endret/);
+ assert.equal(JSON.stringify([...x.data]),before);
+});
+test("incomplete or corrupt production data cannot offer a working variant",()=>{
+ const x=workflowFixture(),takes=x.models.takes.read(x.context.storage);takes[0].director.scene.lines[0].camera="B";x.context.storage.setItem("filmwork-takes-v1",JSON.stringify(takes));
+ assert.equal(x.report().stages.find(s=>s.id==="preview").status,"blocked");assert.throws(x.prepare,/Bekreft/);
+});
