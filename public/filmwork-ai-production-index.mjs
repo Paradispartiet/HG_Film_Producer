@@ -1,3 +1,4 @@
+import {buildDirectorBrief} from "./filmwork-ai-director-brief.mjs";
 import {validateCharacterLinks,carryCharacterLinks} from "./filmwork-ai-character-links.mjs";
 import {buildProductionConnections} from "./filmwork-ai-production-connections.mjs";
 import {buildProductionOverview} from "./filmwork-ai-production-overview.mjs";
@@ -190,6 +191,40 @@ export function mountProductionIndex({host,index,link=href=>href}){
   for(const l of cross.limitations)result.append(el("p",l));
   for(const l of r.limitations)result.append(el("p",l));
  }
+ function showBrief(id,preserve=[]){
+  const p=index.list().find(x=>x.id===id);if(!p)throw Error("Velg et prosjekt.");
+  const b=buildDirectorBrief(p,undefined,{preserve}),active=index.overview(id).activeMatches;
+  result.replaceChildren(el("h3","Helhetlig regissørbrief · "+p.title+" · kontroll "+b.revision),el("p",active?"Aktive lagrede data samsvarer med kontrollpunktet.":"Viser lagret kontrollpunkt; aktive data avviker eller er utilgjengelige."));
+  const lockFields=[["director","Behold regi"],["camera","Behold kamera"],["lighting","Behold lys"]].map(([k,title])=>{const input=el("input");input.type="checkbox";input.checked=preserve.includes(k);const label=el("label",title+" ");label.append(input);return {k,input,label};});
+  result.append(...lockFields.map(x=>x.label),button("Oppdater regissørbrief",()=>showBrief(id,lockFields.filter(x=>x.input.checked).map(x=>x.k))));
+  result.append(el("h4","Teknikk og manglende kontrollgrunnlag"),el("p",b.technicalTasks.length+" tekniske oppgaver · "+b.missingTasks.length+" manglende kontroller"));
+  for(const t of [...b.technicalTasks,...b.missingTasks]){const box=el("div");box.append(el("p",t.title),button("Åpne kontrolloppgave",()=>{const r=index.resolveTask({projectId:id,revision:b.revision,taskId:t.id});if(r.status!=="ready"){status.textContent=r.message;return;}location.assign(link(r.href));}));result.append(box);}
+  result.append(el("h4","Dramaturgiske øyeblikk"),el("p",b.moments.length+" registrerte øyeblikk med replikkmarkører, mål eller mulige karaktersammenhenger."));
+  if(b.timelineStatus==="invalid-timeline")result.append(el("p","Ugyldig tidslinje. Ingen kreative alternativer vises."));
+  const labels={dramaturgy:"Dramaturgi",director:"Regi",camera:"Kamera",lighting:"Lys",editing:"Klipp",sound:"Lyd"};
+  for(const m of b.moments){
+   const details=el("details"),summary=el("summary",m.filmStart+"–"+m.filmEnd+" s · "+(m.characterId||"Rolle "+m.role)+" · "+m.quote);
+   details.append(summary,el("p","Kildeopptak: "+m.takeId+" · Klipp: "+m.clipId+" · Kildesegment "+m.shot));
+   if(m.settings)details.append(el("p","Regi: "+(m.settings.direction??"ukjent")+" · Kamera: "+(m.settings.camera??"ukjent")+" · Objektiv: "+(m.settings.lens??"ukjent")+" · Eksponering: "+(m.settings.exposure??"ukjent")));
+   for(const g of m.goals)details.append(el("p","Uttalt mål: "+(g.polarity==="for"?"for ":"mot ")+g.target));
+   for(const q of m.questions)details.append(el("p",(labels[q.area]||q.area)+": "+q.text));
+   for(const x of m.connections){details.append(el("p",x.question));for(const e of x.evidence)details.append(el("p",e.filmStart+"–"+e.filmEnd+" s · "+e.takeId+" · "+e.quote));}
+   if(m.soundCue)details.append(el("p","Registrert effekt ved "+m.soundCue.time+" s. "+m.soundCue.question));result.append(details);
+  }
+  result.append(el("h4","Lydgrunnlag"),el("p",b.sound.status==="settings-only"?"Lagrede lydinnstillinger · Hovednivå "+b.sound.master+" · Innspilt dialog ikke kontrollert.":"Lydinnstillinger mangler eller er ugyldige."));
+  if(b.sound.effectCue)result.append(el("p","Registrert effekt ved "+b.sound.effectCue.time+" s"+(b.sound.effectCue.inTimeline?".":" – utenfor tidslinjen.")));
+  result.append(el("h4","Alternative regigrep per kildeopptak"),el("p","Sammenlign originalen med forslagene. Forslagene er ikke utførbare her."));
+  for(const t of b.takes){
+   const box=el("section");box.append(el("h4",t.title+" · "+t.takeId),el("p","Hele kildeopptaket · "+t.clips.length+" brukte klipp"));
+   if(t.status==="unavailable")box.append(el("p","Ingen validerte alternativer for dette opptaket."));
+   for(const a of t.alternatives){
+    const d=el("details");d.append(el("summary",a.title+" · "+(a.status==="available"?a.changes.length+" innstillingsendringer":a.status==="no-change"?"ingen endring":"utilgjengelig")),el("p",a.aim),el("p",a.tradeoff));
+    if(a.status==="available"){d.append(el("p","Berørte kildesegmenter i tidslinjen: "+(a.usedShots.join(", ")||"ingen")+" · Utenfor tidslinjen: "+(a.unusedShots.join(", ")||"ingen")));for(const c of a.changes)d.append(el("p","Kildesegment "+(Number(c.path[2])+1)+" · "+c.path.at(-1)+": "+c.before+" → "+c.after));}box.append(d);
+   }result.append(box);
+  }
+  for(const l of b.limitations)result.append(el("p",l));
+  status.textContent="Regissørbrief klar. Ingen produksjonsdata er endret.";
+ }
  function showOverview(id){
   const o=index.overview(id),s=o.summary;
   result.replaceChildren(el("h3","Produksjonsoversikt · "+o.title+" · kontroll "+o.revision),el("p",o.activeMatches?"Aktive lagrede data samsvarer med kontrollpunktet.":"Aktive data avviker eller kan ikke leses."));
@@ -209,7 +244,7 @@ export function mountProductionIndex({host,index,link=href=>href}){
   for(const l of o.limitations)result.append(el("p",l));
  }
  const button=(label,fn)=>{const b=el("button",label);b.type="button";b.className="action";b.onclick=async()=>{try{await fn();}catch(e){status.textContent=e.message;}};return b;};
- section.append(el("h2","FilmMaker AI · Produksjonsregister"),el("p","Registrer et eksplisitt øyeblikksbilde av lagrede opptak, klipp og lydinnstillinger. Ingen automatisk flytting eller endring av prosjektdata."),title,button("Registrer filmprosjekt",()=>writeAction(async()=>{const p=await index.create(title.value);refresh(p.id);show(p);status.textContent="Filmprosjekt registrert.";})),select,button("Lagre produksjonskontroll",()=>writeAction(async()=>{const id=select.value,p=index.list().find(x=>x.id===id);if(!p)throw Error("Velg et prosjekt.");const r=await index.checkpoint(id,p.revisions.at(-1).number);refresh(r.project.id);show(r.project);status.textContent=r.status==="no-change"?"Ingen nye endringer.":"Produksjonskontroll lagret.";})),button("Vis prosjektkontroll",()=>{const p=index.list().find(x=>x.id===select.value);if(!p)throw Error("Velg et prosjekt.");show(p);}),button("Lag revisjonsplan",()=>{const p=index.list().find(x=>x.id===select.value);if(!p)throw Error("Velg et prosjekt.");showPlan(p);}),button("Vis produksjonsoversikt",()=>showOverview(select.value)),status,result);
+ section.append(el("h2","FilmMaker AI · Produksjonsregister"),el("p","Registrer et eksplisitt øyeblikksbilde av lagrede opptak, klipp og lydinnstillinger. Ingen automatisk flytting eller endring av prosjektdata."),title,button("Registrer filmprosjekt",()=>writeAction(async()=>{const p=await index.create(title.value);refresh(p.id);show(p);status.textContent="Filmprosjekt registrert.";})),select,button("Lagre produksjonskontroll",()=>writeAction(async()=>{const id=select.value,p=index.list().find(x=>x.id===id);if(!p)throw Error("Velg et prosjekt.");const r=await index.checkpoint(id,p.revisions.at(-1).number);refresh(r.project.id);show(r.project);status.textContent=r.status==="no-change"?"Ingen nye endringer.":"Produksjonskontroll lagret.";})),button("Vis prosjektkontroll",()=>{const p=index.list().find(x=>x.id===select.value);if(!p)throw Error("Velg et prosjekt.");show(p);}),button("Lag revisjonsplan",()=>{const p=index.list().find(x=>x.id===select.value);if(!p)throw Error("Velg et prosjekt.");showPlan(p);}),button("Vis produksjonsoversikt",()=>showOverview(select.value)),button("Vis helhetlig regissørbrief",()=>showBrief(select.value)),status,result);
  select.addEventListener("change",()=>{result.replaceChildren();status.textContent="Velg Vis prosjektkontroll eller Lag revisjonsplan."});
  host.append(section);try{refresh();}catch(e){status.textContent=e.message;}
 }
