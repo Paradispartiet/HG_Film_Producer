@@ -62,6 +62,27 @@ with sync_playwright() as p:
             assert page.evaluate("localStorage.getItem('filmwork-director-v1')")==None
             assert errors==[],errors
             print("PASS: alternative direction comparison, explicit selection, actual renderer, undo and no implicit save")
+            panel.get_by_role("button",name="Sammenlign kamerasekvenser",exact=True).click()
+            expect(status).to_contain_text("Kamerasammenligning klar")
+            expect(panel.get_by_role("heading",name="Tydelig samtale",exact=True)).to_be_visible()
+            expect(panel.get_by_role("heading",name="Reaksjoner og relasjoner",exact=True)).to_be_visible()
+            expect(panel.get_by_role("heading",name="Tettere dramaturgiske øyeblikk",exact=True)).to_be_visible()
+            expect(panel.get_by_role("button",name="Gjennomfør",exact=True)).to_be_disabled()
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            panel.get_by_role("button",name="Velg: Tydelig samtale",exact=True).click()
+            expect(status).to_contain_text("Forslag klart")
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            panel.get_by_role("button",name="Gjennomfør",exact=True).click()
+            expect(status).to_contain_text("Endring gjennomført")
+            page.locator("#seek").fill("3.2")
+            assert page.evaluate("FilmWorkDirectorInfo().render.cameraPlan.mode")=="locked"
+            assert page.evaluate("FilmWorkDirectorInfo().scene.lines[2]")==before["lines"][2]
+            panel.get_by_role("button",name="Angre AI-endring",exact=True).click()
+            expect(status).to_contain_text("Originalen er gjenopprettet")
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            assert page.evaluate("localStorage.getItem('filmwork-director-v1')")==None
+            assert errors==[],errors
+            print("PASS: camera sequence comparison, real rendered camera mode, protected movement and exact undo")
             propose("Bygg opp spenningen med regi, kamera og lys")
             expect(status).to_contain_text("Forslag klart")
             expect(panel).to_contain_text("Objektiv: 50 → 70")
@@ -391,6 +412,11 @@ with sync_playwright() as p:
                     shooting.locator("summary").filter(has_text="Nøkkelscenen").click()
                     expect(shooting).to_contain_text("7 s unik kildedekning · 7 s i tidslinjen · 3/3 hele kildesegmenter dekket.")
                     print("PASS: shooting schedule switches, explicit capture confirmation, unique timeline coverage")
+                    shooting.locator("summary").filter(has_text="Kamerasekvenser fra manus").click()
+                    expect(shooting.get_by_text("Tydelig samtale",exact=True)).to_be_visible()
+                    expect(shooting.get_by_text("Reaksjoner og relasjoner",exact=True)).to_be_visible()
+                    expect(shooting.get_by_text("Tettere dramaturgiske øyeblikk",exact=True)).to_be_visible()
+                    print("PASS: read-only manuscript camera storyboard")
                     assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).revisions.length",plan_key)==2
                     assert page.evaluate("localStorage.getItem('filmwork-ai-preproduction-v1')")==None
                     print("PASS: preproduction before capture, explicit read-only scene transfer, exact take association and local project isolation")
