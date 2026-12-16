@@ -38,6 +38,30 @@ with sync_playwright() as p:
             propose("Analyser karaktermål og undertekst")
             expect(status).to_contain_text("Analyse ferdig")
             expect(panel).to_contain_text("Rolle A")
+            panel.get_by_role("button",name="Sammenlign regigrep",exact=True).click()
+            expect(status).to_contain_text("Sammenligning klar")
+            expect(panel.get_by_role("heading",name="Bygg opp spenningen",exact=True)).to_be_visible()
+            expect(panel.get_by_role("heading",name="Gi scenen ro og rom",exact=True)).to_be_visible()
+            expect(panel.get_by_role("heading",name="La replikkene styre regien",exact=True)).to_be_visible()
+            expect(panel.get_by_role("button",name="Gjennomfør",exact=True)).to_be_disabled()
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            panel.get_by_role("button",name="Behold originalen",exact=True).click()
+            expect(status).to_contain_text("Originalen er beholdt")
+            panel.get_by_role("button",name="Sammenlign regigrep",exact=True).click()
+            panel.get_by_role("button",name="Velg: Bygg opp spenningen",exact=True).click()
+            expect(status).to_contain_text("Forslag klart")
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            expect(panel).to_contain_text("Objektiv: 50 → 70")
+            panel.get_by_role("button",name="Gjennomfør",exact=True).click()
+            expect(status).to_contain_text("Endring gjennomført")
+            page.locator("#seek").fill("3.2")
+            assert page.evaluate("FilmWorkDirectorInfo().render.cameraPlan.lens")==70
+            panel.get_by_role("button",name="Angre AI-endring",exact=True).click()
+            expect(status).to_contain_text("Originalen er gjenopprettet")
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            assert page.evaluate("localStorage.getItem('filmwork-director-v1')")==None
+            assert errors==[],errors
+            print("PASS: alternative direction comparison, explicit selection, actual renderer, undo and no implicit save")
             propose("Bygg opp spenningen med regi, kamera og lys")
             expect(status).to_contain_text("Forslag klart")
             expect(panel).to_contain_text("Objektiv: 50 → 70")
