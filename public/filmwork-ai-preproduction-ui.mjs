@@ -1,8 +1,9 @@
+import {buildProductionWorkflow,prepareProductionVariant,createProductionVariant} from "./filmwork-ai-production-workflow.mjs";
 import {buildPostproductionPlan,readPostproductionInputs} from "./filmwork-ai-postproduction-plan.mjs";
 import {buildShootingPlan} from "./filmwork-ai-shooting-plan.mjs";
 // A local authoring surface; opening a scene never changes the director's current scene.
 import {createPreproduction,newPlannedScene,inspectPreproduction,MAX_PLANNED_SCENES,PREPRODUCTION_LOCK,readPlannedSceneRequest,resolvePlannedScene,reviewPreproductionPlan} from "./filmwork-ai-preproduction.mjs";
-export function mountPreproduction({host,context,models,locks,link,makeId=()=>crypto.randomUUID()}){
+export function mountPreproduction({host,context,models,locks,link,directoryStorage,makeId=()=>crypto.randomUUID()}){
  if(!context.id)return null;
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
  const section=el("section");section.setAttribute("aria-label","AI-manusplan");
@@ -60,6 +61,10 @@ export function mountPreproduction({host,context,models,locks,link,makeId=()=>cr
  }
  function renderReport(revision){
   report.replaceChildren(el("h3","Lagret produksjonsplan"));
+  try{
+   const workflow=buildProductionWorkflow(context.storage,models);
+   report.append(renderProductionWorkflow({workflow,link}));
+  }catch(e){report.append(el("p","Samlet produksjonsstatus kan ikke kontrolleres: "+e.message));}
   if(!revision){report.append(el("p","Lagre første manusrevisjon før overføring til regiverkstedet."));return;}
   const media=readMedia();
   if(media.takeStatus==="unavailable"||media.timelineStatus==="invalid")report.append(el("p","Opptak eller tidslinje kan ikke kontrolleres. Ingen data er endret."));
@@ -98,6 +103,7 @@ export function mountPreproduction({host,context,models,locks,link,makeId=()=>cr
   try{
    const post=buildPostproductionPlan(revision,readPostproductionInputs(context.storage,models),models);
    report.append(renderPostproductionPlan({plan:post,link,canOpen:()=>{if(!dirty)return true;status.textContent="Lagre eller forkast manusendringene før prøvevisning.";return false;}}));
+   if(post.status==="ready"&&directoryStorage)report.append(renderProductionVariant({plan:post,context,models,locks,directoryStorage,canOpen:()=>{if(!dirty)return true;status.textContent="Lagre eller forkast manusendringene før du oppretter en arbeidsvariant.";return false;}}));
   }catch(e){report.append(el("p","Etterarbeidsplanen kan ikke beregnes: "+e.message));}
   for(const line of result.limitations)report.append(el("p",line));
  }
@@ -206,4 +212,45 @@ export function renderPostproductionPlan({plan,link,canOpen}){
   }
  }
  for(const l of plan.limitations)root.append(el("p",l));return root;
+}
+
+export function renderProductionWorkflow({workflow,link}){
+ const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+ const root=el("section");root.setAttribute("aria-label","Samlet AI-filmproduksjon");
+ root.append(el("h3","Samlet AI-filmproduksjon"+(workflow.revision?" · manusrevisjon "+workflow.revision:"")));
+ const labels={recorded:"Registrert",available:"Tilgjengelig",pending:"Gjenstår",blocked:"Må kontrolleres"};
+ const list=el("ol");for(const s of workflow.stages)list.append(el("li",s.label+" · "+labels[s.status]+(s.detail?" · "+s.detail:"")));root.append(list);
+ const next={script:"Opprett manusplanen nedenfor.",capture:"Avklar opptak og kontrollgrunnlag i sceneplanen.",preview:"Velg prøvemontasje nedenfor eller opprett en arbeidsvariant.",sound:"Kontroller lydinnstillingene i lydstudioet.",review:"Se gjennom den aktive filmen i kinoen.",archive:"Lever den gjennomgåtte filmoppskriften til lokal portefølje.",archived:"En samsvarende filmoppskrift er arkivert lokalt.","archive-review":"Kontroller porteføljeregisteret."};
+ root.append(el("p","Neste steg: "+next[workflow.next]));
+ if(workflow.matchingProfiles.length)root.append(el("p","Aktivt klipp og miks samsvarer med foreslått profil: "+workflow.matchingProfiles.join(", ")+"."));
+ const hrefs={sound:["./editing-room.html?room=sound","Åpne lydstudio"],review:["./editing-room.html?room=cinema","Åpne aktiv film i kinoen"],archive:["./studio-portfolio.html?brief=free-film","Åpne lokal levering"],archived:["./studio-portfolio.html","Åpne porteføljen"]};
+ if(hrefs[workflow.next]){const [href,title]=hrefs[workflow.next],a=el("a",title);a.href=link(href);root.append(a);}
+ for(const l of workflow.limitations||[])root.append(el("p",l));return root;
+}
+export function renderProductionVariant({plan,context,models,locks,directoryStorage,canOpen}){
+ const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+ const root=el("section");root.setAttribute("aria-label","Opprett selvstendig arbeidsvariant");
+ const status=el("p");status.setAttribute("aria-live","polite");
+ const chooser=el("select");chooser.setAttribute("aria-label","Velg klipp- og lydprofil for arbeidsvariant");
+ for(const o of plan.options){const option=el("option",o.title+" · "+o.duration+" s");option.value=o.id;chooser.append(option);}
+ const title=el("input");title.maxLength=100;title.setAttribute("aria-label","Navn på arbeidsvariant");
+ const prepare=el("button","Forbered arbeidsvariant"),apply=el("button","Opprett ny arbeidsvariant");
+ prepare.type=apply.type="button";apply.disabled=true;
+ const detail=el("div");let approved=null,busy=false;
+ const reset=()=>{approved=null;apply.disabled=true;detail.replaceChildren();};chooser.onchange=reset;
+ prepare.disabled=typeof locks?.request!=="function";
+ prepare.onclick=()=>{if(busy||!canOpen())return;reset();try{
+  approved=prepareProductionVariant({context,profile:chooser.value,models});title.value=approved.title;
+  detail.replaceChildren(el("p","Godkjenn separat arbeidsprosjekt · manusrevisjon "+approved.revision+" · "+approved.clipCount+" klipp · "+approved.duration+" s."));
+  status.textContent="Kontroller valgt profil og navn før du oppretter varianten.";apply.disabled=false;
+ }catch(e){status.textContent=e.message;}};
+ apply.onclick=async()=>{if(!approved||busy||!canOpen())return;busy=true;root.inert=true;apply.disabled=true;try{
+  const result=await createProductionVariant({context,approved,storage:directoryStorage,models,locks,makeId:()=>"fw-"+crypto.randomUUID(),title:title.value});
+  approved=null;detail.replaceChildren();const a=el("a","Åpne ny arbeidsvariant i klipperommet");a.href="./editing-room.html?"+new URLSearchParams({workspace:result.row.id}).toString();
+  const b=el("a","Åpne variantens produksjonsplan");b.href="./production-studio.html?"+new URLSearchParams({workspace:result.row.id}).toString();
+  detail.append(el("p",result.row.title),a,el("p",""),b);status.textContent="Arbeidsvariant opprettet. Originalprosjektet er uendret.";
+ }catch(e){approved=null;status.textContent=e.message+" Forbered varianten på nytt.";}
+ finally{busy=false;root.inert=false;}};
+ root.append(el("h3","Opprett selvstendig arbeidsvariant"),el("p","Kopierer manusrevisjoner og opptaksoppskrifter til et nytt isolert prosjekt med valgt tidslinje og lydmiks. Innspilt dialog, portefølje, godkjent prøvevisning og eksporterte filer kopieres ikke. Originalprosjektet beholdes."),chooser,prepare,title,apply,status,detail);
+ return root;
 }
