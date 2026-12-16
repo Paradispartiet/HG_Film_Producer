@@ -678,3 +678,111 @@ test("camera storyboard uses the manuscript rather than rewriting confirmed capt
  assert.equal(r.scenes[0].cameraSequences.options[0].shots[1].after.lens,50);
  assert.equal(JSON.stringify(t),before);
 });
+
+import {buildPostproductionPlan,readPostproductionInputs,readPostproductionRequest,resolvePostproductionPreview} from "../public/filmwork-ai-postproduction-plan.mjs";
+const postModels={takes:takesModel,editing:editingModel,sound:soundModel};
+function postFixture({silent=false,protect=false,environmentMismatch=false,bind=true}={}){
+ const x=manuscriptFixture(),first=x.plan.scenes[0],second=newPlannedScene("scene-b");
+ first.lines=[{role:"A",text:"",duration:2},{role:"A",text:silent?"":"Hvorfor?",duration:3},{role:"B",text:silent?"":"Jeg har bestemt meg.",duration:2},{role:"B",text:"",duration:2}];
+ Object.assign(second,{title:"Beslutningen",environment:2,roles:{A:"Bo",B:"Ada"},lines:[{role:"B",text:"Jeg vil dra.",duration:3}]});
+ x.plan.scenes.push(second);
+ const store=createPreproduction({storage:x.storage,readTakes:()=>takesModel.read(x.storage),now:()=>"test"});
+ let rev=store.save({expectedRevision:0,plan:x.plan}).revision;
+ const a=compilePlannedScene(x.plan,first.id).scene,b=compilePlannedScene(x.plan,second.id).scene;
+ if(protect){a.lines[0].motion="walk";a.lines.at(-1).cameraSetup.mode="arc";}
+ if(environmentMismatch)a.environment=0;
+ const t1=takesModel.saveDirector(x.storage,"take-post-a",captureScene(a)),t2=takesModel.saveDirector(x.storage,"take-post-b",captureScene(b));
+ if(bind){rev=store.bindTake({expectedRevision:1,sceneId:first.id,takeId:t1.id}).revision;rev=store.bindTake({expectedRevision:2,sceneId:second.id,takeId:t2.id}).revision;}
+ const clips=[{id:"old-b",source:t2.id,start:0,end:3},{id:"old-a",source:t1.id,start:0,end:9}],mix={...soundModel.defaults(),pulse:{level:.7,mute:false},cue:3.5};
+ const put=(key,value)=>x.storage.setItem(key,JSON.stringify(value));put("filmwork-editing-pilot-v1",clips);put("filmwork-sound-pilot-v1",mix);
+ const build=()=>buildPostproductionPlan(rev,readPostproductionInputs(x.storage,postModels),postModels);
+ const preview=profile=>resolvePostproductionPreview({context:x.context,request:{revision:rev.number,profile},models:postModels});
+ return {...x,store,rev,t1,t2,clips,mix,put,build,preview};
+}
+test("three coordinated postproduction options follow confirmed screenplay order, not old edit order",()=>{
+ const x=postFixture(),r=x.build();
+ assert.equal(r.status,"ready");assert.equal(r.confirmedScenes,2);assert.equal(r.original.duration,12);
+ assert.deepEqual(r.options.map(o=>o.id),["faithful","dialogue","compact"]);
+ for(const o of r.options)assert.deepEqual(o.clips.map(c=>c.source),[x.t1.id,x.t2.id]);
+ assert.deepEqual(r.options.map(o=>o.duration),[12,12,10]);assert.deepEqual(r.options.map(o=>o.trimmedSeconds),[0,0,2]);
+ assert.equal(r.readOnly,true);
+});
+test("compact edit trims only safe silent edges and preserves every spoken planned segment",()=>{
+ const x=postFixture(),r=x.build(),o=r.options[2];
+ assert.deepEqual(o.clips.map(c=>[c.start,c.end]),[[1,8],[0,3]]);
+ assert.deepEqual(o.moments.filter(m=>m.text).map(m=>[m.text,m.filmStart,m.filmEnd,m.fullSegment]),[["Hvorfor?",1,4,true],["Jeg har bestemt meg.",4,6,true],["Jeg vil dra.",7,10,true]]);
+ assert.equal(o.transitions[0].time,7);assert.equal(o.transitions[0].environmentChange,true);
+ assert.ok(o.moments.filter(m=>m.text).every(m=>m.fullSegment));
+});
+test("entire silent scenes and authored edge action or camera moves are never trimmed",()=>{
+ for(const input of [{silent:true},{protect:true}]){
+  const x=postFixture(input),o=x.build().options[2];assert.equal(o.trimmedSeconds,0);assert.equal(o.duration,12);
+ }
+});
+test("faithful cue maps uniquely to identical source time even when clip order changes",()=>{
+ const x=postFixture(),r=x.build(),o=r.options[0];
+ assert.equal(o.cue.status,"source-anchored");assert.equal(o.cue.original,3.5);assert.equal(o.cue.proposed,.5);assert.equal(o.mix.cue,.5);
+ assert.equal(o.mix.master,x.mix.master);assert.equal(o.mix.effect.level,x.mix.effect.level);
+});
+test("dialogue-first mix limits background without increasing tracks or changing master",()=>{
+ const x=postFixture(),o=x.build().options[1];
+ assert.equal(o.mix.room.level,.35);assert.equal(o.mix.pulse.level,.12);assert.equal(o.mix.effect.level,.4);assert.equal(o.mix.master,x.mix.master);
+ assert.deepEqual(o.gains,soundModel.gains(o.mix));assert.equal(o.recordedDialogue,"not-inspected");
+ assert.equal(o.cue.status,"source-anchored");
+});
+test("trimmed effect anchor is replaced only by an explicit silent-window suggestion",()=>{
+ const x=postFixture(),o=x.build().options[2];
+ assert.equal(o.cue.status,"suggested-silent-window");assert.equal(o.mix.cue,.25);
+ const m=o.moments.find(m=>m.kind==="silence"&&o.mix.cue>=m.filmStart&&o.mix.cue+.35<=m.filmEnd);assert.ok(m);
+});
+test("repeated source positions or cross-cut effects cannot be called uniquely anchored",()=>{
+ const x=postFixture();
+ for(const [clips,cue] of [
+  [[{id:"a",source:x.t1.id,start:0,end:9},{id:"repeat",source:x.t1.id,start:0,end:2}],.5],
+  [[{id:"a",source:x.t1.id,start:0,end:2},{id:"b",source:x.t2.id,start:0,end:3}],1.9]
+ ]){
+  x.put("filmwork-editing-pilot-v1",clips);x.put("filmwork-sound-pilot-v1",{...x.mix,cue});const o=x.build().options[0];
+  assert.equal(o.cue.status,"muted-unresolved");assert.equal(o.mix.effect.mute,true);
+ }
+});
+test("muted tracks and zero master never activate an effect or background track",()=>{
+ const x=postFixture();x.put("filmwork-sound-pilot-v1",{...x.mix,master:0,effect:{level:.65,mute:true},pulse:{level:.7,mute:true}});
+ for(const o of x.build().options){assert.equal(o.cue.status,"disabled");assert.equal(o.mix.effect.mute,true);assert.equal(o.mix.pulse.mute,true);assert.equal(o.mix.master,0);assert.ok(Object.values(o.gains).every(g=>g===0));}
+});
+test("missing baseline timeline or mix never invents a source anchor",()=>{
+ const x=postFixture();x.data.delete("filmwork-editing-pilot-v1");x.data.delete("filmwork-sound-pilot-v1");
+ const r=x.build();assert.equal(r.status,"ready");assert.equal(r.original.duration,null);assert.equal(r.original.mixStatus,"missing");
+ assert.equal(r.options[0].cue.status,"muted-unresolved");assert.equal(r.options[1].cue.status,"suggested-silent-window");
+});
+test("invalid current timeline or mix blocks preview instead of repairing existing data",()=>{
+ const x=postFixture();x.put("filmwork-sound-pilot-v1",{...x.mix,master:5});
+ assert.ok(x.build().blockers.some(b=>b.code==="mix"));assert.equal(x.build().options.length,0);
+ x.put("filmwork-sound-pilot-v1",x.mix);x.put("filmwork-editing-pilot-v1",[{id:"x",source:"unknown",start:0,end:2}]);
+ assert.ok(x.build().blockers.some(b=>b.code==="timeline"));assert.equal(x.build().options.length,0);
+});
+test("missing or changed take and environment mismatch block incomplete montage",()=>{
+ const a=postFixture({bind:false});assert.equal(a.build().status,"blocked");assert.equal(a.build().confirmedScenes,0);assert.equal(a.build().options.length,0);
+ const b=postFixture({environmentMismatch:true});assert.ok(b.build().blockers.some(x=>x.code==="environment"));assert.equal(b.build().options.length,0);
+ const c=postFixture(),takes=takesModel.read(c.storage);takes[0].director.scene.lines[0].camera="B";c.put("filmwork-takes-v1",takes);
+ assert.ok(c.build().blockers.some(x=>x.code==="unconfirmed-take"));assert.equal(c.build().options.length,0);
+});
+test("manuscripts exceeding six clips never silently produce a partial film",()=>{
+ const x=manuscriptFixture();for(let i=0;i<6;i++)x.plan.scenes.push({...structuredClone(x.plan.scenes[0]),id:"extra-"+i});
+ const r=x.store.save({expectedRevision:0,plan:x.plan}).revision,report=buildPostproductionPlan(r,{takes:[]},postModels);
+ assert.ok(report.blockers.some(b=>b.code==="capacity"));assert.equal(report.options.length,0);
+});
+test("preview resolves latest revision and is read-only across all project keys",()=>{
+ const x=postFixture(),before=JSON.stringify([...x.data]),r=x.preview("compact");
+ assert.equal(r.revision,3);assert.equal(r.option.duration,10);assert.equal(JSON.stringify([...x.data]),before);
+ assert.deepEqual(x.build(),x.build());assert.equal(JSON.stringify([...x.data]),before);
+ x.plan.logline="Endret";x.store.save({expectedRevision:3,plan:x.plan});assert.throws(()=>x.preview("compact"),/utdatert/);
+});
+test("invalid, legacy, duplicate and conflicting preview requests fail closed",()=>{
+ const x=postFixture();assert.equal(readPostproductionRequest("?room=sound"),null);
+ for(const search of ["?postPlan=unknown&postRevision=3","?postPlan=faithful&postRevision=3&postRevision=4","?postPlan=compact&postRevision=3&room=cinema","?postPlan=faithful&postRevision=3&film=x","?postPlan=faithful"]){
+  assert.equal(readPostproductionRequest(search).invalid,true);
+  assert.throws(()=>resolvePostproductionPreview({context:x.context,request:readPostproductionRequest(search),models:postModels}),/Ugyldig/);
+ }
+ assert.deepEqual(readPostproductionRequest("?postPlan=dialogue&postRevision=3"),{profile:"dialogue",revision:3});
+ assert.throws(()=>resolvePostproductionPreview({context:{storage:x.storage},request:{profile:"dialogue",revision:3},models:postModels}),/uisolert/);
+});
