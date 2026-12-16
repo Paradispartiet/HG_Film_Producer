@@ -38,6 +38,51 @@ with sync_playwright() as p:
             propose("Analyser karaktermål og undertekst")
             expect(status).to_contain_text("Analyse ferdig")
             expect(panel).to_contain_text("Rolle A")
+            panel.get_by_role("button",name="Sammenlign regigrep",exact=True).click()
+            expect(status).to_contain_text("Sammenligning klar")
+            expect(panel.get_by_role("heading",name="Bygg opp spenningen",exact=True)).to_be_visible()
+            expect(panel.get_by_role("heading",name="Gi scenen ro og rom",exact=True)).to_be_visible()
+            expect(panel.get_by_role("heading",name="La replikkene styre regien",exact=True)).to_be_visible()
+            expect(panel.get_by_role("button",name="Gjennomfør",exact=True)).to_be_disabled()
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            panel.get_by_role("button",name="Behold originalen",exact=True).click()
+            expect(status).to_contain_text("Originalen er beholdt")
+            panel.get_by_role("button",name="Sammenlign regigrep",exact=True).click()
+            panel.get_by_role("button",name="Velg: Bygg opp spenningen",exact=True).click()
+            expect(status).to_contain_text("Forslag klart")
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            expect(panel).to_contain_text("Objektiv: 50 → 70")
+            panel.get_by_role("button",name="Gjennomfør",exact=True).click()
+            expect(status).to_contain_text("Endring gjennomført")
+            page.locator("#seek").fill("3.2")
+            assert page.evaluate("FilmWorkDirectorInfo().render.cameraPlan.lens")==70
+            panel.get_by_role("button",name="Angre AI-endring",exact=True).click()
+            expect(status).to_contain_text("Originalen er gjenopprettet")
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            assert page.evaluate("localStorage.getItem('filmwork-director-v1')")==None
+            assert errors==[],errors
+            print("PASS: alternative direction comparison, explicit selection, actual renderer, undo and no implicit save")
+            panel.get_by_role("button",name="Sammenlign kamerasekvenser",exact=True).click()
+            expect(status).to_contain_text("Kamerasammenligning klar")
+            expect(panel.get_by_role("heading",name="Tydelig samtale",exact=True)).to_be_visible()
+            expect(panel.get_by_role("heading",name="Reaksjoner og relasjoner",exact=True)).to_be_visible()
+            expect(panel.get_by_role("heading",name="Tettere dramaturgiske øyeblikk",exact=True)).to_be_visible()
+            expect(panel.get_by_role("button",name="Gjennomfør",exact=True)).to_be_disabled()
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            panel.get_by_role("button",name="Velg: Tydelig samtale",exact=True).click()
+            expect(status).to_contain_text("Forslag klart")
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            panel.get_by_role("button",name="Gjennomfør",exact=True).click()
+            expect(status).to_contain_text("Endring gjennomført")
+            page.locator("#seek").fill("3.2")
+            assert page.evaluate("FilmWorkDirectorInfo().render.cameraPlan.mode")=="locked"
+            assert page.evaluate("FilmWorkDirectorInfo().scene.lines[2]")==before["lines"][2]
+            panel.get_by_role("button",name="Angre AI-endring",exact=True).click()
+            expect(status).to_contain_text("Originalen er gjenopprettet")
+            assert page.evaluate("FilmWorkDirectorInfo().scene")==before
+            assert page.evaluate("localStorage.getItem('filmwork-director-v1')")==None
+            assert errors==[],errors
+            print("PASS: camera sequence comparison, real rendered camera mode, protected movement and exact undo")
             propose("Bygg opp spenningen med regi, kamera og lys")
             expect(status).to_contain_text("Forslag klart")
             expect(panel).to_contain_text("Objektiv: 50 → 70")
@@ -116,6 +161,13 @@ with sync_playwright() as p:
             expect(register.get_by_text("Revisjonsplan · AI testfilm · kontroll 1",exact=True)).to_be_visible()
             expect(register.get_by_text("1 av 1 egne opptak med registrert innstillingsanalyse.",exact=True)).to_be_visible()
             expect(register).to_contain_text("Kontroller dialogopptak og lydsynkronisering")
+            expect(register.get_by_role("heading",name="Dramaturgi og filmatiske virkemidler",exact=True)).to_be_visible()
+            expect(register.get_by_role("heading",name="Karakterenes uttalte mål og mulige konflikter",exact=True)).to_be_visible()
+            expect(register).to_contain_text("A og B er lokale roller i ett kildeopptak")
+            stored_review=page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            assert page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==stored_review
+            print("PASS: dramaturgy and character evidence visible in read-only production review")
             assert page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")==originals
             page.screenshot(path=str(out/"production-review.png"))
             page.reload()
@@ -153,11 +205,10 @@ with sync_playwright() as p:
                 expect(register).to_contain_text("Klar for kontroll · Avventer nytt kontrollpunkt")
                 current=page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")
                 stale_register.get_by_role("button",name="Vurdert av bruker",exact=True).click()
-                expect(stale_register).to_contain_text("Åpne revisjonsplanen på nytt.")
-                assert stale.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==current
-                stale_register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+                expect(stale_register).to_contain_text("Oppfølgingen ble ikke endret. Revisjonsplanen er oppdatert. Vurder handlingen på nytt.")
                 expect(stale_register).to_contain_text("Klar for kontroll · Avventer nytt kontrollpunkt")
-                print("PASS: same-revision stale review action rejected in second actual browser tab without register writes")
+                assert stale.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==current
+                print("PASS: same-revision stale review action rejected in second actual browser tab without register writes; latest plan refreshed without retry")
             finally:
                 stale.close()
             page.reload()
@@ -191,6 +242,55 @@ with sync_playwright() as p:
             page.evaluate("()=>{const k='filmwork-sound-pilot-v1',m=JSON.parse(localStorage.getItem(k));m.master=.8;localStorage.setItem(k,JSON.stringify(m));}")
             register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
             expect(register.get_by_text("Aktive lagrede data samsvarer med kontrollpunktet.",exact=True)).to_be_visible()
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            expect(register.get_by_role("heading",name="Karakterforløp på tvers av opptak",exact=True)).to_be_visible()
+            field=register.locator("input[aria-label^='Karakter-ID ']").first
+            expect(field).to_be_visible()
+            originals_before_links=page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")
+            stale_links=page.context.new_page()
+            try:
+                stale_links.goto(base+"production-studio.html")
+                stale_link_register=stale_links.get_by_role("region",name="AI-produksjonsregister")
+                stale_link_register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+                stale_link_register.locator("input[aria-label^='Karakter-ID ']").first.fill("Bo")
+                field.fill("Ada")
+                register.get_by_role("button",name="Lagre karakterkoblinger",exact=True).click()
+                expect(register).to_contain_text("Revisjonsplan · AI testfilm · kontroll 3")
+                expect(register.locator("input[aria-label^='Karakter-ID ']").first).to_have_value("Ada")
+                linked_raw=page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")
+                stale_link_register.get_by_role("button",name="Lagre karakterkoblinger",exact=True).click()
+                expect(stale_link_register).to_contain_text("Karakterkoblingene ble ikke endret. Planen er oppdatert")
+                expect(stale_link_register.locator("input[aria-label^='Karakter-ID ']").first).to_have_value("Ada")
+                assert stale_links.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==linked_raw
+            finally:
+                stale_links.close()
+            page.reload()
+            register=page.get_by_role("region",name="AI-produksjonsregister")
+            register.get_by_role("button",name="Lag revisjonsplan",exact=True).click()
+            expect(register.locator("input[aria-label^='Karakter-ID ']").first).to_have_value("Ada")
+            register.get_by_role("button",name="Lagre karakterkoblinger",exact=True).click()
+            expect(register).to_contain_text("Ingen endring i karakterkoblingene.")
+            assert page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==linked_raw
+            assert page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")==originals_before_links
+            assert errors==[],errors
+            print("PASS: persistent character identity links, stale-tab rejection, no-op and original data preservation")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+            register.get_by_role("button",name="Vis helhetlig regissørbrief",exact=True).click()
+            expect(register.get_by_role("heading",name="Helhetlig regissørbrief · AI testfilm · kontroll 3",exact=True)).to_be_visible()
+            expect(register.get_by_role("heading",name="Alternative regigrep per kildeopptak",exact=True)).to_be_visible()
+            expect(register).to_contain_text("Bygg opp spenningen")
+            expect(register).to_contain_text("Innspilt dialog ikke kontrollert.")
+            expect(register).to_contain_text("Regissørbrief klar. Ingen produksjonsdata er endret.")
+            assert page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==linked_raw
+            register.get_by_label("Behold kamera",exact=True).check()
+            register.get_by_role("button",name="Oppdater regissørbrief",exact=True).click()
+            expect(register.get_by_label("Behold kamera",exact=True)).to_be_checked()
+            expect(register.get_by_role("heading",name="Dramaturgiske øyeblikk",exact=True)).to_be_visible()
+            assert page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==linked_raw
+            assert page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")==originals_before_links
+            assert errors==[],errors
+            print("PASS: coordinated director brief with preservation rules and no project writes")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
             previous_index=page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")
             page.evaluate("()=>{const k='filmwork-takes-v1',t=JSON.parse(localStorage.getItem(k));t.find(x=>x.director).director.scene.lines[0].text+=' Endret.';localStorage.setItem(k,JSON.stringify(t));}")
             register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
@@ -238,6 +338,46 @@ with sync_playwright() as p:
                 workspaces.append(workspace)
                 prefix="filmwork-workspace:"+workspace+":"
                 assert page.evaluate("ks=>ks.every(k=>localStorage.getItem(k)===null)",[prefix+k for k in legacy_keys])
+                if sample==1:
+                    manuscript=page.get_by_role("region",name="AI-manusplan")
+                    manuscript.get_by_label("Scene 1 – tittel",exact=True).fill("Nøkkelscenen")
+                    manuscript.get_by_label("Scene 1 – karakter-ID A",exact=True).fill("Ada")
+                    manuscript.get_by_label("Scene 1 – karakter-ID B",exact=True).fill("Bo")
+                    manuscript.get_by_label("Scene 1 – miljø",exact=True).select_option("1")
+                    manuscript.get_by_label("Scene 1 · segment 1 – sekunder",exact=True).fill("2.5")
+                    manuscript.get_by_label("Scene 1 · segment 1 – replikk",exact=True).fill("Fant du nøkkelen?")
+                    manuscript.get_by_role("button",name="Legg til segment i Scene 1",exact=True).click()
+                    manuscript.get_by_label("Scene 1 · segment 2 – rolle",exact=True).select_option("B")
+                    manuscript.get_by_label("Scene 1 · segment 2 – sekunder",exact=True).fill("2.5")
+                    manuscript.get_by_label("Scene 1 · segment 2 – replikk",exact=True).fill("Den lå i skuffen.")
+                    manuscript.get_by_role("button",name="Legg til segment i Scene 1",exact=True).click()
+                    manuscript.get_by_label("Scene 1 · segment 3 – rolle",exact=True).select_option("A")
+                    manuscript.get_by_label("Scene 1 · segment 3 – sekunder",exact=True).fill("2")
+                    manuscript.get_by_label("Scene 1 · segment 3 – replikk",exact=True).fill("Da går vi.")
+                    manuscript.get_by_role("button",name="Lagre manusrevisjon",exact=True).click()
+                    expect(manuscript).to_contain_text("Manusrevisjon 1 lagret.")
+                    shooting=manuscript.get_by_role("region",name="Intelligent opptaksplan")
+                    expect(shooting).to_contain_text("1 scener trenger nye opptak")
+                    expect(shooting.get_by_role("link",name="Opptaksutkast: Nøkkelscenen",exact=True)).to_be_visible()
+                    shooting.get_by_label("Opptaksrekkefølge").select_option("script-order")
+                    expect(shooting.get_by_role("heading",name="Manusrekkefølge",exact=True)).to_be_visible()
+                    shooting.get_by_label("Opptaksrekkefølge").select_option("grouped-sets")
+                    expect(shooting.get_by_role("heading",name="Gruppert etter filmsett",exact=True)).to_be_visible()
+                    plan_key=prefix+"filmwork-ai-preproduction-v1"
+                    plan_raw=page.evaluate("k=>localStorage.getItem(k)",plan_key)
+                    assert page.evaluate("ks=>ks.every(k=>localStorage.getItem(k)===null)",[prefix+k for k in legacy_keys])
+                    manuscript.get_by_role("link",name="Åpne lagret sceneutkast i regi: Nøkkelscenen",exact=True).click()
+                    page.wait_for_function("()=>window.FilmWorkDirectorInfo?.().ready===true",timeout=120000)
+                    handoff=page.get_by_role("region",name="Manusoverføring")
+                    expect(handoff).to_contain_text("Karakter-ID-er: A = Ada · B = Bo")
+                    assert page.evaluate("FilmWorkDirectorInfo().scene.title")!="Nøkkelscenen"
+                    handoff.get_by_role("button",name="Bruk manusutkast i regiverkstedet",exact=True).click()
+                    expect(handoff).to_contain_text("Manusutkast åpnet.")
+                    assert page.evaluate("FilmWorkDirectorInfo().scene.lines.map(l=>[l.role,l.text,l.duration])")==[["A","Fant du nøkkelen?",2.5],["B","Den lå i skuffen.",2.5],["A","Da går vi.",2]]
+                    assert page.evaluate("ks=>ks.every(k=>localStorage.getItem(k)===null)",[prefix+k for k in legacy_keys])
+                    assert page.evaluate("k=>localStorage.getItem(k)",plan_key)==plan_raw
+                    page.get_by_role("link",name="Til dette prosjektets produksjon",exact=True).click()
+                    page.wait_for_url("**/production-studio.html?workspace=*")
                 page.get_by_role("link",name="Scene "+str(sample)+" · "+("Leiligheten" if sample==1 else "Korridoren"),exact=True).click()
                 page.wait_for_function("()=>window.FilmWorkDirectorInfo?.().ready===true",timeout=120000)
                 assert parse_qs(urlparse(page.url).query)["workspace"]==[workspace]
@@ -258,6 +398,28 @@ with sync_playwright() as p:
                 page.locator("#master").fill(str(level))
                 assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).master",prefix+"filmwork-sound-pilot-v1")==level/100
                 page.get_by_role("link",name="Til dette prosjektets produksjon",exact=True).click()
+                if sample==1:
+                    manuscript=page.get_by_role("region",name="AI-manusplan")
+                    chooser=manuscript.get_by_label("Velg opptak for Nøkkelscenen",exact=True)
+                    expect(chooser.locator("option")).to_have_count(2)
+                    chooser.select_option(index=1)
+                    manuscript.get_by_role("button",name="Bekreft opptakskobling: Nøkkelscenen",exact=True).click()
+                    expect(manuscript).to_contain_text("Manusrevisjon 2 lagret.")
+                    expect(manuscript).to_contain_text("Koblet opptak: take-regi-")
+                    shooting=manuscript.get_by_role("region",name="Intelligent opptaksplan")
+                    expect(shooting).to_contain_text("0 scener trenger nye opptak")
+                    expect(shooting.get_by_role("link",name="Opptaksutkast: Nøkkelscenen",exact=True)).to_have_count(0)
+                    shooting.locator("summary").filter(has_text="Nøkkelscenen").click()
+                    expect(shooting).to_contain_text("7 s unik kildedekning · 7 s i tidslinjen · 3/3 hele kildesegmenter dekket.")
+                    print("PASS: shooting schedule switches, explicit capture confirmation, unique timeline coverage")
+                    shooting.locator("summary").filter(has_text="Kamerasekvenser fra manus").click()
+                    expect(shooting.get_by_text("Tydelig samtale",exact=True)).to_be_visible()
+                    expect(shooting.get_by_text("Reaksjoner og relasjoner",exact=True)).to_be_visible()
+                    expect(shooting.get_by_text("Tettere dramaturgiske øyeblikk",exact=True)).to_be_visible()
+                    print("PASS: read-only manuscript camera storyboard")
+                    assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).revisions.length",plan_key)==2
+                    assert page.evaluate("localStorage.getItem('filmwork-ai-preproduction-v1')")==None
+                    print("PASS: preproduction before capture, explicit read-only scene transfer, exact take association and local project isolation")
                 register=page.get_by_role("region",name="AI-produksjonsregister")
                 register.get_by_label("Prosjektnavn").fill(title)
                 register.get_by_role("button",name="Registrer filmprosjekt",exact=True).click()
@@ -326,6 +488,7 @@ with sync_playwright() as p:
             assert document["format"]=="filmwork-project-recipes"
             assert document["media"]=="excluded"
             assert "filmwork-screening-v1" not in document["data"]
+            assert len(json.loads(document["data"]["filmwork-ai-preproduction-v1"])["revisions"])==2
             backup_section.get_by_label("Åpne prosjektkopi").set_input_files(str(backup_path))
             expect(backup_section.get_by_role("button",name="Gjenopprett som nytt prosjekt",exact=True)).to_be_enabled()
             expect(backup_section).to_contain_text("Isolert A · 1 opptak")
