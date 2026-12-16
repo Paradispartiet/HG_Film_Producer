@@ -580,3 +580,82 @@ test("canonical screenplay field order does not change dialogue identity or crea
  assert.equal(x.store.save({expectedRevision:1,plan:x.plan}).status,"no-change");
  assert.equal(compilePlannedScene(x.plan,"scene-a").scene.lines[0].text,l.text);
 });
+
+import {buildShootingPlan} from "../public/filmwork-ai-shooting-plan.mjs";
+function shootingFixture(){
+ const x=manuscriptFixture(),first=x.plan.scenes[0];
+ const add=(id,title,environment,role,text,duration)=>{
+  const s=newPlannedScene(id);Object.assign(s,{title,environment,roles:{A:"Bo",B:"Ada"},lines:[{role,text,duration}]});x.plan.scenes.push(s);return s;
+ };
+ add("scene-b","Korridor",2,"B","Jeg vil ikke dra.",3);
+ add("scene-c","Retur",1,"B","Jeg har bestemt meg.",2);
+ const save=()=>x.store.save({expectedRevision:0,plan:x.plan}).revision;
+ const bind=(takeId,sceneId="scene-a",expectedRevision=1)=>x.store.bindTake({expectedRevision,sceneId,takeId}).revision;
+ return {...x,save,bind,first};
+}
+test("shooting schedule groups film sets without changing authored order or time",()=>{
+ const x=shootingFixture(),rev=x.save(),before=JSON.stringify(rev),r=buildShootingPlan(rev);
+ assert.deepEqual(r.schedules.map(s=>s.sceneIds),[["scene-a","scene-b","scene-c"],["scene-a","scene-c","scene-b"]]);
+ assert.deepEqual(r.schedules.map(s=>s.setTransitions),[2,1]);assert.equal(r.possibleSetTransitionsAvoided,1);
+ assert.deepEqual(r.scenes.map(s=>s.plannedStart),[0,5,8]);assert.equal(r.plannedDuration,10);assert.equal(r.summary.capture,3);
+ assert.equal(JSON.stringify(rev),before);assert.equal(r.readOnly,true);
+});
+test("continuity follows explicit character IDs in script order not shooting order",()=>{
+ const x=shootingFixture(),r=buildShootingPlan(x.save()),s=r.scenes[2];
+ assert.equal(s.continuity.find(x=>x.characterId==="Ada").previousSceneId,"scene-b");assert.equal(s.continuity.find(x=>x.characterId==="Bo").previousSceneId,"scene-b");
+ assert.equal(s.segments[0].characterId,"Ada");assert.ok(s.segments[0].markers.includes("explicit-decision"));
+ assert.equal(s.checks.length,6);assert.ok(r.scenes[1].questions.some(q=>q.includes("standpunkt")));
+});
+test("unconfirmed matching take is queued for choice instead of unnecessary capture",()=>{
+ const x=shootingFixture(),rev=x.save(),t=x.addTake(),r=buildShootingPlan(rev,{takes:x.takes});
+ assert.equal(r.scenes[0].action,"confirm-take");assert.equal(r.scenes[0].candidates[0].takeId,t.id);
+ assert.ok(r.schedules.every(s=>!s.sceneIds.includes("scene-a")));assert.equal(r.summary.capture,2);
+});
+test("confirmed exact take is not scheduled again and repeated clips do not inflate unique coverage",()=>{
+ const x=shootingFixture();x.save();const t=x.addTake(),rev=x.bind(t.id);
+ const r=buildShootingPlan(rev,{takes:x.takes,clips:[{id:"a",source:t.id,start:0,end:3},{id:"repeat",source:t.id,start:0,end:3},{id:"b",source:t.id,start:3,end:4}]});
+ const s=r.scenes[0];assert.equal(s.action,"captured");assert.equal(s.coverage.uniqueSourceSeconds,4);assert.equal(s.coverage.editedSeconds,7);
+ assert.deepEqual(s.segments.map(l=>l.coverage),["complete","partial"]);assert.equal(s.coverage.completeSegments,1);
+});
+test("separate adjacent source intervals combine for unique complete segment coverage",()=>{
+ const x=shootingFixture();x.save();const t=x.addTake(),rev=x.bind(t.id);
+ const r=buildShootingPlan(rev,{takes:x.takes,clips:[{id:"a",source:t.id,start:1.5,end:3},{id:"b",source:t.id,start:0,end:1.5},{id:"c",source:t.id,start:3,end:5}]});
+ assert.deepEqual(r.scenes[0].segments.map(s=>s.coverage),["complete","complete"]);assert.equal(r.scenes[0].coverage.uniqueSourceSeconds,5);
+});
+test("unreadable or missing timeline is unknown rather than empty footage",()=>{
+ const x=shootingFixture();x.save();const t=x.addTake(),rev=x.bind(t.id);
+ for(const timelineStatus of ["missing","invalid"]){const r=buildShootingPlan(rev,{takes:x.takes,timelineStatus});assert.equal(r.scenes[0].coverage,null);assert.ok(r.scenes[0].segments.every(s=>s.coverage===null));}
+ const r=buildShootingPlan(rev,{takes:x.takes,clips:[{id:"bad",source:t.id,start:0,end:99}]});assert.equal(r.timelineStatus,"unknown");assert.equal(r.scenes[0].coverage,null);
+});
+test("confirmed capture with no used clips is distinct from uninspectable timeline",()=>{
+ const x=shootingFixture();x.save();const t=x.addTake(),r=buildShootingPlan(x.bind(t.id),{takes:x.takes,clips:[]});
+ assert.equal(r.scenes[0].coverage.uniqueSourceSeconds,0);assert.deepEqual(r.scenes[0].segments.map(s=>s.coverage),["absent","absent"]);
+});
+test("changed source or missing take requires explicit review not automatic recapture",()=>{
+ const x=shootingFixture();x.save();const t=x.addTake(),rev=x.bind(t.id);t.director.scene.lines[0].camera="A";
+ for(const takes of [x.takes,[]]){const r=buildShootingPlan(rev,{takes});assert.equal(r.scenes[0].action,"review-binding");assert.equal(r.scenes[0].coverage,null);assert.ok(r.schedules.every(s=>!s.sceneIds.includes("scene-a")));}
+});
+test("source environment mismatch is visible even with exact dialogue and binding",()=>{
+ const x=shootingFixture();x.save();const t=x.addTake();t.director.scene.environment=0;
+ const r=buildShootingPlan(x.bind(t.id),{takes:x.takes});assert.equal(r.scenes[0].action,"review-environment");assert.equal(r.scenes[0].actualEnvironment,0);
+ assert.ok(r.warnings.some(w=>w.code==="environment-mismatch"));assert.equal(r.summary.exactBindings,1);
+});
+test("same matching take across scenes remains ambiguous until explicitly bound",()=>{
+ const x=manuscriptFixture(),s=structuredClone(x.plan.scenes[0]);s.id="scene-b";x.plan.scenes.push(s);
+ const rev=x.store.save({expectedRevision:0,plan:x.plan}).revision,t=x.addTake();
+ const r=buildShootingPlan(rev,{takes:x.takes});assert.equal(r.summary.confirm,2);assert.ok(r.scenes.every(s=>s.candidates[0].eligibleSceneCount===2));
+ const linked=x.store.bindTake({expectedRevision:1,sceneId:"scene-a",takeId:t.id}).revision,b=buildShootingPlan(linked,{takes:x.takes});assert.equal(b.scenes[1].action,"capture");
+});
+test("unavailable register blocks all capture suggestions",()=>{
+ const x=shootingFixture(),r=buildShootingPlan(x.save(),{takeStatus:"unavailable",timelineStatus:"invalid"});
+ assert.equal(r.summary.capture,0);assert.equal(r.summary.review,3);assert.equal(r.capacity.takeSlots,null);assert.ok(r.schedules.every(s=>!s.sceneIds.length));
+});
+test("take and timeline capacity limits are explicitly reported",()=>{
+ const x=shootingFixture(),r=buildShootingPlan(x.save(),{takeLimit:2,clipLimit:2});
+ assert.ok(r.warnings.some(w=>w.code==="take-capacity"));assert.ok(r.warnings.some(w=>w.code==="timeline-capacity"));assert.equal(r.capacity.minimumNewTakes,3);
+});
+test("duplicate source IDs and duplicate timeline clips cannot be used as reliable evidence",()=>{
+ const x=shootingFixture();x.save();const t=x.addTake(),rev=x.bind(t.id);
+ assert.throws(()=>buildShootingPlan(rev,{takes:[t,t]}),/Ugyldig opptaksregister/);
+ const clip={id:"a",source:t.id,start:0,end:3},r=buildShootingPlan(rev,{takes:x.takes,clips:[clip,clip]});assert.equal(r.timelineStatus,"unknown");assert.equal(r.scenes[0].coverage,null);
+});
