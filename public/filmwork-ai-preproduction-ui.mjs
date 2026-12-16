@@ -1,3 +1,4 @@
+import {buildShootingPlan} from "./filmwork-ai-shooting-plan.mjs";
 // A local authoring surface; opening a scene never changes the director's current scene.
 import {createPreproduction,newPlannedScene,inspectPreproduction,MAX_PLANNED_SCENES,PREPRODUCTION_LOCK,readPlannedSceneRequest,resolvePlannedScene,reviewPreproductionPlan} from "./filmwork-ai-preproduction.mjs";
 export function mountPreproduction({host,context,models,locks,link,makeId=()=>crypto.randomUUID()}){
@@ -48,25 +49,31 @@ export function mountPreproduction({host,context,models,locks,link,makeId=()=>cr
   editor.append(button("Legg til scene",()=>{if(draft.scenes.length<MAX_PLANNED_SCENES){draft.scenes.push(newPlannedScene(makeId()));change();renderEditor();}}),button("Lagre manusrevisjon",()=>write(()=>store.save({expectedRevision:number,plan:draft})),true),button("Last siste lagrede manus",()=>{if(dirty){status.textContent="Ulagret utkast. Lagre eller velg forkast før du laster på nytt.";return;}reload();}),button("Forkast ulagerte endringer",()=>{reload();status.textContent="Siste lagrede manus er lastet.";}));
  }
  function readMedia(){
-  const takes=models.takes.read(context.storage);let clips=[];
-  const raw=context.storage.getItem("filmwork-editing-pilot-v1");if(raw!==null)clips=models.editing.validate(JSON.parse(raw),takes);
-  return {takes,clips};
+  let takes=[],clips=[],takeStatus="available",timelineStatus="missing";
+  try{takes=models.takes.read(context.storage);}catch{takeStatus="unavailable";}
+  try{
+   const raw=context.storage.getItem("filmwork-editing-pilot-v1");
+   if(raw!==null){timelineStatus="invalid";if(takeStatus==="available"){clips=models.editing.validate(JSON.parse(raw),takes);timelineStatus="available";}}
+  }catch{timelineStatus="invalid";}
+  return {takes,clips,takeStatus,timelineStatus,takeLimit:models.takes.LIMIT,clipLimit:models.editing.LIMIT};
  }
  function renderReport(revision){
   report.replaceChildren(el("h3","Lagret produksjonsplan"));
   if(!revision){report.append(el("p","Lagre første manusrevisjon før overføring til regiverkstedet."));return;}
-  let media;try{media=readMedia();}catch(e){report.append(el("p","Opptak eller tidslinje kan ikke kontrolleres. "+e.message));media={takes:[],clips:[]};}
+  const media=readMedia();
+  if(media.takeStatus==="unavailable"||media.timelineStatus==="invalid")report.append(el("p","Opptak eller tidslinje kan ikke kontrolleres. Ingen data er endret."));
   const result=inspectPreproduction(revision,media.takes,media.clips);
+  const shooting=buildShootingPlan(revision,media);
   report.append(el("p","Revisjon "+revision.number+" · "+result.scenes.length+" scener · "+result.scenes.reduce((n,s)=>n+s.duration,0)+" planlagte sekunder"));
   for(const s of result.scenes){
-   const box=el("section");box.append(el("h4",s.title),el("p",s.duration+" s planlagt · "+(s.binding?s.binding.status==="exact-match"?"Koblet opptak: "+s.binding.takeId:"Koblet opptak mangler eller er endret":"Ingen bekreftet opptakskobling")+" · "+s.editedSeconds+" s fra koblet opptak i tidslinjen"));
+   const box=el("section");box.append(el("h4",s.title),el("p",s.duration+" s planlagt · "+(media.takeStatus==="unavailable"?"Opptaksstatus ukjent":s.binding?s.binding.status==="exact-match"?"Koblet opptak: "+s.binding.takeId:"Koblet opptak mangler eller er endret":"Ingen bekreftet opptakskobling")+" · "+(media.timelineStatus==="available"?s.editedSeconds+" s fra koblet opptak i tidslinjen":"Klippedekning ukjent")));
    const a=el("a","Åpne lagret sceneutkast i regi: "+s.title);a.className="action";a.href=link("./director-studio.html?"+new URLSearchParams({planScene:s.sceneId,planRevision:String(revision.number)}).toString());a.onclick=e=>{if(dirty){e.preventDefault();status.textContent="Lagre eller forkast manusendringene før du åpner en scene.";}};box.append(a);
    const chooser=el("select");chooser.setAttribute("aria-label","Velg opptak for "+s.title);
    const none=el("option","Ingen kobling");none.value="";chooser.append(none);
    for(const t of s.candidates){const o=el("option",t.label+" · "+t.takeId+(t.alreadyBound?" (koblet til annen scene)":""));o.value=t.takeId;o.disabled=t.alreadyBound;chooser.append(o);}
    if(s.binding&&!s.candidates.some(c=>c.takeId===s.binding.takeId)){const o=el("option","Tidligere kobling: "+s.binding.takeId);o.value=s.binding.takeId;o.disabled=true;chooser.append(o);}
-   chooser.value=s.binding?.takeId||"";
-   box.append(chooser,button("Bekreft opptakskobling: "+s.title,()=>{if(dirty){status.textContent="Lagre manusendringene før du kobler opptak.";return;}return write(()=>store.bindTake({expectedRevision:revision.number,sceneId:s.sceneId,takeId:chooser.value||null}));},true));
+   chooser.value=s.binding?.takeId||"";chooser.disabled=media.takeStatus==="unavailable";
+   const bind=button("Bekreft opptakskobling: "+s.title,()=>{if(dirty){status.textContent="Lagre manusendringene før du kobler opptak.";return;}return write(()=>store.bindTake({expectedRevision:revision.number,sceneId:s.sceneId,takeId:chooser.value||null}));},true);bind.disabled=bind.disabled||media.takeStatus==="unavailable";box.append(chooser,bind);
    report.append(box);
   }
   const review=reviewPreproductionPlan(revision.plan);
@@ -86,6 +93,7 @@ export function mountPreproduction({host,context,models,locks,link,makeId=()=>cr
   }
   for(const line of review.limitations)analysis.append(el("p",line));
   report.append(analysis);
+  report.append(renderShootingPlan({plan:shooting,link,canOpen:()=>{if(!dirty)return true;status.textContent="Lagre eller forkast manusendringene før du åpner en scene.";return false;}}));
   for(const line of result.limitations)report.append(el("p",line));
  }
  function reload(){
@@ -120,4 +128,48 @@ export function mountPlannedSceneHandoff({host,context,search,adopt}){
   adopt(current.scene);apply.disabled=true;status.textContent="Manusutkast åpnet. Lagre eller ta opp scenen selv når den er klar.";
  }catch(e){status.textContent=e.message;}};
  panel.append(apply);return panel;
+}
+
+export function renderShootingPlan({plan,link,canOpen}){
+ const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+ const root=el("section");root.setAttribute("aria-label","Intelligent opptaksplan");
+ root.append(el("h3","Intelligent opptaksplan · revisjon "+plan.revision),el("p",plan.summary.capture+" scener trenger nye opptak · "+plan.summary.confirm+" avventer opptaksvalg · "+plan.summary.review+" krever kontroll · "+plan.summary.captured+" har bekreftet opptak uten registrert miljøavvik"));
+ root.append(el("p","Planlagt skjermtid: "+plan.plannedDuration+" s. Ledige opptaksplasser: "+(plan.capacity.takeSlots??"ukjent")+". Ledige klipp: "+(plan.capacity.clipSlots??"ukjent")+".")); 
+ for(const w of plan.warnings)root.append(el("p",w.text));
+ const select=el("select");select.setAttribute("aria-label","Opptaksrekkefølge");
+ for(const s of plan.schedules){const o=el("option",s.title+" · "+s.setTransitions+" miljøbytter");o.value=s.id;select.append(o);}
+ select.value="grouped-sets";
+ const blocks=el("div");
+ function renderOrder(){
+  const s=plan.schedules.find(x=>x.id===select.value);
+  blocks.replaceChildren(el("h4",s.title),el("p",s.sceneIds.length+" scener · "+s.setTransitions+" miljøbytter · "+s.plannedSeconds+" s planlagt skjermtid."));
+  if(!s.blocks.length)blocks.append(el("p","Ingen nye opptak foreslått før eksisterende opptak og kontroller er avklart."));
+  for(const [i,b] of s.blocks.entries()){
+   const group=el("section");group.append(el("h5","Opptaksblokk "+(i+1)+" · "+b.set),el("p",b.plannedSeconds+" s planlagt · Karakterer: "+b.characters.join(", ")));
+   for(const id of b.sceneIds){
+    const scene=plan.scenes.find(x=>x.sceneId===id);
+    const a=el("a","Opptaksutkast: "+scene.title);a.href=link("./director-studio.html?"+new URLSearchParams({planScene:id,planRevision:String(plan.revision)}).toString());
+    a.onclick=e=>{if(!canOpen())e.preventDefault();};group.append(el("p","Manusscene "+scene.scriptOrder+" · "+scene.duration+" s"),a);
+   }blocks.append(group);
+  }
+ }
+ select.onchange=renderOrder;
+ root.append(el("p","Gruppering kan unngå "+plan.possibleSetTransitionsAvoided+" bytter mellom virtuelle filmsett sammenlignet med manusrekkefølgen."),select,blocks);
+ renderOrder();
+ const actions={capture:"Planlegg nytt opptak","confirm-take":"Velg eksisterende opptak","review-binding":"Kontroller tidligere opptakskobling","review-environment":"Kontroller miljøavvik",captured:"Bekreftet opptak","check-register":"Opptaksregister må kontrolleres"};
+ const areas={director:"Regi",camera:"Kamera",lighting:"Lys",scenery:"Kulisser",editing:"Klipp",sound:"Lyd"};
+ const coverage={complete:"Hele segmentet brukt i kildedekning",partial:"Delvis brukt",absent:"Ikke brukt"};
+ for(const s of plan.scenes){
+  const d=el("details");d.append(el("summary","Scene "+s.scriptOrder+" · "+s.title+" · "+actions[s.action]),el("p",s.set+" · "+s.duration+" s · Karakterer: "+s.characters.join(", ")),el("p",s.purpose||"Dramaturgisk hensikt må avklares."));
+  for(const x of s.continuity)if(x.previousSceneId){const previous=plan.scenes.find(p=>p.sceneId===x.previousSceneId);d.append(el("p","Kontinuitet: "+x.characterId+" · forrige manusscene "+previous.scriptOrder+" ("+previous.title+"). Vurder endringer i karakter og uttrykk."));}
+  if(s.environmentMismatch)d.append(el("p","Opptaket har miljø "+(["Fabrikk","Leilighet","Korridor"][s.actualEnvironment]||"ukjent")+". Manusplanen angir "+s.set+"."));
+  if(s.candidates.some(x=>x.eligibleSceneCount>1))d.append(el("p","Minst ett mulig opptak passer flere scener. Sceneidentitet må velges eksplisitt."));
+  if(s.coverage)d.append(el("p",s.coverage.uniqueSourceSeconds+" s unik kildedekning · "+s.coverage.editedSeconds+" s i tidslinjen · "+s.coverage.completeSegments+"/"+s.coverage.totalSegments+" hele kildesegmenter dekket."));
+  else d.append(el("p","Kildedekning ikke bekreftet."));
+  for(const x of s.segments)d.append(el("p","Segment "+x.segment+" · "+x.sourceStart+"–"+x.sourceEnd+" s · "+x.characterId+": "+(x.text||"(stille segment)")+(x.coverage?" · "+coverage[x.coverage]:"")));
+  for(const x of s.checks)d.append(el("p",areas[x.area]+": "+(x.note.trim()?x.note:"Må vurderes.")));
+  for(const q of s.questions)d.append(el("p",q));
+  root.append(d);
+ }
+ for(const l of plan.limitations)root.append(el("p",l));return root;
 }
