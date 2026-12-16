@@ -254,6 +254,22 @@ with sync_playwright() as p:
             assert errors==[],errors
             print("PASS: persistent character identity links, stale-tab rejection, no-op and original data preservation")
             register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
+            register.get_by_role("button",name="Vis helhetlig regissørbrief",exact=True).click()
+            expect(register.get_by_role("heading",name="Helhetlig regissørbrief · AI testfilm · kontroll 3",exact=True)).to_be_visible()
+            expect(register.get_by_role("heading",name="Alternative regigrep per kildeopptak",exact=True)).to_be_visible()
+            expect(register).to_contain_text("Bygg opp spenningen")
+            expect(register).to_contain_text("Innspilt dialog ikke kontrollert.")
+            expect(register).to_contain_text("Regissørbrief klar. Ingen produksjonsdata er endret.")
+            assert page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==linked_raw
+            register.get_by_label("Behold kamera",exact=True).check()
+            register.get_by_role("button",name="Oppdater regissørbrief",exact=True).click()
+            expect(register.get_by_label("Behold kamera",exact=True)).to_be_checked()
+            expect(register.get_by_role("heading",name="Dramaturgiske øyeblikk",exact=True)).to_be_visible()
+            assert page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")==linked_raw
+            assert page.evaluate("()=>Object.fromEntries(['filmwork-director-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'].map(k=>[k,localStorage.getItem(k)]))")==originals_before_links
+            assert errors==[],errors
+            print("PASS: coordinated director brief with preservation rules and no project writes")
+            register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
             previous_index=page.evaluate("localStorage.getItem('filmwork-ai-production-index-v1')")
             page.evaluate("()=>{const k='filmwork-takes-v1',t=JSON.parse(localStorage.getItem(k));t.find(x=>x.director).director.scene.lines[0].text+=' Endret.';localStorage.setItem(k,JSON.stringify(t));}")
             register.get_by_role("button",name="Vis produksjonsoversikt",exact=True).click()
