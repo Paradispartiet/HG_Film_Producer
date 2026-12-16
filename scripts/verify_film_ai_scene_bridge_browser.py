@@ -417,6 +417,36 @@ with sync_playwright() as p:
                     expect(shooting.get_by_text("Reaksjoner og relasjoner",exact=True)).to_be_visible()
                     expect(shooting.get_by_text("Tettere dramaturgiske øyeblikk",exact=True)).to_be_visible()
                     print("PASS: read-only manuscript camera storyboard")
+                    post=manuscript.get_by_role("region",name="Samordnet klipp og lyd")
+                    expect(post).to_contain_text("1/1 scener har bekreftet")
+                    preview_link=post.get_by_role("link",name="Prøvevis: Dialog i forgrunnen",exact=True)
+                    expect(preview_link).to_be_visible()
+                    before_post=page.evaluate("()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))")
+                    preview_link.click()
+                    page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+                    expect(page.locator("#roomTitle")).to_have_text("AI-prøvemontasje")
+                    expect(page.locator("#master")).to_be_disabled()
+                    expect(page.locator("#resetMix")).to_be_disabled()
+                    preview_state=page.evaluate("FilmWorkPostproductionPreviewInfo()")
+                    assert preview_state["readOnly"] is True
+                    assert preview_state["revision"]==2
+                    assert len(preview_state["clips"])==1 and preview_state["clips"][0]["end"]==7
+                    assert preview_state["mix"]["master"]==level/100
+                    assert preview_state["mix"]["effect"]["mute"] is True
+                    page.locator("#seek").fill("3.2")
+                    assert page.evaluate("FilmWorkEditorInfo().directorLast") is not None
+                    page.locator("#play").click()
+                    page.wait_for_timeout(350)
+                    if page.locator("#play").inner_text()=="Pause":
+                        page.locator("#play").click()
+                    assert page.evaluate("()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))")==before_post
+                    page.goto(base+"editing-room.html?postPlan=compact&postRevision=1&workspace="+workspace)
+                    expect(page.get_by_role("region",name="AI-prøvemontasje")).to_contain_text("utdatert")
+                    expect(page.locator("#play")).to_be_disabled()
+                    assert page.evaluate("()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))")==before_post
+                    page.get_by_role("link",name="Til dette prosjektets produksjon",exact=True).click()
+                    page.wait_for_url("**/production-studio.html?workspace=*")
+                    print("PASS: coordinated montage rendered in read-only editing room, stale preview blocked, all localStorage unchanged")
                     assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).revisions.length",plan_key)==2
                     assert page.evaluate("localStorage.getItem('filmwork-ai-preproduction-v1')")==None
                     print("PASS: preproduction before capture, explicit read-only scene transfer, exact take association and local project isolation")
