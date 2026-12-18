@@ -31,3 +31,12 @@ test("Atlas has no candidate button wall and shared film info includes reviews",
   assert.match(atlas,/<FilmInfoCatalogue/);
   assert.match(readFileSync("src/ui/components/FilmInfoPanel.tsx","utf8"),/<FilmReviewsPanel title=\{title\} year=\{year\} language=\{language\}/);
 });
+
+test("regional reviews remain separate from English and candidate films are included", () => {
+  assert.equal(reviewsForFilm("The Machinist",2004,"nb").regional.length,1);
+  assert.equal(reviewsForFilm("The Machinist",2004,"fr").regional.length,1);
+  assert.equal(reviewsForFilm("The Machinist",2004,"pt").regional.length,0);
+  assert.equal(reviewsForFilm("Searching",2018,"en").regional.length,2);
+  assert.equal(reviewsForFilm("Searching",2018,"nb").english.length,2);
+  assert.equal(reviewsForFilm("Searching",2019,"en").regional.length,0);
+});
