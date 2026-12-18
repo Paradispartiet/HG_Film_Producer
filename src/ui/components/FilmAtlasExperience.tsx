@@ -24,8 +24,8 @@ import { FILM_STUDY_COPY } from "../../core/filmStudyCopy";
 import { ScenarioFilmStudyPanel } from "./ScenarioFilmStudyPanel";
 import { FilmAtlasTimeline } from "./FilmAtlasTimeline";
 import { FilmverketKnowledgeShell } from "./FilmverketKnowledgeShell";
-import { FilmStudyCandidatePage, candidateLinkLabel } from "./FilmStudyCandidatePage";
-import { getFilmStudyCandidateBySlug, getFilmStudyCandidates } from "../data/filmStudyCandidates";
+import { FilmStudyCandidatePage } from "./FilmStudyCandidatePage";
+import { getFilmStudyCandidateBySlug } from "../data/filmStudyCandidates";
 
 type AtlasTab = FilmAtlasTabId | "guide" | "workshops";
 type AtlasRoute = Extract<FilmverketRoute, { readonly section: "atlas" }>;
@@ -189,7 +189,6 @@ function FilmAtlas({
         <div><span className="filmverket-kicker">{copy.pageKicker}</span><h1>{copy.productTitle}</h1></div>
         <p>{copy.pageIntro}</p>
       </section>
-      {getFilmStudyCandidates().map(candidate => <button className="filmverket-primary-action film-study-candidate-link" key={candidate.candidateId} data-candidate-id={candidate.candidateId} type="button" onClick={() => onOpenCandidate(candidate.routeSlug)}>{candidateLinkLabel(language, candidate)}</button>)}
       <nav className="film-atlas-tabs" aria-label={copy.viewsAria}>
         <button className={activeTab === "analysis" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("analysis")} type="button">{copy.tabs.analysis}</button>
         <button className={activeTab === "guide" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("guide")} type="button">{FILM_GUIDE_TITLE[language]}</button>

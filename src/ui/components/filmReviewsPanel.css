@@ -1,0 +1,10 @@
+.film-reviews-panel { margin-block: 1.25rem; padding-block: 1rem; border-top: 1px solid #ffffff20; min-width: 0; }
+.film-reviews-panel h3 { margin: 0 0 1rem; }
+.film-reviews-group h4, .film-reviews-discovery h4 { margin: 0.8rem 0 0.5rem; }
+.film-reviews-list { list-style: none; padding: 0; margin: 0; }
+.film-reviews-list li { display: grid; gap: 0.4rem; padding: 0.8rem 0; border-bottom: 1px solid #ffffff20; overflow-wrap: anywhere; }
+.film-reviews-panel a { color: #e7c483; text-decoration: underline; text-underline-offset: 0.18em; }
+.film-reviews-panel details { margin-block: 0.7rem; }
+.film-reviews-panel summary { cursor: pointer; }
+.film-reviews-discovery { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: baseline; }
+.film-reviews-discovery h4 { flex-basis: 100%; }
