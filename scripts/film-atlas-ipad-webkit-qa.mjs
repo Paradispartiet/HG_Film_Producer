@@ -119,11 +119,15 @@ async function checkStudyCandidate(browser, language, film) {
   const label = language + "-" + film.slug;
   try {
     await page.goto(new URL("#/atlas", SITE).href, { waitUntil: "domcontentloaded" });
-    await page.locator(`.film-study-candidate-link[data-candidate-id=${film.id}]`).click();
+    assert.equal(await page.locator(".film-study-candidate-link").count(), 0, "No editorial button wall");
+    await page.locator('[data-atlas-tab="guide"]').click();
+    await page.locator(".film-guide-controls input[type=search]").fill(film.title);
+    await page.locator(`.film-guide-card[data-film-id=${film.id}]`).click();
     const candidate = page.locator(`.film-study-candidate-page[data-candidate-id=${film.id}]`);
     await candidate.waitFor({ state: "visible" });
     assert.ok(page.url().includes(film.slug));
     assert.ok((await candidate.locator("h1").textContent()).includes(film.title));
+    await candidate.locator(".film-reviews-panel").waitFor({ state: "visible" });
     const before = await page.evaluate(() => JSON.stringify({ ...localStorage }));
     const rows = candidate.locator(".scenario-source-workshop__question");
     assert.equal(await candidate.locator('.candidate-production-phases li').count(), 6);
