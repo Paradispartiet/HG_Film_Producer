@@ -36,8 +36,8 @@ test("regional reviews remain separate from English and candidate films are incl
   assert.equal(reviewsForFilm("The Machinist",2004,"nb").regional.length,1);
   assert.equal(reviewsForFilm("The Machinist",2004,"fr").regional.length,1);
   assert.equal(reviewsForFilm("The Machinist",2004,"pt").regional.length,0);
-  assert.equal(reviewsForFilm("Searching",2018,"en").regional.length,2);
-  assert.equal(reviewsForFilm("Searching",2018,"nb").english.length,2);
+  assert.equal(reviewsForFilm("Searching",2018,"en").regional.length,3);
+  assert.equal(reviewsForFilm("Searching",2018,"nb").english.length,3);
   assert.equal(reviewsForFilm("Searching",2019,"en").regional.length,0);
 });
 
@@ -46,5 +46,14 @@ test("festival-year identity is retained for Unfriended and new regional data is
   assert.equal(reviewsForFilm("Unfriended",2015,"en").regional.length,0);
   assert.equal(reviewsForFilm("Host",2020,"pt").english.length,2);
   assert.equal(reviewsForFilm("Searching",2018,"fr").regional.length,1);
-  assert.equal(reviewsForFilm("Searching",2018,"fr").english.length,2);
+  assert.equal(reviewsForFilm("Searching",2018,"fr").english.length,3);
+});
+
+test("release dates do not replace the Atlas film identity", () => {
+  assert.equal(reviewsForFilm("Pulse",2001,"en").regional.length,1);
+  assert.equal(reviewsForFilm("Pulse",2005,"en").regional.length,0);
+  assert.equal(reviewsForFilm("Profile",2018,"en").regional.length,1);
+  assert.equal(reviewsForFilm("Profile",2021,"en").regional.length,0);
+  assert.equal(reviewsForFilm("Timecode",2000,"en").regional.length,1);
+  assert.equal(reviewsForFilm("Waking Life",2001,"en").regional.length,1);
 });
