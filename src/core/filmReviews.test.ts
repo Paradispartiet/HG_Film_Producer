@@ -63,7 +63,9 @@ test("regional discovery searches include documented distribution titles without
   assert.deepEqual(reviewDiscoveryTitles("The Machinist",2004,"pt"),["The Machinist","O Maquinista","O Operário"]);
   assert.deepEqual(reviewDiscoveryTitles("Searching",2018,"pt"),["Searching","Pesquisa Obsessiva","Buscando"]);
   assert.deepEqual(reviewDiscoveryTitles("Searching",2019,"pt"),["Searching"]);
-  const query = new URL(reviewDiscoveryUrl(reviewSources.pt[0],"The Machinist",2004,"pt")).searchParams.get("q");
+  const source = reviewSources.pt.find(candidate => candidate.domain === "publico.pt");
+  assert.ok(source, "Público remains a registered Portuguese-language source");
+  const query = new URL(reviewDiscoveryUrl(source,"The Machinist",2004,"pt")).searchParams.get("q");
   assert.equal(query,'site:publico.pt ("The Machinist" OR "O Maquinista" OR "O Operário") 2004 crítica filme');
   assert.equal(reviewsForFilm("O Operário",2004,"pt").regional.length,0);
   assert.equal(reviewsForFilm("The Machinist",2004,"pt").regional.length,1);
