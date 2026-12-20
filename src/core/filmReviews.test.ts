@@ -166,3 +166,44 @@ test("regional gaps are filled without confusing remakes or replacing prior revi
   assert.match(reviewsForFilm("Parasite",2019,"fr").regional[0]?.englishSummary ?? "",/accessible introduction/);
   assert.match(reviewsForFilm("Flee",2021,"fr").regional[0]?.englishSummary ?? "",/subscription/);
 });
+
+test("FilmReviews 1.8 adds full press-region coverage for three Atlas films", () => {
+  assert.ok(filmReviews.length >= 67);
+  for (const [title, year] of [["Oppenheimer",2023],["Anora",2024],["Sentimental Value",2025]] as const) {
+    for (const language of ["en","nb","fr","pt"] as const) {
+      const {regional,english,translated} = reviewsForFilm(title,year,language);
+      assert.ok(regional.length >= 1, title + " " + language);
+      assert.ok(regional.every(r => r.language === language));
+      assert.equal(english.length, language === "en" ? 0 : reviewsForFilm(title,year,"en").regional.length);
+      assert.equal(translated.length, language === "en" ? 1 : 0);
+    }
+    assert.equal(reviewsForFilm(title,year+1,"en").regional.length,0);
+  }
+  assert.deepEqual(reviewDiscoveryTitles("Sentimental Value",2025,"nb"),["Sentimental Value","Affeksjonsverdi"]);
+  assert.deepEqual(reviewDiscoveryTitles("Sentimental Value",2025,"fr"),["Sentimental Value","Valeur sentimentale"]);
+  assert.deepEqual(reviewDiscoveryTitles("Sentimental Value",2025,"pt"),["Sentimental Value","Valor Sentimental"]);
+  assert.equal(reviewsForFilm("Affeksjonsverdi",2025,"nb").regional.length,0);
+});
+test("publisher English editions are separate links to the same review, not extra article records", () => {
+  const translations = filmReviews.filter(r => r.englishUrl);
+  assert.ok(translations.length >= 3);
+  const urls = new Set(filmReviews.map(r => r.url));
+  for (const r of translations) {
+    assert.notEqual(r.language,"en");
+    assert.ok(r.englishUrl);
+    const original = new URL(r.url);
+    const english = new URL(r.englishUrl);
+    assert.equal(english.protocol,"https:");
+    assert.equal(english.hostname,original.hostname);
+    assert.ok(!urls.has(r.englishUrl), "English edition must not duplicate a registered article or translation");
+    urls.add(r.englishUrl);
+    const en = reviewsForFilm(r.filmTitle,r.year,"en");
+    assert.ok(en.translated.includes(r));
+    assert.ok(!en.regional.includes(r));
+    assert.ok(reviewsForFilm(r.filmTitle,r.year,r.language).regional.includes(r));
+  }
+  const panel = readFileSync("src/ui/components/FilmReviewsPanel.tsx","utf8");
+  assert.match(panel,/item\.englishUrl && <a href=\{item\.englishUrl\}/);
+  assert.match(panel,/groups\.translated\.length > 0 && reviewGroup\(ui\.translated,groups\.translated\)/);
+  assert.match(panel,/aria-label=\{\x60\$\{ui\.englishEdition\}/);
+});
