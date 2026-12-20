@@ -207,3 +207,33 @@ test("publisher English editions are separate links to the same review, not extr
   assert.match(panel,/groups\.translated\.length > 0 && reviewGroup\(ui\.translated,groups\.translated\)/);
   assert.match(panel,/aria-label=\{\x60\$\{ui\.englishEdition\}/);
 });
+
+test("FilmReviews 1.9 adds three Atlas identities with coverage in all four regions", () => {
+  assert.ok(filmReviews.length >= 83);
+  for (const [title, year] of [["Drive My Car",2021],["Perfect Days",2023],["Anatomy of a Fall",2023]] as const) {
+    for (const language of ["en","nb","fr","pt"] as const) {
+      const {regional,english} = reviewsForFilm(title,year,language);
+      assert.ok(regional.length >= 1, title + " " + language);
+      assert.ok(regional.every(r => r.language === language));
+      assert.equal(english.length, language === "en" ? 0 : reviewsForFilm(title,year,"en").regional.length);
+    }
+    assert.equal(reviewsForFilm(title,year+1,"en").regional.length,0);
+    const regional = reviewsForFilm(title,year,"pt").regional;
+    assert.ok(regional.some(r => r.publisher === "Folha de S.Paulo"));
+    assert.ok(regional.some(r => r.publisher === "Observador"));
+  }
+});
+test("regional release titles remain discovery-only and the new English edition is not double counted", () => {
+  assert.ok(reviewDiscoveryTitles("Drive My Car",2021,"pt").includes("Conduz o Meu Carro"));
+  assert.deepEqual(reviewDiscoveryTitles("Perfect Days",2023,"pt"),["Perfect Days","Dias Perfeitos"]);
+  assert.deepEqual(reviewDiscoveryTitles("Anatomy of a Fall",2023,"nb"),["Anatomy of a Fall","Fritt fall"]);
+  assert.deepEqual(reviewDiscoveryTitles("Anatomy of a Fall",2023,"fr"),["Anatomy of a Fall","Anatomie d’une chute"]);
+  assert.equal(reviewsForFilm("Fritt fall",2023,"nb").regional.length,0);
+  const result = reviewsForFilm("Perfect Days",2023,"en");
+  assert.equal(result.regional.length,2);
+  assert.equal(result.translated.length,1);
+  assert.equal(result.translated[0]?.publisher,"Le Monde");
+  assert.match(result.translated[0]?.englishUrl ?? "",/lemonde\.fr\/en\/culture\//);
+  assert.equal(reviewsForFilm("Perfect Days",2023,"fr").regional.length,1);
+  assert.ok(!!reviewsForFilm("Perfect Days",2023,"fr").regional[0]?.englishUrl);
+});
