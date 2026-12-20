@@ -52,10 +52,10 @@ test("festival-year identity is retained for Unfriended and new regional data is
 test("release dates do not replace the Atlas film identity", () => {
   assert.equal(reviewsForFilm("Pulse",2001,"en").regional.length,1);
   assert.equal(reviewsForFilm("Pulse",2005,"en").regional.length,0);
-  assert.equal(reviewsForFilm("Profile",2018,"en").regional.length,1);
+  assert.equal(reviewsForFilm("Profile",2018,"en").regional.length,2);
   assert.equal(reviewsForFilm("Profile",2021,"en").regional.length,0);
   assert.equal(reviewsForFilm("Timecode",2000,"en").regional.length,1);
-  assert.equal(reviewsForFilm("Waking Life",2001,"en").regional.length,1);
+  assert.equal(reviewsForFilm("Waking Life",2001,"en").regional.length,2);
 });
 
 test("regional discovery searches include documented distribution titles without changing film identity", () => {
@@ -129,4 +129,40 @@ test("discovery uses regional titles without changing canonical matches", () => 
   assert.deepEqual(reviewDiscoveryTitles("West of the Tracks",2002,"fr"),["West of the Tracks","À l'ouest des rails"]);
   assert.deepEqual(reviewDiscoveryTitles("A Scanner Darkly",2006,"pt"),["A Scanner Darkly","O Homem Duplo"]);
   assert.equal(reviewsForFilm("O Homem Duplo",2006,"pt").regional.length,0);
+});
+
+test("FilmReviews 1.7 expands to two Atlas films with all four language regions", () => {
+  assert.ok(filmReviews.length >= 55);
+  for (const [title, year] of [["Parasite",2019],["Flee",2021]] as const) {
+    for (const language of ["en","nb","fr","pt"] as const) {
+      const {regional,english} = reviewsForFilm(title,year,language);
+      assert.ok(regional.length >= 1, title + " " + language);
+      assert.ok(regional.every(r => r.language === language));
+      assert.ok(english.every(r => r.language === "en"));
+      assert.equal(english.length, language === "en" ? 0 : reviewsForFilm(title,year,"en").regional.length);
+    }
+    assert.equal(reviewsForFilm(title,year+1,"en").regional.length,0);
+  }
+});
+test("new regional titles are discovery-only and preserve the Atlas identity", () => {
+  assert.deepEqual(reviewDiscoveryTitles("Parasite",2019,"nb"),["Parasite","Parasitt"]);
+  assert.deepEqual(reviewDiscoveryTitles("Parasite",2019,"pt"),["Parasite","Parasita"]);
+  assert.deepEqual(reviewDiscoveryTitles("Flee",2021,"nb"),["Flee","Flukt","Flugt"]);
+  assert.ok(reviewDiscoveryTitles("Flee",2021,"pt").includes("Flee — A Fuga"));
+  assert.equal(reviewsForFilm("Parasitt",2019,"nb").regional.length,0);
+  assert.equal(reviewsForFilm("Flukt",2021,"nb").regional.length,0);
+});
+test("regional gaps are filled without confusing remakes or replacing prior reviews", () => {
+  for (const [title,year,language,publisher] of [
+    ["Host",2020,"nb","CINEMA"],["Host",2020,"fr","Cineuropa"],["Pulse",2001,"pt","Plano Crítico"],
+    ["In Vanda's Room",2000,"pt","Metropolis"],["Timecode",2000,"pt","Folha de S.Paulo"],
+    ["A Scanner Darkly",2006,"pt","Folha de S.Paulo"],["Waking Life",2001,"en","The Guardian"],
+    ["Profile",2018,"en","The Guardian"],
+  ] as const) {
+    assert.ok(reviewsForFilm(title,year,language).regional.some(r => r.publisher === publisher), title);
+  }
+  assert.equal(reviewsForFilm("Pulse",2006,"pt").regional.length,0);
+  assert.ok(reviewsForFilm("A Scanner Darkly",2006,"pt").regional.some(r => r.publisher === "Plano Crítico"));
+  assert.match(reviewsForFilm("Parasite",2019,"fr").regional[0]?.englishSummary ?? "",/accessible introduction/);
+  assert.match(reviewsForFilm("Flee",2021,"fr").regional[0]?.englishSummary ?? "",/subscription/);
 });
