@@ -8,7 +8,7 @@ export const reviewSources: Readonly<Record<FilmWorkLanguage, readonly ReviewSou
   nb: [{name:"Aftenposten",domain:"aftenposten.no"},{name:"VG",domain:"vg.no"},{name:"Dagbladet",domain:"dagbladet.no"},{name:"Dagsavisen",domain:"dagsavisen.no"},{name:"Morgenbladet",domain:"morgenbladet.no"},{name:"Filmkikk",domain:"filmkikk.no"},{name:"Bergens Tidende",domain:"bt.no"},{name:"Adresseavisen",domain:"adressa.no"},{name:"Stavanger Aftenblad",domain:"aftenbladet.no"}],
   en: [{name:"The Guardian",domain:"theguardian.com"},{name:"The New York Times",domain:"nytimes.com"},{name:"The Washington Post",domain:"washingtonpost.com"},{name:"Los Angeles Times",domain:"latimes.com"},{name:"The Times",domain:"thetimes.com"},{name:"The Telegraph",domain:"telegraph.co.uk"},{name:"RogerEbert.com",domain:"rogerebert.com"},{name:"Variety",domain:"variety.com"},{name:"The Hollywood Reporter",domain:"hollywoodreporter.com"},{name:"Sight and Sound",domain:"bfi.org.uk"},{name:"Empire",domain:"empireonline.com"}],
   fr: [{name:"Le Monde",domain:"lemonde.fr"},{name:"Le Figaro",domain:"lefigaro.fr"},{name:"Libération",domain:"liberation.fr"},{name:"Télérama",domain:"telerama.fr"},{name:"Les Inrockuptibles",domain:"lesinrocks.com"},{name:"Cahiers du cinéma",domain:"cahiersducinema.com"}],
-  pt: [{name:"Público",domain:"publico.pt"},{name:"Expresso",domain:"expresso.pt"},{name:"Observador",domain:"observador.pt"},{name:"Diário de Notícias",domain:"dn.pt"},{name:"Folha de S.Paulo",domain:"folha.uol.com.br"},{name:"O Globo",domain:"oglobo.globo.com"},{name:"O Estado de S. Paulo",domain:"estadao.com.br"}],
+  pt: [{name:"Público",domain:"publico.pt"},{name:"Expresso",domain:"expresso.pt"},{name:"Observador",domain:"observador.pt"},{name:"Diário de Notícias",domain:"dn.pt"},{name:"Folha de S.Paulo",domain:"folha.uol.com.br"},{name:"O Globo",domain:"oglobo.globo.com"},{name:"O Estado de S. Paulo",domain:"estadao.com.br"},{name:"Jornal do Brasil",domain:"jb.com.br"}],
 };
 
 export interface FilmReview {
@@ -25,6 +25,13 @@ export interface FilmReview {
 }
 // Only individually inspected editorial reviews; no generated article URLs.
 export const filmReviews: readonly FilmReview[] = [
+  {"filmTitle":"The Machinist","year":2004,"language":"nb","publisher":"Filmkikk","headline":"Krype-innunder-huden-faktor","author":"Kristine Oseth Gustavsen","published":"2009-12-29","url":"https://filmkikk.no/anmeldelse.php?id=223","englishSummary":"Gustavsen praises the muted colors, ominous score, understated visual hints and the satisfying resolution of the film's psychological mystery.","checkedOn":"2026-12-20"},
+  {"filmTitle":"Searching","year":2018,"language":"nb","publisher":"Barnevakten","headline":"Searching","author":"Rune H. Rasmussen","published":"2018-09-13","url":"https://www.barnevakten.no/film/searching/","englishSummary":"This family-oriented review admires the tension achieved entirely through screen images and considers the film useful for discussing digital literacy.","checkedOn":"2026-12-20"},
+  {"filmTitle":"Searching","year":2018,"language":"pt","publisher":"Jornal do Brasil","headline":"Quem procura acha...: confira crítica de 'Buscando...'","author":"Tom Leão","published":"2018-09-20","url":"https://www.jb.com.br/cultura/2018/09/7947-quem-procura-acha---confira-critica-de-buscando.html","englishSummary":"Leão argues that Chaganty makes the unusual visual format engaging and turns a familiar premise into a timely suspense film with an effective twist.","checkedOn":"2026-12-20"},
+  {"filmTitle":"The Machinist","year":2004,"language":"pt","publisher":"Cinema com Rapadura","headline":"Operário, O","author":"Cinema com Rapadura Team","published":"2005-07-31","url":"https://cinemacomrapadura.com.br/criticas/82999/operario-o-2004-82999/","englishSummary":"The review connects Anderson's depiction of guilt and psychological deterioration to Dostoevsky, German expressionism and David Lynch.","checkedOn":"2026-12-20"},
+  {"filmTitle":"Pulse","year":2001,"language":"fr","publisher":"Le Monde","headline":"\"Kairo\" : l’angoisse venue d’ailleurs","author":"Le Monde","published":"2001-05-12","url":"https://www.lemonde.fr/archives/article/2001/05/12/kairo-l-angoisse-venue-d-ailleurs_182734_1819218.html","englishSummary":"The available opening presents Kurosawa's film as a poetic account of isolation in the internet era and notes the restrained humor of its characterizations. The publisher marks the article as subscriber-only.","checkedOn":"2026-12-20"},
+  {"filmTitle":"Unfriended","year":2014,"language":"fr","publisher":"Le Monde","headline":"« Unfriended » : l’horreur par ordinateur","author":"Jean-François Rauger","published":"2015-06-22","url":"https://www.lemonde.fr/cinema/article/2015/06/23/unfriended-l-horreur-par-ordinateur_4659872_3476.html","englishSummary":"Rauger commends the film's screen-based narrative experiment and its reflection on the uncertain boundary between online and physical reality. The publisher marks the article as subscriber-only.","checkedOn":"2026-12-20"},
+  {"filmTitle":"Unfriended","year":2014,"language":"pt","publisher":"Jornalismo Júnior","headline":"Amizade Desfeita: Cyberterror que não dá medo","author":"Bianca Kirklewski","published":"2015-11-12","url":"https://jornalismojunior.com.br/amizade-desfeita-cyberterror-que-nao-da-medo/","englishSummary":"Kirklewski finds the desktop-only storytelling interesting but criticizes the exaggerated interpersonal drama and dependence on abrupt sound-based scares.","checkedOn":"2026-12-20"},
   {"filmTitle":"Searching","year":2018,"language":"en","publisher":"RogerEbert.com","headline":"Searching","author":"Christy Lemire","published":"2018-08-24","url":"https://www.rogerebert.com/reviews/searching-2018","englishSummary":"Lemire praises the emotional foundation and clever screen-based storytelling, while finding the final shifts in viewpoint less focused.","checkedOn":"2026-12-18"},
   {"filmTitle":"Pulse","year":2001,"language":"en","publisher":"Los Angeles Times","headline":"Horror in a strong and steady ‘Pulse’","author":"Carina Chocano","published":"2005-11-18","url":"https://www.latimes.com/archives/la-xpm-2005-nov-18-et-pulse18-story.html","englishSummary":"Chocano reads Kurosawa's unsettling ghost story as a meditation on technologically mediated isolation.","checkedOn":"2026-12-18"},
   {"filmTitle":"Profile","year":2018,"language":"en","publisher":"RogerEbert.com","headline":"Profile","author":"Glenn Kenny","published":"2021-05-14","url":"https://www.rogerebert.com/reviews/profile-movie-review-2021","englishSummary":"Kenny criticizes the screen-bound format, characterization and simplistic treatment of the subject; the review covers the 2021 release of Bekmambetov's film.","checkedOn":"2026-12-18"},
@@ -50,7 +57,23 @@ export function reviewsForFilm(title: string, year: number, language: FilmWorkLa
   const matching = filmReviews.filter(r => normalizedTitle(r.filmTitle) === normalizedTitle(title) && r.year === year);
   return {regional: matching.filter(r => r.language === language), english: language === "en" ? [] : matching.filter(r => r.language === "en")};
 }
+// Distribution titles are for discovery only, never for matching verified records.
+// Key includes the Atlas production/festival year, not the regional release date.
+const reviewTitleAliases: Readonly<Record<string, Partial<Record<FilmWorkLanguage, readonly string[]>>>> = {
+  "the machinist:2004": {nb:["Maskinisten"],pt:["O Maquinista","O Operário"]},
+  "searching:2018": {fr:["Searching – Portée disparue"],pt:["Pesquisa Obsessiva","Buscando"]},
+  "pulse:2001": {fr:["Kairo","Kaïro"],en:["Kairo"]},
+  "unfriended:2014": {pt:["Amizade Desfeita"]},
+  "host:2020": {pt:["Cuidado Com Quem Chama"]},
+};
+export function reviewDiscoveryTitles(title: string, year: number, language: FilmWorkLanguage): readonly string[] {
+  const aliases = reviewTitleAliases[normalizedTitle(title) + ":" + year]?.[language] ?? [];
+  const titles = [title.trim(), ...aliases].filter(Boolean);
+  return titles.filter((value, index) => titles.findIndex(candidate => normalizedTitle(candidate) === normalizedTitle(value)) === index);
+}
 export function reviewDiscoveryUrl(source: ReviewSource, title: string, year: number, language: FilmWorkLanguage) {
   const term = {en:"film review",nb:"filmanmeldelse",fr:"critique film",pt:"crítica filme"}[language];
-  return "https://www.google.com/search?q=" + encodeURIComponent('site:' + source.domain + ' "' + title + '" ' + year + ' ' + term);
+  const phrases = reviewDiscoveryTitles(title,year,language).map(value => '"' + value.replaceAll('"', '') + '"');
+  const titleQuery = phrases.length > 1 ? '(' + phrases.join(' OR ') + ')' : phrases.join('');
+  return "https://www.google.com/search?q=" + encodeURIComponent('site:' + source.domain + ' ' + titleQuery + ' ' + year + ' ' + term);
 }
