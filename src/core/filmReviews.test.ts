@@ -105,3 +105,28 @@ test("localized reviews retain canonical identity even when regional releases oc
   assert.equal(reviewsForFilm("Waking Life",2001,"nb").regional[0]?.publisher,"Montages");
   assert.equal(reviewsForFilm("Waking Life",2001,"pt").regional[0]?.publisher,"Folha de S.Paulo");
 });
+
+test("all eleven seeded films now have verified English and regional editorial coverage", () => {
+  assert.ok(filmReviews.length >= 39);
+  for (const [title, year, count] of [["In Vanda's Room",2000,1],["West of the Tracks",2002,2],["A Scanner Darkly",2006,1]] as const) {
+    assert.equal(reviewsForFilm(title,year,"en").regional.length,count);
+    assert.ok(reviewsForFilm(title,year,"fr").regional.length > 0);
+  }
+  assert.equal(reviewsForFilm("A Scanner Darkly",2006,"pt").regional[0]?.publisher,"Plano Crítico");
+});
+test("related editions are visibly distinguished and do not silently match a different Atlas year", () => {
+  const {regional,english} = reviewsForFilm("West of the Tracks",2002,"fr");
+  assert.equal(regional.length + english.length,3);
+  for (const review of [...regional,...english]) {
+    assert.match(review.reviewedEdition ?? "", /Expanded 2003 triptych/);
+    assert.match(review.reviewedEdition ?? "", /not the shorter 2002 Atlas cut/);
+  }
+  assert.equal(reviewsForFilm("West of the Tracks",2003,"en").regional.length,0);
+  assert.match(readFileSync("src/ui/components/FilmReviewsPanel.tsx","utf8"), /item\.reviewedEdition && <small>/);
+});
+test("discovery uses regional titles without changing canonical matches", () => {
+  assert.deepEqual(reviewDiscoveryTitles("In Vanda's Room",2000,"pt"),["In Vanda's Room","No Quarto da Vanda"]);
+  assert.deepEqual(reviewDiscoveryTitles("West of the Tracks",2002,"fr"),["West of the Tracks","À l'ouest des rails"]);
+  assert.deepEqual(reviewDiscoveryTitles("A Scanner Darkly",2006,"pt"),["A Scanner Darkly","O Homem Duplo"]);
+  assert.equal(reviewsForFilm("O Homem Duplo",2006,"pt").regional.length,0);
+});
