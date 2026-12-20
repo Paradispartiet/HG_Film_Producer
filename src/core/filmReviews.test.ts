@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { filmReviews, reviewsForFilm, reviewSources, reviewDiscoveryUrl } from "./filmReviews.js";
+import { filmReviews, reviewsForFilm, reviewSources, reviewDiscoveryUrl, reviewDiscoveryTitles } from "./filmReviews.js";
 test("English reviews stay available in each supported language without duplication", () => {
   assert.equal(reviewsForFilm("The Machinist",2004,"en").regional.length,2);
   assert.equal(reviewsForFilm("The Machinist",2004,"en").english.length,0);
@@ -33,9 +33,9 @@ test("Atlas has no candidate button wall and shared film info includes reviews",
 });
 
 test("regional reviews remain separate from English and candidate films are included", () => {
-  assert.equal(reviewsForFilm("The Machinist",2004,"nb").regional.length,1);
+  assert.equal(reviewsForFilm("The Machinist",2004,"nb").regional.length,2);
   assert.equal(reviewsForFilm("The Machinist",2004,"fr").regional.length,1);
-  assert.equal(reviewsForFilm("The Machinist",2004,"pt").regional.length,0);
+  assert.equal(reviewsForFilm("The Machinist",2004,"pt").regional.length,1);
   assert.equal(reviewsForFilm("Searching",2018,"en").regional.length,3);
   assert.equal(reviewsForFilm("Searching",2018,"nb").english.length,3);
   assert.equal(reviewsForFilm("Searching",2019,"en").regional.length,0);
@@ -56,4 +56,29 @@ test("release dates do not replace the Atlas film identity", () => {
   assert.equal(reviewsForFilm("Profile",2021,"en").regional.length,0);
   assert.equal(reviewsForFilm("Timecode",2000,"en").regional.length,1);
   assert.equal(reviewsForFilm("Waking Life",2001,"en").regional.length,1);
+});
+
+test("regional discovery searches include documented distribution titles without changing film identity", () => {
+  assert.deepEqual(reviewDiscoveryTitles("The Machinist",2004,"nb"),["The Machinist","Maskinisten"]);
+  assert.deepEqual(reviewDiscoveryTitles("The Machinist",2004,"pt"),["The Machinist","O Maquinista","O Operário"]);
+  assert.deepEqual(reviewDiscoveryTitles("Searching",2018,"pt"),["Searching","Pesquisa Obsessiva","Buscando"]);
+  assert.deepEqual(reviewDiscoveryTitles("Searching",2019,"pt"),["Searching"]);
+  const source = reviewSources.pt.find(candidate => candidate.domain === "publico.pt");
+  assert.ok(source, "Público remains a registered Portuguese-language source");
+  const query = new URL(reviewDiscoveryUrl(source,"The Machinist",2004,"pt")).searchParams.get("q");
+  assert.equal(query,'site:publico.pt ("The Machinist" OR "O Maquinista" OR "O Operário") 2004 crítica filme');
+  assert.equal(reviewsForFilm("O Operário",2004,"pt").regional.length,0);
+  assert.equal(reviewsForFilm("The Machinist",2004,"pt").regional.length,1);
+});
+test("regional backfill retains language, production year and independent sources", () => {
+  assert.equal(filmReviews.length,24);
+  assert.equal(reviewsForFilm("Searching",2018,"nb").regional.length,1);
+  assert.equal(reviewsForFilm("Searching",2018,"pt").regional.length,1);
+  assert.equal(reviewsForFilm("Pulse",2001,"fr").regional[0]?.publisher,"Le Monde");
+  assert.equal(reviewsForFilm("Pulse",2005,"fr").regional.length,0);
+  assert.equal(reviewsForFilm("Unfriended",2014,"fr").regional[0]?.published,"2015-06-22");
+  assert.equal(reviewsForFilm("Unfriended",2014,"pt").regional.length,1);
+  assert.equal(reviewsForFilm("Unfriended",2015,"pt").regional.length,0);
+  assert.equal(reviewsForFilm("Unfriended",2014,"pt").english.length,3);
+  assert.ok(filmReviews.some(r => r.publisher === "Jornal do Brasil" && r.language === "pt"));
 });
