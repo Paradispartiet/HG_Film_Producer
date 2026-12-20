@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FilmReviewsPanel } from "./FilmReviewsPanel";
 import type { FilmWorkLanguage } from "../../core/filmWorkLanguage";
 import "./filmInfoPanel.css";
 import { FilmArchivePanel } from "./FilmArchivePanel";
@@ -87,6 +88,7 @@ export function FilmInfoPanel({ filmId, title, year, language }: {
       </div>
       <p className="film-info-note">{ui.note}</p>
       <FilmMediaPanel filmId={filmId} title={title} language={language} />
+      <FilmReviewsPanel title={title} year={year} language={language} />
     </section>
   );
 }
