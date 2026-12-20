@@ -237,3 +237,31 @@ test("regional release titles remain discovery-only and the new English edition 
   assert.equal(reviewsForFilm("Perfect Days",2023,"fr").regional.length,1);
   assert.ok(!!reviewsForFilm("Perfect Days",2023,"fr").regional[0]?.englishUrl);
 });
+
+test("FilmReviews 2.0 crosses one hundred articles and adds four canonical films with all regions", () => {
+  assert.ok(filmReviews.length >= 103);
+  assert.ok(new Set(filmReviews.map(r => r.filmTitle + ":" + r.year)).size >= 23);
+  for (const [title, year] of [["Fallen Leaves",2023],["Flow",2024],["The Boy and the Heron",2023],["Decision to Leave",2022]] as const) {
+    for (const language of ["nb","en","fr","pt"] as const) {
+      const {regional,english} = reviewsForFilm(title,year,language);
+      assert.ok(regional.length > 0,title + " " + language);
+      assert.ok(regional.every(r => r.language === language));
+      assert.equal(english.length, language === "en" ? 0 : reviewsForFilm(title,year,"en").regional.length);
+    }
+    assert.equal(reviewsForFilm(title,year+1,"en").regional.length,0);
+    const pt = reviewsForFilm(title,year,"pt").regional;
+    assert.ok(pt.some(r => r.publisher === "Folha de S.Paulo"));
+    assert.ok(pt.some(r => r.publisher === "Observador" || r.publisher === "Cinema Sétima Arte"));
+  }
+});
+test("new distribution titles guide searches without altering canonical identity or subscriber qualification", () => {
+  assert.deepEqual(reviewDiscoveryTitles("Fallen Leaves",2023,"pt"),["Fallen Leaves","Folhas de Outono","Folhas Caídas"]);
+  assert.deepEqual(reviewDiscoveryTitles("The Boy and the Heron",2023,"nb"),["The Boy and the Heron","Gutten og hegren"]);
+  assert.ok(reviewDiscoveryTitles("Flow",2024,"fr").includes("Flow, le chat qui n’avait plus peur de l’eau"));
+  assert.deepEqual(reviewDiscoveryTitles("Decision to Leave",2022,"pt"),["Decision to Leave","Decisão de Partir"]);
+  assert.equal(reviewsForFilm("Gutten og hegren",2023,"nb").regional.length,0);
+  assert.equal(reviewsForFilm("Fallen Leaves",2024,"pt").regional.length,0);
+  const flow = reviewsForFilm("Flow",2024,"nb").regional.find(r=>r.publisher === "Morgenbladet");
+  assert.match(flow?.englishSummary ?? "",/accessible introduction/);
+  assert.match(flow?.englishSummary ?? "",/subscription/);
+});
