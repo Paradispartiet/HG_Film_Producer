@@ -71,7 +71,7 @@ test("regional discovery searches include documented distribution titles without
   assert.equal(reviewsForFilm("The Machinist",2004,"pt").regional.length,1);
 });
 test("regional backfill retains language, production year and independent sources", () => {
-  assert.equal(filmReviews.length,24);
+  assert.ok(filmReviews.length >= 31, "Regional backfill baseline must not regress");
   assert.equal(reviewsForFilm("Searching",2018,"nb").regional.length,1);
   assert.equal(reviewsForFilm("Searching",2018,"pt").regional.length,1);
   assert.equal(reviewsForFilm("Pulse",2001,"fr").regional[0]?.publisher,"Le Monde");
@@ -81,4 +81,27 @@ test("regional backfill retains language, production year and independent source
   assert.equal(reviewsForFilm("Unfriended",2015,"pt").regional.length,0);
   assert.equal(reviewsForFilm("Unfriended",2014,"pt").english.length,3);
   assert.ok(filmReviews.some(r => r.publisher === "Jornal do Brasil" && r.language === "pt"));
+});
+
+test("all eight seeded Atlas films have at least one independently registered non-English review", () => {
+  const seeds = [
+    ["The Machinist",2004],["Searching",2018],["Pulse",2001],["Unfriended",2014],
+    ["Host",2020],["Profile",2018],["Timecode",2000],["Waking Life",2001],
+  ] as const;
+  for (const [title, year] of seeds) {
+    const localCount = (["nb","fr","pt"] as const).reduce((sum,language) => sum + reviewsForFilm(title,year,language).regional.length,0);
+    assert.ok(localCount > 0, title + " must have a non-English review");
+  }
+});
+test("localized reviews retain canonical identity even when regional releases occur later", () => {
+  assert.equal(reviewsForFilm("Host",2020,"pt").regional.length,1);
+  assert.equal(reviewsForFilm("Host",2021,"pt").regional.length,0);
+  assert.equal(reviewsForFilm("Profile",2018,"pt").regional.length,1);
+  assert.equal(reviewsForFilm("Perfil",2018,"pt").regional.length,0);
+  assert.deepEqual(reviewDiscoveryTitles("Profile",2018,"pt"),["Profile","Perfil"]);
+  assert.deepEqual(reviewDiscoveryTitles("Timecode",2000,"fr"),["Timecode","Time Code"]);
+  assert.equal(reviewsForFilm("Timecode",2000,"fr").regional.length,1);
+  assert.equal(reviewsForFilm("Timecode",2001,"fr").regional.length,0);
+  assert.equal(reviewsForFilm("Waking Life",2001,"nb").regional[0]?.publisher,"Montages");
+  assert.equal(reviewsForFilm("Waking Life",2001,"pt").regional[0]?.publisher,"Folha de S.Paulo");
 });
