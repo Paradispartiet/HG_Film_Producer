@@ -1258,3 +1258,97 @@ test("artistic approval rejects changed source while waiting for lock and rolls 
  await assert.rejects(()=>x.create(p,{locks}),/endret/);assert.equal(listWorkspaces(x.storage).length,2);
  for(const k of BACKUP_KEYS)assert.equal(x.open("fw-artistic-film-1234").getItem(k),null);
 });
+
+import {REVISION_RECEIPT_KEY,RECIPE_KEYS,recipeDigest,parseRevisionReceipt,prepareRevisionReceipt,revisionChanges,readRevisionHistory} from "../public/filmwork-ai-revision-history.mjs";
+import {createHash} from "node:crypto";
+const readHistory=(x,id)=>readRevisionHistory({storage:x.storage,workspaceId:id});
+const receiptFor=(x,id)=>parseRevisionReceipt(x.open(id).getItem(REVISION_RECEIPT_KEY),id);
+test("recipe control checksum is SHA-256 over exact stored values",async()=>{
+ const raw=[null,"",JSON.stringify({title:"Nøkkelscenen"})];
+ assert.equal(await recipeDigest(raw),createHash("sha256").update(JSON.stringify(raw)).digest("hex"));
+ assert.notEqual(await recipeDigest(raw),await recipeDigest([...raw,""]));
+});
+test("initial production variant records approved before and after state without inventing ancestry",async()=>{
+ const x=workflowFixture(),p=x.prepare(),r=await x.create(p,{title:"Første variant"}),receipt=receiptFor(x,r.row.id);
+ assert.equal(receipt.kind,"production");assert.equal(receipt.optionId,"compact");assert.equal(receipt.source.id,x.context.id);assert.equal(receipt.baseline,null);
+ assert.equal(receipt.result.id,r.row.id);assert.equal(receipt.result.title,"Første variant");assert.equal(receipt.source.summary.duration,12);assert.equal(receipt.result.summary.duration,10);
+ const h=await readHistory(x,r.row.id);assert.deepEqual(h.chain,[x.context.id,r.row.id]);assert.equal(h.termination,"unrecorded-origin");
+ assert.equal(h.nodes.at(-1).sourceState,"unchanged");assert.equal(h.nodes.at(-1).resultState,"unchanged");
+ assert.equal(x.context.storage.getItem(REVISION_RECEIPT_KEY),null);assert.equal(h.readOnly,true);
+});
+test("targeted revision records separate baseline reference and actual repaired clip interval",async()=>{
+ const x=revisionFixture();x.edit([{...x.full[0],start:3,end:6},x.full[1]]);x.setMix({...x.mix,effect:{...x.mix.effect,mute:true}});
+ const p=x.prepare("restore-scene-a"),r=await x.create(p),receipt=receiptFor(x,r.row.id),c=revisionChanges(receipt);
+ assert.equal(receipt.kind,"targeted");assert.equal(receipt.source.id,x.row.id);assert.equal(receipt.baseline.id,x.context.id);
+ assert.equal(c.durationBefore,6);assert.equal(c.durationAfter,8);assert.deepEqual(c.clips,[{id:"a",before:{...x.full[0],start:3,end:6},after:{...x.full[0],start:2,end:7},orderBefore:1,orderAfter:1}]);
+ const h=await readHistory(x,r.row.id);assert.deepEqual(h.chain,[x.row.id,r.row.id]);assert.ok(!h.nodes.some(n=>n.id===x.context.id));assert.equal(h.nodes.at(-1).baselineState,"unchanged");
+});
+test("dramaturgic revision records order changes even when duration and clip intervals are unchanged",async()=>{
+ const x=dramaturgyFixture(),review=x.review(),p=prepareRevisionVariant({storage:x.storage,review,proposalId:"dramaturgy-cold-open",models:x.models});
+ const r=await createRevisionVariant({storage:x.storage,approved:p,models:x.models,locks:x.locks,makeId:()=>"fw-history-drama-1234"});
+ const receipt=receiptFor(x,r.row.id),c=revisionChanges(receipt);assert.equal(receipt.kind,"dramaturgic");assert.equal(c.durationBefore,c.durationAfter);
+ assert.equal(c.clips.length,2);assert.ok(c.clips.every(v=>JSON.stringify(v.before)===JSON.stringify(v.after)&&v.orderBefore!==v.orderAfter));
+});
+test("artistic revision records actual derived take bindings, clip changes and audio settings",async()=>{
+ const x=artisticFixture(),r=await x.create(x.prepare()),receipt=receiptFor(x,r.row.id),c=revisionChanges(receipt);
+ assert.equal(receipt.kind,"artistic");assert.equal(c.durationBefore,16);assert.equal(c.durationAfter,15);
+ assert.ok(c.revisionAfter>c.revisionBefore);assert.ok(c.takeCountAfter>c.takeCountBefore);
+ assert.ok(c.bindings.length>0&&c.bindings.every(b=>b.after.startsWith("take-ai-concentrated-")));
+ assert.ok(c.mix.some(m=>m.field==="room.level"&&m.before===.55&&m.after===.35));
+ assert.equal(receipt.result.digest,await recipeDigest(RECIPE_KEYS.map(k=>x.open(r.row.id).getItem(k))));
+});
+test("consecutive artistic revisions work with differing confirmed source recipes and keep intermediate edits visible",async()=>{
+ const x=artisticFixture(),first=await x.create(x.prepare(),{makeId:()=>"fw-history-artistic-1"}),child=x.open(first.row.id);
+ const mix=JSON.parse(child.getItem("filmwork-sound-pilot-v1"));child.setItem("filmwork-sound-pilot-v1",JSON.stringify({...mix,master:.5}));
+ const review=buildArtisticRevisions({storage:x.storage,baselineId:x.context.id,variantId:first.row.id,models:x.models});
+ assert.equal(review.status,"available",JSON.stringify(review.unavailable));assert.ok(review.comparison.scenes.some(s=>s.sourceMatch==="different-recipe"));
+ const approved=prepareArtisticVariant({storage:x.storage,review,profileId:"reflective",models:x.models});
+ const second=await createArtisticVariant({storage:x.storage,approved,models:x.models,locks:x.locks,makeId:()=>"fw-history-artistic-2"});
+ const h=await readHistory(x,second.row.id),nodes=new Map(h.nodes.map(n=>[n.id,n]));
+ assert.deepEqual(h.chain,[x.row.id,first.row.id,second.row.id]);assert.equal(nodes.get(first.row.id).resultState,"changed");
+ assert.equal(nodes.get(second.row.id).sourceState,"unchanged");assert.equal(nodes.get(second.row.id).intermediateChanges,true);
+ assert.equal(nodes.get(second.row.id).resultState,"unchanged");
+});
+test("sibling revisions are explicit branches and later edits do not rewrite historical receipts",async()=>{
+ const x=workflowFixture(),a=await x.create(x.prepare("compact"),{makeId:()=>"fw-history-branch-a"}),b=await x.create(x.prepare("dialogue"),{makeId:()=>"fw-history-branch-b"});
+ const child=x.open(a.row.id),raw=child.getItem(REVISION_RECEIPT_KEY),m=JSON.parse(child.getItem("filmwork-sound-pilot-v1"));
+ child.setItem("filmwork-sound-pilot-v1",JSON.stringify({...m,master:.1}));
+ const before=JSON.stringify([...x.data]),h=await readHistory(x,a.row.id);
+ assert.deepEqual(h.chain,[x.context.id,a.row.id]);assert.equal(h.nodes.length,3);assert.ok(h.nodes.some(n=>n.id===b.row.id&&n.resultState==="unchanged"));
+ assert.equal(h.nodes.find(n=>n.id===a.row.id).resultState,"changed");assert.equal(child.getItem(REVISION_RECEIPT_KEY),raw);assert.equal(JSON.stringify([...x.data]),before);
+});
+test("ordinary portable backup omits device-local lineage and restore does not invent a receipt",async()=>{
+ const x=workflowFixture(),a=await x.create(x.prepare()),context={...a.row,storage:x.open(a.row.id)};
+ const raw=exportWorkspaceBackup({context,models:x.models});assert.ok(!Object.hasOwn(JSON.parse(raw).data,REVISION_RECEIPT_KEY));
+ const b=await restoreWorkspaceBackup({raw,storage:x.storage,models:x.models,locks:x.locks,makeId:()=>"fw-history-import-1234"});
+ assert.equal(x.open(b.row.id).getItem(REVISION_RECEIPT_KEY),null);
+ assert.deepEqual((await readHistory(x,b.row.id)).chain,[b.row.id]);
+});
+test("history refuses malformed and cyclic local receipts rather than inferring ancestry",async()=>{
+ const x=workflowFixture(),a=await x.create(x.prepare()),child=x.open(a.row.id),raw=child.getItem(REVISION_RECEIPT_KEY);
+ assert.throws(()=>parseRevisionReceipt(raw,x.context.id),/Ugyldig/);
+ child.setItem(REVISION_RECEIPT_KEY,"{}");assert.equal((await readHistory(x,a.row.id)).termination,"invalid-receipt");child.setItem(REVISION_RECEIPT_KEY,raw);
+ const r=JSON.parse(raw);x.context.storage.setItem(REVISION_RECEIPT_KEY,JSON.stringify({...r,source:r.result,result:r.source}));
+ assert.equal((await readHistory(x,a.row.id)).termination,"cycle");
+});
+test("missing local parent is reported without creating a replacement project",async()=>{
+ const x=workflowFixture(),a=await x.create(x.prepare());
+ x.storage.setItem(WORKSPACE_DIRECTORY_KEY,JSON.stringify([a.row]));const before=JSON.stringify([...x.data]),h=await readHistory(x,a.row.id);
+ assert.equal(h.termination,"missing-parent");assert.deepEqual(h.chain,[a.row.id]);assert.equal(h.nodes[0].sourceState,"missing");assert.equal(JSON.stringify([...x.data]),before);
+});
+test("history detects edits during asynchronous checksum computation",async()=>{
+ const x=workflowFixture(),a=await x.create(x.prepare()),digest=async raw=>{
+  x.context.storage.setItem("filmwork-sound-pilot-v1",JSON.stringify({...x.mix,master:.2}));return recipeDigest(raw);
+ };
+ await assert.rejects(()=>readRevisionHistory({storage:x.storage,workspaceId:a.row.id,digest}),/endret under historikkontroll/);
+});
+test("receipt and staged recipes roll back together if directory publication fails",async()=>{
+ const x=workflowFixture(),p=x.prepare(),storage={...x.storage,setItem:(k,v)=>{if(k===WORKSPACE_DIRECTORY_KEY)throw Error("directory quota");x.storage.setItem(k,v);}};
+ await assert.rejects(()=>x.create(p,{storage}),/directory quota/);
+ assert.equal(listWorkspaces(x.storage).length,1);
+ for(const k of [...BACKUP_KEYS,REVISION_RECEIPT_KEY])assert.equal(x.open("fw-working-variant-1234").getItem(k),null);
+});
+test("residual receipt prevents overwrite even when project directory entry is absent",async()=>{
+ const x=workflowFixture(),p=x.prepare(),dest=x.open("fw-working-variant-1234");dest.setItem(REVISION_RECEIPT_KEY,"residual");
+ const before=JSON.stringify([...x.data]);await assert.rejects(()=>x.create(p),/allerede i bruk/);assert.equal(JSON.stringify([...x.data]),before);
+});
