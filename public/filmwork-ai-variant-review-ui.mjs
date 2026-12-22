@@ -1,3 +1,4 @@
+import {buildArtisticRevisions,prepareArtisticVariant,createArtisticVariant} from "./filmwork-ai-artistic-revision.mjs";
 import {buildRevisionProposals,prepareRevisionVariant,createRevisionVariant} from "./filmwork-ai-revision-proposals.mjs";
 import {listWorkspaces,workspaceHref} from "./filmwork-isolated-workspace.mjs";
 import {compareFilmVersions} from "./filmwork-ai-variant-review.mjs";
@@ -94,6 +95,50 @@ export function mountVariantReview({host,context,storage,models,locks}){
   if(review.proposals.length)section.append(chooser,prepare,title,apply,info,links);
   for(const l of review.limitations)section.append(el("p",l));return section;
  }
+ function renderArtistic(review){
+  const section=el("section");section.setAttribute("aria-label","Samordnet kunstnerisk bearbeiding");
+  section.append(el("h3","Samordnet kunstnerisk bearbeiding"),el("p","Stilforsøk som samordner faktiske virtuelle sceneoppskrifter, klipp og syntetisk lyd. Ingen automatisk endring."));
+  if(review.reason)section.append(el("p",review.reason));
+  for(const u of review.unavailable)section.append(el("p","Ikke tilgjengelig: "+u.reason));
+  const chooser=el("select");chooser.setAttribute("aria-label","Velg kunstnerisk stilforsøk");
+  for(const p of review.options){
+   const o=el("option",p.title);o.value=p.id;chooser.append(o);
+   const d=el("details");d.append(el("summary",p.title),el("p",p.description),el("p","Filmlengde "+p.durationBefore+" → "+p.durationAfter+" s · "+p.derived.length+" nye virtuelle opptaksoppskrifter · "+p.geometrySamples+" numeriske kamerapunkter."));
+   const name=id=>review.comparison.scenes.find(s=>s.sceneId===id)?.title||id;
+   d.append(el("p","Scenerekkefølge: "+p.sceneOrderBefore.map(name).join(" → ")+" / "+p.sceneOrderAfter.map(name).join(" → ")));
+   for(const s of p.derived){
+    const box=el("details");box.append(el("summary",s.title+" · "+s.changes.length+" innstillinger"),el("p","Original "+s.originalTakeId+" beholdes. Ny oppskrift: "+s.newTakeId));
+    if(s.protectedShots.length)box.append(el("p","Beskyttede segmenter: "+s.protectedShots.join(", ")));
+    for(const c of s.changes)box.append(el("p","Segment "+c.segment+" · "+(fields[c.field]||c.field)+": "+val(c.before)+" → "+val(c.after)));
+    d.append(box);
+   }
+   for(const clip of p.clips){
+    const old=review.comparison.variantTimeline.find(c=>c.id===clip.id);
+    if(old&&(old.start!==clip.start||old.end!==clip.end))d.append(el("p","Kildeintervall "+clip.id+": "+old.start+"–"+old.end+" → "+clip.start+"–"+clip.end+" s"));
+   }
+   const before=review.comparison.variant.mix;
+   for(const track of ["room","pulse","effect"])for(const field of ["level","mute"])if(before[track][field]!==p.mix[track][field])d.append(el("p",(fields[track+"."+field]||track+"."+field)+": "+val(before[track][field])+" → "+val(p.mix[track][field])));
+   d.append(el("p","Effektplassering: "+(p.cueBefore?p.cueBefore.time+" s":"ingen aktiv")+" → "+(p.cueAfter?p.cueAfter.time+" s":"ingen aktiv")));
+   for(const e of p.characterEvents){d.append(el("p",e.characterId+" · "+orders[e.order]+" · "+e.question));for(const v of e.evidence)d.append(el("p",v.quote+" · "+val(v.filmStart)+" s"));}
+   section.append(d);
+  }
+  let approved=null,busy=false;
+  const prepare=el("button","Forbered kunstnerisk variant"),apply=el("button","Opprett godkjent kunstnerisk variant"),title=el("input"),info=el("p"),links=el("div");
+  prepare.type=apply.type="button";prepare.disabled=typeof locks?.request!=="function";apply.disabled=true;title.maxLength=100;title.setAttribute("aria-label","Navn på kunstnerisk variant");info.setAttribute("aria-live","polite");
+  chooser.onchange=()=>{approved=null;apply.disabled=true;links.replaceChildren();info.textContent="Forbered valgt stilforsøk."};
+  prepare.onclick=()=>{if(busy)return;approved=null;apply.disabled=true;links.replaceChildren();try{
+   approved=prepareArtisticVariant({storage,review,profileId:chooser.value,models});title.value=approved.title;info.textContent="Godkjenn en separat arbeidsfilm på "+approved.duration+" s. Originaler og tidligere opptak beholdes. Innspilt dialog kopieres ikke.";apply.disabled=false;
+  }catch(e){info.textContent=e.message;}};
+  apply.onclick=async()=>{if(!approved||busy)return;busy=true;section.inert=true;apply.disabled=true;try{
+   const r=await createArtisticVariant({storage,approved,models,locks,makeId:()=>"fw-"+crypto.randomUUID(),title:title.value});
+   const a=el("a","Åpne kunstnerisk variant i klipperommet");a.href=workspaceHref("./editing-room.html",r.row.id);
+   const b=el("a","Åpne variantens produksjonsplan");b.href=workspaceHref("./production-studio.html",r.row.id);
+   links.replaceChildren(a,el("p",""),b);info.textContent="Kunstnerisk variant opprettet. Originalprosjektene er uendret.";approved=null;
+  }catch(e){approved=null;info.textContent=e.message;}finally{busy=false;section.inert=false;}};
+  if(review.options.length)section.append(chooser,prepare,title,apply,info,links);
+  for(const l of review.limitations)section.append(el("p",l));
+  return section;
+ }
  function render(r){
   result.replaceChildren(el("h3","Sammenligning av lagrede filmoppskrifter"),summary(r.baseline),summary(r.variant));
   result.append(el("p","Forskjell: "+signed(r.durationDelta)+" s · "+signed(r.clipDelta)+" klipp · "+r.sharedRevisions+" identiske innledende manusrevisjoner."),el("p",r.samePlan?"Identisk lagret manusplan.":"Manusplanene er forskjellige."));
@@ -131,6 +176,12 @@ export function mountVariantReview({host,context,storage,models,locks}){
    if(!sameComparison(r,review))throw Error("Sammenlign på nytt før revisjon.");
    result.append(renderProposals(review));
   }catch(e){result.append(el("p","Revisjonsforslag: "+e.message));}
+  try{
+   const artistic=buildArtisticRevisions({storage,baselineId:r.baseline.id,variantId:r.variant.id,models});
+   if(JSON.stringify(r)!==JSON.stringify(artistic.comparison))throw Error("Sammenlign på nytt.");
+   result.append(renderArtistic(artistic));
+  }catch(e){result.append(el("p","Kunstnerisk bearbeiding: "+e.message));}
+
 
  }
  compare.onclick=()=>{result.replaceChildren();try{const r=compareFilmVersions({storage,baselineId:base.value,variantId:variant.value,models});render(r);status.textContent="Sammenligning klar. Ingen produksjonsdata er endret.";}catch(e){status.textContent=e.message;}};
