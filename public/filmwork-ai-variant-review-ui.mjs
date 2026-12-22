@@ -35,7 +35,7 @@ export function mountVariantReview({host,context,storage,models,locks}){
   d.append(el("p",s.cue?"Aktiv lydeffekt "+s.cue.time+" s · "+cues[s.cue.status]:s.mix?"Ingen aktiv lydeffekt.":"Lydgrunnlag ukjent."));
   const a=el("a","Åpne "+s.title+" i kinoen");a.href=workspaceHref("./editing-room.html?room=cinema",s.id);d.append(a);return d;
  }
- function sameComparison(r,review){return r.variant.revision===review.revision&&r.variant.id===review.variantId&&r.baseline.id===review.baselineId;}
+ function sameComparison(r,review){return JSON.stringify(r)===JSON.stringify(review.comparison);}
  function renderProposals(review){
   const section=el("section");section.setAttribute("aria-label","Intelligente revisjonsforslag");
   section.append(el("h3","Intelligente revisjonsforslag"),el("p",review.proposals.length+" gjennomførbare alternativer · "+review.manual.length+" manuelle vurderingspunkter."));
