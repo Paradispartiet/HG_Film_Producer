@@ -1295,6 +1295,7 @@ test("artistic revision records actual derived take bindings, clip changes and a
  assert.ok(c.revisionAfter>c.revisionBefore);assert.ok(c.takeCountAfter>c.takeCountBefore);
  assert.ok(c.bindings.length>0&&c.bindings.every(b=>b.after.startsWith("take-ai-concentrated-")));
  assert.ok(c.mix.some(m=>m.field==="room.level"&&m.before===.55&&m.after===.35));
+ assert.ok(c.sceneChanges.some(s=>s.field==="direction")&&c.sceneChanges.some(s=>s.field==="cameraSetup.fillPower")&&c.sceneChanges.some(s=>s.field==="camera"));
  assert.equal(receipt.result.digest,await recipeDigest(RECIPE_KEYS.map(k=>x.open(r.row.id).getItem(k))));
 });
 test("consecutive artistic revisions work with differing confirmed source recipes and keep intermediate edits visible",async()=>{
