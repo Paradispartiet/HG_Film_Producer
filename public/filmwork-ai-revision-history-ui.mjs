@@ -30,6 +30,7 @@ export function mountRevisionHistory({host,context,storage,onCompare}){
    d.append(el("p","Filmlengde: "+format(c.durationBefore)+" → "+format(c.durationAfter)+" s · Manusrevisjon: "+format(c.revisionBefore)+" → "+format(c.revisionAfter)+" · Opptak: "+c.takeCountBefore+" → "+c.takeCountAfter));
    for(const x of c.clips)d.append(el("p","Klipp "+x.id+": "+clip(x.before)+" → "+clip(x.after)+" · Plassering "+format(x.orderBefore)+" → "+format(x.orderAfter)));
    for(const x of c.bindings)d.append(el("p","Scenekobling "+x.sceneId+": "+format(x.before)+" → "+format(x.after)));
+   if(c.sceneChanges.length){const settings=el("details");settings.append(el("summary",c.sceneChanges.length+" registrerte regi-, kamera- og lysendringer"));for(const x of c.sceneChanges)settings.append(el("p",x.sceneId+" · segment "+x.segment+" · "+x.field+": "+format(x.before)+" → "+format(x.after)));d.append(settings);}
    if(c.mix===null)d.append(el("p","Minst én miks var ikke lagret ved opprettelsen."));
    else for(const x of c.mix)d.append(el("p","Lyd "+x.field+": "+format(x.before)+" → "+format(x.after)));
    if(n.sourceState!=="missing"){
