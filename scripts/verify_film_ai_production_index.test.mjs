@@ -979,3 +979,91 @@ test("invalid effect placement cannot inherit a normalized screening signature",
  x.variant.setItem("filmwork-screening-v1",x.models.portfolio.signature(x.full,x.models.takes.read(x.variant),m));
  const r=x.compare();assert.equal(r.variant.screened,false);assert.equal(r.variant.cue.status,"outside-timeline");assert.ok(r.findings.some(f=>f.code==="effect-placement"));
 });
+
+import {buildRevisionProposals,prepareRevisionVariant,createRevisionVariant} from "../public/filmwork-ai-revision-proposals.mjs";
+function revisionFixture(){
+ const x=comparisonFixture();
+ const review=()=>buildRevisionProposals({storage:x.storage,baselineId:x.context.id,variantId:x.row.id,models:x.models});
+ const prepare=(proposalId,report=review())=>prepareRevisionVariant({storage:x.storage,review:report,proposalId,models:x.models});
+ const create=(approved,extra={})=>createRevisionVariant({storage:x.storage,approved,models:x.models,locks:x.locks,makeId:()=>"fw-revised-film-1234",...extra});
+ const setMix=(m)=>x.put(x.variant,"filmwork-sound-pilot-v1",m);
+ return {...x,review,prepare,create,setMix};
+}
+test("identical healthy films do not generate unnecessary revision edits",()=>{
+ const x=revisionFixture();x.put(x.base,"filmwork-sound-pilot-v1",{...x.mix,cue:.5});x.setMix({...x.mix,cue:.5});
+ const before=JSON.stringify([...x.data]),r=x.review();assert.deepEqual(r.proposals,[]);assert.equal(r.readOnly,true);
+ assert.equal(JSON.stringify([...x.data]),before);
+});
+test("revision expands only the affected clip to recover whole planned dialogue",()=>{
+ const x=revisionFixture();x.edit([{...x.full[0],start:3,end:6},x.full[1]]);
+ x.setMix({...x.mix,effect:{...x.mix.effect,mute:true}});const before=JSON.stringify([...x.data]),r=x.review(),p=r.proposals.find(p=>p.id==="restore-scene-a");
+ assert.ok(p);assert.deepEqual(p.clips,[{...x.full[0],start:2,end:7},x.full[1]]);
+ assert.equal(p.durationBefore,6);assert.equal(p.durationAfter,8);assert.deepEqual(p.targets.map(f=>f.segment),[2,3]);
+ assert.equal(JSON.stringify([...x.data]),before);assert.deepEqual(x.review(),r);
+});
+test("safe silent trims are not automatically reversed",()=>{
+ const x=revisionFixture();x.edit([{...x.full[0],start:1,end:8},x.full[1]]);x.setMix({...x.mix,effect:{...x.mix.effect,mute:true}});
+ assert.ok(!x.review().proposals.some(p=>p.id.startsWith("restore-")));
+});
+test("fragmented or repeated source clips require manual judgement",()=>{
+ const x=revisionFixture();x.edit([{...x.full[0],end:3.5},{id:"part",source:x.t1.id,start:3.5,end:9},x.full[1]]);
+ const r=x.review();assert.ok(!r.proposals.some(p=>p.id.startsWith("restore-")));assert.ok(r.manual.some(f=>f.code==="lost-complete-dialogue"));
+});
+test("restoring a clip retains an active effect at the same verified clip source time",()=>{
+ const x=revisionFixture();x.edit([{...x.full[0],start:3,end:9},x.full[1]]);x.setMix({...x.mix,cue:4.5});
+ const p=x.review().proposals.find(p=>p.id==="restore-scene-a");assert.ok(p);assert.equal(p.cueAction,"same-clip-source-time");assert.equal(p.mix.cue,5.5);
+ assert.equal(p.cueBefore.sourceTime,7.5);assert.equal(p.cueAfter.sourceTime,7.5);assert.equal(p.cueAfter.status,"planned-silence");
+});
+test("restored clip never invents a source anchor for an effect crossing a cut",()=>{
+ const x=revisionFixture();x.edit([{...x.full[0],start:3,end:9},x.full[1]]);x.setMix({...x.mix,cue:5.9});
+ const p=x.review().proposals.find(p=>p.id==="restore-scene-a");assert.ok(p);assert.equal(p.cueAction,"muted-unanchored");assert.equal(p.mix.effect.mute,true);
+});
+test("sound alternatives move only the cue or mute only the effect",()=>{
+ const x=revisionFixture();x.put(x.base,"filmwork-sound-pilot-v1",{...x.mix,cue:.5});x.setMix({...x.mix,cue:3});
+ const r=x.review(),m=r.proposals.find(p=>p.id==="mute-effect"),s=r.proposals.find(p=>p.id==="move-effect");
+ assert.ok(m&&s);assert.deepEqual(m.clips,x.full);assert.deepEqual(s.clips,x.full);assert.equal(m.mix.effect.mute,true);
+ assert.deepEqual(m.mix,{...x.mix,cue:3,effect:{...x.mix.effect,mute:true}});
+ assert.deepEqual(s.mix,{...x.mix,cue:.15});assert.equal(s.cueAfter.status,"planned-silence");
+});
+test("no sufficiently long verified silent interval means mute only",()=>{
+ const x=revisionFixture();x.edit([{...x.full[0],start:2,end:7},x.full[1]]);x.setMix({...x.mix,cue:1});
+ const r=x.review();assert.ok(r.proposals.some(p=>p.id==="mute-effect"));assert.ok(!r.proposals.some(p=>p.id==="move-effect"));
+});
+test("unknown mix or unconfirmed changed source cannot generate dialogue repair",()=>{
+ const x=revisionFixture();x.edit([{...x.full[0],start:3},x.full[1]]);x.variant.removeItem("filmwork-sound-pilot-v1");assert.deepEqual(x.review().proposals,[]);
+ x.setMix({...x.mix,effect:{...x.mix.effect,mute:true}});const takes=x.models.takes.read(x.variant);takes[0].director.scene.lines[2].cameraSetup.lens=85;
+ x.put(x.variant,"filmwork-takes-v1",takes);const r=x.review();assert.ok(!r.proposals.some(p=>p.id.startsWith("restore-")));assert.ok(r.manual.some(f=>f.code==="unverified-source"));
+});
+test("different confirmed recipe is not silently treated as identical footage",()=>{
+ const x=revisionFixture();x.edit([{...x.full[0],start:3},x.full[1]]);x.setMix({...x.mix,effect:{...x.mix.effect,mute:true}});
+ const takes=x.models.takes.read(x.variant);takes[0].director.scene.lines[2].cameraSetup.lens=85;x.put(x.variant,"filmwork-takes-v1",takes);
+ createPreproduction({storage:x.variant,readTakes:()=>x.models.takes.read(x.variant),now:()=>"later"}).bindTake({expectedRevision:3,sceneId:"scene-a",takeId:x.t1.id});
+ const r=x.review();assert.ok(!r.proposals.some(p=>p.id.startsWith("restore-")));assert.ok(r.manual.some(f=>f.code==="lost-complete-dialogue"));
+});
+test("approved revision variant creates a new workspace without touching either original",async()=>{
+ const x=revisionFixture();x.edit([{...x.full[0],start:3,end:6},x.full[1]]);x.setMix({...x.mix,effect:{...x.mix.effect,mute:true}});
+ const before=[...x.data].filter(([k])=>k!==WORKSPACE_DIRECTORY_KEY),p=x.prepare("restore-scene-a"),r=await x.create(p,{title:"Revidert film"});
+ assert.equal(r.row.title,"Revidert film");assert.equal(listWorkspaces(x.storage).length,3);const dest=x.open(r.row.id);
+ assert.equal(x.models.editing.duration(JSON.parse(dest.getItem("filmwork-editing-pilot-v1"))),8);
+ assert.equal(dest.getItem(PREPRODUCTION_KEY),x.variant.getItem(PREPRODUCTION_KEY));assert.equal(dest.getItem("filmwork-screening-v1"),null);assert.equal(dest.getItem("filmwork-portfolio-v1"),null);
+ for(const [k,v] of before)assert.equal(x.storage.getItem(k),v);
+ const result=compareFilmVersions({storage:x.storage,baselineId:x.context.id,variantId:r.row.id,models:x.models});assert.ok(!result.findings.some(f=>f.code==="lost-complete-dialogue"));
+});
+test("both original projects are checked again before approval and creation",async()=>{
+ const x=revisionFixture();x.edit([{...x.full[0],start:3},x.full[1]]);x.setMix({...x.mix,effect:{...x.mix.effect,mute:true}});
+ const r=x.review(),p=x.prepare("restore-scene-a",r);
+ x.base.setItem("filmwork-screening-v1","changed");const before=JSON.stringify([...x.data]);
+ assert.throws(()=>x.prepare("restore-scene-a",r),/endret/);await assert.rejects(()=>x.create(p),/endret/);assert.equal(JSON.stringify([...x.data]),before);
+});
+test("stale approval during directory lock rolls back staged revision data",async()=>{
+ const x=revisionFixture();x.edit([{...x.full[0],start:3},x.full[1]]);x.setMix({...x.mix,effect:{...x.mix.effect,mute:true}});
+ const p=x.prepare("restore-scene-a"),locks={request:async(_n,_o,fn)=>{x.variant.setItem("filmwork-screening-v1","new");return fn();}};
+ await assert.rejects(()=>x.create(p,{locks}),/endret/);assert.equal(listWorkspaces(x.storage).length,2);
+ for(const k of BACKUP_KEYS)assert.equal(x.open("fw-revised-film-1234").getItem(k),null);
+});
+test("tampered proposal or missing approval cannot create revision project",async()=>{
+ const x=revisionFixture();x.edit([{...x.full[0],start:3},x.full[1]]);x.setMix({...x.mix,effect:{...x.mix.effect,mute:true}});
+ const p=x.prepare("restore-scene-a"),before=JSON.stringify([...x.data]);
+ await assert.rejects(()=>x.create(null),/Godkjenn/);await assert.rejects(()=>x.create({...p,raw:p.raw+" "}),/endret/);
+ await assert.rejects(()=>x.create(p,{locks:null}),/Sikker/);assert.equal(JSON.stringify([...x.data]),before);
+});
