@@ -186,5 +186,11 @@ export function mountVariantReview({host,context,storage,models,locks}){
  }
  compare.onclick=()=>{result.replaceChildren();try{const r=compareFilmVersions({storage,baselineId:base.value,variantId:variant.value,models});render(r);status.textContent="Sammenligning klar. Ingen produksjonsdata er endret.";}catch(e){status.textContent=e.message;}};
  root.append(el("h2","FilmMaker AI · Sammenlign filmvarianter"),el("p","Velg to lokale prosjekter med lagrede tidslinjer. Ingen slektskap eller beste film antas automatisk."),base,variant,compare,refresh,status,result);
- host.append(root);try{populate();}catch(e){compare.disabled=true;status.textContent=e.message;}return root;
+ host.append(root);try{populate();}catch(e){compare.disabled=true;status.textContent=e.message;}
+ root.compareProjects=(baselineId,variantId)=>{try{
+  populate();base.value=baselineId;variant.value=variantId;clear();
+  if(compare.disabled)throw Error("Velg to tilgjengelige, forskjellige filmprosjekter.");
+  compare.click();root.scrollIntoView({block:"start",behavior:"smooth"});
+ }catch(e){status.textContent=e.message;}};
+ return root;
 }
