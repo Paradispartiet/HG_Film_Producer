@@ -44,6 +44,15 @@ export function mountVariantReview({host,context,storage,models,locks}){
    const o=el("option",p.title);o.value=p.id;chooser.append(o);
    const d=el("details");d.append(el("summary",p.title),el("p",p.description),el("p","Varighet: "+p.durationBefore+" → "+p.durationAfter+" s."));
    for(const t of p.targets)d.append(el("p",t.text));
+   for(const clip of p.clips){
+    const old=review.comparison.variantTimeline.find(c=>c.id===clip.id);
+    if(old&&(old.start!==clip.start||old.end!==clip.end))d.append(el("p","Klipp "+clip.id+" · "+clip.source+": "+old.start+"–"+old.end+" s → "+clip.start+"–"+clip.end+" s i kildeopptaket."));
+   }
+   const originalMix=review.comparison.variant.mix;
+   if(originalMix){
+    if(originalMix.cue!==p.mix.cue)d.append(el("p","Effektstart: "+originalMix.cue+" → "+p.mix.cue+" s."));
+    if(originalMix.effect.mute!==p.mix.effect.mute)d.append(el("p","Effekt dempet: "+val(originalMix.effect.mute)+" → "+val(p.mix.effect.mute)+"."));
+   }
    d.append(el("p","Effekt: "+(p.cueBefore?p.cueBefore.time+" s":"ingen aktiv")+" → "+(p.cueAfter?p.cueAfter.time+" s":"ingen aktiv")));
    section.append(d);
   }
