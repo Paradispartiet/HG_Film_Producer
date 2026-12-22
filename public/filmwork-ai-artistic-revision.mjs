@@ -165,8 +165,8 @@ export function prepareArtisticVariant({storage,review,profileId,models}){
 export async function createArtisticVariant({storage,approved,models,locks,makeId,title}){
  if(!approved)throw Error("Godkjenn et stilforsøk først.");
  const check=()=>{const fresh=prepareArtisticVariant({storage,review:approved.review,profileId:approved.profileId,models});if(!same(fresh,approved))throw Error("Godkjenningsgrunnlaget er endret.");return fresh;};
- const prepared=check(),backup=JSON.parse(prepared.raw),history=JSON.parse(backup.data[PREPRODUCTION_KEY]);
+ const prepared=check(),option=prepared.review.options.find(p=>p.id===prepared.profileId),backup=JSON.parse(prepared.raw),history=JSON.parse(backup.data[PREPRODUCTION_KEY]);
  for(const row of history.revisions.slice(prepared.review.comparison.variant.revisionCount))row.at=new Date().toISOString();
  backup.data[PREPRODUCTION_KEY]=JSON.stringify(history);
- return restoreWorkspaceBackup({raw:JSON.stringify(backup),storage,models,locks,makeId,newTitle:title??prepared.title,stageMedia:()=>{check();}});
+ return restoreWorkspaceBackup({raw:JSON.stringify(backup),storage,models,locks,makeId,newTitle:title??prepared.title,revisionOrigin:{kind:"artistic",parentId:prepared.review.variantId,baselineId:prepared.review.baselineId,optionId:option.id,optionTitle:option.title},stageMedia:()=>{check();}});
 }
