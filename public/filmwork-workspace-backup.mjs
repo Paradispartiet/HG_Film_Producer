@@ -1,3 +1,4 @@
+import {REVISION_RECEIPT_KEY,prepareRevisionReceipt} from "./filmwork-ai-revision-history.mjs";
 // Portable local project recipes, not media files. Restore only to a new workspace.
 import {PREPRODUCTION_KEY,readPreproduction} from "./filmwork-ai-preproduction.mjs";
 import {normalizeScene} from "./filmwork-director-timeline.mjs";
@@ -8,7 +9,7 @@ import {productionFollowupReport} from "./filmwork-ai-production-followup.mjs";
 import {listWorkspaces,createWorkspace,WORKSPACE_LOCK} from "./filmwork-isolated-workspace.mjs";
 export const BACKUP_LIMIT=2000000;
 export const BACKUP_KEYS=Object.freeze(["filmwork-director-v1","filmwork-takes-v1","filmwork-editing-pilot-v1","filmwork-sound-pilot-v1","filmwork-ai-scene-journal-v1","filmwork-ai-production-index-v1","filmwork-portfolio-v1","filmwork-active-brief-v1",PREPRODUCTION_KEY]);
-const absentKeys=[...BACKUP_KEYS,"filmwork-screening-v1"];
+const absentKeys=[...BACKUP_KEYS,"filmwork-screening-v1",REVISION_RECEIPT_KEY];
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const prefix=id=>"filmwork-workspace:"+id+":";
@@ -54,7 +55,7 @@ export function exportWorkspaceBackup({context,models}){
  if(BACKUP_KEYS.some(k=>context.storage.getItem(k)!==(own(data,k)?data[k]:null)))throw Error("Prosjektdata ble endret under kopiering. Prøv på nytt.");
  return raw;
 }
-export async function restoreWorkspaceBackup({raw,storage,models,locks,makeId,stageMedia,newTitle}){
+export async function restoreWorkspaceBackup({raw,storage,models,locks,makeId,stageMedia,newTitle,revisionOrigin}){
  const {backup,summary}=parseWorkspaceBackup(raw,models);
  if(newTitle!==undefined&&(typeof newTitle!=="string"||!newTitle.trim()||newTitle.trim().length>100))throw Error("Ugyldig navn på prosjektkopi.");
  if(!locks?.request)throw Error("Sikker lokal gjenoppretting støttes ikke.");
@@ -64,8 +65,15 @@ export async function restoreWorkspaceBackup({raw,storage,models,locks,makeId,st
   const written=[];let rollbackMedia=null;
   try{
    for(const k of BACKUP_KEYS)if(own(backup.data,k)){const target=prefix(id)+k;storage.setItem(target,backup.data[k]);written.push(target);}
+   const title=newTitle===undefined?(backup.title.slice(0,80)+" (gjenopprettet)").slice(0,100):newTitle.trim();
+   const receipt=revisionOrigin?await prepareRevisionReceipt({storage,childId:id,childTitle:title,origin:revisionOrigin,models}):null;
    if(stageMedia)rollbackMedia=await stageMedia(id);
-   const row=createWorkspace(storage,{id,title:newTitle===undefined?(backup.title.slice(0,80)+" (gjenopprettet)").slice(0,100):newTitle.trim()});
+   if(receipt){
+    receipt.assertCurrent();
+    const target=prefix(id)+REVISION_RECEIPT_KEY;
+    storage.setItem(target,receipt.raw);written.push(target);
+   }
+   const row=createWorkspace(storage,{id,title});
    return {row,summary};
   }catch(e){if(rollbackMedia)try{await rollbackMedia();}catch{}for(const k of written)try{storage.removeItem(k);}catch{}throw e;}
  });
