@@ -1067,3 +1067,83 @@ test("tampered proposal or missing approval cannot create revision project",asyn
  await assert.rejects(()=>x.create(null),/Godkjenn/);await assert.rejects(()=>x.create({...p,raw:p.raw+" "}),/endret/);
  await assert.rejects(()=>x.create(p,{locks:null}),/Sikker/);assert.equal(JSON.stringify([...x.data]),before);
 });
+
+function dramaturgyFixture(){
+ const x=comparisonCharacterFixture(),store=createPreproduction({storage:x.base,readTakes:()=>x.models.takes.read(x.base),now:()=>"dramaturgy"});
+ const plan=store.current().plan,third=newPlannedScene("scene-c");
+ Object.assign(third,{title:"Avslutningen",environment:0,roles:{A:"Ada",B:"Bo"},lines:[{role:"A",text:"Jeg har bestemt meg.",duration:4}]});
+ plan.scenes.push(third);store.save({expectedRevision:5,plan});
+ const t=x.models.takes.saveDirector(x.base,"take-dramaturgy-c",captureScene(compilePlannedScene(plan,"scene-c").scene));
+ store.bindTake({expectedRevision:6,sceneId:"scene-c",takeId:t.id});
+ const clips=[...x.clips,{id:"arc-c",source:t.id,start:0,end:4}],mix={...x.mix,effect:{...x.mix.effect,mute:true}};
+ x.put(x.base,"filmwork-editing-pilot-v1",clips);x.put(x.base,"filmwork-sound-pilot-v1",mix);
+ for(const k of VARIANT_SOURCE_KEYS)x.variant.setItem(k,x.base.getItem(k));
+ const review=()=>buildRevisionProposals({storage:x.storage,baselineId:x.context.id,variantId:x.row.id,models:x.models});
+ const options=()=>review().proposals.filter(p=>p.dramaturgy);
+ return {...x,clips,mix,review,options};
+}
+test("later explicit character turn can open a new version without changing any source interval",()=>{
+ const x=dramaturgyFixture(),before=JSON.stringify([...x.data]),r=x.review(),p=r.proposals.find(p=>p.id==="dramaturgy-cold-open");
+ assert.ok(p);assert.equal(r.dramaturgy.status,"available");
+ assert.deepEqual(p.clips,[x.clips[1],x.clips[0],x.clips[2]]);
+ assert.equal(p.durationBefore,16);assert.equal(p.durationAfter,16);assert.equal(p.dramaturgy.preservedClips,3);
+ assert.equal(p.dramaturgy.evidence.characterId,"Ada");assert.equal(p.dramaturgy.evidence.quote,"Jeg vil dra.");
+ assert.deepEqual(p.dramaturgy.after.scenes.map(s=>[s.sceneId,s.start,s.end]),[["scene-b",0,3],["scene-a",3,12],["scene-c",12,16]]);
+ assert.equal(JSON.stringify([...x.data]),before);assert.deepEqual(x.review(),r);
+});
+test("restoring authored order removes a scene-order finding and restores character evidence order",()=>{
+ const x=dramaturgyFixture();x.edit([x.clips[1],x.clips[0],x.clips[2]]);
+ const p=x.options().find(p=>p.id==="dramaturgy-script-order");assert.ok(p);
+ assert.deepEqual(p.clips,x.clips);assert.ok(p.targets.some(t=>t.code==="edited-scene-order"));
+ assert.equal(p.dramaturgy.before.characterEvents[0].order,"changed-order");assert.equal(p.dramaturgy.after.characterEvents[0].order,"planned-order");
+});
+test("nonlinear experiment explicitly shows reversed character evidence rather than claiming an improvement",()=>{
+ const x=dramaturgyFixture(),p=x.options().find(p=>p.id==="dramaturgy-cold-open");
+ assert.equal(p.dramaturgy.before.characterEvents[0].order,"planned-order");assert.equal(p.dramaturgy.after.characterEvents[0].order,"changed-order");
+ assert.ok(p.dramaturgy.risks.some(r=>r.characterId==="Ada"));assert.equal(p.requiresHumanReview,true);
+ const a=p.dramaturgy.before.markers.find(m=>m.quote==="Jeg vil ikke dra."),b=p.dramaturgy.after.markers.find(m=>m.quote===a.quote);
+ assert.equal(b.filmStart-a.filmStart,3);
+});
+test("only unique order alternatives are offered and no unchanged candidate is emitted",()=>{
+ const x=dramaturgyFixture();x.edit([x.clips[1],x.clips[0],x.clips[2]]);
+ const options=x.options();assert.ok(options.every(p=>JSON.stringify(p.clips)!==JSON.stringify([x.clips[1],x.clips[0],x.clips[2]])));
+ assert.equal(new Set(options.map(p=>JSON.stringify(p.clips))).size,options.length);
+});
+test("two-scene film may restore manuscript order but cannot propose a later opening",()=>{
+ const x=comparisonCharacterFixture();x.edit([...x.clips].reverse());
+ const r=buildRevisionProposals({storage:x.storage,baselineId:x.context.id,variantId:x.row.id,models:x.models});
+ assert.deepEqual(r.proposals.filter(p=>p.dramaturgy).map(p=>p.id),["dramaturgy-script-order"]);
+});
+test("scene order experiments refuse missing, repeated, split or stock footage",()=>{
+ const x=dramaturgyFixture();
+ for(const clips of [[x.clips[0],x.clips[2]],[...x.clips,{id:"repeat",source:x.clips[0].source,start:0,end:2}],[{...x.clips[0],end:3},{...x.clips[0],id:"split",start:3},...x.clips.slice(1)],[...x.clips,{id:"stock",source:"wide",start:0,end:2}]]){
+  x.edit(clips);const r=x.review();assert.equal(r.dramaturgy.status,"blocked");assert.equal(r.dramaturgy.count,0);assert.ok(r.dramaturgy.reason);
+ }
+});
+test("incomplete dialogue is never reordered while intentional silent edge trims are preserved",()=>{
+ const x=dramaturgyFixture();x.edit([{...x.clips[0],start:3},...x.clips.slice(1)]);assert.equal(x.review().dramaturgy.status,"blocked");
+ x.edit([{...x.clips[0],start:1,end:8},...x.clips.slice(1)]);
+ const p=x.options().find(p=>p.id==="dramaturgy-cold-open");assert.ok(p);assert.equal(p.clips[1].start,1);assert.equal(p.clips[1].end,8);assert.equal(p.durationAfter,14);
+});
+test("reordering preserves an active effect at the same source time",()=>{
+ const x=dramaturgyFixture();x.put(x.variant,"filmwork-sound-pilot-v1",{...x.mix,effect:{...x.mix.effect,mute:false},cue:.5});
+ const p=x.options().find(p=>p.id==="dramaturgy-cold-open");assert.ok(p);assert.equal(p.cueAction,"same-clip-source-time");assert.equal(p.mix.cue,3.5);
+ assert.equal(p.cueBefore.sourceTime,p.cueAfter.sourceTime);assert.equal(p.cueAfter.status,"planned-silence");
+});
+test("unanchored effect crossing a cut is muted only in proposed scene-order experiment",()=>{
+ const x=dramaturgyFixture(),mix={...x.mix,effect:{...x.mix.effect,mute:false},cue:8.9};x.put(x.variant,"filmwork-sound-pilot-v1",mix);
+ const p=x.options().find(p=>p.id==="dramaturgy-cold-open");assert.ok(p);assert.equal(p.cueAction,"muted-unanchored");assert.equal(p.mix.effect.mute,true);
+ assert.deepEqual(JSON.parse(x.variant.getItem("filmwork-sound-pilot-v1")),mix);
+});
+test("changed manuscript or unavailable sound data blocks scene-order proposals",()=>{
+ const x=dramaturgyFixture(),store=createPreproduction({storage:x.variant,now:()=>"later"}),plan=store.current().plan;plan.logline="Endret premiss";store.save({expectedRevision:7,plan});
+ assert.equal(x.review().dramaturgy.status,"blocked");
+ for(const k of VARIANT_SOURCE_KEYS)x.variant.setItem(k,x.base.getItem(k));
+ x.variant.removeItem("filmwork-sound-pilot-v1");assert.equal(x.review().dramaturgy.status,"blocked");
+});
+test("dramaturgic approval is bound to the exact stored timeline and remains read-only until creation",()=>{
+ const x=dramaturgyFixture(),review=x.review(),before=JSON.stringify([...x.data]);
+ const approved=prepareRevisionVariant({storage:x.storage,review,proposalId:"dramaturgy-cold-open",models:x.models});
+ assert.equal(JSON.stringify([...x.data]),before);assert.equal(approved.duration,16);
+ x.edit([...x.clips].reverse());assert.throws(()=>prepareRevisionVariant({storage:x.storage,review,proposalId:"dramaturgy-cold-open",models:x.models}),/endret/);
+});
