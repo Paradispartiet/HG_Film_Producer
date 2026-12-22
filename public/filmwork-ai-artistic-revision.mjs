@@ -1,5 +1,4 @@
 // Coordinated, bounded artistic experiments. Original workspaces and take recipes stay immutable.
-import {buildRevisionProposals} from "./filmwork-ai-revision-proposals.mjs";
 import {compareFilmVersions} from "./filmwork-ai-variant-review.mjs";
 import {PREPRODUCTION_KEY,readPreproduction,createPreproduction} from "./filmwork-ai-preproduction.mjs";
 import {readPostproductionInputs} from "./filmwork-ai-postproduction-plan.mjs";
@@ -85,7 +84,7 @@ function trimClip(clip,scene,planned,profile){
 function remapSound(mix,oldClips,newClips,scenes,profile,locked){
  const next=copy(mix),total=duration(newClips);
  if(!locked){next.room.level=Math.min(next.room.level,profile.room);next.pulse.level=Math.min(next.pulse.level,profile.pulse);}
- if(!active(mix)){next.cue=Math.min(next.cue,total);return {mix:next,action:"inactive"};}
+ if(!active(mix)){if(locked&&next.cue>total)return null;next.cue=Math.min(next.cue,total);return {mix:next,action:"inactive"};}
  const old=ranges(oldClips).find(c=>mix.cue>=c.filmStart&&mix.cue+.35<=c.filmEnd+1e-8),at=old?old.start+mix.cue-old.filmStart:null;
  const target=old?ranges(newClips).find(c=>c.id===old.id&&at>=c.start&&at+.35<=c.end+1e-8):null;
  const silent=(c,start)=>{let off=0;return scenes.get(c.id).lines.some(l=>{const begin=off;off+=l.duration;return !l.text.trim()&&start>=begin&&start+.35<=off+1e-8;});};
@@ -107,7 +106,7 @@ function derivedId(takes,profile,rev,index){
 }
 export function buildArtisticRevisions({storage,baselineId,variantId,models}){
  const directory=storage.getItem(WORKSPACE_DIRECTORY_KEY),a=stamp(storage,baselineId),b=stamp(storage,variantId);
- const review=buildRevisionProposals({storage,baselineId,variantId,models}),report=review.comparison,src=scratch(b),rev=readPreproduction(src).revisions.at(-1),inputs=readPostproductionInputs(src,models);
+ const report=compareFilmVersions({storage,baselineId,variantId,models}),src=scratch(b),rev=readPreproduction(src).revisions.at(-1),inputs=readPostproductionInputs(src,models);
  const result={baselineId,variantId,directory,baselineStamp:a,variantStamp:b,comparison:report,readOnly:true,status:"blocked",reason:"",options:[],unavailable:[],limitations:["To helhetlige stilforsøk, ikke en analyse av ferdig bilde eller lyd. Regi bygger på eksisterende replikkmarkører og valgte stilprofiler.","Manus, originalopptak, eksisterende bevegelse og eksplisitt spillestil beholdes. Fagnotater beskytter det aktuelle fagområdet mot automatiske stilendringer.","Bare nye virtuelle opptaksoppskrifter, ikke generert video eller innspilt tale. Ny gjennomgang kreves.","Kamera kontrolleres numerisk ved tre punkter per segment, ikke for visuell sikt eller kollisjon. Lydinnstillinger er forslag, ikke målt taletydelighet."]};
  const finish=()=>{if(storage.getItem(WORKSPACE_DIRECTORY_KEY)!==directory||!same(a,stamp(storage,baselineId))||!same(b,stamp(storage,variantId)))throw Error("Filmgrunnlaget er endret. Sammenlign på nytt.");return result;};
  const block=reason=>{result.reason=reason;return finish();};
@@ -121,7 +120,7 @@ export function buildArtisticRevisions({storage,baselineId,variantId,models}){
  if(!rows.some(r=>r.report.segments.some(t=>turns.has(t.variant.marker)&&t.variant.coverage==="complete")))return block("Ingen fullstendige eksplisitte vendepunktmarkører for et samordnet stilforsøk.");
  for(const profile of profiles){
   try{
-   const mem=scratch(b),store=createPreproduction({storage:mem,readTakes:()=>models.takes.read(mem),now:()=>"AI-revisjonsutkast"}),derived=[],clips=[],scenes=new Map(),geometrySamples=0;
+   const mem=scratch(b),store=createPreproduction({storage:mem,readTakes:()=>models.takes.read(mem),now:()=>"AI-revisjonsutkast"}),derived=[],clips=[],scenes=new Map();let geometrySamples=0;
    for(const row of rows){
     const {s,take,index}=row,original=take.director.scene;
     let style={scene:original,changes:[],protectedShots:[],geometrySamples:0};
@@ -138,7 +137,7 @@ export function buildArtisticRevisions({storage,baselineId,variantId,models}){
     }
     scenes.set(c.id,style.scene);clips.push(c);
    }
-   const ordered=profile.trim?clips:inputs.clips.map(c=>clips.find(x=>x.id===c.id));
+   const ordered=profile.trim&&!rev.plan.scenes.some(s=>s.notes.editing.trim())?clips:inputs.clips.map(c=>clips.find(x=>x.id===c.id));
    const sound=remapSound(inputs.mix,inputs.clips,ordered,scenes,profile,rev.plan.scenes.some(s=>s.notes.sound.trim()));
    if(!sound)throw Error("Lydeffekt med beskyttet lydnotat kan ikke forankres sikkert.");
    const takes=models.takes.read(mem);
