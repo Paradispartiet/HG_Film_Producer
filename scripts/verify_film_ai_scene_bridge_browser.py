@@ -474,6 +474,19 @@ with sync_playwright() as p:
                     assert page.evaluate("p=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith(p)).sort().map(k=>[k,localStorage.getItem(k)]))",prefix)==original_before_variant
                     page.goto(base+"production-studio.html?workspace="+workspace)
                     print("PASS: approved independent editable film variant, original project byte-for-byte unchanged")
+                    comparison=page.get_by_role("region",name="Sammenlign filmvarianter")
+                    expect(comparison.get_by_label("Grunnfilm",exact=True)).to_have_value(workspace)
+                    comparison.get_by_label("Filmvariant",exact=True).select_option(variant_id)
+                    before_compare=page.evaluate("()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))")
+                    comparison.get_by_role("button",name="Sammenlign valgte filmer",exact=True).click()
+                    expect(comparison).to_contain_text("Sammenligning klar. Ingen produksjonsdata er endret.")
+                    expect(comparison).to_contain_text("Forskjell: -0.5 s")
+                    expect(comparison).to_contain_text("En tidligere hel replikk er nå avkortet")
+                    expect(comparison).to_contain_text("2 identiske innledende manusrevisjoner")
+                    comparison.locator("summary").filter(has_text="Nøkkelscenen").first.click()
+                    expect(comparison).to_contain_text("Delvis brukt")
+                    assert page.evaluate("()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))")==before_compare
+                    print("PASS: read-only variant comparison after actual editing, partial dialogue evidence, unchanged localStorage")
                     assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).revisions.length",plan_key)==2
                     assert page.evaluate("localStorage.getItem('filmwork-ai-preproduction-v1')")==None
                     print("PASS: preproduction before capture, explicit read-only scene transfer, exact take association and local project isolation")
