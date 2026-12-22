@@ -950,6 +950,32 @@ test("same project or nonexistent project cannot be compared",()=>{
  assert.throws(()=>compareFilmVersions({storage:x.storage,baselineId:x.context.id,variantId:"missing",models:x.models}),/eksisterende/);
 });
 test("comparison detects a source storage change during analysis",()=>{
- const x=comparisonFixture(),models={...x.models,sound:{...x.models.sound,gains:m=>{x.variant.setItem("filmwork-screening-v1","changed");return x.models.sound.gains(m);}}};
+ const x=comparisonFixture(),models={...x.models,sound:{...x.models.sound,gains:m=>{x.base.setItem("filmwork-screening-v1","changed");return x.models.sound.gains(m);}}};
  assert.throws(()=>compareFilmVersions({storage:x.storage,baselineId:x.context.id,variantId:x.row.id,models}),/endret under sammenligning/);
+});
+
+function comparisonCharacterFixture(){
+ const x=comparisonFixture(),store=createPreproduction({storage:x.base,readTakes:()=>x.models.takes.read(x.base),now:()=>"new"});
+ const p=store.current().plan;p.scenes[0].lines[1].text="Jeg vil ikke dra.";
+ store.save({expectedRevision:3,plan:p});
+ const take=x.models.takes.saveDirector(x.base,"take-arc-review-a",captureScene(compilePlannedScene(p,"scene-a").scene));
+ store.bindTake({expectedRevision:4,sceneId:"scene-a",takeId:take.id});
+ const clips=[{id:"arc-a",source:take.id,start:0,end:9},x.full[1]];
+ x.put(x.base,"filmwork-editing-pilot-v1",clips);
+ for(const k of VARIANT_SOURCE_KEYS)x.variant.setItem(k,x.base.getItem(k));
+ return {...x,clips,take};
+}
+test("character statement evidence distinguishes reordered and repeated edited scenes",()=>{
+ const x=comparisonCharacterFixture();
+ assert.equal(x.compare().baselineCharacterEvents[0].order,"planned-order");
+ x.edit([...x.clips].reverse());let r=x.compare();
+ assert.equal(r.variantCharacterEvents[0].order,"changed-order");assert.ok(r.findings.some(f=>f.code==="character-evidence-change"));
+ x.edit([x.clips[0],{id:"repeat-arc",source:x.take.id,start:2,end:5},x.clips[1]]);r=x.compare();
+ assert.equal(r.variantCharacterEvents[0].order,"ambiguous-repeat");
+ x.edit([{...x.clips[0],start:3},x.clips[1]]);assert.equal(x.compare().variantCharacterEvents[0].order,"incomplete");
+});
+test("invalid effect placement cannot inherit a normalized screening signature",()=>{
+ const x=comparisonFixture(),m={...x.mix,cue:50};x.put(x.variant,"filmwork-sound-pilot-v1",m);
+ x.variant.setItem("filmwork-screening-v1",x.models.portfolio.signature(x.full,x.models.takes.read(x.variant),m));
+ const r=x.compare();assert.equal(r.variant.screened,false);assert.equal(r.variant.cue.status,"outside-timeline");assert.ok(r.findings.some(f=>f.code==="effect-placement"));
 });
