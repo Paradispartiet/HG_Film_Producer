@@ -480,7 +480,10 @@ with sync_playwright() as p:
                     before_compare=page.evaluate("()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))")
                     comparison.get_by_role("button",name="Sammenlign valgte filmer",exact=True).click()
                     expect(comparison).to_contain_text("Sammenligning klar. Ingen produksjonsdata er endret.")
-                    expect(comparison).to_contain_text("Forskjell: -0.5 s")
+                    # The original still includes the three stock clips (8 s).
+                    expect(comparison).to_contain_text("Manusrevisjon 2 · 4 klipp · 15 s")
+                    expect(comparison).to_contain_text("Manusrevisjon 2 · 1 klipp · 6.5 s")
+                    expect(comparison).to_contain_text("Forskjell: -8.5 s · -3 klipp")
                     expect(comparison).to_contain_text("En tidligere hel replikk er nå avkortet")
                     expect(comparison).to_contain_text("2 identiske innledende manusrevisjoner")
                     comparison.locator("summary").filter(has_text="Nøkkelscenen").first.click()
