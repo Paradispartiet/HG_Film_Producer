@@ -44,6 +44,24 @@ export function mountVariantReview({host,context,storage,models,locks}){
    const o=el("option",p.title);o.value=p.id;chooser.append(o);
    const d=el("details");d.append(el("summary",p.title),el("p",p.description),el("p","Varighet: "+p.durationBefore+" → "+p.durationAfter+" s."));
    for(const t of p.targets)d.append(el("p",t.text));
+   if(p.dramaturgy){
+    const g=p.dramaturgy;
+    const sequence=s=>s.scenes.map(x=>x.title+" ("+x.start+"–"+x.end+" s)").join(" → ");
+    d.append(el("p","Fortellingsforsøk · ikke en automatisk kvalitetsvurdering"),el("p","Før: "+sequence(g.before)),el("p","Forslag: "+sequence(g.after)),el("p",g.preservedClips+" klipp med identiske kildeintervaller. Alle replikksegmenters dekning er uendret."));
+    if(g.evidence)d.append(el("p","Grunnlag for alternativ åpning: "+g.evidence.characterId+": "+g.evidence.quote));
+    const beats=el("details");beats.append(el("summary","Vendepunktmarkører før og etter"));
+    for(const b of g.before.markers){
+     const a=g.after.markers.find(x=>x.sceneId===b.sceneId&&x.segment===b.segment);
+     if(a)beats.append(el("p",b.title+" · "+b.quote+" · "+b.filmStart+" → "+a.filmStart+" s"));
+    }
+    d.append(beats);
+    for(const e of g.after.characterEvents){
+     const old=g.before.characterEvents.find(x=>x.characterId===e.characterId&&x.kind===e.kind&&JSON.stringify(x.evidence.map(v=>[v.sceneId,v.segment]))===JSON.stringify(e.evidence.map(v=>[v.sceneId,v.segment])));
+     d.append(el("p","Karakterforløp: "+e.characterId+" · "+(orders[old?.order]||"Ukjent")+" → "+orders[e.order]));
+     for(const v of e.evidence)d.append(el("p",v.quote+" · "+val(v.filmStart)+" s"));
+    }
+    for(const risk of g.risks)d.append(el("p","Kontroller endret karakterrekkefølge: "+risk.characterId+". "+risk.question));
+   }
    for(const clip of p.clips){
     const old=review.comparison.variantTimeline.find(c=>c.id===clip.id);
     if(old&&(old.start!==clip.start||old.end!==clip.end))d.append(el("p","Klipp "+clip.id+" · "+clip.source+": "+old.start+"–"+old.end+" s → "+clip.start+"–"+clip.end+" s i kildeopptaket."));
@@ -56,6 +74,7 @@ export function mountVariantReview({host,context,storage,models,locks}){
    d.append(el("p","Effekt: "+(p.cueBefore?p.cueBefore.time+" s":"ingen aktiv")+" → "+(p.cueAfter?p.cueAfter.time+" s":"ingen aktiv")));
    section.append(d);
   }
+  if(review.dramaturgy?.reason)section.append(el("p","Dramaturgiske alternativer: "+review.dramaturgy.reason));
   for(const f of review.manual)section.append(el("p","Manuell kontroll: "+f.text+" "+f.reason));
   const prepare=el("button","Forbered revisjonsvariant"),apply=el("button","Opprett godkjent revisjonsvariant"),title=el("input"),info=el("p"),links=el("div");
   prepare.type=apply.type="button";title.maxLength=100;title.setAttribute("aria-label","Navn på revisjonsvariant");info.setAttribute("aria-live","polite");
