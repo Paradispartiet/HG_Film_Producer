@@ -487,6 +487,23 @@ with sync_playwright() as p:
                     expect(comparison).to_contain_text("Delvis brukt")
                     assert page.evaluate("()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))")==before_compare
                     print("PASS: read-only variant comparison after actual editing, partial dialogue evidence, unchanged localStorage")
+                    revisions=comparison.get_by_role("region",name="Intelligente revisjonsforslag")
+                    revisions.get_by_label("Velg revisjonsforslag",exact=True).select_option(label="Gjenopprett replikkdekning: Nøkkelscenen")
+                    expect(revisions.get_by_role("button",name="Opprett godkjent revisjonsvariant",exact=True)).to_be_disabled()
+                    revisions.get_by_role("button",name="Forbered revisjonsvariant",exact=True).click()
+                    expect(revisions).to_contain_text("Kontroller valgt alternativ: 7 s")
+                    revisions.get_by_label("Navn på revisjonsvariant",exact=True).fill("Nøkkelscenen revidert")
+                    revisions.get_by_role("button",name="Opprett godkjent revisjonsvariant",exact=True).click()
+                    expect(revisions).to_contain_text("Revisjonsvariant opprettet. Begge sammenlignede filmer er uendret.")
+                    revisions.get_by_role("link",name="Åpne revidert film i klipperommet",exact=True).click()
+                    revised_id=parse_qs(urlparse(page.url).query)["workspace"][0]
+                    assert revised_id not in [workspace,variant_id]
+                    page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+                    assert page.evaluate("FilmWorkEditorInfo().duration")==7
+                    assert page.evaluate("id=>localStorage.getItem('filmwork-workspace:'+id+':filmwork-screening-v1')",revised_id)==None
+                    assert page.evaluate("entries=>entries.every(([k,v])=>localStorage.getItem(k)===v)",[(k,v) for k,v in before_compare.items() if k.startswith(prefix) or k.startswith(variant_prefix)])
+                    page.goto(base+"production-studio.html?workspace="+workspace)
+                    print("PASS: approved targeted dialogue recovery in a new editable film with both original workspaces unchanged")
                     assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).revisions.length",plan_key)==2
                     assert page.evaluate("localStorage.getItem('filmwork-ai-preproduction-v1')")==None
                     print("PASS: preproduction before capture, explicit read-only scene transfer, exact take association and local project isolation")
