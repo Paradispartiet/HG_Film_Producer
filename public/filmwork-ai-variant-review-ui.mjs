@@ -1,6 +1,7 @@
+import {buildRevisionProposals,prepareRevisionVariant,createRevisionVariant} from "./filmwork-ai-revision-proposals.mjs";
 import {listWorkspaces,workspaceHref} from "./filmwork-isolated-workspace.mjs";
 import {compareFilmVersions} from "./filmwork-ai-variant-review.mjs";
-export function mountVariantReview({host,context,storage,models}){
+export function mountVariantReview({host,context,storage,models,locks}){
  if(!context.id)return null;
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
  const root=el("section");root.setAttribute("aria-label","Sammenlign filmvarianter");
@@ -34,6 +35,37 @@ export function mountVariantReview({host,context,storage,models}){
   d.append(el("p",s.cue?"Aktiv lydeffekt "+s.cue.time+" s · "+cues[s.cue.status]:s.mix?"Ingen aktiv lydeffekt.":"Lydgrunnlag ukjent."));
   const a=el("a","Åpne "+s.title+" i kinoen");a.href=workspaceHref("./editing-room.html?room=cinema",s.id);d.append(a);return d;
  }
+ function sameComparison(r,review){return r.variant.revision===review.revision&&r.variant.id===review.variantId&&r.baseline.id===review.baselineId;}
+ function renderProposals(review){
+  const section=el("section");section.setAttribute("aria-label","Intelligente revisjonsforslag");
+  section.append(el("h3","Intelligente revisjonsforslag"),el("p",review.proposals.length+" gjennomførbare alternativer · "+review.manual.length+" manuelle vurderingspunkter."));
+  const chooser=el("select");chooser.setAttribute("aria-label","Velg revisjonsforslag");
+  for(const p of review.proposals){
+   const o=el("option",p.title);o.value=p.id;chooser.append(o);
+   const d=el("details");d.append(el("summary",p.title),el("p",p.description),el("p","Varighet: "+p.durationBefore+" → "+p.durationAfter+" s."));
+   for(const t of p.targets)d.append(el("p",t.text));
+   d.append(el("p","Effekt: "+(p.cueBefore?p.cueBefore.time+" s":"ingen aktiv")+" → "+(p.cueAfter?p.cueAfter.time+" s":"ingen aktiv")));
+   section.append(d);
+  }
+  for(const f of review.manual)section.append(el("p","Manuell kontroll: "+f.text+" "+f.reason));
+  const prepare=el("button","Forbered revisjonsvariant"),apply=el("button","Opprett godkjent revisjonsvariant"),title=el("input"),info=el("p"),links=el("div");
+  prepare.type=apply.type="button";title.maxLength=100;title.setAttribute("aria-label","Navn på revisjonsvariant");info.setAttribute("aria-live","polite");
+  prepare.disabled=!review.proposals.length||typeof locks?.request!=="function";apply.disabled=true;
+  let approved=null,busy=false;
+  chooser.onchange=()=>{approved=null;apply.disabled=true;info.textContent="Forbered valgt alternativ.";links.replaceChildren();};
+  prepare.onclick=()=>{if(busy)return;approved=null;apply.disabled=true;links.replaceChildren();try{
+   approved=prepareRevisionVariant({storage,review,proposalId:chooser.value,models});title.value=approved.title;
+   info.textContent="Kontroller valgt alternativ: "+approved.duration+" s. Originalprosjektene og innspilt dialog beholdes uendret. Ny prøvevisning kreves.";apply.disabled=false;
+  }catch(e){info.textContent=e.message;}};
+  apply.onclick=async()=>{if(!approved||busy)return;busy=true;section.inert=true;apply.disabled=true;try{
+   const r=await createRevisionVariant({storage,approved,models,locks,makeId:()=>"fw-"+crypto.randomUUID(),title:title.value});
+   const a=el("a","Åpne revidert film i klipperommet");a.href=workspaceHref("./editing-room.html",r.row.id);
+   const b=el("a","Åpne revidert produksjonsplan");b.href=workspaceHref("./production-studio.html",r.row.id);
+   links.replaceChildren(a,el("p",""),b);info.textContent="Revisjonsvariant opprettet. Begge sammenlignede filmer er uendret.";approved=null;
+  }catch(e){approved=null;info.textContent=e.message;}finally{busy=false;section.inert=false;}};
+  if(review.proposals.length)section.append(chooser,prepare,title,apply,info,links);
+  for(const l of review.limitations)section.append(el("p",l));return section;
+ }
  function render(r){
   result.replaceChildren(el("h3","Sammenligning av lagrede filmoppskrifter"),summary(r.baseline),summary(r.variant));
   result.append(el("p","Forskjell: "+signed(r.durationDelta)+" s · "+signed(r.clipDelta)+" klipp · "+r.sharedRevisions+" identiske innledende manusrevisjoner."),el("p",r.samePlan?"Identisk lagret manusplan.":"Manusplanene er forskjellige."));
@@ -66,6 +98,12 @@ export function mountVariantReview({host,context,storage,models}){
   else if(!r.soundChanges.length)result.append(el("p","Identiske registrerte miksinnstillinger."));
   else for(const s of r.soundChanges)result.append(el("p",(fields[s.field]||s.field)+": "+val(s.before)+" → "+val(s.after)));
   for(const l of r.limitations)result.append(el("p",l));
+  try{
+   const review=buildRevisionProposals({storage,baselineId:r.baseline.id,variantId:r.variant.id,models});
+   if(!sameComparison(r,review))throw Error("Sammenlign på nytt før revisjon.");
+   result.append(renderProposals(review));
+  }catch(e){result.append(el("p","Revisjonsforslag: "+e.message));}
+
  }
  compare.onclick=()=>{result.replaceChildren();try{const r=compareFilmVersions({storage,baselineId:base.value,variantId:variant.value,models});render(r);status.textContent="Sammenligning klar. Ingen produksjonsdata er endret.";}catch(e){status.textContent=e.message;}};
  root.append(el("h2","FilmMaker AI · Sammenlign filmvarianter"),el("p","Velg to lokale prosjekter med lagrede tidslinjer. Ingen slektskap eller beste film antas automatisk."),base,variant,compare,refresh,status,result);
