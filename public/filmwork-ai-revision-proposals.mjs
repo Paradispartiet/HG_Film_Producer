@@ -162,7 +162,7 @@ export async function createRevisionVariant({storage,approved,models,locks,makeI
   if(!same(fresh,approved))throw Error("Godkjenningsgrunnlaget er endret.");
   return fresh;
  };
- const prepared=check();
- const result=await restoreWorkspaceBackup({raw:prepared.raw,storage,models,locks,makeId,newTitle:title??prepared.title,stageMedia:()=>{check();}});
+ const prepared=check(),proposal=prepared.review.proposals.find(p=>p.id===prepared.proposalId);
+ const result=await restoreWorkspaceBackup({raw:prepared.raw,storage,models,locks,makeId,newTitle:title??prepared.title,revisionOrigin:{kind:proposal.dramaturgy?"dramaturgic":"targeted",parentId:prepared.review.variantId,baselineId:prepared.review.baselineId,optionId:proposal.id,optionTitle:proposal.title},stageMedia:()=>{check();}});
  return {...result,proposalId:prepared.proposalId,dialogue:"not-copied"};
 }
