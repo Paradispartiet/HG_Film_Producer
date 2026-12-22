@@ -865,3 +865,91 @@ test("incomplete or corrupt production data cannot offer a working variant",()=>
  const x=workflowFixture(),takes=x.models.takes.read(x.context.storage);takes[0].director.scene.lines[0].camera="B";x.context.storage.setItem("filmwork-takes-v1",JSON.stringify(takes));
  assert.equal(x.report().stages.find(s=>s.id==="preview").status,"blocked");assert.throws(x.prepare,/Bekreft/);
 });
+
+import {compareFilmVersions} from "../public/filmwork-ai-variant-review.mjs";
+function comparisonFixture(){
+ const x=workflowFixture(),row=createWorkspace(x.storage,{id:"fw-comparison-1234",title:"Alternativfilm"}),variant=x.open(row.id);
+ for(const k of VARIANT_SOURCE_KEYS)variant.setItem(k,x.context.storage.getItem(k));
+ const put=(s,k,v)=>s.setItem(k,JSON.stringify(v)),base=x.context.storage;
+ const full=[{id:"a",source:x.t1.id,start:0,end:9},{id:"b",source:x.t2.id,start:0,end:3}];
+ put(base,"filmwork-editing-pilot-v1",full);put(variant,"filmwork-editing-pilot-v1",full);
+ const compare=()=>compareFilmVersions({storage:x.storage,baselineId:x.context.id,variantId:row.id,models:x.models});
+ const edit=clips=>put(variant,"filmwork-editing-pilot-v1",clips);
+ return {...x,row,variant,base,full,compare,edit,put};
+}
+test("identical film recipes compare without mutation or artificial differences",()=>{
+ const x=comparisonFixture(),before=JSON.stringify([...x.data]),r=x.compare();
+ assert.equal(r.readOnly,true);assert.equal(r.samePlan,true);assert.equal(r.sharedRevisions,3);assert.equal(r.durationDelta,0);
+ assert.deepEqual(r.findings,[]);assert.deepEqual(r.soundChanges,[]);assert.deepEqual(x.compare(),r);assert.equal(JSON.stringify([...x.data]),before);
+});
+test("shorter silent edges preserve complete spoken segments",()=>{
+ const x=comparisonFixture();x.edit([{...x.full[0],start:1,end:8},x.full[1]]);
+ const r=x.compare();assert.equal(r.durationDelta,-2);
+ assert.deepEqual(r.scenes[0].segments.map(s=>s.variant.coverage),["partial","complete","complete","partial"]);
+ assert.ok(!r.findings.some(f=>f.code==="lost-complete-dialogue"));
+});
+test("partial and omitted dialogue are distinguished from complete dialogue",()=>{
+ const x=comparisonFixture();x.edit([{...x.full[0],start:3,end:5},x.full[1]]);
+ const r=x.compare(),s=r.scenes[0].segments;
+ assert.equal(s[1].variant.coverage,"partial");assert.equal(s[1].variant.uniqueSeconds,2);assert.equal(s[2].variant.coverage,"absent");
+ assert.deepEqual(r.findings.filter(f=>f.code==="lost-complete-dialogue").map(f=>f.segment),[2,3]);
+});
+test("repeated footage does not inflate unique source coverage",()=>{
+ const x=comparisonFixture();x.edit([x.full[0],{id:"repeat",source:x.t1.id,start:2,end:5},x.full[1]]);
+ const r=x.compare(),s=r.scenes[0].segments[1].variant;assert.equal(s.uniqueSeconds,3);assert.equal(s.playedSeconds,6);assert.equal(s.fullOccurrences,2);
+ assert.ok(r.findings.some(f=>f.code==="repeated-dialogue"&&f.segment===2));
+});
+test("complete source union across separate clips is not a complete single occurrence",()=>{
+ const x=comparisonFixture();x.edit([{...x.full[0],end:3.5},{id:"part",source:x.t1.id,start:3.5,end:9},x.full[1]]);
+ const r=x.compare(),s=r.scenes[0].segments[1].variant;assert.equal(s.uniqueSeconds,3);assert.equal(s.fullOccurrences,0);assert.equal(s.coverage,"fragmented");
+ assert.ok(r.findings.some(f=>f.code==="lost-complete-dialogue"&&f.segment===2));
+});
+test("changed edited scene order is detected independently of unchanged screenplay",()=>{
+ const x=comparisonFixture();x.edit([...x.full].reverse());const r=x.compare();
+ assert.equal(r.samePlan,true);assert.deepEqual(r.baselineSceneOrder,["scene-a","scene-b"]);assert.deepEqual(r.variantSceneOrder,["scene-b","scene-a"]);
+ assert.ok(r.findings.some(f=>f.code==="edited-scene-order"));
+});
+test("different source recipe compares settings only with confirmed matching script",()=>{
+ const x=comparisonFixture(),takes=x.models.takes.read(x.variant);takes[0].director.scene.lines[2].cameraSetup.lens=85;
+ x.put(x.variant,"filmwork-takes-v1",takes);
+ const store=createPreproduction({storage:x.variant,readTakes:()=>x.models.takes.read(x.variant),now:()=>"later"});
+ store.bindTake({expectedRevision:3,sceneId:"scene-a",takeId:x.t1.id});
+ const r=x.compare();assert.equal(r.sharedRevisions,3);assert.equal(r.scenes[0].sourceMatch,"different-recipe");
+ assert.ok(r.scenes[0].segments[2].settingChanges.some(c=>c.field==="lens"&&c.after===85));
+ assert.ok(r.findings.some(f=>f.code==="dramaturgic-settings"));
+});
+test("changed screenplay identity suppresses unsafe segment alignment",()=>{
+ const x=comparisonFixture(),store=createPreproduction({storage:x.variant,now:()=>"later"}),p=store.current().plan;
+ p.scenes[0].roles.A="Kari";store.save({expectedRevision:3,plan:p});const r=x.compare();
+ assert.equal(r.scenes[0].scriptStatus,"changed-dialogue-or-roles");assert.deepEqual(r.scenes[0].segments,[]);assert.equal(r.samePlan,false);
+ assert.ok(r.findings.some(f=>f.code==="script-change"));
+});
+test("unconfirmed changed take remains unknown instead of being reported missing dialogue",()=>{
+ const x=comparisonFixture(),takes=x.models.takes.read(x.variant);takes[0].director.scene.lines[2].cameraSetup.lens=85;
+ x.put(x.variant,"filmwork-takes-v1",takes);const r=x.compare();
+ assert.equal(r.scenes[0].sourceMatch,"unverified");assert.ok(r.scenes[0].segments.every(s=>s.variant.coverage==="unknown"));
+ assert.ok(r.findings.some(f=>f.code==="unverified-source"));assert.ok(!r.findings.some(f=>f.code==="lost-complete-dialogue"));
+});
+test("changed effect cue over planned dialogue is flagged with exact scene evidence",()=>{
+ const x=comparisonFixture();x.put(x.base,"filmwork-sound-pilot-v1",{...x.mix,cue:.5});
+ x.put(x.variant,"filmwork-sound-pilot-v1",{...x.mix,cue:3});
+ const r=x.compare();assert.equal(r.baseline.cue.status,"planned-silence");assert.equal(r.variant.cue.status,"planned-dialogue");
+ assert.deepEqual(r.variant.cue.segments,[2]);assert.ok(r.findings.some(f=>f.code==="effect-over-dialogue"&&f.sceneId==="scene-a"));
+ assert.ok(r.soundChanges.some(s=>s.field==="cue"&&s.before===.5&&s.after===3));
+});
+test("unknown mix, unlinked stock clip and invalid timeline are not treated as verified evidence",()=>{
+ const x=comparisonFixture();x.variant.removeItem("filmwork-sound-pilot-v1");
+ x.edit([x.full[0],{id:"stock",source:"wide",start:0,end:2}]);
+ const r=x.compare();assert.equal(r.soundChanges,null);assert.deepEqual(r.variant.unverifiedClips,["stock"]);
+ assert.ok(r.findings.some(f=>f.code==="mix-unverified"));assert.ok(r.findings.some(f=>f.code==="unverified-clips"));
+ x.edit([{id:"bad",source:"unknown",start:0,end:2}]);assert.throws(x.compare,/gyldig opptaksregister/);
+});
+test("same project or nonexistent project cannot be compared",()=>{
+ const x=comparisonFixture();
+ assert.throws(()=>compareFilmVersions({storage:x.storage,baselineId:x.row.id,variantId:x.row.id,models:x.models}),/forskjellige/);
+ assert.throws(()=>compareFilmVersions({storage:x.storage,baselineId:x.context.id,variantId:"missing",models:x.models}),/eksisterende/);
+});
+test("comparison detects a source storage change during analysis",()=>{
+ const x=comparisonFixture(),models={...x.models,sound:{...x.models.sound,gains:m=>{x.variant.setItem("filmwork-screening-v1","changed");return x.models.sound.gains(m);}}};
+ assert.throws(()=>compareFilmVersions({storage:x.storage,baselineId:x.context.id,variantId:x.row.id,models}),/endret under sammenligning/);
+});
