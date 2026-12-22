@@ -58,18 +58,18 @@ with sync_playwright() as p:
         for take in [first,second]:
             page.locator("#takeSource").select_option(take)
             page.locator("#addTake").click()
-        page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+        page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
         assert page.evaluate("FilmWorkEditorInfo().duration")==14
         page.locator("#seek").fill("9.3")
         assert page.evaluate("FilmWorkEditorInfo().directorLast.model")=="actor-03"
         page.screenshot(path=str(out/"edit.png"))
         page.goto(base+"editing-room.html?room=sound")
-        page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+        page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
         page.locator("#master").fill("70")
         page.locator("#roomLevel").fill("25")
         assert page.evaluate("JSON.parse(localStorage.getItem('filmwork-sound-pilot-v1')).master")==.7
         page.goto(base+"editing-room.html?room=cinema")
-        page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+        page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
         page.locator("#recordDialogue summary").click()
         expect(page.locator("#recordFileA")).to_be_enabled()
         for role in ["A","B"]:
@@ -163,9 +163,9 @@ with sync_playwright() as p:
         expect(page.locator("#filmTitle")).to_have_text("Den siste nøkkelen")
         expect(page.locator("#progress")).to_have_text("0 / 3")
         page.locator("#watch").click()
-        page.wait_for_function("FilmWorkEditorInfo().directorReady",timeout=120000)
+        page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
         assert page.evaluate("FilmWorkEditorInfo().duration")==14
-        page.wait_for_function("FilmWorkRecordedInfo().A?.duration===14 && FilmWorkRecordedInfo().B?.duration===14",timeout=30000)
+        page.wait_for_function("()=>window.FilmWorkRecordedInfo?.()?.A?.duration===14 && window.FilmWorkRecordedInfo?.()?.B?.duration===14",timeout=30000)
         page.locator("#recordDialogue summary").click()
         expect(page.locator("#recordStatus")).to_contain_text("Arkivert dialog gjenopprettet")
         assert page.evaluate("FilmWorkRecordedInfo().A.level")==.75
@@ -176,6 +176,6 @@ with sync_playwright() as p:
         page.locator("#deleteDialogue").click()
         expect(page.locator("#recordStatus")).to_contain_text("Arbeidsprosjektets lyd er bevart")
         page.goto(base+"editing-room.html?room=cinema")
-        page.wait_for_function("FilmWorkRecordedInfo().A?.duration===14 && FilmWorkRecordedInfo().B?.duration===14",timeout=120000)
+        page.wait_for_function("()=>window.FilmWorkRecordedInfo?.()?.A?.duration===14 && window.FilmWorkRecordedInfo?.()?.B?.duration===14",timeout=120000)
         assert not errors,errors
         print("PASS complete two-scene sample production, audio/video file, free-film archive",file.name,file.stat().st_size,flush=True)
