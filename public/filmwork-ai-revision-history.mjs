@@ -34,11 +34,31 @@ function validateSummary(s){
  if(s.mix!==null&&(!shape(s.mix,["room","pulse","effect","cue","master"])||!number(s.mix.cue,0,480)||!number(s.mix.master,0,1)||["room","pulse","effect"].some(k=>!shape(s.mix[k],["level","mute"])||!number(s.mix[k].level,0,1)||typeof s.mix[k].mute!=="boolean")))return false;
  return true;
 }
+const settingFields=["direction","camera","cameraSetup.mode","cameraSetup.lens","cameraSetup.distance","cameraSetup.fillPower","cameraSetup.softness"];
+const fieldValue=(line,field)=>field.split(".").reduce((v,k)=>v?.[k],line);
+const settingValue=v=>typeof v==="string"&&v.length<=40||Number.isFinite(v)&&Math.abs(v)<=100;
+function sceneSettingChanges(before,after,models){
+ const read=raw=>{const storage=storageView(raw),revision=readPreproduction(storage).revisions.at(-1),takes=models.takes.read(storage);return {revision,takes};};
+ const a=read(before),b=read(after),changes=[];
+ for(const next of b.revision?.plan.scenes??[]){
+  const old=a.revision?.plan.scenes.find(s=>s.id===next.id);
+  if(!old||!same(old.roles,next.roles)||!same(old.lines,next.lines))continue;
+  const exact=(r,id)=>{const binding=r.revision.bindings.find(b=>b.sceneId===id),t=r.takes.find(t=>t.id===binding?.takeId);return t&&JSON.stringify(t)===binding.sourceStamp?t:null;};
+  const source=exact(a,next.id),result=exact(b,next.id);
+  if(!source||!result)continue;
+  for(let i=0;i<next.lines.length;i++)for(const field of settingFields){
+   const u=fieldValue(source.director.scene.lines[i],field),v=fieldValue(result.director.scene.lines[i],field);
+   if(u!==v&&settingValue(u)&&settingValue(v))changes.push({sceneId:next.id,segment:i+1,field,before:u,after:v});
+  }
+ }
+ return changes;
+}
+const validSceneChanges=rows=>Array.isArray(rows)&&rows.length<=12*8*settingFields.length&&rows.every(r=>shape(r,["sceneId","segment","field","before","after"])&&text(r.sceneId,64)&&count(r.segment,8)&&r.segment>0&&settingFields.includes(r.field)&&settingValue(r.before)&&settingValue(r.after)&&r.before!==r.after);
 function validSnapshot(s){return shape(s,["id","title","digest","summary"])&&validId(s.id)&&text(s.title,100)&&hash(s.digest)&&validateSummary(s.summary);}
 export function parseRevisionReceipt(raw,workspaceId){
- if(typeof raw!=="string"||raw.length>40000)throw Error("Ugyldig lokal revisjonskvittering.");
+ if(typeof raw!=="string"||raw.length>100000)throw Error("Ugyldig lokal revisjonskvittering.");
  const r=JSON.parse(raw);
- if(!shape(r,["version","kind","optionId","optionTitle","at","source","baseline","result"])||r.version!==1||!kinds.includes(r.kind)||!text(r.optionId,160)||!text(r.optionTitle,200)||!text(r.at,40)||!Number.isFinite(Date.parse(r.at))||!validSnapshot(r.source)||!validSnapshot(r.result)||r.result.id!==workspaceId||r.source.id===workspaceId||!(r.baseline===null||validSnapshot(r.baseline)&&r.baseline.id!==workspaceId&&r.baseline.id!==r.source.id)||((r.kind==="production")!==(r.baseline===null)))throw Error("Ugyldig lokal revisjonskvittering.");
+ if(!shape(r,["version","kind","optionId","optionTitle","at","source","baseline","result","sceneChanges"])||r.version!==1||!validSceneChanges(r.sceneChanges)||!kinds.includes(r.kind)||!text(r.optionId,160)||!text(r.optionTitle,200)||!text(r.at,40)||!Number.isFinite(Date.parse(r.at))||!validSnapshot(r.source)||!validSnapshot(r.result)||r.result.id!==workspaceId||r.source.id===workspaceId||!(r.baseline===null||validSnapshot(r.baseline)&&r.baseline.id!==workspaceId&&r.baseline.id!==r.source.id)||((r.kind==="production")!==(r.baseline===null)))throw Error("Ugyldig lokal revisjonskvittering.");
  return r;
 }
 // Called only inside the existing directory lock after staging, before directory publication.
@@ -51,9 +71,9 @@ export async function prepareRevisionReceipt({storage,childId,childTitle,origin,
  const assertCurrent=()=>{
   if(storage.getItem(WORKSPACE_DIRECTORY_KEY)!==directory||receiptRaw(storage,childId)!==null||records.some(r=>!same(r.raw,rawFor(storage,r.row.id))))throw Error("Filmgrunnlaget er endret. Beregn revisjonen på nytt.");
  };
- const snapshots=await Promise.all(records.map(async r=>({...r.row,digest:await digest(r.raw),summary:summarize(r.raw,models)})));
+ const snapshots=await Promise.all(records.map(async r=>({id:r.row.id,title:r.row.title,digest:await digest(r.raw),summary:summarize(r.raw,models)})));
  assertCurrent();
- const raw=JSON.stringify({version:1,kind:origin.kind,optionId:origin.optionId,optionTitle:origin.optionTitle,at:now(),source:snapshots[0],baseline:baseline?snapshots[1]:null,result:snapshots.at(-1)});
+ const raw=JSON.stringify({version:1,kind:origin.kind,optionId:origin.optionId,optionTitle:origin.optionTitle,at:now(),source:snapshots[0],baseline:baseline?snapshots[1]:null,result:snapshots.at(-1),sceneChanges:sceneSettingChanges(records[0].raw,records.at(-1).raw,models)});
  parseRevisionReceipt(raw,childId);
  return {raw,assertCurrent};
 }
@@ -73,7 +93,7 @@ export function revisionChanges(receipt){
   const get=m=>field.split(".").reduce((o,k)=>o[k],m),before=get(a.mix),after=get(b.mix);
   return before===after?[]:[{field,before,after}];
  }):null;
- return {durationBefore:a.duration,durationAfter:b.duration,revisionBefore:a.revision,revisionAfter:b.revision,takeCountBefore:a.takeCount,takeCountAfter:b.takeCount,clips,bindings,mix};
+ return {durationBefore:a.duration,durationAfter:b.duration,revisionBefore:a.revision,revisionAfter:b.revision,takeCountBefore:a.takeCount,takeCountAfter:b.takeCount,clips,bindings,mix,sceneChanges:receipt.sceneChanges};
 }
 // Walk only explicitly recorded parent links. Baselines are references, never ancestry.
 export async function readRevisionHistory({storage,workspaceId,digest=recipeDigest}){
