@@ -23,6 +23,8 @@ with sync_playwright() as p:
         assert result=={"width":480,"height":270},result
         assert file.stat().st_size>1000
         print("PASS actual downloadable video",file.name,file.stat().st_size,flush=True)
+        old_url=page.locator("#videoDownload").get_attribute("href")
+        expect(page.locator("#exportFilm")).to_be_enabled(timeout=30000)
         page.locator("#exportQuality").select_option("hd")
         page.locator("#exportFilm").click()
         try:
@@ -32,4 +34,6 @@ with sync_playwright() as p:
             raise
         result=page.evaluate("""async()=>{const v=document.createElement('video');v.src=document.getElementById('videoDownload').href;await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=j;});return {width:v.videoWidth,height:v.videoHeight};}""")
         assert result=={"width":1280,"height":720},result
-        print("PASS native HD export metadata",flush=True)
+        assert page.locator("#videoDownload").get_attribute("href")!=old_url
+        expect(page.locator("#exportFilm")).to_be_enabled()
+        print("PASS native HD export metadata and fresh download URL",flush=True)
