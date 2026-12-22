@@ -1,4 +1,5 @@
 // Portable local project recipes, not media files. Restore only to a new workspace.
+import {PREPRODUCTION_KEY,readPreproduction} from "./filmwork-ai-preproduction.mjs";
 import {normalizeScene} from "./filmwork-director-timeline.mjs";
 import {createSavedSceneJournal} from "./filmwork-director-ai-journal.mjs";
 import {createProductionIndex} from "./filmwork-ai-production-index.mjs";
@@ -6,7 +7,7 @@ import {buildProductionRevisionPlan} from "./filmwork-ai-production-review.mjs";
 import {productionFollowupReport} from "./filmwork-ai-production-followup.mjs";
 import {listWorkspaces,createWorkspace,WORKSPACE_LOCK} from "./filmwork-isolated-workspace.mjs";
 export const BACKUP_LIMIT=2000000;
-export const BACKUP_KEYS=Object.freeze(["filmwork-director-v1","filmwork-takes-v1","filmwork-editing-pilot-v1","filmwork-sound-pilot-v1","filmwork-ai-scene-journal-v1","filmwork-ai-production-index-v1","filmwork-portfolio-v1","filmwork-active-brief-v1"]);
+export const BACKUP_KEYS=Object.freeze(["filmwork-director-v1","filmwork-takes-v1","filmwork-editing-pilot-v1","filmwork-sound-pilot-v1","filmwork-ai-scene-journal-v1","filmwork-ai-production-index-v1","filmwork-portfolio-v1","filmwork-active-brief-v1",PREPRODUCTION_KEY]);
 const absentKeys=[...BACKUP_KEYS,"filmwork-screening-v1"];
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -34,6 +35,7 @@ function validateData(data,models){
   const index=createProductionIndex({storage,readSnapshot:()=>{throw Error("read only");},makeId:()=>{throw Error("read only");}});
   for(const p of index.list()){for(const r of p.revisions)buildProductionRevisionPlan(p,r.number);productionFollowupReport(p);}
  }
+ if(own(data,PREPRODUCTION_KEY))readPreproduction(storage);
  models.portfolio.read(storage);
  if(own(data,"filmwork-active-brief-v1"))requireValid(models.portfolio.allBriefs.some(b=>b.id===data["filmwork-active-brief-v1"]));
  return {takes:takes.length,clips:clips?.length||0,films:models.portfolio.read(storage).length};
@@ -52,8 +54,9 @@ export function exportWorkspaceBackup({context,models}){
  if(BACKUP_KEYS.some(k=>context.storage.getItem(k)!==(own(data,k)?data[k]:null)))throw Error("Prosjektdata ble endret under kopiering. Prøv på nytt.");
  return raw;
 }
-export async function restoreWorkspaceBackup({raw,storage,models,locks,makeId,stageMedia}){
+export async function restoreWorkspaceBackup({raw,storage,models,locks,makeId,stageMedia,newTitle}){
  const {backup,summary}=parseWorkspaceBackup(raw,models);
+ if(newTitle!==undefined&&(typeof newTitle!=="string"||!newTitle.trim()||newTitle.trim().length>100))throw Error("Ugyldig navn på prosjektkopi.");
  if(!locks?.request)throw Error("Sikker lokal gjenoppretting støttes ikke.");
  return locks.request(WORKSPACE_LOCK,{mode:"exclusive"},async()=>{
   const id=makeId();
@@ -62,7 +65,7 @@ export async function restoreWorkspaceBackup({raw,storage,models,locks,makeId,st
   try{
    for(const k of BACKUP_KEYS)if(own(backup.data,k)){const target=prefix(id)+k;storage.setItem(target,backup.data[k]);written.push(target);}
    if(stageMedia)rollbackMedia=await stageMedia(id);
-   const row=createWorkspace(storage,{id,title:(backup.title.slice(0,80)+" (gjenopprettet)").slice(0,100)});
+   const row=createWorkspace(storage,{id,title:newTitle===undefined?(backup.title.slice(0,80)+" (gjenopprettet)").slice(0,100):newTitle.trim()});
    return {row,summary};
   }catch(e){if(rollbackMedia)try{await rollbackMedia();}catch{}for(const k of written)try{storage.removeItem(k);}catch{}throw e;}
  });
