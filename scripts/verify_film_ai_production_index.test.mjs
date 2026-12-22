@@ -1147,3 +1147,114 @@ test("dramaturgic approval is bound to the exact stored timeline and remains rea
  assert.equal(JSON.stringify([...x.data]),before);assert.equal(approved.duration,16);
  x.edit([...x.clips].reverse());assert.throws(()=>prepareRevisionVariant({storage:x.storage,review,proposalId:"dramaturgy-cold-open",models:x.models}),/endret/);
 });
+
+import {buildArtisticRevisions,prepareArtisticVariant,createArtisticVariant} from "../public/filmwork-ai-artistic-revision.mjs";
+function artisticFixture(){
+ const x=dramaturgyFixture();
+ const review=()=>buildArtisticRevisions({storage:x.storage,baselineId:x.context.id,variantId:x.row.id,models:x.models});
+ const prepare=(profileId="concentrated",r=review())=>prepareArtisticVariant({storage:x.storage,review:r,profileId,models:x.models});
+ const create=(approved,extra={})=>createArtisticVariant({storage:x.storage,approved,models:x.models,locks:x.locks,makeId:()=>"fw-artistic-film-1234",...extra});
+ const options=()=>review().options;
+ return {...x,review,prepare,create,options};
+}
+const artisticData=p=>({takes:JSON.parse(p.data["filmwork-takes-v1"]),history:JSON.parse(p.data[PREPRODUCTION_KEY]).revisions});
+test("coordinated artistic proposals use real virtual source recipes and preserve full screenplay history",()=>{
+ const x=artisticFixture(),before=JSON.stringify([...x.data]),r=x.review();
+ assert.equal(r.status,"available",JSON.stringify(r.unavailable));assert.deepEqual(r.options.map(p=>p.id),["concentrated","reflective"]);
+ for(const p of r.options){
+  const d=artisticData(p),old=x.models.takes.read(x.variant),history=readPreproduction(x.variant).revisions;
+  assert.ok(p.derived.length>=1);assert.ok(p.geometrySamples>0);
+  assert.deepEqual(d.takes.slice(0,old.length),old);
+  assert.deepEqual(d.history.slice(0,history.length),history);
+  assert.deepEqual(d.history.at(-1).plan,history.at(-1).plan);
+  for(const item of p.derived){
+   const a=d.takes.find(t=>t.id===item.originalTakeId),b=d.takes.find(t=>t.id===item.newTakeId);
+   assert.notEqual(a.id,b.id);assert.deepEqual(b.director.scene.lines.map(({role,text,duration})=>({role,text,duration})),a.director.scene.lines.map(({role,text,duration})=>({role,text,duration})));
+   assert.equal(b.director.duration,a.director.duration);assert.deepEqual(b.director.scene.props,a.director.scene.props);
+   assert.equal(d.history.at(-1).bindings.find(v=>v.sceneId===item.sceneId).takeId,b.id);
+   assert.ok(p.clips.some(c=>c.source===b.id));
+  }
+ }
+ assert.equal(JSON.stringify([...x.data]),before);assert.deepEqual(x.review(),r);
+});
+test("concentrated and reflective profiles coordinate actual camera, direction, lighting, rhythm and sound",()=>{
+ const x=artisticFixture(),[a,b]=x.options();
+ for(const p of [a,b])assert.ok(["camera","lighting","director"].every(area=>p.derived.some(s=>s.changes.some(c=>c.area===area))));
+ assert.equal(a.durationBefore,16);assert.equal(a.durationAfter,15);assert.equal(b.durationAfter,16);
+ assert.equal(a.clips[0].start,.5);assert.equal(a.clips[0].end,8.5);
+ assert.equal(b.clips[0].start,0);assert.equal(b.clips[0].end,9);
+ assert.equal(a.mix.room.level,.35);assert.equal(b.mix.room.level,.45);
+ assert.equal(a.mix.pulse.level,.12);assert.equal(b.mix.pulse.level,.08);
+ assert.equal(a.mix.master,x.mix.master);assert.equal(a.mix.pulse.mute,x.mix.pulse.mute);
+});
+test("artistic variants preserve explicit acting choices and moving or manual camera segments",()=>{
+ const x=artisticFixture(),base=x.base,takes=x.models.takes.read(base),t=takes.find(t=>t.id===x.clips[0].source);
+ t.director.scene.lines[1].direction="resolved";t.director.scene.lines[2].cameraSetup.mode="manual";t.director.scene.lines[0].motion="walk";
+ x.put(base,"filmwork-takes-v1",takes);
+ const store=createPreproduction({storage:base,readTakes:()=>x.models.takes.read(base),now:()=>"protected"});
+ store.bindTake({expectedRevision:7,sceneId:"scene-a",takeId:t.id});for(const k of VARIANT_SOURCE_KEYS)x.variant.setItem(k,base.getItem(k));
+ for(const p of x.options()){
+  const item=p.derived.find(s=>s.sceneId==="scene-a");assert.ok(item);
+  const next=artisticData(p).takes.find(v=>v.id===item.newTakeId).director.scene;
+  assert.deepEqual(next.lines[0],t.director.scene.lines[0]);assert.deepEqual(next.lines[2],t.director.scene.lines[2]);
+  assert.equal(next.lines[1].direction,"resolved");
+  assert.ok(item.protectedShots.includes(1)&&item.protectedShots.includes(3));assert.equal(p.clips[0].start,0);
+ }
+});
+test("authored department notes preserve the corresponding fields, edit order and sound levels",()=>{
+ const x=artisticFixture(),store=createPreproduction({storage:x.base,now:()=>"notes"}),plan=store.current().plan;
+ Object.assign(plan.scenes[0].notes,{camera:"Behold utsnitt",director:"Min regi",lighting:"Mitt lys",editing:"Behold klipp",sound:"Min miks"});
+ store.save({expectedRevision:7,plan});x.put(x.base,"filmwork-editing-pilot-v1",[x.clips[1],x.clips[0],x.clips[2]]);
+ for(const k of VARIANT_SOURCE_KEYS)x.variant.setItem(k,x.base.getItem(k));
+ for(const p of x.options()){
+  assert.ok(!p.derived.some(s=>s.sceneId==="scene-a"));assert.deepEqual(p.sceneOrderAfter,["scene-b","scene-a","scene-c"]);
+  assert.equal(p.clips[1].start,0);assert.equal(p.clips[1].end,9);assert.deepEqual(p.mix,x.mix);
+ }
+});
+test("effect stays at same surviving source time after trim, even with derived source ID",()=>{
+ const x=artisticFixture(),m={...x.mix,effect:{...x.mix.effect,mute:false},cue:1};
+ x.put(x.variant,"filmwork-sound-pilot-v1",m);const p=x.options().find(p=>p.id==="concentrated");
+ assert.ok(p);assert.equal(p.cueAction,"same-clip-source-time");assert.equal(p.mix.cue,.5);
+ assert.equal(p.cueBefore.sourceTime,p.cueAfter.sourceTime);assert.equal(p.cueAfter.status,"planned-silence");
+});
+test("effect over dialogue is moved to a surviving silent interval without unmuting other tracks",()=>{
+ const x=artisticFixture();x.put(x.variant,"filmwork-sound-pilot-v1",{...x.mix,effect:{...x.mix.effect,mute:false},cue:3});
+ for(const p of x.options()){assert.equal(p.cueAction,"suggested-silent-window");assert.equal(p.cueAfter.status,"planned-silence");assert.equal(p.mix.pulse.mute,x.mix.pulse.mute);}
+});
+test("artistic revision refuses incomplete, repeated or unrelated footage",()=>{
+ const x=artisticFixture();
+ for(const clips of [[{...x.clips[0],start:3},...x.clips.slice(1)],[...x.clips,{id:"extra",source:"wide",start:0,end:2}],[...x.clips,{id:"repeat",source:x.clips[0].source,start:0,end:2}]]){
+  x.edit(clips);assert.equal(x.review().status,"blocked");assert.deepEqual(x.options(),[]);
+ }
+});
+test("capacity exhaustion fails without overwriting existing takes or publishing partial variants",()=>{
+ const x=artisticFixture(),takes=x.models.takes.read(x.base);
+ while(takes.length<x.models.takes.LIMIT)takes.push({...structuredClone(takes[0]),id:"take-filler-"+takes.length});
+ x.put(x.base,"filmwork-takes-v1",takes);x.put(x.variant,"filmwork-takes-v1",takes);
+ const before=JSON.stringify([...x.data]),r=x.review();assert.equal(r.status,"blocked");assert.equal(r.unavailable.length,2);assert.equal(JSON.stringify([...x.data]),before);
+});
+test("missing mix and differing manuscript cannot produce an artistic approval",()=>{
+ const x=artisticFixture();x.variant.removeItem("filmwork-sound-pilot-v1");assert.equal(x.review().status,"blocked");
+ x.variant.setItem("filmwork-sound-pilot-v1",x.base.getItem("filmwork-sound-pilot-v1"));
+ const store=createPreproduction({storage:x.variant,now:()=>"changed"}),plan=store.current().plan;plan.logline="Endret";store.save({expectedRevision:7,plan});
+ assert.equal(x.review().status,"blocked");assert.throws(()=>x.prepare(),/tilgjengelig/);
+});
+test("prepared artistic variants are read-only and reject either source change",()=>{
+ const x=artisticFixture(),r=x.review(),before=JSON.stringify([...x.data]),p=x.prepare("concentrated",r);
+ assert.equal(p.duration,15);assert.equal(JSON.stringify([...x.data]),before);
+ x.edit([...x.clips].reverse());assert.throws(()=>x.prepare("concentrated",r),/endret/);
+});
+test("approved artistic variant creates independent editable recipes with real revision timestamps",async()=>{
+ const x=artisticFixture(),p=x.prepare(),before=[...x.data].filter(([k])=>k!==WORKSPACE_DIRECTORY_KEY),r=await x.create(p,{title:"Kunstnerisk revisjon"});
+ const dest=x.open(r.row.id),history=readPreproduction(dest).revisions;assert.equal(listWorkspaces(x.storage).length,3);
+ assert.equal(r.row.title,"Kunstnerisk revisjon");assert.equal(x.models.editing.duration(JSON.parse(dest.getItem("filmwork-editing-pilot-v1"))),15);
+ assert.ok(Number.isFinite(Date.parse(history.at(-1).at)));assert.equal(dest.getItem("filmwork-screening-v1"),null);assert.equal(dest.getItem("filmwork-portfolio-v1"),null);
+ for(const [k,v] of before)assert.equal(x.storage.getItem(k),v);
+ const report=compareFilmVersions({storage:x.storage,baselineId:x.context.id,variantId:r.row.id,models:x.models});
+ assert.ok(report.scenes.every(s=>s.segments.every(t=>!t.text.trim()||t.variant.coverage==="complete")));
+});
+test("artistic approval rejects changed source while waiting for lock and rolls back staged project",async()=>{
+ const x=artisticFixture(),p=x.prepare(),locks={request:async(_n,_o,fn)=>{x.variant.setItem("filmwork-screening-v1","changed");return fn();}};
+ await assert.rejects(()=>x.create(p,{locks}),/endret/);assert.equal(listWorkspaces(x.storage).length,2);
+ for(const k of BACKUP_KEYS)assert.equal(x.open("fw-artistic-film-1234").getItem(k),null);
+});
