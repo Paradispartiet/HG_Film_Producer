@@ -111,7 +111,7 @@ export function buildArtisticRevisions({storage,baselineId,variantId,models}){
  const finish=()=>{if(storage.getItem(WORKSPACE_DIRECTORY_KEY)!==directory||!same(a,stamp(storage,baselineId))||!same(b,stamp(storage,variantId)))throw Error("Filmgrunnlaget er endret. Sammenlign på nytt.");return result;};
  const block=reason=>{result.reason=reason;return finish();};
  if(!inputs.mix)return block("Gyldig lagret lydmiks kreves.");
- if(!report.samePlan||report.variant.unverifiedClips.length||report.scenes.some(s=>s.sourceMatch!=="exact-recipe"||s.scriptStatus!=="same-dialogue-and-roles")||report.findings.some(f=>f.code==="environment-mismatch"))return block("Krever identisk manusplan og bekreftede, identiske opptaksoppskrifter i planlagt miljø.");
+ if(!report.samePlan||report.variant.unverifiedClips.length||report.scenes.some(s=>s.sourceMatch==="unverified"||s.scriptStatus!=="same-dialogue-and-roles")||report.findings.some(f=>f.code==="environment-mismatch"))return block("Krever identisk manusplan og bekreftede opptaksoppskrifter i planlagt miljø.");
  const rows=rev.plan.scenes.map((s,index)=>{
   const binding=rev.bindings.find(b=>b.sceneId===s.id),take=inputs.takes.find(t=>t.id===binding?.takeId),matches=inputs.clips.filter(c=>c.source===take?.id),r=report.scenes.find(r=>r.sceneId===s.id);
   return {s,index,take,matches,report:r};
