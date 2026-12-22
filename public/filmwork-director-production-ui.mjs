@@ -1,3 +1,4 @@
+import {mountVariantReview} from "./filmwork-ai-variant-review-ui.mjs";
 import {mountPreproduction} from "./filmwork-ai-preproduction-ui.mjs";
 import {mountWorkspaceBackup} from "./filmwork-workspace-backup-ui.mjs";
 import {openBrowserWorkspace,mountWorkspaceContext,mountWorkspaceDirectory,workspaceHref} from "./filmwork-isolated-workspace.mjs";
@@ -25,4 +26,5 @@ refresh();window.addEventListener("pageshow",refresh);window.addEventListener("s
 mountPreproduction({host:document.querySelector("main"),context:projectContext,models:deps,locks:navigator.locks,directoryStorage:window.localStorage,link:href=>workspaceHref(href,projectContext.id)});
 mountProductionIndex({host:document.querySelector("main"),link:href=>workspaceHref(href,projectContext.id),index:createProductionWriteGate(createProductionIndex({storage:projectStorage,makeId:()=>crypto.randomUUID(),readSnapshot:()=>readProductionSnapshot({storage:projectStorage,takesModel:deps.takes,editingModel:deps.editing,soundModel:deps.sound})}),navigator.locks)});
 
+mountVariantReview({host:document.querySelector("main"),context:projectContext,storage:window.localStorage,models:deps});
 mountWorkspaceBackup({host:document.querySelector("main"),context:projectContext,models:deps,storage:window.localStorage,locks:navigator.locks});
