@@ -755,6 +755,42 @@ with sync_playwright() as p:
             assert page.evaluate("FilmWorkEditorInfo().directorLast") is not None
             assert errors==[],errors
             print("PASS: coordinated derived virtual recipes, actual editable timeline and unchanged original workspaces")
+            # Real multi-generation revision history, branch tracking and live comparison.
+            page.goto(base+"production-studio.html?workspace="+artistic_id)
+            history=page.get_by_role("region",name="Filmens revisjonshistorikk")
+            expect(history).to_contain_text("2 registrerte revisjonskvitteringer")
+            expect(history).to_contain_text("Dramaturgi variant → Dramaturgi konsentrert")
+            expect(history).to_contain_text("Andre registrerte grener")
+            expect(history).to_contain_text("Variant: Samsvarer med kvitteringen")
+            first_receipt=page.evaluate("id=>localStorage.getItem('filmwork-workspace:'+id+':filmwork-ai-revision-receipt-v1')",artistic_id)
+            assert json.loads(first_receipt)["kind"]=="artistic"
+            assert json.loads(first_receipt)["baseline"]["id"]==dramatic["a"]
+            # A later manual mix adjustment must not rewrite the historical receipt.
+            page.evaluate("""id=>{const k='filmwork-workspace:'+id+':filmwork-sound-pilot-v1',m=JSON.parse(localStorage.getItem(k));m.master=.5;localStorage.setItem(k,JSON.stringify(m));}""",artistic_id)
+            history.get_by_role("button",name="Oppdater revisjonshistorikk",exact=True).click()
+            expect(history).to_contain_text("Variant: Endret etter kvitteringen")
+            history.get_by_role("button",name="Sammenlign med kildeprosjektet",exact=True).first.click()
+            comparison=page.get_by_role("region",name="Sammenlign filmvarianter")
+            expect(comparison.get_by_label("Grunnfilm",exact=True)).to_have_value(dramatic["b"])
+            expect(comparison.get_by_label("Filmvariant",exact=True)).to_have_value(artistic_id)
+            artistic=comparison.get_by_role("region",name="Samordnet kunstnerisk bearbeiding")
+            artistic.get_by_label("Velg kunstnerisk stilforsøk",exact=True).select_option("reflective")
+            artistic.get_by_role("button",name="Forbered kunstnerisk variant",exact=True).click()
+            expect(artistic).to_contain_text("Godkjenn en separat arbeidsfilm på 6 s")
+            artistic.get_by_label("Navn på kunstnerisk variant",exact=True).fill("Dramaturgi ettertenksom")
+            artistic.get_by_role("button",name="Opprett godkjent kunstnerisk variant",exact=True).click()
+            expect(artistic).to_contain_text("Kunstnerisk variant opprettet")
+            second_id=parse_qs(urlparse(artistic.get_by_role("link",name="Åpne variantens produksjonsplan",exact=True).get_attribute("href")).query)["workspace"][0]
+            artistic.get_by_role("link",name="Åpne variantens produksjonsplan",exact=True).click()
+            history=page.get_by_role("region",name="Filmens revisjonshistorikk")
+            expect(history).to_contain_text("3 registrerte revisjonskvitteringer")
+            expect(history).to_contain_text("Dramaturgi variant → Dramaturgi konsentrert → Dramaturgi ettertenksom")
+            expect(history).to_contain_text("Kildeprosjektet var bearbeidet videre etter sin egen opprettelse.")
+            assert page.evaluate("id=>localStorage.getItem('filmwork-workspace:'+id+':filmwork-ai-revision-receipt-v1')",artistic_id)==first_receipt
+            assert page.evaluate("id=>JSON.parse(localStorage.getItem('filmwork-workspace:'+id+':filmwork-ai-revision-receipt-v1')).source.id",second_id)==artistic_id
+            assert errors==[],errors
+            print("PASS: explicit multi-generation history, later edits, branches and live parent comparison")
+
 
 
         except Exception:
