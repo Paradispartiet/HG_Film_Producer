@@ -75,7 +75,7 @@ export function buildRevisionProposals({storage,baselineId,variantId,models}){
  }
  for(const f of report.findings)if(!handled.has(targetKey(f)))manual.push({...f,reason:!mix?"Gyldig lagret lydmiks kreves før en redigerbar revisjonsvariant kan opprettes.":"Krever faglig valg, entydig kildemateriale eller manuell bearbeiding."});
  if(storage.getItem(WORKSPACE_DIRECTORY_KEY)!==directory||!same(baselineStamp,stamps(storage,baselineId))||!same(variantStamp,stamps(storage,variantId)))throw Error("Filmgrunnlaget er endret. Sammenlign på nytt.");
- return {baselineId,variantId,baselineStamp,variantStamp,directory,revision:rev.number,readOnly:true,proposals,manual,limitations:["Forslagene gjelder lagrede filmoppskrifter, ikke avspilte eller analyserte mediefiler.","Hvert forslag er et selvstendig alternativ fra samme utgangspunkt, ikke en serie endringer som kan kombineres automatisk.","Arbeidsvarianter kopierer manus og opptaksoppskrifter, ikke innspilt dialog, prøvevisningsgodkjenning, portefølje eller video."]};
+ return {baselineId,variantId,baselineStamp,variantStamp,directory,comparison:report,revision:rev.number,readOnly:true,proposals,manual,limitations:["Forslagene gjelder lagrede filmoppskrifter, ikke avspilte eller analyserte mediefiler.","Hvert forslag er et selvstendig alternativ fra samme utgangspunkt, ikke en serie endringer som kan kombineres automatisk.","Arbeidsvarianter kopierer manus og opptaksoppskrifter, ikke innspilt dialog, prøvevisningsgodkjenning, portefølje eller video."]};
 }
 export function prepareRevisionVariant({storage,review,proposalId,models}){
  if(!review||review.baselineId===review.variantId)throw Error("Sammenlign to filmer først.");
