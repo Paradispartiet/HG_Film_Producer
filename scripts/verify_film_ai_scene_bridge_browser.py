@@ -491,6 +491,7 @@ with sync_playwright() as p:
                     assert page.evaluate("()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))")==before_compare
                     print("PASS: read-only variant comparison after actual editing, partial dialogue evidence, unchanged localStorage")
                     revisions=comparison.get_by_role("region",name="Intelligente revisjonsforslag")
+                    expect(revisions).to_contain_text("Minst to planlagte scener kreves")
                     revisions.get_by_label("Velg revisjonsforslag",exact=True).select_option(label="Gjenopprett replikkdekning: Nøkkelscenen")
                     expect(revisions.get_by_role("button",name="Opprett godkjent revisjonsvariant",exact=True)).to_be_disabled()
                     revisions.get_by_role("button",name="Forbered revisjonsvariant",exact=True).click()
@@ -680,6 +681,52 @@ with sync_playwright() as p:
             assert concurrent_check=={"oneWinner":True,"rejected":True,"isolated":True},concurrent_check
             assert errors==[],errors
             print("PASS: simultaneous database connections cannot overwrite or partially insert competing dialogue batches")
+            # A real three-scene workspace pair exercises the non-linear preview and approval UI.
+            dramatic=page.evaluate("""async()=>{
+                const {createWorkspace}=await import('./filmwork-isolated-workspace.mjs');
+                const {createPreproduction,newPlannedScene,compilePlannedScene}=await import('./filmwork-ai-preproduction.mjs');
+                const {captureScene}=await import('./filmwork-director-capture.mjs');
+                await import('./filmwork-takes.js');
+                await import('./filmwork-sound.js');
+                const a=createWorkspace(localStorage,{id:'fw-drama-base-'+crypto.randomUUID(),title:'Dramaturgi grunnfilm'});
+                const b=createWorkspace(localStorage,{id:'fw-drama-variant-'+crypto.randomUUID(),title:'Dramaturgi variant'});
+                const scoped=id=>({getItem:k=>localStorage.getItem('filmwork-workspace:'+id+':'+k),setItem:(k,v)=>localStorage.setItem('filmwork-workspace:'+id+':'+k,v),removeItem:k=>localStorage.removeItem('filmwork-workspace:'+id+':'+k)});
+                const s=scoped(a.id),t=scoped(b.id),takes=window.FilmWorkTakes;
+                const store=createPreproduction({storage:s,readTakes:()=>takes.read(s),now:()=>'test'});
+                const scenes=['Jeg vil ikke dra.','Jeg vil dra.','Jeg har bestemt meg.'].map((text,i)=>Object.assign(newPlannedScene('scene-'+(i+1)),{title:['Avvisningen','Valget','Avslutningen'][i],environment:0,roles:{A:'Ada',B:'Bo'},lines:[{role:'A',text,duration:2}]}));
+                const plan={title:'Dramaturgitest',logline:'Et valg',scenes};store.save({expectedRevision:0,plan});
+                const clips=scenes.map((scene,i)=>{
+                    const take=takes.saveDirector(s,'take-dramatic-'+(i+1),captureScene(compilePlannedScene(plan,scene.id).scene));
+                    store.bindTake({expectedRevision:i+1,sceneId:scene.id,takeId:take.id});
+                    return {id:'drama-'+(i+1),source:take.id,start:0,end:2};
+                });
+                s.setItem('filmwork-editing-pilot-v1',JSON.stringify(clips));
+                const mix=window.FilmWorkSound.defaults();mix.effect.mute=true;s.setItem('filmwork-sound-pilot-v1',JSON.stringify(mix));
+                for(const k of ['filmwork-ai-preproduction-v1','filmwork-takes-v1','filmwork-editing-pilot-v1','filmwork-sound-pilot-v1'])t.setItem(k,s.getItem(k));
+                return {a:a.id,b:b.id,clips};
+            }""")
+            page.goto(base+"production-studio.html?workspace="+dramatic["a"])
+            comparison=page.get_by_role("region",name="Sammenlign filmvarianter")
+            comparison.get_by_label("Filmvariant",exact=True).select_option(dramatic["b"])
+            comparison.get_by_role("button",name="Sammenlign valgte filmer",exact=True).click()
+            revisions=comparison.get_by_role("region",name="Intelligente revisjonsforslag")
+            alternative=revisions.locator("details").filter(has=page.get_by_text("Prøv å åpne med et senere vendepunkt",exact=True)).first
+            alternative.locator("summary").first.click()
+            expect(alternative).to_contain_text("Før: Avvisningen (0–2 s) → Valget (2–4 s) → Avslutningen (4–6 s)")
+            expect(alternative).to_contain_text("Forslag: Valget (0–2 s) → Avvisningen (2–4 s) → Avslutningen (4–6 s)")
+            expect(alternative).to_contain_text("Kontroller endret karakterrekkefølge: Ada")
+            revisions.get_by_label("Velg revisjonsforslag",exact=True).select_option("dramaturgy-cold-open")
+            revisions.get_by_role("button",name="Forbered revisjonsvariant",exact=True).click()
+            expect(revisions).to_contain_text("Kontroller valgt alternativ: 6 s")
+            revisions.get_by_role("button",name="Opprett godkjent revisjonsvariant",exact=True).click()
+            expect(revisions).to_contain_text("Revisjonsvariant opprettet. Begge sammenlignede filmer er uendret.")
+            revised=parse_qs(urlparse(revisions.get_by_role("link",name="Åpne revidert film i klipperommet",exact=True).get_attribute("href")).query)["workspace"][0]
+            assert page.evaluate("id=>JSON.parse(localStorage.getItem('filmwork-workspace:'+id+':filmwork-editing-pilot-v1'))",revised)==[dramatic["clips"][1],dramatic["clips"][0],dramatic["clips"][2]]
+            for original in [dramatic["a"],dramatic["b"]]:
+                assert page.evaluate("id=>JSON.parse(localStorage.getItem('filmwork-workspace:'+id+':filmwork-editing-pilot-v1'))",original)==dramatic["clips"]
+            assert errors==[],errors
+            print("PASS: dramaturgic opening preview, character continuity warning and isolated approved scene order")
+
         except Exception:
             page.screenshot(path=str(out/"failure.png"))
             (out/"diagnostic.json").write_text(json.dumps({"errors":errors,"url":page.url,"status":page.locator("#status").inner_text() if page.locator("#status").count() else ""},ensure_ascii=False))
