@@ -64,6 +64,6 @@ export async function createProductionVariant({context,approved,storage,models,l
  const prepared=check();
  // Reuse the staged restore transaction. Publish a new workspace only after validation.
  // No active film, library audio, screening flag or archived media is overwritten or copied.
- const result=await restoreWorkspaceBackup({raw:prepared.raw,storage,models,locks,makeId,newTitle:title??prepared.title,stageMedia:()=>{check();}});
+ const result=await restoreWorkspaceBackup({raw:prepared.raw,storage,models,locks,makeId,newTitle:title??prepared.title,revisionOrigin:{kind:"production",parentId:context.id,baselineId:null,optionId:prepared.profile,optionTitle:prepared.title.slice(context.title.slice(0,65).length+3)},stageMedia:()=>{check();}});
  return {...result,profile:prepared.profile,revision:prepared.revision,dialogue:"not-copied"};
 }
