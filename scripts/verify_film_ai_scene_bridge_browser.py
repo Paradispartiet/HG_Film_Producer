@@ -726,6 +726,36 @@ with sync_playwright() as p:
                 assert page.evaluate("id=>JSON.parse(localStorage.getItem('filmwork-workspace:'+id+':filmwork-editing-pilot-v1'))",original)==dramatic["clips"]
             assert errors==[],errors
             print("PASS: dramaturgic opening preview, character continuity warning and isolated approved scene order")
+            # Recompute after the directory changed, then exercise the full artistic recipe variant.
+            comparison.get_by_role("button",name="Sammenlign valgte filmer",exact=True).click()
+            artistic=comparison.get_by_role("region",name="Samordnet kunstnerisk bearbeiding")
+            expect(artistic.get_by_label("Velg kunstnerisk stilforsøk",exact=True).locator("option")).to_have_count(2)
+            artistic.get_by_label("Velg kunstnerisk stilforsøk",exact=True).select_option("concentrated")
+            before_artistic=page.evaluate("ids=>Object.fromEntries(Object.keys(localStorage).filter(k=>ids.some(id=>k.startsWith('filmwork-workspace:'+id+':'))).sort().map(k=>[k,localStorage.getItem(k)]))",[dramatic["a"],dramatic["b"]])
+            expect(artistic.get_by_role("button",name="Opprett godkjent kunstnerisk variant",exact=True)).to_be_disabled()
+            artistic.get_by_role("button",name="Forbered kunstnerisk variant",exact=True).click()
+            expect(artistic).to_contain_text("Godkjenn en separat arbeidsfilm på 6 s")
+            artistic.get_by_label("Navn på kunstnerisk variant",exact=True).fill("Dramaturgi konsentrert")
+            artistic.get_by_role("button",name="Opprett godkjent kunstnerisk variant",exact=True).click()
+            expect(artistic).to_contain_text("Kunstnerisk variant opprettet. Originalprosjektene er uendret.")
+            artistic.get_by_role("link",name="Åpne kunstnerisk variant i klipperommet",exact=True).click()
+            artistic_id=parse_qs(urlparse(page.url).query)["workspace"][0]
+            assert artistic_id not in [dramatic["a"],dramatic["b"],revised]
+            page.wait_for_function("()=>window.FilmWorkEditorInfo?.().directorReady===true",timeout=120000)
+            assert page.evaluate("FilmWorkEditorInfo().duration")==6
+            recipe_check=page.evaluate("""id=>{
+                const prefix='filmwork-workspace:'+id+':',read=k=>JSON.parse(localStorage.getItem(prefix+k));
+                const takes=read('filmwork-takes-v1'),clips=read('filmwork-editing-pilot-v1'),history=read('filmwork-ai-preproduction-v1').revisions,mix=read('filmwork-sound-pilot-v1');
+                return {takes:takes.length,derived:clips.filter(c=>c.source.startsWith('take-ai-concentrated-')).length,
+                    revisionCount:history.length,room:mix.room.level,pulse:mix.pulse.level,screened:localStorage.getItem(prefix+'filmwork-screening-v1')};
+            }""",artistic_id)
+            assert recipe_check=={"takes":5,"derived":2,"revisionCount":6,"room":.35,"pulse":.12,"screened":None},recipe_check
+            assert page.evaluate("entries=>entries.every(([k,v])=>localStorage.getItem(k)===v)",list(before_artistic.items()))
+            page.locator("#seek").fill("0.5")
+            assert page.evaluate("FilmWorkEditorInfo().directorLast") is not None
+            assert errors==[],errors
+            print("PASS: coordinated derived virtual recipes, actual editable timeline and unchanged original workspaces")
+
 
         except Exception:
             page.screenshot(path=str(out/"failure.png"))
