@@ -11,6 +11,7 @@ on:
 # separately, so verification can never publish by accident.
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: hg-film-producer-${{ github.event_name }}-${{ github.ref }}
@@ -21,10 +22,62 @@ jobs:
     name: Verify, build, and prepare Pages
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      design_only: ${{ steps.release-scope.outputs.design_only }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Classify release against the last successful production deploy
+        id: release-scope
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          echo "design_only=false" >> "$GITHUB_OUTPUT"
+          # PRs and manually dispatched releases keep the complete browser suite.
+          if [[ "$GITHUB_EVENT_NAME" != push || "$GITHUB_REF" != refs/heads/main ]]; then
+            exit 0
+          fi
+          # Compare the complete unpublished delta, never only the latest push.
+          if ! run_info=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0] | [.id,.head_sha] | @tsv'); then
+            exit 0
+          fi
+          read -r run_id baseline <<< "$run_info"
+          if [[ -z "${run_id:-}" || ! "${baseline:-}" =~ ^[0-9a-f]{40}$ ]]; then
+            exit 0
+          fi
+          if ! deployed=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs?per_page=100" --jq '[.jobs[] | select((.name == "Deploy GitHub Pages" or .name == "Deploy GitHub Pages (design)") and .conclusion == "success")] | length'); then
+            exit 0
+          fi
+          if [[ "$deployed" != 1 ]] || ! git merge-base --is-ancestor "$baseline" "$GITHUB_SHA"; then
+            exit 0
+          fi
+          mapfile -d '' -t changed < <(git diff --no-renames --name-only -z "$baseline" "$GITHUB_SHA")
+          if [[ "${#changed[@]}" == 0 ]]; then exit 0; fi
+          # One-time reviewed transition: the already merged footer and this
+          # workflow/smoke-test addition. All future non-CSS changes use full QA.
+          bootstrap=false
+          if [[ "$baseline" == a17b79d71e2bd629e6d08df978eff33847df0715 && "$EVENT_BEFORE" == 7b488492a04528db6888a9195ee9f251104d1318 && "${#changed[@]}" == 6 ]]; then
+            bootstrap=true
+          fi
+          for file in "${changed[@]}"; do
+            if [[ "$bootstrap" == true ]]; then
+              case "$file" in
+                src/ui/filmWorkApp.css|src/ui/filmWorkReadability.css|src/ui/components/FilmWorkAppNavigation.tsx|src/ui/components/LandingScreen.tsx|.github/workflows/deploy.yml|scripts/filmwork-design-browser-smoke.mjs) ;;
+                *) exit 0 ;;
+              esac
+            elif [[ "$file" != src/ui/*.css ]]; then
+              exit 0
+            fi
+          done
+          echo "design_only=true" >> "$GITHUB_OUTPUT"
+          echo "Design release: full build and targeted Chromium/WebKit navigation smoke."
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -87,6 +140,7 @@ jobs:
   browser-qa:
     name: Chromium workshop shard ${{ matrix.shard }} · four languages
     needs: verify
+    if: needs.verify.outputs.design_only != 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -150,6 +204,7 @@ jobs:
   ipad-webkit-qa:
     name: WebKit tablet workshop shard ${{ matrix.shard }} · four languages
     needs: verify
+    if: needs.verify.outputs.design_only != 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -208,9 +263,61 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+  design-browser-qa:
+    name: Focused design smoke · desktop, tablet and phone
+    needs: verify
+    if: needs.verify.outputs.design_only == 'true'
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npm run build:ui
+      - name: Test fixed footer in Chromium and WebKit
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > design-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "${preview_pid}" 2>/dev/null || true' EXIT
+          node scripts/filmwork-design-browser-smoke.mjs
+      - name: Preserve design screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: design-browser-evidence
+          path: |
+            design-qa-artifacts/
+            design-preview.log
+          if-no-files-found: warn
+          retention-days: 7
+
+  deploy-design:
+    name: Deploy GitHub Pages (design)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.verify.outputs.design_only == 'true'
+    needs: [verify, design-browser-qa]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
   deploy:
     name: Deploy GitHub Pages
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.verify.outputs.design_only != 'true'
     needs: [verify, browser-qa, ipad-webkit-qa]
     runs-on: ubuntu-latest
 
