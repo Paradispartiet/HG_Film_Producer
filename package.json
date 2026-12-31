@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.app.json",
     "start": "node dist/index.js",
-    "test": "npm run build && node --test dist/core/*.test.js",
+    "test": "npm run build && node --test dist/core/*.test.js && node --test scripts/verify_film_canon_production.test.mjs",
     "audit:production-cases": "node scripts/production-case-rest-audit.mjs",
     "audit:localization-coverage": "node scripts/film-producer-localization-audit.mjs",
     "audit:film-history-donors": "node scripts/film-history-choice-donor-inventory.mjs",
