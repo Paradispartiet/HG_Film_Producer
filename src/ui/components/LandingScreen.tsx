@@ -21,6 +21,8 @@ import { FilmSchoolOverview } from "./FilmSchoolOverview";
 import { FilmSchoolPerformanceCourse } from "./FilmSchoolPerformanceCourse";
 import { FilmSchoolScreenplayCourse } from "./FilmSchoolScreenplayCourse";
 import { RoutedFilmverketPlatform } from "./RoutedFilmverketPlatform";
+import { FilmStudioHub } from "./FilmStudioHub";
+import { useFilmWorkLanguage } from "../filmWorkLanguage";
 
 const SCHOOL_ACTIVE_COURSE_STORAGE_KEY = "hg_film_school_active_course_v1";
 
@@ -36,6 +38,8 @@ interface LandingScreenProps {
 
 export function LandingScreen(props: LandingScreenProps) {
   const { navigate, route } = useFilmverketHashRoute();
+  const [language] = useFilmWorkLanguage();
+  const [studioMode, setStudioMode] = useState(() => new URLSearchParams(window.location.search).get("studio") === "1");
   const scenarios = useMemo(() => getClassicFilmScenarios(), []);
   const previousNonResearchRoute = useRef<FilmverketRoute>({ section: "home" });
   const [schoolCourseId, setSchoolCourseId] = useState<FilmSchoolCourseId>(() => loadSchoolCourseId());
@@ -98,11 +102,14 @@ export function LandingScreen(props: LandingScreenProps) {
     );
   }
 
+  if (studioMode && route.section === "home") return <FilmStudioHub navigate={navigate} hasSave={props.hasSave} savedProjectTitle={props.savedProjectTitle} onContinue={props.onContinue} onClassic={() => {setStudioMode(false); const url = new URL(window.location.href); url.searchParams.delete("studio"); window.history.replaceState(null, "", url);}} />;
+
   return (
     <>
       <div className="filmwork-app-shell">
         <FilmWorkAppNavigation navigate={navigate} route={route} />
         <div className="filmwork-app-content">
+        {route.section === "home" && <button type="button" className="studio-hub-launch" onClick={() => {setStudioMode(true); const url = new URL(window.location.href); url.searchParams.set("studio", "1"); window.history.replaceState(null, "", url);}}>{({nb:"Åpne det nye Filmstudioet",en:"Open the new film studio",fr:"Ouvrir le nouveau studio",pt:"Abrir o novo estúdio"})[language]}</button>}
       {directorRoute ? (
         <FilmDirectorExperience navigate={navigate} route={directorRoute} />
       ) : route.section === "school" ? (

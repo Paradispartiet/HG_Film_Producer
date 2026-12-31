@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {duetFrame,duetCaption} from "../public/filmwork-actor-duet.mjs";
+import {captionAt} from "../public/filmwork-actor-direction.mjs";
+assert.equal(duetFrame(.4).speaking,"A");
+assert.equal(duetFrame(2.8).speaking,null);
+assert.equal(duetFrame(3.4).speaking,"B");
+assert.equal(duetFrame(6).speaking,null);
+assert.equal(duetFrame(3.5).timeB,.5);
+assert.equal(duetCaption(.5,"who","leave",captionAt),"A: Hvem er der?");
+assert.equal(duetCaption(3.5,"who","leave",captionAt),"B: Vi må gå nå.");
+assert.equal(duetCaption(2.9,"who","leave",captionAt),"");
+console.log("PASS independent duet turn timing and captions");

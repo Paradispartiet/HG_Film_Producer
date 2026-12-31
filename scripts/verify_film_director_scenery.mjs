@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {PROPS,MAX_PROPS,normalizeProps,newProp,exampleProps,propFootprint,sceneryWarnings} from "../public/filmwork-director-scenery.mjs";
+assert.equal(PROPS.length,8);let props=[];for(const d of PROPS)props=newProp(props,d.id);assert.equal(props.length,8);assert.equal(new Set(props.map(p=>p.id)).size,8);
+for(let i=0;i<20;i++)props=newProp(props,"chair");assert.equal(props.length,MAX_PROPS);
+const normalized=normalizeProps([{id:"a",type:"chair",x:999,z:-999,rotation:999,scale:99,color:"bad",lit:true},{id:"a",type:"lamp",lit:true},{type:"bad"}]);
+assert.equal(normalized.length,2);assert.equal(normalized[0].x,1.12);assert.equal(normalized[0].z,-2.8);assert.equal(normalized[0].rotation,180);assert.equal(normalized[0].scale,1.3);assert.equal(normalized[0].lit,false);assert.equal(normalized[1].lit,true);assert.notEqual(normalized[0].id,normalized[1].id);
+assert.deepEqual(normalizeProps(normalized),normalized);assert.equal(exampleProps().length,3);
+const overlap=normalizeProps([{type:"table",x:0,z:-2},{type:"chair",x:0,z:-2}]);assert(sceneryWarnings(overlap).some(w=>w.type==="overlap"));
+assert(sceneryWarnings(normalizeProps([{type:"sofa",x:1.12,z:-1.5,scale:1.3}]),2).some(w=>w.type==="wall"));
+assert(sceneryWarnings(normalizeProps(Array.from({length:4},()=>({type:"lamp",lit:true})))).some(w=>w.type==="light-limit"));
+assert(propFootprint(normalizeProps([{type:"table",rotation:90}])[0]).z>.5);
+console.log("PASS eight prop types, limits, normalization, footprints and overlap warnings");

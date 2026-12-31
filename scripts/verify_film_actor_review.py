@@ -1,0 +1,205 @@
+"""Experimental actor review: load all real GLBs and inspect Chromium output."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+out=Path("lighting-game-browser-artifacts")/"actor-review"
+out.mkdir(parents=True,exist_ok=True)
+base="http://127.0.0.1:4173/HG_Film_Producer/"
+with sync_playwright() as p:
+    with p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]) as browser:
+        page=browser.new_page(viewport={"width":1194,"height":834},has_touch=True)
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto(base+"actor-review.html")
+        frames=[]
+        def ready(id):
+            page.wait_for_function("(id)=>window.FilmWorkActorReviewInfo?.()?.id===id",arg=id,timeout=120000)
+            expect(page.locator("#status")).to_have_text("Klar for modellprøve",timeout=120000)
+        def pixels():
+            return page.locator("#preview").evaluate("(c)=>c.toDataURL()")
+        for index in range(1,4):
+            id=f"actor-0{index}"
+            page.locator("#actor").select_option(id)
+            ready(id)
+            info=page.evaluate("FilmWorkActorReviewInfo()")
+            assert info["joints"]==53 and info["meshes"]==(3 if index==1 else 1),info
+            assert info["clips"]==(["idle","glance","recoil"] if index==1 else ["idle","run","walk","wave"]),info
+            frames.append(pixels())
+            page.screenshot(path=str(out/f"{id}-face.png"))
+            if index!=1:
+                assert info["eyes"]["triangles"]==280
+                assert info["blink"]["affected"]>1000 and info["blink"]["lash"]==250,info
+                page.locator("#gaze").fill("0.3")
+                assert abs(page.evaluate("FilmWorkActorReviewInfo().eyes.yaw")-.3)<.001
+                assert pixels()!=frames[-1],"Gaze must change rendered pixels"
+                page.screenshot(path=str(out/f"{id}-gaze.png"))
+                page.locator("#gaze").fill("0")
+                assert pixels()==frames[-1]
+                page.locator("#blink").fill("1")
+                assert page.evaluate("FilmWorkActorReviewInfo().blink.weight")==1
+                assert pixels()!=frames[-1],"Lid morph must change rendered pixels"
+                page.screenshot(path=str(out/f"{id}-blink.png"))
+                page.locator("#mouth").fill("0.8")
+                assert abs(page.evaluate("FilmWorkActorReviewInfo().mouth[0]")-.8)<.001
+                assert page.evaluate("FilmWorkActorReviewInfo().blink.weight")==1
+                page.locator("#mouth").fill("0")
+                page.locator("#blink").fill("0")
+                assert pixels()==frames[-1],"Independent blink and mouth must reset"
+                for form in ["round","spread","closed","contact"]:
+                    page.locator("#viseme").select_option(form)
+                    assert page.evaluate("FilmWorkActorReviewInfo().viseme.id")==form
+                    assert pixels()!=frames[-1],form
+                    page.screenshot(path=str(out/f"{id}-viseme-{form}.png"))
+                page.locator("#viseme").select_option("rest")
+                assert pixels()==frames[-1],"Mouth shapes must reset independently"
+                for expression in ["smile","anger","sadness","fear","surprise","focus"]:
+                    page.locator("#expression").select_option(expression)
+                    assert page.evaluate("FilmWorkActorReviewInfo().expression.id")==expression
+                    assert pixels()!=frames[-1],expression
+                    page.screenshot(path=str(out/f"{id}-{expression}.png"))
+                page.locator("#expression").select_option("smile")
+                page.locator("#expressionIntensity").fill("0.5")
+                page.locator("#mouth").fill("0.8")
+                page.locator("#blink").fill("1")
+                state=page.evaluate("FilmWorkActorReviewInfo()")
+                assert state["expression"]["weights"][0]==.5 and state["blink"]["weight"]==1
+                assert abs(state["mouth"][0]-.8)<.001
+                page.locator("#mouth").fill("0")
+                page.locator("#blink").fill("0")
+                page.locator("#expression").select_option("neutral")
+                page.locator("#expressionIntensity").fill("1")
+                assert pixels()==frames[-1],"Expressions must reset independently"
+                for style in ["buzz","part","swept","curly","nape"]:
+                    page.locator("#hairStyle").select_option(style)
+                    assert page.evaluate("FilmWorkActorReviewInfo().hair.style")==style
+                    hair=page.evaluate("FilmWorkActorReviewInfo().hair")
+                    assert hair["locks"]==(96 if style=="buzz" else 128)
+                    assert hair["triangles"]==2496+hair["locks"]*16
+                    assert pixels()!=frames[-1],style
+                    page.screenshot(path=str(out/f"{id}-hair-{style}.png"))
+                page.locator("#angle").fill("60")
+                page.screenshot(path=str(out/f"{id}-hair-nape-side.png"))
+                page.locator("#angle").fill("0")
+                before_color=pixels()
+                page.locator("#hairColor").select_option("blond")
+                assert pixels()!=before_color,"Hair color must affect rendered pixels"
+                page.locator("#hairStyle").select_option("none")
+                page.locator("#hairColor").select_option("brown")
+                assert pixels()==frames[-1],"Hair removal must restore unchanged model"
+                for style in ["stubble","mustache","goatee","full"]:
+                    page.locator("#beardStyle").select_option(style)
+                    assert page.evaluate("FilmWorkActorReviewInfo().beard.style")==style
+                    assert page.evaluate("FilmWorkActorReviewInfo().beard.morphChannels")==9
+                    assert pixels()!=frames[-1],style
+                    page.screenshot(path=str(out/f"{id}-beard-{style}.png"))
+                page.locator("#mouth").fill("0.8")
+                page.locator("#expression").select_option("smile")
+                page.screenshot(path=str(out/f"{id}-beard-speaking.png"))
+                page.locator("#mouth").fill("0")
+                page.locator("#expression").select_option("neutral")
+                page.locator("#beardStyle").select_option("none")
+                assert pixels()==frames[-1],"Beard removal must restore unchanged face"
+                default_eye=info["eyes"]["palette"]
+                page.locator("#eyeColor").select_option("blue")
+                assert page.evaluate("FilmWorkActorReviewInfo().eyes.palette")=="blue"
+                assert pixels()!=frames[-1],"Eye palette must alter visible pixels"
+                page.screenshot(path=str(out/f"{id}-blue-eyes.png"))
+                page.locator("#eyeColor").select_option(default_eye)
+                assert pixels()==frames[-1],"Eye palette reset must be deterministic"
+                page.locator("#geometryMode").select_option("source")
+                assert page.evaluate("FilmWorkActorReviewInfo().geometry.mode")=="source"
+                assert pixels()!=frames[-1],"Removing helper geometry must change rendered pixels"
+                page.screenshot(path=str(out/f"{id}-all-source-layers.png"))
+                page.locator("#geometryMode").select_option("clean")
+                assert pixels()==frames[-1],"Clean geometry must restore exactly"
+                assert info["skin"]=={"mode":"depth","transparent":False,"depthWrite":True,"depthTest":True,"alphaTest":.5},info
+                page.locator("#skinMode").select_option("source")
+                original=page.evaluate("FilmWorkActorReviewInfo().skin")
+                assert original["transparent"] and not original["depthWrite"],original
+                page.screenshot(path=str(out/f"{id}-source-alpha.png"))
+                assert pixels()!=frames[-1],"Depth treatment must change actual pixels"
+                page.locator("#skinMode").select_option("depth")
+                assert pixels()==frames[-1],"Depth mode must restore exactly"
+            for mode in ["texture","clay","normals"]:
+                page.locator("#diagnosticMode").select_option(mode)
+                assert page.evaluate("FilmWorkActorReviewInfo().diagnostic")==mode
+                assert pixels()!=frames[-1],mode
+                page.screenshot(path=str(out/f"{id}-{mode}.png"))
+            page.locator("#diagnosticMode").select_option("standard")
+            assert pixels()==frames[-1],"Diagnostic modes must restore the original materials"
+            expect(page.locator("#framing")).to_be_enabled()
+            page.locator("#framing").select_option("full")
+            before_costume=pixels()
+            if index!=1:
+                for style in ["shirt","sweater","jacket"]:
+                    page.locator("#topStyle").select_option(style)
+                    assert page.evaluate("FilmWorkActorReviewInfo().top.style")==style
+                    assert page.evaluate("FilmWorkActorReviewInfo().top.triangles")>100
+                    assert page.evaluate("FilmWorkActorReviewInfo().top.detail.detailTriangles")>0
+                    assert pixels()!=before_costume,style
+                    page.screenshot(path=str(out/f"{id}-top-{style}.png"))
+                page.locator("#topStyle").select_option("surface")
+                assert pixels()==before_costume,"Garment reset must restore original costume"
+                page.locator("#topStyle").select_option("shirt")
+                before_appearance=pixels()
+                page.locator("#topColor").select_option("red")
+                page.locator("#topMaterial").select_option("wool")
+                assert page.evaluate("FilmWorkActorReviewInfo().top.appearance.material")=="wool"
+                assert pixels()!=before_appearance
+                page.screenshot(path=str(out/f"{id}-red-wool-shirt.png"))
+                page.locator("#topColor").select_option("inherit")
+                page.locator("#topMaterial").select_option("inherit")
+                assert pixels()==before_appearance,"Appearance reset"
+                page.locator("#topStyle").select_option("surface")
+                assert pixels()==before_costume
+                for control,field,styles in [("trouserStyle","trousers",["straight","denim","wide"]),("shoeStyle","shoes",["trainer","formal","boot"])]:
+                    for style in styles:
+                        page.locator("#"+control).select_option(style)
+                        assert page.evaluate("FilmWorkActorReviewInfo()."+field+".style")==style
+                        assert page.evaluate("FilmWorkActorReviewInfo()."+field+".detail.detailTriangles")>0
+                        assert pixels()!=before_costume,style
+                        page.screenshot(path=str(out/f"{id}-{field}-{style}.png"))
+                    page.locator("#"+control).select_option("surface")
+                    assert pixels()==before_costume,"Lower garment reset"
+            page.screenshot(path=str(out/f"{id}-full.png"))
+            page.locator("#costume").select_option("navy")
+            assert pixels()!=before_costume,"Costume must change rendered pixels"
+            page.screenshot(path=str(out/f"{id}-navy.png"))
+            page.locator("#costume").select_option("original" if index==1 else "charcoal")
+            assert pixels()==before_costume,"Costume reset must be deterministic"
+            if index!=1:
+                assert info["wardrobe"]["kind"]=="surface-prototype"
+                assert sum(info["wardrobe"]["counts"])==28044
+                assert info["geometry"]=={"sourceTriangles":36972,"visibleTriangles":28044,"hiddenTriangles":8928,"visibleVertices":15316,"mode":"clean"},info
+            page.locator("#framing").select_option("face")
+            if index in (2,3):
+                assert info["mouthRig"]==("native" if index==2 else "transferred")
+                expect(page.locator("#mouth")).to_be_enabled()
+                page.locator("#mouth").fill("0.8")
+                assert abs(page.evaluate("FilmWorkActorReviewInfo().mouth[0]")-.8)<.001
+                assert pixels()!=frames[-1],"Native mouth morph must change rendered pixels"
+                page.screenshot(path=str(out/f"{id}-mouth.png"))
+                page.locator("#mouth").fill("0")
+                assert pixels()==frames[-1],"Native mouth reset must be deterministic"
+            else:
+                expect(page.locator("#mouth")).to_be_disabled()
+            before=pixels()
+            page.locator("#angle").fill("35")
+            assert pixels()!=before,"Camera angle must change rendered pixels"
+            page.locator("#clip").select_option("glance" if index==1 else "wave")
+            page.locator("#phase").fill("0.65")
+            page.screenshot(path=str(out/f"{id}-animation.png"))
+        page.locator("#profileName").fill("Testskuespiller")
+        page.locator("#saveProfile").click()
+        assert page.locator("#savedProfile").input_value()=="Testskuespiller"
+        page.locator("#actor").select_option("actor-02")
+        ready("actor-02")
+        page.locator("#loadProfile").click()
+        ready("actor-03")
+        page.locator("#deleteProfile").click()
+        assert page.locator("#savedProfile").input_value()==""
+        assert len(set(frames))==3,"Three different actor frames required"
+        page.locator("#actor").select_option("actor-01")
+        ready("actor-01")
+        assert pixels()==frames[0],"Reloading the initial actor must restore the initial frame"
+        assert not errors,errors
+        print("PASS all three actual actor meshes, camera, native mouth control and actor switching",flush=True)

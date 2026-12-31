@@ -1,0 +1,3 @@
+# Additional actor assets (review only)
+
+Unmodified MakeHuman / MPFB 2 source assets from [vsim](https://github.com/kunalkushwaha/vsim/tree/main/packages/assets/library). See [upstream credits](https://github.com/kunalkushwaha/vsim/blob/main/packages/assets/library/CREDITS.md). Upstream documents CC0 for generated characters, skin textures and jaw-drop morph; the walk motion is CMU Graphics Lab Motion Capture Database subject 07 trial 01 (free for all uses), converted by una-dinosauria/cmu-mocap; other clips are authored by vsim. Source GLB Git blob IDs are pinned in each manifest. These assets are not selectable or rendered until clothing, appearance and compatibility have been reviewed.

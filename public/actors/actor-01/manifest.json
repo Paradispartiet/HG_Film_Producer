@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "actor-01",
+  "name": "Skuespiller 01",
+  "license": "CC0-1.0",
+  "source": "https://github.com/kunalkushwaha/vsim/blob/main/packages/assets/library/suited.glb",
+  "sourceBlob": "8782a4830087ac213f9222e0230208485f6949aa",
+  "origin": "MakeHuman / MPFB 2; suited model by vsim; original animations removed and replaced with FilmWork-authored tracks",
+  "byteLength": 6536708,
+  "parts": [
+    {
+      "file": "part-00.bin",
+      "bytes": 524288,
+      "gitBlob": "0107d02d7eec322845778f69cd979e7e63d72733"
+    },
+    {
+      "file": "part-01.bin",
+      "bytes": 524288,
+      "gitBlob": "0f33a19c3b67ed78fff7a07b7e0c398677435aef"
+    },
+    {
+      "file": "part-02.bin",
+      "bytes": 524288,
+      "gitBlob": "4425f0719c921de478d4b3a01d7fb79013c7b2f0"
+    },
+    {
+      "file": "part-03.bin",
+      "bytes": 524288,
+      "gitBlob": "e2a989d4efe1646f49511693d440ef7124d5069e"
+    },
+    {
+      "file": "part-04.bin",
+      "bytes": 524288,
+      "gitBlob": "e5f7144bff441ebf816ce923dde1fca4e975cafa"
+    },
+    {
+      "file": "part-05.bin",
+      "bytes": 524288,
+      "gitBlob": "da150574ba2760d78ee7854934d95cc499287f7a"
+    },
+    {
+      "file": "part-06.bin",
+      "bytes": 524288,
+      "gitBlob": "eb8d82bc13d7edf460454728503f51e7a7d1c229"
+    },
+    {
+      "file": "part-07.bin",
+      "bytes": 524288,
+      "gitBlob": "3626fb2a6a1e22f7f2dfb09c54ec7b8372b176cb"
+    },
+    {
+      "file": "part-08.bin",
+      "bytes": 524288,
+      "gitBlob": "b69e7ac35b4d4093566b4b3184403e49883547fd"
+    },
+    {
+      "file": "part-09.bin",
+      "bytes": 524288,
+      "gitBlob": "5b4aea93af597bb9d4d6c631ba525e0b827de3cd"
+    },
+    {
+      "file": "part-10.bin",
+      "bytes": 524288,
+      "gitBlob": "f67b7b504ddc5e5a7031ac3ab32bae720fdea747"
+    },
+    {
+      "file": "part-11.bin",
+      "bytes": 524288,
+      "gitBlob": "52e5fe78a9599ba23148fa221b7193462f125412"
+    },
+    {
+      "file": "part-12.bin",
+      "bytes": 245252,
+      "gitBlob": "a2768de50cd39ee2c6b3437475de3e2e3c71ebd3"
+    }
+  ],
+  "animations": [
+    "idle",
+    "glance",
+    "recoil"
+  ],
+  "checks": 216,
+  "vertices": 19166,
+  "triangles": 35492,
+  "joints": 53,
+  "meshes": 3,
+  "images": 5
+}

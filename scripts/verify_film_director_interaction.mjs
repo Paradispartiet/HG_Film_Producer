@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {TOOLS,viewportPoint,cameraDrag,lineIndex} from "../public/filmwork-director-interaction.mjs";
+assert.equal(TOOLS.length,4);const r={left:10,top:20,width:200,height:100};
+assert.deepEqual(viewportPoint(r,110,70),{u:.5,v:.5});assert.equal(viewportPoint(r,9,70),null);assert.equal(viewportPoint({...r,width:0},10,20),null);
+assert.equal(cameraDrag({angle:0},"wide",.25,0).angle,22.5);
+assert.equal(cameraDrag({angle:0},"wide",2,0).angle,35);
+assert.equal(cameraDrag({distance:3},"wide",0,-2).distance,.8);
+assert.equal(cameraDrag({mode:"manual",x:0},"wide",.25,0).x,.675);
+assert.equal(cameraDrag({look:"noir",lens:85},"A",.1,.1).look,"noir");
+assert.equal(cameraDrag({look:"noir",lens:85},"A",.1,.1).lens,85);
+const slots=[{start:0,end:4},{start:4,end:7}];assert.equal(lineIndex(slots,4),1);assert.equal(lineIndex(slots,7),1);assert.equal(lineIndex([],0),-1);
+console.log("PASS viewport bounds, camera drag and active clip");

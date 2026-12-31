@@ -1,0 +1,50 @@
+// Raised seam/cuff/collar bands and subtle rest-pose folds. No source mesh edits.
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const point=(a,i)=>a.slice(i*3,i*3+3);
+const dist=(a,b)=>Math.hypot(...a.map((v,k)=>v-b[k]));
+const mix=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*t);
+const lift=(p,n,d)=>p.map((v,k)=>v+n[k]*d);
+function edgeKey(p){return p.map(v=>Math.round(v*100000)).join(",");}
+export function detailGarment(data,kind){
+ if(!data||!["top","trousers","shoes"].includes(kind))throw Error("Invalid garment detail input");
+ const n=data.vertices.length,positions=data.positions.slice(),normals=data.normals.slice(),colors=data.colors.slice(),vertices=data.vertices.slice(),indices=data.indices.slice();
+ const top=Math.max(...Array.from({length:n},(_,i)=>positions[i*3+1])),bottom=Math.min(...Array.from({length:n},(_,i)=>positions[i*3+1])),height=top-bottom;
+ if(height<=0||positions.length!==n*3||normals.length!==n*3||colors.length!==n*3)throw Error("Invalid garment detail geometry");
+ const foldAmplitude=kind==="shoes"?.00025:kind==="trousers"?.0009:.0011;
+ for(let i=0;i<n;i++){
+  const [x,y,z]=point(data.positions,i),u=(y-bottom)/height;
+  const envelope=Math.sin(Math.PI*clamp(u,0,1));
+  const fold=foldAmplitude*envelope*Math.sin(y*116+x*39)*Math.sin(z*34+x*17);
+  for(let k=0;k<3;k++)positions[i*3+k]+=normals[i*3+k]*fold;
+ }
+ // Weld coincident positions for edge detection only, to ignore UV splits.
+ const keys=Array.from({length:n},(_,i)=>edgeKey(point(data.positions,i))),edges=new Map();
+ for(let i=0;i<data.indices.length;i+=3){
+  const tri=data.indices.slice(i,i+3);
+  for(let k=0;k<3;k++){
+   const a=tri[k],b=tri[(k+1)%3],c=tri[(k+2)%3],key=[keys[a],keys[b]].sort().join("|");
+   if(keys[a]===keys[b])continue;
+   const prior=edges.get(key);if(prior)prior.count++;else edges.set(key,{a,b,c,count:1});
+  }
+ }
+ const bands={collar:0,cuff:0,hem:0,waist:0,opening:0,edge:0},detailStart=indices.length/3;
+ function classify(mid){
+  const [x,y]=mid,u=(y-bottom)/height;
+  if(kind==="top"){if(Math.abs(x)>.19)return "cuff";if(u>.72&&Math.abs(x)<.15)return "collar";if(u<.16)return "hem";}
+  if(kind==="trousers"){if(u<.18)return "hem";if(u>.8)return "waist";}
+  if(kind==="shoes"&&u>.55)return "opening";
+  return "edge";
+ }
+ for(const {a,b,c,count} of edges.values()){
+  if(count!==1)continue;
+  const pa=point(positions,a),pb=point(positions,b),pc=point(positions,c),na=point(normals,a),nb=point(normals,b),mid=mix(pa,pb,.5);
+  if(dist(pa,pb)<.0001||dist(pa,pc)<.0001||dist(pb,pc)<.0001)continue;
+  const type=classify(mid),width=type==="collar"?.004:type==="cuff"||type==="hem"||type==="waist"?.003:.0015;
+  const ta=clamp(width/dist(pa,pc),.03,.22),tb=clamp(width/dist(pb,pc),.03,.22),raise=type==="collar"?.0018:.0012;
+  const q=[lift(pa,na,raise),lift(pb,nb,raise),lift(mix(pb,pc,tb),nb,raise),lift(mix(pa,pc,ta),na,raise)];
+  const offset=vertices.length;
+  for(let k=0;k<4;k++){const v=k===0||k===3?a:b;vertices.push(data.vertices[v]);positions.push(...q[k]);normals.push(...point(normals,v));const color=point(colors,v).map(x=>x*(type==="collar"?.79:.86));colors.push(...color);}
+  indices.push(offset,offset+1,offset+2,offset,offset+2,offset+3);bands[type]++;
+ }
+ return {...data,vertices,positions,normals,colors,indices,detail:{baseVertices:n,baseTriangles:detailStart,detailTriangles:indices.length/3-detailStart,bands,foldAmplitude,method:"raised-edge-bands-v1"}};
+}
