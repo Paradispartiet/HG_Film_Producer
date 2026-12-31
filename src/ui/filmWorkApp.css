@@ -7,6 +7,7 @@
   --filmwork-app-card: #161c23;
   --filmwork-app-outline: #35414d;
   --filmwork-app-spacing: 16px;
+  --filmwork-footer-space: calc(78px + env(safe-area-inset-bottom, 0px));
 }
 html { -webkit-text-size-adjust: 100%; }
 #root { min-width: 0; }
@@ -31,6 +32,10 @@ html { -webkit-text-size-adjust: 100%; }
 .filmwork-app-content {
   flex: 1;
   min-width: 0;
+  padding-bottom: var(--filmwork-footer-space);
+}
+html:has(.filmwork-app-shell) {
+  scroll-padding-bottom: var(--filmwork-footer-space);
 }
 .filmwork-app-shell .filmverket-header,
 .filmwork-app-shell .filmverket-footer { display: none; }
@@ -96,70 +101,93 @@ html { -webkit-text-size-adjust: 100%; }
   color: #fff;
   font-size: 14px;
 }
+/* Shared fixed footer across desktop, tablet and mobile. */
+.filmwork-app-footer {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 100;
+  display: block;
+  padding: 0 0 env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid #fff;
+  background: #000;
+  color: #fff;
+  text-transform: none;
+  letter-spacing: normal;
+}
 .filmwork-app-navigation {
-  position: sticky;
-  top: 64px;
-  z-index: 99;
   display: flex;
   justify-content: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border-bottom: 1px solid var(--filmwork-app-outline);
-  background: #101720;
+  align-items: center;
+  gap: clamp(8px, 2vw, 32px);
+  min-height: 66px;
+  padding: 5px max(16px, env(safe-area-inset-right)) 5px max(16px, env(safe-area-inset-left));
 }
 .filmwork-app-tab {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  min-width: 100px;
+  min-width: 94px;
   min-height: 48px;
-  padding: 9px 13px;
-  border: 1px solid transparent;
-  border-radius: 12px;
+  padding: 8px 8px 11px;
+  border: 0;
+  border-radius: 0;
   background: transparent;
-  color: #c1cad5;
+  color: #b5b5b5;
   cursor: pointer;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .01em;
 }
 .filmwork-app-tab-glyph {
-  color: inherit;
-  font-size: 22px;
-  line-height: 1;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
 }
 .filmwork-app-tab:hover,
 .filmwork-app-tab.is-active {
-  border-color: #8f713b;
-  background: #302718;
-  color: #ffe0a2;
+  color: #fff;
+}
+.filmwork-app-tab.is-active::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  transform: translateX(-50%);
 }
 .filmwork-app-more { position: relative; }
 .filmwork-app-more-menu {
   position: absolute;
   z-index: 110;
   right: 0;
-  top: calc(100% + 8px);
+  bottom: calc(100% + 12px);
   display: grid;
-  gap: 5px;
+  gap: 4px;
   width: max-content;
+  max-width: calc(100vw - 24px);
   min-width: 180px;
   padding: 8px;
-  border: 1px solid #465366;
-  border-radius: 14px;
-  background: #18212c;
-  box-shadow: 0 16px 34px rgba(0,0,0,.45);
+  border: 1px solid #626262;
+  border-radius: 12px;
+  background: #090909;
+  box-shadow: 0 12px 28px rgba(0,0,0,.5);
 }
 .filmwork-app-more-menu button {
   min-height: 48px;
   padding: 11px 14px;
   border: 0;
-  border-radius: 9px;
+  border-radius: 6px;
   background: transparent;
-  color: #f3f5f7;
+  color: #fff;
   cursor: pointer;
   text-align: left;
 }
+.filmwork-app-more-menu button:hover { background: #202020; }
 
 /* Baseline 16px reading text even when legacy modules used 8-12px. */
 .filmwork-app-shell,
@@ -334,7 +362,7 @@ html { -webkit-text-size-adjust: 100%; }
 .filmwork-app-shell .school-overview-page { padding: 20px clamp(16px, 3vw, 28px) 46px; }
 .filmwork-app-shell .film-director-form-group > header h2 { font-size: 24px; }
 .filmwork-app-shell .director-shot-card-actions button { min-height: 44px; }
-.filmwork-app-shell .director-project-toolbar { top: 135px; }
+.filmwork-app-shell .director-project-toolbar { top: 64px; }
 .filmwork-app-shell .director-scene-sidebar { top: 148px; }
 
 /* Production Cases and career routes use a separate shell but the same readable controls. */
@@ -353,33 +381,23 @@ html { -webkit-text-size-adjust: 100%; }
   .filmwork-app-logo strong { font-size: 16px; }
   .filmwork-app-current { font-size: 14px; }
   .filmwork-app-navigation {
-    position: fixed;
-    top: auto;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 100;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0;
-    padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
-    border-top: 1px solid #394755;
-    border-bottom: none;
-    background: #111923;
+    padding: 4px max(6px, env(safe-area-inset-right)) 4px max(6px, env(safe-area-inset-left));
   }
   .filmwork-app-tab {
     min-width: 0;
     width: 100%;
     min-height: 54px;
     flex-direction: column;
-    gap: 1px;
-    padding: 5px 1px;
+    gap: 3px;
+    padding: 5px 1px 9px;
     font-size: 11px !important;
     line-height: 1.1;
   }
-  .filmwork-app-tab-glyph { font-size: 22px !important; }
-  .filmwork-app-more-menu { top: auto; bottom: calc(100% + 12px); right: 0; }
-  .filmwork-app-content { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .filmwork-app-tab-glyph { width: 22px; height: 22px; }
+  .filmwork-app-tab.is-active::after { bottom: 2px; width: 16px; }
   .filmwork-app-shell .filmverket-home,
   .filmwork-app-shell .filmverket-page { padding: 16px 16px 30px; }
   .filmwork-app-shell .filmverket-gateway-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -416,6 +434,17 @@ html { -webkit-text-size-adjust: 100%; }
 /* The utilities live in the shared app's More menu; do not cover game cards. */
 body:has(.filmwork-app-shell) :is(.craft-library-trigger, .research-control-trigger) {
   display: none;
+}
+
+/* Keep Director launchers and their panels clear of the shared footer. */
+body:has(.filmwork-app-shell) .director-knowledge-launcher {
+  bottom: calc(var(--filmwork-footer-space) + 18px);
+}
+body:has(.filmwork-app-shell) .director-practice-launcher {
+  bottom: calc(var(--filmwork-footer-space) + 94px);
+}
+body:has(.filmwork-app-shell) :is(.director-knowledge-desk, .director-practice-coach) {
+  bottom: var(--filmwork-footer-space);
 }
 
 /* Resume the saved film immediately; never bury a live career below the catalogue. */

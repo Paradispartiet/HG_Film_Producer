@@ -101,20 +101,19 @@ export function LandingScreen(props: LandingScreenProps) {
   return (
     <>
       <div className="filmwork-app-shell">
-        <FilmWorkAppNavigation navigate={navigate} route={route} />
-        <div className="filmwork-app-content">
-      {directorRoute ? (
-        <FilmDirectorExperience navigate={navigate} route={directorRoute} />
-      ) : route.section === "school" ? (
-        renderFilmSchool()
-      ) : route.section === "atlas" ? (
-        <FilmAtlasExperience navigate={navigate} onProductionCases={props.onProductionCases} route={route} />
-      ) : route.section === "history" ? (
-        <FilmHistoryExperience navigate={navigate} />
-      ) : (
-        <RoutedFilmverketPlatform {...props} navigate={navigate} route={route} />
-      )}
-        </div>
+        <FilmWorkAppNavigation navigate={navigate} route={route}>
+          {directorRoute ? (
+            <FilmDirectorExperience navigate={navigate} route={directorRoute} />
+          ) : route.section === "school" ? (
+            renderFilmSchool()
+          ) : route.section === "atlas" ? (
+            <FilmAtlasExperience navigate={navigate} onProductionCases={props.onProductionCases} route={route} />
+          ) : route.section === "history" ? (
+            <FilmHistoryExperience navigate={navigate} />
+          ) : (
+            <RoutedFilmverketPlatform {...props} navigate={navigate} route={route} />
+          )}
+        </FilmWorkAppNavigation>
       </div>
       <DirectorCourseAssignmentBanner filmSlug={directorRoute?.filmSlug} visible={route.section === "director"} />
       <DirectorPracticeCoach visible={route.section === "director"} />
