@@ -18,6 +18,7 @@ const LANGUAGES = ["en", "nb", "fr", "pt"];
 const FILMS = [
   { slug: "12-angry-men-1957", title: "12 Angry Men" },
   { slug: "the-idiots-1998", title: "The Idiots" },
+  { slug: "the-machinist-2004", title: "The Machinist" },
 ];
 const TABLETS = [
   { width: 768, height: 1024, name: "ipad-portrait" },
@@ -48,6 +49,14 @@ async function check(browser, language, film, tablet) {
     await filmPage.waitFor({ state: "visible" });
     assert.equal((await filmPage.locator("h2").textContent())?.trim(), film.title, `${label}: correct deep-linked film`);
     assert.equal(await page.locator("html").getAttribute("lang"), language, `${label}: locale`);
+    const initialLayout = await page.evaluate(() => ({
+      viewport: innerHeight,
+      tabsTop: document.querySelector('.film-atlas-tabs').getBoundingClientRect().top,
+      filmTop: document.querySelector('.film-analysis').getBoundingClientRect().top,
+      visibleCandidates: [...document.querySelectorAll('.film-study-candidate-link')].filter((node) => node.getClientRects().length > 0).length,
+    }));
+    assert.ok(initialLayout.tabsTop < initialLayout.viewport && initialLayout.filmTop < initialLayout.viewport, `${label}: film and tabs must be visible in the first tablet viewport: ${JSON.stringify(initialLayout)}`);
+    assert.equal(initialLayout.visibleCandidates, 0, `${label}: editorial candidates are collapsed on initial load`);
 
     const study = filmPage.locator("details.film-atlas-complete-study");
     assert.equal(await study.count(), 1, `${label}: detailed Film Study exists`);
@@ -119,7 +128,13 @@ async function checkStudyCandidate(browser, language, film) {
   const label = language + "-" + film.slug;
   try {
     await page.goto(new URL("#/atlas", SITE).href, { waitUntil: "domcontentloaded" });
-    await page.locator(`.film-study-candidate-link[data-candidate-id=${film.id}]`).click();
+    const candidates = page.locator('details.atlas-study-candidates');
+    assert.equal(await candidates.getAttribute('open'), null, `${label}: editorial list starts collapsed`);
+    await candidates.locator(':scope > summary').click();
+    const target = candidates.locator(`.film-study-candidate-link[data-candidate-id=${film.id}]`);
+    await target.waitFor({ state: 'visible' });
+    assert.ok(await target.evaluate((node) => getComputedStyle(node).backgroundColor !== 'rgb(214, 174, 98)'), `${label}: compact candidate row, not gold primary action`);
+    await target.click();
     const candidate = page.locator(`.film-study-candidate-page[data-candidate-id=${film.id}]`);
     await candidate.waitFor({ state: "visible" });
     assert.ok(page.url().includes(film.slug));

@@ -182,6 +182,11 @@ function FilmAtlas({
     return filtered;
   }, [genre, query, scenarios, sortOrder]);
   const brief = resolveScenarioProductionBrief(selectedScenario);
+  const studyCandidates = getFilmStudyCandidates();
+  const candidateHeading: Record<FilmWorkLanguage, string> = {
+    en: "Editorial candidates", nb: "Redaksjonelle kandidater",
+    fr: "Candidats éditoriaux", pt: "Candidatos editoriais",
+  };
 
   return (
     <main className="filmverket-page atlas-page">
@@ -189,7 +194,6 @@ function FilmAtlas({
         <div><span className="filmverket-kicker">{copy.pageKicker}</span><h1>{copy.productTitle}</h1></div>
         <p>{copy.pageIntro}</p>
       </section>
-      {getFilmStudyCandidates().map(candidate => <button className="filmverket-primary-action film-study-candidate-link" key={candidate.candidateId} data-candidate-id={candidate.candidateId} type="button" onClick={() => onOpenCandidate(candidate.routeSlug)}>{candidateLinkLabel(language, candidate)}</button>)}
       <nav className="film-atlas-tabs" aria-label={copy.viewsAria}>
         <button className={activeTab === "analysis" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("analysis")} type="button">{copy.tabs.analysis}</button>
         <button className={activeTab === "guide" ? "film-atlas-tab film-atlas-tab--active" : "film-atlas-tab"} onClick={() => onChangeTab("guide")} type="button">{FILM_GUIDE_TITLE[language]}</button>
@@ -212,6 +216,18 @@ function FilmAtlas({
                 <label><span>{copy.controls.order}</span><select onChange={(event: ChangeEvent<HTMLSelectElement>) => setSortOrder(event.target.value as FilmAtlasSortId)} value={sortOrder}><option value="catalogue">{copy.sortOptions.catalogue}</option><option value="year">{copy.sortOptions.year}</option><option value="title">{copy.sortOptions.title}</option></select></label>
               </div>
             </div>
+            {studyCandidates.length > 0 && (
+              <details className="atlas-study-candidates">
+                <summary><span>{candidateHeading[language]}</span><span className="atlas-study-candidate-count">{studyCandidates.length}</span></summary>
+                <div className="atlas-study-candidate-list">
+                  {studyCandidates.map(candidate => (
+                    <button className="film-study-candidate-link atlas-study-candidate-row" key={candidate.candidateId} data-candidate-id={candidate.candidateId} type="button" aria-label={candidateLinkLabel(language, candidate)} onClick={() => onOpenCandidate(candidate.routeSlug)}>
+                      <span>{candidate.identity.year}</span><strong>{candidate.identity.title}</strong>
+                    </button>
+                  ))}
+                </div>
+              </details>
+            )}
             <div className="atlas-result-count"><strong>{filteredScenarios.length}</strong> {copy.resultsShown(filteredScenarios.length).replace(String(filteredScenarios.length), "").trim()}</div>
             <div className="atlas-film-list">
               {filteredScenarios.map((scenario) => (
