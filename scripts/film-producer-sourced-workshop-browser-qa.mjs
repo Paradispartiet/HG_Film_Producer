@@ -301,6 +301,29 @@ async function check(browser, language, item) {
         await dialog.locator('[data-variant="b"]').click();
         assert.equal(await dialog.locator("[data-frame]").getAttribute("data-frame"),"7");
         await dialog.locator('[data-action="reset"]').click();
+        const transport=dialog.locator("[data-animation-state]");
+        const frameStatus=dialog.locator("[data-frame]");
+        assert.equal(await transport.getAttribute("data-animation-state"),"paused");
+        await dialog.locator('[data-animation-speed="8"]').click();
+        assert.equal(await transport.getAttribute("data-animation-rate"),"8");
+        await dialog.locator("[data-animation-play]").click();
+        await dialog.locator('[data-animation-state="paused"]').waitFor({state:"visible",timeout:8000});
+        assert.equal(await frameStatus.getAttribute("data-frame"),"11");
+        await dialog.locator('[data-animation-speed="2"]').click();
+        await dialog.locator("[data-animation-play]").click();
+        await dialog.locator('[data-frame="1"]').waitFor({state:"visible",timeout:8000});
+        await dialog.locator('[data-action="reset"]').click();
+        assert.equal(await transport.getAttribute("data-animation-state"),"paused");
+        assert.equal(await frameStatus.getAttribute("data-frame"),"0");
+        await dialog.locator("[data-animation-loop]").click();
+        assert.equal(await dialog.locator("[data-animation-loop]").getAttribute("aria-pressed"),"true");
+        await dialog.locator('[data-animation-speed="8"]').click();
+        await dialog.locator('[data-frame-jump="10"]').click();
+        await dialog.locator("[data-animation-play]").click();
+        await dialog.locator('[data-frame="0"]').waitFor({state:"visible",timeout:8000});
+        await dialog.locator('[data-action="reset"]').click();
+        await dialog.locator("[data-animation-loop]").click();
+        assert.equal(await transport.getAttribute("data-animation-state"),"paused");
       }
       if(cameraKind || lightKind){
         const prefix=cameraKind?"camera":"light";
@@ -310,15 +333,78 @@ async function check(browser, language, item) {
       if(editingKind){
         await dialog.locator('[data-shot="c"] [data-move="earlier"]').click();
         assert.equal(await dialog.locator("[data-editing-order]").getAttribute("data-editing-order"),"acb");
+        const screen=dialog.locator("[data-edit-preview-shot]");
+        const transport=dialog.locator("[data-edit-preview-state]");
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"a");
+        await dialog.locator('[data-edit-seek="1"]').click();
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"c");
+        await dialog.locator("[data-edit-preview-next]").click();
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"b");
+        assert.ok(await dialog.locator("[data-edit-preview-next]").isDisabled());
+        await dialog.locator('[data-shot="c"] [data-edit-duration="longer"]').click();
+        assert.equal(await dialog.locator('[data-shot="c"] [data-edit-duration-ms]').getAttribute("data-edit-duration-ms"),"2000");
+        assert.equal(await transport.getAttribute("data-edit-total-ms"),"5000");
+        await dialog.locator('[data-edit-ruler="c"]').click();
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"c");
+        assert.equal(await transport.getAttribute("data-edit-elapsed-ms"),"1500");
+        await dialog.locator("[data-edit-scrub]").evaluate(node=>{const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set;setter.call(node,"3500");node.dispatchEvent(new Event("input",{bubbles:true}));node.dispatchEvent(new Event("change",{bubbles:true}));});
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"b");
+        await dialog.locator('[data-edit-seek="0"]').click();
+        await dialog.locator("[data-edit-preview-play]").click();
+        assert.equal(await transport.getAttribute("data-edit-preview-state"),"playing");
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"a");
+        await screen.locator('[data-edit-preview-art="c"]').waitFor({state:"visible",timeout:5000});
+        await dialog.locator("[data-edit-preview-play]").click();
+        assert.equal(await transport.getAttribute("data-edit-preview-state"),"paused");
+        assert.equal(await screen.getAttribute("data-edit-preview-shot"),"c");
+        await dialog.locator('[data-edit-seek="0"]').click();
+
       }
       if(soundKind){
         assert.equal(await dialog.locator("audio").getAttribute("src"),null,label+": no automatic playback");
         await dialog.locator('[data-sound-variant="b"]').click();
+        const mixer=dialog.locator("[data-mix-custom]");
+        const track=dialog.locator('[data-mix-track="'+(soundKind==="effort"?"steps":"cue")+'"]');
+        await track.locator('[data-mix-value="0"]').click();
+        assert.equal(await mixer.getAttribute("data-mix-silent"),"true");
+        await track.locator('[data-mix-value="50"]').click();
+        assert.equal(await track.getAttribute("data-mix-gain"),"50");
+        assert.equal(await mixer.getAttribute("data-mix-custom"),"true");
+        assert.equal(await dialog.locator("audio").getAttribute("src"),null);
+        if(soundKind==="cue"){
+          await dialog.locator("[data-cue-earlier]").click();
+          assert.equal(await dialog.locator("[data-cue-start-ms]").getAttribute("data-cue-start-ms"),"2400");
+        }
+        await dialog.locator("[data-mix-reset]").click();
+        assert.equal(await mixer.getAttribute("data-mix-custom"),"false");
+        assert.equal(await track.getAttribute("data-mix-gain"),"100");
         await dialog.locator("[data-sound-play]").click();
         assert.ok((await dialog.locator("audio").getAttribute("src"))?.startsWith("data:audio/wav;base64,"));
       }
       const modalWidth=await dialog.evaluate(node=>({client:node.clientWidth,scroll:node.scrollWidth}));
       assert.ok(modalWidth.scroll<=modalWidth.client+2,label+": focused special studio horizontal overflow");
+      if(editingKind){
+        const originalViewport=page.viewportSize();
+        if(originalViewport){
+          try{
+            for(const viewport of [{width:1440,height:900},{width:1024,height:768}]){
+              await page.setViewportSize(viewport);
+              await dialog.evaluate(node=>node.scrollTop=0);
+              const monitor=dialog.locator(".norwegian-edit-preview");
+              const strip=dialog.locator(".norwegian-editing-lab__strip");
+              const a=await monitor.boundingBox(), b=await strip.boundingBox();
+              assert.ok(a&&b&&a.x+a.width<=b.x+2,label+": monitor and timeline side by side");
+              assert.equal(await monitor.evaluate(node=>getComputedStyle(node).position),"sticky");
+              await dialog.locator('[data-shot="b"] [data-edit-duration="longer"]').click();
+              const screen=await dialog.locator("[data-edit-preview-shot]").boundingBox();
+              const header=await dialog.locator(".norwegian-studio__header").boundingBox();
+              assert.ok(screen&&header&&screen.y>=header.y+header.height-2&&screen.y+screen.height<=viewport.height+2,label+": preview visible during timeline editing");
+              await dialog.locator('[data-shot="b"] [data-edit-duration="shorter"]').click();
+              if(language==="nb") await dialog.screenshot({path:resolve(REPORT_DIR,label+"-edit-workspace-"+viewport.width+".png"),timeout:10000,animations:"disabled"});
+            }
+          }finally{await page.setViewportSize(originalViewport);}
+        }
+      }
       if(language==="nb") await dialog.screenshot({path:resolve(REPORT_DIR,label+"-special-studio-review.png"),timeout:10000,animations:"disabled"});
       await dialog.locator("[data-special-studio-close]").click();
       await dialog.waitFor({state:"detached"});

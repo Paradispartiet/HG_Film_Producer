@@ -10,7 +10,17 @@ export function getNorwegianSoundLab(id: string): SoundLabKind | undefined {
 export function soundLabCueStart(variant: SoundLabVariant): number {
  return variant === "a" ? 0.8 : 2.6;
 }
-export function soundLabSamples(kind: SoundLabKind, variant: SoundLabVariant): Int16Array {
+export type SoundLabMix=Readonly<{steps:number;breath:number;cue:number;cueStartMs:number}>;
+export const SOUND_LAB_GAINS=[0,25,50,75,100] as const;
+export function defaultSoundLabMix(variant:SoundLabVariant):SoundLabMix {
+ return {steps:100,breath:variant==="a"?100:0,cue:100,cueStartMs:Math.round(soundLabCueStart(variant)*1000)};
+}
+export function normalizeSoundLabMix(mix:SoundLabMix):SoundLabMix{
+ const gain=(n:number)=>Number.isFinite(n)?Math.max(0,Math.min(100,n)):0;
+ return {steps:gain(mix.steps),breath:gain(mix.breath),cue:gain(mix.cue),cueStartMs:Number.isFinite(mix.cueStartMs)?Math.max(0,Math.min(3200,Math.round(mix.cueStartMs))):800};
+}
+export function soundLabSamples(kind: SoundLabKind, variant: SoundLabVariant, mix:SoundLabMix=defaultSoundLabMix(variant)): Int16Array {
+ const config=normalizeSoundLabMix(mix);
  const samples = new Int16Array(SOUND_LAB_RATE * SOUND_LAB_SECONDS);
  let seed = 123456789;
  let smooth = 0;
@@ -28,20 +38,20 @@ export function soundLabSamples(kind: SoundLabKind, variant: SoundLabVariant): I
      // Identical soft footsteps; only the stylized breathing layer differs.
      for(const start of [0.35,1.15,1.95,2.75,3.55]){
        const e=envelope(t,start,0.20);
-       value+=e*(0.085*Math.sin(2*Math.PI*76*t)+0.07*smooth);
+       value+=e*(0.085*Math.sin(2*Math.PI*76*t)+0.07*smooth)*(config.steps/100);
      }
-     if(variant==="a") for(const start of [0.65,2.15]) value+=envelope(t,start,0.95)*0.24*smooth;
+     if(config.breath>0) for(const start of [0.65,2.15]) value+=envelope(t,start,0.95)*0.24*smooth*(config.breath/100);
    } else {
-     const relative=(i-Math.round(soundLabCueStart(variant)*SOUND_LAB_RATE))/SOUND_LAB_RATE;
+     const relative=(i-Math.round(config.cueStartMs*SOUND_LAB_RATE/1000))/SOUND_LAB_RATE;
      const e=envelope(relative,0,0.8);
-     value=e*(0.10*Math.sin(2*Math.PI*110*relative)+0.028*Math.sin(2*Math.PI*173*relative));
+     value=e*(0.10*Math.sin(2*Math.PI*110*relative)+0.028*Math.sin(2*Math.PI*173*relative))*(config.cue/100);
    }
    samples[i]=Math.round(Math.max(-0.22,Math.min(0.22,value))*32767);
  }
  return samples;
 }
-export function soundLabWav(kind: SoundLabKind,variant: SoundLabVariant): Uint8Array {
- const samples=soundLabSamples(kind,variant);
+export function soundLabWav(kind: SoundLabKind,variant: SoundLabVariant,mix:SoundLabMix=defaultSoundLabMix(variant)): Uint8Array {
+ const samples=soundLabSamples(kind,variant,mix);
  const bytes=new Uint8Array(44+samples.length*2);
  const view=new DataView(bytes.buffer);
  const ascii=(offset:number,s:string)=>{for(let i=0;i<s.length;i++)bytes[offset+i]=s.charCodeAt(i);};

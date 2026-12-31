@@ -1,10 +1,10 @@
 import { NORWEGIAN_STORYBOARD_ART, getNorwegianStoryboardArt } from "./norwegianCanonStoryboardArt.js";
 import { getNorwegianComparisonLab, comparisonLayout, NORWEGIAN_COMPARISON_LABS } from "./norwegianCanonComparisonLab.js";
-import { getNorwegianSoundLab, soundLabSamples, soundLabWav, soundLabCueStart, SOUND_LAB_RATE, SOUND_LAB_SECONDS } from "./norwegianCanonSoundLab.js";
-import { getNorwegianEditingLab, ORIGINAL_EDIT, moveEditingShot, editingOrderKey } from "./norwegianCanonEditingLab.js";
+import { getNorwegianSoundLab, soundLabSamples, soundLabWav, soundLabCueStart, SOUND_LAB_RATE, SOUND_LAB_SECONDS, defaultSoundLabMix, normalizeSoundLabMix, SOUND_LAB_GAINS } from "./norwegianCanonSoundLab.js";
+import { getNorwegianEditingLab, ORIGINAL_EDIT, moveEditingShot, editingOrderKey, DEFAULT_EDITING_DURATIONS, changeEditingDuration, editingTimeline, editingTotalDuration, editingShotAtTime } from "./norwegianCanonEditingLab.js";
 import { getNorwegianLightLab, lightLabScene } from "./norwegianCanonLightLab.js";
 import { getNorwegianCameraLab, cameraLabScene } from "./norwegianCanonCameraLab.js";
-import { getNorwegianVisualLab, clampVisualLabFrame, motionPosition, timingState, VISUAL_LAB_FRAME_COUNT } from "./norwegianCanonVisualLab.js";
+import { getNorwegianVisualLab, clampVisualLabFrame, motionPosition, timingState, VISUAL_LAB_FRAME_COUNT, VISUAL_LAB_PLAYBACK_RATES, visualLabAdvance, visualLabFrameDuration } from "./norwegianCanonVisualLab.js";
 import { norwegianCanonPracticalExercises, getNorwegianCanonPracticalExercise } from "../ui/data/norwegianCanonPracticalExercises.js";
 import { norwegianCanonSourceWorkshops } from "../ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.js";
 import assert from "node:assert/strict";
@@ -2887,4 +2887,51 @@ test("All 21 comparison labs have 63 distinct stable frame compositions",()=>{
  }
  assert.equal(seen.size,63);
  assert.equal(getNorwegianStoryboardArt("toString"),undefined);
+});
+
+test("Editing rhythm follows shot identity, with exact time boundaries and bounded durations",()=>{
+ const original=DEFAULT_EDITING_DURATIONS;
+ assert.equal(editingTotalDuration(ORIGINAL_EDIT,original),4500);
+ const changed=changeEditingDuration(original,"c",1);
+ assert.equal(original.c,1500);
+ assert.equal(changed.c,2000);
+ const order=moveEditingShot(ORIGINAL_EDIT,2,-1);
+ assert.equal(editingOrderKey(order),"acb");
+ assert.deepEqual(editingTimeline(order,changed),[{shot:"a",start:0,end:1500,duration:1500},{shot:"c",start:1500,end:3500,duration:2000},{shot:"b",start:3500,end:5000,duration:1500}]);
+ for(const [time,index] of [[-1,0],[0,0],[1499,0],[1500,1],[3499,1],[3500,2],[5000,2],[6000,2],[NaN,0]] as const)assert.equal(editingShotAtTime(order,changed,time),index);
+ let d=changed;for(let i=0;i<20;i++)d=changeEditingDuration(d,"a",-1);
+ assert.equal(d.a,500);assert.equal(changeEditingDuration(d,"a",-1),d);
+ for(let i=0;i<20;i++)d=changeEditingDuration(d,"c",1);
+ assert.equal(d.c,4000);assert.equal(changeEditingDuration(d,"c",1),d);
+ assert.equal(original.a,1500);
+});
+
+test("Animation playback shows twelve discrete frames at each selected rate and stops or loops correctly",()=>{
+ assert.deepEqual(VISUAL_LAB_PLAYBACK_RATES,[2,4,8]);
+ for(const rate of VISUAL_LAB_PLAYBACK_RATES){
+   let frame=0;const seen=[frame];
+   for(let i=0;i<11;i++){const next=visualLabAdvance(frame,false);assert.equal(next.finished,false);frame=next.frame;seen.push(frame);}
+   assert.deepEqual(seen,Array.from({length:12},(_,i)=>i));
+   assert.deepEqual(visualLabAdvance(frame,false),{frame:11,finished:true});
+   assert.deepEqual(visualLabAdvance(frame,true),{frame:0,finished:false});
+   assert.equal(visualLabFrameDuration(rate)*12,12000/rate);
+ }
+});
+
+test("Sound mixer preserves presets, mutes layers, bounds cue timing and encodes actual PCM",()=>{
+ const preset=defaultSoundLabMix("a");
+ assert.deepEqual(SOUND_LAB_GAINS,[0,25,50,75,100]);
+ assert.deepEqual(soundLabSamples("effort","a",{...preset,breath:0}),soundLabSamples("effort","b"));
+ assert.ok(soundLabSamples("effort","a",{...preset,steps:0,breath:0}).every(n=>n===0));
+ assert.ok(soundLabSamples("cue","a",{...preset,cue:0}).every(n=>n===0));
+ const shifted={...preset,cueStartMs:2000};
+ const pcm=soundLabSamples("cue","a",shifted);
+ assert.ok(pcm.slice(0,32000).every(n=>n===0));
+ assert.ok(pcm.slice(32000,44800).some(n=>n!==0));
+ assert.ok(pcm.slice(44800).every(n=>n===0));
+ const half=soundLabSamples("cue","a",{...shifted,cue:50});
+ for(let i=0;i<pcm.length;i++)assert.ok(Math.abs((half[i]??0)*2-(pcm[i]??0))<=1);
+ const bytes=soundLabWav("cue","a",shifted), view=new DataView(bytes.buffer);
+ for(let i=0;i<pcm.length;i++)assert.equal(view.getInt16(44+i*2,true),pcm[i]);
+ assert.deepEqual(normalizeSoundLabMix({steps:-20,breath:Infinity,cue:200,cueStartMs:5000}),{steps:0,breath:0,cue:100,cueStartMs:3200});
 });

@@ -20,3 +20,26 @@ export function moveEditingShot(order: EditingOrder, index: number, direction: -
 export function editingOrderKey(order: EditingOrder): string {
  return order.join("");
 }
+
+export type EditingDurations = Readonly<Record<EditingShot,number>>;
+export const DEFAULT_EDITING_DURATIONS:EditingDurations = Object.freeze({a:1500,b:1500,c:1500});
+export const EDITING_DURATION_MIN=500;
+export const EDITING_DURATION_MAX=4000;
+export const EDITING_DURATION_STEP=500;
+export function changeEditingDuration(durations:EditingDurations,shot:EditingShot,delta:-1|1):EditingDurations {
+ if(!Object.hasOwn(durations,shot)||(delta!==-1&&delta!==1))return durations;
+ const next=Math.max(EDITING_DURATION_MIN,Math.min(EDITING_DURATION_MAX,durations[shot]+delta*EDITING_DURATION_STEP));
+ return next===durations[shot]?durations:{...durations,[shot]:next};
+}
+export function editingTimeline(order:EditingOrder,durations:EditingDurations){
+ let end=0;
+ return order.map(shot=>{const start=end;end+=durations[shot];return {shot,start,end,duration:durations[shot]};});
+}
+export function editingTotalDuration(order:EditingOrder,durations:EditingDurations):number{
+ return order.reduce((sum,shot)=>sum+durations[shot],0);
+}
+export function editingShotAtTime(order:EditingOrder,durations:EditingDurations,time:number):number{
+ const t=Number.isFinite(time)?Math.max(0,time):0;
+ const index=editingTimeline(order,durations).findIndex(clip=>t<clip.end);
+ return index<0?2:index;
+}

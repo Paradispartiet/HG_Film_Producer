@@ -57,7 +57,15 @@ for (const filename of components) {
     const reportControl = filename === "FilmInfoRevenueRoom.tsx" && ["month", "number"].includes(match[1]);
     const personalTitle = Object.hasOwn(academyFields, filename) && match[1] === "text" && academyFields[filename].inputs.some(bound => tag.includes(bound));
     const calendarDate = filename === "FilmAcademyCalendar.tsx" && match[1] === "date" && tag.includes('min="1900-01-01"') && tag.includes('max="9999-12-31"');
-    assert.ok(allowedInputTypes.has(match[1]) || reportControl || personalTitle || calendarDate, `${filename}: unexpected free-text input: ${match[1]}`);
+    // A finite, local storyboard transport is not a typed gameplay answer.
+    // Allow exactly this range control, not arbitrary range or numeric inputs.
+    const editingScrub = filename === "NorwegianCanonEditingLab.tsx" && match[1] === "range"
+      && tag.includes("data-edit-scrub") && tag.includes("min={0}")
+      && tag.includes("max={total}") && tag.includes("step={50}")
+      && tag.includes("value={Math.min(total,Math.round(elapsed/50)*50)}")
+      && tag.includes("setTime(Number(e.currentTarget.value))")
+      && !/onSelectOption|recordWorkshopAnswer|gameSave|onSubmit|localStorage/.test(source);
+    assert.ok(allowedInputTypes.has(match[1]) || reportControl || personalTitle || calendarDate || editingScrub, `${filename}: unexpected free-text input: ${match[1]}`);
   }
 }
 const catalogue = readFileSync(join(root, "FilmWorkshopCatalogue.tsx"), "utf8");
