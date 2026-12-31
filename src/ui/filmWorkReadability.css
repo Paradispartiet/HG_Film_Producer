@@ -31,18 +31,10 @@
 .filmwork-app-shell .filmwork-app-current {
   color: #d7e0e9;
 }
-.filmwork-app-shell .filmwork-app-tab {
-  border-radius: 12px;
-}
-.filmwork-app-shell .filmwork-app-tab.is-active {
-  background: #342b1d;
-  border-color: #a88a57;
-  color: #f6dab1;
-}
 .filmwork-app-shell .filmwork-app-tab:focus-visible,
 .filmwork-app-shell .filmwork-app-more-menu button:focus-visible {
-  outline: 3px solid var(--fw-reading-gold);
-  outline-offset: 2px;
+  outline: 2px solid #fff;
+  outline-offset: -2px;
 }
 .filmwork-app-shell .filmverket-hero {
   border: 1px solid #3a4d5b;
