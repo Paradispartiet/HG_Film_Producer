@@ -15241,6 +15241,365 @@
         "https://commons.wikimedia.org/wiki/File:Uncle_Josh_at_the_moving_picture_show.webm"
       ],
       "note": "13.1 direct archive description retrieved 2026-12-13. Exact Commons file description identifies American silent short, 1902, 2:22; source Library of Congress digital ID edmp.1917. No intertitle language specified. Existing access classification retained; no authenticated playback or new territorial rights determination."
+    },
+    {
+      "id": "scenario_soul_2020",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "subscription",
+      "urls": [
+        "https://www.disneyplus.com/nb-no/browse/entity-5f055dc5-cc07-43f2-839e-bf073b16a823",
+        "https://sofatid.no/t/film/508442",
+        "https://tvguide.vg.no/film/soul"
+      ],
+      "note": "14.7 Norwegian provider catalogue and two regional guides support a registered Disney+ subscription reference, not verified playback. No free or subtitle promotion."
+    },
+    {
+      "id": "scenario_f1_2025",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "subscription",
+      "urls": [
+        "https://tv.apple.com/no/movie/f1-the-movie/umc.cmc.3t6dvnnr87zwd4wmvpdx5came?ctx_agid=d386f2c0&l=nb"
+      ],
+      "note": "14.7 Norwegian Apple TV indexed title page (crawled two days earlier) explicitly lists a subscription trial then NOK 119/month. Register as paid subscription only; no free or subtitle promotion."
+    },
+    {
+      "id": "scenario_american_splendor_2003",
+      "outcome": "subscription",
+      "urls": [
+        "https://sofatid.no/t/film/2771",
+        "https://tvguide.vg.no/film/american-splendor",
+        "https://www.hbomax.com/movie/1ca82c2d-a897-4ad2-84c7-b672c442edf3"
+      ],
+      "note": "14.8 Two Norway guides report HBO Max/Strim. Global provider page says unavailable in country; Norway-specific endpoint could not be retrieved. This is a reported subscription, not a verified direct Norwegian route. Retain mismatch for review.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_elephant_2003",
+      "outcome": "subscription",
+      "urls": [
+        "https://filmsok.no/film/elephant-2003/",
+        "https://sofatid.no/t/film/1807",
+        "https://tvguide.vg.no/program/elephant"
+      ],
+      "note": "14.8 Three Norwegian guides corroborate HBO Max/Strim, but Norwegian direct provider endpoint could not be retrieved. Keep mismatch; no direct entitlement verified.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_the_house_that_jack_built_2018",
+      "outcome": "conflict",
+      "urls": [
+        "https://www.netflix.com/no/title/81001406",
+        "https://qr.netflix.com/no/title/81001406",
+        "https://sofatid.no/t/film/398173",
+        "https://filmsok.no/film/the-house-that-jack-built-2018/"
+      ],
+      "note": "14.8 Indexed Netflix Norway explicitly says unavailable despite regional guide subscription claims; source snapshots have different dates. English original audio and Norwegian subtitles are edition metadata only. Registered Netflix catalogue-only, not an active subscription. Other subscriptions remain unresolved.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_coda_2021",
+      "outcome": "subscription",
+      "urls": [
+        "https://sofatid.no/t/film/776503",
+        "https://tvguide.vg.no/film/coda",
+        "https://viaplay.no/store/coda-2021",
+        "https://tv.apple.com/no/movie/coda/umc.cmc.3hqkbis4othcpslua41ljnjqu"
+      ],
+      "note": "14.8 Regional guides report Viaplay/Strim subscription; direct Viaplay store lists 106 min and Nordic subtitles but no unambiguous active title transaction or subscription entitlement. Apple Norway lists 111 min, English audio and Norwegian SDH; added English catalogue metadata to existing Apple offer only. No active subscription promoted.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_one_battle_after_another_2025",
+      "outcome": "subscription",
+      "urls": [
+        "https://sofatid.no/t/film/1054867",
+        "https://tvguide.vg.no/film/one-battle-after-another",
+        "https://www.hbomax.com/no/en/movie/bebe611d-8178-481a-a4f2-de743b5b135a",
+        "https://www.hbomax.com/no/en/movie/711f5d63-3baa-4dd2-8eec-a73a91e48536"
+      ],
+      "note": "14.8 Two Norway guides report HBO Max/Strim; main HBO Max Norway URL renders US dollar plans and US rating, while ASL version explicitly unavailable. Norway-specific entitlement not established; retain mismatch, distinguish versions.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "freeReview": "not-found",
+      "freeReviewBasis": "Retrieved source content 2026-12-12; limited check, not proof of absence elsewhere"
+    },
+    {
+      "id": "scenario_contempt_1963",
+      "urls": [
+        "https://streama.cineasterna.se/film/foraktet/",
+        "https://sofatid.no/t/film/266",
+        "https://watchany.stream/movie/266-contempt",
+        "https://cineasterna-com.gitbook.io/cineast-no/sporsmal-og-svar"
+      ],
+      "note": "14.9 Swedish Cineasterna direct title confirms French language, 103 min, 48h free library lending in Sweden. Two regional guides list Norway but disagree about free versus subscription. Provider's Norway FAQ says catalogue can vary locally due to rights. Record Swedish catalogue-only; no verified Norwegian loan.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted source review on 2026-12-13; Norwegian free playback or loan not established."
+    },
+    {
+      "id": "scenario_slacker_1990",
+      "urls": [
+        "https://www.primevideo.com/-/nb/detail/0SP4VMED4DZY6P8S5ULS1RUNSH",
+        "https://watch.plex.tv/no/movie/slacker"
+      ],
+      "note": "14.9 Prime Video localized page confirms matching director/cast, English audio and CC and HBO Max trial. Film listed as 1991, 100 min; original film identity 1990 retained. Trial excluded from free; Plex lists third-party free providers but geographic entitlement not confirmed.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted source review on 2026-12-13; Norwegian free playback or loan not established."
+    },
+    {
+      "id": "scenario_hoop_dreams_1994",
+      "urls": [
+        "https://www.criterion.com/films/906",
+        "https://www.criterionchannel.com/films/pWp0x3ZW/hoop-dreams",
+        "https://www.criterionchannel.com/sundance-favorites/videos/hoop-dreams"
+      ],
+      "note": "14.9 Criterion disc edition lists English, 172 min and English SDH. Criterion Channel lists 172-minute subscription film and trial; not proof of Norwegian free access. Register disc metadata only.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted source review on 2026-12-13; Norwegian free playback or loan not established."
+    },
+    {
+      "id": "scenario_naked_1993",
+      "urls": [
+        "https://semerfilm.no/movie/21450",
+        "https://www.atlasflix.com/title/naked-1993",
+        "https://www.primevideo.com/-/nb/detail/0G172NGWNCTHSJK6E6T4S9MVI0",
+        "https://tvguide-web.lab.vg.no/film/naked-1"
+      ],
+      "note": "14.9 Regional guide repeats Cineasterna free lead; Atlasflix lists Norway among streaming territories without explicit provider-to-country mapping in retrieved content. Prime Video displays USD prices, VG paid offers. Direct Norwegian library title URL still not located.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted source review on 2026-12-13; Norwegian free playback or loan not established."
+    },
+    {
+      "id": "scenario_bandit_queen_1994",
+      "urls": [
+        "https://watch.plex.tv/no/movie/bandit-queen",
+        "https://support.plex.tv/articles/frequently-asked-questions-vod/"
+      ],
+      "note": "14.9 Localized Plex still displays free watch in indexed result; geographic licensing is title-specific and Norwegian entitlement remains unverified. Preserve existing catalogue-only classification.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "conflict",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted source review on 2026-12-13; Norwegian free playback or loan not established."
+    },
+    {
+      "id": "scenario_jeanne_dielman_23_quai_du_commerce_1080_bruxelles_1975",
+      "urls": [
+        "https://europeanscreen.com/titles/jeanne-dielman",
+        "https://cineasterna-com.gitbook.io/cineast-no/sporsmal-og-svar"
+      ],
+      "note": "14.9 Multi-country guide shows multiple providers, but retrieved text does not reliably map a free Norwegian edition. Norwegian library provider FAQ explicitly permits local rights variation. No direct Norway title-level evidence.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted source review on 2026-12-13; Norwegian free playback or loan not established."
+    },
+    {
+      "id": "scenario_traffic_in_souls_1913",
+      "urls": [
+        "https://catalog.afi.com/Film/2111-TRAFFIC-IN-SOULS",
+        "https://www.loc.gov/item/93504516/"
+      ],
+      "note": "15.0 AFI catalogue documents six to seven reels and silent original. LOC holdings include incomplete or reissue material. Does not establish completeness or Norway rights for existing 56:45 digital copy.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted catalogue and service review 2026-12-13; no verified Norwegian free playback."
+    },
+    {
+      "id": "scenario_the_phantom_carriage_1921",
+      "urls": [
+        "https://www.criterion.com/films/27630-the-phantom-carriage",
+        "https://www.criterionchannel.com/the-phantom-carriage/videos/the-phantom-carriage",
+        "https://openclassiccinema.com/en/films/the-phantom-carriage-1921"
+      ],
+      "note": "15.0 Criterion documents a 106-minute restoration with two modern scores and English subtitle translation. Channel requires trial or subscription; Norway entitlement not established. Separate Open Classic Cinema upload credits third-party translation/re-edit and US public domain only.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted catalogue and service review 2026-12-13; no verified Norwegian free playback."
+    },
+    {
+      "id": "scenario_the_fall_of_the_romanov_dynasty_1927",
+      "urls": [
+        "https://bampfa.org/node/194891",
+        "https://www.idfa.nl/en/film/25c94ae7-18e6-44be-b7a4-378ce680efd9/the-fall-of-the-romanov-dynasty/",
+        "https://www.justwatch.com/us/movie/the-fall-of-the-romanov-dynasty"
+      ],
+      "note": "15.0 BAMPFA explicitly lists non-circulating 83-minute silent print at 18 fps; language of intertitles unknown. IDFA 101-minute version differs. US availability history not Norway evidence.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted catalogue and service review 2026-12-13; no verified Norwegian free playback."
+    },
+    {
+      "id": "scenario_laila_1929",
+      "urls": [
+        "https://www.gartenbergmedia.com/dvd-distribution-and-sales/international-silent-classics/laila/",
+        "https://www.nb.no/filmografi/show?id=791576",
+        "https://www.tcm.com/articles/373952/laila"
+      ],
+      "note": "15.0 Distributor explicitly documents Norwegian intertitles plus English, French and Spanish subtitles on 145-minute disc and Robert Israel score. NB records 141-minute silent original; TCM describes Norwegian intertitle reconstruction. Physical disc only; no free home streaming established.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted catalogue and service review 2026-12-13; no verified Norwegian free playback."
+    },
+    {
+      "id": "scenario_atlantis_1913",
+      "urls": [
+        "https://hedenstedbib.dk/digitale-tilbud/film/stumfilmdk",
+        "https://www.stumfilm.dk/stumfilm/streaming/film/atlantis",
+        "https://digitalt.tv/premierekalender/atlantis/"
+      ],
+      "note": "15.0 Danish public library confirms general free no-login Stumfilm.dk service. Danish guide lists Nordisk Film+ from 1 October 2026. Exact free player and Norway entitlement remain unverified; no change to classification.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted catalogue and service review 2026-12-13; no verified Norwegian free playback."
+    },
+    {
+      "id": "scenario_the_phantom_carriage_1921",
+      "urls": [
+        "https://www.filminstitutet.se/sv/fa-kunskap-om-film/ta-del-av-filmsamlingarna/filmer/korkarlen/",
+        "https://www.filminstitutet.se/sv/se-och-samtala-om-film/biodistributionen/svenska-stumfilmer/"
+      ],
+      "note": "15.1 Official Swedish institute documents two distinct cinema booking editions and names rights holder AB Svensk Filmindustri. This does not establish free streaming or rights for unrelated online copies.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Official catalogue review 2026-12-13; Norwegian free playback not established."
+    },
+    {
+      "id": "scenario_fantomas_1913",
+      "urls": [
+        "https://www.cinematheque.fr/film/48519.html",
+        "https://www.gaumont.com/en/movie/fantomas-0"
+      ],
+      "note": "15.1 Cinémathèque catalogue lists 300-minute copy with music versus Gaumont's 320-minute serial. No verified complete free online serial; retain lead.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Official catalogue review 2026-12-13; Norwegian free playback not established."
+    },
+    {
+      "id": "scenario_orochi_1925",
+      "urls": [
+        "https://cinema.ucla.edu/events/orochi-short-films-04-20-24/",
+        "https://www.ktv.jp/en/catalog/samuraidrama/orochi.html",
+        "https://www.nfaj.go.jp/english/onlineservice/"
+      ],
+      "note": "15.1 UCLA confirms 101-minute Japanese-intertitle DCP, and distributor lists 100-minute 4K restoration credited to Matsuda Film Productions. NFAJ online service does not establish this film's free availability. Preserve unconfirmed online copy.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Official catalogue review 2026-12-13; Norwegian free playback not established."
+    },
+    {
+      "id": "scenario_uno_2004",
+      "urls": [
+        "https://filmoteket.no/Films/FilmList/13",
+        "https://filmsok.no/film/uno-2004/"
+      ],
+      "note": "15.2 Indexed Filmoteket Norwegian films category crawled last week lists exact 2004 title, 103 min; filmsok explicitly reports Norwegian free library access checked 2026-11-30. Opened older provider category omits title. Direct title-specific loan URL not recovered; retain paid register and free lead.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted indexed catalogue and corroborating source review 2026-12-13; direct Norwegian loan address and playback not confirmed."
+    },
+    {
+      "id": "scenario_the_bothersome_man_2006",
+      "urls": [
+        "https://filmoteket.no/",
+        "https://watchwithvpn.com/services/filmoteket",
+        "https://semerfilm.no/movie/13318",
+        "https://www.teliaplay.no/movie/m-nrk-198867965"
+      ],
+      "note": "15.2 Provider homepage indexed six days earlier lists exact title among new releases; independent catalogue tracker records addition Dec 9. Semerfilm reports NRK and Cineasterna free, Telia NRK-labelled page requires login. No exact Filmoteket loan or NRK playback page verified.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted indexed catalogue and corroborating source review 2026-12-13; direct Norwegian loan address and playback not confirmed."
+    },
+    {
+      "id": "scenario_return_to_seoul_2022",
+      "urls": [
+        "https://filmoteket.no/",
+        "https://watchwithvpn.com/services/filmoteket",
+        "https://agoodmovietowatch.com/no/mood/mind-blowing/movies/"
+      ],
+      "note": "15.2 Filmoteket new-release index and independent tracker corroborate title added Dec 4 2026; Norway-specific guide also lists Filmoteket. Older opened homepage omits links, exact loan URL unresolved.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted indexed catalogue and corroborating source review 2026-12-13; direct Norwegian loan address and playback not confirmed."
+    },
+    {
+      "id": "scenario_evil_does_not_exist_2023",
+      "urls": [
+        "https://filmoteket.no/news/506",
+        "https://filmoteket.no/Films/FilmList/14",
+        "https://filmoteket.no/",
+        "https://filmklubb.no/film/hjortestien/"
+      ],
+      "note": "15.2 Provider dated editorial (Oct 1 2026), category index (106 min) and current most-viewed list corroborate exact title. Editorial could not be opened to extract direct title link. Filmklubbforbundet confirms distinct paid screening editions; not library entitlement.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "paid",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted indexed catalogue and corroborating source review 2026-12-13; direct Norwegian loan address and playback not confirmed."
+    },
+    {
+      "id": "scenario_the_gleaners_and_i_2000",
+      "urls": [
+        "https://filmoteket.no/Films/FilmList/2",
+        "https://semerfilm.no/movie/44379",
+        "https://streamingfilter.com/movie/44379-the-gleaners-and-i",
+        "https://www.criterion.com/films/30368-the-gleaners-and-i"
+      ],
+      "note": "15.2 Filmoteket indexed new-releases page lists exact 82-minute 2000 film, distinguished from 63-minute 2002 sequel. Semerfilm labels Filmoteket and Cineasterna free; Streamingfilter maps both explicitly to Norway. Criterion confirms 82 min and French. No title-specific Norwegian loan URL recovered.",
+      "market": "no",
+      "reviewedOn": "2026-12-13",
+      "outcome": "lead",
+      "freeReview": "lead",
+      "freeReviewBasis": "Targeted indexed catalogue and corroborating source review 2026-12-13; direct Norwegian loan address and playback not confirmed."
     }
   ]
 }
