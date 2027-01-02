@@ -85,7 +85,7 @@ const consequenceCopy: Record<FilmWorkLanguage, { readonly impact: string; reado
   pt: { impact: "Possível consequência da sua escolha", recommended: "Alternativa recomendada para este exercício" },
 };
 
-const canonProductionPilots = new Set(["scenario_wives_1975","scenario_hope_2019","scenario_uno_2004","scenario_hunger_1966","scenario_reprise_2006","scenario_cold_tracks_1962"]);
+
 const canonProductionLabel = {
  nb:"Lag din egen kortfilm i FilmMaker",
  en:"Make your own short film in FilmMaker (Norwegian pilot)",
@@ -264,7 +264,7 @@ export function ScenarioProductionSourceWorkshop({
       {editingLab && <NorwegianCanonEditingLab key={workshop.scenarioId} kind={editingLab} language={language} />}
       {soundLab && <NorwegianCanonSoundLab key={workshop.scenarioId} kind={soundLab} language={language} />}
       {comparisonLab && <NorwegianCanonComparisonLab key={workshop.scenarioId} scenarioId={workshop.scenarioId} lab={comparisonLab} language={language} />}
-      {isNorwegianDraft && canonProductionPilots.has(workshop.scenarioId) && (
+      {isNorwegianDraft && (
         <a className="workshop-studio-launch" href={`${import.meta.env.BASE_URL}canon-production.html?canon=${encodeURIComponent(workshop.scenarioId)}`} target="_blank" rel="noopener noreferrer">{canonProductionLabel[language]}</a>
       )}
       <p className="scenario-source-workshop__caveat">{ui.caveat}</p>
