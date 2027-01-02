@@ -251,8 +251,15 @@ async function runCase(browser, language, scenario) {
         return { height: box.height, width: box.width, visible: box.right > 0 };
       }));
       assert.ok(bounds.every((box) => box.height >= 48 && box.width >= 40 && box.visible), `${label}: usable bottom tabs at 320px`);
-      const navPosition = await page.locator(".filmwork-app-navigation").evaluate((nav) => getComputedStyle(nav).position);
-      assert.equal(navPosition, "fixed", `${label}: bottom navigation on phones`);
+      const footer = page.locator(".filmwork-app-footer");
+      assert.equal(await footer.count(), 1, `${label}: one semantic footer`);
+      assert.equal(await footer.locator(".filmwork-app-navigation").count(), 1, `${label}: navigation belongs to footer`);
+      const footerGeometry = await footer.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        return { position: getComputedStyle(element).position, bottom: box.bottom, viewport: window.innerHeight, left: box.left, right: box.right, width: window.innerWidth };
+      });
+      assert.equal(footerGeometry.position, "fixed", `${label}: bottom navigation on phones`);
+      assert.ok(Math.abs(footerGeometry.bottom - footerGeometry.viewport) <= 2 && Math.abs(footerGeometry.left) <= 2 && Math.abs(footerGeometry.right - footerGeometry.width) <= 2, `${label}: fixed footer spans the viewport bottom`);
       assert.equal(await page.locator(".filmwork-app-language select").inputValue(), language, `${label}: language retained`);
       assert.equal(await page.locator(".filmwork-app-shell .filmverket-header:visible").count(), 0, `${label}: no duplicate website navigation`);
       await page.locator(".filmwork-app-more > button").click();
