@@ -85,6 +85,13 @@ const consequenceCopy: Record<FilmWorkLanguage, { readonly impact: string; reado
   pt: { impact: "Possível consequência da sua escolha", recommended: "Alternativa recomendada para este exercício" },
 };
 
+
+const canonProductionLabel = {
+ nb:"Lag din egen kortfilm i FilmMaker",
+ en:"Make your own short film in FilmMaker (Norwegian pilot)",
+ fr:"Créez votre court métrage dans FilmMaker (prototype en norvégien)",
+ pt:"Crie a sua curta-metragem no FilmMaker (protótipo em norueguês)",
+} as const;
 const studioCopy = {
   nb: { open:"Prøv i filmstudioet", start:"Start øvelsen", close:"Tilbake til verkstedet", note:"Praktisk forsøk med en generell modellscene, ikke en gjenskaping av filmen. Øvelsen er på norsk og endrer ikke verkstedsvaret ditt." },
   en: { open:"Try in the film studio", start:"Start practice", close:"Return to workshop", note:"Practice on a generic model scene, not a reconstruction of the film. The pilot is in Norwegian and does not change your workshop answer." },
@@ -257,6 +264,9 @@ export function ScenarioProductionSourceWorkshop({
       {editingLab && <NorwegianCanonEditingLab key={workshop.scenarioId} kind={editingLab} language={language} />}
       {soundLab && <NorwegianCanonSoundLab key={workshop.scenarioId} kind={soundLab} language={language} />}
       {comparisonLab && <NorwegianCanonComparisonLab key={workshop.scenarioId} scenarioId={workshop.scenarioId} lab={comparisonLab} language={language} />}
+      {isNorwegianDraft && (
+        <a className="workshop-studio-launch" href={`${import.meta.env.BASE_URL}canon-production.html?canon=${encodeURIComponent(workshop.scenarioId)}`} target="_blank" rel="noopener noreferrer">{canonProductionLabel[language]}</a>
+      )}
       <p className="scenario-source-workshop__caveat">{ui.caveat}</p>
       {practice && <StudioPractice question={practice} language={language} onClose={() => setPractice(null)} />}
     </section>
