@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {CANON_STARTER_IDS,canonStarter,canonProjectBackup,createCanonProject} from "../public/filmwork-canon-production.mjs";
 import {normalizeScene,compileScene,STORAGE_KEY} from "../public/filmwork-director-timeline.mjs";
-test("six unique original scenes compile and produce a scene-only backup",()=>{
- assert.equal(CANON_STARTER_IDS.length,6);
+test("32 unique original scenes compile and produce a scene-only backup",()=>{
+ assert.equal(CANON_STARTER_IDS.length,32);
  const titles=new Set();
  for(const id of CANON_STARTER_IDS){
   const s=canonStarter(id);titles.add(s.title);assert.deepEqual(normalizeScene(s.scene),s.scene);
@@ -12,16 +12,18 @@ test("six unique original scenes compile and produce a scene-only backup",()=>{
   const backup=JSON.parse(canonProjectBackup(id));assert.deepEqual(Object.keys(backup.data),[STORAGE_KEY]);
   assert.equal(backup.media,"excluded");assert.deepEqual(JSON.parse(backup.data[STORAGE_KEY]),s.scene);
  }
- assert.equal(titles.size,6);
+ assert.equal(titles.size,32);
 });
 test("invalid identifiers cannot create a project or mutate storage",async()=>{
  assert.equal(canonStarter("__proto__"),null);assert.equal(canonStarter(""),null);
  await assert.rejects(createCanonProject({id:"unknown",storage:{setItem(){throw Error("unexpected write")}}}),/Ukjent kanonøvelse/);
 });
-test("all six pilot links match the registry and unknown films are excluded",()=>{
- const src=readFileSync(new URL("../src/ui/components/ScenarioProductionSourceWorkshop.tsx",import.meta.url),"utf8");
- const ids=src.match(/const canonProductionPilots = new Set\(\[([^\]]+)\]\)/)?.[1].match(/"([^"]+)"/g)?.map(x=>JSON.parse(x));
- assert.deepEqual(ids,CANON_STARTER_IDS);
+test("all 32 exact canon identities match the workshop registry",()=>{
+ const src=readFileSync(new URL("../src/ui/data/scenarioProductionSourceWorkshopsNorwegianCanon.ts",import.meta.url),"utf8");
+ const expected=[...src.matchAll(/"scenarioId":\s*"([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(expected.length,32);assert.deepEqual([...CANON_STARTER_IDS].sort(),expected.sort());
+ const component=readFileSync(new URL("../src/ui/components/ScenarioProductionSourceWorkshop.tsx",import.meta.url),"utf8");
+ assert.ok(component.includes('isNorwegianDraft && (')&&component.includes('canon-production.html?canon='));
 });
 
 import "../public/filmwork-takes.js";
@@ -54,4 +56,23 @@ test("missing lock and duplicate id do not change existing film projects",async(
   await assert.rejects(createCanonProject({id:CANON_STARTER_IDS[0],storage,models,...options}));
   assert.deepEqual([...data],before);
  }
+});
+
+test("every canon scene can be created in a separate fresh workspace without copying existing media",async()=>{
+ for(const id of CANON_STARTER_IDS){
+  const {storage,old}=fixture();
+  const result=await createCanonProject({id,storage,models,locks,makeId:()=>"fw-canon-new-1234"});
+  const opened=selectWorkspace(storage,"?workspace="+result.row.id).storage;
+  assert.deepEqual(JSON.parse(opened.getItem(STORAGE_KEY)),canonStarter(id).scene,id);
+  assert.equal(opened.getItem("filmwork-portfolio-v1"),null);
+  assert.equal(old.getItem("filmwork-portfolio-v1"),"existing archive");
+ }
+});
+test("silent film and scene variants retain distinctive model settings",()=>{
+ assert.ok(canonStarter("scenario_laila_1929").scene.lines.every(l=>l.text===""));
+ const scenes=CANON_STARTER_IDS.map(id=>canonStarter(id).scene);
+ assert.equal(new Set(scenes.map(s=>s.environment)).size,3);
+ assert.equal(new Set(scenes.map(s=>s.light)).size,3);
+ assert.equal(new Set(scenes.map(s=>s.blocking)).size,3);
+ assert.equal(new Set(scenes.map(s=>JSON.stringify(s.lines))).size,32);
 });
